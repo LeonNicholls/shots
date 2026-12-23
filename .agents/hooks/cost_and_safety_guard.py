@@ -32,6 +32,25 @@ _CLOUD_SCOPED_RE = re.compile(
     r"(?:--shot\b|--shots\b|--estimate\b|--dry-run\b|--help\b|-h\b|--mode(?:=|\s+)storyboard\b)"
 )
 
+_PYTEST_OR_UNITTEST_RE = re.compile(r"\b(?:pytest|unittest)\b")
+_HELP_OR_DRY_RUN_RE = re.compile(r"(?:--dry-run\b|--help\b|-h\b)")
+_LOCAL_OLLAMA_PROVIDER_RE = re.compile(r"--provider(?:=|\s+)ollama(?:\s|$)")
+_CLOUD_MODEL_HINT_RE = re.compile(r"(?::|-)cloud\b")
+
+_FEATURE_WRITER_CMD_RE = re.compile(
+    r"(?:scripts/feature_writer/cli\.py|scripts\.feature_writer\.cli|\bfeature_writer\b)"
+)
+_FEATURE_WRITER_PAID_SUB_RE = re.compile(
+    r"\b(?:run|plan|draft|resume|pitch|revise|polish-dialogue|punchup|shoot-silence|audit-season|coverage-panel)\b"
+)
+_FEATURE_WRITER_SAFE_FLAG_RE = re.compile(r"(?:--mock\b|--dry-run\b|--help\b|-h\b)")
+_FEATURE_WRITER_CINE_MAS_RE = re.compile(r"--preset(?:=|\s+)cine-mas\b")
+
+_OVERLORD_BATCH_RE = re.compile(r"\bbatch_runner\.py\b")
+_OVERLORD_MAIN_RE = re.compile(r"(?:blender/sets/generator/main\.py|generator/main\.py)\b")
+_OVERLORD_FINALIZE_RE = re.compile(r"(?:blender/sets/generator/finalize\.py|finalize\.py)\b")
+_SETS_DIR_FLAG_RE = re.compile(r"--sets-dir(?:=|\s+)([^\s;|&]+)")
+
 _BLEND_FLAGS_RE = re.compile(r"(?:--save-base|--overwrite-base)\b")
 _BLEND_REDIRECT_RE = re.compile(
     r"(?:>{1,2}|\btee\b(?:\s+-a)?)\s+[^\s;|&]*(?:blender/sets/[^\s;|&]*\.blend|base_scene\.blend)\b"
@@ -107,6 +126,79 @@ def evaluate_command(cmd: str, bypass_sandbox: bool = False) -> dict:
                 "Confirm before running paid cloud generation without --shot, --mode storyboard, --estimate, or --dry-run."
             ),
         }
+
+    is_test_runner = bool(_PYTEST_OR_UNITTEST_RE.search(stripped))
+    is_local_ollama_only = (
+        bool(_LOCAL_OLLAMA_PROVIDER_RE.search(stripped))
+        and not _FEATURE_WRITER_CINE_MAS_RE.search(stripped)
+        and not _CLOUD_MODEL_HINT_RE.search(stripped)
+    )
+
+    if (
+        not is_test_runner
+        and _FEATURE_WRITER_CMD_RE.search(stripped)
+        and _FEATURE_WRITER_PAID_SUB_RE.search(stripped)
+        and not _FEATURE_WRITER_SAFE_FLAG_RE.search(stripped)
+        and not is_local_ollama_only
+    ):
+        return {
+            "decision": "force_ask",
+            "reason": (
+                "Paid scripts/feature_writer LLM run detected. "
+                "Confirm before running without --mock, --dry-run, or local-only --provider ollama."
+            ),
+        }
+
+    if (
+        not is_test_runner
+        and _OVERLORD_BATCH_RE.search(stripped)
+        and not _HELP_OR_DRY_RUN_RE.search(stripped)
+    ):
+        is_isolated_local_eval = (
+            bool(re.search(r"--eval-dir\b", stripped))
+            and bool(_LOCAL_OLLAMA_PROVIDER_RE.search(stripped))
+            and not re.search(r"--all\b", stripped)
+        )
+        if not is_isolated_local_eval:
+            return {
+                "decision": "force_ask",
+                "reason": (
+                    "Overlord batch_runner.py build detected. "
+                    "Confirm before running batch set generation without --dry-run or an isolated local --eval-dir --provider ollama run."
+                ),
+            }
+
+    if (
+        not is_test_runner
+        and _OVERLORD_MAIN_RE.search(stripped)
+        and not re.search(r"(?:--help\b|-h\b|--output-dir\b)", stripped)
+    ):
+        return {
+            "decision": "force_ask",
+            "reason": (
+                "Overlord generator/main.py writes to canonical blender/sets/ unless --output-dir is specified. Please confirm."
+            ),
+        }
+
+    if (
+        not is_test_runner
+        and _OVERLORD_FINALIZE_RE.search(stripped)
+        and re.search(r"--re-finalize\b", stripped)
+        and not _HELP_OR_DRY_RUN_RE.search(stripped)
+    ):
+        sets_dir_match = _SETS_DIR_FLAG_RE.search(stripped)
+        targets_non_canonical = False
+        if sets_dir_match:
+            sets_dir = sets_dir_match.group(1).strip("\"'").replace("\\", "/").rstrip("/")
+            if not (sets_dir.endswith("blender/sets") or "blender/sets/" in sets_dir):
+                targets_non_canonical = True
+        if not targets_non_canonical:
+            return {
+                "decision": "force_ask",
+                "reason": (
+                    "Overlord finalize.py --re-finalize may modify canonical blender/sets/ unless --dry-run or a non-canonical --sets-dir is passed."
+                ),
+            }
 
     if (
         _BLEND_FLAGS_RE.search(stripped)

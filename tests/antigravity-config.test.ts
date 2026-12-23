@@ -39,7 +39,7 @@ describe("Antigravity workspace configuration", () => {
     const geminiPath = path.join(REPO_ROOT, "GEMINI.md");
     const content = fs.readFileSync(geminiPath, "utf-8");
     const byteLength = Buffer.byteLength(content, "utf-8");
-    expect(byteLength).toBeLessThan(20_000);
+    expect(byteLength).toBeLessThan(15_000);
     expect(content).not.toMatch(/@[^\s]+\([^)]+\)/);
     expect(content).not.toMatch(/@\.agents\/rules\//);
   });
@@ -145,6 +145,13 @@ describe("Antigravity workspace configuration", () => {
       "git reset --hard HEAD~1",
       "git push origin main --force",
       "rm -rf ./output",
+      'python3 -m scripts.feature_writer.cli run /tmp/proj --premise "test"',
+      "python3 scripts/feature_writer/cli.py pitch /tmp/slate --preset cine-mas",
+      "python3 scripts/feature_writer/cli.py revise /tmp/proj --provider ollama-cloud",
+      "python3 blender/sets/generator/batch_runner.py --all",
+      "python3 blender/sets/generator/batch_runner.py --sets bar_lounge",
+      "python3 blender/sets/generator/main.py --set-spec specs/bar.json",
+      "python3 blender/sets/generator/finalize.py --re-finalize bar_lounge",
     ])("requires confirmation (force_ask) for risky command: %s", (cmd) => {
       const res = runGuard(cmd);
       expect(res.decision).toBe("force_ask");
@@ -161,6 +168,16 @@ describe("Antigravity workspace configuration", () => {
       "npx tsx src/cli.ts director status --movie-id m1 --json",
       "npm test",
       "npx vitest run tests/director-workflow.test.ts",
+      "python3 -m scripts.feature_writer.cli run /tmp/proj --mock",
+      "python3 scripts/feature_writer/cli.py revise /tmp/proj --dry-run",
+      "python3 scripts/feature_writer/cli.py draft /tmp/proj --provider ollama",
+      "python3 scripts/feature_writer/cli.py status /tmp/proj",
+      "python3 -m pytest scripts/feature_writer/tests/",
+      "python3 blender/sets/generator/batch_runner.py --all --dry-run",
+      "python3 blender/sets/generator/batch_runner.py --tier golden --eval-dir /tmp/eval --provider ollama",
+      "python3 blender/sets/generator/main.py --set-spec specs/bar.json --output-dir /tmp/out",
+      "python3 blender/sets/generator/finalize.py --re-finalize bar_lounge --dry-run",
+      "python3 blender/sets/generator/finalize.py --re-finalize bar_lounge --sets-dir /tmp/test_sets",
     ])("returns allow when sandboxed and ask when BypassSandbox=true for safe/scoped command: %s", (cmd) => {
       expect(runGuard(cmd)).toEqual({ decision: "allow" });
       expect(runGuard(cmd, false)).toEqual({ decision: "allow" });
