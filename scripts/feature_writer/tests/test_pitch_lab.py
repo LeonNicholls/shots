@@ -11,6 +11,7 @@ import time
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 from scripts.feature_writer.cli import main as cli_main
 from scripts.feature_writer.engine.architect import ShowrunnerArchitect
@@ -980,6 +981,374 @@ class TestPitchLab(unittest.TestCase):
             md_text = Path(paths["slate_md"]).read_text(encoding="utf-8")
             self.assertIn("Set Readiness & Build Estimate", md_text)
             self.assertTrue(any(tag in md_text for tag in ("[modern]", "[early]", "[legacy->Overlord]", "[NEW]")))
+
+    def test_truncated_prose_pitch_dropped_before_convert_and_flagged_in_triage(self) -> None:
+        stub_prose = (
+            "**EXACT CHANGE**\n\n"
+            "Contained Hostage Negotiation + Pitch-Black Deadpan Murder Comedy = Four petty rivals trapped inside a 24"
+        )
+
+        def _prose_handler(_model: str, pkt: Any) -> dict[str, Any]:
+            sid = pkt.metadata.get("seed_id")
+            if sid == "SEED_01":
+                return {"text": stub_prose, "finish_reason": "STOP", "input_tokens": 20, "output_tokens": 29}
+            if sid == "SEED_02":
+                full = MockProvider().generate(_model, pkt)["text"]
+                return {"text": full, "finish_reason": "MAX_TOKENS", "input_tokens": 20, "output_tokens": 400}
+            return MockProvider().generate(_model, pkt)
+
+        fast_mock = MockProvider()
+        lab = SeriesPitchLab(
+            ModelRouter(provider=MockProvider(handlers={"pitch_prose": _prose_handler})),
+            ModelRouter(provider=fast_mock),
+            catalog_path=CATALOG_PATH,
+        )
+        slate = lab.generate_slate(count=3, oversample=1.0, seed=13)
+        self.assertEqual(slate["passed_count"], 1)
+        self.assertEqual(slate["dropped_count"], 2)
+        for drop in slate["dropped"]:
+            self.assertIn("TRUNCATED_PROSE_PITCH", drop["triage"]["deterministic_failures"])
+        convert_calls = [c for c in fast_mock.calls if c["purpose"] == "pitch_convert"]
+        self.assertEqual(len(convert_calls), 1)
+
+        # Standalone deterministic triage flags truncated non-empty prose_pitch, allows empty prose_pitch
+        catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+        base_card = {
+            "concept_id": "t1",
+            "title": "Exact Change",
+            "equation_hook": "Hostage + Deadpan Comedy = Petty rivals bluff cops while auditing the till.",
+            "logline": "Four rivals trap themselves in a convenience store.",
+            "why_not_generic": "Turns a hostage siege into petty register bookkeeping.",
+            "standing_sets": ["convenience_store", "parking_garage"],
+            "on_camera_cast": ["Soren Prescott - cashier", "Martin Valdez - treasurer"],
+            "episode_1_hook": "Soren locks the shutter.",
+            "season_finale_payoff": "Till balances to the penny.",
+        }
+        self.assertEqual(
+            run_deterministic_triage(SeriesConceptCard.from_dict({**base_card, "prose_pitch": ""}), catalog=catalog),
+            [],
+        )
+        self.assertIn(
+            "TRUNCATED_PROSE_PITCH",
+            run_deterministic_triage(
+                SeriesConceptCard.from_dict({**base_card, "prose_pitch": stub_prose}),
+                catalog=catalog,
+            ),
+        )
+
+    def test_pitch_json_passes_cap_thinking_budget_and_diversity_tokens(self) -> None:
+        fast_mock = MockProvider()
+        critic_mock = MockProvider()
+        lab = SeriesPitchLab(
+            ModelRouter(provider=MockProvider()),
+            ModelRouter(provider=fast_mock),
+            critic_router=ModelRouter(provider=critic_mock),
+            catalog_path=CATALOG_PATH,
+        )
+        slate = lab.generate_slate(count=2, oversample=1.0, seed=5)
+        self.assertEqual(slate["passed_count"], 2)
+
+        convert_calls = [c for c in fast_mock.calls if c["purpose"] == "pitch_convert"]
+        triage_calls = [c for c in critic_mock.calls if c["purpose"] == "pitch_triage"]
+        div_calls = [c for c in critic_mock.calls if c["purpose"] == "pitch_diversity"]
+        self.assertEqual(len(convert_calls), 2)
+        self.assertEqual(len(triage_calls), 2)
+        self.assertEqual(len(div_calls), 1)
+        self.assertTrue(all(c["thinking_budget"] == 1024 for c in convert_calls))
+        self.assertTrue(all(c["thinking_budget"] == 1024 for c in triage_calls))
+        self.assertEqual(div_calls[0]["thinking_budget"], 1024)
+
+        # Also check max_output_tokens directly via spy on critic_router.call
+        seen_div_packets: list[Any] = []
+        critic_router = ModelRouter(provider=MockProvider())
+        orig_call = critic_router.call
+
+        def _spy_call(pkt: Any) -> Any:
+            if pkt.purpose == "pitch_diversity":
+                seen_div_packets.append(pkt)
+            return orig_call(pkt)
+
+        critic_router.call = _spy_call  # type: ignore[method-assign]
+        lab2 = SeriesPitchLab(
+            ModelRouter(provider=MockProvider()),
+            ModelRouter(provider=MockProvider()),
+            critic_router=critic_router,
+            catalog_path=CATALOG_PATH,
+        )
+        lab2.generate_slate(count=2, oversample=1.0, seed=5)
+        self.assertEqual(len(seen_div_packets), 1)
+        self.assertEqual(seen_div_packets[0].max_output_tokens, 4096)
+        self.assertEqual(seen_div_packets[0].thinking_budget, 1024)
+
+    def test_mmr_penalizes_duplicate_standing_sets_under_equal_embeddings(self) -> None:
+        class EqualEmbedMock(MockProvider):
+            def embed(self, texts: list[str]) -> list[list[float]]:
+                import math
+
+                base = math.sqrt(0.8)
+                orth = math.sqrt(0.2)
+                out = []
+                for idx in range(len(texts)):
+                    vec = [base] + [0.0] * len(texts)
+                    vec[1 + idx] = orth
+                    out.append(vec)
+                return out
+
+        conv_n = {"n": 0}
+
+        def _conv(_m: str, pkt: Any) -> dict[str, Any]:
+            conv_n["n"] += 1
+            resp = MockProvider().generate(_m, pkt)
+            raw = json.loads(resp["text"])
+            # Give each candidate a distinct dramatic_mode so only standing_sets breaks the tie
+            modes = {1: "epistemic_mystery", 2: "moral_dilemma", 3: "pressure_escalation"}
+            raw["dramatic_mode"] = modes[conv_n["n"]]
+            if conv_n["n"] in (1, 2):
+                raw["standing_sets"] = ["executive_office", "korean_bbq_booth", "hotel_room"]
+            else:
+                raw["standing_sets"] = ["diner", "antique_pawn_shop", "apartment_loft"]
+            raw["title"] = f"Set Candidate {conv_n['n']}"
+            return {"text": json.dumps(raw), "input_tokens": 30, "output_tokens": 30}
+
+        lab = SeriesPitchLab(
+            ModelRouter(provider=MockProvider()),
+            ModelRouter(provider=MockProvider(handlers={"pitch_convert": _conv})),
+            embed_router=ModelRouter(provider=EqualEmbedMock()),
+            catalog_path=CATALOG_PATH,
+        )
+        slate = lab.generate_slate(count=2, oversample=1.5, seed=29)
+        self.assertEqual([c["concept_id"] for c in slate["concepts"]], ["01_set_candidate_1", "03_set_candidate_3"])
+
+    def test_triage_format_definition_equation_hook_and_pass2_recovery(self) -> None:
+        from scripts.feature_writer.engine.pitch_lab import _clean_equation_hook
+
+        catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+
+        # 1) _clean_equation_hook replaces literal template LHS while leaving real LHS intact
+        self.assertEqual(
+            _clean_equation_hook(
+                "Familiar Frame + Unexpected Lens = Four neighbors sabotage each other.",
+                engine_label="Missing-Person Conspiracy",
+                lens_label="Deadpan Murder Comedy",
+            ),
+            "Missing-Person Conspiracy + Deadpan Murder Comedy = Four neighbors sabotage each other.",
+        )
+        self.assertEqual(
+            _clean_equation_hook(
+                "Hostage Siege + Farce = Four clerks audit a till.",
+                engine_label="Ignored Engine",
+                lens_label="Ignored Lens",
+            ),
+            "Hostage Siege + Farce = Four clerks audit a till.",
+        )
+        self.assertEqual(
+            _clean_equation_hook("[Real Frame] + [Real Lens] = [Real Hook]"),
+            "Real Frame + Real Lens = Real Hook",
+        )
+
+        # 2) _normalize_standing_sets drops pure-numeric junk like "1" while keeping alphanumeric IDs like "s1"
+        cleaned, bespoke = _normalize_standing_sets(
+            ["house_kitchen", "house_bathroom", "1", "house_hallway_foyer"],
+            None,
+            catalog,
+        )
+        self.assertEqual(cleaned, ["house_kitchen", "house_bathroom", "house_hallway_foyer"])
+        self.assertIsNone(bespoke)
+        kept_alpha, _ = _normalize_standing_sets(["s1", "s2", "s3"], None, None)
+        self.assertEqual(kept_alpha, ["s1", "s2", "s3"])
+
+        # 3) Pass 3 triage prompt explicitly defines closed 6-ep x 5-ch = 30-ch format,
+        #    and Pass 2 recovers on_camera_cast from dicts, alternate "cast" keys, or prose names.
+        convert_n = {"n": 0}
+
+        def _conv_variants(_m: str, pkt: Any) -> dict[str, Any]:
+            convert_n["n"] += 1
+            resp = MockProvider().generate(_m, pkt)
+            raw = json.loads(resp["text"])
+            raw["equation_hook"] = "Familiar Frame + Unexpected Lens = Concrete test hook."
+            raw["standing_sets"] = list(pkt.metadata["suggested_catalog_sets"][:2]) + ["1"]
+            if convert_n["n"] == 1:
+                raw["on_camera_cast"] = [
+                    {"name": "JANE DOE", "role": "clerk"},
+                    {"name": "JOHN ROE", "role": "judge"},
+                ]
+            elif convert_n["n"] == 2:
+                raw.pop("on_camera_cast", None)
+                raw["cast"] = ["ALICE SMITH - lawyer", "BOB JONES - witness"]
+            else:
+                raw["on_camera_cast"] = []
+            return {"text": json.dumps(raw), "input_tokens": 30, "output_tokens": 30}
+
+        critic_mock = MockProvider()
+        lab = SeriesPitchLab(
+            ModelRouter(provider=MockProvider()),
+            ModelRouter(provider=MockProvider(handlers={"pitch_convert": _conv_variants})),
+            critic_router=ModelRouter(provider=critic_mock),
+            catalog_path=CATALOG_PATH,
+        )
+        slate = lab.generate_slate(count=3, oversample=1.0, seed=5)
+        self.assertEqual(slate["passed_count"], 3)
+
+        by_idx = {c["concept_id"][:2]: c for c in slate["concepts"]}
+        self.assertEqual(by_idx["01"]["on_camera_cast"], ["JANE DOE - clerk", "JOHN ROE - judge"])
+        self.assertEqual(by_idx["02"]["on_camera_cast"], ["ALICE SMITH - lawyer", "BOB JONES - witness"])
+        self.assertGreaterEqual(len(by_idx["03"]["on_camera_cast"]), 2)
+        for c in slate["concepts"]:
+            self.assertNotIn("1", c["standing_sets"])
+            self.assertIsNone(c["bespoke_hero_set"])
+            self.assertNotIn("Familiar Frame + Unexpected Lens", c["equation_hook"])
+
+        triage_calls = [c for c in critic_mock.calls if c["purpose"] == "pitch_triage"]
+        self.assertEqual(len(triage_calls), 3)
+        sys_prompt = triage_calls[0]["stable_prefix"]
+        self.assertIn("FORMAT DEFINITION:", sys_prompt)
+        self.assertIn("CLOSED 6-EPISODE LIMITED SERIES", sys_prompt)
+        self.assertIn("6 episodes x 5 two-minute chapters = 30 chapters total", sys_prompt)
+        self.assertIn("NEVER fail a pitch for ending at Episode 6", sys_prompt)
+
+        # Deterministic triage still rejects genuinely empty on_camera_cast
+        empty_cast_card = SeriesConceptCard.from_dict(
+            {**slate["concepts"][0], "on_camera_cast": []}
+        )
+        self.assertIn("MISSING_ON_CAMERA_CAST", run_deterministic_triage(empty_cast_card, catalog=catalog))
+
+    def test_explicit_critic_bypasses_pure_decision_and_catalog_porch_rule(self) -> None:
+        class NativeDecisionMockProvider(MockProvider):
+            def supports_native_decision_model(self, model: str) -> bool:
+                return True
+
+            def decide(
+                self,
+                model: str,
+                state: str | dict[str, Any],
+                questions: dict[str, Any],
+                *,
+                images: list[str] | None = None,
+            ) -> dict[str, Any]:
+                res = super().decide(model, state, questions, images=images)
+                for ans in res["answers"].values():
+                    if ans.get("type") == "noul":
+                        ans["noul"] = 0.9
+                return res
+
+        # Case A: critic_router omitted -> pure native decision gate with catalog porch wording
+        fast_a = NativeDecisionMockProvider()
+        fast_router_a = ModelRouter(provider=fast_a)
+        lab_a = SeriesPitchLab(
+            ModelRouter(provider=MockProvider()),
+            fast_router_a,
+            catalog_path=CATALOG_PATH,
+        )
+        self.assertFalse(lab_a._explicit_critic)
+        slate_a = lab_a.generate_slate(count=2, oversample=1.0, seed=5)
+        self.assertEqual(slate_a["passed_count"], 2)
+        decide_a = [c for c in fast_a.calls if c["purpose"] == "decide"]
+        triage_a = [c for c in fast_a.calls if c["purpose"] == "pitch_triage"]
+        self.assertEqual(len(decide_a), 2)
+        self.assertEqual(len(triage_a), 0)
+        self.assertIn(
+            "pre-built catalog porch/semi-exterior sets",
+            decide_a[0]["questions"]["bottle_pipeline_fit"]["instructions"],
+        )
+
+        # Case B: critic_router explicitly set to same router as fast_router -> full 6-check LLM critic, 0 decide calls
+        fast_b = NativeDecisionMockProvider()
+        fast_router_b = ModelRouter(provider=fast_b)
+        lab_b = SeriesPitchLab(
+            ModelRouter(provider=MockProvider()),
+            fast_router_b,
+            critic_router=fast_router_b,
+            catalog_path=CATALOG_PATH,
+        )
+        self.assertTrue(lab_b._explicit_critic)
+        slate_b = lab_b.generate_slate(count=2, oversample=1.0, seed=5)
+        self.assertEqual(slate_b["passed_count"], 2)
+        decide_b = [c for c in fast_b.calls if c["purpose"] == "decide"]
+        triage_b = [c for c in fast_b.calls if c["purpose"] == "pitch_triage"]
+        self.assertEqual(len(decide_b), 0)
+        self.assertEqual(len(triage_b), 2)
+        self.assertIn("EXISTING CATALOG SET IDS", triage_b[0]["stable_prefix"])
+        self.assertIn("front_porch_driveway", triage_b[0]["stable_prefix"])
+        self.assertIn("NEVER fail a pitch for using a catalog standing set as an 'exterior'", triage_b[0]["stable_prefix"])
+
+        # Case C: critic_router explicitly set to separate router -> fast pre-gate + full 6-check critic on other_r
+        fast_c = NativeDecisionMockProvider()
+        other_c = MockProvider()
+        lab_c = SeriesPitchLab(
+            ModelRouter(provider=MockProvider()),
+            ModelRouter(provider=fast_c),
+            critic_router=ModelRouter(provider=other_c),
+            catalog_path=CATALOG_PATH,
+        )
+        self.assertTrue(lab_c._explicit_critic)
+        slate_c = lab_c.generate_slate(count=2, oversample=1.0, seed=5)
+        self.assertEqual(slate_c["passed_count"], 2)
+        decide_c = [c for c in fast_c.calls if c["purpose"] == "decide"]
+        triage_c = [c for c in other_c.calls if c["purpose"] == "pitch_triage"]
+        self.assertEqual(len(decide_c), 2)
+        self.assertEqual(list(decide_c[0]["questions"].keys()), ["bottle_pipeline_fit"])
+        self.assertIn(
+            "pre-built catalog porch/semi-exterior sets",
+            decide_c[0]["questions"]["bottle_pipeline_fit"]["instructions"],
+        )
+        self.assertEqual(len(triage_c), 2)
+        self.assertIn("front_porch_driveway", triage_c[0]["stable_prefix"])
+
+        # Case D: CLI --critic-model flag preserves explicitness while reusing router_cache entry
+        captured: list[tuple[SeriesPitchLab, Any, Any]] = []
+
+        def _capture_lab(*args: Any, **kwargs: Any) -> SeriesPitchLab:
+            inst = SeriesPitchLab(*args, **kwargs)
+            captured.append((inst, args[1], kwargs.get("critic_router")))
+            return inst
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch("scripts.feature_writer.cli.SeriesPitchLab", side_effect=_capture_lab):
+                rc_explicit, _ = _run_cli(
+                    [
+                        "pitch",
+                        str(Path(tmp) / "explicit"),
+                        "--count",
+                        "1",
+                        "--oversample",
+                        "1",
+                        "--seed",
+                        "5",
+                        "--fast-model",
+                        "ollama:qwen4:35b-a3b-q4_K_M",
+                        "--critic-model",
+                        "ollama:qwen4:35b-a3b-q4_K_M",
+                        "--mock",
+                        "--catalog",
+                        str(CATALOG_PATH),
+                    ]
+                )
+                rc_omitted, _ = _run_cli(
+                    [
+                        "pitch",
+                        str(Path(tmp) / "omitted"),
+                        "--count",
+                        "1",
+                        "--oversample",
+                        "1",
+                        "--seed",
+                        "5",
+                        "--fast-model",
+                        "ollama:qwen4:35b-a3b-q4_K_M",
+                        "--mock",
+                        "--catalog",
+                        str(CATALOG_PATH),
+                    ]
+                )
+        self.assertEqual(rc_explicit, 0)
+        self.assertEqual(rc_omitted, 0)
+        lab_exp, fast_arg_exp, critic_arg_exp = captured[0]
+        lab_omi, _fast_arg_omi, critic_arg_omi = captured[1]
+        self.assertIsNotNone(critic_arg_exp)
+        self.assertIs(critic_arg_exp, fast_arg_exp)
+        self.assertTrue(lab_exp._explicit_critic)
+        self.assertIsNone(critic_arg_omi)
+        self.assertFalse(lab_omi._explicit_critic)
 
 
 if __name__ == "__main__":

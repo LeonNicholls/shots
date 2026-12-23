@@ -96,15 +96,53 @@ def _coerce_str_list(raw: Any, limit: int | None = None) -> list[str]:
     return items
 
 
-def _clean_equation_hook(raw: str) -> str:
-    """Strip literal template brackets like '[Frame] + [Lens] = [Hook]' while preserving text."""
+def _coerce_cast_list(
+    raw: Any,
+    *,
+    fallback_names: list[str] | None = None,
+    prose: str = "",
+) -> list[str]:
+    """Coerce on_camera_cast entries (strings or {name, role} dicts), recovering assigned prose names if omitted."""
+    items: list[str] = []
+    if isinstance(raw, (list, tuple)):
+        for entry in raw:
+            if isinstance(entry, dict):
+                name = str(entry.get("name") or entry.get("character") or "").strip()
+                role = str(entry.get("role") or entry.get("description") or "").strip()
+                if name and role:
+                    items.append(f"{name} - {role}")
+                elif name:
+                    items.append(name)
+            else:
+                text = str(entry).strip()
+                if text:
+                    items.append(text)
+    else:
+        items = _coerce_str_list(raw)
+
+    if not items and fallback_names and prose:
+        for fn in fallback_names:
+            clean_fn = str(fn or "").strip()
+            if clean_fn and re.search(rf"\b{re.escape(clean_fn)}\b", prose, re.IGNORECASE):
+                items.append(clean_fn)
+                if len(items) >= 4:
+                    break
+    return items
+
+
+def _clean_equation_hook(raw: str, *, engine_label: str = "", lens_label: str = "") -> str:
+    """Strip literal template brackets like '[Frame] + [Lens] = [Hook]' and replace literal placeholder LHS."""
     parts = [p.strip().strip("[]").strip() for p in re.split(r"\s*([+=])\s*", raw or "") if p]
     if not parts:
         return ""
     rebuilt = " ".join(parts)
     rebuilt = re.sub(r"\s+\+\s+", " + ", rebuilt)
-    rebuilt = re.sub(r"\s+=\s+", " = ", rebuilt)
-    return rebuilt.strip()
+    rebuilt = re.sub(r"\s+=\s+", " = ", rebuilt).strip()
+    if engine_label and lens_label and "=" in rebuilt:
+        lhs, rhs = rebuilt.split("=", 1)
+        if re.match(r"^familiar\s+frame\s*\+\s*unexpected\s+lens$", lhs.strip(), re.IGNORECASE):
+            rebuilt = f"{engine_label.strip()} + {lens_label.strip()} = {rhs.strip()}"
+    return rebuilt
 
 
 def _truncate_desc(raw: str, max_chars: int = 160) -> str:
@@ -162,7 +200,7 @@ def _normalize_standing_sets(
             is_new = True
             text = text[4:].strip()
         sid = _slugify(text, fallback="")
-        if not sid:
+        if not sid or (sid not in cat_keys and not re.search(r"[a-z]", sid)):
             continue
         sid, matched_cat = _canonicalize_set_id(sid)
         if matched_cat:
@@ -259,6 +297,18 @@ def _is_local_gpu_router(router: ModelRouter, tier: str = ModelTier.FRONTIER.val
     prov = str(getattr(router, "configured_provider", None) or getattr(router.provider, "name", "")).strip().lower()
     model = str(getattr(router, "configured_model", None) or router.tier_models.get(tier, "")).strip()
     return prov == "ollama" and not is_ollama_cloud_model(model)
+
+
+def _is_truncated_prose_pitch(prose: str) -> bool:
+    """Return True when a Pass 1 prose pitch is empty or cut off mid-thought."""
+    text = (prose or "").strip()
+    if not text:
+        return True
+    if len(text.split()) < 35:
+        return True
+    if len(text) < 220 and text[-1] not in '.!?"”’)':
+        return True
+    return False
 
 
 def _find_banned_names(text: str, banned_names: list[str]) -> list[str]:
@@ -820,6 +870,8 @@ def run_deterministic_triage(
     )
     if _SPRAWL_BLOAT_RE.search(blob):
         failures.append("SPRAWL_OR_ACTION_BLOAT")
+    if card.prose_pitch.strip() and _is_truncated_prose_pitch(card.prose_pitch):
+        failures.append("TRUNCATED_PROSE_PITCH")
     return failures
 
 
@@ -857,6 +909,7 @@ class SeriesPitchLab:
             self.plan_routers = [plan_router]
         self.plan_router = self.plan_routers[0]
         self.fast_router = fast_router or self.plan_router
+        self._explicit_critic: bool = critic_router is not None
         self.critic_router = critic_router or self.fast_router
         self.punchup_router = punchup_router
         self.embed_router = embed_router or self.plan_router
@@ -1013,6 +1066,7 @@ class SeriesPitchLab:
             resolved_seed,
         )
         prose_texts: list[str] = [""] * len(prose_packets)
+        prose_finish_reasons: list[str] = [""] * len(prose_packets)
         pitch_models: list[str] = [""] * len(prose_packets)
         remote_groups = [(r, idxs) for r, idxs in router_groups.values() if not _is_local_gpu_router(r)]
         local_groups = [(r, idxs) for r, idxs in router_groups.values() if _is_local_gpu_router(r)]
@@ -1020,7 +1074,7 @@ class SeriesPitchLab:
         def _run_pass1_group(router: ModelRouter, idx_list: list[int]) -> tuple[list[int], str, list[Any]]:
             label = _router_label(router, ModelTier.FRONTIER.value)
             sub_packets = [prose_packets[i] for i in idx_list]
-            sub_resps = router.call_batch(sub_packets)
+            sub_resps = router.call_batch(sub_packets, max_sync_workers=4)
             return idx_list, label, sub_resps
 
         if len(remote_groups) > 1:
@@ -1030,29 +1084,45 @@ class SeriesPitchLab:
                     idx_list, label, sub_resps = fut.result()
                     for orig_i, resp in zip(idx_list, sub_resps):
                         prose_texts[orig_i] = resp.text.strip()
+                        prose_finish_reasons[orig_i] = str(getattr(resp, "finish_reason", "") or "")
                         pitch_models[orig_i] = f"{resp.provider}:{resp.model}" if resp.model else label
         elif len(remote_groups) == 1:
             idx_list, label, sub_resps = _run_pass1_group(*remote_groups[0])
             for orig_i, resp in zip(idx_list, sub_resps):
                 prose_texts[orig_i] = resp.text.strip()
+                prose_finish_reasons[orig_i] = str(getattr(resp, "finish_reason", "") or "")
                 pitch_models[orig_i] = f"{resp.provider}:{resp.model}" if resp.model else label
 
         for router, idx_list in local_groups:
             _, label, sub_resps = _run_pass1_group(router, idx_list)
             for orig_i, resp in zip(idx_list, sub_resps):
                 prose_texts[orig_i] = resp.text.strip()
+                prose_finish_reasons[orig_i] = str(getattr(resp, "finish_reason", "") or "")
                 pitch_models[orig_i] = f"{resp.provider}:{resp.model}" if resp.model else label
 
         dropped_records: list[dict[str, Any]] = []
         convert_items: list[tuple[int, ConceptSeed, str, str]] = []
-        for orig_idx, (s, prose, p_model) in enumerate(zip(seeds, prose_texts, pitch_models), start=1):
-            if not prose.strip():
+        for orig_idx, (s, prose, p_finish, p_model) in enumerate(
+            zip(seeds, prose_texts, prose_finish_reasons, pitch_models), start=1
+        ):
+            is_empty = not prose.strip()
+            is_truncated = (not is_empty) and (
+                p_finish.strip().lower() in {"max_tokens", "length"} or _is_truncated_prose_pitch(prose)
+            )
+            if is_empty or is_truncated:
+                fail_code = "EMPTY_PROSE_PITCH" if is_empty else "TRUNCATED_PROSE_PITCH"
+                note_msg = (
+                    f"Pass 1 model '{p_model}' returned empty prose pitch."
+                    if is_empty
+                    else f"Pass 1 model '{p_model}' returned truncated prose pitch (finish={p_finish or 'unknown'}, chars={len(prose)})."
+                )
                 logger.warning(
-                    "[PitchLab] Dropping %s (%s): Pass 1 returned empty prose_pitch.",
+                    "[PitchLab] Dropping %s (%s): %s",
                     s.seed_id,
                     p_model or "unknown",
+                    note_msg,
                 )
-                empty_card = SeriesConceptCard(
+                bad_card = SeriesConceptCard(
                     concept_id=_slugify(f"{orig_idx:02d}_{s.engine_id}_{s.lens_id}", fallback=f"concept_{orig_idx:02d}"),
                     title="",
                     equation_hook="",
@@ -1066,7 +1136,7 @@ class SeriesPitchLab:
                     tone_register=s.tone_register,
                     dramatic_mode=s.dramatic_mode,
                     standing_sets=list(s.suggested_catalog_sets[:3]),
-                    prose_pitch="",
+                    prose_pitch=prose,
                     pitch_model=p_model,
                     set_readiness_breakdown=summarize_sets_readiness(
                         list(s.suggested_catalog_sets[:3]),
@@ -1075,12 +1145,12 @@ class SeriesPitchLab:
                 )
                 dropped_records.append(
                     {
-                        "concept": empty_card.to_dict(),
+                        "concept": bad_card.to_dict(),
                         "triage": PitchTriageResult(
                             passed=False,
-                            deterministic_failures=["EMPTY_PROSE_PITCH"],
+                            deterministic_failures=[fail_code],
                             llm_checks={},
-                            notes=f"Pass 1 model '{p_model}' returned empty prose pitch.",
+                            notes=note_msg,
                         ).to_dict(),
                     }
                 )
@@ -1113,9 +1183,9 @@ class SeriesPitchLab:
                     "- `on_camera_cast`: list of <=4 concise character labels ('FULL NAME - role'), preserving the assigned names.\n"
                     "- `voice_only_cast`: list of 1-3 off-screen remote roles ('ROLE - phone/intercom/PA').\n"
                     f"- NEVER use banned cliché names ({banned_names}) anywhere in cast or off-screen mentions.\n"
-                    "- `equation_hook`: explicit 'Familiar Frame + Unexpected Lens = <Concrete Series Hook>' line where the "
-                    "right-hand side after '=' states the actual concrete hook (NEVER the literal placeholder 'white-space hook'; "
-                    "no square brackets).\n"
+                    "- `equation_hook`: explicit '<Concrete Familiar Frame> + <Concrete Unexpected Lens> = <Concrete Series Hook>' "
+                    "line replacing ALL THREE parts with the pitch's actual frame, lens, and hook (NEVER write the literal "
+                    "words 'Familiar Frame', 'Unexpected Lens', or 'white-space hook'; no square brackets).\n"
                     "- `escalation_ladder`: `{ep1_detonation, ep3_power_flip, ep6_cost}` concrete shifts (no repeated clues).\n"
                     "Return JSON with reasoning first: {why_not_generic, equation_hook, title, dramatic_mode, logline, "
                     "standing_sets, bespoke_hero_set, on_camera_cast, voice_only_cast, signature_props, episode_1_hook, "
@@ -1130,6 +1200,7 @@ class SeriesPitchLab:
                 response_json=True,
                 temperature=0.2,
                 max_output_tokens=2048,
+                thinking_budget=1024,
                 metadata={**s.to_dict(), "prose_pitch": prose},
             )
             for _orig_idx, s, prose, _p_model in convert_items
@@ -1137,7 +1208,7 @@ class SeriesPitchLab:
         convert_resps = []
         if convert_packets:
             logger.info("[PitchLab] Converting %d prose pitches into SeriesConceptCards...", len(convert_packets))
-            convert_resps = self.fast_router.call_batch(convert_packets)
+            convert_resps = self.fast_router.call_batch(convert_packets, max_sync_workers=4)
 
         cards: list[SeriesConceptCard] = []
         for (orig_idx, s, prose, p_model), resp in zip(convert_items, convert_resps):
@@ -1161,7 +1232,11 @@ class SeriesPitchLab:
                 SeriesConceptCard(
                     concept_id=cid,
                     title=title,
-                    equation_hook=_clean_equation_hook(raw_eq),
+                    equation_hook=_clean_equation_hook(
+                        raw_eq,
+                        engine_label=s.engine_label,
+                        lens_label=s.lens_label,
+                    ),
                     logline=str(raw.get("logline") or "").strip(),
                     why_not_generic=str(raw.get("why_not_generic") or "").strip(),
                     engine_id=s.engine_id,
@@ -1173,7 +1248,11 @@ class SeriesPitchLab:
                     dramatic_mode=_normalize_dramatic_mode(raw.get("dramatic_mode"), fallback=s.dramatic_mode),
                     standing_sets=norm_sets,
                     bespoke_hero_set=norm_bespoke,
-                    on_camera_cast=_coerce_str_list(raw.get("on_camera_cast")),
+                    on_camera_cast=_coerce_cast_list(
+                        raw.get("on_camera_cast") or raw.get("cast") or raw.get("characters"),
+                        fallback_names=s.suggested_character_names,
+                        prose=prose,
+                    ),
                     voice_only_cast=_coerce_str_list(raw.get("voice_only_cast")),
                     signature_props=_coerce_str_list(raw.get("signature_props")) or list(s.suggested_props[:3]),
                     episode_1_hook=str(raw.get("episode_1_hook") or "").strip(),
@@ -1206,7 +1285,8 @@ class SeriesPitchLab:
         det_ok_indices = [i for i, errs in enumerate(det_failures_list) if not errs]
         if det_ok_indices:
             use_pure_decision = (
-                self.critic_router is self.fast_router
+                not self._explicit_critic
+                and self.critic_router is self.fast_router
                 and self.fast_router.supports_native_decision(ModelTier.DECISION.value)
             )
             if use_pure_decision:
@@ -1240,8 +1320,8 @@ class SeriesPitchLab:
                             },
                             "bottle_pipeline_fit": {
                                 "type": "noul",
-                                "instructions": "Does it stay cleanly staged inside <=4 interior sets and <=4 on-camera characters?",
-                                "criteria": {"true": "Contained interior bottle", "false": "Requires exteriors/crowds/stunts"},
+                                "instructions": "Does it stay cleanly staged inside <=4 standing sets (including pre-built catalog porch/semi-exterior sets) and <=4 on-camera characters?",
+                                "criteria": {"true": "Contained standing-set bottle", "false": "Requires unbuilt open-world exteriors/crowds/stunts"},
                             },
                         },
                         purpose="pitch_triage",
@@ -1256,7 +1336,10 @@ class SeriesPitchLab:
             else:
                 critic_indices = list(det_ok_indices)
                 # Optional $0 local nimble pre-gate when a separate critic_router is configured
-                if self.fast_router.supports_native_decision(ModelTier.DECISION.value):
+                if (
+                    self.critic_router is not self.fast_router
+                    and self.fast_router.supports_native_decision(ModelTier.DECISION.value)
+                ):
                     pre_ok: list[int] = []
                     for idx in critic_indices:
                         c = cards[idx]
@@ -1270,8 +1353,8 @@ class SeriesPitchLab:
                             questions={
                                 "bottle_pipeline_fit": {
                                     "type": "noul",
-                                    "instructions": "Does this concept fit cleanly inside <=4 interior sets and <=4 on-camera characters?",
-                                    "criteria": {"true": "Contained interior bottle", "false": "Requires exteriors/crowds/stunts"},
+                                    "instructions": "Does this concept fit cleanly inside <=4 standing sets (including pre-built catalog porch/semi-exterior sets) and <=4 on-camera characters?",
+                                    "criteria": {"true": "Contained standing-set bottle", "false": "Requires unbuilt open-world exteriors/crowds/stunts"},
                                 }
                             },
                             purpose="pitch_triage_pregate",
@@ -1295,14 +1378,25 @@ class SeriesPitchLab:
                                 stable_prefix=(
                                     "SYSTEM: You are a development executive auditing early 1-page bottle-series PITCH CARDS "
                                     "(not finished 30-scene bibles) to decide which premises merit Phase A development.\n"
+                                    "FORMAT DEFINITION: Every bottle series is a CLOSED 6-EPISODE LIMITED SERIES "
+                                    "(6 episodes x 5 two-minute chapters = 30 chapters total; ~60-72 min total runtime). "
+                                    "A definitive Episode 6 ending is REQUIRED—NEVER fail a pitch for ending at Episode 6 "
+                                    "or for not being an ongoing 30-episode serial.\n"
                                     "Do NOT assign 1-10 entertainment scores; enforce 6 binary pass/fail invariants.\n"
                                     "Calibrate strictly to the 1-page pitch stage:\n"
                                     "- Do NOT fail a pitch merely because its 3-beat escalation_ladder summarizes milestone shifts "
                                     "rather than detailing all 30 chapters, or because minor staging logistics (door adjacency, "
                                     "off-screen staff, transit timing) will be solved in Phase A.\n"
-                                    "- `sustainable_30_chapters`: true if the core conflict, character faultlines, and milestone "
-                                    "shifts plausibly fuel 6 escalating episodes of changing leverage/stakes; false ONLY if it is "
-                                    "a one-joke premise, resolves completely in Episode 1, or passively repeats one single clue/timestamp check.\n"
+                                    "- `sustainable_30_chapters` (= 6 episodes x 5 two-minute chapters = 30 chapters total): "
+                                    "true if the core conflict, character faultlines, and milestone shifts plausibly fuel "
+                                    "6 escalating episodes ending cleanly in Episode 6; false ONLY if it is a one-joke premise, "
+                                    "resolves completely in Episode 1, or passively repeats one single clue/timestamp check.\n"
+                                    "- `bottle_pipeline_fit`: true if the 6-episode story stays contained inside <=4 standing sets "
+                                    "(any set listed in EXISTING CATALOG SET IDS—including semi-exterior/porch catalog sets like "
+                                    "`front_porch_driveway`—is a valid pre-built standing set; NEVER fail a pitch for using a "
+                                    "catalog standing set as an 'exterior') and <=4 on-camera leads (+ optional voice-only roles) "
+                                    "without requiring unbuilt open-world exteriors, crowds, or action stunts (NEVER fail this for "
+                                    "ending at Episode 6).\n"
                                     "- `spatial_and_cast_plausibility`: true if the 2-4 rooms form a coherent world and the 4 leads "
                                     "have believable dramatic reasons to cross paths; false ONLY for glaring physical/asset "
                                     "contradictions (e.g., pitching a 3-3 commercial airliner as a luxury private jet, cramming "
@@ -1331,11 +1425,12 @@ class SeriesPitchLab:
                                 tier=ModelTier.FAST.value,
                                 response_json=True,
                                 temperature=0.0,
-                                max_output_tokens=1024,
+                                max_output_tokens=1536,
+                                thinking_budget=1024,
                                 metadata={"concept_id": c.concept_id},
                             )
                         )
-                    triage_resps = self.critic_router.call_batch(triage_packets)
+                    triage_resps = self.critic_router.call_batch(triage_packets, max_sync_workers=4)
                     for idx, resp in zip(critic_indices, triage_resps):
                         raw_t = dict(resp.raw_json or {})
                         checks = {
@@ -1425,7 +1520,8 @@ class SeriesPitchLab:
                     tier=ModelTier.FAST.value,
                     response_json=True,
                     temperature=0.0,
-                    max_output_tokens=2048,
+                    max_output_tokens=4096,
+                    thinking_budget=1024,
                     metadata={"candidate_count": len(passing_records)},
                 )
             )
@@ -1496,6 +1592,7 @@ class SeriesPitchLab:
                 best_max_sim = 0.0
                 selected_lenses = [passing_records[s][0].lens_id for s in selected_idx]
                 selected_engines = [passing_records[s][0].engine_id for s in selected_idx]
+                selected_set_groups = [frozenset(passing_records[s][0].standing_sets) for s in selected_idx]
                 selected_modes: dict[str, int] = {}
                 for s in selected_idx:
                     m = passing_records[s][0].dramatic_mode
@@ -1511,6 +1608,8 @@ class SeriesPitchLab:
                     rank_score = rank_score_by_id.get(c_cand.concept_id, 0.0)
                     lens_pen = 0.22 * selected_lenses.count(c_cand.lens_id)
                     engine_pen = 0.14 * selected_engines.count(c_cand.engine_id)
+                    cand_sets = frozenset(c_cand.standing_sets)
+                    set_pen = 0.12 * sum(1 for ss in selected_set_groups if ss and ss == cand_sets)
                     mode_count = selected_modes.get(c_cand.dramatic_mode, 0)
                     mode_pen = (
                         0.18
@@ -1520,7 +1619,7 @@ class SeriesPitchLab:
                     util = (
                         (1.0 + 0.25 * rank_score)
                         - similarity_penalty * max_sim
-                        - (lens_pen + engine_pen + mode_pen)
+                        - (lens_pen + engine_pen + mode_pen + set_pen)
                     )
                     if util > best_util:
                         best_util = util

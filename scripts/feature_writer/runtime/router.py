@@ -13,6 +13,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
@@ -58,6 +59,7 @@ class LLMResponse:
     estimated_cost_usd: float
     prefix_hash: str
     raw_json: Any = None
+    finish_reason: str = ""
 
 
 @dataclass
@@ -255,6 +257,11 @@ def is_gemini_4_model(model: str) -> bool:
     return str(model or "").strip().lower().startswith(("gemini-4", "gemini-helium"))
 
 
+def _uses_gemini_thinking_level(model: str) -> bool:
+    """Return True for Gemini 4 models controlled via thinkingLevel rather than numeric thinkingBudget."""
+    return str(model or "").strip().lower().startswith("gemini-4")
+
+
 _GEMINI4_MIN_CACHEABLE_PREFIX_TOKENS = 3500
 _GEMINI4_CACHE_REFRESH_S = 240.0
 _GEMINI_ONE_OFF_PURPOSES = frozenset(
@@ -277,12 +284,12 @@ _DEFAULT_RATES_PER_1M: dict[str, tuple[float, float, float]] = {
     "gpt-6.2-astra": (8.00, 40.00, 0.05),
     "gemini-4-argon": (4.00, 20.00, 0.05),
     "gemini-4-neon": (3.00, 15.00, 0.05),
-    "gemini-helium": (1.50, 7.50, 0.05),
+    "gemini-4-hydrogen": (1.50, 7.50, 0.05),
     "gemini-helium": (1.50, 7.50, 0.05),
     "claude-sonnet-5.5": (2.00, 10.00, 0.05),
     "gpt-6.2-sol": (2.00, 10.00, 0.05),
     "gemini-3.8-flash": (0.75, 3.75, 0.10),
-    "gemini-helium": (0.30, 2.50, 0.10),
+    "gemini-3.5-flash-lite": (0.30, 2.50, 0.10),
     "claude-haiku-5.5": (0.10, 0.50, 0.10),
     "gpt-6-luna": (0.10, 0.50, 0.10),
     "gemini-decision-2": (0.10, 0.0, 0.10),
@@ -1623,6 +1630,7 @@ class GeminiProvider(BaseProvider):
         self.max_retries = max_retries
         self.retry_base_delay_s = retry_base_delay_s
         self._no_cache_control_models: set[str] = set()
+        self._no_thinking_level_models: set[str] = set()
 
     def supports_batch_api(self, model: str) -> bool:
         return model != "gemini-decision-2"
@@ -1666,9 +1674,40 @@ class GeminiProvider(BaseProvider):
         force_no_think = bool(packet.metadata.get("force_no_think"))
         eff_thinking_budget: int | None = packet.thinking_budget
         if force_no_think:
-            min_cap = 1024 if any(t in model.lower() for t in ("neon", "argon", "pro")) else 0
+            min_cap = (
+                1024
+                if (_uses_gemini_thinking_level(model) or any(t in model.lower() for t in ("neon", "argon", "pro")))
+                else 0
+            )
             eff_thinking_budget = min(int(eff_thinking_budget), min_cap) if eff_thinking_budget is not None else min_cap
-        if eff_thinking_budget is not None and int(eff_thinking_budget) > 0:
+        thinking_level: str | None = None
+        if _uses_gemini_thinking_level(model) and model not in self._no_thinking_level_models:
+            raw_level = packet.metadata.get("thinking_level")
+            if force_no_think:
+                thinking_level = "LOW"
+            elif raw_level:
+                thinking_level = str(raw_level).strip().upper()
+                if thinking_level == "MINIMAL":
+                    thinking_level = "LOW"
+            elif eff_thinking_budget is not None:
+                budget_i = int(eff_thinking_budget)
+                if budget_i <= 1024:
+                    thinking_level = "LOW"
+                elif budget_i <= 4096:
+                    thinking_level = "MEDIUM"
+                else:
+                    thinking_level = "HIGH"
+        if thinking_level is not None:
+            level_headroom = (
+                4096
+                if thinking_level == "LOW"
+                else (12288 if thinking_level == "MEDIUM" else 16384)
+            )
+            effective_max_tokens = min(
+                65536,
+                effective_max_tokens + max(int(eff_thinking_budget or 0), level_headroom),
+            )
+        elif eff_thinking_budget is not None and int(eff_thinking_budget) > 0:
             effective_max_tokens = min(65536, effective_max_tokens + int(eff_thinking_budget))
         elif eff_thinking_budget is None and is_gemini_4_model(model):
             effective_max_tokens = min(65536, effective_max_tokens + 4096)
@@ -1678,7 +1717,9 @@ class GeminiProvider(BaseProvider):
         }
         if packet.response_json:
             gen_cfg["responseMimeType"] = "application/json"
-        if eff_thinking_budget is not None:
+        if thinking_level is not None:
+            gen_cfg["thinkingConfig"] = {"thinkingLevel": thinking_level}
+        elif eff_thinking_budget is not None:
             gen_cfg["thinkingConfig"] = {"thinkingBudget": int(eff_thinking_budget)}
 
         payload: dict[str, Any] = {
@@ -1722,33 +1763,42 @@ class GeminiProvider(BaseProvider):
             is_batch=False,
             prefix_warm=prefix_warm,
         )
-        body = json.dumps(
-            self._build_generate_payload(packet, model=model, disable_cache_writes=disable_writes)
-        ).encode("utf-8")
-        try:
-            data = _urlopen_json_with_retry(
-                lambda: urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST"),
-                timeout=180,
-                max_retries=self.max_retries,
-                base_delay_s=self.retry_base_delay_s,
+        data: dict[str, Any] | None = None
+        for _fallback_attempt in range(3):
+            payload = self._build_generate_payload(packet, model=model, disable_cache_writes=disable_writes)
+            body = json.dumps(payload).encode("utf-8")
+            sent_thinking_level = "thinkingLevel" in (
+                (payload.get("generationConfig") or {}).get("thinkingConfig") or {}
             )
-        except RuntimeError as exc:
-            err_low = str(exc).lower()
-            if disable_writes and "http 400" in err_low and ("cachecontrol" in err_low or "cache_control" in err_low):
-                self._no_cache_control_models.add(model)
-                fallback_body = json.dumps(
-                    self._build_generate_payload(packet, model=model, disable_cache_writes=False)
-                ).encode("utf-8")
+            try:
                 data = _urlopen_json_with_retry(
-                    lambda: urllib.request.Request(
-                        url, data=fallback_body, headers={"Content-Type": "application/json"}, method="POST"
+                    lambda b=body: urllib.request.Request(
+                        url, data=b, headers={"Content-Type": "application/json"}, method="POST"
                     ),
                     timeout=180,
                     max_retries=self.max_retries,
                     base_delay_s=self.retry_base_delay_s,
                 )
-            else:
+                break
+            except RuntimeError as exc:
+                err_low = str(exc).lower()
+                if (
+                    disable_writes
+                    and "http 400" in err_low
+                    and ("cachecontrol" in err_low or "cache_control" in err_low)
+                ):
+                    self._no_cache_control_models.add(model)
+                    disable_writes = False
+                    continue
+                if (
+                    sent_thinking_level
+                    and "http 400" in err_low
+                    and ("thinkinglevel" in err_low or "thinking_level" in err_low)
+                ):
+                    self._no_thinking_level_models.add(model)
+                    continue
                 raise
+        assert data is not None
         return self._parse_generate_response(data)
 
     def _extract_inlined_batch_responses(self, op: dict[str, Any]) -> list[dict[str, Any]]:
@@ -2070,6 +2120,7 @@ class OllamaProvider(BaseProvider):
         self._no_think_models: set[str] = set()
         self._level_think_models: set[str] = set()
         self._always_think_models: set[str] = set()
+        self._embed_use_cpu: bool = False
 
     @property
     def is_cloud_host(self) -> bool:
@@ -2422,14 +2473,62 @@ class OllamaProvider(BaseProvider):
         if not self.embedding_model:
             return [_hash_ngram_embedding(t) for t in texts]
         url, wire_model, headers = self._resolve_endpoint(self.embedding_model, "/api/embed")
-        body = json.dumps({"model": wire_model, "input": texts}).encode("utf-8")
-        data = _urlopen_json_with_retry(
-            lambda: urllib.request.Request(url, data=body, headers=headers, method="POST"),
-            timeout=60,
-            max_retries=self.max_retries,
-            base_delay_s=self.retry_base_delay_s,
-        )
-        return [[float(x) for x in vec] for vec in (data.get("embeddings") or [])]
+        fallback_reason: Exception | None = None
+        if not self._embed_use_cpu:
+            body = json.dumps({"model": wire_model, "input": texts}).encode("utf-8")
+            try:
+                data = _urlopen_json_with_retry(
+                    lambda: urllib.request.Request(url, data=body, headers=headers, method="POST"),
+                    timeout=60,
+                    max_retries=self.max_retries,
+                    base_delay_s=self.retry_base_delay_s,
+                )
+                vecs = [[float(x) for x in vec] for vec in (data.get("embeddings") or [])]
+                if len(vecs) == len(texts):
+                    return vecs
+                fallback_reason = ValueError(
+                    f"expected {len(texts)} embedding vector(s), got {len(vecs)}"
+                )
+            except (RuntimeError, urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+                fallback_reason = exc
+            logger.warning(
+                "[ollama] Batch /api/embed failed for %s (%s); retrying per-item on CPU (num_gpu=0).",
+                wire_model,
+                fallback_reason,
+            )
+
+        cpu_retries = min(1, self.max_retries)
+        cpu_vecs: list[list[float]] = []
+        try:
+            for item in texts:
+                item_text = item if str(item or "").strip() else " "
+                item_body = json.dumps(
+                    {
+                        "model": wire_model,
+                        "input": item_text,
+                        "truncate": True,
+                        "options": {"num_gpu": 0},
+                    }
+                ).encode("utf-8")
+                data = _urlopen_json_with_retry(
+                    lambda b=item_body: urllib.request.Request(url, data=b, headers=headers, method="POST"),
+                    timeout=60,
+                    max_retries=cpu_retries,
+                    base_delay_s=self.retry_base_delay_s,
+                )
+                raw_vecs = data.get("embeddings") or []
+                if not raw_vecs:
+                    raise ValueError(f"empty embedding vector returned for {wire_model}")
+                cpu_vecs.append([float(x) for x in raw_vecs[0]])
+            self._embed_use_cpu = True
+            return cpu_vecs
+        except (RuntimeError, ValueError, urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+            logger.warning(
+                "[ollama] /api/embed failed for %s (%s); falling back to local hash embeddings.",
+                wire_model,
+                exc,
+            )
+            return [_hash_ngram_embedding(t) for t in texts]
 
 
 def default_tier_models_for_provider(provider_name: str) -> dict[str, str]:
@@ -2707,6 +2806,7 @@ class ModelRouter:
             estimated_cost_usd=cost,
             prefix_hash=prefix_hash,
             raw_json=None,
+            finish_reason=str(raw.get("finish_reason") or ""),
         )
         self._log_usage(resp, packet.purpose, service_tier="batch" if batch_discount else "standard")
 
@@ -2827,37 +2927,9 @@ class ModelRouter:
             )
             if finish_reason not in {"MAX_TOKENS", "length", "max_tokens"}:
                 return resp
-            thought_exhausted = self._thoughts_starved_budget(
-                text=resp.text,
-                thoughts_tokens=resp.thoughts_tokens,
-                output_tokens=resp.output_tokens,
-            )
-            if thought_exhausted and (
-                int(packet.max_output_tokens) <= 2048 or packet.purpose in {"actor_turn", "director_turn"}
-            ):
-                if self._is_always_thinking_model(model):
-                    bumped_max = min(32768, max(int(packet.max_output_tokens) * 2, 4096))
-                else:
-                    bumped_max = max(int(packet.max_output_tokens), 2048)
-            else:
-                bumped_max = min(32768, max(int(packet.max_output_tokens) * 2, 8192))
-            if bumped_max <= int(packet.max_output_tokens) and not thought_exhausted:
+            retry_packet = self._build_truncated_output_retry_packet(packet, raw, resp, model=model)
+            if retry_packet is None:
                 return resp
-            if thought_exhausted:
-                retry_metadata["force_no_think"] = True
-                retry_metadata["repeat_penalty"] = 1.15
-                if self.provider.name == "ollama" and not self._is_always_thinking_model(model):
-                    self._force_no_think_purposes[(model, packet.purpose)] = max(
-                        self._force_no_think_purposes.get((model, packet.purpose), 0),
-                        bumped_max,
-                    )
-            logger.warning(
-                "[llm] Truncated output on %s (finish=%s%s); retrying with max_output_tokens=%d",
-                packet.purpose,
-                finish_reason,
-                ", thoughts exhausted budget; disabling think" if thought_exhausted else "",
-                bumped_max,
-            )
         except ValueError:
             if not packet.response_json:
                 raise
@@ -2866,21 +2938,66 @@ class ModelRouter:
                 raise
             return self._execute_retry_packet(model, retry_packet, strict_budget=True)
 
-        retry_packet = PromptPacket(
+        retry_resp = self._execute_retry_packet(model, retry_packet, strict_budget=False, fallback_resp=resp)
+        return retry_resp
+
+    def _build_truncated_output_retry_packet(
+        self,
+        packet: PromptPacket,
+        raw: dict[str, Any],
+        resp: LLMResponse,
+        *,
+        model: str,
+    ) -> PromptPacket | None:
+        """Build a retry PromptPacket when a response stops at MAX_TOKENS/length, or None if not retryable."""
+        finish_reason = str(raw.get("finish_reason") or "")
+        if finish_reason not in {"MAX_TOKENS", "length", "max_tokens"}:
+            return None
+        thought_exhausted = self._thoughts_starved_budget(
+            text=resp.text,
+            thoughts_tokens=resp.thoughts_tokens,
+            output_tokens=resp.output_tokens,
+        )
+        if thought_exhausted and (
+            int(packet.max_output_tokens) <= 2048 or packet.purpose in {"actor_turn", "director_turn"}
+        ):
+            if self._is_always_thinking_model(model):
+                bumped_max = min(32768, max(int(packet.max_output_tokens) * 2, 4096))
+            else:
+                bumped_max = max(int(packet.max_output_tokens), 2048)
+        else:
+            bumped_max = min(32768, max(int(packet.max_output_tokens) * 2, 8192))
+        if bumped_max <= int(packet.max_output_tokens) and not thought_exhausted:
+            return None
+        retry_metadata = dict(packet.metadata)
+        if thought_exhausted:
+            retry_metadata["force_no_think"] = True
+            retry_metadata["repeat_penalty"] = 1.15
+            if self.provider.name == "ollama" and not self._is_always_thinking_model(model):
+                self._force_no_think_purposes[(model, packet.purpose)] = max(
+                    self._force_no_think_purposes.get((model, packet.purpose), 0),
+                    bumped_max,
+                )
+        logger.warning(
+            "[llm] Truncated output on %s (finish=%s%s); retrying with max_output_tokens=%d",
+            packet.purpose,
+            finish_reason,
+            ", thoughts exhausted budget; disabling think" if thought_exhausted else "",
+            bumped_max,
+        )
+        return PromptPacket(
             stable_prefix=packet.stable_prefix,
-            dynamic_suffix=retry_suffix,
+            dynamic_suffix=packet.dynamic_suffix,
             purpose=packet.purpose,
             tier=packet.tier,
             response_json=packet.response_json,
-            temperature=retry_temp,
+            temperature=packet.temperature,
             min_p=packet.min_p,
             max_output_tokens=bumped_max,
             thinking_budget=packet.thinking_budget,
             metadata=retry_metadata,
             cache_control=packet.cache_control,
         )
-        retry_resp = self._execute_retry_packet(model, retry_packet, strict_budget=False, fallback_resp=resp)
-        return retry_resp
 
     def _build_json_retry_packet(
         self,
@@ -3140,7 +3257,12 @@ class ModelRouter:
         )
         return retry_resp
 
-    def call_batch(self, packets: list[PromptPacket]) -> list[LLMResponse]:
+    def call_batch(
+        self,
+        packets: list[PromptPacket],
+        *,
+        max_sync_workers: int = 1,
+    ) -> list[LLMResponse]:
         """Execute a homogeneous/heterogeneous list of packets, using the Batch API when eligible."""
         if not packets:
             return []
@@ -3198,7 +3320,7 @@ class ModelRouter:
                 for (orig_idx, pkt), raw in zip(items, raw_list):
                     p_hash, prefix_hit = self.cache_tracker.check_and_record(self.provider.name, model, pkt.stable_prefix)
                     try:
-                        results[orig_idx] = self._finalize_response(
+                        resp = self._finalize_response(
                             model,
                             pkt,
                             raw,
@@ -3213,22 +3335,70 @@ class ModelRouter:
                         if retry_packet is None:
                             raise
                         results[orig_idx] = self._execute_retry_packet(model, retry_packet, strict_budget=True)
+                        continue
+                    retry_packet = self._build_truncated_output_retry_packet(pkt, raw, resp, model=model)
+                    if retry_packet is not None:
+                        resp = self._execute_retry_packet(model, retry_packet, strict_budget=False, fallback_resp=resp)
+                    results[orig_idx] = resp
             else:
                 dispatched: list[tuple[int, PromptPacket, str, bool, dict[str, Any], bool, bool]] = []
-                for orig_idx, pkt in items:
-                    p_hash, prefix_hit = self.cache_tracker.check_and_record(self.provider.name, model, pkt.stable_prefix)
-                    dispatch_pkt, prefix_warm, writes_enabled = self._prepare_gemini_sync_packet(
-                        model, pkt, p_hash
-                    )
-                    raw = self.provider.generate(model, dispatch_pkt)
-                    if (
-                        self.provider.name == "gemini"
-                        and is_gemini_4_model(model)
-                        and writes_enabled
-                        and _approx_tokens(pkt.stable_prefix) >= _GEMINI4_MIN_CACHEABLE_PREFIX_TOKENS
-                    ):
-                        self.cache_tracker.mark_written(self.provider.name, model, p_hash)
-                    dispatched.append((orig_idx, pkt, p_hash, prefix_hit, raw, prefix_warm, writes_enabled))
+                can_parallel_sync = (
+                    max_sync_workers > 1
+                    and len(items) > 1
+                    and self.provider.name != "mock"
+                    and not (self.provider.name == "ollama" and not is_ollama_cloud_model(model))
+                )
+                if can_parallel_sync:
+                    prep_entries: list[tuple[int, PromptPacket, str, bool, PromptPacket, bool, bool]] = []
+                    for pos, (orig_idx, pkt) in enumerate(items):
+                        p_hash, prefix_hit = self.cache_tracker.check_and_record(
+                            self.provider.name, model, pkt.stable_prefix
+                        )
+                        dispatch_pkt, prefix_warm, writes_enabled = self._prepare_gemini_sync_packet(
+                            model, pkt, p_hash
+                        )
+                        if (
+                            pos == 0
+                            and self.provider.name == "gemini"
+                            and is_gemini_4_model(model)
+                            and writes_enabled
+                            and _approx_tokens(pkt.stable_prefix) >= _GEMINI4_MIN_CACHEABLE_PREFIX_TOKENS
+                        ):
+                            raw0 = self.provider.generate(model, dispatch_pkt)
+                            self.cache_tracker.mark_written(self.provider.name, model, p_hash)
+                            dispatched.append((orig_idx, pkt, p_hash, prefix_hit, raw0, prefix_warm, writes_enabled))
+                            continue
+                        prep_entries.append((orig_idx, pkt, p_hash, prefix_hit, dispatch_pkt, prefix_warm, writes_enabled))
+                    if prep_entries:
+                        workers = min(int(max_sync_workers), len(prep_entries))
+                        with ThreadPoolExecutor(max_workers=workers) as pool:
+                            futs = [
+                                pool.submit(self.provider.generate, model, d_pkt)
+                                for _oi, _pkt, _ph, _phit, d_pkt, _pw, _we in prep_entries
+                            ]
+                            for (orig_idx, pkt, p_hash, prefix_hit, _d_pkt, prefix_warm, writes_enabled), fut in zip(
+                                prep_entries, futs
+                            ):
+                                dispatched.append(
+                                    (orig_idx, pkt, p_hash, prefix_hit, fut.result(), prefix_warm, writes_enabled)
+                                )
+                else:
+                    for orig_idx, pkt in items:
+                        p_hash, prefix_hit = self.cache_tracker.check_and_record(
+                            self.provider.name, model, pkt.stable_prefix
+                        )
+                        dispatch_pkt, prefix_warm, writes_enabled = self._prepare_gemini_sync_packet(
+                            model, pkt, p_hash
+                        )
+                        raw = self.provider.generate(model, dispatch_pkt)
+                        if (
+                            self.provider.name == "gemini"
+                            and is_gemini_4_model(model)
+                            and writes_enabled
+                            and _approx_tokens(pkt.stable_prefix) >= _GEMINI4_MIN_CACHEABLE_PREFIX_TOKENS
+                        ):
+                            self.cache_tracker.mark_written(self.provider.name, model, p_hash)
+                        dispatched.append((orig_idx, pkt, p_hash, prefix_hit, raw, prefix_warm, writes_enabled))
                 for orig_idx, pkt, p_hash, prefix_hit, raw, prefix_warm, writes_enabled in dispatched:
                     try:
                         resp = self._finalize_response(
@@ -3247,7 +3417,6 @@ class ModelRouter:
                             prefix_warm=prefix_warm,
                             writes_enabled=writes_enabled,
                         )
-                        results[orig_idx] = resp
                     except ValueError:
                         if not pkt.response_json:
                             raise
@@ -3255,6 +3424,11 @@ class ModelRouter:
                         if retry_packet is None:
                             raise
                         results[orig_idx] = self._execute_retry_packet(model, retry_packet, strict_budget=True)
+                        continue
+                    retry_packet = self._build_truncated_output_retry_packet(pkt, raw, resp, model=model)
+                    if retry_packet is not None:
+                        resp = self._execute_retry_packet(model, retry_packet, strict_budget=False, fallback_resp=resp)
+                    results[orig_idx] = resp
             logger.info(
                 "[llm] Completed %d requests on %s in %.1fs (total=$%.4f)",
                 len(group_packets),

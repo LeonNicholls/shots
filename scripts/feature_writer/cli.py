@@ -2559,7 +2559,7 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
         if not raw_plan_specs:
             raw_plan_specs = [args.plan_model.strip() or args.provider]
         fast_spec = args.fast_model.strip() or raw_plan_specs[0]
-        critic_spec = args.critic_model.strip() or fast_spec
+        explicit_critic_spec = args.critic_model.strip()
         embed_spec = args.embed_model.strip() or raw_plan_specs[0]
         punchup_spec = args.punchup_model.strip()
         enable_punchup = bool(args.punchup or punchup_spec)
@@ -2579,7 +2579,7 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
 
         plan_routers = [_get_pitch_router(sp) for sp in raw_plan_specs]
         fast_router = _get_pitch_router(fast_spec)
-        critic_router = _get_pitch_router(critic_spec)
+        critic_router = _get_pitch_router(explicit_critic_spec) if explicit_critic_spec else None
         embed_router = _get_pitch_router(embed_spec)
         punchup_router = _get_pitch_router(punchup_spec) if punchup_spec else None
 

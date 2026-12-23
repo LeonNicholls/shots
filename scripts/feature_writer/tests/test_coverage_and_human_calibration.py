@@ -169,8 +169,8 @@ class TestCoverageAndHumanCalibration(unittest.TestCase):
             payload = json.loads(req.data.decode("utf-8"))
             gemini_payloads.append(payload)
             gen_cfg = payload.get("generationConfig") or {}
-            think_budget = (gen_cfg.get("thinkingConfig") or {}).get("thinkingBudget")
-            # Simulate attempt 1 starving even a 2048 budget to verify Gemini force_no_think retry recovery too
+            think_level = (gen_cfg.get("thinkingConfig") or {}).get("thinkingLevel")
+            # Simulate attempt 1 starving even a MEDIUM level to verify Gemini force_no_think retry recovery too
             if len(gemini_payloads) == 1:
                 return _FakeGeminiResp(
                     {
@@ -182,7 +182,7 @@ class TestCoverageAndHumanCalibration(unittest.TestCase):
                         },
                     }
                 )
-            if think_budget is None or int(think_budget) > 1024:
+            if think_level != "LOW":
                 return _FakeGeminiResp(
                     {
                         "candidates": [
@@ -221,7 +221,7 @@ class TestCoverageAndHumanCalibration(unittest.TestCase):
                     "usageMetadata": {
                         "promptTokenCount": 27000,
                         "candidatesTokenCount": 220,
-                        "thoughtsTokenCount": int(think_budget),
+                        "thoughtsTokenCount": 1024,
                     },
                 }
             )
@@ -237,13 +237,13 @@ class TestCoverageAndHumanCalibration(unittest.TestCase):
 
         self.assertTrue(cov_res["passed"])
         self.assertEqual(cov_res["consensus_verdict"], "High Consider")
-        # Attempt 1 on coverage_eval already caps thinkingBudget <= 2048 and maxOutputTokens >= 8192
+        # Attempt 1 on coverage_eval maps thinking_budget=2048 -> thinkingLevel="MEDIUM" and maxOutputTokens >= 8192
         first_cfg = gemini_payloads[0]["generationConfig"]
-        self.assertLessEqual(first_cfg["thinkingConfig"]["thinkingBudget"], 2048)
+        self.assertEqual(first_cfg["thinkingConfig"], {"thinkingLevel": "MEDIUM"})
         self.assertGreaterEqual(first_cfg["maxOutputTokens"], 8192)
-        # Attempt 2 (after thought exhaustion) tightens thinkingBudget <= 1024 via force_no_think
+        # Attempt 2 (after thought exhaustion) tightens thinkingLevel to "LOW" via force_no_think
         retry_cfg = gemini_payloads[1]["generationConfig"]
-        self.assertLessEqual(retry_cfg["thinkingConfig"]["thinkingBudget"], 1024)
+        self.assertEqual(retry_cfg["thinkingConfig"], {"thinkingLevel": "LOW"})
 
         # 2) OllamaProvider disables uncapped boolean thinking on showrunner_episode_polish & length adjust
         ollama_payloads: list[dict] = []

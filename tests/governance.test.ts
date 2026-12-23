@@ -781,7 +781,7 @@ describe("Greenlight Governance Layer", () => {
           calculateActionCost(
             pricing,
             "gemini-llm",
-            "gemini-helium",
+            "gemini-4-hydrogen",
             1000,
             "llm_input",
           ),
@@ -790,7 +790,7 @@ describe("Greenlight Governance Layer", () => {
           calculateActionCost(
             pricing,
             "gemini-llm",
-            "gemini-helium",
+            "gemini-4-hydrogen",
             1000,
             "llm_output",
           ),
@@ -853,7 +853,7 @@ describe("Greenlight Governance Layer", () => {
           calculateActionCost(
             pricing,
             "gemini-llm",
-            "gemini-helium",
+            "gemini-3.5-flash-lite",
             1000,
             "llm_input",
           ),
@@ -862,7 +862,7 @@ describe("Greenlight Governance Layer", () => {
           calculateActionCost(
             pricing,
             "gemini-llm",
-            "gemini-helium",
+            "gemini-3.5-flash-lite",
             1000,
             "llm_output",
           ),
@@ -934,7 +934,7 @@ describe("Greenlight Governance Layer", () => {
         calculateActionCost(
           pricing,
           "gemini-llm",
-          "gemini-helium",
+          "gemini-4-hydrogen",
           1000,
           "llm_input",
           { flex: true },
@@ -945,7 +945,7 @@ describe("Greenlight Governance Layer", () => {
         calculateActionCost(
           pricing,
           "gemini-llm",
-          "gemini-helium",
+          "gemini-4-hydrogen",
           10000,
           "llm_input",
           {
@@ -981,7 +981,7 @@ describe("Greenlight Governance Layer", () => {
         calculateActionCost(
           pricing,
           "gemini-llm",
-          "gemini-helium",
+          "gemini-3.5-flash-lite",
           10000,
           "llm_input",
           {

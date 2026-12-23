@@ -63,10 +63,6 @@ const DEFAULT_PRICING: PricingRecord = {
         unit_price: 0.0175,
         unit_type: "video_second",
       },
-      "gemini-omni-1.2-flash": {
-        unit_price: 0.0175,
-        unit_type: "video_second",
-      },
     },
     "comfy-video": {
       "ltx-2.3": { unit_price: 0.0, unit_type: "free" },
@@ -75,14 +71,6 @@ const DEFAULT_PRICING: PricingRecord = {
     },
     "gemini-llm": {
       // unit_price is USD per 1k tokens; argon/carbon use Dec 1, 2026 Standard rates ($4/$20 per 1M; intro through Nov 30 is $2/$10)
-      "gemini-omni-1.2-flash": {
-        unit_price: 0.0015,
-        unit_type: "1k_tokens_input",
-      },
-      "gemini-omni-1.2-flash-out": {
-        unit_price: 0.009,
-        unit_type: "1k_tokens_output",
-      },
       "gemini-omni-1.2-flash": {
         unit_price: 0.0015,
         unit_type: "1k_tokens_input",
@@ -106,8 +94,8 @@ const DEFAULT_PRICING: PricingRecord = {
         unit_price: 0.015,
         unit_type: "1k_tokens_output",
       },
-      "gemini-helium": { unit_price: 0.0015, unit_type: "1k_tokens_input" },
-      "gemini-helium-out": {
+      "gemini-4-hydrogen": { unit_price: 0.0015, unit_type: "1k_tokens_input" },
+      "gemini-4-hydrogen-out": {
         unit_price: 0.0075,
         unit_type: "1k_tokens_output",
       },
@@ -129,11 +117,11 @@ const DEFAULT_PRICING: PricingRecord = {
         unit_price: 0.00375,
         unit_type: "1k_tokens_output",
       },
-      "gemini-helium": {
+      "gemini-3.5-flash-lite": {
         unit_price: 0.0003,
         unit_type: "1k_tokens_input",
       },
-      "gemini-helium-out": {
+      "gemini-3.5-flash-lite-out": {
         unit_price: 0.0025,
         unit_type: "1k_tokens_output",
       },

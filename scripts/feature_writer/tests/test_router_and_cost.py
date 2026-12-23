@@ -850,8 +850,8 @@ class TestRouterAndCost(unittest.TestCase):
             with patch("urllib.request.urlopen", side_effect=_trunc_then_ok_urlopen):
                 resp = router.call(pkt)
 
-            # Attempt 1 adds +4096 thinking headroom (=8192); retry bumps to 8192+4096 (=12288)
-            self.assertEqual(seen_max_tokens, [8192, 12288])
+            # Attempt 1 adds +12288 MEDIUM thinking headroom (=16384); retry bumps to 8192+12288 (=20480)
+            self.assertEqual(seen_max_tokens, [16384, 20480])
             self.assertEqual(resp.raw_json, {"characters": [{"name": "Mara"}]})
             self.assertEqual(router.call_count, 2)
 
@@ -969,7 +969,7 @@ class TestRouterAndCost(unittest.TestCase):
         prov = GeminiProvider(api_key="test-key", retry_base_delay_s=0.0)
         pkt_none = PromptPacket("sys", "draft", purpose="writer_scene", max_output_tokens=4096)
         self.assertEqual(
-            prov._build_generate_payload(pkt_none, model="gemini-helium")["generationConfig"]["maxOutputTokens"],
+            prov._build_generate_payload(pkt_none, model="gemini-4-hydrogen")["generationConfig"]["maxOutputTokens"],
             8192,
         )
         self.assertEqual(
@@ -977,7 +977,7 @@ class TestRouterAndCost(unittest.TestCase):
             8192,
         )
         self.assertEqual(
-            prov._build_generate_payload(pkt_none, model="gemini-helium")["generationConfig"]["maxOutputTokens"],
+            prov._build_generate_payload(pkt_none, model="gemini-3.5-flash-lite")["generationConfig"]["maxOutputTokens"],
             4096,
         )
 
@@ -994,13 +994,14 @@ class TestRouterAndCost(unittest.TestCase):
             def __exit__(self, *args) -> None:
                 return None
 
-        seen_max: list[int] = []
+        seen_cfg: list[tuple[int, dict | None]] = []
 
         def _non_json_retry(req, timeout=180):
             del timeout
             payload = json.loads(req.data.decode("utf-8"))
-            seen_max.append(payload["generationConfig"]["maxOutputTokens"])
-            if len(seen_max) == 1:
+            gen_cfg = payload["generationConfig"]
+            seen_cfg.append((gen_cfg["maxOutputTokens"], gen_cfg.get("thinkingConfig")))
+            if len(seen_cfg) == 1:
                 return _FakeHTTPResp(
                     {
                         "candidates": [{"finishReason": "MAX_TOKENS", "content": {"parts": [{"text": "INT. VAULT - NIGHT\n\nHalf scene"}]}}],
@@ -1014,10 +1015,10 @@ class TestRouterAndCost(unittest.TestCase):
                 }
             )
 
-        router = ModelRouter(provider=prov)
+        router = ModelRouter(provider=prov, tier_models={ModelTier.WORKHORSE.value: "gemini-helium"})
         with patch("urllib.request.urlopen", side_effect=_non_json_retry):
             resp = router.call(pkt_none)
-        self.assertEqual(seen_max, [8192, 12288])
+        self.assertEqual(seen_cfg, [(8192, None), (8192, {"thinkingBudget": 0})])
         self.assertIn("Full scene.", resp.text)
         self.assertEqual(router.call_count, 2)
 
@@ -2680,7 +2681,12 @@ class TestRouterAndCost(unittest.TestCase):
             os.environ.pop("GEMINI_CACHE_CONTROL", None)
             ledger = Path(tmp) / "usage.jsonl"
             prov = GeminiProvider(api_key="test-key", batch_poll_interval_s=0.0, retry_base_delay_s=0.0)
-            router = ModelRouter(provider=prov, usage_ledger_path=ledger, batch_mode=True)
+            router = ModelRouter(
+                provider=prov,
+                tier_models={ModelTier.FAST.value: "gemini-3.8-flash"},
+                usage_ledger_path=ledger,
+                batch_mode=True,
+            )
             large_prefix = "SYSTEM: Frozen Story Bible rule set. " * 450  # ~3,900+ est tokens
 
             with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
@@ -2879,6 +2885,364 @@ class TestRouterAndCost(unittest.TestCase):
         self.assertEqual(seen_payloads[1].get("think"), "high")
         self.assertEqual(seen_payloads[2].get("think"), "medium")
         self.assertGreaterEqual(seen_payloads[4]["options"].get("num_predict", 0), 4096)
+
+    def test_pricing_json_has_no_duplicate_keys_and_distinct_gemini_rates(self) -> None:
+        from collections import Counter
+        from scripts.feature_writer.runtime.router import _DEFAULT_RATES_PER_1M, load_pricing_rates
+
+        pricing_path = Path(__file__).resolve().parents[3] / "pricing.json"
+        duplicates: list[dict[str, int]] = []
+
+        def _check_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+            counts = Counter(k for k, _ in pairs)
+            dups = {k: v for k, v in counts.items() if v > 1}
+            if dups:
+                duplicates.append(dups)
+            return dict(pairs)
+
+        json.loads(pricing_path.read_text(encoding="utf-8"), object_pairs_hook=_check_pairs)
+        self.assertEqual(duplicates, [], f"Duplicate keys found in pricing.json: {duplicates}")
+        self.assertEqual(_DEFAULT_RATES_PER_1M["gemini-helium"], (1.50, 7.50, 0.05))
+        self.assertEqual(_DEFAULT_RATES_PER_1M["gemini-4-hydrogen"], (1.50, 7.50, 0.05))
+        self.assertEqual(_DEFAULT_RATES_PER_1M["gemini-3.5-flash-lite"], (0.30, 2.50, 0.10))
+        rates = load_pricing_rates(pricing_path)
+        self.assertEqual(rates["gemini-helium"], (1.50, 7.50, 0.05))
+        self.assertEqual(rates["gemini-4-hydrogen"], (1.50, 7.50, 0.05))
+        self.assertEqual(rates["gemini-3.5-flash-lite"], (0.30, 2.50, 0.10))
+
+    def test_gemini4_uses_thinking_level_and_falls_back_on_400(self) -> None:
+        prov = GeminiProvider(api_key="test-key", retry_base_delay_s=0.0)
+
+        p_low = prov._build_generate_payload(
+            PromptPacket("sys", "u", purpose="pitch_convert", thinking_budget=1024),
+            model="gemini-4-neon",
+        )
+        p_med = prov._build_generate_payload(
+            PromptPacket("sys", "u", purpose="pitch_prose", thinking_budget=4096),
+            model="gemini-4-neon",
+        )
+        p_high = prov._build_generate_payload(
+            PromptPacket("sys", "u", purpose="pitch_prose", thinking_budget=8192),
+            model="gemini-4-neon",
+        )
+        p_min_clamp = prov._build_generate_payload(
+            PromptPacket("sys", "u", purpose="pitch_prose", metadata={"thinking_level": "minimal"}),
+            model="gemini-4-neon",
+        )
+        p_helium = prov._build_generate_payload(
+            PromptPacket("sys", "u", purpose="pitch_convert", thinking_budget=1024),
+            model="gemini-helium",
+        )
+
+        self.assertEqual(p_low["generationConfig"]["thinkingConfig"], {"thinkingLevel": "LOW"})
+        self.assertEqual(p_low["generationConfig"]["maxOutputTokens"], 8192)
+        self.assertEqual(p_med["generationConfig"]["thinkingConfig"], {"thinkingLevel": "MEDIUM"})
+        self.assertEqual(p_med["generationConfig"]["maxOutputTokens"], 16384)
+        self.assertEqual(p_high["generationConfig"]["thinkingConfig"], {"thinkingLevel": "HIGH"})
+        self.assertEqual(p_high["generationConfig"]["maxOutputTokens"], 20480)
+        self.assertEqual(p_min_clamp["generationConfig"]["thinkingConfig"], {"thinkingLevel": "LOW"})
+        self.assertEqual(p_min_clamp["generationConfig"]["maxOutputTokens"], 8192)
+        self.assertEqual(p_helium["generationConfig"]["thinkingConfig"], {"thinkingBudget": 1024})
+        self.assertEqual(p_helium["generationConfig"]["maxOutputTokens"], 5120)
+
+        seen_payloads: list[dict[str, Any]] = []
+
+        class _FakeHTTPResp:
+            def __init__(self, body: dict[str, Any]) -> None:
+                self._raw = json.dumps(body).encode("utf-8")
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        def _reject_thinking_level(req, timeout=180):
+            del timeout
+            payload = json.loads(req.data.decode("utf-8"))
+            seen_payloads.append(payload)
+            if "thinkingLevel" in ((payload.get("generationConfig") or {}).get("thinkingConfig") or {}):
+                raise urllib.error.HTTPError(
+                    req.full_url,
+                    400,
+                    "Bad Request",
+                    {},
+                    io.BytesIO(b'{"error": {"message": "Unknown name thinkingLevel"}}'),
+                )
+            return _FakeHTTPResp(
+                {
+                    "candidates": [{"content": {"parts": [{"text": "ok"}]}, "finishReason": "STOP"}],
+                    "usageMetadata": {"promptTokenCount": 50, "candidatesTokenCount": 10},
+                }
+            )
+
+        with patch("urllib.request.urlopen", side_effect=_reject_thinking_level):
+            res1 = prov.generate(
+                "gemini-4-level-unsupported",
+                PromptPacket("sys", "u1", purpose="pitch_prose", thinking_budget=4096),
+            )
+            res2 = prov.generate(
+                "gemini-4-level-unsupported",
+                PromptPacket("sys", "u2", purpose="pitch_prose", thinking_budget=4096),
+            )
+        self.assertEqual(res1["text"], "ok")
+        self.assertEqual(res2["text"], "ok")
+        self.assertEqual(len(seen_payloads), 3)
+        self.assertEqual(seen_payloads[0]["generationConfig"]["thinkingConfig"], {"thinkingLevel": "MEDIUM"})
+        self.assertEqual(seen_payloads[1]["generationConfig"]["thinkingConfig"], {"thinkingBudget": 4096})
+        self.assertEqual(seen_payloads[2]["generationConfig"]["thinkingConfig"], {"thinkingBudget": 4096})
+
+    def test_call_batch_retries_truncated_non_json_item_sync_and_batch_api(self) -> None:
+        class _FakeHTTPResp:
+            def __init__(self, body: dict[str, Any]) -> None:
+                self._raw = json.dumps(body).encode("utf-8")
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        # 1) Sync mode: item 2 hits MAX_TOKENS from thoughts; only item 2 is retried
+        sync_calls: list[dict[str, Any]] = []
+
+        def _fake_sync(req, timeout=180):
+            del timeout
+            payload = json.loads(req.data.decode("utf-8"))
+            sync_calls.append(payload)
+            user_text = payload["contents"][0]["parts"][0]["text"]
+            is_retry = (payload["generationConfig"].get("thinkingConfig") or {}).get("thinkingLevel") == "LOW"
+            if user_text == "p2" and not is_retry:
+                return _FakeHTTPResp(
+                    {
+                        "candidates": [{"content": {"parts": [{"text": "Truncated stub"}]}, "finishReason": "MAX_TOKENS"}],
+                        "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 29, "thoughtsTokenCount": 8163},
+                    }
+                )
+            return _FakeHTTPResp(
+                {
+                    "candidates": [{"content": {"parts": [{"text": f"Full {user_text}"}]}, "finishReason": "STOP"}],
+                    "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 400, "thoughtsTokenCount": 100},
+                }
+            )
+
+        sync_router = ModelRouter(
+            provider=GeminiProvider(api_key="test-key", batch_poll_interval_s=0.0, retry_base_delay_s=0.0),
+            tier_models={ModelTier.FRONTIER.value: "gemini-4-neon"},
+            batch_mode=False,
+        )
+        pkts = [
+            PromptPacket("sys", "p1", purpose="pitch_prose", tier=ModelTier.FRONTIER.value, max_output_tokens=4096),
+            PromptPacket("sys", "p2", purpose="pitch_prose", tier=ModelTier.FRONTIER.value, max_output_tokens=4096),
+        ]
+        with patch("urllib.request.urlopen", side_effect=_fake_sync):
+            sync_resps = sync_router.call_batch(pkts)
+        self.assertEqual([r.text for r in sync_resps], ["Full p1", "Full p2"])
+        self.assertEqual([r.finish_reason for r in sync_resps], ["STOP", "STOP"])
+        self.assertEqual(len(sync_calls), 3)
+        self.assertEqual(sync_calls[2]["generationConfig"]["thinkingConfig"], {"thinkingLevel": "LOW"})
+
+        # 2) Batch API mode: item 2 hits MAX_TOKENS in batch response; only item 2 retries via sync generate
+        batch_calls: list[tuple[str, dict[str, Any]]] = []
+
+        def _fake_batch(req, timeout=180):
+            del timeout
+            payload = json.loads(req.data.decode("utf-8"))
+            batch_calls.append((req.full_url, payload))
+            if ":batchGenerateContent" in req.full_url:
+                return _FakeHTTPResp(
+                    {
+                        "name": "batches/b_trunc",
+                        "done": True,
+                        "metadata": {"state": "BATCH_STATE_SUCCEEDED"},
+                        "response": {
+                            "inlinedResponses": {
+                                "inlinedResponses": [
+                                    {
+                                        "response": {
+                                            "candidates": [{"content": {"parts": [{"text": "Batch ok 1"}]}, "finishReason": "STOP"}],
+                                            "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 350},
+                                        }
+                                    },
+                                    {
+                                        "response": {
+                                            "candidates": [{"content": {"parts": [{"text": "Batch trunc 2"}]}, "finishReason": "MAX_TOKENS"}],
+                                            "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 29, "thoughtsTokenCount": 8163},
+                                        }
+                                    },
+                                ]
+                            }
+                        },
+                    }
+                )
+            return _FakeHTTPResp(
+                {
+                    "candidates": [{"content": {"parts": [{"text": "Batch recovered 2"}]}, "finishReason": "STOP"}],
+                    "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 420, "thoughtsTokenCount": 120},
+                }
+            )
+
+        batch_router = ModelRouter(
+            provider=GeminiProvider(api_key="test-key", batch_poll_interval_s=0.0, retry_base_delay_s=0.0),
+            tier_models={ModelTier.FRONTIER.value: "gemini-4-neon"},
+            batch_mode=True,
+        )
+        with patch("urllib.request.urlopen", side_effect=_fake_batch):
+            batch_resps = batch_router.call_batch(pkts)
+        self.assertEqual([r.text for r in batch_resps], ["Batch ok 1", "Batch recovered 2"])
+        self.assertEqual([r.finish_reason for r in batch_resps], ["STOP", "STOP"])
+        self.assertEqual(len(batch_calls), 2)
+        self.assertIn(":batchGenerateContent", batch_calls[0][0])
+        self.assertIn(":generateContent", batch_calls[1][0])
+        self.assertEqual(batch_calls[1][1]["generationConfig"]["thinkingConfig"], {"thinkingLevel": "LOW"})
+
+    def test_call_batch_max_sync_workers_runs_concurrently_and_primes_cache_first(self) -> None:
+        import threading
+        import time
+
+        class _FakeHTTPResp:
+            def __init__(self, body: dict[str, Any]) -> None:
+                self._raw = json.dumps(body).encode("utf-8")
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        lock = threading.Lock()
+        state = {"active": 0, "max_active": 0, "order": []}
+        seen_cache_ctrl: dict[str, Any] = {}
+
+        def _fake_urlopen(req, timeout=180):
+            del timeout
+            payload = json.loads(req.data.decode("utf-8"))
+            tag = payload["contents"][0]["parts"][0]["text"]
+            with lock:
+                state["active"] += 1
+                state["max_active"] = max(state["max_active"], state["active"])
+                state["order"].append(tag)
+                seen_cache_ctrl[tag] = payload.get("cacheControl")
+            try:
+                time.sleep(0.05)
+            finally:
+                with lock:
+                    state["active"] -= 1
+            return _FakeHTTPResp(
+                {
+                    "candidates": [{"content": {"parts": [{"text": f"out:{tag}"}]}, "finishReason": "STOP"}],
+                    "usageMetadata": {"promptTokenCount": 4000, "candidatesTokenCount": 50},
+                }
+            )
+
+        large_prefix = "SYSTEM: Frozen Story Bible rule set. " * 450  # >= 3500 approx tokens
+        router = ModelRouter(
+            provider=GeminiProvider(api_key="test-key", retry_base_delay_s=0.0),
+            tier_models={ModelTier.WORKHORSE.value: "gemini-helium"},
+            batch_mode=False,
+        )
+        pkts = [PromptPacket(large_prefix, f"item_{i}", purpose="writer_scene") for i in range(4)]
+        with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            resps = router.call_batch(pkts, max_sync_workers=4)
+
+        self.assertEqual([r.text for r in resps], ["out:item_0", "out:item_1", "out:item_2", "out:item_3"])
+        self.assertEqual(state["order"][0], "item_0")
+        self.assertIsNone(seen_cache_ctrl["item_0"])
+        self.assertEqual(seen_cache_ctrl["item_1"], {"mode": "OFF"})
+        self.assertEqual(seen_cache_ctrl["item_2"], {"mode": "OFF"})
+        self.assertEqual(seen_cache_ctrl["item_3"], {"mode": "OFF"})
+        self.assertGreaterEqual(state["max_active"], 2)
+
+    def test_ollama_embed_recovers_from_batch_eof_via_per_item_cpu(self) -> None:
+        ol = OllamaProvider(
+            host="http://127.0.0.1:11434",
+            embedding_model="embeddinggemma-2",
+            retry_base_delay_s=0.0,
+        )
+        seen_payloads: list[dict[str, Any]] = []
+
+        class _FakeHTTPResp:
+            def __init__(self, body: dict[str, Any]) -> None:
+                self._raw = json.dumps(body).encode("utf-8")
+
+            def read(self) -> bytes:
+                return self._raw
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        def _fake_urlopen(req, timeout=60):
+            del timeout
+            payload = json.loads(req.data.decode("utf-8"))
+            seen_payloads.append(payload)
+            if isinstance(payload.get("input"), list):
+                raise urllib.error.HTTPError(
+                    req.full_url,
+                    400,
+                    "Bad Request",
+                    {},
+                    io.BytesIO(
+                        b'{"error":"do embedding request: Post \\"http://127.0.0.1:35869/v1/embeddings\\": EOF"}'
+                    ),
+                )
+            val = 1.0 if payload["input"] == "First" else 2.0
+            return _FakeHTTPResp({"model": "embeddinggemma-2", "embeddings": [[val, 0.5]]})
+
+        with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            vecs1 = ol.embed(["First", "Second"])
+            vecs2 = ol.embed(["First"])
+
+        self.assertEqual(vecs1, [[1.0, 0.5], [2.0, 0.5]])
+        self.assertEqual(vecs2, [[1.0, 0.5]])
+        self.assertTrue(ol._embed_use_cpu)
+        # Call 1 fails batch, calls 2-3 run per-item CPU, call 4 skips batch and goes straight to per-item CPU
+        self.assertEqual(len(seen_payloads), 4)
+        self.assertIsInstance(seen_payloads[0]["input"], list)
+        for cpu_payload in seen_payloads[1:]:
+            self.assertIsInstance(cpu_payload["input"], str)
+            self.assertEqual(cpu_payload.get("truncate"), True)
+            self.assertEqual(cpu_payload.get("options"), {"num_gpu": 0})
+
+    def test_ollama_embed_falls_back_to_hash_when_daemon_embed_fails(self) -> None:
+        from scripts.feature_writer.runtime.router import _hash_ngram_embedding
+
+        ol = OllamaProvider(
+            host="http://127.0.0.1:11434",
+            embedding_model="embeddinggemma-2",
+            retry_base_delay_s=0.0,
+        )
+
+        def _always_eof(req, timeout=60):
+            del timeout
+            raise urllib.error.HTTPError(
+                req.full_url,
+                400,
+                "Bad Request",
+                {},
+                io.BytesIO(
+                    b'{"error":"do embedding request: Post \\"http://127.0.0.1:35869/v1/embeddings\\": EOF"}'
+                ),
+            )
+
+        texts = ["Alpha concept pitch", "Beta concept pitch", "Gamma concept pitch"]
+        with patch("urllib.request.urlopen", side_effect=_always_eof):
+            vecs = ol.embed(texts)
+
+        self.assertEqual(len(vecs), 3)
+        self.assertEqual(vecs, [_hash_ngram_embedding(t) for t in texts])
+        self.assertFalse(ol._embed_use_cpu)
 
 
 if __name__ == "__main__":

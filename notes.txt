@@ -1399,27 +1399,27 @@ See [README.md](file:///run/media/leon/oldlarge/Downloads/shots/README.md#L1305-
 Limited series
 
 # 1. Generate a 6-concept slate grounded in blender/standing_sets_catalog.json
-python3 -m scripts.feature_writer.cli pitch projects/slate_01 --count 6 --max-cost-usd 3.00 > log.txt 2>&1
+Best:
+python3 -m scripts.feature_writer.cli pitch projects/slate_01 --count 6 --max-cost-usd 3.00 --seed 502549 > log.txt 2>&1
 
-Flagship:
-python3 -m scripts.feature_writer.cli pitch projects/slate_flagship \
-  --count 6 --oversample 2 \
-  --plan-models gemini:gemini-4-neon,ollama:kimi-k3.1-pro:cloud,ollama:deepseek-v4-pro:cloud,ollama:glm-5.4:cloud \
-  --fast-model ollama:deepseek-v4.1-flash:1214-cloud \
+Hybrid:
+python3 -m scripts.feature_writer.cli pitch projects/slate_01_hybrid \
+  --count 6 --oversample 2 --seed 502549 \
+  --plan-models gemini:gemini-4-neon,ollama:kimi-k3.1-pro:cloud,ollama:muse-glimmer-1.5 \
+  --fast-model gemini:gemini-helium \
   --critic-model openai:gpt-6.2-sol \
-  --punchup-model ollama:kimi-k3.1-pro:cloud \
   --embed-model ollama \
-  --max-cost-usd 5.00 > log_flagship.txt 2>&1
+  --max-cost-usd 2.00 > log_hybrid.txt 2>&1
 
-Budget:
-python3 -m scripts.feature_writer.cli pitch projects/slate_budget \
-  --count 6 --oversample 2.5 \
-  --plan-models ollama:kimi-k3.1-pro:cloud,ollama:deepseek-v4-pro:cloud,ollama:glm-5.4:cloud \
-  --fast-model ollama:deepseek-v4.1-flash:1214-cloud \
-  --critic-model openai:gpt-6.2-sol \
-  --punchup-model ollama:kimi-k3.1-pro:cloud \
+Local:
+python3 -m scripts.feature_writer.cli pitch projects/slate_01_local \
+  --count 6 --oversample 2 --seed 502549 \
+  --provider ollama \
+  --plan-model ollama:muse-glimmer-1.5 \
+  --fast-model ollama:qwen4:35b-a3b-q4_K_M \
+  --critic-model ollama:qwen4:35b-a3b-q4_K_M \
   --embed-model ollama \
-  --max-cost-usd 2.00 > log_budget.txt 2>&1
+  --max-cost-usd 0.00 > log_local.txt 2>&1
 
 
 # 2. Pick a concept from projects/slate_flagship/slate.md and run the 6-episode season
