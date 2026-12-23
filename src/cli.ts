@@ -2825,7 +2825,7 @@ addSeriesVaultOptions(
     )
     .option(
       "--qa-provider <provider>",
-      "Visual QA provider: gemini (default), ollama (gemma4:26b), or ollama-cloud",
+      "Visual QA provider: gemini (default), ollama (qwen4:35b-a3b-q4_K_M), or ollama-cloud",
     )
     .option(
       "--qa-model <model>",

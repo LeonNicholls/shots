@@ -14,6 +14,7 @@ export const OLLAMA_SYSTEMONE_MODELS = new Set([
 const OLLAMA_CLOUD_SUFFIX_RE = /(?::cloud|-cloud)$/i;
 const CONTROL_TOKEN_RE = /<\|[^|>\n]{1,80}\|>/g;
 const THINK_BLOCK_RE = /<think>[\s\S]*?<\/think>/gi;
+const THINK_LEVEL_HINT_RE = /\b(low|medium|high|xhigh|level|effort|must be|one of)\b/i;
 
 const TRANSIENT_STATUS_CODES = new Set([408, 429, 500, 502, 503, 504]);
 const TRANSIENT_MESSAGE_PATTERN =
@@ -97,6 +98,66 @@ export function isOllamaDecisionModel(model: string | undefined): boolean {
   return OLLAMA_SYSTEMONE_MODELS.has(stem);
 }
 
+/**
+ * Returns true for models that require effort-level `think` values (e.g. "low"/"medium"/"high")
+ * instead of boolean `think: false`.
+ */
+export function isOllamaLevelThinkModel(model: string | undefined): boolean {
+  const clean = String(model || "").trim().toLowerCase();
+  return clean.includes("gpt-oss") || clean.includes("muse-glimmer");
+}
+
+/**
+ * Returns true for known bare Ollama model IDs that omit a `:tag` separator.
+ */
+export function isKnownBareOllamaModel(model: string | undefined): boolean {
+  const clean = String(model || "").trim().toLowerCase();
+  return isOllamaDecisionModel(clean) || clean.startsWith("muse-glimmer");
+}
+
+export function isThinkLevelRequiredError(
+  err: unknown,
+  wireModel?: string,
+): boolean {
+  if (isOllamaLevelThinkModel(wireModel)) {
+    return true;
+  }
+  if (!isThinkUnsupportedError(err)) {
+    return false;
+  }
+  const msg = (
+    err instanceof Error ? err.message : String(err ?? "")
+  ).toLowerCase();
+  if (msg.includes("does not support") || msg.includes("unsupported")) {
+    return false;
+  }
+  return THINK_LEVEL_HINT_RE.test(msg);
+}
+
+export function resolveLocalOllamaNumCtx(
+  explicit?: number,
+  skipEnvWhenVitest: boolean = false,
+): number | undefined {
+  if (
+    typeof explicit === "number" &&
+    Number.isFinite(explicit) &&
+    explicit > 0
+  ) {
+    return Math.round(explicit);
+  }
+  if (skipEnvWhenVitest && process.env.VITEST === "true") {
+    return undefined;
+  }
+  const envRaw = Number(process.env.OLLAMA_CONTEXT_LENGTH);
+  if (Number.isFinite(envRaw) && envRaw > 0) {
+    return Math.round(envRaw);
+  }
+  if (process.env.VITEST === "true") {
+    return undefined;
+  }
+  return DEFAULT_OLLAMA_NUM_CTX;
+}
+
 export function isOllamaCloudModel(model: string | undefined): boolean {
   const clean = String(model || "").trim().toLowerCase();
   return clean.endsWith(":cloud") || clean.endsWith("-cloud");
@@ -170,6 +231,9 @@ export function parseModelSpec(
     return { provider: "ollama", model: raw, forceCloud: true };
   }
   if (isOllamaDecisionModel(raw)) {
+    return { provider: "ollama", model: raw };
+  }
+  if (isKnownBareOllamaModel(raw)) {
     return { provider: "ollama", model: raw };
   }
   if (raw.includes(":")) {

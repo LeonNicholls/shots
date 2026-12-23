@@ -40,6 +40,7 @@ _TRANSIENT_HTTP_STATUSES = {408, 429, 500, 502, 503, 504}
 _OLLAMA_CLOUD_SUFFIX_RE = re.compile(r"(?::cloud|-cloud)$", flags=re.IGNORECASE)
 _CONTROL_TOKEN_RE = re.compile(r"<\|[^|>]+?\|>")
 _THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", flags=re.DOTALL | re.IGNORECASE)
+_THINK_LEVEL_HINT_RE = re.compile(r"\b(low|medium|high|xhigh|level|effort|must be|one of)\b", flags=re.IGNORECASE)
 
 # USD per 1M tokens: (input, cached_input, output)
 OLLAMA_CLOUD_RATES_PER_1M: dict[str, tuple[float, float, float]] = {
@@ -94,6 +95,25 @@ def is_ollama_cloud_model(model: str | None) -> bool:
     """Returns True when model selects Ollama Cloud (:cloud or -cloud suffix)."""
     clean = str(model or "").strip().lower()
     return clean.endswith(":cloud") or clean.endswith("-cloud")
+
+
+def is_ollama_level_think_model(model: str | None) -> bool:
+    """Returns True for models requiring effort-level `think` strings instead of boolean `False`."""
+    clean = str(model or "").strip().lower()
+    return "gpt-oss" in clean or "muse-glimmer" in clean
+
+
+def is_known_bare_ollama_model(model: str | None) -> bool:
+    """Returns True for known bare local Ollama model IDs that omit a `:tag` separator."""
+    return str(model or "").strip().lower().startswith("muse-glimmer")
+
+
+def _is_think_level_required_error(err_low: str, wire_model: str) -> bool:
+    if is_ollama_level_think_model(wire_model):
+        return True
+    if "does not support" in err_low or "unsupported" in err_low:
+        return False
+    return bool(_THINK_LEVEL_HINT_RE.search(err_low))
 
 
 def strip_ollama_cloud_suffix(model: str) -> str:
@@ -177,6 +197,8 @@ def parse_model_spec(
 
     if is_ollama_cloud_model(raw):
         return "ollama", raw, True
+    if is_known_bare_ollama_model(raw):
+        return "ollama", raw, False
     if ":" in raw:
         return "ollama", raw, False
     if low.startswith("gemini"):
@@ -206,7 +228,11 @@ def _default_model_for_role(provider: str, role: str, *, force_cloud: bool) -> s
             return ensure_ollama_cloud_tag(base_cloud)
         local_base = os.environ.get("OLLAMA_LLM_MODEL") or "qwen4:35b-a3b-q4_K_M"
         if norm_role == "thinking":
-            return os.environ.get("OLLAMA_THINKING_MODEL") or local_base
+            return (
+                os.environ.get("OLLAMA_THINKING_MODEL")
+                or os.environ.get("OLLAMA_LLM_MODEL")
+                or "muse-glimmer-1.5"
+            )
         if norm_role == "fast":
             return os.environ.get("OLLAMA_FAST_MODEL") or local_base
         return local_base
@@ -676,7 +702,7 @@ def ollama_chat(
         payload["format"] = "json"
 
     if think is not None and wire_model not in _NO_THINK_MODELS:
-        if "gpt-oss" in wire_model.lower() or wire_model in _LEVEL_THINK_MODELS:
+        if is_ollama_level_think_model(wire_model) or wire_model in _LEVEL_THINK_MODELS:
             if think is False:
                 payload["think"] = "low"
             elif think is True:
@@ -763,7 +789,7 @@ def ollama_chat(
             err_low = err_body.lower()
             if exc.code == 400 and "think" in payload and "think" in err_low and think_adjusted < 2:
                 think_adjusted += 1
-                if payload.get("think") is False and "gpt-oss" in wire_model.lower():
+                if payload.get("think") is False and _is_think_level_required_error(err_low, wire_model):
                     payload["think"] = "low"
                     _LEVEL_THINK_MODELS.add(wire_model)
                 else:
@@ -943,15 +969,23 @@ def ollama_chat_structured(
         agg_usage["is_cloud"] = bool(res.get("is_cloud"))
 
         raw_text = str(res.get("text") or "").strip()
+        is_level_model = is_ollama_level_think_model(model)
         if res.get("done_reason") == "length":
             print(
                 f"  ⚠️ [ollama:{model}] Response hit token limit (done_reason=length) during structured output.",
                 file=sys.stderr,
             )
-            if active_think is not False:
+            if is_level_model:
+                active_think = "low"
+                effective_max_output_tokens = min(32768, max(effective_max_output_tokens * 2, 16384))
+            elif active_think is not False:
                 active_think = False
-        elif not raw_text and int(res.get("thoughts_tokens") or 0) > 0 and active_think is not False:
-            active_think = False
+        elif not raw_text and int(res.get("thoughts_tokens") or 0) > 0:
+            if is_level_model:
+                active_think = "low"
+                effective_max_output_tokens = min(32768, max(effective_max_output_tokens * 2, 16384))
+            elif active_think is not False:
+                active_think = False
 
         json_str = extract_json_payload(raw_text)
         try:
@@ -1328,6 +1362,7 @@ def ollama_chat_with_tools(
     final_texts: list[str] = []
     stop_reason = StopReason.UNSPECIFIED
     active_think = think
+    active_max_output_tokens = max_output_tokens
     active_repeat_penalty: float | None = None
     empty_turn_retries = 0
     rep_loop_retries = 0
@@ -1356,7 +1391,7 @@ def ollama_chat_with_tools(
                     messages,
                     tools=tool_schemas if tool_schemas else None,
                     think=active_think,
-                    max_output_tokens=max_output_tokens,
+                    max_output_tokens=active_max_output_tokens,
                     repeat_penalty=active_repeat_penalty,
                     on_chunk=on_chunk,
                 )
@@ -1421,14 +1456,18 @@ def ollama_chat_with_tools(
                 stop_reason = post_stop
             break
         if not calls and not raw_text.strip():
-            if active_think is not False and (
+            is_level_model = is_ollama_level_think_model(model)
+            min_think = "low" if is_level_model else False
+            if active_think != min_think and (
                 res.get("done_reason") == "length" or int(res.get("thoughts_tokens") or 0) > 0
             ):
                 print(
-                    f"  ⚠️ [ollama:{model}] Empty tool/text output after thinking (done_reason={res.get('done_reason')}); retrying with think=False...",
+                    f"  ⚠️ [ollama:{model}] Empty tool/text output after thinking (done_reason={res.get('done_reason')}); retrying with think={min_think!r}...",
                     file=sys.stderr,
                 )
-                active_think = False
+                active_think = min_think
+                if is_level_model and active_max_output_tokens is not None and int(active_max_output_tokens) < 16384:
+                    active_max_output_tokens = min(32768, max(int(active_max_output_tokens) * 2, 16384))
                 continue
             if empty_turn_retries < 1:
                 empty_turn_retries += 1
@@ -1436,7 +1475,9 @@ def ollama_chat_with_tools(
                     f"  ⚠️ [ollama:{model}] Empty assistant turn (no content or tool_calls; thoughts={res.get('thoughts_tokens')}); retrying once...",
                     file=sys.stderr,
                 )
-                active_think = False
+                active_think = min_think
+                if is_level_model and active_max_output_tokens is not None and int(active_max_output_tokens) < 16384:
+                    active_max_output_tokens = min(32768, max(int(active_max_output_tokens) * 2, 16384))
                 continue
             post_stop = _check_budget_stop_reason(
                 budget_config,

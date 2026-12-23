@@ -50,9 +50,9 @@ from ollama_client import (  # noqa: E402
     unload_local_ollama_model,
 )
 
-DEFAULT_LOCAL_OVERLORD_PLANNER_MODEL = "qwen4:35b-a3b-q4_K_M"
+DEFAULT_LOCAL_OVERLORD_PLANNER_MODEL = "muse-glimmer-1.5"
 DEFAULT_LOCAL_OVERLORD_BUILDER_MODEL = "qwen4:35b-a3b-q4_K_M"
-DEFAULT_LOCAL_OVERLORD_VISION_MODEL = "gemma4:26b"
+DEFAULT_LOCAL_OVERLORD_VISION_MODEL = "qwen4:35b-a3b-q4_K_M"
 DEFAULT_LOCAL_OVERLORD_FAST_MODEL = "qwen4:35b-a3b-q4_K_M"
 
 DEFAULT_CLOUD_OVERLORD_PLANNER_MODEL = "kimi-k3.1-pro:cloud"
@@ -123,7 +123,11 @@ def _default_overlord_model(provider: str, role: str, *, force_cloud: bool) -> s
         # Only honor OVERLORD_* env if it isn't a Gemini model ID when provider == ollama
         chosen = defaults.get(r, local_fallback)
         if chosen.lower().startswith("gemini-"):
-            return DEFAULT_LOCAL_OVERLORD_VISION_MODEL if r == "vision" else local_fallback
+            if r == "vision":
+                return DEFAULT_LOCAL_OVERLORD_VISION_MODEL
+            if r == "planner":
+                return DEFAULT_LOCAL_OVERLORD_PLANNER_MODEL
+            return local_fallback
         return chosen
 
     # Gemini defaults

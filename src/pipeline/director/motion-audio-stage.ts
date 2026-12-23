@@ -970,7 +970,7 @@ options?: GenerateMotionOptions,
               model:
                 ctx.options.qaModel ||
                 (resolvedQaProvider === "ollama"
-                  ? process.env.OLLAMA_VISION_MODEL || "gemma4:26b"
+                  ? process.env.OLLAMA_VISION_MODEL || "qwen4:35b-a3b-q4_K_M"
                   : process.env.GEMINI_MODEL || "gemini-helium"),
               useDecisionGate: ctx.options.qaDecisionGate,
               decisionProvider: ctx.options.decisionProvider,

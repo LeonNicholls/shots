@@ -164,6 +164,7 @@ const DEFAULT_PRICING: PricingRecord = {
     "ollama-llm": {
       "qwen4:35b-a3b-q4_K_M": { unit_price: 0.0, unit_type: "free" },
       "gemma4:26b": { unit_price: 0.0, unit_type: "free" },
+      "muse-glimmer-1.5": { unit_price: 0.0, unit_type: "free" },
       default: { unit_price: 0.0, unit_type: "free" },
     },
     "ollama-cloud": {

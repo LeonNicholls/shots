@@ -18,7 +18,10 @@ import { OllamaDecisionProvider } from "./providers/ollama-decision-provider";
 import {
   createOllamaClient,
   extractJsonPayload,
+  isOllamaLevelThinkModel,
+  isThinkLevelRequiredError,
   isThinkUnsupportedError,
+  resolveLocalOllamaNumCtx,
   retryOllamaOperation,
 } from "./providers/ollama-client";
 
@@ -438,7 +441,7 @@ export class VisualQAGate {
         options.model || process.env.GEMINI_MODEL || "gemini-helium";
     } else {
       this.modelName =
-        options.model || process.env.OLLAMA_VISION_MODEL || "gemma4";
+        options.model || process.env.OLLAMA_VISION_MODEL || "qwen4:35b-a3b-q4_K_M";
     }
 
     if (isDecisionGateEnabled(options.useDecisionGate)) {
@@ -572,10 +575,11 @@ export class VisualQAGate {
       wireModel,
     )
       ? undefined
-      : wireModel.toLowerCase().includes("gpt-oss") ||
+      : isOllamaLevelThinkModel(wireModel) ||
           this.ollamaLevelThinkModels.has(wireModel)
         ? "low"
         : false;
+    const numCtx = isDirectCloud ? undefined : resolveLocalOllamaNumCtx();
     let thinkAdjustments = 0;
 
     return retryOllamaOperation(
@@ -586,6 +590,7 @@ export class VisualQAGate {
             messages,
             format,
             ...(thinkValue !== undefined ? { think: thinkValue } : {}),
+            ...(numCtx !== undefined ? { options: { num_ctx: numCtx } } : {}),
             ...(!isDirectCloud
               ? { keep_alive: process.env.OLLAMA_KEEP_ALIVE ?? "5m" }
               : {}),
@@ -601,7 +606,7 @@ export class VisualQAGate {
               thinkAdjustments++;
               if (
                 thinkValue === false &&
-                wireModel.toLowerCase().includes("gpt-oss")
+                isThinkLevelRequiredError(err, wireModel)
               ) {
                 thinkValue = "low";
                 this.ollamaLevelThinkModels.add(wireModel);

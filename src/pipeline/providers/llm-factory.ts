@@ -100,7 +100,7 @@ function defaultModelFor(
       return (
         process.env.OLLAMA_CLOUD_VISION_MODEL ||
         process.env.OLLAMA_VISION_MODEL ||
-        "gemma4:26b"
+        "qwen4:35b-a3b-q4_K_M"
       );
     }
     if (tier === "decision") {
@@ -117,7 +117,10 @@ function defaultModelFor(
   const localBase = process.env.OLLAMA_LLM_MODEL || "qwen4:35b-a3b-q4_K_M";
   if (tier === "thinking") {
     return (
-      process.env.OLLAMA_THINKING_MODEL || fallbackWorkhorseModel || localBase
+      process.env.OLLAMA_THINKING_MODEL ||
+      fallbackWorkhorseModel ||
+      process.env.OLLAMA_LLM_MODEL ||
+      "muse-glimmer-1.5"
     );
   }
   if (tier === "fast") {
@@ -128,7 +131,7 @@ function defaultModelFor(
       : process.env.OLLAMA_FAST_MODEL || localBase;
   }
   if (tier === "qa") {
-    return process.env.OLLAMA_VISION_MODEL || "gemma4:26b";
+    return process.env.OLLAMA_VISION_MODEL || "qwen4:35b-a3b-q4_K_M";
   }
   if (tier === "decision") {
     return process.env.OLLAMA_DECISION_MODEL || "nimble";
@@ -243,7 +246,9 @@ export function resolveDirectorLlmBundle(
     workhorse.provider,
     defaultForceCloud || workhorse.isCloud,
     "thinking",
-    workhorse.provider === "ollama" ? workhorse.model : undefined,
+    effectiveWorkhorseSpec && workhorse.provider === "ollama"
+      ? workhorse.model
+      : undefined,
   );
 
   const envOptimizerProvider =

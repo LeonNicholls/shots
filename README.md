@@ -37,9 +37,9 @@ Enable one person to turn a script into a coherent film package: storyboard, pre
 - **Runtime:** Node.js (CommonJS by default, as per `package.json`).
 - **AI Engines:**
   - **Ollama:**
-    - `gemma4:26b` for local visual QA escalation and vision tasks (paired with `gemini-decision-2` pre-gate).
-    - `qwen4:35b-a3b-q4_K_M` for local LLM prompt optimization and structured extraction.
-    - `moondream` for lightweight image description fallback.
+    - `muse-glimmer-1.5` for local thinking/planning tasks (`OLLAMA_THINKING_MODEL`).
+    - `qwen4:35b-a3b-q4_K_M` for local workhorse prose, prompt optimization, structured extraction, and visual QA escalation (`OLLAMA_LLM_MODEL` / `OLLAMA_VISION_MODEL`, paired with `gemini-decision-2` pre-gate).
+    - `gemma4:26b` / `moondream` as optional 100%-VRAM fast extraction or lightweight image description fallbacks.
   - **ComfyUI:** For image, video, music, and speech generation using the workflows in `./comfy` (including Flux.2 Dev for multi-reference image editing).
 
 ## Standards & Conventions
@@ -260,8 +260,9 @@ For any testing or debugging find ways to limit the use of cloud-based models. U
    OVERLORD_DECISION_VERIFY=1                 # Set to 0 to disable Tier-0 Decisions pre-gate in 3D set verify_scene.py
 
    # Local Ollama Offload (Optional, $0 cloud token cost)
-   OLLAMA_LLM_MODEL=qwen4:35b-a3b-q4_K_M               # Local LLM for PromptOptimizer when PROMPT_OPTIMIZER_PROVIDER=ollama
-   OLLAMA_VISION_MODEL=gemma4:26b             # Local VLM for VisualQAGate when QA_PROVIDER=ollama (with gemini-decision-2 pre-gate)
+   OLLAMA_THINKING_MODEL=muse-glimmer-1.5     # Local LLM for thinking/planning, Overlord blueprints, and tool loops
+   OLLAMA_LLM_MODEL=qwen4:35b-a3b-q4_K_M               # Local LLM for workhorse prose and PromptOptimizer when PROMPT_OPTIMIZER_PROVIDER=ollama
+   OLLAMA_VISION_MODEL=qwen4:35b-a3b-q4_K_M   # Local VLM for VisualQAGate when QA_PROVIDER=ollama (with gemini-decision-2 pre-gate)
    # PROMPT_OPTIMIZER_PROVIDER=ollama         # Set to 'ollama' to run per-shot prompt optimization locally
    # QA_PROVIDER=ollama                       # Set to 'ollama' to run Visual QA escalation locally
    DIRECTOR_STYLE_BATCH=1                     # Default multi-shot `director style` runs to Gemini Batch API (50% off images; override with --no-batch)
@@ -299,13 +300,14 @@ For any testing or debugging find ways to limit the use of cloud-based models. U
    | `GEMINI_THINKING_LEVEL`                  | Optional global thinking-level override (`MINIMAL`, `LOW`, `MEDIUM`, `HIGH`). Leave unset for calibrated per-task levels.  | Unset (per-task)                                  |
    | `GEMINI_SERVICE_TIER`                    | Gemini API service tier (`flex` for 50% off synchronous calls with 10-min queue patience, `standard`, or `priority`).      | `standard` (`.env` sets `flex`)                   |
    | `PROMPT_OPTIMIZER_PROVIDER`              | Provider for `PromptOptimizer` (`gemini` or `ollama`).                                                                     | `gemini`                                          |
+   | `OLLAMA_THINKING_MODEL`                  | Local Ollama thinking/planning model for Director shotlist, Overlord planner, and Script Writer Stage 1.                 | `muse-glimmer-1.5`                                |
    | `OLLAMA_LLM_MODEL`                       | Local Ollama text model used when `PROMPT_OPTIMIZER_PROVIDER=ollama`.                                                      | `qwen4:35b-a3b-q4_K_M`                            |
    | `QA_PROVIDER`                            | Default Visual QA escalation provider (`gemini` or `ollama`, both fronted by `gemini-decision-2`).                         | `gemini`                                          |
-   | `OLLAMA_VISION_MODEL`                    | Local Ollama vision model used when `--qa-provider ollama` / `QA_PROVIDER=ollama`.                                         | `gemma4:26b` (fallback `gemma4`)                  |
+   | `OLLAMA_VISION_MODEL`                    | Local Ollama vision model used when `--qa-provider ollama` / `QA_PROVIDER=ollama`.                                         | `qwen4:35b-a3b-q4_K_M`                            |
    | `DIRECTOR_STYLE_BATCH`                   | When `1`, defaults multi-shot `director style` runs to `--batch` (50% off Nano Banana; override with `--no-batch`).        | `0` (`.env` sets `1`)                             |
    | `OVERLORD_SPLIT_PLANNER_BUILDER`         | Splits Project Overlord into Phase 1a planner (`GEMINI_THINKING_MODEL`) and Phase 1b–5 builder (`OVERLORD_BUILDER_MODEL`). | `1` (enabled)                                     |
    | `OVERLORD_PROVIDER`                      | Default model provider for Project Overlord (`gemini`, `ollama`, or `ollama-cloud`; overridden by `--provider`).           | `gemini`                                          |
-   | `OVERLORD_VISION_MODEL`                  | Vision model override for Overlord v2 staging review (`reviewer.py`).                                                      | Provider default (`gemma4:26b` / `kimi` / Gemini) |
+   | `OVERLORD_VISION_MODEL`                  | Vision model override for Overlord v2 staging review (`reviewer.py`).                                                      | Provider default (`qwen4:35b-a3b-q4_K_M` / `kimi` / Gemini) |
    | `OVERLORD_OLLAMA_FREE_VRAM`              | Unloads local Ollama models (`keep_alive: 0`) before ComfyUI / Blender GPU renders in Project Overlord (`0` disables).     | `1` (enabled)                                     |
    | `GOOGLE_APPLICATION_CREDENTIALS`         | Path to Google Cloud Service Account JSON key (for Veo, Cloud TTS).                                                        | Optional (cloud video/TTS)                        |
    | `OPENAI_API_KEY`                         | OpenAI API key for DALL-E / GPT image generation.                                                                          | Optional (required for `openai-gpt-image-2`)      |
@@ -1062,8 +1064,8 @@ npx tsx src/cli.ts director style \
 | `--interactive` | `false` | Interactive styling mode: pauses after each turn image is saved to allow visual verification, retry, or acceptance before proceeding. |
 | `--qa` / `--no-qa` | `true` (enabled) | Enable or disable automated Visual QA gate and hard-invariant validation. |
 | `--no-decision-qa` | `false` (Decision gate enabled) | Disable the Tier-0 `gemini-decision-2` pre-gate in Visual QA and escalate directly to `--qa-model`. |
-| `--qa-provider <name>` | `gemini` | Visual QA provider: `gemini` (cloud) or `ollama` (local `gemma4:26b`, fronted by `gemini-decision-2` pre-gate). |
-| `--qa-model <model>` | _(auto)_ | Explicit model for Visual QA (`gemini-helium` or `gemma4:26b`). |
+| `--qa-provider <name>` | `gemini` | Visual QA provider: `gemini` (cloud) or `ollama` (local `qwen4:35b-a3b-q4_K_M`, fronted by `gemini-decision-2` pre-gate). |
+| `--qa-model <model>` | _(auto)_ | Explicit model for Visual QA (`gemini-helium` or `qwen4:35b-a3b-q4_K_M`). |
 | `--style-passes <passes>` | `auto` | Style pass mode (`auto`, `1`, `2`, `3`): `auto` uses 1 pass when re-anchoring static cutbacks to pose-matched camera plates and 2 passes with character+location lighting anchors otherwise. |
 | `--batch` / `--no-batch` | `false` (`true` when `DIRECTOR_STYLE_BATCH=1` for multi-shot runs) | Use the Gemini Batch API for 50% lower Nano Banana image costs across pre-production sheets, multi-set location refs, and shot styling waves (incompatible with `--interactive`). |
 | `--batch-min-size <number>` | `2` | Minimum queued requests required to submit a Batch API job; smaller flushes fall back to real-time so lone stragglers don't add a full batch wait (set `1` to force batching single-request tails). |

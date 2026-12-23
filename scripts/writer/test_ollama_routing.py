@@ -121,7 +121,7 @@ class TestOllamaRoutingAndClient(unittest.TestCase):
         with mock.patch.dict(os.environ, {}, clear=True):
             t_local = ollama_client.resolve_writer_model_target("thinking", provider="ollama")
             w_local = ollama_client.resolve_writer_model_target("workhorse", provider="ollama")
-            self.assertEqual((t_local["provider"], t_local["model"], t_local["is_cloud"]), ("ollama", "qwen4:35b-a3b-q4_K_M", False))
+            self.assertEqual((t_local["provider"], t_local["model"], t_local["is_cloud"]), ("ollama", "muse-glimmer-1.5", False))
             self.assertEqual((w_local["provider"], w_local["model"], w_local["is_cloud"]), ("ollama", "qwen4:35b-a3b-q4_K_M", False))
 
             t_cloud = ollama_client.resolve_writer_model_target("thinking", provider="ollama-cloud")
@@ -1525,6 +1525,50 @@ class TestOllamaRoutingAndClient(unittest.TestCase):
         ollama_client.compact_ollama_messages(poisoned, max_chars=100_000, min_keep_tail=4)
         _assert_valid_roles(poisoned)
         self.assertEqual([m["role"] for m in poisoned], ["system", "user"])
+
+    def test_muse_glimmer_bare_routing_level_think_and_400_fallback(self):
+        self.assertEqual(
+            ollama_client.parse_model_spec("muse-glimmer-1.5", default_provider="gemini"),
+            ("ollama", "muse-glimmer-1.5", False),
+        )
+        seen_payloads: list[dict] = []
+
+        def fake_urlopen(req, timeout=None):
+            payload = json.loads(req.data.decode("utf-8"))
+            seen_payloads.append(payload)
+            if payload.get("model") == "mystery-level:30b" and payload.get("think") is False:
+                hdrs = email.message.Message()
+                raise urllib.error.HTTPError(
+                    req.full_url,
+                    400,
+                    "Bad Request",
+                    hdrs,
+                    io.BytesIO(b'{"error":"invalid think value: must be one of low, medium, high"}'),
+                )
+            return _FakeHttpResponse(
+                _ndjson_bytes(
+                    {
+                        "message": {"content": "ok"},
+                        "prompt_eval_count": 10,
+                        "eval_count": 4,
+                        "done": True,
+                        "done_reason": "stop",
+                    }
+                )
+            )
+
+        with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            ollama_client.ollama_chat("muse-glimmer-1.5", [{"role": "user", "content": "hi"}], think=False)
+            ollama_client.ollama_chat("muse-glimmer-1.5", [{"role": "user", "content": "hi"}], think=True)
+            ollama_client.ollama_chat("mystery-level:30b", [{"role": "user", "content": "hi"}], think=False)
+            ollama_client.ollama_chat("mystery-level:30b", [{"role": "user", "content": "hi"}], think=False)
+
+        self.assertEqual(seen_payloads[0].get("think"), "low")
+        self.assertEqual(seen_payloads[1].get("think"), "medium")
+        self.assertEqual(seen_payloads[2].get("think"), False)
+        self.assertEqual(seen_payloads[3].get("think"), "low")
+        self.assertEqual(seen_payloads[4].get("think"), "low")
+        self.assertIn("mystery-level:30b", ollama_client._LEVEL_THINK_MODELS)
 
 
 if __name__ == "__main__":

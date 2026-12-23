@@ -41,6 +41,7 @@ class TestRunCommandAndRouting(unittest.TestCase):
         self.assertEqual(parse_model_spec("ollama-cloud:kimi-k3.1-pro"), ("ollama", "kimi-k3.1-pro:cloud"))
         self.assertEqual(parse_model_spec("gpt-oss:120b-cloud"), ("ollama", "gpt-oss:120b-cloud"))
         self.assertEqual(parse_model_spec("gemma4:cloud"), ("ollama", "gemma4:cloud"))
+        self.assertEqual(parse_model_spec("muse-glimmer-1.5"), ("ollama", "muse-glimmer-1.5"))
         self.assertEqual(parse_model_spec("gpt-6.2-sol"), ("openai", "gpt-6.2-sol"))
         self.assertEqual(parse_model_spec("claude-sonnet-5.5"), ("anthropic", "claude-sonnet-5.5"))
 

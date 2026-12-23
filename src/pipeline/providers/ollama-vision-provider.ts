@@ -1,14 +1,25 @@
 import { VisionProvider } from '../../types/providers';
-import { createOllamaClient, extractJsonPayload, retryOllamaOperation } from './ollama-client';
+import {
+  createOllamaClient,
+  extractJsonPayload,
+  isOllamaLevelThinkModel,
+  isThinkLevelRequiredError,
+  isThinkUnsupportedError,
+  resolveLocalOllamaNumCtx,
+  retryOllamaOperation,
+} from './ollama-client';
 
 /**
  * Image validation provider using local Ollama vision models (e.g., moondream, gemma, llama3.2-vision).
  */
 export class OllamaVisionProvider implements VisionProvider {
+  private noThinkModels = new Set<string>();
+  private levelThinkModels = new Set<string>();
+
   /**
-   * @param model Name of the local model to use (default: gemma4).
+   * @param model Name of the local model to use (default: qwen4:35b-a3b-q4_K_M).
    */
-  constructor(private model: string = 'gemma4') { }
+  constructor(private model: string = 'qwen4:35b-a3b-q4_K_M') { }
 
   /**
    * Validates if a generated image matches a cinematic prompt.
@@ -57,24 +68,57 @@ export class OllamaVisionProvider implements VisionProvider {
 
     try {
       const { client, wireModel, isDirectCloud } = createOllamaClient(this.model);
-      const response = await retryOllamaOperation(
-        () =>
-          client.chat({
-            model: wireModel,
-            messages: [
-              {
-                role: 'system',
-                content: systemInstruction
-              },
-              {
-                role: 'user',
-                content: userMessage,
-                images: images
+      const numCtx = isDirectCloud ? undefined : resolveLocalOllamaNumCtx();
+      let thinkValue: boolean | 'low' | undefined = this.noThinkModels.has(wireModel)
+        ? undefined
+        : isOllamaLevelThinkModel(wireModel) || this.levelThinkModels.has(wireModel)
+          ? 'low'
+          : false;
+      let thinkAdjustments = 0;
+
+      const response: any = await retryOllamaOperation(
+        async () => {
+          while (true) {
+            const payload: Record<string, unknown> = {
+              model: wireModel,
+              messages: [
+                {
+                  role: 'system',
+                  content: systemInstruction
+                },
+                {
+                  role: 'user',
+                  content: userMessage,
+                  images: images
+                }
+              ],
+              format: 'json',
+              ...(thinkValue !== undefined ? { think: thinkValue } : {}),
+              ...(numCtx !== undefined ? { options: { num_ctx: numCtx } } : {}),
+              ...(!isDirectCloud ? { keep_alive: process.env.OLLAMA_KEEP_ALIVE ?? '5m' } : {}),
+            };
+            try {
+              return await client.chat(payload as any);
+            } catch (err) {
+              if (
+                thinkValue !== undefined &&
+                thinkAdjustments < 2 &&
+                isThinkUnsupportedError(err)
+              ) {
+                thinkAdjustments++;
+                if (thinkValue === false && isThinkLevelRequiredError(err, wireModel)) {
+                  thinkValue = 'low';
+                  this.levelThinkModels.add(wireModel);
+                } else {
+                  thinkValue = undefined;
+                  this.noThinkModels.add(wireModel);
+                }
+                continue;
               }
-            ],
-            format: 'json',
-            ...(!isDirectCloud ? { keep_alive: process.env.OLLAMA_KEEP_ALIVE ?? '5m' } : {}),
-          }),
+              throw err;
+            }
+          }
+        },
         { label: `ollama-vision:${this.model}` }
       );
 

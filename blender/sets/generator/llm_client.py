@@ -100,7 +100,8 @@ def estimate_usd_cost(
     if is_ollama_cloud_model(model) or prov == "ollama-cloud":
         rate_in, rate_cached, rate_out = lookup_ollama_cloud_rate(model)
         return ((uncached * rate_in) + (cached * rate_cached) + (out_cnt * rate_out)) / 1_000_000.0
-    if prov == "ollama" or (":" in str(model or "") and not str(model or "").lower().startswith("gemini")):
+    model_low = str(model or "").strip().lower()
+    if prov == "ollama" or model_low.startswith("muse-glimmer") or (":" in model_low and not model_low.startswith("gemini")):
         return 0.0
 
     rate_in, rate_out = _MODEL_RATES_PER_1M.get(model, (1.50, 7.50))

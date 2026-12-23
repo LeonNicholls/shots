@@ -120,7 +120,7 @@ export async function generateLocationRefs(
   const resolvedQaModel =
     ctx.options.qaModel ||
     (resolvedQaProvider === "ollama"
-      ? process.env.OLLAMA_VISION_MODEL || "gemma4:26b"
+      ? process.env.OLLAMA_VISION_MODEL || "qwen4:35b-a3b-q4_K_M"
       : process.env.GEMINI_MODEL || "gemini-helium");
   if (!qaGate && ctx.options.qaEnabled !== false) {
     qaGate = new VisualQAGate({

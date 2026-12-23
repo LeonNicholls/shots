@@ -165,6 +165,10 @@ class TestDirectorAgentTools(unittest.TestCase):
             parse_model_spec("ollama-cloud:mistral-large-4"),
             ("ollama", "mistral-large-4:cloud", True),
         )
+        self.assertEqual(
+            parse_model_spec("muse-glimmer-1.5", default_provider="gemini"),
+            ("ollama", "muse-glimmer-1.5", False),
+        )
 
         cloud_ep = resolve_ollama_endpoint("kimi-k3.1-pro:cloud", ollama_api_key="ok-secret")
         self.assertTrue(cloud_ep["is_direct_cloud"])

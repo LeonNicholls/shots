@@ -73,6 +73,8 @@ class DecisionResponse:
 _OLLAMA_SYSTEMONE_MODELS = frozenset({"nimble", "tev1", "clef", "clef-flash"})
 _OLLAMA_CLOUD_SUFFIX_RE = re.compile(r"[:\-]cloud$", re.IGNORECASE)
 _OLLAMA_CLOUD_OFF_PEAK_MODELS = frozenset({"deepseek-v4.1-flash", "deepseek-v4-pro"})
+_THINK_LEVEL_HINT_RE = re.compile(r"\b(low|medium|high|xhigh|level|effort|must be|one of)\b", re.IGNORECASE)
+DEFAULT_OLLAMA_CONTEXT_LENGTH = 32768
 # Pay-as-you-go rates (USD per 1M tokens: input, cached_input, output)
 _OLLAMA_CLOUD_RATES_PER_1M: dict[str, tuple[float, float, float]] = {
     "beam": (0.125, 0.015, 0.40),
@@ -113,6 +115,27 @@ def is_ollama_cloud_model(model: str) -> bool:
     """Return True when a model tag selects Ollama Cloud (:cloud or -cloud suffix)."""
     clean = model.strip().lower()
     return clean.endswith(":cloud") or clean.endswith("-cloud")
+
+
+def is_ollama_level_think_model(model: str | None) -> bool:
+    """Return True for models requiring effort-level `think` strings instead of boolean `False`."""
+    clean = str(model or "").strip().lower()
+    return "gpt-oss" in clean or "muse-glimmer" in clean
+
+
+def _is_think_level_required_error(err_low: str, wire_model: str) -> bool:
+    if is_ollama_level_think_model(wire_model):
+        return True
+    if "does not support" in err_low or "unsupported" in err_low:
+        return False
+    return bool(_THINK_LEVEL_HINT_RE.search(err_low))
+
+
+def _local_ollama_num_ctx() -> int:
+    raw = os.environ.get("OLLAMA_CONTEXT_LENGTH", "").strip()
+    if raw.isdigit() and int(raw) > 0:
+        return int(raw)
+    return DEFAULT_OLLAMA_CONTEXT_LENGTH
 
 
 def strip_ollama_cloud_suffix(model: str) -> str:
@@ -2078,7 +2101,7 @@ class OllamaProvider(BaseProvider):
             messages.append({"role": "system", "content": packet.stable_prefix})
         messages.append({"role": "user", "content": packet.dynamic_suffix})
         num_predict = int(packet.max_output_tokens)
-        if wire_model in self._always_think_models:
+        if wire_model in self._always_think_models or is_ollama_level_think_model(wire_model):
             if packet.purpose in {"writer_scene", "dialogue_polish"}:
                 num_predict = max(num_predict, 12288)
             else:
@@ -2087,6 +2110,8 @@ class OllamaProvider(BaseProvider):
             "temperature": packet.temperature,
             "num_predict": num_predict,
         }
+        if not is_ollama_cloud_model(model) and not self.is_cloud_host:
+            options["num_ctx"] = _local_ollama_num_ctx()
         eff_min_p = packet.min_p if packet.min_p is not None else packet.metadata.get("min_p")
         if eff_min_p is not None:
             options["min_p"] = float(eff_min_p)
@@ -2141,13 +2166,22 @@ class OllamaProvider(BaseProvider):
         )
         if want_no_think and wire_model not in self._no_think_models:
             if (
-                "gpt-oss" in wire_model.lower()
+                is_ollama_level_think_model(wire_model)
                 or wire_model in self._level_think_models
                 or wire_model in self._always_think_models
             ):
                 payload["think"] = "low"
             else:
                 payload["think"] = False
+        elif (
+            not want_no_think
+            and wire_model not in self._no_think_models
+            and "muse-glimmer" in wire_model.lower()
+        ):
+            payload["think"] = str(
+                packet.metadata.get("ollama_think")
+                or ("high" if packet.tier == ModelTier.FRONTIER.value else "medium")
+            )
         sent_think_false = payload.get("think") is False
 
         text_parts: list[str] = []
@@ -2241,7 +2275,7 @@ class OllamaProvider(BaseProvider):
                     old_np = int(options.get("num_predict") or 1024)
                     if wire_model not in self._no_think_models and payload.get("think") is not False:
                         if (
-                            "gpt-oss" in wire_model.lower()
+                            is_ollama_level_think_model(wire_model)
                             or wire_model in self._level_think_models
                             or wire_model in self._always_think_models
                         ):
@@ -2269,7 +2303,7 @@ class OllamaProvider(BaseProvider):
                 err_body = exc.read().decode("utf-8", errors="ignore") if hasattr(exc, "read") else str(exc)
                 if exc.code == 400 and "think" in payload and "think" in err_body.lower() and think_adjusted < 2:
                     think_adjusted += 1
-                    if payload.get("think") is False and "gpt-oss" in wire_model.lower():
+                    if payload.get("think") is False and _is_think_level_required_error(err_body.lower(), wire_model):
                         payload["think"] = "low"
                         self._level_think_models.add(wire_model)
                     else:
@@ -2402,10 +2436,11 @@ def default_tier_models_for_provider(provider_name: str) -> dict[str, str]:
     """Return tier -> model mapping appropriate for the active provider."""
     p = provider_name.strip().lower()
     if p == "ollama":
-        base = os.environ.get("OLLAMA_LLM_MODEL") or "qwen4:35b-a3b-q4_K_M"
+        env_llm = os.environ.get("OLLAMA_LLM_MODEL")
+        base = env_llm or "qwen4:35b-a3b-q4_K_M"
         fast = os.environ.get("OLLAMA_FAST_MODEL") or base
         return {
-            ModelTier.FRONTIER.value: os.environ.get("OLLAMA_THINKING_MODEL") or base,
+            ModelTier.FRONTIER.value: os.environ.get("OLLAMA_THINKING_MODEL") or env_llm or "muse-glimmer-1.5",
             ModelTier.WORKHORSE.value: base,
             ModelTier.FAST.value: fast,
             ModelTier.DECISION.value: os.environ.get("OLLAMA_DECISION_MODEL") or fast,
@@ -2714,6 +2749,8 @@ class ModelRouter:
     def _is_always_thinking_model(self, model: str) -> bool:
         if self.provider.name != "ollama":
             return False
+        if is_ollama_level_think_model(model):
+            return True
         always = getattr(self.provider, "_always_think_models", ())
         if not always:
             return False
@@ -3330,6 +3367,8 @@ def parse_model_spec(spec: str, default_provider: str = "gemini") -> tuple[str, 
     # Bare model name without explicit provider prefix
     if is_ollama_cloud_model(raw):
         return "ollama", raw
+    if low.startswith("muse-glimmer"):
+        return "ollama", raw
     if low.startswith(("gemini", "gemma")):
         return "gemini", raw
     if low.startswith(("gpt-", "gpt_", "o1", "o3", "o4")):
@@ -3422,6 +3461,7 @@ def resolve_cinemas_role_defaults(
         else bool(has_ollama_cloud)
     )
 
+    local_plan_override = ""
     if cloud_ok:
         prose_spec = "ollama:kimi-k3.1-pro:cloud"
         lead_sandbox = "ollama:gemma4:cloud"
@@ -3433,13 +3473,15 @@ def resolve_cinemas_role_defaults(
         antagonist_sandbox = "openai:gpt-6.2-sol"
         fast_spec = "openai:gpt-6-luna"
     else:
-        local_base = os.environ.get("OLLAMA_LLM_MODEL") or "gemma4:26b"
+        local_base = os.environ.get("OLLAMA_LLM_MODEL") or "qwen4:35b-a3b-q4_K_M"
+        local_plan = os.environ.get("OLLAMA_THINKING_MODEL") or os.environ.get("OLLAMA_LLM_MODEL") or "muse-glimmer-1.5"
         prose_spec = f"ollama:{local_base}"
         lead_sandbox = f"ollama:{local_base}"
         antagonist_sandbox = f"ollama:{local_base}"
         fast_spec = f"ollama:{os.environ.get('OLLAMA_FAST_MODEL') or local_base}"
+        local_plan_override = f"ollama:{local_plan}"
 
-    plan_spec = "gemini:gemini-4-neon" if gem_ok else prose_spec
+    plan_spec = "gemini:gemini-4-neon" if gem_ok else (local_plan_override or prose_spec)
     audit_spec = "gemini:gemini-4-neon" if gem_ok else ("ollama:glm-5.4:cloud" if cloud_ok else plan_spec)
 
     judges: list[str] = []

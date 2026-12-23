@@ -9,7 +9,10 @@ import {
   createOllamaClient,
   extractJsonPayload,
   isOllamaDecisionModel,
+  isOllamaLevelThinkModel,
+  isThinkLevelRequiredError,
   isThinkUnsupportedError,
+  resolveLocalOllamaNumCtx,
   retryOllamaOperation,
   stripControlTokens,
 } from "./ollama-client";
@@ -189,11 +192,17 @@ export class OllamaLLMProvider implements LLMProvider {
     }
     const level = options?.thinkingLevel?.toUpperCase();
     const wantThink = level === "HIGH" || level === "MEDIUM";
-    const isGptOss =
-      wireModel.toLowerCase().includes("gpt-oss") ||
+    const lowerModel = wireModel.toLowerCase();
+    const isLevelModel =
+      isOllamaLevelThinkModel(wireModel) ||
       this.levelThinkModels.has(wireModel);
 
-    if (isGptOss) {
+    if (isLevelModel) {
+      if (lowerModel.includes("muse-glimmer")) {
+        if (level === "HIGH") return "high";
+        if (level === "MEDIUM") return "medium";
+        return "low";
+      }
       return wantThink ? "medium" : "low";
     }
     return wantThink;
@@ -240,21 +249,10 @@ export class OllamaLLMProvider implements LLMProvider {
 
   private resolveExplicitNumCtx(isDirectCloud: boolean): number | undefined {
     if (isDirectCloud) return undefined;
-    if (
-      typeof this.providerOptions.numCtx === "number" &&
-      Number.isFinite(this.providerOptions.numCtx) &&
-      this.providerOptions.numCtx > 0
-    ) {
-      return Math.round(this.providerOptions.numCtx);
-    }
-    if (!this.hasObjectOptions && process.env.VITEST === "true") {
-      return undefined;
-    }
-    const envRaw = Number(process.env.OLLAMA_CONTEXT_LENGTH);
-    if (Number.isFinite(envRaw) && envRaw > 0) {
-      return Math.round(envRaw);
-    }
-    return undefined;
+    return resolveLocalOllamaNumCtx(
+      this.providerOptions.numCtx,
+      !this.hasObjectOptions,
+    );
   }
 
   private async runChat(
@@ -308,7 +306,7 @@ export class OllamaLLMProvider implements LLMProvider {
               thinkAdjustments++;
               if (
                 thinkValue === false &&
-                wireModel.toLowerCase().includes("gpt-oss")
+                isThinkLevelRequiredError(err, wireModel)
               ) {
                 thinkValue = "low";
                 this.levelThinkModels.add(wireModel);

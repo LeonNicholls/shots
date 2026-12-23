@@ -119,6 +119,10 @@ describe("Ollama Provider Routing, Cloud Support & Tier-0 Decision Parity", () =
         provider: "ollama",
         model: "gemma4:26b",
       });
+      expect(parseModelSpec("muse-glimmer-1.5", "gemini")).toEqual({
+        provider: "ollama",
+        model: "muse-glimmer-1.5",
+      });
       expect(parseModelSpec("nimble", "gemini")).toEqual({
         provider: "ollama",
         model: "nimble",
@@ -235,6 +239,42 @@ describe("Ollama Provider Routing, Cloud Support & Tier-0 Decision Parity", () =
       expect(mockChat.mock.calls[3][0].think).toBe("low");
       expect(mockChat.mock.calls[3][0].keep_alive).toBeUndefined();
       expect(mockChat.mock.calls[4][0].think).toBe("medium");
+    });
+
+    it("maps muse-glimmer-1.5 thinking levels explicitly and retries level-required 400 errors with think='low'", async () => {
+      mockChat
+        .mockResolvedValueOnce({ message: { content: "glimmer low" } })
+        .mockResolvedValueOnce({ message: { content: "glimmer med" } })
+        .mockResolvedValueOnce({ message: { content: "glimmer high" } });
+
+      const glimmer = new OllamaLLMProvider("muse-glimmer-1.5", {
+        retryBaseDelayMs: 0,
+      });
+      await glimmer.generateText("Default");
+      await glimmer.generateText("Med", undefined, { thinkingLevel: "MEDIUM" });
+      await glimmer.generateText("High", undefined, { thinkingLevel: "HIGH" });
+
+      expect(mockChat.mock.calls[0][0].think).toBe("low");
+      expect(mockChat.mock.calls[1][0].think).toBe("medium");
+      expect(mockChat.mock.calls[2][0].think).toBe("high");
+
+      const levelErr = Object.assign(
+        new Error('400 invalid think value: must be one of "low", "medium", "high"'),
+        { status: 400 },
+      );
+      mockChat
+        .mockRejectedValueOnce(levelErr)
+        .mockResolvedValueOnce({ message: { content: "recovered" } })
+        .mockResolvedValueOnce({ message: { content: "cached low" } });
+
+      const unknownLevel = new OllamaLLMProvider("mystery-reasoner:14b", {
+        retryBaseDelayMs: 0,
+      });
+      expect(await unknownLevel.generateText("First")).toBe("recovered");
+      expect(await unknownLevel.generateText("Second")).toBe("cached low");
+      expect(mockChat.mock.calls[3][0].think).toBe(false);
+      expect(mockChat.mock.calls[4][0].think).toBe("low");
+      expect(mockChat.mock.calls[5][0].think).toBe("low");
     });
 
     it("retries generateObject with repeat_penalty: 1.15 on malformed output and skips unload() for cloud models", async () => {
@@ -555,9 +595,10 @@ describe("Ollama Provider Routing, Cloud Support & Tier-0 Decision Parity", () =
       expect(bundle.llmProviderName).toBe("ollama-llm");
       expect(bundle.model).toBe("qwen4:35b-a3b-q4_K_M");
       expect(bundle.thinkingProviderName).toBe("ollama-llm");
+      expect(bundle.thinkingModel).toBe("muse-glimmer-1.5");
       expect(bundle.fastProviderName).toBe("ollama-llm");
       expect(bundle.qaProvider).toBe("ollama");
-      expect(bundle.qaModel).toBe("gemma4:26b");
+      expect(bundle.qaModel).toBe("qwen4:35b-a3b-q4_K_M");
     });
 
     it("resolves pure Ollama Cloud bundle without GEMINI_API_KEY", () => {

@@ -471,6 +471,12 @@ class TestRouterAndCost(unittest.TestCase):
             r_fb = ModelRouter(provider=OllamaProvider())
             self.assertEqual(set(r_fb.tier_models.values()), {"inkling-2-mini"})
 
+        with patch.dict(os.environ, {}, clear=True):
+            r_def = ModelRouter(provider=OllamaProvider())
+            self.assertEqual(r_def.tier_models[ModelTier.FRONTIER.value], "muse-glimmer-1.5")
+            self.assertEqual(r_def.tier_models[ModelTier.WORKHORSE.value], "qwen4:35b-a3b-q4_K_M")
+            self.assertEqual(r_def.tier_models[ModelTier.FAST.value], "qwen4:35b-a3b-q4_K_M")
+
         r_oa = ModelRouter(provider=OpenAIProvider(api_key="test-key"))
         self.assertEqual(r_oa.tier_models[ModelTier.WORKHORSE.value], "gpt-6.2-sol")
         r_an = ModelRouter(provider=AnthropicProvider(api_key="test-key"))
@@ -2817,6 +2823,62 @@ class TestRouterAndCost(unittest.TestCase):
         self.assertAlmostEqual(seen_payloads[2]["options"].get("repeat_penalty"), 1.15)
         # Non-long-form purpose leaves repeat_penalty unset on attempt 1
         self.assertNotIn("repeat_penalty", seen_payloads[3]["options"])
+
+    def test_ollama_muse_glimmer_level_think_num_ctx_and_retry_floor(self) -> None:
+        seen_payloads: list[dict[str, Any]] = []
+
+        class _NDJSONResp:
+            def __init__(self, content: str, done_reason: str = "stop") -> None:
+                self._lines = [
+                    (json.dumps({"message": {"role": "assistant", "content": content}, "done": False}) + "\n").encode("utf-8"),
+                    (json.dumps({"message": {"role": "assistant", "content": ""}, "done": True, "done_reason": done_reason, "prompt_eval_count": 30, "eval_count": 10}) + "\n").encode("utf-8"),
+                ]
+
+            def __iter__(self):
+                return iter(self._lines)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        def _fake_urlopen(req, timeout=60):
+            del timeout
+            payload = json.loads(req.data.decode("utf-8"))
+            seen_payloads.append(payload)
+            if payload.get("model") == "muse-glimmer-1.5" and len(seen_payloads) == 4:
+                return _NDJSONResp("{bad json", done_reason="stop")
+            return _NDJSONResp('{"ok": true}')
+
+        prov = OllamaProvider(host="http://127.0.0.1:11434")
+        router = ModelRouter(
+            provider=prov,
+            tier_models={
+                "frontier": "muse-glimmer-1.5",
+                "workhorse": "muse-glimmer-1.5",
+                "fast": "muse-glimmer-1.5",
+                "decision": "nimble",
+            },
+        )
+        with patch.dict(os.environ, {"OLLAMA_CONTEXT_LENGTH": "32768"}), patch(
+            "urllib.request.urlopen", side_effect=_fake_urlopen
+        ):
+            # 1. want_no_think -> think="low" + num_ctx=32768
+            router.call(PromptPacket("sys", "fast", purpose="state_diff", tier=ModelTier.FAST.value, response_json=True))
+            # 2. FRONTIER planning -> think="high"
+            router.call(PromptPacket("sys", "plan", purpose="architect_01_charter", tier=ModelTier.FRONTIER.value, response_json=True))
+            # 3. WORKHORSE non-fast -> think="medium"
+            router.call(PromptPacket("sys", "work", purpose="critic_note", tier=ModelTier.WORKHORSE.value, response_json=True))
+            # 4. Malformed JSON on director_turn retries with num_predict >= 4096 (not shrunk to 512)
+            router.call(PromptPacket("sys", "dir", purpose="director_turn", tier=ModelTier.WORKHORSE.value, response_json=True, max_output_tokens=1024))
+
+        self.assertEqual(seen_payloads[0].get("think"), "low")
+        self.assertEqual(seen_payloads[0]["options"].get("num_ctx"), 32768)
+        self.assertEqual(seen_payloads[0]["options"].get("num_predict"), 4096)
+        self.assertEqual(seen_payloads[1].get("think"), "high")
+        self.assertEqual(seen_payloads[2].get("think"), "medium")
+        self.assertGreaterEqual(seen_payloads[4]["options"].get("num_predict", 0), 4096)
 
 
 if __name__ == "__main__":

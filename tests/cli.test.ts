@@ -1687,6 +1687,7 @@ describe("CLI atomic director subcommands & --json output", () => {
         await import("../src/cli.ts?test=shotlist_ollama_" + Date.now())
       ).parsePromise;
       expect(OllamaLLMProvider).toHaveBeenCalledWith("qwen4:35b-a3b-q4_K_M");
+      expect(OllamaLLMProvider).toHaveBeenCalledWith("muse-glimmer-1.5");
       expect(DirectorOrchestrator).toHaveBeenCalledWith(
         expect.anything(),
         undefined,
@@ -1695,6 +1696,7 @@ describe("CLI atomic director subcommands & --json output", () => {
         expect.objectContaining({
           llmProviderName: "ollama-llm",
           model: "qwen4:35b-a3b-q4_K_M",
+          thinkingModel: "muse-glimmer-1.5",
         }),
       );
 

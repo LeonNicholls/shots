@@ -176,6 +176,8 @@ def parse_model_spec(
 
     if is_ollama_cloud_model(raw):
         return "ollama", raw, True
+    if low.startswith("muse-glimmer"):
+        return "ollama", raw, False
     if ":" in raw:
         return "ollama", raw, False
     if low.startswith("gemini"):
@@ -543,7 +545,7 @@ def resolve_director_agent_target(
                 resolved_model = (
                     os.environ.get("OLLAMA_THINKING_MODEL")
                     or os.environ.get("OLLAMA_LLM_MODEL")
-                    or "qwen4:35b-a3b-q4_K_M"
+                    or "muse-glimmer-1.5"
                 )
     else:
         if role == "workhorse":

@@ -1604,6 +1604,47 @@ describe('VisualQAGate', () => {
       expect(callArg.messages[1].content).toContain('CHARACTER REF SHEET');
     });
 
+    it('inspectCharacterReplacement with muse-glimmer-1.5 sends think="low" and pins options.num_ctx from OLLAMA_CONTEXT_LENGTH', async () => {
+      const prevCtx = process.env.OLLAMA_CONTEXT_LENGTH;
+      process.env.OLLAMA_CONTEXT_LENGTH = '32768';
+      try {
+        mockOllamaChat.mockResolvedValueOnce({
+          message: {
+            content: JSON.stringify({
+              targetReplaced: true,
+              noResidualPlaceholderArtifacts: true,
+              noDuplicateHumans: true,
+              compositionPreserved: true,
+              wardrobeMatched: true,
+              defects: [],
+              repairPromptDelta: null,
+              score: 91,
+              confidence: 0.9,
+            }),
+          },
+        });
+
+        const gate = new VisualQAGate({ provider: 'ollama', model: 'muse-glimmer-1.5', useDecisionGate: false });
+        const img = createPng(120, 80);
+        const report = await gate.inspectCharacterReplacement(img, {
+          stepIndex: 1,
+          targetColor: 'red',
+          characterId: 'MIRIAM',
+          wardrobe: 'grey blazer',
+          inputImage: img,
+        });
+
+        expect(report.passed).toBe(true);
+        const callArg = mockOllamaChat.mock.calls[0][0];
+        expect(callArg.model).toBe('muse-glimmer-1.5');
+        expect(callArg.think).toBe('low');
+        expect(callArg.options).toEqual({ num_ctx: 32768 });
+      } finally {
+        if (prevCtx === undefined) delete process.env.OLLAMA_CONTEXT_LENGTH;
+        else process.env.OLLAMA_CONTEXT_LENGTH = prevCtx;
+      }
+    });
+
     it('inspectFinalShot runs Decision pre-gate before Ollama and escalates to Ollama without "No QA provider available"', async () => {
       const mockDecisionsCreate = vi
         .fn()

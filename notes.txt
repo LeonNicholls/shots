@@ -1620,3 +1620,10 @@ npx tsx src/cli.ts director edit --movie-id compliments_v4_ep01 --lens-pass anam
    ```
 
 Full stage-gate reference: [director-producer/SKILL.md](file:///run/media/leon/oldlarge/Downloads/shots/.agents/skills/director-producer/SKILL.md).
+
+
+===============
+Thinking / Planning (thinking, frontier, planner): muse-glimmer-1.5 (unless OLLAMA_THINKING_MODEL, explicit --model, or OLLAMA_LLM_MODEL overrides it)
+Workhorse / Fast (workhorse, builder, fast, llm): qwen4:35b-a3b-q4_K_M
+Vision / QA (vision, qa): qwen4:35b-a3b-q4_K_M (replaces gemma4:26b / gemma4, avoiding inner-loop VRAM swaps with workhorse)
+===============

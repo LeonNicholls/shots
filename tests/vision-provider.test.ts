@@ -69,4 +69,31 @@ describe('OllamaVisionProvider', () => {
     expect(result.success).toBe(false);
     expect(result.reason).toContain('Failed to parse');
   });
+
+  it('sends think: false for gemma4, think: "low" for muse-glimmer-1.5, and falls back on HTTP 400 think errors', async () => {
+    (ollama.chat as any).mockResolvedValueOnce({
+      message: { content: '{"success": true, "reason": "ok", "confidence": 0.9}' },
+    });
+    await provider.validateImage(Buffer.from('img'), 'prompt');
+    expect((ollama.chat as any).mock.calls[0][0].think).toBe(false);
+
+    const glimmer = new OllamaVisionProvider('muse-glimmer-1.5');
+    (ollama.chat as any).mockResolvedValueOnce({
+      message: { content: '{"success": true, "reason": "ok", "confidence": 0.9}' },
+    });
+    await glimmer.validateImage(Buffer.from('img'), 'prompt');
+    expect((ollama.chat as any).mock.calls[1][0].think).toBe('low');
+
+    const badReq = Object.assign(new Error('400 model does not support think parameter'), { status: 400 });
+    const legacy = new OllamaVisionProvider('moondream:latest');
+    (ollama.chat as any)
+      .mockRejectedValueOnce(badReq)
+      .mockResolvedValueOnce({
+        message: { content: '{"success": true, "reason": "ok", "confidence": 0.8}' },
+      });
+    const res = await legacy.validateImage(Buffer.from('img'), 'prompt');
+    expect(res.success).toBe(true);
+    expect((ollama.chat as any).mock.calls[2][0].think).toBe(false);
+    expect((ollama.chat as any).mock.calls[3][0].think).toBeUndefined();
+  });
 });
