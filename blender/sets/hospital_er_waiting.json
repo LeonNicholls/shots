@@ -1,0 +1,1728 @@
+{
+  "set_id": "hospital_er_waiting",
+  "blend_path": "blender/sets/hospital_er_waiting.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    10.3,
+    10.3,
+    4.18
+  ],
+  "lighting_style": "interior warm",
+  "lighting_preset": "warm_indoors",
+  "summary": "Contemporary hospital emergency room waiting room featuring a dark wood-paneled triage reception desk with an open barrier-free service counter and light stone ledge, commercial television on the east wall, opposing rows of dark steel beam waiting chairs, and a visible treatment corridor and clinical bay beyond with patient bed, vitals monitor, and medical cart.",
+  "description": "Contemporary hospital emergency room waiting room featuring a dark wood-paneled triage reception desk with an open barrier-free service counter and light stone ledge, commercial television on the east wall, opposing rows of dark steel beam waiting chairs, and a visible treatment corridor and clinical bay beyond with patient bed, vitals monitor, and medical cart.",
+  "keywords": [
+    "procedural",
+    "standing_set",
+    "3d",
+    "interior",
+    "contemporary",
+    "hospital",
+    "emergency",
+    "room",
+    "waiting",
+    "featuring",
+    "dark",
+    "wood"
+  ],
+  "compatible_archetypes": [
+    "waiting_room_2p",
+    "crowd_protagonist",
+    "bedside_visitor",
+    "bedside_intimate",
+    "hospital_room_3p"
+  ],
+  "action_zones": [
+    {
+      "name": "anchor_cam_master_diagonal_zone",
+      "blender_name": "anchor_cam_master_diagonal",
+      "aliases": [
+        "anchor_cam_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_master_reverse_zone",
+      "blender_name": "anchor_cam_master_reverse",
+      "aliases": [
+        "anchor_cam_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_master_wide_zone",
+      "blender_name": "anchor_cam_master_wide",
+      "aliases": [
+        "anchor_cam_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_master_diagonal_zone",
+      "blender_name": "anchor_target_master_diagonal",
+      "aliases": [
+        "anchor_target_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_master_reverse_zone",
+      "blender_name": "anchor_target_master_reverse",
+      "aliases": [
+        "anchor_target_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_master_wide_zone",
+      "blender_name": "anchor_target_master_wide",
+      "aliases": [
+        "anchor_target_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anxious_pacing_zone",
+      "blender_name": "anxious_pacing_zone",
+      "aliases": [
+        "anxious_pacing_zone",
+        "ACTOR_PROTAGONIST",
+        "pacing_center"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "at_triage_window_zone",
+      "blender_name": "at_triage_window_zone",
+      "aliases": [
+        "at_triage_window_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ]
+    },
+    {
+      "name": "at_TV_zone",
+      "blender_name": "at_TV_zone",
+      "aliases": [
+        "at_TV_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "bedside_staff_zone",
+      "blender_name": "bedside_staff_zone",
+      "aliases": [
+        "bedside_staff_zone",
+        "ACTOR_B",
+        "ACTOR_C",
+        "bedside_nurse",
+        "bedside_staff"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_bedside",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "bedside_standing_zone",
+      "blender_name": "bedside_standing_zone",
+      "aliases": [
+        "bedside_standing_zone",
+        "ACTOR_A",
+        "bedside_doctor",
+        "bedside_standing"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_bedside",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "doorway_zone",
+      "blender_name": "doorway_zone",
+      "aliases": [
+        "doorway_zone",
+        "corridor_entrance"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "East_Window_Backdrop_Anchor_zone",
+      "blender_name": "East_Window_Backdrop_Anchor",
+      "aliases": [
+        "East_Window_Backdrop_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "East_Window_Blinds_Anchor_zone",
+      "blender_name": "East_Window_Blinds_Anchor",
+      "aliases": [
+        "East_Window_Blinds_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "entry_door_zone",
+      "blender_name": "entry_door_zone",
+      "aliases": [
+        "entry_door_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "patient_in_bed_zone",
+      "blender_name": "patient_in_bed_zone",
+      "aliases": [
+        "patient_in_bed_zone",
+        "ACTOR_A",
+        "patient_in_bed",
+        "patient_bed"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "at_bedside",
+        "single_lying",
+        "lying_propped",
+        "in_bed",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "table_surface_zone",
+      "blender_name": "table_surface",
+      "aliases": [
+        "table_surface",
+        "bedside_table",
+        "counter_surface"
+      ],
+      "archetype_tags": [
+        "table_surface"
+      ]
+    },
+    {
+      "name": "treatment_door_zone",
+      "blender_name": "treatment_door_zone",
+      "aliases": [
+        "treatment_door_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "triage_nurse_zone",
+      "blender_name": "triage_nurse_zone",
+      "aliases": [
+        "triage_nurse_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "visitor_chair_zone",
+      "blender_name": "visitor_chair_zone",
+      "aliases": [
+        "visitor_chair_zone",
+        "ACTOR_B",
+        "visitor_chair",
+        "bedside_visitor_chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_bedside",
+        "face_to_face_OTS_2P",
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "waiting_chair_E_zone",
+      "blender_name": "waiting_chair_E_zone",
+      "aliases": [
+        "waiting_chair_E_zone",
+        "ACTOR_B",
+        "waiting_chair_east"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_seating_area",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "waiting_chair_W_zone",
+      "blender_name": "waiting_chair_W_zone",
+      "aliases": [
+        "waiting_chair_W_zone",
+        "ACTOR_A",
+        "waiting_chair_west"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_seating_area",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$medical_clipboard",
+      "blender_name": "$MEDICAL_CLIPBOARD",
+      "aliases": [
+        "$medical_clipboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$vitals_monitor",
+      "blender_name": "$VITALS_MONITOR",
+      "aliases": [
+        "$vitals_monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "medical_clipboard",
+      "blender_name": "MEDICAL_CLIPBOARD",
+      "aliases": [
+        "medical_clipboard",
+        "$MEDICAL_CLIPBOARD"
+      ],
+      "facing_deg": 15.0,
+      "location": [
+        -0.8,
+        0.6,
+        1.06
+      ]
+    },
+    {
+      "name": "vitals_monitor",
+      "blender_name": "VITALS_MONITOR",
+      "aliases": [
+        "vitals_monitor",
+        "$VITALS_MONITOR"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        1.3,
+        0.62,
+        1.06
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "standard wall",
+    "south": "standard wall",
+    "east": "standard wall with door",
+    "west": "standard wall"
+  },
+  "cameras": [
+    {
+      "name": "CAM_anxious_pacing_at_triage_window_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anxious_pacing+at_triage_window",
+      "location": [
+        -2.616,
+        -0.413,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.727
+      ]
+    },
+    {
+      "name": "CAM_anxious_pacing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anxious_pacing",
+      "location": [
+        -0.052,
+        -0.721,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -3.093
+      ]
+    },
+    {
+      "name": "CAM_anxious_pacing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anxious_pacing",
+      "location": [
+        0.25,
+        -0.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_anxious_pacing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anxious_pacing",
+      "location": [
+        1.65,
+        -1.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_anxious_pacing_to_at_triage_window_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_triage_window",
+      "location": [
+        -0.465,
+        -2.182,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.509,
+        0.0,
+        -0.324
+      ]
+    },
+    {
+      "name": "CAM_at_triage_window_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_triage_window",
+      "location": [
+        -0.082,
+        -0.911,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.362
+      ]
+    },
+    {
+      "name": "CAM_at_triage_window_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_triage_window",
+      "location": [
+        0.55,
+        1.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_at_triage_window_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_triage_window",
+      "location": [
+        1.95,
+        0.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_at_triage_window_to_anxious_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anxious_pacing",
+      "location": [
+        -0.025,
+        0.607,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.509,
+        -0.0,
+        -3.131
+      ]
+    },
+    {
+      "name": "CAM_at_TV_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_TV",
+      "location": [
+        -3.257,
+        0.063,
+        1.841
+      ],
+      "rotation_euler_rad": [
+        1.379,
+        0.0,
+        -2.794
+      ]
+    },
+    {
+      "name": "CAM_at_TV_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_TV",
+      "location": [
+        -4.55,
+        -0.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_at_TV_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_TV",
+      "location": [
+        -2.8,
+        0.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_at_TV_table_surface_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_TV+table_surface",
+      "location": [
+        -4.75,
+        -0.083,
+        2.38
+      ],
+      "rotation_euler_rad": [
+        1.302,
+        0.0,
+        -1.272
+      ]
+    },
+    {
+      "name": "CAM_at_TV_to_table_surface_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_surface",
+      "location": [
+        -3.113,
+        -1.707,
+        1.543
+      ],
+      "rotation_euler_rad": [
+        1.725,
+        -0.0,
+        0.076
+      ]
+    },
+    {
+      "name": "CAM_bedside_staff_bedside_standing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_staff+bedside_standing",
+      "location": [
+        -4.1,
+        1.9,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.493,
+        0.0,
+        -0.675
+      ]
+    },
+    {
+      "name": "CAM_bedside_staff_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_staff",
+      "location": [
+        -3.279,
+        3.422,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.018
+      ]
+    },
+    {
+      "name": "CAM_bedside_staff_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_staff",
+      "location": [
+        -4.15,
+        3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_bedside_staff_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_staff",
+      "location": [
+        -2.4,
+        4.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_bedside_staff_to_bedside_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing",
+      "location": [
+        -2.298,
+        2.407,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.487,
+        -0.0,
+        0.669
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing",
+      "location": [
+        -2.796,
+        3.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.668
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing",
+      "location": [
+        -3.65,
+        2.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing",
+      "location": [
+        -4.75,
+        3.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_to_bedside_staff_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_staff",
+      "location": [
+        -4.001,
+        3.769,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.487,
+        -0.0,
+        -2.018
+      ]
+    },
+    {
+      "name": "CAM_doorway_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        3.84,
+        -0.368,
+        1.268
+      ],
+      "rotation_euler_rad": [
+        1.801,
+        0.0,
+        0.501
+      ]
+    },
+    {
+      "name": "CAM_doorway_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        2.95,
+        -0.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_doorway_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        1.55,
+        0.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_doorway_to_waiting_chair_E_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_E",
+      "location": [
+        3.434,
+        1.345,
+        1.734
+      ],
+      "rotation_euler_rad": [
+        1.303,
+        -0.0,
+        -2.908
+      ]
+    },
+    {
+      "name": "CAM_doorway_waiting_chair_E_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway+waiting_chair_E",
+      "location": [
+        4.75,
+        0.071,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.172,
+        -0.0,
+        2.328
+      ]
+    },
+    {
+      "name": "CAM_entry_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door",
+      "location": [
+        -3.181,
+        -3.618,
+        1.209
+      ],
+      "rotation_euler_rad": [
+        1.846,
+        0.0,
+        -2.029
+      ]
+    },
+    {
+      "name": "CAM_entry_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door",
+      "location": [
+        -1.75,
+        -2.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_entry_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door",
+      "location": [
+        -0.35,
+        -4.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_entry_door_to_waiting_chair_W_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_W",
+      "location": [
+        -1.884,
+        -4.75,
+        1.754
+      ],
+      "rotation_euler_rad": [
+        1.251,
+        0.0,
+        0.831
+      ]
+    },
+    {
+      "name": "CAM_entry_door_waiting_chair_W_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door+waiting_chair_W",
+      "location": [
+        -4.75,
+        -4.75,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.309,
+        0.0,
+        -0.844
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [
+        "diagonal_master",
+        "two_shot"
+      ],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "triage_nurse_zone",
+      "location": [
+        -3.8,
+        -4.2,
+        1.7
+      ],
+      "rotation_euler_rad": [
+        1.479,
+        -0.0,
+        -0.742
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "MS",
+      "use_for": [
+        "reverse_master",
+        "waiting_area"
+      ],
+      "lens_mm": 28.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_W_zone",
+      "location": [
+        0.3,
+        2.0,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.439,
+        -0.0,
+        3.075
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "master",
+        "establishing",
+        "coverage"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_triage_window_zone",
+      "location": [
+        0.0,
+        -4.6,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.478,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_patient_in_bed_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_in_bed",
+      "location": [
+        -3.18,
+        2.05,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.228
+      ]
+    },
+    {
+      "name": "CAM_patient_in_bed_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_in_bed",
+      "location": [
+        -1.65,
+        2.75,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_patient_in_bed_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_in_bed",
+      "location": [
+        -3.4,
+        1.35,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_patient_in_bed_to_visitor_chair_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair",
+      "location": [
+        -3.0,
+        3.45,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        0.0,
+        2.863
+      ]
+    },
+    {
+      "name": "CAM_patient_in_bed_visitor_chair_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_in_bed+visitor_chair",
+      "location": [
+        -1.6,
+        2.525,
+        0.9
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_table_surface_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_surface",
+      "location": [
+        -3.376,
+        0.707,
+        1.969
+      ],
+      "rotation_euler_rad": [
+        1.762,
+        0.0,
+        0.018
+      ]
+    },
+    {
+      "name": "CAM_table_surface_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_surface",
+      "location": [
+        -3.15,
+        3.8,
+        2.23
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_table_surface_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_surface",
+      "location": [
+        -1.75,
+        2.05,
+        2.23
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_table_surface_to_at_TV_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_TV",
+      "location": [
+        -3.874,
+        2.412,
+        2.367
+      ],
+      "rotation_euler_rad": [
+        1.34,
+        -0.0,
+        -2.853
+      ]
+    },
+    {
+      "name": "CAM_treatment_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "treatment_door",
+      "location": [
+        1.85,
+        -4.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.266
+      ]
+    },
+    {
+      "name": "CAM_treatment_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "treatment_door",
+      "location": [
+        1.75,
+        -4.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.427
+      ]
+    },
+    {
+      "name": "CAM_treatment_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "treatment_door",
+      "location": [
+        0.35,
+        -4.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_triage_nurse_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "triage_nurse",
+      "location": [
+        0.15,
+        0.6,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_triage_nurse_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "triage_nurse",
+      "location": [
+        0.05,
+        -0.0,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_triage_nurse_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "triage_nurse",
+      "location": [
+        -1.35,
+        1.75,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair",
+      "location": [
+        -3.18,
+        3.0,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.914
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair",
+      "location": [
+        -3.15,
+        3.8,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair",
+      "location": [
+        -1.75,
+        2.05,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_to_patient_in_bed_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_in_bed",
+      "location": [
+        -3.0,
+        1.6,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        0.0,
+        0.278
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_E_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_E",
+      "location": [
+        4.126,
+        -1.187,
+        1.062
+      ],
+      "rotation_euler_rad": [
+        1.341,
+        0.0,
+        -2.972
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_E_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_E",
+      "location": [
+        2.6,
+        -2.25,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_E_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_E",
+      "location": [
+        4.35,
+        -0.85,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_E_to_doorway_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        4.75,
+        -2.782,
+        0.696
+      ],
+      "rotation_euler_rad": [
+        1.769,
+        0.0,
+        0.408
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_W_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_W",
+      "location": [
+        -3.427,
+        -3.439,
+        1.121
+      ],
+      "rotation_euler_rad": [
+        1.296,
+        -0.0,
+        0.777
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_W_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_W",
+      "location": [
+        -2.6,
+        -2.75,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_W_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_W",
+      "location": [
+        -4.35,
+        -4.15,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_W_to_entry_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door",
+      "location": [
+        -4.75,
+        -2.571,
+        0.676
+      ],
+      "rotation_euler_rad": [
+        1.817,
+        -0.0,
+        -2.106
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

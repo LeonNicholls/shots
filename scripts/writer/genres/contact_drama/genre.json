@@ -1,0 +1,96 @@
+{
+    "genre_id": "contact_drama",
+    "name": "The Care & The Hold (Sustained Physical Contact)",
+    "description": "Intimate two-person dramas built around a sustained, continuous physical task between two bodies — taping a fighter's hands, tending a wound, fitting a garment, bracing an injured partner — where touch, posture transitions, and physical proximity carry the emotional weight.",
+    "structure": {
+        "parts": 5,
+        "part_names": [
+            "Part 1: The Sit-Down",
+            "Part 2: First Layer",
+            "Part 3: The Pressure Point",
+            "Part 4: Pulling Tight",
+            "Part 5: Release"
+        ],
+        "target_duration_per_part_seconds": 90,
+        "total_duration_minutes": 7.5
+    },
+    "rules": {
+        "max_locations": 1,
+        "allowed_locations": [
+            "A single intimate prep or recovery space (e.g., a gym locker room bench, a backstage dressing room, a clinic treatment bay, a kitchen chair under a single light)"
+        ],
+        "max_characters": 2,
+        "character_archetypes": [
+            "The Caregiver / Cornerman / Tailor performing a precise physical task on the other",
+            "The Subject seated or braced, forced into stillness while the work is done"
+        ],
+        "pacing": "Tactile, rhythmic, and close. The physical task progresses stage by stage across the five parts; pauses in the hands' work signal emotional shifts.",
+        "twist_requirement": "Through the hands-on physical care ritual, an unspoken truth, vulnerability, or impossible choice surfaces between the two characters, irreversibly changing what happens when they walk out the door."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "framing_guidelines": "Exploit verticality by stacking one standing or leaning character over a seated character, alternating with tight macro inserts of hands, gauze, tape, or pins in direct physical contact.",
+        "hook_duration_seconds": 5
+    },
+    "cinematic_tropes": [
+        "Sustained, grounded physical contact (wrapping hands, dressing a cut, pinning a hem, steadying shoulders)",
+        "Deliberate posture transitions (standing over seated, kneeling to eye-level, sitting beside, rising to block the exit)",
+        "Macro INSERT shots of hands and tools at moments of peak tension",
+        "Intimate two-shots where both characters occupy the same narrow vertical column"
+    ],
+    "capability_profile": {
+        "primary_axes": [
+            "CT",
+            "PT"
+        ],
+        "secondary_axes": [
+            "C2",
+            "PR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 2,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 2,
+            "min_posture_transitions": 3,
+            "sustained_physical_contact": true
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ],
+            "min_two_shots": 4,
+            "min_inserts_per_part": 1
+        },
+        "constraint_directives": [
+            "Sustained Physical Contact (CT): Anchor the scene in a continuous hands-on physical task between the two characters (e.g., wrapping hands, tending an injury, fitting a garment) with explicit tactile contact beats and macro INSERT shots.",
+            "Posture Transitions (PT): Execute at least 3 distinct posture transitions across the scene (e.g., standing over seated -> kneeling/crouching to eye level -> sitting beside -> standing to confront).",
+            "Maintain at least 4 two-shots (WS/MS/OTS) and ensure both characters speak in every part."
+        ]
+    }
+}

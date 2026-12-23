@@ -1,0 +1,1505 @@
+{
+  "set_id": "hotel_room",
+  "blend_path": "blender/sets/hotel_room.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    6.4,
+    7.4,
+    3.62
+  ],
+  "lighting_style": "commercial daylight interior",
+  "lighting_preset": "daylight_interior",
+  "summary": "A contemporary commercial hotel room featuring double queen beds, a media credenza, and a daylight-filled window desk area.",
+  "description": "This modern commercial hotel room standing set offers a clean, realistic hospitality environment centered around twin queen beds and an executive work area. Natural daylight pours through the northern window, balanced by soft interior hotel lighting fixtures. The space is neatly appointed for travel scenes, business stays, or casual dialogue setups with ample camera coverage angles.",
+  "keywords": [
+    "hotel room",
+    "hospitality",
+    "queen beds",
+    "commercial interior",
+    "motel",
+    "lodging",
+    "travel",
+    "work desk",
+    "media credenza"
+  ],
+  "compatible_archetypes": [
+    "bedside_visitor",
+    "bedside_intimate",
+    "couple_in_bed",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "anchor_cam_diagonal_zone",
+      "blender_name": "anchor_cam_diagonal",
+      "aliases": [
+        "anchor_cam_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_reverse_zone",
+      "blender_name": "anchor_cam_reverse",
+      "aliases": [
+        "anchor_cam_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_wide_zone",
+      "blender_name": "anchor_cam_wide",
+      "aliases": [
+        "anchor_cam_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "at_window_zone",
+      "blender_name": "at_window_zone",
+      "aliases": [
+        "at_window_zone",
+        "at window",
+        "window observer",
+        "ACTOR_A_monologue_solo"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "single_dramatic",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "bathroom_door_zone",
+      "blender_name": "bathroom_door_zone",
+      "aliases": [
+        "bathroom_door_zone",
+        "bathroom door",
+        "corridor east"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "bed_N_zone",
+      "blender_name": "bed_N",
+      "aliases": [
+        "bed_N",
+        "bed north",
+        "north bed",
+        "ACTOR_A_couple_in_bed"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_bedside",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "bed_S_zone",
+      "blender_name": "bed_S",
+      "aliases": [
+        "bed_S",
+        "bed south",
+        "south bed",
+        "ACTOR_B_couple_in_bed"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_bedside",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "bedside_standing_N_zone",
+      "blender_name": "bedside_standing_N_zone",
+      "aliases": [
+        "bedside_standing_N_zone",
+        "bedside standing north",
+        "ACTOR_B_bedside_intimate",
+        "bedside intimate"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_bedside",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "bedside_standing_S_zone",
+      "blender_name": "bedside_standing_S_zone",
+      "aliases": [
+        "bedside_standing_S_zone",
+        "bedside standing south"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_bedside",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "bedside_visitor_zone",
+      "blender_name": "bedside_visitor_zone",
+      "aliases": [
+        "bedside_visitor_zone",
+        "bedside visitor",
+        "bedside chair",
+        "ACTOR_B_bedside_visitor"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_bedside",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "between_beds_zone",
+      "blender_name": "between_beds_zone",
+      "aliases": [
+        "between_beds_zone",
+        "between beds",
+        "bedside standing",
+        "ACTOR_A_bedside_visitor",
+        "ACTOR_A_bedside_intimate"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_bedside",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "desk_zone",
+      "blender_name": "desk_zone",
+      "aliases": [
+        "desk_zone",
+        "desk chair",
+        "desk work"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "interior_standing",
+        "two_shot_seated",
+        "face_to_face_OTS_2P"
+      ]
+    },
+    {
+      "name": "door_threshold_zone",
+      "blender_name": "door_threshold_zone",
+      "aliases": [
+        "door_threshold_zone",
+        "door threshold",
+        "entry threshold",
+        "doorway",
+        "ACTOR_A_threshold_2p"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "edge_of_bed_zone",
+      "blender_name": "edge_of_bed_zone",
+      "aliases": [
+        "edge_of_bed_zone",
+        "edge of bed",
+        "bed foot"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_bedside",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "Hotel_Window_Backdrop_Anchor_zone",
+      "blender_name": "Hotel_Window_Backdrop_Anchor",
+      "aliases": [
+        "Hotel_Window_Backdrop_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "in_bed_zone",
+      "blender_name": "in_bed_zone",
+      "aliases": [
+        "in_bed_zone",
+        "in bed",
+        "bed occupant",
+        "patient in bed"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "at_bedside",
+        "single_lying",
+        "lying_propped",
+        "in_bed",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "room_entry_zone",
+      "blender_name": "room_entry_zone",
+      "aliases": [
+        "room_entry_zone",
+        "room entry",
+        "entry inside",
+        "ACTOR_B_threshold_2p"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "surface_desk_zone",
+      "blender_name": "SURFACE_DESK",
+      "aliases": [
+        "surface_desk"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "surface_ground_entry_zone",
+      "blender_name": "SURFACE_GROUND_ENTRY",
+      "aliases": [
+        "surface_ground_entry"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$hero_item",
+      "blender_name": "$HERO_ITEM",
+      "aliases": [
+        "$hero_item"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        2.685,
+        0.9,
+        0.77
+      ]
+    },
+    {
+      "name": "hotel_directory",
+      "blender_name": "HERO_PROP_DIRECTORY",
+      "aliases": [
+        "hotel_directory",
+        "directory",
+        "guest_folio",
+        "binder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.05,
+        2.45,
+        0.75
+      ]
+    },
+    {
+      "name": "packed_luggage",
+      "blender_name": "HERO_PROP_LUGGAGE",
+      "aliases": [
+        "packed_luggage",
+        "luggage",
+        "bags",
+        "suitcase"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -1.4,
+        -2.2,
+        0.0
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "large window flooded with daylight framed by blackout drapery, featuring a PTAC unit beneath and an adjacent executive work desk",
+    "south": "entry corridor opening into the main room",
+    "east": "wide media credenza mounted with a flatscreen television and hospitality tray",
+    "west": "two queen-size beds flanking a shared central nightstand with framed artwork mounted above upholstered headboards"
+  },
+  "cameras": [
+    {
+      "name": "CAM_at_window_bed_N_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_window+bed_N",
+      "location": [
+        0.465,
+        -0.41,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        0.0,
+        0.439
+      ]
+    },
+    {
+      "name": "CAM_at_window_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_window",
+      "location": [
+        -0.622,
+        1.93,
+        1.441
+      ],
+      "rotation_euler_rad": [
+        1.673,
+        -0.0,
+        -0.97
+      ]
+    },
+    {
+      "name": "CAM_at_window_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_window",
+      "location": [
+        0.25,
+        0.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_at_window_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_window",
+      "location": [
+        -1.15,
+        2.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_at_window_to_bed_N_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N",
+      "location": [
+        1.075,
+        2.528,
+        1.676
+      ],
+      "rotation_euler_rad": [
+        1.422,
+        0.0,
+        1.884
+      ]
+    },
+    {
+      "name": "CAM_bathroom_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bathroom_door",
+      "location": [
+        2.65,
+        -2.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.441
+      ]
+    },
+    {
+      "name": "CAM_bathroom_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bathroom_door",
+      "location": [
+        2.75,
+        -2.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.373
+      ]
+    },
+    {
+      "name": "CAM_bathroom_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bathroom_door",
+      "location": [
+        1.5,
+        -3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_bed_N_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N",
+      "location": [
+        -0.641,
+        1.921,
+        1.439
+      ],
+      "rotation_euler_rad": [
+        1.469,
+        -0.0,
+        1.847
+      ]
+    },
+    {
+      "name": "CAM_bed_N_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N",
+      "location": [
+        -2.2,
+        -0.2,
+        1.3
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_bed_N_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N",
+      "location": [
+        -2.75,
+        1.55,
+        1.3
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_bed_N_to_at_window_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_window",
+      "location": [
+        -2.185,
+        0.998,
+        1.304
+      ],
+      "rotation_euler_rad": [
+        1.626,
+        0.0,
+        -1.006
+      ]
+    },
+    {
+      "name": "CAM_bed_S_bedside_standing_N_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S+bedside_standing_N",
+      "location": [
+        -2.75,
+        1.608,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.412,
+        0.0,
+        -2.301
+      ]
+    },
+    {
+      "name": "CAM_bed_S_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S",
+      "location": [
+        -1.569,
+        0.556,
+        1.447
+      ],
+      "rotation_euler_rad": [
+        1.463,
+        0.0,
+        2.858
+      ]
+    },
+    {
+      "name": "CAM_bed_S_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S",
+      "location": [
+        -1.7,
+        1.0,
+        1.3
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_bed_S_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S",
+      "location": [
+        -0.3,
+        -0.75,
+        1.3
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_bed_S_to_bedside_standing_N_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_N",
+      "location": [
+        -2.504,
+        -0.981,
+        1.301
+      ],
+      "rotation_euler_rad": [
+        1.63,
+        0.0,
+        -0.579
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_N_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_N",
+      "location": [
+        -1.627,
+        0.434,
+        1.433
+      ],
+      "rotation_euler_rad": [
+        1.679,
+        0.0,
+        -0.609
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_N_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_N",
+      "location": [
+        -2.6,
+        1.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_N_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_N",
+      "location": [
+        -0.85,
+        3.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_N_to_bed_S_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S",
+      "location": [
+        -1.018,
+        2.126,
+        1.679
+      ],
+      "rotation_euler_rad": [
+        1.414,
+        -0.0,
+        2.828
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_S_bedside_visitor_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_S+bedside_visitor",
+      "location": [
+        -2.75,
+        -0.175,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.282,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_S_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_S",
+      "location": [
+        -1.07,
+        0.02,
+        1.024
+      ],
+      "rotation_euler_rad": [
+        -0.964,
+        -3.142,
+        0.278
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_S_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_S",
+      "location": [
+        -2.6,
+        -0.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_S_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_S",
+      "location": [
+        -0.85,
+        0.9,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_S_to_bedside_visitor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_visitor",
+      "location": [
+        -1.25,
+        -1.115,
+        1.893
+      ],
+      "rotation_euler_rad": [
+        0.9,
+        0.0,
+        -0.258
+      ]
+    },
+    {
+      "name": "CAM_bedside_visitor_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_visitor",
+      "location": [
+        -1.07,
+        -0.37,
+        1.306
+      ],
+      "rotation_euler_rad": [
+        0.964,
+        0.0,
+        -0.278
+      ]
+    },
+    {
+      "name": "CAM_bedside_visitor_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_visitor",
+      "location": [
+        -0.6,
+        2.15,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_bedside_visitor_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_visitor",
+      "location": [
+        0.8,
+        0.4,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_bedside_visitor_to_bedside_standing_S_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_S",
+      "location": [
+        -1.25,
+        0.765,
+        0.537
+      ],
+      "rotation_euler_rad": [
+        -1.029,
+        -3.142,
+        0.258
+      ]
+    },
+    {
+      "name": "CAM_between_beds_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "between_beds",
+      "location": [
+        -1.294,
+        1.23,
+        1.326
+      ],
+      "rotation_euler_rad": [
+        1.834,
+        0.0,
+        -2.651
+      ]
+    },
+    {
+      "name": "CAM_between_beds_edge_of_bed_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "between_beds+edge_of_bed",
+      "location": [
+        -2.75,
+        0.508,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.399,
+        0.0,
+        -1.31
+      ]
+    },
+    {
+      "name": "CAM_between_beds_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "between_beds",
+      "location": [
+        -2.6,
+        0.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_between_beds_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "between_beds",
+      "location": [
+        -0.85,
+        2.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_between_beds_to_edge_of_bed_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "edge_of_bed",
+      "location": [
+        -1.128,
+        -0.121,
+        1.75
+      ],
+      "rotation_euler_rad": [
+        1.226,
+        0.0,
+        0.013
+      ]
+    },
+    {
+      "name": "CAM_desk_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "desk",
+      "location": [
+        1.2,
+        3.25,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.956
+      ]
+    },
+    {
+      "name": "CAM_desk_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "desk",
+      "location": [
+        1.3,
+        3.25,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.839
+      ]
+    },
+    {
+      "name": "CAM_desk_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "desk",
+      "location": [
+        2.7,
+        2.45,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        0.15,
+        -2.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        0.25,
+        -1.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        1.65,
+        -3.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_edge_of_bed_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "edge_of_bed",
+      "location": [
+        -1.132,
+        0.609,
+        1.504
+      ],
+      "rotation_euler_rad": [
+        1.307,
+        -0.0,
+        0.019
+      ]
+    },
+    {
+      "name": "CAM_edge_of_bed_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "edge_of_bed",
+      "location": [
+        -1.4,
+        -0.2,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_edge_of_bed_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "edge_of_bed",
+      "location": [
+        -2.75,
+        1.55,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_edge_of_bed_to_between_beds_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "between_beds",
+      "location": [
+        -1.646,
+        1.869,
+        1.18
+      ],
+      "rotation_euler_rad": [
+        1.749,
+        -0.0,
+        -2.645
+      ]
+    },
+    {
+      "name": "CAM_in_bed_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_bed",
+      "location": [
+        -2.1,
+        0.4,
+        1.4
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_in_bed_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_bed",
+      "location": [
+        -2.2,
+        -0.2,
+        1.4
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_in_bed_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_bed",
+      "location": [
+        -2.75,
+        1.55,
+        1.4
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 28.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        2.1,
+        2.0,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.399,
+        0.0,
+        2.034
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.5,
+        2.7,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.367,
+        0.0,
+        2.81
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 18.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.25,
+        -2.85,
+        1.42
+      ],
+      "rotation_euler_rad": [
+        1.475,
+        0.0,
+        0.104
+      ]
+    },
+    {
+      "name": "CAM_room_entry_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "room_entry",
+      "location": [
+        0.15,
+        -1.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_room_entry_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "room_entry",
+      "location": [
+        0.25,
+        -0.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_room_entry_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "room_entry",
+      "location": [
+        1.65,
+        -2.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

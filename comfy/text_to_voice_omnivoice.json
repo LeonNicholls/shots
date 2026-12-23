@@ -1,0 +1,85 @@
+{
+  "1": {
+    "inputs": {
+      "omnivoice_name": "omnivoice.safetensors"
+    },
+    "class_type": "OmniVoiceLoader",
+    "_meta": {
+      "title": "Load OmniVoice Model"
+    }
+  },
+  "3": {
+    "inputs": {
+      "value": "The lighthouse at the end of the world had not been lit for thirty years, but every evening, Mara climbed its two hundred and twelve steps anyway."
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Text (Multiline)"
+    }
+  },
+  "12": {
+    "inputs": {
+      "prompt": [
+        "3",
+        0
+      ],
+      "num_steps": 32,
+      "guidance_scale": 2,
+      "class_temperature": 0,
+      "chunk_duration": 15,
+      "chunk_threshold": 30,
+      "seed": 366354064623771,
+      "position_temperature": 5,
+      "ref_text": "",
+      "language": "",
+      "instruct": [
+        "16",
+        0
+      ],
+      "duration": 0,
+      "postprocess_output": true,
+      "denoise": true,
+      "model": [
+        "1",
+        0
+      ],
+      "tokenizer": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "OmniVoiceGenerate",
+    "_meta": {
+      "title": "OmniVoice Generate"
+    }
+  },
+  "16": {
+    "inputs": {
+      "gender": "male",
+      "age": "middle-aged",
+      "pitch": "auto",
+      "style": "auto",
+      "accent": "american accent",
+      "dialect": "auto"
+    },
+    "class_type": "OmniVoiceVoiceDesign",
+    "_meta": {
+      "title": "OmniVoice Voice Design"
+    }
+  },
+  "22": {
+    "inputs": {
+      "filename_prefix": "omnivoice",
+      "format": "mp3",
+      "format.quality": "128k",
+      "audio": [
+        "12",
+        0
+      ]
+    },
+    "class_type": "SaveAudioAdvanced",
+    "_meta": {
+      "title": "Save Audio (Advanced)"
+    }
+  }
+}

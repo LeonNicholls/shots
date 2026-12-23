@@ -1,0 +1,100 @@
+{
+  "set_id": "house_hallway_foyer",
+  "summary": "Residential hallway + foyer \u2014 3.0m \u00d7 4.5m \u00d7 2.7m, long axis north-south. Combines the entry foyer (south) with a corridor leading deeper into the house (north), plus a stair flight ascending to an implied second floor.",
+  "description": "Residential hallway + foyer \u2014 3.0m \u00d7 4.5m \u00d7 2.7m, long axis\nnorth-south. Combines the entry foyer (south) with a corridor\nleading deeper into the house (north), plus a stair flight\nascending to an implied second floor.\n\nThe set is the canonical TRANSITIONAL space \u2014 it exists for\narrivals, departures, threshold confrontations, ascents and\ndescents, and the iconic \"sitting on the stairs\" intimate beat.\nTwo interior closed doors imply \"rest of the house\" without\nneeding those rooms modeled here.\n\nLayout (origin at floor center, looking north along +Y):\n  - South wall: front entry door (slightly east of center) plus\n    narrow vertical sidelight to its east\n  - West wall: 10-step stair flight ascending from y=-1.5 to\n    y=+1.0, rising z=0 to z=2.0; CEILING IS CUT OUT above the\n    stair zone to suggest the stairwell continuing to the\n    second floor\n  - East wall: console table + wall mirror in the foyer area;\n    secondary closed door at y=+0.5 (mid-hallway)\n  - North wall: secondary closed door at end of hallway\n  - Lighting: foyer pendant + 2 hallway recessed cans + 1 wall\n    sconce + daylight shaft from sidelight\n\nAction zones:\n  front_door_zone    \u2014 at the threshold, just inside the front door\n  stairs_bottom_zone \u2014 at the foot of the stairs\n  stairs_seated_zone \u2014 sitting mid-flight (on step 4, z=0.80)\n  hallway_mid_zone   \u2014 middle of the hallway\n  console_zone       \u2014 at the console table\n\nThe front door uses the same _interior_door_closed helper as\nother doors; \"exterior door\" character emerges from prompt\ncontext (heavier panel, weather stripping, door window).",
+  "dimensions_m": [
+    3.0,
+    4.5,
+    2.7
+  ],
+  "lighting_style": "pendant warm practical",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "house",
+    "hallway",
+    "foyer",
+    "residential",
+    "long",
+    "axis",
+    "combines",
+    "entry",
+    "corridor",
+    "leading",
+    "deeper",
+    "into",
+    "plus",
+    "stair",
+    "flight",
+    "ascending",
+    "implied",
+    "second"
+  ],
+  "compatible_archetypes": [
+    "threshold_2p",
+    "walking_corridor_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "front_door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "answering_door",
+        "leaving",
+        "arriving",
+        "embrace_at_door",
+        "interrupting_threshold",
+        "threshold_refusal"
+      ]
+    },
+    {
+      "name": "stairs_bottom_zone",
+      "archetype_tags": [
+        "stair_base",
+        "single_pause",
+        "ascending",
+        "looking_up",
+        "starting_climb",
+        "calling_upstairs"
+      ]
+    },
+    {
+      "name": "stairs_seated_zone",
+      "archetype_tags": [
+        "single_seated",
+        "stair_seated",
+        "intimate_pause",
+        "phone_call_seated",
+        "thinking_alone",
+        "crying_alone_stair",
+        "child_listening_secretly"
+      ]
+    },
+    {
+      "name": "hallway_mid_zone",
+      "archetype_tags": [
+        "single_traversing",
+        "corridor_walk",
+        "passing_through",
+        "decision_point",
+        "overhearing_through_door"
+      ]
+    },
+    {
+      "name": "console_zone",
+      "archetype_tags": [
+        "single_close",
+        "putting_down_keys",
+        "checking_mail",
+        "looking_in_mirror_oblique",
+        "self_examination_oblique"
+      ]
+    }
+  ],
+  "wall_features": {
+    "south": "front entry door (slightly east of center) plus",
+    "east": "console table + wall mirror in the foyer area",
+    "north": "secondary closed door at end of hallway",
+    "west": "full, no openings \u2014 stair backs against it"
+  }
+}

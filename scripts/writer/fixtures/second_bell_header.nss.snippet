@@ -1,0 +1,124 @@
+Title: SECOND BELL
+Author: Screenwriter Agent
+Draft date: 2026-11-03
+Format: NoosphereScreenplay v0.2
+Genre: open_line
+Global Style: Cinematic
+
+/*== CAST ==
+@DANA
+dna: Sharp-featured, hyper-focused female crisis negotiator in her late 30s with olive skin, intense dark eyes, and a distinct small white scar bisecting her left eyebrow. Dark hair pulled back into a tight, unchanging low bun. Wears an identical tailored charcoal wool blazer over a dark crew-neck top and a sleek silver single-ear communications headset ($SILVER_HEADSET) across all four hours. Zero wardrobe changes, zero hair changes.
+presence: on_camera
+sex: female
+age: 30s
+voice: female_calm_authoritative_negotiator.wav
+wardrobe_default: Tailored charcoal blazer, dark crew-neck undershirt, silver tactical headset ($SILVER_HEADSET) over right ear, small scar visible through left eyebrow.
+engine: Methodical acoustic hunter who uses calm, maternal concession as bait to keep a killer on the line long enough to triangulate his exact physical vector.
+tics: Tapping the tip of her $PEN silently against the rubber mute key on $SPEAKERPHONE; Slight narrowing of her scarred left eyebrow when isolating low-frequency audio bleed
+mask_crack: Her left thumb involuntarily traces the small scar through her left eyebrow while her breath catches for half a second when the 9:00 PM chime arrives on the phone BEFORE the window.
+gait: Controlled, predatory slow pacing along the Z-axis between the foreground console, mid-room rack, and background window/door; weight balanced on the balls of her feet.
+business_default: Adjusting the silver boom of her $SILVER_HEADSET, logging millisecond delay values in $NOTEPAD with $PEN, and riding the hardware mute switch on $SPEAKERPHONE
+softening_target: Speaks in a quiet, confessional cadence about her own exhaustion and past failures to make @GIDEON feel he is dominating the psychological tempo.
+voice_profile: Measured, velvety contralto; warm and yielding when unmuted, razor-sharp and clinical when muted.
+
+@GIDEON
+presence: voice_only
+voice: male_calculated_low_baritone.wav
+voice_profile: Close-mic'd, intimate baritone with telephony band-pass filtering (300Hz-3.4kHz), unhurried and chillingly polite.
+engine: Sadistic cat-and-mouse stalker using a fabricated hostage standoff to pin the negotiator to her desk while he walks the final four blocks to her covert listening post.
+audio_bed:
+  actual: Open-air urban street acoustics filtered through a low-cut cardioid mic: the 131 Hz + 397 Hz St. Jude Cathedral bronze bell tolling on the hour with shrinking Time-of-Arrival delay (+500ms at 6PM, +300ms at 7PM, +150ms at 8PM, 0ms at 9PM), faint grit of shoe leather on wet pavement, and sodium-vapor ballast buzz outside the listening post.
+  claimed: Subterranean industrial foundry vault 6.5 miles away: a steady 60 Hz diesel generator hum (actually played from a pocket loop device) and claustrophobic concrete room tone.
+
+== PROPS ==
+$SPEAKERPHONE: A rugged black tactical full-duplex conference speakerphone unit with a glowing red/green LED mute toggle button and braided coiled cord.
+  persists: true
+  placement: surface({ACTOR_A_office_desk_2p_zone}, center)
+
+$WAVEFORM_MONITOR: A dual-trace digital forensic audio oscilloscope monitor displaying two synchronized waveform tracks (Ch1 ROOM / Ch2 LINE) with a millisecond delta readout counter.
+  persists: true
+  placement: surface({ACTOR_A_office_desk_2p_zone}, left)
+
+$DECIBEL_METER: A rack-mounted analog-digital hybrid VU and spectral peak decibel meter with LED bar-graph columns peaking at 131 Hz.
+  persists: true
+  placement: surface({ACTOR_A_office_desk_2p_zone}, right)
+
+$SILVER_HEADSET: A sleek brushed-silver single-ear professional communications headset with a thin articulated boom microphone.
+  persists: true
+  placement: held(@DANA)
+
+$NOTEPAD: A yellow legal forensic notepad marked with handwritten acoustic time-of-arrival columns (6:00: +500ms / 7:00: +300ms / 8:00: +150ms) and concentric street-block radii.
+  persists: true
+  placement: surface({ACTOR_A_office_desk_2p_zone}, center_right)
+
+$PEN: A matte-black metal precision ballpoint pen held in @DANA's right hand.
+  persists: true
+  placement: held(@DANA)
+
+$COFFEE_CUP: A dark ceramic mug half-filled with black coffee sitting beside the mixing console.
+  persists: true
+  placement: surface({ACTOR_A_office_desk_2p_zone}, far_left)
+
+== ZONES ==
+{acoustic_baffle_south_anchor_zone}
+posture: standing
+furniture: acoustic baffle south anchor zone area
+facing: south
+
+{acoustic_baffle_west_anchor_zone}
+posture: standing
+furniture: acoustic baffle west anchor zone area
+facing: south
+
+{actor_a_zone}
+posture: seated
+furniture: actor a zone area
+facing: north
+
+{actor_a_monologue_zone}
+posture: standing
+furniture: actor a monologue zone area
+facing: south
+
+{actor_a_office_desk_2p_zone}
+posture: seated
+furniture: actor a office desk 2p zone area
+facing: north
+
+{actor_a_threshold_2p_zone}
+posture: standing
+furniture: actor a threshold 2p zone area
+facing: south
+
+{actor_b_zone}
+posture: seated
+furniture: actor b zone area
+facing: north
+
+{actor_b_office_desk_2p_zone}
+posture: seated
+furniture: actor b office desk 2p zone area
+facing: north
+
+== SETS ==
+#FBI_LISTENING_POST
+slug: INT. FBI LISTENING POST - DUSK TO NIGHT (CONTINUOUS 4-HOUR SPAN)
+set_id: fbi_listening_post
+desc: A cramped, claustrophobic FBI covert surveillance listening post converted from an upper-floor urban loft two blocks from St. Jude Cathedral. Slatted aluminum venetian blinds on the tall window cast sharp linear light bars across folding console tables packed with reel-to-reel audio decks, dual-trace waveform monitors, 19-inch equipment racks, and tangled coaxial cables. Across the four-hour timeline, the exterior light filtering through the blinds shifts progressively from 6:00 PM warm amber dusk, to 7:00 PM cool cobalt blue hour, to 8:00 PM deep twilight, to 9:00 PM harsh sodium-orange streetlight. Zero reflective mirrors or glass surfaces showing a second face.
+size_m: [6.4, 7.4, 3.2]
+zones: {actor_a_office_desk_2p_zone}, {actor_a_monologue_zone}, {actor_a_threshold_2p_zone}, {acoustic_baffle_west_anchor_zone}, {acoustic_baffle_south_anchor_zone}
+walls:
+  north: Reinforced steel blast vault doorway flanked by conduit runs and industrial warning signage
+  south: Acoustic concrete wall dominated by an expansive evidence corkboard, case files, and connected pin-maps
+  east: Continuous bank of high-density server rack towers with active status LEDs and vertical cable management
+  west: Solid textured concrete wall mounted with analog patch panels, ventilation ducts, and junction boxes
+lighting:
+  key: high-contrast cinematic noir
+  fill: 4000K
+  contrast: 3:1
+  palette: atmospheric moody shadows
+  film: Kodak Vision3 500T
+
+==*/
+
+#FBI_LISTENING_POST

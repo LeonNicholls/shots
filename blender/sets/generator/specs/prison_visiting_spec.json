@@ -1,0 +1,114 @@
+{
+  "set_id": "prison_visiting",
+  "slug": "INT. PRISON VISITING - DAY",
+  "description": "Prison visiting room \u2014 7.0m \u00d7 5.0m \u00d7 2.7m. Long room divided\neast-west by a wall-to-wall glass-and-counter partition along\ny=0, separating visitor side (north) from prisoner side (south).\n4 phone booths along the partition with prison telephones\nmounted on each side. Two separate entrance doors \u2014 visitor\ndoor on north wall (offset west), prisoner door on south wall\n(offset east) \u2014 so visitors and prisoners enter from different\ncorners and never meet in person.\n\nCinematic vocabulary:\n  - The iconic phone-to-glass conversation \u2014 visitor and\n    prisoner on opposite sides, phones to ear, faces\n    mirrored across glass\n  - The hand-on-glass moment \u2014 longing, grief, the\n    impossible touch (silent palm pressed to glass on\n    each side, fingers spread)\n  - The whisper conspiracy \u2014 leaning close to glass to\n    plan something illegal (escape, hit, corruption),\n    eyes darting to check for guards\n  - The lawyer visit \u2014 confidential briefing, papers\n    pressed to glass, the legal-pad conversation\n  - The first visit \u2014 emotional weight, the awkward\n    \"hello, how are they treating you\" beat\n  - The last visit before execution \u2014 the heaviest\n    version, the goodbye\n  - The rejection visit \u2014 visitor says \"I won't see\n    her again\" and stands up; prisoner watches them\n    leave through the glass\n  - The wife's tears, the prisoner's stoic mask \u2014\n    emotional asymmetry across the partition\n  - The corrupt guard signal \u2014 subtle eye contact or\n    gesture between prisoner and visitor (or guard),\n    passing of secret information\n  - The mirror-shot dialogue \u2014 camera positioned so\n    BOTH characters are visible across the glass,\n    their reflections overlapping\n\nDistinguished from existing sets:\n  - vs prison_cell: NOT cells \u2014 meeting space with\n    glass divider; both visitor and prisoner come\n    TO this room from elsewhere\n  - vs police_holding_cell: prison-specific, visitor\n    access (not lawyer-only or processing area)\n  - vs police_waiting_room (which has bulletproof\n    glass partition): waiting room is for civilians\n    meeting officers; visiting room is for civilians\n    meeting INMATES through phones across glass\n  - vs office_reception: glass+phones+stools booth\n    layout is distinctly carceral\n  - First set with: GLASS PARTITION dividing the\n    room into TWO HALVES, PRISON TELEPHONES mounted\n    on both sides of the partition, TWO SEPARATE\n    ENTRANCES (one per side, never meeting), the\n    iconic MIRRORED-SEAT booth arrangement (visitor\n    and prisoner stools facing each other across\n    the glass)\n\nLayout (origin at floor center, partition along y=0):\n  - Floor: CONCRETE_FLOOR (institutional, both sides)\n  - Walls: WALL_PAINT_INSTITUTIONAL_GREEN (sickly\n    carceral green, both halves)\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - GLASS PARTITION at y=0, wall-to-wall (x range\n    WALL_W to WALL_E, full 7.0m):\n    * Lower concrete counter wall: z=0 to 0.85m,\n      0.10m thick at y=0, STEEL_GREY_DARK\n    * Counter ledges (one each side): z=0.85 to 0.90,\n      0.20m deep, STEEL_GREY_DARK \u2014 where visitors\n      and prisoners rest their elbows / phones\n    * Glass section above: z=0.90 to 2.50, 0.04m\n      thick, GLASS_CLEAR (Transparent BSDF \u2014 see\n      through both ways)\n  - 4 PHONE BOOTHS along partition (booth centers\n    at x = -2.25, -0.75, +0.75, +2.25, each 1.5m\n    wide), separated by 5 vertical mullions at\n    x \u2208 {-3, -1.5, 0, +1.5, +3}:\n    * Each mullion: 0.05m \u00d7 0.10m \u00d7 1.60m at z=1.70\n      (extending through glass section), STEEL_GREY_DARK\n    * Per booth: 2 prison phones (one each side),\n      0.15 \u00d7 0.05 \u00d7 0.30m each, mounted on\n      partition at z=1.25, PLASTIC_BLACK (NB2\n      paints handset cord, keypad, dial)\n    * Per booth: 2 stools (one each side, fixed-\n      floor), seat at z=0.45, STEEL_GREY_DARK\n  - 8 stools total (4 visitor + 4 prisoner),\n    positioned at y=\u00b10.85 (visitor side y=+0.85,\n    prisoner side y=-0.85)\n  - VISITOR DOOR on NORTH wall, OFFSET WEST at\n    x=-2.5 (visitor enters NW corner of north half)\n  - PRISONER DOOR on SOUTH wall, OFFSET EAST at\n    x=+2.5 (prisoner enters SE corner of south\n    half \u2014 diagonal asymmetry creates cinematic\n    interest, the two never meet in person)\n  - 4 ceiling fluorescents in 2x2 grid at\n    (\u00b11.5, \u00b11.0), energy 180\n\nMaterials \u2014 institutional carceral vocabulary:\n  - Floor: CONCRETE_FLOOR\n  - Walls: WALL_PAINT_INSTITUTIONAL_GREEN\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - Partition counter base: STEEL_GREY_DARK (large\n    dark anchor running the room's length at y=0)\n  - Counter ledges: STEEL_GREY_DARK\n  - Glass: GLASS_CLEAR (Transparent BSDF \u2014 the\n    iconic see-through divider)\n  - Mullions: STEEL_GREY_DARK\n  - Stools (seat + legs): STEEL_GREY_DARK\n  - Phones: PLASTIC_BLACK\n  - Doors: STEEL_GREY_DARK (heavy security doors)\n  - Door trim: WALL_PAINT_OFF_WHITE\n\nAction zones (6):\n  visitor_seated_zone        \u2014 visitor seated at booth 2\n                               (x=-0.75, y=+0.85), facing S\n                               (the primary conversation\n                               booth \u2014 phone to ear, face\n                               close to glass)\n  prisoner_seated_zone       \u2014 prisoner seated at booth 2\n                               (x=-0.75, y=-0.85), facing N\n                               (MIRRORED across glass \u2014\n                               the iconic two-shot)\n  visitor_far_booth_zone     \u2014 visitor at booth 4 (x=+2.25,\n                               y=+0.85) \u2014 alternative booth\n                               for blocking variety, the\n                               \"couple in the corner\" pose\n  prisoner_far_booth_zone    \u2014 prisoner at booth 4\n                               (x=+2.25, y=-0.85, mirrored)\n  visitor_door_zone          \u2014 visitor entering at NW\n                               door (-2.5, +2.0), facing S\n                               (the arrival-for-visit beat)\n  prisoner_door_zone         \u2014 prisoner entering at SE\n                               door (+2.5, -2.0), facing N\n                               (the arrival-from-cellblock\n                               beat, often handcuffed and\n                               escorted)\n\nIconic shots:\n  - Wide establishing \u2014 camera at one corner (e.g., NW)\n    at z=1.7 looking diagonally across to the SE corner,\n    full partition visible, both sides visible\n  - The mirrored two-shot \u2014 camera positioned along\n    partition axis (e.g., at (-3.0, 0, 1.4) looking\n    east), visitor on one side and prisoner on the\n    other separated by glass + mullion in foreground\n  - Visitor POV through glass \u2014 camera at visitor\n    seated position (-0.75, +0.85, 1.30) looking S\n    toward prisoner across counter\n  - Prisoner POV reverse \u2014 camera at (-0.75, -0.85,\n    1.30) looking N toward visitor (the reverse shot)\n  - Hand-on-glass tight \u2014 close on hand pressed to\n    glass at z=1.50, partial reflection of opposite\n    hand\n  - Phone-to-ear close-up \u2014 tight on visitor or\n    prisoner with phone handset to ear, face filling\n    frame, glass behind softly framing the other party\n  - The departure \u2014 prisoner door cracks open south,\n    guard escorts prisoner away, visitor watches\n    through glass; reverse: visitor leaves through\n    north door\n  - Down-the-row tracking \u2014 camera tracking past\n    booths from one end of the partition to the\n    other, multiple booths visible",
+  "dimensions_m": [
+    7.0,
+    5.0,
+    2.8
+  ],
+  "walls": {
+    "north": "Solid painted concrete wall with glass partition panels with inmate entry door",
+    "south": "Solid painted concrete wall with glass partition panels with visitor entry door",
+    "east": "Solid painted concrete wall with glass partition panels with solid partition wall",
+    "west": "Solid painted concrete wall with glass partition panels with solid partition wall"
+  },
+  "zones": [
+    {
+      "id": "visitor_station_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Visitor seated holding telephone handset, facing inmate through partition glass."
+    },
+    {
+      "id": "inmate_station_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "inmate",
+      "description": "Inmate seated holding receiver, facing visitor through partition glass."
+    },
+    {
+      "id": "visitor_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the public visitor entrance door on South wall."
+    },
+    {
+      "id": "inmate_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "south",
+      "wall": "north",
+      "role": "entrance",
+      "description": "At the correctional inmate access door on North wall."
+    },
+    {
+      "id": "visitor_seated_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "prisoner_seated_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "visitor_far_booth_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "prisoner_far_booth_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "across_a_counter_2p",
+    "intercut_phone_2p",
+    "interview_table_2p"
+  ],
+  "cinematic_trope": "visitation_partition",
+  "lighting_preset": "prison_visiting",
+  "dressing_kits": [
+    "prison_visiting_kit",
+    "architectural_trim"
+  ]
+}

@@ -1,0 +1,1147 @@
+{
+  "set_id": "house_dining_room",
+  "blend_path": "blender/sets/house_dining_room.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    8.42,
+    8.41,
+    3.2
+  ],
+  "lighting_style": "dramatic warm tungsten and cool nocturnal moonlight contrast",
+  "lighting_preset": "moody_indoors_night",
+  "summary": "An aristocratic formal dining room staged as a rainy-night murder-mystery crime scene with forensic evidence and rich vintage decor.",
+  "description": "This 8m x 8m aristocratic formal dining room features warm Venetian plaster walls with white wainscoting, dark walnut floors, and a central mahogany dining table beneath a brass chandelier. Dressed as a tense murder-mystery crime scene, the space includes a police-taped archway, detective notes, a forensic penlight alongside a 1982 Bordeaux bottle and crystal decanter. The mood is suspenseful and dramatic, contrasting 2700K warm interior tungsten lighting against 4000K cool nocturnal moonlight filtering through a rain-streaked window.",
+  "keywords": [
+    "dining room",
+    "murder mystery",
+    "crime scene",
+    "aristocratic",
+    "mansion",
+    "mahogany table",
+    "chandelier",
+    "wainscoting",
+    "rainy night",
+    "forensic",
+    "detective",
+    "vintage",
+    "sideboard",
+    "staircase",
+    "noir"
+  ],
+  "compatible_archetypes": [
+    "restaurant_2p_table",
+    "table_seated_3_to_6p",
+    "interior_standing_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "archway_zone",
+      "blender_name": "archway_zone",
+      "aliases": [
+        "archway_zone",
+        "archway",
+        "kitchen entrance",
+        "hallway arch"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "blender_name": "door_zone",
+      "aliases": [
+        "door_zone",
+        "door",
+        "main exit",
+        "south door"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "foot_seat_zone",
+      "blender_name": "foot_seat_zone",
+      "aliases": [
+        "foot_seat_zone",
+        "foot seat",
+        "south chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "head_seat_zone",
+      "blender_name": "head_seat_zone",
+      "aliases": [
+        "head_seat_zone",
+        "head seat",
+        "host chair",
+        "north chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "sideboard_zone",
+      "blender_name": "sideboard_zone",
+      "aliases": [
+        "sideboard_zone",
+        "sideboard",
+        "buffet",
+        "wine station"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "table_surface_zone",
+      "blender_name": "snap_dining_table_surface",
+      "aliases": [
+        "table_surface"
+      ],
+      "archetype_tags": [
+        "table_surface"
+      ]
+    },
+    {
+      "name": "table_surface_zone",
+      "blender_name": "snap_Sideboard_West_surface",
+      "aliases": [
+        "table_surface"
+      ],
+      "archetype_tags": [
+        "table_surface"
+      ]
+    },
+    {
+      "name": "table_seat_e_zone",
+      "blender_name": "table_seat_e_zone",
+      "aliases": [
+        "table_seat_e_zone",
+        "east seat",
+        "right table chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "table_seat_se_zone",
+      "blender_name": "table_seat_se_zone",
+      "aliases": [
+        "table_seat_se_zone",
+        "south-east seat",
+        "lower right table chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "table_seat_sw_zone",
+      "blender_name": "table_seat_sw_zone",
+      "aliases": [
+        "table_seat_sw_zone",
+        "south-west seat",
+        "lower left table chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "table_seat_w_zone",
+      "blender_name": "table_seat_w_zone",
+      "aliases": [
+        "table_seat_w_zone",
+        "west seat",
+        "left table chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "bordeaux_bottle",
+      "blender_name": "BORDEAUX_BOTTLE",
+      "aliases": [
+        "bordeaux_bottle",
+        "wine bottle",
+        "bordeaux",
+        "1982 bordeaux"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -3.67,
+        0.65,
+        0.89
+      ]
+    },
+    {
+      "name": "crystal_decanter",
+      "blender_name": "CRYSTAL_DECANTER",
+      "aliases": [
+        "crystal_decanter",
+        "decanter",
+        "crystal decanter",
+        "carafe"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -3.67,
+        1.15,
+        0.89
+      ]
+    },
+    {
+      "name": "decanting_candle",
+      "blender_name": "DECANTING_CANDLE",
+      "aliases": [
+        "decanting_candle",
+        "candle",
+        "decanting candle",
+        "candlestick"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -3.67,
+        0.13,
+        0.89
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "Rain-streaked window with pleated drapes",
+    "south": "Paneled exit door",
+    "east": "Police-taped service archway opening to a full staircase",
+    "west": "Venetian plaster wall with white wainscoting and a mahogany sideboard"
+  },
+  "cameras": [
+    {
+      "name": "CAM_archway_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "archway",
+      "location": [
+        1.957,
+        0.866,
+        1.433
+      ],
+      "rotation_euler_rad": [
+        1.678,
+        -0.0,
+        -1.73
+      ]
+    },
+    {
+      "name": "CAM_archway_head_seat_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "archway+head_seat",
+      "location": [
+        0.765,
+        -1.456,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        -0.322
+      ]
+    },
+    {
+      "name": "CAM_archway_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "archway",
+      "location": [
+        1.55,
+        0.9,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_archway_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "archway",
+      "location": [
+        3.3,
+        2.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_archway_to_head_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "head_seat",
+      "location": [
+        3.598,
+        0.129,
+        1.679
+      ],
+      "rotation_euler_rad": [
+        1.425,
+        0.0,
+        1.148
+      ]
+    },
+    {
+      "name": "CAM_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -1.097,
+        -2.191,
+        1.396
+      ],
+      "rotation_euler_rad": [
+        1.706,
+        0.0,
+        2.596
+      ]
+    },
+    {
+      "name": "CAM_door_foot_seat_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door+foot_seat",
+      "location": [
+        -3.026,
+        -0.478,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -2.279
+      ]
+    },
+    {
+      "name": "CAM_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -1.55,
+        -1.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -0.15,
+        -3.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_door_to_foot_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "foot_seat",
+      "location": [
+        -2.394,
+        -3.428,
+        1.691
+      ],
+      "rotation_euler_rad": [
+        1.39,
+        0.0,
+        -0.833
+      ]
+    },
+    {
+      "name": "CAM_foot_seat_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "foot_seat",
+      "location": [
+        -1.037,
+        -2.122,
+        1.384
+      ],
+      "rotation_euler_rad": [
+        1.436,
+        -0.0,
+        -0.872
+      ]
+    },
+    {
+      "name": "CAM_foot_seat_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "foot_seat",
+      "location": [
+        0.25,
+        0.5,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_foot_seat_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "foot_seat",
+      "location": [
+        1.65,
+        -1.25,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_foot_seat_to_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -0.014,
+        -0.651,
+        1.189
+      ],
+      "rotation_euler_rad": [
+        1.661,
+        0.0,
+        2.557
+      ]
+    },
+    {
+      "name": "CAM_head_seat_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "head_seat",
+      "location": [
+        1.204,
+        1.117,
+        1.347
+      ],
+      "rotation_euler_rad": [
+        1.463,
+        -0.0,
+        1.087
+      ]
+    },
+    {
+      "name": "CAM_head_seat_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "head_seat",
+      "location": [
+        -0.25,
+        -0.0,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_head_seat_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "head_seat",
+      "location": [
+        -1.65,
+        1.75,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_head_seat_to_archway_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "archway",
+      "location": [
+        -0.551,
+        1.512,
+        1.201
+      ],
+      "rotation_euler_rad": [
+        1.641,
+        0.0,
+        -1.791
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 21.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -3.15,
+        -3.15,
+        1.65
+      ],
+      "rotation_euler_rad": [
+        1.445,
+        0.0,
+        -0.778
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 21.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        3.15,
+        3.15,
+        1.68
+      ],
+      "rotation_euler_rad": [
+        1.421,
+        -0.0,
+        2.272
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 17.5,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -3.65,
+        1.54
+      ],
+      "rotation_euler_rad": [
+        1.452,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_sideboard_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sideboard",
+      "location": [
+        -3.75,
+        0.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.732
+      ]
+    },
+    {
+      "name": "CAM_sideboard_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sideboard",
+      "location": [
+        -3.75,
+        0.9,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.836
+      ]
+    },
+    {
+      "name": "CAM_sideboard_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sideboard",
+      "location": [
+        -2.83,
+        2.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_table_seat_e_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_e",
+      "location": [
+        1.09,
+        -0.16,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.228
+      ]
+    },
+    {
+      "name": "CAM_table_seat_e_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_e",
+      "location": [
+        -0.88,
+        1.04,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_table_seat_e_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_e",
+      "location": [
+        0.87,
+        2.44,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_table_seat_e_table_seat_se_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_e+table_seat_se",
+      "location": [
+        2.67,
+        0.25,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_table_seat_e_to_table_seat_se_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_se",
+      "location": [
+        1.27,
+        1.24,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.476,
+        -0.0,
+        2.886
+      ]
+    },
+    {
+      "name": "CAM_table_seat_se_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_se",
+      "location": [
+        1.09,
+        0.66,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.914
+      ]
+    },
+    {
+      "name": "CAM_table_seat_se_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_se",
+      "location": [
+        -0.88,
+        -0.04,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_table_seat_se_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_se",
+      "location": [
+        0.87,
+        1.36,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_table_seat_se_to_table_seat_e_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_e",
+      "location": [
+        1.27,
+        -0.74,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.476,
+        0.0,
+        0.256
+      ]
+    },
+    {
+      "name": "CAM_table_seat_sw_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_sw",
+      "location": [
+        -1.09,
+        0.66,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.914
+      ]
+    },
+    {
+      "name": "CAM_table_seat_sw_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_sw",
+      "location": [
+        0.88,
+        -0.54,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_table_seat_sw_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_sw",
+      "location": [
+        -0.87,
+        -1.94,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_table_seat_sw_table_seat_w_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_sw+table_seat_w",
+      "location": [
+        -2.67,
+        0.25,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_table_seat_sw_to_table_seat_w_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_w",
+      "location": [
+        -1.27,
+        -0.74,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.476,
+        -0.0,
+        -0.256
+      ]
+    },
+    {
+      "name": "CAM_table_seat_w_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_w",
+      "location": [
+        -1.09,
+        -0.16,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.228
+      ]
+    },
+    {
+      "name": "CAM_table_seat_w_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_w",
+      "location": [
+        0.88,
+        0.54,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_table_seat_w_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_w",
+      "location": [
+        -0.87,
+        -0.86,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_table_seat_w_to_table_seat_sw_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_seat_sw",
+      "location": [
+        -1.27,
+        1.24,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.476,
+        0.0,
+        -2.886
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

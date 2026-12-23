@@ -1,0 +1,95 @@
+{
+    "genre_id": "golden_hour_exterior",
+    "name": "Open Air & Daylight Reckoning",
+    "description": "Intimate two- or three-character dramas set entirely in open-air daylight or golden-hour exteriors (front yards, rooftops, parking lots, parks, overlooks) where natural sunlight, wind, and spatial distance shape the emotional stakes.",
+    "structure": {
+        "parts": 5,
+        "part_names": [
+            "Part 1: Curbside Arrival",
+            "Part 2: The Open Ground",
+            "Part 3: The Long Shadow",
+            "Part 4: The Appraisal",
+            "Part 5: Last Light"
+        ],
+        "target_duration_per_part_seconds": 90,
+        "total_duration_minutes": 7.5
+    },
+    "rules": {
+        "max_locations": 1,
+        "allowed_locations": [
+            "A single continuous outdoor daylight or golden-hour exterior (e.g., a suburban front lawn and driveway, a concrete rooftop terrace, an empty park overlook, a boatyard slip)"
+        ],
+        "max_characters": 3,
+        "character_archetypes": [
+            "The Custodian / Seller preparing to let go of a place",
+            "The Buyer / Outsider / Returning Relative seeing the place with practical eyes",
+            "The Neighbor or Partner who witnesses the handoff"
+        ],
+        "pacing": "Unhurried, observant, sun-drenched realism. Characters move across open ground between foreground and background landmarks as the natural light shifts from warm late-afternoon sun to long golden-hour shadows.",
+        "twist_requirement": "An outdoor landmark, shared object, or physical detail in the property (a boundary stake, a hand-planted tree, a patched fence, a set of keys) anchors an irreversible emotional reckoning, costly choice, or revelation about why they are truly there."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "framing_guidelines": "Use the vertical frame to capture open sky, tree canopies, or architectural facades above the characters, and use deep foreground-to-background staging across the lawn, pavement, or terrace.",
+        "hook_duration_seconds": 5
+    },
+    "cinematic_tropes": [
+        "Natural daylight and golden-hour sun progression with lengthening shadows across open ground",
+        "Atmospheric outdoor details (wind in grass, passing cloud shadow, distant ambient street sound)",
+        "Spatial blocking across distinct outdoor landmarks (curb, walkway, porch step, yard sign)",
+        "Zero enclosed room walls — all staging relies on open-air depth and natural lighting"
+    ],
+    "capability_profile": {
+        "primary_axes": [
+            "EX",
+            "LT"
+        ],
+        "secondary_axes": [
+            "C2",
+            "MV"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 3,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 3,
+            "require_zone_shift_per_beat": true
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "exterior_daylight": true,
+            "require_lighting_evolution": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Exterior Daylight Set (EX): Stage the entire story in an open-air exterior environment under natural daylight/golden-hour sky — no interior room walls or enclosed studio ceilings.",
+            "Natural Lighting Evolution (LT): Track the progression of natural outdoor sunlight (e.g., bright late-afternoon sun -> warm golden-hour side-light -> long amber dusk shadows) across the parts via explicit lighting states.",
+            "Spatial Outdoor Blocking: Move characters across at least 3 distinct exterior zones (e.g., curbside/driveway, mid-yard/prop landmark, porch step/threshold) as the conversation evolves."
+        ]
+    }
+}

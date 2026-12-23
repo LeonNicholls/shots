@@ -1,0 +1,109 @@
+{
+  "set_id": "briefing_room",
+  "slug": "INT. BRIEFING ROOM - DAY",
+  "description": "Briefing room \u2014 7.0m \u00d7 9.0m \u00d7 3.0m. Conference / team-meeting\nset with a long rectangular table running N-S, 8 office chairs\narranged 4-per-side along the long edges, podium at the north\nhead of the table, and a 2.5m \u00d7 1.5m projector screen mounted\non the north wall behind the podium. Door on south wall offset\neast so attendees can enter and walk along the side of the\ntable to take a seat without being blocked by the table itself.\n\nCinematic vocabulary:\n  - The mission briefing \u2014 military, FBI, police, intelligence\n    team gathered around the table while the lead points at\n    the projector screen (\"here's what we know about him\")\n  - The corporate strategy session \u2014 boardroom planning, the\n    CEO at the head, the team listening intently\n  - The detective's case-board presentation \u2014 suspect photos\n    and theories projected, the timeline laid out\n  - The \"we have a leak\" intelligence beat \u2014 quiet tension as\n    someone realizes who in the room is the mole\n  - The pre-mission tactical briefing \u2014 maps, target photos,\n    roles assigned, \"everyone clear?\"\n  - The post-disaster debrief \u2014 the long table, exhausted\n    team, the after-action analysis\n  - The \"play the footage\" projector reveal \u2014 lights dim\n    (NB2 paints), screen illuminates with revelation\n  - The arrival-late-to-meeting beat \u2014 door cracks open at\n    south, attendee slips into a back seat\n  - The pivotal meeting \u2014 decision being made around the\n    table, all heads turn toward the deciding character\n  - The interrogation briefing \u2014 coordinating who plays good\n    cop / bad cop before going in\n\nDistinguished from existing sets:\n  - vs courtroom_main: NOT a formal trial setting \u2014 this is\n    STRATEGIC PLANNING. No judge's bench, no jury box,\n    no witness stand. Single long table + presenter at head,\n    no public gallery.\n  - vs office_open_floor: NOT working desks \u2014 single LONG\n    TABLE for collective meetings; cubicle row vs single\n    long planning surface.\n  - vs executive_office: COMMUNAL meeting space (one\n    presenter + 8 attendees), not single executive's\n    domain. No personal desk.\n  - vs judges_chambers: not personal study, group\n    coordination set. Multiple chairs around table, not\n    single desk + visitor chair.\n  - vs office_break_room: formal/strategic, not casual.\n    Long table + projector vs round small table + coffee.\n  - First set with: PROJECTOR SCREEN as a prominent wall\n    feature, PODIUM at one end of a table for a presenter,\n    8-CHAIR LONG CONFERENCE TABLE arrangement.\n\nLayout (origin at floor center, door on SOUTH wall offset east):\n  - Floor: CARPET_DARK (entire floor as DARK ANCHOR \u2014 the\n    institutional briefing room aesthetic, also serves the\n    value-contrast role learned from elevator and OR fixes)\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - LONG CONFERENCE TABLE at room center:\n    * Position: (0, 0, 0)\n    * Size: 1.20m \u00d7 5.00m \u00d7 0.75m (W \u00d7 L \u00d7 H)\n    * Long axis runs N-S\n    * Material: WOOD_DARK top + STEEL_GREY_DARK legs\n  - 8 OFFICE CHAIRS around the table:\n    * 4 along W side: seats at (-1.10, y) facing E (90\u00b0)\n      for y \u2208 {-2.0, -0.7, +0.7, +2.0}\n    * 4 along E side: seats at (+1.10, y) facing W (270\u00b0)\n      for same y values\n    * Material: STEEL_GREY_DARK frame + FABRIC_NEUTRAL seat\n    * Office-chair style (single pedestal, swivel base \u2014\n      NB2 paints 5-leg star base with casters, lumbar\n      support, armrests)\n  - PODIUM at NORTH head of table:\n    * Position: (0, +3.0, 0)\n    * Size: 0.50m \u00d7 0.50m \u00d7 1.10m + slight overhang on\n      top reading surface\n    * Material: WOOD_DARK\n    * Located between the table north end (+2.5) and the\n      projector screen on the north wall (+4.45)\n    * Presenter stands BEHIND podium at (0, +3.40),\n      facing south to address the team (with the projector\n      screen behind them)\n  - PROJECTOR SCREEN on NORTH wall, behind podium:\n    * Position center: (0, WALL_N - 0.03, 1.75)\n    * Size: 2.5m wide \u00d7 1.5m tall (z range 1.0 to 2.5)\n    * Surface: PAPER_WHITE (the iconic light-from-projector\n      focal point \u2014 also serves as a LIGHT HIGHLIGHT\n      element against the dark carpet for value variety)\n    * Frame: STEEL_GREY_DARK (top, bottom, sides)\n    * NB2 paints: projected content (slides, photos,\n      maps, footage, evidence, suspect mugshots)\n  - DOOR on south wall, OFFSET EAST at x=+2.5:\n    * Single 1.0m swing door\n    * Offset is intentional \u2014 walker enters and walks\n      alongside the east row of chairs to reach a seat,\n      rather than walking INTO the table if door were\n      centered\n  - 4 ceiling fluorescents in 2x2 grid at (\u00b11.5, \u00b12.0),\n    energy 180 \u2014 calibrated moderate ambient (post OR-fix\n    lessons: enough for institutional sterile read,\n    not enough to bleach the wall paint or wash out the\n    WOOD_DARK table)\n\nMaterials \u2014 institutional briefing-room vocabulary:\n  - Floor: CARPET_DARK (DARK ANCHOR \u2014 entire floor)\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - Table top: WOOD_DARK (dark anchor at room center)\n  - Table legs: STEEL_GREY_DARK\n  - Chair frames: STEEL_GREY_DARK\n  - Chair seats: FABRIC_NEUTRAL (mid-tone for variety)\n  - Podium: WOOD_DARK\n  - Projector screen: PAPER_WHITE (light highlight, the\n    focal point of the room)\n  - Screen frame: STEEL_GREY_DARK\n  - Door: WOOD_DARK + STEEL_GREY_DARK trim\n\nAction zones (6):\n  presenter_zone        \u2014 actor at podium, facing south toward\n                          the team (the briefing pose, pointing\n                          at projector screen behind them)\n  seat_front_W_zone     \u2014 actor at front-W chair (-1.10, +2.0)\n                          facing E \u2014 closest to presenter on W\n                          side, the senior team member\n                          position\n  seat_front_E_zone     \u2014 actor at front-E chair (+1.10, +2.0)\n                          facing W \u2014 closest to presenter on E\n  seat_back_W_zone      \u2014 actor at back-W chair (-1.10, -2.0)\n                          facing E \u2014 far from presenter on W\n                          side, the \"back row listener\" or\n                          \"the late arrival\" position\n  seat_back_E_zone      \u2014 actor at back-E chair (+1.10, -2.0)\n                          facing W\n  door_zone             \u2014 actor at south door (entering for\n                          briefing, leaving after, the late\n                          arrival)\n\nIconic shots:\n  - Wide establishing \u2014 camera at SE corner at z=1.7 looking\n    NW across the table to the podium and projector screen\n  - Presenter from audience POV \u2014 camera at one of the\n    front seats (e.g., front-W) looking N down the table\n    toward presenter at podium with screen behind\n  - Audience reverse \u2014 camera behind presenter at\n    (0, +3.6, 1.6) looking south down the table at the\n    team listening (the \"addressing the team\" reverse)\n  - Tight on screen \u2014 close on projector screen with\n    NB2-painted content (mugshots, map, intel)\n  - Around the table 2-shot \u2014 across the table from W\n    side to E side, 2 team members in conversation\n  - The late arrival \u2014 door cracks open south, character\n    slips in to back row, camera catches the glance from\n    presenter at podium\n  - The pause \u2014 wide of full table, everyone silent,\n    looking at presenter who just delivered bad news",
+  "dimensions_m": [
+    7.0,
+    9.0,
+    3.0
+  ],
+  "walls": {
+    "north": "Solid painted drywall, clean modern office appearance with perimeter glass or board",
+    "south": "Solid painted drywall, clean modern office appearance with entrance door",
+    "east": "Solid painted drywall, clean modern office appearance with side desks",
+    "west": "Solid painted drywall, clean modern office appearance with side desks"
+  },
+  "zones": [
+    {
+      "id": "detective_desk_1_zone",
+      "posture": "seated",
+      "furniture": "desks",
+      "facing": "south",
+      "wall": "north",
+      "role": "detective",
+      "description": "Seated at desk facing south into the squad room."
+    },
+    {
+      "id": "detective_desk_2_zone",
+      "posture": "seated",
+      "furniture": "desks",
+      "facing": "north",
+      "wall": "south",
+      "role": "detective",
+      "description": "Seated at facing desk looking north at partner."
+    },
+    {
+      "id": "briefing_board_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "presenter",
+      "description": "Standing at the tactical whiteboard addressing officers."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering from precinct hallway into bullpen."
+    },
+    {
+      "id": "presenter_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "seat_{tag}_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$CASE_DOSSIER",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$DESK_LAMP",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "table_seated_3_to_6p",
+    "lecture_hall_speaker",
+    "office_desk_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "cinematic_trope": "open_office",
+  "lighting_preset": "briefing_room",
+  "dressing_kits": [
+    "briefing_room_kit",
+    "architectural_trim"
+  ]
+}

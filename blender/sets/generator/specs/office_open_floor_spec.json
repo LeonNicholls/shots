@@ -1,0 +1,124 @@
+{
+  "set_id": "office_open_floor",
+  "slug": "INT. OFFICE OPEN FLOOR - DAY",
+  "description": "Office \u2014 Open Floor + Cubicles. 8.0m \u00d7 6.5m \u00d7 2.7m.\nThe corporate/journalism/tech-startup vocabulary anchor: the\nopen-floor working space with 4 cubicles in a 2\u00d72 grid, center\naisles between them, and the harsh fluorescent lighting that\nreads instantly as \"American workplace.\"\n\nDistinguished from related sets:\n  - Police bullpen has the same architectural template but\n    with police-specific cues (evidence bags, bulletin boards\n    with case photos, gun-belt lockers, the steel-and-grime\n    material palette)\n  - Hospital nurses' station has working desks but is\n    organized around patient care, not individual workstations\n  - Private offices (captain's office, judge's chambers) are\n    single-occupant authority spaces; this is the COLLECTIVE\n    working space for the rank-and-file\n  - Boardrooms are formal meeting spaces; this is daily-grind\n    working space\n\nThe cubicle is the structural feature: 1.4m tall fabric\npartition walls forming a 3-walled \"U\" with the open face\ntoward an aisle. Workers sit FACING the back wall (away from\naisle), monitor against partition, with their BACKS to the\naisle \u2014 the classic cubicle vulnerability that drives the\nentire \"someone walks up behind you\" cinematic vocabulary.\nWhether played for comedy (a colleague startling), drama (a\nboss demanding to talk), or horror (a stalker arriving), the\n\"back to the aisle\" geometry IS the dramatic engine.\n\nLayout (origin at floor center, long axis east-west):\n  - 4 cubicles in 2\u00d72 grid:\n    NW (-1.5, +1.5) opens south\n    NE (+1.5, +1.5) opens south\n    SW (-1.5, -1.5) opens north\n    SE (+1.5, -1.5) opens north\n  - All 4 cubicles open onto the center E-W aisle (y=-0.6 to\n    +0.6) \u2014 N pair workers face north (back to aisle), S pair\n    face south (back to aisle), so the two pairs sit\n    back-to-back across the aisle\n  - Center N-S aisle: x=-0.6 to +0.6 (1.2m wide, runs from\n    south door to north perimeter)\n  - Each cubicle: 2.0m \u00d7 1.8m with 1.4m tall fabric partitions\n    on 3 sides (open face toward aisle)\n  - Inside each cubicle: 1.6m \u00d7 0.6m desk against back wall,\n    office chair, computer monitor on desk facing the worker\n  - 2 filing cabinets along north perimeter wall (the \"going\n    to look something up\" beat)\n  - Door centered on south wall, opening into the center\n    N-S aisle (visitor enters and walks straight up the\n    corridor with cubicles on either side)\n  - 6 ceiling fluorescents in 3\u00d72 grid (energy 350 \u2014 the\n    iconic harsh fluorescent overhead)\n\nMaterials \u2014 corporate office vocabulary:\n  - Floor: CARPET_DARK (the institutional office carpet)\n  - Walls + ceiling: WALL_PAINT_OFF_WHITE\n  - Cubicle partitions: FABRIC_NEUTRAL (the off-white fabric\n    panel that NB2 paints as commercial-cubicle texture \u2014\n    Steelcase-style fabric weave, cable slots at top, slight\n    wear at corners)\n  - Desks: WOOD_MEDIUM (typical office desk laminate)\n  - Office chairs: STEEL_GREY_DARK frame + FABRIC_NEUTRAL\n    seat (the iconic black-and-gray office chair)\n  - Monitors: PLASTIC_BLACK body + EMISSIVE_SCREEN\n  - Filing cabinets: STEEL_GREY_DARK body + METAL_BRUSHED_STEEL\n    handles (the institutional 4-drawer filing cabinet)\n\nAction zones (7) \u2014 open-floor cinematic vocabulary:\n  cubicle_NW_zone        \u2014 NW worker at desk, monitor in face,\n                           back to aisle, the \"head down typing\"\n                           position\n  cubicle_NE_zone        \u2014 NE worker, mirror of NW\n  cubicle_SW_zone        \u2014 SW worker, faces south\n  cubicle_SE_zone        \u2014 SE worker, faces south\n  center_aisle_zone      \u2014 at the cross of the aisles, the\n                           \"boss surveys the floor\" position,\n                           \"addressing the team\" beat\n  door_zone              \u2014 at south door, the entry/exit\n  filing_cabinet_zone    \u2014 at north filing cabinets, the\n                           \"going to look something up\" beat,\n                           the \"secret meeting at the\n                           cabinets\" trope\n\nIconic shots this set is built for:\n  - The arrival: camera at door looking north up the center\n    aisle, cubicles flanking, worker heads visible above\n    partitions, fluorescents receding to back wall\n  - Behind-the-cubicle stalker: camera at center aisle behind\n    a worker's chair, OS shot of monitor with worker's head\n    in foreground \u2014 the iconic \"approaching coworker\" or\n    \"boss arriving\" composition\n  - The reveal-over-partition: medium of one worker's head\n    rising above the partition to look at adjacent cubicle \u2014\n    the gossip exchange, the \"did you see that email?\" beat\n  - Wide open-floor: high angle from north corner showing all\n    4 cubicles, the tops of monitors, the central aisle's\n    cross \u2014 establishes scale of the team\n  - The address: camera at center aisle facing east or west,\n    speaker in foreground addressing the team, multiple\n    worker heads visible above partitions reacting\n  - At the cabinets: tight on two figures by the filing\n    cabinets, the \"private conversation in semi-public\n    space\" beat",
+  "dimensions_m": [
+    8.0,
+    8.0,
+    3.0
+  ],
+  "walls": {
+    "north": "Clean corporate painted drywall with perimeter glass or board",
+    "south": "With door with entrance door",
+    "east": "Clean corporate painted drywall with side desks",
+    "west": "Clean corporate painted drywall with side desks"
+  },
+  "zones": [
+    {
+      "id": "detective_desk_1_zone",
+      "posture": "seated",
+      "furniture": "desks",
+      "facing": "south",
+      "wall": "north",
+      "role": "detective",
+      "description": "Seated at desk facing south into the squad room."
+    },
+    {
+      "id": "detective_desk_2_zone",
+      "posture": "seated",
+      "furniture": "desks",
+      "facing": "north",
+      "wall": "south",
+      "role": "detective",
+      "description": "Seated at facing desk looking north at partner."
+    },
+    {
+      "id": "briefing_board_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "presenter",
+      "description": "Standing at the tactical whiteboard addressing officers."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering from precinct hallway into bullpen."
+    },
+    {
+      "id": "cubicle_{tag}_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "center_aisle_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "filing_cabinet_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_printer_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$CASE_DOSSIER",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$DESK_LAMP",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "crowd_protagonist",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "cinematic_trope": "open_office",
+  "lighting_preset": "office_open_floor",
+  "dressing_kits": [
+    "office_open_floor_kit",
+    "cable_run_bundle"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "set_id": "hospital_patient_room",
+  "slug": "INT. HOSPITAL PATIENT ROOM - DAY",
+  "description": "Hospital single patient room \u2014 4.0m \u00d7 3.5m \u00d7 2.7m. The\ncanonical \"vigil at the bedside\" set: patient in adjustable\nbed, visitor chair pulled close to the patient's right hand,\nIV pole standing opposite the visitor, wall-mounted vitals\nmonitor on the headwall, daylight streaming across the bed\nfrom a window on the perpendicular wall.\n\nLayout (origin at floor center, long axis east-west):\n  - Bed: head against WEST wall (the \"headwall\"), foot pointing\n    east into the room. Headboard + base/frame + mattress +\n    pillow modeled inline.\n  - Visitor chair: south of bed, near the head \u2014 patient's right\n    hand position. Facing north toward bed.\n  - IV pole: north of bed, near the head \u2014 opposite the visitor\n    so bedside access is unobstructed.\n  - Vitals monitor: wall-mounted on the west headwall, above\n    the bed (EMISSIVE_SCREEN at z=1.50).\n  - Window: north wall, centered, 2.0m wide. Daylight streams\n    in across the bed.\n  - Door: east wall, south portion (y=-1.0), 0.95m wide for\n    gurney/wheelchair access (wider than residential 0.85m).\n  - 2 ceiling fluorescent panels at calmer energy (250) than\n    bullpen (300) or interrogation (400) \u2014 the patient room\n    is intentionally lit for rest.\n\nThe bed orientation (head-at-headwall, perpendicular to door\ndirection) is the canonical hospital private-room layout: medical\nstaff have unobstructed access to patient's chest and the\nheadwall equipment, visitor sits at patient's right, doorway\nsightline runs across the foot of the bed for staff approach.\n\nAction zones (4):\n  patient_in_bed_zone   \u2014 patient supine on mattress, head west\n  visitor_chair_zone    \u2014 at the visitor chair, holding hand\n  bedside_zone          \u2014 standing on north side of bed (doctor\n                          or nurse examining patient)\n  doorway_zone          \u2014 at the door (entering with chart or\n                          announcement)",
+  "dimensions_m": [
+    4.0,
+    4.5,
+    2.8
+  ],
+  "walls": {
+    "north": "Window with window daylight",
+    "south": "Solid with solid wall",
+    "east": "Clean, solid plaster clinical wall with wide hospital door",
+    "west": "Headwall, solid; monitor mounted on it with headwall with monitor"
+  },
+  "zones": [
+    {
+      "id": "patient_in_bed_zone",
+      "posture": "lying",
+      "furniture": "bed",
+      "facing": "east",
+      "wall": "west",
+      "role": "patient",
+      "description": "Patient supine in hospital bed with head toward west headwall."
+    },
+    {
+      "id": "visitor_chair_zone",
+      "posture": "seated",
+      "furniture": "bed chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the bedside visitor chair, close to patient's hand."
+    },
+    {
+      "id": "bedside_standing_zone",
+      "posture": "standing",
+      "furniture": "bed",
+      "facing": "south",
+      "wall": "north",
+      "role": "doctor",
+      "description": "Standing on the opposite side of the bed, reviewing chart or vitals."
+    },
+    {
+      "id": "doorway_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "west",
+      "wall": "east",
+      "role": "entrance",
+      "description": "At the entrance door, entering with chart or delivering news."
+    },
+    {
+      "id": "bedside_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_bedside_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_doorway_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "west",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$VITALS_MONITOR",
+      "placement_type": "surface",
+      "zone": "patient_in_bed_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Digital hospital vitals telemetry monitor with glowing green EKG pulse",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$MEDICAL_CLIPBOARD",
+      "placement_type": "surface",
+      "zone": "bedside_standing_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Stainless steel medical clipboard with diagnostic charts",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "bedside_visitor",
+    "hospital_room_3p",
+    "bedside_intimate"
+  ],
+  "cinematic_trope": "hospital_patient_room",
+  "lighting_preset": "hospital_patient_room",
+  "dressing_kits": [
+    "hospital_patient_room_kit",
+    "architectural_trim"
+  ]
+}

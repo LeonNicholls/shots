@@ -1,0 +1,125 @@
+{
+  "set_id": "police_bullpen",
+  "slug": "INT. POLICE PRECINCT BULLPEN - DAY",
+  "description": "Police detective bullpen \u2014 8.0m \u00d7 7.0m \u00d7 3.0m. Open-plan office\nwith two pairs of partner desks, captain's office in the NE\ncorner with half-glass partitions, evidence/case board on the\nsouth wall, filing cabinets along the north portion of the west\nwall, large daylight window on the north wall, fluorescent\nceiling panels throughout, and a single entry door on the east\nwall. The first institutional set in the corpus.\n\nLayout (origin at floor center, looking north):\n  - Pair 1 desks: west-center (x=-2.0), two desks pushed long-\n    edge-to-long-edge forming a 1.5\u00d71.5 work island; detectives\n    face each other across it\n  - Pair 2 desks: east-center (x=+2.5), mirrors pair 1 across\n    the central aisle. Both pairs at y_center=-0.5, leaving the\n    south half of the bullpen as a clear entry foyer with room\n    to walk in from the east-wall door\n  - Captain's office: NE corner, 2.5m \u00d7 2.0m, partitioned from\n    bullpen by half-glass walls (solid kick wall below z=1.0,\n    open glass area z=1.0\u20132.40, solid top frame z=2.40\u2013H)\n  - Captain's south partition has the door (west end); west\n    partition has glass only (no door)\n  - Evidence board: 2.5m \u00d7 1.5m on south wall, centered\n  - 4 filing cabinets along west wall, north section\n  - Window: north wall, bullpen-only portion (4m wide)\n  - 5 ceiling fluorescent panels (4 in main bullpen, 1 in\n    captain's office)\n\nAction zones (7):\n  detective_pair1_N_zone \u2014 chair A (north-facing chair of pair 1)\n  detective_pair2_S_zone \u2014 chair D (south-facing chair of pair 2)\n  captain_seat_zone      \u2014 captain's chair behind captain's desk\n  captain_door_zone      \u2014 outside captain's office door, in bullpen\n  evidence_board_zone    \u2014 at the case board, presenting\n  bullpen_aisle_zone     \u2014 between desk pairs, walk-and-talk zone\n  bullpen_entry_zone     \u2014 at the entry door (east wall, south)\n\nThe captain's-office partitions use the same \"half-glass\" pattern\nthat the interrogation viewing room and hospital nurses' station\nwill use \u2014 solid kick wall below knee-height, open glass area\nabove with NB2 painting actual glass at styling time.",
+  "dimensions_m": [
+    8.0,
+    8.0,
+    3.0
+  ],
+  "walls": {
+    "north": "Window in bullpen-only portion with perimeter glass or board",
+    "south": "Solid, evidence board mounted on interior face with entrance door",
+    "east": "Entry door at south part with side desks",
+    "west": "Solid; filing cabinets against it inside with side desks"
+  },
+  "zones": [
+    {
+      "id": "detective_desk_1_zone",
+      "posture": "seated",
+      "furniture": "desks",
+      "facing": "south",
+      "wall": "north",
+      "role": "detective",
+      "description": "Seated at desk facing south into the squad room."
+    },
+    {
+      "id": "detective_desk_2_zone",
+      "posture": "seated",
+      "furniture": "desks",
+      "facing": "north",
+      "wall": "south",
+      "role": "detective",
+      "description": "Seated at facing desk looking north at partner."
+    },
+    {
+      "id": "briefing_board_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "presenter",
+      "description": "Standing at the tactical whiteboard addressing officers."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering from precinct hallway into bullpen."
+    },
+    {
+      "id": "detective_pair1_N_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "detective_pair2_S_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "captain_seat_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "captain_door_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$CASE_DOSSIER",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$DESK_LAMP",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "crowd_protagonist",
+    "walking_corridor_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "cinematic_trope": "open_office",
+  "lighting_preset": "police_bullpen",
+  "dressing_kits": [
+    "police_bullpen_kit",
+    "architectural_trim"
+  ]
+}

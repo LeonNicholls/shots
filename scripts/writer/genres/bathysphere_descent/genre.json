@@ -1,0 +1,137 @@
+{
+    "genre_id": "bathysphere_descent",
+    "display_name": "The Bathysphere Descent",
+    "description": "A deep-sea psychological two-hander inside a 3-meter reinforced steel diving sphere descending past crush depth. Seated side-by-side before a thick quartz porthole, two scientists confront telemetry failures and strange benthic acoustic signals while surface comms fade.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "Past Crush Depth",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the claustrophobic pressure vessel: two scientists seated before glowing sonar screens and quartz portholes. Surface vessel comms are audible. The depth gauge crosses 3,000 meters. A minor pressure hull seam condensation leak is noted (Fair Play: the critical pressure gauge reading is introduced here)."
+            },
+            {
+                "id": "part_2",
+                "name": "The Benthic Bloom",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Exterior floodlights reveal pulsing bioluminescent blooms in the deep abyss. Sonar detects a stationary mass directly below the descent path. Surface comms become distorted by thermocline layers."
+            },
+            {
+                "id": "part_3",
+                "name": "The Tether Severance",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The sphere shudder: ballast telemetry alarms sound as surface support loses winch control. The two researchers clash over whether to vent emergency ballast or continue recording the anomaly."
+            },
+            {
+                "id": "part_4",
+                "name": "The Abyss Floor",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Touchdown on the seabed or discovery of the source: the scientist pulls the manual ballast release, floodlights lock onto the ancient undersea structure or organism, and calm acceptance settles over the cabin."
+            }
+        ],
+        "rules": [
+            "Exactly TWO on-camera characters: pilot and sonar specialist, seated side-by-side in the diving sphere (zero standing/walking locomotion)",
+            "Surface support vessel is declared with presence: voice_only and hydrophone/radio audio_bed",
+            "Single set — interior of a 3-meter steel bathysphere with porthole, sonar screens, and pressure gauges",
+            "Depth gauges, ballast valves, and sonar scopes must be declared $PROPS with placement",
+            "The solving pressure/sonar clue must be shown in Part 1 before the reveal in Part 4 (Fair Play rule)",
+            "Dialogue must remain under micro-video limits (<140 words in parts 1-3, <100 words in part 4)"
+        ]
+    },
+    "schema_extensions": {
+        "motifs": "&BIOLUMINESCENT_BLOOM for exterior abyss lighting",
+        "beat.axis": "axis: DR_ARIS<->ELENA across the dual observer stations",
+        "props.role": "role: solving_clue for the depth gauge or ballast valve"
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "wide external submarine chase scene",
+            "characters moving around cabin",
+            "bright daylight lighting"
+        ],
+        "required_per_part": [
+            "1 ECU insert of depth gauge, sonar screen, or hull condensation",
+            "1 MCU two-shot or over-shoulder framed against the porthole glow"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "deep_sea_bathysphere",
+        "supported": [
+            {
+                "trope_id": "deep_sea_bathysphere",
+                "display_name": "Industrial Oceanic Deep-Sea Bathysphere",
+                "description": "Heavy cast-iron and steel deep-submergence diving sphere: riveted curved hull with condensation beads, dual analog depth/pressure manometers with brass bezels, emergency ballast release valves, thick circular fused-quartz viewports showing abyssal black water with bioluminescent flecks, and flickering warm sodium interior work lamps.",
+                "lighting_preset": "bathysphere_abyss",
+                "dressing_kits": [
+                    "pressure_manometer_panel",
+                    "ballast_lever_assembly",
+                    "abyssal_porthole_view",
+                    "overhead_sodium_caged"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "DK",
+            "C2"
+        ],
+        "secondary_axes": [
+            "SR",
+            "LT",
+            "PL"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 2,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 2
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true,
+            "motivated_lighting_only": true,
+            "require_lighting_evolution": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "ECU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Dark / Motivated Practical Lighting Only (DK): The sealed hull has zero ambient daylight; every shot must be lit exclusively by motivated practical sources (gauge glow, status LEDs, viewport bioluminescence, emergency floodlight) that shift as depth increases.",
+            "Claustrophobic Instrument & Viewport Inserts: Alternate tight facial close-ups with `INSERT` shots of pressure gauges, sonar readouts, and the dark viewport."
+        ]
+    }
+}

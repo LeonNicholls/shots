@@ -1,0 +1,27 @@
+{
+  "scene_id": "TEST_SCENE",
+  "room": {
+    "dimensions": [8, 5, 3],
+    "walls": {
+      "north": [], "east": [], "south": [], "west": []
+    }
+  },
+  "actors": [
+    { "id": "char_1", "position": [4, 2.5, 0], "orientation": 0, "rig_type": "mannequin", "posture": "standing" }
+  ],
+  "props": [],
+  "shots": [
+    {
+      "shot_id": "SH_01",
+      "camera": {
+        "position": [0, 0, 1.6],
+        "yaw": 0, "pitch": 0, "roll": 0,
+        "fov": 50, "focal_length": 35, "aperture": 2.8
+      }
+    }
+  ],
+  "render_config": {
+    "resolution": [1920, 1080],
+    "samples": 16
+  }
+}

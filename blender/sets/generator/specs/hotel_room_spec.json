@@ -1,0 +1,117 @@
+{
+  "set_id": "hotel_room",
+  "slug": "INT. HOTEL ROOM - DAY",
+  "description": "Hotel room \u2014 4.0m \u00d7 5.5m \u00d7 2.7m, long axis north-south.\n\nTwo-queen-bed configuration (the iconic hotel setup that\ndistinguishes from the residential bedroom). Long-narrow room\nproportions matching real hotel layouts. Entry corridor at the\nsouth end with bathroom door (east wall) and closet (west wall)\nframing the corridor before it opens into the main room.\n\nMain room: two queen beds against the west wall with shared\nnightstand between, TV+credenza opposite on the east wall, desk\nunder window on the north wall, framed art on the wall above the\nbed headboards.\n\nLayout (origin at floor center):\n  - Entry door:    south wall, centered on x=0\n  - Bathroom door: east wall, in corridor at y=-2.0\n  - Closet doors:  west wall, in corridor at y=-2.0\n  - Window:        north wall, centered above desk at x=+0.5\n  - North bed:     pivot (-1.95, +1.78), facing east\n  - South bed:     pivot (-1.95, -0.29), facing east\n  - Shared nightstand: between beds at (-1.80, +0.745)\n  - TV+credenza:   east wall, centered at (+1.775, +0.745)\n  - Desk:          north wall under window, center (+0.5, +2.45)\n  - Desk chair:    pulled out south of desk at (+0.5, +1.85)\n  - Wall art:      west wall above headboards at (-1.97, +0.745, 1.7)\n\nAction zones:\n  bed_N              \u2014 sitting/lying on north bed (faces south)\n  bed_S              \u2014 sitting/lying on south bed (faces north)\n  desk_zone          \u2014 at the desk chair (faces north toward desk)\n  room_entry_zone    \u2014 just inside the entry door (faces north)\n  between_beds_zone  \u2014 at the foot of the beds (faces west)\n  bathroom_door_zone \u2014 at the bathroom door (faces east)",
+  "dimensions_m": [
+    4.5,
+    5.5,
+    2.8
+  ],
+  "walls": {
+    "north": "Window opening above desk with headwall with bed",
+    "south": "Entry door opening centered with entrance door and closet",
+    "east": "Neatly painted residential wallpaper wall with window",
+    "west": "Neatly painted residential wallpaper wall with dresser or desk"
+  },
+  "zones": [
+    {
+      "id": "in_bed_zone",
+      "posture": "lying",
+      "furniture": "bed",
+      "facing": "south",
+      "wall": "north",
+      "role": "occupant",
+      "description": "Lying in bed with head at North headboard."
+    },
+    {
+      "id": "edge_of_bed_zone",
+      "posture": "seated",
+      "furniture": "bed",
+      "facing": "south",
+      "wall": "north",
+      "role": "occupant",
+      "description": "Seated on the foot or edge of the bed looking South."
+    },
+    {
+      "id": "bedside_visitor_zone",
+      "posture": "seated",
+      "furniture": "bed",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in bedside chair facing head of bed."
+    },
+    {
+      "id": "door_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the entrance door looking into the bedroom."
+    },
+    {
+      "id": "at_window_zone",
+      "posture": "standing",
+      "furniture": "window sill area",
+      "facing": "south",
+      "wall": "north",
+      "role": "observer",
+      "description": "Standing at the East window."
+    },
+    {
+      "id": "bed_N",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "bed_S",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "desk_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm practical"
+  },
+  "compatible_archetypes": [
+    "bedside_visitor",
+    "bedside_intimate",
+    "couple_in_bed",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "residential_bedroom",
+  "lighting_preset": "hotel_room",
+  "dressing_kits": [
+    "hotel_room_kit",
+    "architectural_trim"
+  ]
+}

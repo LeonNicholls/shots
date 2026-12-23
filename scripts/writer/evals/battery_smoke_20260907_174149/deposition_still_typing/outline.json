@@ -1,0 +1,346 @@
+{
+  "title": "THE RECORD REFLECTS",
+  "genre_id": "deposition",
+  "logline": "When a corrupt corporate executive lets his guard down during an off-the-record deposition recess, he realizes the court reporter's fingers never stopped typing — locking his whispered confession into a certified transcript sealed by procedural trap.",
+  "setting": {
+    "set_id": "deposition_suite_14a",
+    "exists_in_catalog": false,
+    "slug": "INT. LAW FIRM DEPOSITION SUITE - DAY",
+    "desc": "High-end corporate law firm deposition conference room. Center features a 4.0m long rectangular dark walnut conference table aligned on the north-south axis. Slate gray acoustic wall panels, floor-to-ceiling glass wall on the east side overlooking high-rises. North end seats examining attorney Cross; south end seats deponent Vaughn across the table proscenium.",
+    "zones": [
+      "attorney_seat_zone",
+      "deponent_seat_zone",
+      "table_center_zone",
+      "door_zone"
+    ],
+    "missing_set_description": "A 6.5m x 8.0m x 3.0m high-end corporate law office conference room optimized for vertical 9:16 Z-axis staging. Features a 4-meter polished dark walnut conference table running North-South, high-back black leather executive chairs at each head, acoustic slate panels with recessed warm LED ceiling track lighting, floor-to-ceiling skyline window wall on East, and a frosted glass corridor wall on West.",
+    "missing_set_spec": {
+      "set_id": "deposition_suite_14a",
+      "slug": "INT. LAW FIRM DEPOSITION SUITE - DAY",
+      "description": "High-end corporate law firm deposition conference room. Center features a 4.0m long rectangular dark walnut conference table aligned on the north-south axis. Sound-dampening acoustic fabric wall panels in slate gray, recessed warm LED ceiling spots, floor-to-ceiling glass wall on the east side overlooking downtown skyline with sheer vertical blinds. North end features the examining attorney's leather chair; south end features the deponent's matching leather chair. Off-camera west station houses the stenotype tripod.",
+      "dimensions_m": [
+        6.5,
+        8.0,
+        3.0
+      ],
+      "walls": {
+        "east": "Floor-to-ceiling double-glazed exterior window wall overlooking towering high-rise skyline with adjustable vertical blinds.",
+        "north": "Matte slate-gray acoustic panels with subtle wood vertical slats, brushed steel clock mounted at 2.4m, flush concealed solid core door.",
+        "south": "Matching slate-gray acoustic panels with integrated credenza holding water carafes and file boxes.",
+        "west": "Frosted glass architectural partition looking into the interior hallway, credenza with printer and legal box storage."
+      },
+      "zones": [
+        {
+          "id": "attorney_seat_zone",
+          "posture": "seated",
+          "furniture": "High-back black leather executive chair at north head of table",
+          "facing": "south",
+          "wall": "north",
+          "role": "primary_seating"
+        },
+        {
+          "id": "deponent_seat_zone",
+          "posture": "seated",
+          "furniture": "High-back black leather executive chair at south end of table",
+          "facing": "north",
+          "wall": "south",
+          "role": "primary_seating"
+        },
+        {
+          "id": "table_center_zone",
+          "posture": "seated",
+          "furniture": "Polished dark walnut conference table surface with built-in pop-up connectivity bays",
+          "facing": "north",
+          "wall": "north",
+          "role": "primary_surface"
+        },
+        {
+          "id": "door_zone",
+          "posture": "standing",
+          "furniture": "Flush solid core walnut door on north wall",
+          "facing": "south",
+          "wall": "north",
+          "role": "entrance"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$EXHIBIT_01_STIPULATION",
+          "placement_type": "surface",
+          "zone": "table_center_zone",
+          "surface": "walnut conference table",
+          "character": null,
+          "prompt": "Legal deposition stipulation document with red Exhibit 1 sticker.",
+          "role": "solving_clue"
+        },
+        {
+          "id": "$WATER_TUMBLER",
+          "placement_type": "surface",
+          "zone": "deponent_seat_zone",
+          "surface": "walnut conference table",
+          "character": null,
+          "prompt": "Faceted crystal water tumbler sweating condensation on coaster.",
+          "role": "prop"
+        },
+        {
+          "id": "$FOUNTAIN_PEN",
+          "placement_type": "held",
+          "zone": "attorney_seat_zone",
+          "surface": null,
+          "character": "@CROSS",
+          "prompt": "Black lacquer fountain pen.",
+          "role": "prop"
+        }
+      ],
+      "lighting": {
+        "contrast": "High institutional contrast ratio (3:1) emphasizing facial expressions and exhibit paper textures",
+        "fill": "Soft diffuse daylight bouncing from east window wall",
+        "key": "Recessed 4000K neutral white LED overhead downlights creating crisp rim on dark suits",
+        "palette": "Slate gray, polished walnut, crisp paper white, deep navy, subtle gold accents"
+      },
+      "compatible_archetypes": [
+        "interior_standing_2p",
+        "two_hander_table"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@CROSS",
+      "sex": "female",
+      "age": "40s",
+      "role": "Examining Attorney",
+      "dna": "Sharp angular features, steely gray eyes, impeccably parted slicked-back raven hair, upright predator-like posture, tailored charcoal wool two-piece suit with crisp white silk blouse.",
+      "voice": "voices/cross_calculating_female.wav",
+      "wardrobe_default": "Tailored charcoal two-piece wool suit, pressed white silk spread-collar blouse, silver cuff links, discreet gold wristwatch.",
+      "engine": "Cold, surgical precision to trap the witness through procedural inevitability and unassailable documentary traps.",
+      "tics": [
+        "Slowly uncapping and capping a heavy fountain pen with rhythmic precision",
+        "Fixing unblinking eye contact while turning exhibit pages without looking down"
+      ],
+      "mask_crack": "A micro-tightening of the jaw and subtle lower-lid narrowing when opponent makes a fatal misstep.",
+      "gait": "Deliberate heel-to-toe stride with absolute center of gravity and stillness when seated.",
+      "business_default": "Neatly aligning exhibit corners with fingertips and tracing transcript line numbers with a fountain pen",
+      "softening_target": "Feigned procedural weariness to disarm deponent into underestimating her sharpness.",
+      "voice_profile": "Low, clipped, articulate mid-Atlantic cadence; crystal-clear diction with flat, unhurried terminal inflections.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@VAUGHN",
+      "sex": "male",
+      "age": "50s",
+      "role": "Deponent / Chief Operating Officer",
+      "dna": "Silvering temple hair groomed back, furrowed brow over hyper-vigilant dark eyes, rigid defensive posture with square shoulders, bespoke midnight-blue suit slightly strained around collar.",
+      "voice": "voices/vaughn_strained_baritone.wav",
+      "wardrobe_default": "Bespoke midnight-blue Italian wool suit, spread-collar French cuff dress shirt, maroon silk tie loosened two millimeters, gold signet ring.",
+      "engine": "Aggressive corporate entitlement and desperate need to maintain untouchable executive plausible deniability under oath.",
+      "tics": [
+        "Adjusting collar and necktie when confronted with timestamps",
+        "Tapping gold signet ring against crystal water tumbler during long pauses"
+      ],
+      "mask_crack": "Rapid swallow followed by an uncontrolled glance toward the stenographer's silent mechanical keyboard.",
+      "gait": "Stiff-legged, heavy-heeled walk projecting dominance, shifting weight forward aggressively when leaning across the table.",
+      "business_default": "Rotating water tumbler on cardboard coaster and checking heavy gold wristwatch.",
+      "softening_target": "Nostalgic pride in building company infrastructure from scratch.",
+      "voice_profile": "Resonant baritone with underlying rasp, clipped aggressive rhythm that accelerates under cross-examination.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@WEISS",
+      "sex": "male",
+      "age": "50s",
+      "role": "Defending Counsel",
+      "dna": "Unseen off-camera defense attorney seated just beyond the frame line; voice exudes polished high-billing corporate defense obstructionism.",
+      "voice": "voices/weiss_corporate_objection.wav",
+      "wardrobe_default": "Bespoke pinstripe three-piece suit (off-camera presence).",
+      "engine": "Frantic damage control to shield client from self-incrimination while maintaining procedural posture.",
+      "tics": [
+        "Audible sharp exhalations into microphone before objections"
+      ],
+      "mask_crack": "Hesitation and voice cracking on procedural objections as the trap closes.",
+      "gait": "Static off-camera seated posture.",
+      "business_default": "Shuffling legal yellow pad papers and clicking retractable ballpoint pen.",
+      "softening_target": "Professional reputation among peers.",
+      "voice_profile": "Fast, authoritative nasal baritone trained in rapid-fire evidentiary objections.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Heavy breathing and muffled panicky paper shuffle just off-camera left",
+        "claimed": "Subtle rustling of legal pads and pen clicks just off-camera left"
+      },
+      "render_fidelity": null
+    },
+    {
+      "name": "@STENOGRAPHER_MAE",
+      "sex": "female",
+      "age": "40s",
+      "role": "Sworn Court Reporter",
+      "dna": "Unseen court reporter seated just off-camera right behind stenotype machine; precise, neutral, mechanical persona representing the impartial record.",
+      "voice": "voices/stenographer_mae_monotone.wav",
+      "wardrobe_default": "Professional dark knit cardigan and neutral slacks (off-camera presence).",
+      "engine": "Inflexible, robotic fidelity to recording every syllable and acoustic event under statutory oath.",
+      "tics": [
+        "Rhythmic, ceaseless mechanical keystrokes on 22-key stenotype machine"
+      ],
+      "mask_crack": "None; unflinching, monotone acoustic delivery.",
+      "gait": "Immobile seated posture at stenotype tripod.",
+      "business_default": "Continuous fluid mechanical typing on stenotype keyboard.",
+      "softening_target": "Absolute statutory neutrality.",
+      "voice_profile": "Flat, clear, rhythmic monotone completely devoid of emotional inflection.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Continuous relentless stenotype keystroke bed clicking without pause even during off-record breaks",
+        "claimed": "Continuous high-speed rhythmic mechanical stenotype keystroke bed (225 wpm) clicking at 3.5 Hz"
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$EXHIBIT_01_STIPULATION",
+      "prompt": "Standard legal deposition notice and dual-custody stenographic engagement stipulation, marked with white-and-red 'EXHIBIT 1' sticker in corner, bearing clause 4.b.",
+      "narrative_role": "solving_clue",
+      "initial_placement": "surface({table_center_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EXHIBIT_02_TELEMETRY_LOG",
+      "prompt": "Printed system server log showing 04:12 AM turbine telemetry purge with red 'EXHIBIT 2' sticker.",
+      "narrative_role": "exhibit",
+      "initial_placement": "surface({attorney_seat_zone}, front_left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EXHIBIT_03_REALTIME_TRANSCRIPT",
+      "prompt": "Folded legal transcript paper with live printed timecode lines 140-165, stamped with yellow 'EXHIBIT 3' sticker.",
+      "narrative_role": "exhibit",
+      "initial_placement": "surface({attorney_seat_zone}, front_right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EXHIBIT_04_CERTIFICATION_PAGE",
+      "prompt": "Official State Board of Court Reporting Certification sheet with gold foil notary seal, reporter signature, and stamped time boundary 10:00 AM - 10:45 AM, marked 'EXHIBIT 4'.",
+      "narrative_role": "exhibit",
+      "initial_placement": "surface({attorney_seat_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$WATER_TUMBLER",
+      "prompt": "Heavy faceted crystal water tumbler filled with ice water and lemon wedge, condensation sweating onto cork coaster.",
+      "narrative_role": "prop",
+      "initial_placement": "surface({deponent_seat_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$FOUNTAIN_PEN",
+      "prompt": "Black lacquer and rhodium fountain pen with screw-on cap, glinting under recessed LED track lighting.",
+      "narrative_role": "prop",
+      "initial_placement": "held(@CROSS)",
+      "held_by": "@CROSS",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$LEGAL_PAD",
+      "prompt": "Yellow legal pad bound in brown leather portfolio with handwritten chronological notes.",
+      "narrative_role": "prop",
+      "initial_placement": "surface({attorney_seat_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$DEFENSE_BALLPOINT_PEN",
+      "prompt": "Silver retractable ballpoint pen pairing with legal pad.",
+      "narrative_role": "prop",
+      "initial_placement": "surface({deponent_seat_zone}, left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "During an intense deposition over a wiped turbine safety telemetry log, deponent Dr. Marcus Vaughn discovers that the stenographer continued transcribing through an off-the-record recess under a pre-agreed dual-custody stipulation, weaponizing his own whispered admission into a fatal perjury trap.",
+  "status_quo_baseline": "Vaughn maintains an unshakable, high-billing corporate executive posture, confident that off-the-record communications cannot enter the official evidentiary record.",
+  "anomaly_or_flaw": "The unbroken acoustic rhythm of the stenotype machine during the off-record recess reveals that the continuous transcription protocol was active under Exhibit 1.",
+  "dramatic_reversal": "Attorney Cross produces Exhibit 4 (Certified Realtime Transcript & Reporter Seal) proving that defense counsel had pre-signed a dual-custody stipulation binding the reporter to continuous transcription, making Vaughn's off-record confession part of the certified record.",
+  "crime": "Felony destruction of corporate safety records and aggravated perjury regarding the 04:12 AM telemetry wipe.",
+  "alibi": "Dr. Marcus Vaughn swears under oath that he was asleep at home until 8:30 AM on October 14, had zero knowledge of the 04:12 AM safety telemetry purge, and only discovered the missing data via IT ticket at 9:00 AM.",
+  "flaw": "The live stenographic timecode captures Vaughn's exact whispered confession during the un-stipulated recess, matching the 04:12 AM server override timestamp and invalidating his sworn denial.",
+  "columbo_turn": "Cross calmly points out paragraph 4 of Exhibit 1, marked in Part 1 as routine boilerplate, which specifies that recesses remain on the live certified transcript unless the examiner explicitly releases the court reporter.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "04:12 AM (October 14) - Database override purge execution",
+    "discovery_time": "10:00 AM (Deposition commencement in Suite 14A)",
+    "claimed_timeline": "04:00 AM - 08:30 AM: Asleep at home in bed. 09:00 AM: Arrived at corporate headquarters, first notified of database wipe by IT ticket #884. 10:00 AM: Swears under oath in deposition that he never authorized or knew of any purge before 9:00 AM.",
+    "actual_timeline": "03:55 AM: Vaughn calls night technician from an unlisted burner line. 04:12 AM: Vaughn logs in via remote VPN and authorizes direct OMEGA-9 purge override of turbine telemetry failure logs. 10:00 AM: Deposition begins in Suite 14A. 10:24 AM: During un-stipulated recess, Vaughn whispers direct confession of the 04:12 AM override to his attorney within acoustic pickup range. 10:35 AM: Confronted with verbatim transcript lines.",
+    "physical_rate_or_duration": "Stenotype mechanical keystroke rate of 225 wpm (3.75 keystrokes per second) with synchronized microsecond-accurate digital audio buffer stamping every vocal acoustic event in the room.",
+    "causal_exclusivity": "The acoustic isolation of Suite 14A (STC rating 55) prevents external audio contamination; the mechanical stenotype keystroke timecodes match the room's vocal frequencies and Vaughn's exact cadence, proving the confession originated solely from Vaughn at 10:24:18 AM and uniquely attributes the override to him."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: On the Record",
+      "dramatic_goal": "Deposition commences on the record (on_air: true). Attorney Cross establishes sworn ground rules and introduces Exhibit 1 (Stenographic Engagement Stipulation) as routine procedure (insert ECU of Exhibit 1 sticker). Deponent Vaughn displays supreme executive composure, swearing under oath that he had zero knowledge of the 4:12 AM server purge and never authorized it before 9:00 AM. Ends on Cross's routine question regarding un-stipulated recesses that Vaughn answers a beat too casually.",
+      "key_props_used": [
+        "$EXHIBIT_01_STIPULATION",
+        "$FOUNTAIN_PEN",
+        "$WATER_TUMBLER",
+        "$LEGAL_PAD"
+      ],
+      "part_cliffhanger": "Cross asks if Vaughn understands that under Exhibit 1 all spoken proceedings are verbatim under penalty of perjury; Vaughn smirks dismissively, unaware of the trap."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Foundation & The Slip",
+      "dramatic_goal": "Cross locks Vaughn into absolute sworn statements ('never spoke to the tech', 'was asleep at 4:12 AM'). Defense counsel Weiss calls for an off-the-record recess. On_air shifts to false. In the supposed privacy of the break, Vaughn leans in and heatedly whispers to Weiss that Cross has no proof he personally keyed in the override at 4:12 AM from home. Mid-sentence, Vaughn freezes: the rhythmic clicking of the stenotype machine has NOT stopped. Vaughn demands why she's typing; Cross sits motionless. Cross marks Exhibit 2 without looking up.",
+      "key_props_used": [
+        "$EXHIBIT_01_STIPULATION",
+        "$EXHIBIT_02_TELEMETRY_LOG",
+        "$WATER_TUMBLER",
+        "$FOUNTAIN_PEN"
+      ],
+      "part_cliffhanger": "Vaughn's eyes dart to the stenographer's flying fingers in horror as Cross calmly slides Exhibit 2 across the mahogany table."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Read-Back",
+      "dramatic_goal": "Back on the record (on_air: true). Cross requests a verbatim read-back of Vaughn's sworn statement from Part 1. Stenographer Mae's neutral monotone reads back Vaughn's exact words denying authorization. Cross then slides Exhibit 2 (Server Purge Log) and Exhibit 1 side-by-side, confronting Vaughn with the timestamp. Defense counsel Weiss objects furiously to form and moves to strike the recess record. Cross coolly asks Vaughn whether his sworn Part 1 testimony or his 4:12 AM override is the truth. Vaughn sits frozen in mid-silence.",
+      "key_props_used": [
+        "$EXHIBIT_01_STIPULATION",
+        "$EXHIBIT_02_TELEMETRY_LOG",
+        "$EXHIBIT_03_REALTIME_TRANSCRIPT",
+        "$WATER_TUMBLER"
+      ],
+      "part_cliffhanger": "The stenographer's mechanical keys hover in mid-air as the camera pushes in on Vaughn's sweating brow with his answer hanging in dead silence."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Record Reflects",
+      "dramatic_goal": "Vaughn frantically attempts to invoke the Fifth Amendment. Cross administratively enters Exhibit 3 (Realtime Transcript lines 142-158 capturing Vaughn's off-record whispered confession) and reveals Exhibit 4 (Reporter Certification Page). Cross points to Exhibit 1: the dual-custody stipulation Weiss signed explicitly bound the reporter to continuous live transcription unless examiner concurred in writing. Cross closes: 'Let the record reflect the deponent has confessed under certified seal.' Final insert ECU: the gold foil certification seal and the transcript line. Keystrokes cease. Off the record.",
+      "key_props_used": [
+        "$EXHIBIT_01_STIPULATION",
+        "$EXHIBIT_03_REALTIME_TRANSCRIPT",
+        "$EXHIBIT_04_CERTIFICATION_PAGE",
+        "$FOUNTAIN_PEN"
+      ],
+      "part_cliffhanger": "The embosser seal presses into Exhibit 4; the final stenotype stroke clicks shut on the title card: 'OFF THE RECORD.'"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "set_id": "tavern",
+  "slug": "INT. TAVERN - DAY",
+  "description": "Tavern \u2014 7.0m \u00d7 5.0m \u00d7 3.0m. Old-world warm pub aesthetic\n(heavy wood, dim warm lighting, bottle wall) that NB2 can dress\nas English pub, Western saloon, fantasy tavern, or modern\nspeakeasy from the prompt.\n\nCinematic vocabulary:\n  - The lone drinker at the bar (iconic isolated character beat)\n  - The bartender wiping glasses, offering counsel\n  - \"What'll it be?\" \u2014 the order beat\n  - The mysterious stranger walks in (door entry)\n  - The card game / deal at the corner table\n  - Last call\n  - The quiet conversation between regulars at a corner table\n\nDistinguished from existing food/drink sets:\n  - restaurant_booth: customer dining (booths, family vibe,\n    food-focused, server access)\n  - office_break_room: workplace, fluorescent, sterile\n  - house_kitchen: residential, bright, family\n  - Tavern: PUBLIC SOCIAL DRINKING space, warm dim wood\n    atmosphere, stranger-friendly, iconic \"everyone gathers\"\n    beat\n\nLayout (origin at floor center, bar along NORTH wall):\n  - Bar (4.0m long, 1.10m tall) along north wall, with bar\n    top (slight south overhang for armrest)\n  - Back-bar against north wall (the bottle wall): lower\n    base cabinet + counter + upper shelf unit with 2\n    intermediate shelves between end panels and top cap,\n    mirror back panel, 18 bottles distributed across 3\n    shelf compartments\n  - Bartender's working alley: 0.60m wide between bar back\n    and back-bar front\n  - 4 bar stools at y=+0.50 (south of bar, x=-1.5/-0.5/+0.5/+1.5)\n  - 2 cafe tables in south half at (\u00b11.5, -1.0), 0.70\u00d70.70m\n    each, with 2 chairs per table flanking E and W sides\n    (different from break room's N/S pattern \u2014 for variety)\n  - Door on south wall, centered (visitor enters and sees\n    bar straight ahead, the iconic \"stranger walks in\" shot)\n\nMaterials \u2014 old-world tavern vocabulary:\n  - Floor: WOOD_DARK (heavy planking)\n  - Walls: WOOD_MEDIUM (warm wood paneling \u2014 distinguishes\n    from break room's painted walls and reception's\n    off-white)\n  - Ceiling: WALL_PAINT_OFF_WHITE (lighter contrast)\n  - Bar front, top, back-bar, tables, chairs: WOOD_DARK\n  - Bar stool pedestals + seats: WOOD_DARK\n  - Bottles: alternating GLASS_CLEAR (clear spirits \u2014 vodka,\n    gin) and WOOD_DARK (amber spirits \u2014 whiskey, scotch,\n    rum) for visual variety\n  - Mirror back panel: METAL_BRUSHED_STEEL (the iconic\n    bar mirror behind bottles)\n  - Lighting: 3 warm pendants over bar + 2 wall sconces\n    (intimate dim atmosphere \u2014 dramatically different from\n    the bright fluorescent office sets)\n\nAction zones (10):\n  bartender_zone        \u2014 behind bar, \"what'll it be\"\n  stool_1_zone          \u2014 W-most bar stool\n  stool_2_zone          \u2014 second-W bar stool\n  stool_3_zone          \u2014 second-E bar stool\n  stool_4_zone          \u2014 E-most bar stool\n  table_W_seat_W        \u2014 west chair of west table\n  table_W_seat_E        \u2014 east chair of west table\n  table_E_seat_W        \u2014 west chair of east table\n  table_E_seat_E        \u2014 east chair of east table\n  door_zone             \u2014 at south door, \"stranger walks in\"\n\nIconic shots:\n  - The arrival: from door looking N, bar dominating frame,\n    bottles glittering on back-bar, stools like a row of\n    invitations\n  - The lone drinker: tight on character at stool, bar\n    bottles in soft focus background\n  - Across the bar: bartender's POV looking S over bar at\n    seated patron, the counsel-giving beat\n  - The corner table: medium of two characters at cafe\n    table, intimate conspiratorial framing\n  - The mirror reveal: shot OF the back-bar mirror showing\n    a character's reflection while they're seemingly looking\n    elsewhere",
+  "dimensions_m": [
+    7.0,
+    5.5,
+    3.0
+  ],
+  "walls": {
+    "north": "Rustic dark wood pub paneling with display shelving behind counter",
+    "south": "With door with store entrance door",
+    "east": "Rustic dark wood pub paneling with curio cases",
+    "west": "Rustic dark wood pub paneling with curio cases"
+  },
+  "zones": [
+    {
+      "id": "clerk_behind_counter_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "clerk",
+      "description": "Standing behind the counter inspecting items or ringing register."
+    },
+    {
+      "id": "customer_at_counter_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "customer",
+      "description": "Standing in front of the counter presenting item to clerk."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering shop from street doorway."
+    },
+    {
+      "id": "bartender_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "single_seated",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "bar_counter_2p",
+    "restaurant_2p_table",
+    "across_a_counter_2p"
+  ],
+  "cinematic_trope": "retail_counter",
+  "lighting_preset": "tavern",
+  "dressing_kits": [
+    "tavern_kit",
+    "architectural_trim"
+  ]
+}

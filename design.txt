@@ -1,0 +1,713 @@
+source /home/leon/mmaudioenv/bin/activate
+cd /home/leon/Downloads/shots
+=====
+
+
+I would like to create a movie using generative AI. (Based on this video: https://www.youtube.com/watch?v=YpuSE9hcal8)
+
+Firstly, I would like to determine the best way to generate standard movie shots and how to control staging and blocking.
+
+For each kind of shot it is likely that a particular workflow will need to be used. The workflows could use text prompts, reference images or videos to step-by-step create the shot as needed.
+
+Some issues to resolve:
+- Consistent characters across shots
+- Consistent locations across shots
+- Camera views/angles
+- Blocking
+- Staging
+- Character movement
+- Character voices
+- Sound effects
+- Music
+
+- How to extend videos?
+- How to use custom voices?
+
+
+The goal is to run everything locally to save costs.
+
+Both Ollama and ComfyUI is installed locally. The GPU is a 4090 RTX.
+
+Use Node.js for all coding.
+
+Models and their usage:
+1. "ollama run moondream"
+You can ask a question and pass the file path directly in the chat, like this: "Describe this image in detail: /path/to/image.jpg"
+A typical response would be:
+```
+The image shows a person's hands typing on a light green keyboard. The keys are arranged in rows, with the top row being slightly larger than the bottom one. The person is wearing a black shirt and their fingers are moving across the keys as they type.
+```
+Access Ollama's API locally, for example using Node.js:
+```
+import ollama from 'ollama'
+
+const response = await ollama.chat({
+  model: 'llama3.1',
+  messages: [{ role: 'user', content: 'Why is the sky blue?' }],
+})
+console.log(response.message.content)
+```
+
+2. As an LLM, you can use: "ollama run qwen4:35b-a3b-q4_K_M".
+Example request/response:
+User request:
+```
+tell me a joke
+```
+Model response:
+```
+Thinking...
+Thinking Process:
+
+**Analyze the Request:**
+    *   User: "tell me a joke"
+    *   Intent: The user wants to be entertained with a humorous anecdote, 
+pun, or witticism.
+    *   Constraint: None specified (e.g., topic, length, style).
+    *   Goal: Provide a clean, generally appealing joke.
+
+    *Okay, simple dad joke.*
+    "What do you call a bear with no teeth? A gummy bear."
+
+    *Okay, I'll go with the "Atoms" one. It's intellectual yet silly.*
+
+    "Why don't scientists trust atoms? Because they make up everything!"
+
+    *Okay, done thinking.*
+...done thinking.
+
+Why don't scientists trust atoms?
+
+Because they make up everything! 😄
+```
+Note the use of the "Thinking..." prefix and "...done thinking." postfix to the thinking part of the response; the final response is appended after that.
+
+3. Various ComfyUI workflows are available (see @comfy folder)
+Study the code in: '/home/leon/Downloads/markdown-video' as a reference on how to use the ComfyUI workflows (in particular look at: '/home/leon/Downloads/markdown-video/src/pipeline/providers' for the comfy-*.ts and ltx-video-provider.ts code)
+- image_to_video2.json: generates video using the WAN video model; "93": "inputs": "text" is the input text prompt; "97": "inputs": "image" is the input image path.
+- image_to_video_ltx.json: generates video using the LTX video model; "267:266": "inputs": "value" is the input text prompt; "269": "inputs": "image" is the input image path.
+- text_to_image.json: generates an image from a text prompt (1920x1080 resolution); "57:27": "inputs": "text" is the input text prompt.
+- text_to_music.json: generates music from a text prompt (mp3 format); "94": "inputs": "tags" is the input text prompt; the default "duration" is 120 seconds.
+- text_to_speech.json: generates audio/speech from a text prompt (mp3 format); "4": "inputs": "text" is the input text prompt.
+- text_to_video2.json: generates video from a text prompt using the WAN video model (mp4 format); "89": "inputs": "text" is the input text prompt.
+- text_to_video_ltx.json: generates video from a text prompt using the LTX video model (mp4 format); "267:266": "inputs": "value" is the input text prompt.
+
+The LTX model is preferred over the WAN model, since LTX is generally better and faster.
+
+Cameras:
+- Red V-Raptor
+- Sony Venice
+- IMAX Film Camera
+- Arri Alexa 35
+- Arriflex 16SR
+- Panavision Millennium DXL2
+
+Still camera examples (https://aishotstudio.com/still-camera-how-to-fix-camera/):
+- Static shot. Frantic doctor runs toward the camera in a hospital hallway, fluorescent lights.
+- Fixed camera. Frantic doctor runs toward the camera in a hospital hallway, fluorescent lights.
+- Still view. Frantic doctor runs toward the camera in a hospital hallway, fluorescent lights.
+- Static shot. Frantic doctor runs toward the camera in a hospital hallway, fluorescent lights. Fixed camera, still view.
+
+Camera movements (https://aishotstudio.com/42-camera-movements-ai-prompts/):
+- Slow dolly in, camera moves slowly forward toward the subject.
+- Slow dolly out, camera moves slowly backwards away from the subject.
+- Fast dolly in, camera moves rapidly forward toward the subject, urgent motion.
+- Vertigo effect, dolly zoom, camera moves backward while zooming in, background expands.
+- Extreme macro zoom, zoom transition from subject to micro details of surface.
+- Cosmic hyper zoom, fast zoom transition from extreme wide view down to macro level.
+- Over the shoulder shot, camera mounted behind subject A framing subject B.
+- Fisheye lens, extreme wide-angle distortion, circular frame.
+- Wipe movement, camera slides laterally from behind foreground object to reveal the scene.
+- Fly through, camera moves through an opening into the scene.
+- Reveal from Blur
+- Rack focus, start completely out of focus, slowly pull focus until sharp.
+- Tilt up, camera pans vertically up from bottom to top.
+- Tilt down, camera pans vertically down from top to bottom.
+- Truck left, camera moves sideways on a track to the left.
+- Truck right, camera moves sideways on a track to the right.
+- Orbit 180, camera moves in a half-circle around the subject.
+- Fast 360 orbit, camera spins rapidly 360 degrees around the subject.
+- 180 orbit, camera orbits 180 degrees around the [subject].
+- Fast 360 orbit, camera orbits 360 degrees around the [subject].
+- Slow cinematic arc, camera moves in a wide curve to reveal side profile.
+- Pedestal down, camera lowers vertically straight down.
+- Pedestal up, camera rises vertically straight up from waist to eye level.
+- Crane up, camera lifts high into the air.
+- Crane down, camera descends slowly to the subject.
+- Smooth optical zoom in, lens magnifies subject, camera stays stationary.
+- Smooth optical zoom out, lens widens, background becomes blurry.
+- Snap zoom, crash zoom, rapid zoom directly into the eyes.
+- Drone fly over, high altitude flight moving forward over the landscape.
+- Epic drone reveal, rising and tilting down to reveal the scene.
+- Large scale drone orbit, massive sweeping circle around the landscape.
+- Top down shot, camera pointing straight down, slow twist.
+- FPV drone dive, aggressive diving motion down a vertical structure.
+- Handheld camera, shaky motion, natural movement, documentary style.
+- Whip pan, camera whips violently to the side with extreme directional motion blur.
+- Dutch angle, camera roll, tilted sideways on Z-axis.
+- Leading shot, camera moves backward matching the subject's speed.
+- Following shot, camera follows behind the subject matching speed.
+- Side tracking, camera trucks alongside the subject.
+- POV walk, first person camera moving forward with bobbing motion.
+- Hyperlapse, camera moves forward rapidly, time accelerated, fast motion, light trails.
+- Barrel roll, camera spins 360 degrees clockwise while moving forward, disorienting.
+- Bullet time, frozen moment, ultra slow motion, camera orbit right.
+- Worm's eye view, low angle tracking, camera moves along the ground looking up.
+
+Shot Types:
+- Extreme wide shot, establishing shot, vast landscape, tiny subject
+- Wide shot, full body, long shot
+- Full shot, full body visible, head to toe
+- Medium long shot, framed from knees up, american shot, three-quarter length
+- Medium shot, waist up, mid-shot
+- Medium close-up, chest up, head and shoulders
+- Close-up, face shot, tight framing
+- Extreme close-up, macro eye, ECU, detail shot
+- Macro photography, microscopic view, highly detailed texture, 100mm macro lens
+- Eye level shot, neutral angle, straight on, camera at eye height
+- Low angle, looking up, imposing view, hero angle
+- High angle, looking down, inferior angle, subject looking up
+- Worm's eye view, ground level, looking straight up, ant's view
+- Bird's eye view, overhead shot, top-down view, 90 degree angle
+- God's eye view, satellite view, high altitude, vertical angle
+- Dutch angle, canted angle, tilted horizon, diagonal shot, disorienting
+- POV, first-person perspective, seeing through eyes, hands visible
+- Over-the-shoulder shot, looking past shoulder, blurry foreground shoulder, OTS
+- Two-shot, 2 subjects in frame, medium shot, side-by-side
+- Fisheye lens, barrel distortion, ultra-wide 180 degree, vignette
+- Isometric view, orthographic projection, 3d render, diorama
+- Telephoto lens, long focal length, compressed background, flattened perspective
+- Selfie angle, arm's length, front facing camera, phone camera distortion
+- Drone view, aerial photography, hovering, high altitude
+- CCTV footage, security camera, surveillance view, grainy, high angle corner
+- GoPro footage, action camera, body cam, wide angle, barrel distortion
+
+Cinematic Looks:
+- High key lighting, bright and airy, low contrast, clean white tones, commercial aesthetic
+- Solarpunk aesthetic, eco-futurism, lush greenery, bright sunlight, white and green palette
+- Golden Hour lighting, sun-drenched, warm orange haze, backlit tree, long shadows, cinematic landscape
+- Steampunk aesthetic, brass and copper, Victorian industrial, warm golden atmosphere, steam
+- Kodachrome film, vintage photography, warm tones, archival footage, analog look
+- Candlelight, fire lighting, warm glow, deep shadows, intimate atmosphere, chiaroscuro
+- Pastel color palette, Wes Anderson style, 35mm film look, flat lighting, symmetrical composition
+- Sepia color grading, monochromatic brown tint, Western movie aesthetic, warm atmosphere
+- Bleach bypass, silver retention, desaturated, high contrast, gritty texture
+- Nordic noir aesthetic, desaturated blue and grey, overcast lighting, bleak atmosphere, muted tones
+- Film Noir, black and white, chiaroscuro, high contrast monochrome, dramatic shadows
+- Silhouette style, backlit subject, high contrast, pitch black foreground
+- Teal and orange color grading, blockbuster aesthetic, complementary colors, cyan and orange
+- CineStill 800T, red halation, tungsten balance, cinematic night, 35mm film
+- Blue hour, twilight, cold tones, deep blue, melancholic lighting
+- Bioluminescence, glowing plants, deep blue night, magical atmosphere, organic neon
+- Green tint, fluorescent green, Matrix aesthetic, dystopian color palette
+- CCTV footage, night vision, monochromatic green, security camera, grainy, surveillance feed
+- Technicolor, 3-strip color, hyper-saturated, vintage cinema, vibrant colors
+- Duotone, double color exposure, [Color A] and [Color B] palette, pop art
+- Cyberpunk, neon lighting, magenta and cyan, reflective visor, neon noir, wet texture
+- Ultraviolet light, blacklight, fluorescent glow, UV reactive, deep purple
+- Infrared photography, Kodak Aerochrome, pink trees, surreal colors, false color
+- Thermal imaging, heat map, infrared camera, predator vision
+- Sodium vapor lighting, orange streetlights, urban night, industrial atmosphere
+- Cross-processed, color shift, unnatural colors, lomo style, chemical imbalance
+- Selective color, monochrome with red splash, Sin City style, color isolation
+
+
+Apertures:
+1. Aperture f/1.4 (The “Cinematic” Look)
+- The Vibe: Dreamy, moody, and artistic. The subject is completely isolated from the environment.
+- The Subject: The specific focal point (e.g., the eyes or the front edge) will be sharp. However, the rear parts of the subject may already start to blur into softness.
+- The Background:
+  - Details & Textures: You will not see fine lines or specific textures. Background objects will become soft, abstract streaks of color.
+  - The Lights: Any light sources in the background will turn into large, soft, glowing circles (known as “bokeh”).
+  - Clutter: Distracting elements in the background will turn into unrecognizable blobs of shape and shadow, keeping the viewer’s eye strictly on the main subject.
+
+2. Aperture f/4 (The “Standard” Look)
+- The Vibe: Natural and balanced. This represents how the human eye typically perceives a scene or how standard movies look.
+- The Subject: The entire subject is sharp and crisp, from the front to the back.
+- The Background:
+  - Details & Textures: You can clearly identify background objects (you know what they are), but they remain soft. They provide context without being distracting.
+  - The Lights: Background lights are smaller now. They appear as distinct glowing spots rather than large artistic orbs.
+  - Clutter: You can identify shapes and structures, but you cannot read fine text or see minute textures on the back walls.
+
+3. Aperture f/11 (The “Deep Focus” Look)
+- The Vibe: Descriptive, realistic, and highly detailed. Everything in the scene is equally visible.
+- The Subject: Razor sharp.
+- The Background:
+  - Details & Textures: You can see every scratch, wire, or pattern in the distance. The background is so sharp it almost competes with the subject for attention.
+  - The Lights: Light sources look like precise, small points of light (e.g., clear lightbulbs or LEDs) rather than glowing balls.
+  - Clutter: Because the background is fully in focus, the image may feel “flatter” (less 3D) because there is no visual separation between the subject and the environment.
+
+Focal Lengths:
+1. Focal Length 8mm (The “Fisheye” Look)
+- The Vibe: Abstract, surreal, or clinical (like a security camera). The world feels warped and overwhelming.
+- The Subject: The subject often looks distorted. If the camera is close, features nearest to the lens (like a nose or hand) appear comically large, while the rest of the body recedes quickly.
+- The Background:
+  - Distortion: Straight lines near the edges of the frame (like door frames or pillars) will appear curved or bent, creating a circular “fishbowl” effect.
+  - Scale: The environment looks like a massive, spherical tunnel stretching far into the distance.
+
+2. Focal Length 14mm (The “Action Wide” Look)
+- The Vibe: Dynamic, expansive, and epic. This is often used in movies to establish a location or make a hero look small against a vast landscape.
+- The Subject: The subject is prominent, but the environment demands equal attention. There is slight stretching, but it is less extreme than the 8mm.
+- The Background:
+  - Depth: The background feels incredibly deep. The distance between the foreground and the back wall seems exaggerated.
+  - Field of View: You can see a significant amount of the room—ceiling, floor, and side walls are all visible at once.
+
+3. Focal Length 35mm (The “Standard” Look)
+- The Vibe: Honest, neutral, and informative. This closely mimics the human field of view or a standard video game camera.
+- The Subject: The subject appears with natural proportions. There is no distracting distortion or flattening.
+- The Background:
+  - Balance: The background provides context (you know where the subject is), but it doesn’t dominate the image.
+  - Geometry: Vertical lines (walls, shelves) appear straight and upright, not curved.
+
+4. Focal Length 50mm (The “Compressed” Look)
+- The Vibe: Intimate, focused, and flattering. This is the classic “Portrait” look that separates the subject from the surroundings.
+- The Subject: The subject looks solid and fills the frame comfortably. This focal length is generally the most flattering for faces or character designs.
+- The Background:
+  - Compression: This is the key effect. The background appears “flattened” and pulled closer to the subject. You lose the sense of deep distance.
+  - Isolation: You see much less of the environment. Instead of seeing the whole room, you might only see a small section of the wall directly behind the subject.
+
+
+Prompt Structure:
+- Text version:
+```
+[Visuals] Neo-Noir, Cinematic 4k, 1950s Film Style. A grizzled detective sits behind a cluttered desk with a glass ashtray in a dim office. The room is filled with a thick, static atmospheric haze, but there are no visible cigarettes or smoke plumes. He leans forward, holding a photograph so the viewer sees ONLY the blank, white back of the photo paper. He lowers the photo, leans back in his creaking leather chair with a look of exhausted triumph, and speaks directly to the air. Medium Shot, Center Framed, Slow Dolly In, Slight Low Angle. Low Key, Chiaroscuro, Volumetric Lighting (God Rays), Hard Shadows. 50mm Anamorphic, f/2.8, Film Grain.
+
+[Dialogue/Audio] “I told you I’d find the loose thread.” (Spoken in a dry, gritty, monotone voice with exhausted relief). Audio should be silence, office room tone, hum of ventilation, and creaking chair only. NO MUSIC.
+```
+- JSON version:
+```
+{
+  "global_parameters": {
+    "style_reference": "Neo-Noir, 1950s Crime Drama, Photorealistic",
+    "audio_ambiance": "Silence, office room tone, hum of ventilation, creaking chair, sound effects only, NO MUSIC"
+  },
+  "global_negative_prompt": [
+    "singing",
+    "musical",
+    "background music",
+    "musical score",
+    "soundtrack",
+    "melody",
+    "rap",
+    "floating cigarettes",
+    "visible photo image",
+    "smoke emitters",
+    "burning objects"
+  ],
+  "scene": [
+    {
+      "cinematic_prompt": {
+        "visual_details": "A grizzled detective sits behind a cluttered desk with a glass ashtray in a dim office. The room is filled with a thick, static atmospheric haze, but there are no visible cigarettes or smoke plumes. He leans forward, holding a photograph so the viewer sees ONLY the blank, white back of the photo paper. He lowers the photo, leans back in his creaking leather chair with a look of exhausted triumph, and speaks directly to the air.",
+        "camera": {
+          "composition": "Medium Shot, Center Framed",
+          "motion": "Slow Dolly In",
+          "angle": "Slight Low Angle"
+        },
+        "lighting": "Low Key, Chiaroscuro, Volumetric Lighting (God Rays), Hard Shadows",
+        "technical_lens": "50mm Anamorphic, f/2.8, Film Grain"
+        },
+      "dialogue": {
+        "speaker": "Detective",
+        "text": "I told you I’d find the loose thread.",
+        "emotion": "Exhausted relief, serious, flat",
+        "voice_style": "Dry spoken word, gritty speech, gravelly narration, monotone, conversational",
+        "timing_trigger": "After leaning back"
+      }
+    }
+  ]
+}
+```
+
+Example prompts:
+- Extreme macro closeup portrait of beautiful young woman in her 20s. She has vibrant, thick ginger-red hair with individual fine strands and flyaways visible. Her complexion is fair with a dense, realistic pattern of light brown freckles across her cheeks and nose. Her eyes are a clear, light sea-foam green with intricate detail in the iris and natural wetness. No makeup, natural eyelashes, and soft pink natural lips with visible skin texture. Soft natural light from a side window creating a catchlight in the eyes. Raw photo, hyper-realistic skin pores and fine peach fuzz, neutral color temperature, sharp focus on the iris.
+- A cinematic close-up portrait of a gaunt 80-year-old man with a long, square face and high, sharp cheekbones. He has deep-set, piercing ice-blue eyes surrounded by heavy crow’s feet, and a prominent, slightly crooked aquiline nose. His skin is deeply tanned and leathery, with a specific small mole on his right temple. He sports a thick, wiry, white beard that is trimmed short and a receding hairline with wispy white hair swept back. He is wearing a charcoal grey heavy-knit wool sweater. He is working in a dimly lit studio. A single shaft of warm sunlight hits his face and hands, highlighting fine pores and dust motes in the air. Workshop tools in the background. Extremely detailed texture, natural color grading, high dynamic range.
+- A realistic, wide-angle cinematic shot of an astronaut sitting alone on a grassy alien hillside at sunset. The astronaut, wearing a detailed white space suit with orange accents and a bulky life-support backpack, is seated in profile among a vibrant field of purple, yellow, and pink wildflowers. They are gazing toward a bright, golden sun hovering just above a distant mountain range. Domineering the upper left sky is a massive planet partially illuminated, hanging close to the horizon. The scene is bathed in warm, orange-gold light that highlights the petals of the flowers in the foreground and reflects off the astronaut’s helmet visor.
+
+
+Music:
+- Pop: 115 BPM upbeat modern pop, catchy synth hooks, driving four-on-the-floor beat, sparkling and polished production, bright and energetic female vocal, soaring chorus, infectious melody, radio-friendly commercial sound.
+- Post-Disco & Boogie: Mid-tempo 110 BPM post-disco boogie, stripped-down groove, thick synthesized bassline, crisp analog drum machine, funky rhythm guitar scratches, soulful male vocal with smooth falsetto harmonies, upbeat and danceable club vibe, tight and polished production
+- Italo Disco: 120 BPM classic Italo Disco, heavily sequenced synthesizer melodies, driving four-on-the-floor kick drum, futuristic and slightly melancholic atmosphere, dramatic female vocal with heavy delay, rich chorused synth pads, robotic vocoder backing, nostalgic European dance club energy
+- Synthwave: 90 BPM retro synthwave, neon-soaked cinematic atmosphere, pulsing 80s bass sequencer, massive gated-reverb snare drums, soaring analog synth lead, nostalgic and driving nighttime aesthetic, breathy male vocal with a cool and detached delivery, 1980s action movie soundtrack vibe
+- City Pop: 115 BPM 1980s Japanese City Pop, breezy and sophisticated blend of disco funk and light jazz, bright brass section stabs, slappy bass guitar, sparkling electric piano, smooth and joyful female vocal, affluent urban summer night vibe, lush and pristine orchestration
+- Rock: 130 BPM energetic hard rock, thick distorted rhythm guitars, driving bassline, heavy acoustic drums with crashing cymbals, gritty and powerful male vocal, anthemic chorus, raw and rebellious stadium energy
+- Post-Punk: 140 BPM driving post-punk, cold and angular chorus-drenched guitar riffs, prominent melodic bassline playing high on the neck, rigid and mechanical drum beat, gloomy atmospheric synths, deep baritone male vocal delivering stark and introspective lyrics, dark and brooding energy
+- Shoegaze: 95 BPM ethereal shoegaze, massive wall of sound, heavily distorted and reverb-drenched gliding guitars, buried and hazy drum groove, hypnotic and dreamlike atmosphere, androgynous whispered vocals melting into the instrumentation, dense and emotional sonic wash
+- Math Rock: 150 BPM energetic math rock, complex and shifting time signatures, clean and extremely intricate tapping guitar riffs, punchy stop-start dynamics, nimble and busy drumming, upbeat and bright indie-pop atmosphere, instrumental focus with occasional energetic vocal shouts
+- Hip-Hop: 90 BPM modern hip-hop, heavy 808 sub-bass, crisp trap hi-hats, dark and moody piano loop, aggressive and confident male rap vocal, punchy delivery, swaggering urban atmosphere, trunk-rattling beat
+- G-Funk: 95 BPM classic West Coast G-Funk, slow and hypnotic bouncing groove, deep Moog bassline, high-pitched whining synthesizer lead, laid-back heavy drum beat, smooth and confident male rap delivery, swaggering and cinematic gangsta rap atmosphere, funky rhythm guitar loops
+- Boom Bap: 85 BPM golden era East Coast Boom Bap, hard-hitting and dusty acoustic drum break, chopped and pitched-up vintage soul sample, crackling vinyl texture, gritty underground atmosphere, aggressive and highly rhythmic male rap vocal with intricate rhyme schemes, raw and loop-based
+- Industrial/Cyberpunk: Industrial Hip-Hop / Electro-Punk, 130 BPM. Crushing distorted bass, relentless electronic drums, metallic synth stabs, and abrasive textures. Features a powerful, experienced female vocal with a subtle Asian accent, delivering confident, aggressive rap/sung lines and defiant shouts.
+- Electronic & Dance (EDM): 128 BPM festival EDM, massive synthesized bass drops, euphoric and bright synth leads, relentless driving kick drum, energetic and uplifting atmosphere, breathy female vocal building to an explosive instrumental chorus
+- R&B & Soul: 85 BPM contemporary R&B, smooth and sultry electric piano, deep and warm bassline, tight snapping drum groove, incredibly emotive and silky female vocal with lush harmonies, romantic and intimate midnight vibe
+- Quiet Storm: 70 BPM late-night quiet storm R&B, incredibly smooth and mellow groove, lush electric piano chords, sensual tenor saxophone solo, slow and romantic tempo, silky and deeply emotive female vocal with rich harmonic layering, intimate and luxurious midnight atmosphere
+- Country (The Happy Jamboree): 130 BPM upbeat classic country, fast rolling banjo, bright acoustic guitar strumming, energetic lively fiddle, happy male vocal with a thick southern twang, toe-tapping upright bass rhythm, joyful and cheerful atmosphere, authentic country sound, zero pop
+- Outlaw Country: 110 BPM 1970s outlaw honky-tonk, gritty male vocal with a heavy southern drawl, crying pedal steel guitar, walking upright bass rhythm, traditional acoustic rhythm guitar, shuffling snare played with brushes, sawdust dive bar atmosphere, raw analog recording, zero pop elements
+- The High-Energy Bluegrass: 140 BPM driving bluegrass country, frantic fingerpicked banjo, fast acoustic guitar, rhythmic washboard and snare, high-energy group vocal harmonies, foot-stomping rhythm, bright and lively Americana vibe, unmistakable traditional country
+- Jazz: 140 BPM lively swing jazz, walking upright bassline, energetic acoustic drumkit with ride cymbal focus, blaring brass section, virtuosic piano comping, smooth and sophisticated female vocal, smokey 1940s nightclub vibe
+- Classical: 60 BPM majestic orchestral classical, sweeping and emotional string section, thunderous timpani, triumphant brass fanfare, grand and cinematic atmosphere, soaring operatic soprano vocal, dramatic and highly dynamic arrangement
+- Classical (soprano aria): 75 BPM classical soprano aria, grand orchestral backing, sweeping string section, expressive and emotional female operatic vocal, soaring high notes, rich acoustic hall reverb, majestic and dramatic atmosphere, cinematic scale
+- Classical (classical crossover): 65 BPM classical crossover song, warm tenor male vocal, gentle grand piano, lush cello accompaniment, romantic and intimate melody, cinematic string crescendo, deeply emotional and powerful delivery, cinematic soundtrack vibe
+- Classical Duet: 70 BPM classical crossover duet, powerful male tenor and soaring female soprano singing together, grand piano, sweeping cinematic strings, dramatic orchestral crescendo, highly emotional and romantic atmosphere, epic climax, accessible pop structure
+- Folk & Traditional: 80 BPM intimate acoustic folk, intricate fingerpicked acoustic guitar, warm and resonant cello backing, soft and earthy tambourine, gentle and raspy male vocal, raw and vulnerable storytelling, rustic and organic campfire vibe
+- Latin: 105 BPM vibrant Latin pop, infectious reggaeton dembow rhythm, punchy synthesized bass, bright acoustic nylon-string guitar riffs, passionate and rhythmic Spanish female vocal, highly danceable and tropical summer party energy
+- Reggae & Caribbean: 75 BPM classic roots reggae, deep and heavy dub bassline, offbeat skanking guitar chords, relaxed one-drop drum rhythm, soulful and socially conscious male vocal, warm and sun-drenched Jamaican atmosphere
+- Blues: 65 BPM slow and heavy electric blues, crying distorted guitar solos with heavy vibrato, shuffling drum groove, grooving bass, gritty and whiskey-soaked male vocal, deeply emotional and melancholic Chicago bar vibe
+- Metal: 115 BPM heavy metal, thick and aggressive distorted guitar riffs, heavy driving bass guitar, thunderous acoustic drums with prominent double kick drum, gritty and powerful clean male vocal with occasional raspy shouts, anthemic and stadium-filling chorus, loud and dynamic production, rebellious and dark energy
+- Traditional Heavy Metal: 120 BPM traditional heavy metal, galloping bassline, iconic dual electric guitar harmony, driving acoustic drums with heavy cymbal crashes, soaring clean male vocal with high-pitched wails, anthemic chorus, classic 1980s metal production, epic and energetic atmosphere
+- Death Metal: 160 BPM brutal death metal, rapid blast beat drumming, heavily down-tuned and heavily distorted guitars, complex and highly technical song structure, deep guttural demonic growls, dark and aggressive atmosphere, crushing and intense sonic weight, fast and percussive
+- Black Metal: 180 BPM atmospheric black metal, relentless tremolo picking on highly distorted guitars, continuous fast blast beats, high-pitched shrieking vocal, cold and eerie atmosphere, raw and intentionally unpolished lo-fi production, dark and abrasive wall of sound
+- Thrash Metal: 180 BPM aggressive thrash metal, lightning-fast palm-muted guitar riffs, frantic double-bass drumming, raw and unpolished production, furious and energetic, shouting male vocal delivering fast and rebellious lyrics, blistering guitar solo, intense headbanging rhythm
+- Djent: 130 BPM modern djent and progressive metal, heavily down-tuned and aggressively palm-muted elastic guitar chugs, complex syncopated polyrhythms, sharp and punchy drum production, massive atmospheric synth layers underneath, alternating harsh demonic growls and soaring clean male vocals, technical and crushing
+- Progressive Death Metal: Aggressive progressive death metal, 120 BPM, Complex drums, distorted guitars, deep bass, Female vocal, demonic growls and screams, intense and dark with infernal energy and technical precision
+- Balkan & East. European Romani: 130 BPM Balkan Romani brass band, frantic acoustic accordion, blazing trumpet solos, heavy driving tuba bassline, upbeat and frenetic dance energy, joyful acoustic village celebration, zero electronic instruments
+- Flamenco (Spain): 100 BPM traditional Flamenco, passionate and gritty Spanish male vocal, intricate and fast acoustic guitar fingerpicking, rhythmic hand-clapping, dramatic and emotional atmosphere, fiery and percussive
+- Gypsy Jazz (France): 140 BPM acoustic Gypsy Jazz, 1930s swing rhythm, lightning-fast acoustic guitar soloing, driving upright bass, rhythmic acoustic rhythm guitar, upbeat Parisian cafe atmosphere, no drums, purely acoustic
+- Irish Pub: 130 BPM traditional Irish pub song, thick authentic Irish accent, raw male solo vocal, single lead singer, absolutely no group vocals, no backing vocals, fast driving fiddle, lively tin whistle, energetic acoustic rhythm guitar, heavy rhythmic bodhran drum, foot-stomping atmosphere, authentic Celtic folk, zero American pop influence
+- Irish lament ballad: 65 BPM traditional Irish lament ballad, thick authentic Irish accent, pure and ethereal female solo vocal, single lead singer, absolutely no group vocals, no backing vocals, traditional Celtic pronunciation, gentle Celtic harp, haunting Uilleann pipes, slow and mournful acoustic melody, deep emotional resonance, purely acoustic
+- Arabic Deep Traditional Acoustic: 80 BPM traditional Arabic classical music, highly emotional male vocal, complex microtonal singing, intricate acoustic oud, haunting ney flute, steady darbuka drum, deep tarab atmosphere, authentic Middle Eastern maqam scale, purely acoustic, zero Western pop elements
+- Arabic High-Energy Street Dance: 120 BPM energetic Arabic Shaabi music, powerful female vocal, fast and hypnotic darbuka percussion, bright electric saz, driving synthesizer melodies, upbeat street dance rhythm, vibrant and festive Middle Eastern atmosphere, highly rhythmic
+- Bollywood: 120 BPM energetic Bollywood filmi music, joyful and agile female playback vocal, massive driving dholak drum rhythm, sweeping cinematic strings, bright melodic harmonium, festive and vibrant atmosphere, classic Indian cinema sound, zero western pop elements
+- Traditional Hindustani Classical: 70 BPM traditional Hindustani classical, deep male vocal singing complex ragas, intricate acoustic sitar melody, rhythmic tabla drums, steady tambura drone, meditative and spiritual atmosphere, authentic Indian classical phrasing, strictly acoustic, no modern synthesizers
+
+
+
+360 Image Prompt: Create a 360 panoramic image of the cozy modern restaurant, summer evening. An ultra-wide HDRI image captured on a ricoh 360 degree camera, insta 360, equirectagular projection. Keep the style the same.
+
+
+
+Nano Banana Prompt: https://gemini.google.com/app/771588fe592ed172
+```
+The characters are at a table in a restaurant. They are sitting opposite of each other. A cinematic movie scene with professional lighting.
+
+Note: The input image contains the following:
+- Top: A 360 panoramic image of the cozy modern restaurant, summer evening. An ultra-wide HDRI image captured on a ricoh 360 degree camera, insta 360, equirectagular projection.
+- Bottom left: An image of a woman
+- Bottom right: An image of a man
+```
+```
+Next shot in the same scene:  The characters are sitting in the same position as the previous shot. The camera is behind the man creating an over the shoulder shot showing a frontal view of the woman smiling.
+Note: Keep the background spatially consistent with the input reference image and the previous generated image shot.
+```
+
+
+======
+https://www.youtube.com/watch?v=f4HcdR3cd4M
+https://www.youtube.com/watch?v=2psBexPkw3I
+
+1️⃣ Prompt to create a character reference sheet
+Create a professional character reference sheet of [PUT YOUR CHARACTER DESCRIPTION HERE]. Use a solid, seamless neutral grey studio backdrop and present the sheet as a technical model reference in a photographic style. STRICT REQUIREMENT: Character must be a completely original, fictional person. DO NOT base on, imitate, or depict any real person, celebrity, public figure, famous actor, or recognizable TV/film character. The character must have an original, unique facial appearance and likeness. STRICT REQUIREMENT: Full natural color photography with authentic skin tones, natural hair color, and realistic clothing colors. DO NOT produce black and white, greyscale, desaturated, or sepia images. The character reference sheet must be in full rich natural color. STRICT REQUIREMENT: Character only. NO props, NO furniture, NO beds, NO chairs, NO tables, NO equipment, NO background objects. Subject stands isolated on a solid seamless neutral grey studio background with zero clutter. Arrange the composition into exactly three vertical panels side-by-side in a single horizontal row (16:9 ratio): Left panel: full-body standing front view (subject facing camera directly, relaxed upright posture, arms resting naturally at sides). Middle panel: full-body standing back view (subject facing away from camera, showing the back of head, hair, and clothing from behind). Right panel: highly detailed close-up portrait of the character's head and face (front-facing, eye-level, showing crisp facial features, skin texture, eyes, hair, neck, and upper collar). Maintain perfect identity and wardrobe consistency across all three panels. The subject must maintain a completely calm, relaxed, neutral facial expression with relaxed eyes, neutral brow, closed relaxed mouth, and a calm neutral gaze across all views (DO NOT depict surprised, shocked, fearful, angry, crying, smiling, or exaggerated expressions). Maintain consistent scale, alignment, accurate anatomy, clear silhouette, and clean panel separation with thin dividers. Lighting should be consistent across all panels with soft, even studio lighting that preserves detail. Output a crisp, print-ready reference sheet look, sharp details, full natural color. Photorealistic, DSLR, full color. No Text.
+
+3️⃣ Changing wardrobe in Nano Banana 
+This is a prompt that usually works well for me: "Keep the same character sheet layout. Keep their physical characteristics and expression the same. Change the outfit to [outfit description or reference to image]."
+
+---
+
+Character Sheet Prompt: 
+Create a professional character reference sheet for a female viking character with red hair. Gritty worn clothing. Plain background. 
+Arrange into four vertical columns, each representing one viewing angle. Each column contains a full-body view on top and a matching close-up portrait directly beneath it.
+Columns (left → right):
+Column 1: front view (fullbody above, front portrait below)
+Column 2: left profile (fullbody character facing left) with portrait facing left below
+Column 3: right profile (fullbody character facing right) with portrait facing right below
+Column 4: back view, with matching portrait below.
+Maintain even spacing and framing around the character portraits. Clean silhouette, consistent alignment, and clean panel separation.
+Photorealistic, DSLR, muted tones. No Text. Thin borders
+
+=======
+https://medium.com/@kvxxpb/how-to-keep-your-character-consistent-across-5-different-ai-video-clips-the-2026-guide-nobodys-bd39a5234ecf
+
+CHARACTER DNA:
+- Name: [Give them a name, even if it's never mentioned in the video]
+- Age: [Specific number, not "young" or "middle-aged"]
+- Physical traits: [Hair color/style, eye color, skin tone, body type]
+- Clothing: [Exact outfit, down to accessories]
+- Art style: [Pixar 3D, Studio Ghibli 2D, claymation, etc.]
+- Unique identifier: [Scar, tattoo, glasses, hat—something that stays constant]
+
+---
+CHARACTER DNA:
+Name: Maya
+Age: 32
+Physical traits: Short black bob haircut, brown eyes, light brown skin, athletic build
+Clothing: White button-up shirt, dark blue jeans, red sneakers, silver watch on left wrist
+Art style: Pixar-style 3D animation
+Unique identifier: Small mole above right eyebrow
+
+---
+SCENE:
+[Describe the action/setting]
+CAMERA:
+[Shot type: close-up, medium shot, wide shot]
+MOOD:
+[Lighting, tone, emotion]
+
+---
+
+SCENE:
+Maya is sitting at a coffee shop table, smiling while typing on a laptop. A steaming latte sits next to her.
+CAMERA:
+Medium shot, slightly angled from the side
+MOOD:
+Bright morning light, warm and inviting, calm energy
+
+---
+SCENE:
+Maya stands up from the table, grabbing her laptop bag and waving goodbye to someone off-screen.
+CAMERA:
+Wide shot, capturing her full body and the coffee shop background
+MOOD:
+Same bright morning light, cheerful, slight motion blur as she moves
+
+---
+
+Notice:
+- The CHARACTER DNA block is identical in both prompts
+- Only the SCENE, CAMERA, and MOOD change
+- I’m reinforcing the outfit, the art style, and the unique identifier every single time
+
+---
+
+=====
+https://gemini.google.com/app/2c9772bd6423761b
+
+This is a sophisticated approach. In the 2026 AI cinematography workflow, we call this an **"Environmental Bible"** or an **"Interior Orthographic Sheet."** Generating a "box" of reference panels (the four walls, floor, and ceiling) is exactly how professional technical directors lock in a location before they start "filming" with Veo. While character sheets lock the *identity*, these sheets lock the **"Spatial DNA"**—the textures, lighting sources, and architectural motifs.
+
+Here is how to adapt your prompt for environment consistency and the best ways to use it.
+
+---
+
+## The "Location Turnaround" Prompt
+To get a clean, usable sheet that covers the 4 walls, floor, and ceiling, you need to use **architectural orthographic** terminology. This tells the AI to flatten the perspective so you can see the textures clearly.
+
+### The Prompt Template
+```text
+Create a professional interior architectural reference sheet of [LOCATION DESCRIPTION]. 
+Presented as a technical model turnaround in a crisp photographic style on a neutral 
+border. Arrange the composition into two horizontal rows. 
+
+Top row: four flat orthographic interior elevations placed side-by-side representing 
+the four walls of the room (North, East, South, West views). Each panel must show 
+consistent wall texture, trim, and architectural details. 
+
+Bottom row: three panels aligned beneath the top row: 
+1. A flat birds-eye view "floor plan" showing the flooring material and rug placement.
+2. A flat "reflected ceiling plan" showing lighting fixtures and ceiling texture.
+3. A 45-degree wide-angle "Hero" perspective shot of the room to establish depth.
+
+Maintain perfect material and lighting consistency across every panel. Lighting 
+should be uniform (neutral midday interior light), preserving shadow detail without 
+dramatic mood shifts. Photorealistic, DSLR, 16mm lens for the Hero shot, 
+orthographic for elevations. No Text. Thin borders.
+```
+
+---
+
+## 3 Best Practices for "Background Locking"
+
+### 1. The "Texture-First" Strategy
+When you generate this sheet, don't worry about the furniture yet. Focus on the **structural elements**: the type of wood on the floor, the specific pattern of the wallpaper, and the style of the window frames. 
+* **Why:** If the AI knows exactly what the "North Wall" looks like, it won't hallucinate a different window when you switch to an Over the Shoulder shot later.
+
+### 2. Use the "360 Equirectangular" Shortcut
+In **Nano Banana 2**, a more advanced alternative to a 6-panel sheet is generating a **360-degree Equirectangular Projection**. 
+* Instead of a grid, you prompt for a "360-degree panorama in 2:1 aspect ratio." 
+* You then feed this single image into **Veo 3.1** as an "Environment Map." 
+* This is the "pro" move because it allows the AI to understand the room as a continuous loop rather than six separate flat images.
+
+### 3. The "Anchor Element" Technique
+When you move from the reference sheet to an actual scene, identify one "Anchor Element" that appears in every shot (e.g., a specific green lamp or a marble fireplace). 
+* Mention this anchor in every prompt: `"...in the @LivingRoom location, with the green lamp visible in the background."`
+* This gives the AI a spatial "north star" to orient the rest of the generation.
+
+---
+
+## Workflow Integration
+Once you have your **Character Sheet** and your **Location Sheet**, you can use them together in the Veo 3.1 interface:
+
+1.  **Slot 1 (Identity):** Upload Character Sheet.
+2.  **Slot 2 (Environment):** Upload Location Sheet.
+3.  **Prompt:** "Wide establishing shot, @Character enters @Location from the West wall door, cinematic lighting."
+
+By providing both "blueprints," you reduce the AI's creative "drift" by about 80%, as it no longer has to guess what is behind the camera.
+
+Would you like me to help you refine a specific location description (like a "high-tech lab" or "noir detective office") to fit into this reference sheet format?
+
+===
+
+A professional, technical 360-degree equirectangular projection (panorama) of [INSERT YOUR DETAILED LOCATION DESCRIPTION HERE]. 
+The composition is a seamless, continuous 2:1 aspect ratio environmental map.
+Horizontal lines are straight along the horizon, with extreme vertical and horizontal 
+stretching and distortion near the top (ceiling) and bottom (floor) edges, typical 
+of a VR environment map. The lighting must be uniform and neutral, providing a 
+flat, detailed 'reference sheet' look across the entire space. 
+All architectural details, textures (e.g., [mention specific materials like "exposed 
+brick" or "oak flooring"]), and permanent fixtures ([mention key props like "central 
+laboratory island" or "antique desk"]) must be sharp and clearly defined in their 
+relative spatial positions. 
+Ensure perfect texture consistency on all visible walls and materials, as they wrap 
+the 360-degree view. The output is a crisp, clean, photorealistic 8K image suitable 
+as an environmental texture map. Muted, accurate tones. No borders, no text.
+
+---
+
+[Directive: Complete Scene Reconstruction / Rectilinear 35mm Perspective]
+
+SUBJECT: A professional, high-detail cinematic 35mm photograph of an electronics 
+laboratory. 
+
+COMPOSITION: 
+- The camera is a standard flat-lens (rectilinear) view, absolutely NO 360-degree 
+distortion, NO curved lines, and NO panoramic stretching. 
+- All vertical walls, pipes, and monitor edges are perfectly straight and 
+perpendicular to the frame.
+- The view is a Medium-Wide shot focused on the North-West corner workstation.
+
+KEY ELEMENTS (FROM REFERENCE):
+- On the left: The white modular wall panels and the electronics workbench with six 
+flat-screen monitors. 
+- In the center: A single thick red vertical pipe running up the brick wall.
+- On the right: A tall gray metal storage cabinet and blue component bins on 
+shelving.
+- Architecture: Exposed concrete ceiling with metal cable trays and a white AC 
+vent.
+
+STYLE: 
+- Photorealistic, DSLR, 8k resolution.
+- Neutral industrial lighting. 
+- The 'Global Layout' of the reference image is to be IGNORED; only the textures, 
+materials, and object designs are to be used as a reference.
+
+---
+
+[HIERARCHICAL SHOT ASSEMBLY PROTOCOL]
+
+LOCATION CONTEXT (ANCHOR):
+- Reference Image: use_this_locked_lab_shot.png.
+- Perspective: Strictly rectilinear 35mm photograph.
+- Key Elements: Dual-monitor electronics workstation.
+
+SUBJECT IDENTITY (ANCHOR):
+- Reference Image: character_sheet_front_view.png.
+
+SCENE:
+- Shot Type: Medium Shot.
+- Lighting: Neutral industrial, with realistic blue screen light casting reflections 
+from the monitors.
+
+ACTION:
+- [CHARACTER NAME] is seated at the workstation from the locked reference image, 
+with a concentrated expression.
+
+CONTINUITY CHECKS:
+- The red vertical pipes are visible on the brick wall to the character's right.
+- All furniture edges are straight, vertical, and perspective-correct.
+
+===
+https://gemini.google.com/app/df05373af2471fd7
+
+situational setups
+
+Ah, I understand. You are talking about the physical blocking and staging of a scene, rather than the camera coverage. In screenwriting and directing, these are the foundational situational setups used to construct a narrative. The physical environment and what the characters are doing with their bodies deeply impact the tone and subtext of the dialogue.
+
+Here are the primary situational setups for scenes:
+
+### 1. The Table Scene (Sitting and Talking)
+
+This is the classic, controlled dialogue arena. It could be a diner booth, a corporate conference room, or an interrogation room.
+* **The Dynamic:** It is highly focused on facial expressions and eye contact. The physical barrier of the table often represents a psychological barrier between the characters. 
+* **Best Used For:** High stakes negotiations, intense interrogations, or quiet revelations. It forces characters to face each other, making it an excellent container for building tension in a thriller.
+
+### 2. The Walk and Talk
+
+Characters are in motion, moving through an environment, typically followed or led by a tracking camera.
+* **The Dynamic:** It is kinetic and energetic. The constantly changing background provides visual momentum.
+* **Best Used For:** Delivering heavy exposition or technical information quickly. The physical movement gives the scene a sense of urgency and masks the fact that the audience is essentially being fed data.
+
+### 3. The Confined Space (The Car Scene)
+
+Characters are trapped together in a small area, most commonly a moving vehicle, but it could also be a holding cell or an elevator.
+* **The Dynamic:** Forced proximity. Characters are often shoulder to shoulder, looking forward at the road rather than directly at each other. This specific geometry allows for unique vulnerabilities, as people sometimes find it easier to confess things when avoiding direct eye contact.
+* **Best Used For:** Unavoidable confrontations, quiet bonding, or building anticipation right before characters arrive at a dangerous location.
+
+### 4. The Task-Oriented Scene
+Characters are engaged in a specific physical activity while they speak. This could be anything from configuring a complex server rack, dialing in an espresso machine, or loading gear into a bag.
+* **The Dynamic:** The physical task provides a secondary layer of action. How a character handles the objects reveals their true emotional state.
+* **Best Used For:** Expressing subtext. If a character is aggressively slamming equipment around while calmly stating they have everything under control, the audience immediately understands the reality of the situation without it needing to be spoken.
+
+### 5. The Stand and Deliver
+Two characters stop in a space to exchange words while standing face to face. 
+* **The Dynamic:** It is immediate and direct. However, if a standing conversation lasts too long without any interaction with the environment, it can start to feel theatrical and visually stagnant.
+* **Best Used For:** Quick status updates, sudden roadblocks, or aggressive moments where one character physically invades the other's personal space to make a point.
+
+When visualizing the architecture of a narrative, choosing the right physical container for the dialogue can be just as crucial as the words themselves. 
+
+Would you like to discuss how to format these specific physical actions and blocking directions clearly within a standard screenplay document?
+
+===
+
+https://chasejarvis.com/blog/how-to-create-new-angles-from-any-photo-nano-banana-pro-vs-qwen-image-edit/
+
+"Spatial Guidance" or "Geometry Maps."
+
+Spatial Reference Diagram for Establishing Shot
+```
+A clean, minimalist technical line-art diagram in a precise 2D top-down plan view, presented as a "Spatial Reference Guide". The diagram is set against a clean, neutral background, free of any grid lines, dimension markings, or compass direction indicators. At the top of the frame, title text clearly reads: "Spatial Reference Guide". Below this title, the description just reads: "ESTABLISHING SHOT" (without any scene numbering). The overall diagram is a simplified and pristine spatial setup.
+
+Two minimalist, abstract person icons (simple outlines of head and body) are seated opposite each other at a central rectangular table. Person 1 is on the right, Person 2 is on the left. Clear sans-serif labels with precise pointer lines indicate: "Person 1" and "Person 2". Inside each simplified person icon is a gaze arrow pointing directly at the other person icon. Minimalist chair outlines are shown behind them.
+
+The central table is a simple empty rectangle, labeled only with the centered text "TABLE". It is completely clean and unadorned, with no items (no books, cups, or papers) present on it.
+
+A minimalist camera icon is positioned centrally below the table and people, labeled with clean text: "CAMERA POSITION" above the icon, and "CAMERA: ESTABLISHING MEDIUM SHOT" below it. A prominent central "VIEW DIRECTION" line connects the camera to the exact center of the table. A dashed "FIELD OF VIEW (FOV)" cone expands from the camera lens, clearly labeled with pointer lines, and encloses both people and the entire table. All spatial relationships, relative distances, and gaze directions are preserved. All lines are uniform, technical black ink on a clean light field. All labels are precise and legible, and there are no extraneous data points.
+```
+
+Generate metadata file:
+npx tsx src/utils/metadata-generator.ts scripts/Short.fountain
+
+
+----
+
+Image + Audio -> Video (LTX 2.3):
+"scene: Sunlit coastal road trip, clear coastal background
+character: Fuzzy cactus creature with big square sunglasses and a Hawaiian shirt
+action: One hand grips the steering wheel, the other gestures naturally while talking to the camera
+camera: Fixed on character, smooth side-tracking shot matching car speed"
+
+---
+
+A close-up shot of a young waitress in a retro 1950s diner, her warm brown eyes meeting the camera with a gentle smile. She wears a black polka-dot dress with an elegant cream lace collar, her reddish-brown hair styled in an elaborate updo with delicate curls framing her freckled face. Soft, warm light from overhead fixtures illuminates her features as she stands behind a yellow counter. The camera begins slightly to her side, then slowly pushes in toward her face, revealing the subtle rosy blush on her cheeks. In the blurred background, the soft teal walls and a glowing red "Diner" sign create a nostalgic atmosphere. The ambient sounds of clinking dishes, distant conversations, and the gentle hum of a jukebox fill the air. She tilts her head slightly and says in a friendly, warm voice: "Welcome to Rosie's. What can I get for you today?" The mood is inviting, timeless, and full of classic American diner charm.
+
+---
+
+Process:
+- Generate an image of the shot by using the character reference sheet and the background image for the direction of the shot in the location.
+- Use LTX 2.3 image + prompt to video (24 fps, 1280x720). Max 300 frames (~12 secs).
+- Use Chatterbox to change the narration voice. Output a mp3 of the audio.
+- Generate foley sounds for scene.
+- Interpolates video to a target FPS (30) using RIFE AI-based interpolation (see '/media/leon/oldlarge/Downloads/markdown-video/src/utils/video-refiner.ts' as reference code for doing RIFE)
+- Combine narration audio and foley audio with video using ffmpeg.
+
+
+-----
+
+A close-up shot of a young waitress in a retro 1950s diner, her warm brown eyes meeting the camera with a gentle smile. She wears a black polka-dot dress with an elegant cream lace collar, her reddish-brown hair styled in an elaborate updo with delicate curls framing her freckled face. Soft, warm light from overhead fixtures illuminates her features as she stands behind a yellow counter. The camera begins slightly to her side, then slowly pushes in toward her face, revealing the subtle rosy blush on her cheeks. In the blurred background, the soft teal walls and a glowing red "Diner" sign create a nostalgic atmosphere. She tilts her head slightly and says in a friendly, warm voice: "Welcome to Rosie's. What can I get for you today?" The mood is inviting, timeless, and full of classic American diner charm.
+
+---
+https://github.com/hkchengrex/MMAudio
+
+python3 -m venv mmaudioenv
+source mmaudioenv/bin/activate
+
+cd /home/leon/MMAudio
+
+No dialog:
+ffmpeg -i /media/leon/newlarge/ComfyUI/output/output_F_00009_.mp4 -c copy -an video.mp4
+
+With dialog (use static image of location):
+ffmpeg -ss 00:00:01 -i /media/leon/newlarge/ComfyUI/output/output_F_00009_.mp4 -frames:v 1 frame.png
+ffmpeg -loop 1 -framerate 24 -i frame.png -c:v libx264 -t 5 -pix_fmt yuv420p video.mp4
+
+python demo.py --duration=5 --video=video.mp4 --prompt "Location is retro 1950s diner. The ambient sounds of clinking dishes, distant conversations, and the gentle hum of a jukebox fill the air."
+
+Generated audio:
+/home/leon/MMAudio/output/video.flac

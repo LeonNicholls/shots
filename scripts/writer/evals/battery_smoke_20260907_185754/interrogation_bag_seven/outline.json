@@ -1,0 +1,240 @@
+{
+  "title": "THE SEVENTH BAG",
+  "genre_id": "interrogation",
+  "logline": "Across a cold steel interrogation table, an arrogant biochemist systematically dismantles six bags of damning forensic evidence, only to collapse and confess when the detective threatens to unseal an untouched seventh bag—which is completely empty.",
+  "setting": {
+    "set_id": "police_interrogation_room",
+    "exists_in_catalog": true,
+    "slug": "INT. POLICE INTERROGATION ROOM - NIGHT",
+    "desc": "A cramped, windowless 3.0m x 3.5m interrogation cell with peeling gray acoustic wall tiles, a bolted rectangular stainless steel table at center, two metal chairs on opposite sides, and a massive floor-to-ceiling one-way mirror dominating the north wall beneath buzzing fluorescent tubes.",
+    "zones": [
+      "suspect_seat_zone",
+      "detective_seat_zone",
+      "standing_over_table_zone",
+      "door_zone",
+      "back_corner_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@DETECTIVE_VANCE",
+      "sex": "male",
+      "age": "50s",
+      "role": "Lead Homicide Investigator",
+      "dna": "Grizzled, sharp-eyed homicide detective with salt-and-pepper cropped hair, weathered jawline, stoic posture, deep crow's feet around calculating hazel eyes, wearing a rumpled charcoal suit and loosened necktie.",
+      "voice": null,
+      "wardrobe_default": "Charcoal two-piece suit with worn cuffs, wrinkled white dress shirt, loosened dark slate tie.",
+      "engine": "Absolute predatory patience; breaking arrogance by letting the suspect trap himself inside his own paranoia.",
+      "tics": [
+        "Slow rhythmic tapping of fountain pen against manila folder",
+        "Deliberate unblinking eye contact during long silences"
+      ],
+      "mask_crack": "A razor-thin, cold half-smirk when the suspect takes the bait.",
+      "gait": "Heavy, grounded, deliberate predator pace; moves in slow straight lines, dominating the Z-axis.",
+      "business_default": "Arranging evidence bags in a geometric straight line along the steel table with mechanical precision",
+      "softening_target": "A tired, gravelly sigh that masquerades as institutional exhaustion to disarm the suspect.",
+      "voice_profile": "Low baritone, raspy, deliberate, slow conversational rhythm with surgical pauses.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@ARTHUR_KAHN",
+      "sex": "male",
+      "age": "40s",
+      "role": "Suspect / Senior Biochemist",
+      "dna": "Impeccably groomed executive biochemist with slicked dark hair, hollow high cheekbones, manicured hands, sharp aquiline nose, rigid upright posture, wearing a bespoke navy wool jacket with open collar.",
+      "voice": null,
+      "wardrobe_default": "Tailored midnight-navy wool blazer, crisp sky-blue dress shirt, gold signet ring on left pinky.",
+      "engine": "Desperation to assert intellectual superiority and maintain total clinical control over the room.",
+      "tics": [
+        "Subtle twitch of the left jaw masseter muscle",
+        "Obsessive smoothing of blazer cuff fabric against wrists",
+        "Rapid shallow throat-clearing before answering difficult questions"
+      ],
+      "mask_crack": "Hyperventilation disguised as a dry cough, trembling right index finger pressed flat against the cold steel table.",
+      "gait": "Stiff, defensive, seated forward-lean with shoulders pinned back to project authority.",
+      "business_default": "Interlocking manicured fingers flat on the steel table, flexing knuckle joints silently.",
+      "softening_target": "Need to be acknowledged as the smartest person in the room; vanity regarding his forensic precautions.",
+      "voice_profile": "Crisp, mid-Atlantic diction, clipped cadence, slightly elevated pitch when pressed on specifics.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$EVIDENCE_BAG_SEVEN",
+      "prompt": "Heavy-gauge transparent evidence bag sealed with tamper-evident red tape, labeled 'ITEM #7 - SECURED RECOVERY', sitting completely empty at the table edge.",
+      "narrative_role": "solving_clue",
+      "initial_placement": "surface({detective_seat_zone}, right_elbow)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EVIDENCE_BAG_ONE",
+      "prompt": "Heat-sealed plastic evidence bag containing Dr. Rostova's cracked RFID security badge.",
+      "narrative_role": "circumstantial_pressure",
+      "initial_placement": "surface({detective_seat_zone}, desk_stack)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EVIDENCE_BAG_TWO",
+      "prompt": "Sealed evidence bag holding dark navy cashmere fibers collected from the steel vault grate.",
+      "narrative_role": "circumstantial_pressure",
+      "initial_placement": "surface({detective_seat_zone}, desk_stack)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EVIDENCE_BAG_THREE",
+      "prompt": "Sealed evidence bag with chemical-resistant glass fragments displaying fluorosulfuric etching.",
+      "narrative_role": "circumstantial_pressure",
+      "initial_placement": "surface({detective_seat_zone}, desk_stack)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EVIDENCE_BAG_FOUR",
+      "prompt": "Sealed evidence bag containing a thermal toll-plaza receipt timestamped 12:08 AM.",
+      "narrative_role": "circumstantial_pressure",
+      "initial_placement": "surface({detective_seat_zone}, desk_stack)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EVIDENCE_BAG_FIVE",
+      "prompt": "Sealed evidence bag containing a luxury titanium wristwatch with cracked sapphire crystal.",
+      "narrative_role": "circumstantial_pressure",
+      "initial_placement": "surface({detective_seat_zone}, desk_stack)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EVIDENCE_BAG_SIX",
+      "prompt": "Sealed evidence bag holding a torn purple nitrile glove with fluorescent reagent powder traces.",
+      "narrative_role": "circumstantial_pressure",
+      "initial_placement": "surface({detective_seat_zone}, desk_stack)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CASE_FILE_FOLDER",
+      "prompt": "Thick buff manila case file stamped 'HOMICIDE - RESTRICTED' with metal prongs.",
+      "narrative_role": "investigative_anchor",
+      "initial_placement": "surface({detective_seat_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$NOTEPAD",
+      "prompt": "Standard lined police legal pad with printed incident case headers.",
+      "narrative_role": "documentation",
+      "initial_placement": "surface({detective_seat_zone}, left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$STEEL_PEN",
+      "prompt": "Heavy silver ballpoint pen with retractable metal clicker.",
+      "narrative_role": "interrogation_instrument",
+      "initial_placement": "held(@DETECTIVE_VANCE)",
+      "held_by": "@DETECTIVE_VANCE",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$WATER_GLASS",
+      "prompt": "Standard thick-rimmed institutional water glass half-filled with tap water.",
+      "narrative_role": "stress_metric",
+      "initial_placement": "surface({suspect_seat_zone}, front_right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "The midnight murder and data theft of lead bio-researcher Dr. Elena Rostova inside a high-security laboratory vault, where the killer meticulously sanitized six physical vectors but harbored a fatal paranoid blind spot.",
+  "status_quo_baseline": "Arthur Kahn sits comfortably in police custody, armed with plausible corporate explanations for his fibers, access logs, and chemical traces, confident that circumstantial forensics cannot prove premeditated murder.",
+  "anomaly_or_flaw": "The psychological tell: Kahn's absolute conviction that investigators recovered the one secret token he believed he left at the crime scene, driving him to confess when Vance exploits the silence of an unsealed, unmarked evidence bag.",
+  "dramatic_reversal": "After Kahn frantically confesses to premeditated murder and surrenders the encrypted data in exchange for a second-degree plea deal to stop Vance from unsealing Bag 7, Vance signs the paper, breaks the seal, and inverts the bag—revealing it contains nothing but empty room air.",
+  "crime": "The midnight murder and data theft of lead bio-researcher Dr. Elena Rostova inside a high-security laboratory vault, where the killer meticulously sanitized six physical vectors but harbored a fatal paranoid blind spot.",
+  "alibi": "Arthur Kahn sits comfortably in police custody, armed with plausible corporate explanations for his fibers, access logs, and chemical traces, confident that circumstantial forensics cannot prove premeditated murder.",
+  "flaw": "The psychological tell: Kahn's absolute conviction that investigators recovered the one secret token he believed he left at the crime scene, driving him to confess when Vance exploits the silence of an unsealed, unmarked evidence bag.",
+  "columbo_turn": "After Kahn frantically confesses to premeditated murder and surrenders the encrypted data in exchange for a second-degree plea deal to stop Vance from unsealing Bag 7, Vance signs the paper, breaks the seal, and inverts the bag—revealing it contains nothing but empty room air.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "11:42 PM",
+    "discovery_time": "06:15 AM",
+    "claimed_timeline": "11:00 PM - 1:30 AM: Kahn claims he was working uninterrupted in his private secondary annex lab on Floor 2, drove home via the northern expressway at 1:45 AM, and never entered the secure sub-level vault where Dr. Rostova was killed.",
+    "actual_timeline": "11:35 PM: Kahn entered sub-level vault using cloned RFID badge. 11:42 PM: Struck Dr. Rostova and extracted encrypted bio-data drive. 11:58 PM: Drove northbound through harbor toll plaza to stash drive. 06:15 AM: Morning security discovered victim's body in vault.",
+    "physical_rate_or_duration": "Fluorosulfuric acid vaporization rate (0.12 mL/min at 20°C) and toll plaza transponder velocity calculation (74 mph over 14.2 miles between 11:58 PM and 12:08 AM) prove physical transit and chemical presence inconsistent with sedentary annex work.",
+    "causal_exclusivity": "The custom isotopic reagent fluorescence is unique to Dr. Rostova's private synthesis batch, and the psychological trap of Bag 7 operates on strict causal exclusivity: only the true perpetrator possessing guilty knowledge of the missing vault token would believe Bag 7 held incontrovertible physical proof."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Six-Item Perimeter",
+      "dramatic_goal": "Detective Vance methodically unboxes and lines up six sealed evidence bags across the stainless steel table while Kahn smirks and recites his airtight lab alibi. Vance quietly rests an ominous, untouched seventh evidence bag beside his elbow.",
+      "key_props_used": [
+        "$CASE_FILE_FOLDER",
+        "$EVIDENCE_BAG_ONE",
+        "$EVIDENCE_BAG_TWO",
+        "$EVIDENCE_BAG_SEVEN",
+        "$STEEL_PEN"
+      ],
+      "part_cliffhanger": "Kahn finishes dismissing the first two bags with a cold smile, but his eyes dart down to the untouched seventh bag sitting motionless by Vance's elbow."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Tightening Grid",
+      "dramatic_goal": "Vance stands and advances Bags 3, 4, and 5 into Kahn's personal space, dissecting Kahn's transit times and chemical alibis. Kahn smoothly deflects each physical point with rehearsed academic precision, but his hand begins trembling as Vance refuses to touch Bag 7.",
+      "key_props_used": [
+        "$EVIDENCE_BAG_THREE",
+        "$EVIDENCE_BAG_FOUR",
+        "$EVIDENCE_BAG_FIVE",
+        "$EVIDENCE_BAG_SEVEN",
+        "$WATER_GLASS"
+      ],
+      "part_cliffhanger": "Kahn drinks from his glass with rattling fingers, demanding Vance open the final bag if he thinks he has a case; Vance merely leans back without moving a finger toward it."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Untouched Seventh",
+      "dramatic_goal": "Vance slams down Bag 6—the torn reagent-dusted glove—collapsing the physical distance across the Z-axis. Kahn explains away the glove, but the psychological silence around Bag 7 becomes deafening as Vance places his palm flat on the table right next to it.",
+      "key_props_used": [
+        "$EVIDENCE_BAG_SIX",
+        "$EVIDENCE_BAG_SEVEN",
+        "$STEEL_PEN",
+        "$NOTEPAD"
+      ],
+      "part_cliffhanger": "Vance slowly reaches his gloved fingers toward the red seal of Bag 7, prompting Kahn to suddenly lunge forward and scream for a confession deal before the seal breaks."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Void Confession",
+      "dramatic_goal": "Kahn confesses to Dr. Rostova's premeditated murder and gives the exact location of the stolen data to keep Bag 7 sealed. Vance writes the statement, slides the confession for signature, and casually shakes out Bag 7—revealing it was empty air all along.",
+      "key_props_used": [
+        "$EVIDENCE_BAG_SEVEN",
+        "$NOTEPAD",
+        "$STEEL_PEN"
+      ],
+      "part_cliffhanger": "Kahn stares in paralyzed horror as the empty plastic bag floats weightlessly onto the table—he was convicted solely by the weight of his own guilty imagination."
+    }
+  ]
+}

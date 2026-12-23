@@ -1,0 +1,299 @@
+{
+  "title": "The Eleven-Minute Masterpiece",
+  "genre_id": "heist_reconstruction",
+  "logline": "A master thief walks an insurance auditor through an impossible vault job where every recall matches the plan with eerie perfection, until she reveals the blueprint was chum sold to an unsuspecting crew to mask her own 11-minute solo heist three nights prior.",
+  "setting": {
+    "set_id": "hotel_room",
+    "exists_in_catalog": true,
+    "slug": "INT. LUXURY HOTEL ROOM - NIGHT",
+    "desc": "A moody, dimly lit high-rise luxury hotel room overlooking rainy city skylines. Warm amber table lamp casting long shadows across a dark mahogany executive desk. Rain streaks the floor-to-ceiling glass window behind the desk. Low plush armchair sits in deep silhouette near the entry door.",
+    "zones": [
+      "desk_zone",
+      "bed_N",
+      "bed_S",
+      "room_entry_zone",
+      "between_beds_zone",
+      "bathroom_door_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@VALERIE",
+      "sex": "female",
+      "age": "40s",
+      "role": "Narrator / Mastermind",
+      "dna": "Sharp angular jawline, cool ash-blonde hair tucked behind one ear, piercing slate-gray eyes, impeccably relaxed posture, tailored charcoal silk blouse, unhurried predatory elegance.",
+      "voice": "low, melodic, crisp transatlantic cadence with dry ironic amusement",
+      "wardrobe_default": "Charcoal silk button-up blouse, slate tailored trousers, thin platinum watch on left wrist.",
+      "engine": "Absolute intellectual supremacy through orchestrated misdirection and control.",
+      "tics": [
+        "Swirling the ice cube in her glass with a single clockwise flick",
+        "Tapping the edge of the keycard against the mahogany desk"
+      ],
+      "mask_crack": "A micro-pause and slight tightening at the corner of her lips when Kent mentions the crew's prison sentences.",
+      "gait": "Measured, feline grace; moves with zero wasted kinetic energy.",
+      "business_default": "Swirling scotch in a heavy lowball glass while toying with an anodized keycard",
+      "softening_target": "A subtle aesthetic appreciation for true craftsmanship over brute force.",
+      "voice_profile": "Velvety, controlled, low-register, unhurried cadence with razor-sharp diction.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@KENT",
+      "sex": "male",
+      "age": "50s",
+      "role": "Listener / Senior Insurance Investigator",
+      "dna": "Heavyset silhouette in a rumpled herringbone overcoat, tired gravelly posture, heavy smoker's rasp, seated off-camera in the room's deep shadow.",
+      "voice": "gravelly, weary, methodical baritone with heavy pauses",
+      "wardrobe_default": "Charcoal herringbone overcoat over rumpled white shirt and loose tie.",
+      "engine": "Relentless forensic closure and auditing the mathematical truth of the loss.",
+      "tics": [
+        "Heavy exhale before asking questions",
+        "Scratching pencil against notepad in the shadows"
+      ],
+      "mask_crack": "Sudden cessation of pen-scratching when the loading dock timeline clicks into place.",
+      "gait": "Deliberate, heavy, slow-footed tread.",
+      "business_default": "Jotting shorthand notes in a leather audit binder with a mechanical pencil",
+      "softening_target": "Professional respect for a technically flawless swindle.",
+      "voice_profile": "Deep, raspy baritone, measured interrogative cadence.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Room tone with ticking clock and steady rhythmic breath in deep room shadows",
+        "claimed": "Quiet hotel ambient with distant street traffic hum and occasional pen scratching on paper"
+      },
+      "render_fidelity": null
+    },
+    {
+      "name": "@KAZ",
+      "sex": "male",
+      "age": "30s",
+      "role": "Flashback Thermal Cutter",
+      "dna": "Wiry athletic build, shaved head, protective tinted welder goggles resting on forehead, carbon-dusted canvas coveralls, intense hyper-focused stare.",
+      "voice": "harsh, breathless whisper under adrenaline",
+      "wardrobe_default": "Black flame-retardant utility overalls with knee pads and heavy leather work gloves.",
+      "engine": "Obsessive focus on burn-through precision under a ticking clock.",
+      "tics": [
+        "Twitching jaw muscle before striking an arc"
+      ],
+      "mask_crack": "A bead of sweat cutting through soot on his temple as the blue flame ignites.",
+      "gait": "Taut, coiled, explosive movements.",
+      "business_default": "Calibrating the pressure valve on a titanium thermal lance nozzle",
+      "softening_target": "Pride in metal seam cut cleanliness.",
+      "voice_profile": "Clipped, breathless, raspy whisper.",
+      "presence": "flashback_only",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@MIRELA",
+      "sex": "female",
+      "age": "20s",
+      "role": "Flashback Infiltrator & Climber",
+      "dna": "Lean muscular frame, high braided ponytail, matte-black climbing stealth suit, chalk on fingertips, razor-sharp catlike agility.",
+      "voice": "taut, clipped, rhythmic cadence",
+      "wardrobe_default": "Matte-black synthetic climbing skinsuit with tactical harness rigging.",
+      "engine": "Zero-gravity physical precision and speed.",
+      "tics": [
+        "Rubbing chalk between thumb and forefinger"
+      ],
+      "mask_crack": "Freezing mid-air on the rig when an unexpected laser pulse flickers.",
+      "gait": "Silent, weightless, toes-first stride.",
+      "business_default": "Testing tension on climbing ascender karabiners",
+      "softening_target": "Addiction to pure kinetic risk.",
+      "voice_profile": "Whispered, rhythmic, disciplined delivery.",
+      "presence": "flashback_only",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@ORSON",
+      "sex": "male",
+      "age": "50s",
+      "role": "Flashback Master Safe Technician",
+      "dna": "Stocky build, silver stubble, jeweler's loupe swung over right eye, grease-stained tweed vest over rolled-up sleeves, weathered calloused hands.",
+      "voice": "low, gravelly, muttering numeric sequences",
+      "wardrobe_default": "Dark tweed vest, gray roll-sleeve work shirt, leather tool belt.",
+      "engine": "Sensory lock synchronization and pride in mechanical acoustic cracking.",
+      "tics": [
+        "Pressing ear against cold steel surface"
+      ],
+      "mask_crack": "Eyes widening behind the loupe when the tumbler drops into place.",
+      "gait": "Slow, stoic, grounded posture.",
+      "business_default": "Spinning a brass combination dial between index finger and thumb",
+      "softening_target": "Nostalgia for pre-digital mechanical locks.",
+      "voice_profile": "Muttering, gravelly, rhythmic numeric cadence.",
+      "presence": "flashback_only",
+      "audio_bed": null,
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$SCOTCH_GLASS",
+      "prompt": "Heavy crystal lowball tumbler containing amber scotch and a single large square ice cube.",
+      "narrative_role": "Narrator character prop establishing poise and pacing in the frame set.",
+      "initial_placement": "surface({desk_zone}, center)",
+      "held_by": "@VALERIE",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$DOCK_KEYCARD",
+      "prompt": "Scratched anodized gray aluminum RFID keycard with a worn service-dock serial stamp ('BAY-04 MTC').",
+      "narrative_role": "solving_clue - The bridge prop linking the frame set to the true 11-minute solo heist.",
+      "initial_placement": "surface({desk_zone}, left_front)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$SOLAR_TEAR",
+      "prompt": "A 45-carat pear-cut yellow canary diamond suspended in a geometric platinum cage necklace.",
+      "narrative_role": "The high-value score of the vault heist.",
+      "initial_placement": "surface({desk_zone}, concealed_in_clutch)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CASE_DOSSIER",
+      "prompt": "Thick manila insurance claim dossier with red 'PENDING AUDIT' rubber stamp and forensic vault photos.",
+      "narrative_role": "Evidence file reviewed by the off-screen investigator.",
+      "initial_placement": "surface({desk_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$NOTEPAD",
+      "prompt": "Black leatherbound investigator's audit notebook with grid-lined pages.",
+      "narrative_role": "Investigator's note-taking tool tracking timestamps and discrepancies.",
+      "initial_placement": "held(@KENT)",
+      "held_by": "@KENT",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$PENCIL",
+      "prompt": "Hexagonal matte-black mechanical drafting pencil with 0.5mm graphite.",
+      "narrative_role": "Writing instrument paired with investigator's notepad.",
+      "initial_placement": "held(@KENT)",
+      "held_by": "@KENT",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$THERMAL_TORCH",
+      "prompt": "Compact handheld pressurized oxy-acetylene mini-lance with titanium nozzle.",
+      "narrative_role": "Montage heist instrument used by @KAZ.",
+      "initial_placement": "surface({desk_zone}, montage_only)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$STETHOSCOPE",
+      "prompt": "Vintage dual-head medical acoustic stethoscope with brass diaphragm.",
+      "narrative_role": "Montage safe-cracking instrument used by @ORSON.",
+      "initial_placement": "surface({desk_zone}, montage_only)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "A legendary thief walks an insurance investigator through a high-security vault heist step by numbered step, demonstrating how the arrested crew followed her plan with eerie, flawless precision—only to reveal that the blueprint was deliberate chum designed to get them caught, while she had already stolen the diamond solo three nights earlier in eleven unglamorous minutes.",
+  "status_quo_baseline": "The official insurance investigation holds that a specialized three-person crew botched the subterranean Aurelia vault heist on Sunday night, triggering failsafe bulkheads and getting apprehended empty-handed due to operational error.",
+  "anomaly_or_flaw": "The tell is the unnatural absence of operational friction: live vault penetrations always exhibit acoustic variance, thermal dissipation delay, and mechanical hesitation. The crew's RECALL footage is eerily identical to the theoretical blueprint down to the second because they were faithfully executing an idealized simulation sold to them, unaware the vault had been cleaned out 72 hours prior.",
+  "dramatic_reversal": "Valerie reveals the scratched service dock keycard on the desk: she looted the diamond solo three nights earlier in eleven unglamorous minutes. The crew's 'flawless' vault penetration was an impossible plan she deliberately sold to them as chum to trip the alarms, lock down the crime scene, and force Kent's insurance firm into paying out the forty-million-dollar loss.",
+  "crime": "Grand Vault Larceny of the Solar Tear Diamond",
+  "alibi": "The official insurance investigation holds that a specialized three-person crew botched the subterranean Aurelia vault heist on Sunday night, triggering failsafe bulkheads and getting apprehended empty-handed due to operational error.",
+  "flaw": "The complete absence of physical variance in the crew's execution proves they were performing a rehearsed choreographic decoy rather than reacting to a live vault.",
+  "columbo_turn": "Valerie points out that Kent's own insurance company already paid out the claim based on the Sunday arrest records—making her 11-minute theft the only crime that legally never happened.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": [
+    {
+      "name": "&THERMAL_GLOW",
+      "dna": "Brilliant blue-white incandescent jet of the thermal lance slicing through reinforced alloy steel."
+    },
+    {
+      "name": "&CHALK_DUST",
+      "dna": "Fine white climbing chalk powder drifting across dark laser grid beams."
+    },
+    {
+      "name": "&BRASS_TUMBLER",
+      "dna": "Acoustic brass safe dial clicking through micro-notches under a stethoscope."
+    },
+    {
+      "name": "&FREIGHT_KEYCARD",
+      "dna": "Scratched anodized gray aluminum RFID keycard with a worn service-dock blue lanyard."
+    }
+  ],
+  "causal_ledger": {
+    "incident_time": "Thursday, 02:18 AM (True Theft) / Sunday, 03:42 AM (Decoy Crew Breach)",
+    "discovery_time": "Sunday, 04:15 AM (Police intercept crew inside locked subterranean vault)",
+    "claimed_timeline": "Sunday 03:00 AM - 03:47 AM: A three-person specialist crew infiltrates the Aurelia Diamond Repository via the subterranean elevator shaft, bypasses secondary laser grids, cracks the 6-tumbler acoustic vault, and allegedly botches the extraction by triggering alarms during the grab.",
+    "actual_timeline": "Thursday 02:14 AM - 02:25 AM: Valerie enters via the service loading dock freight chute using a cloned maintenance RFID fob ($DOCK_KEYCARD), bypasses the un-monitored pre-weekend sensor cycle, extracts the $SOLAR_TEAR in 11 minutes flat, and departs cleanly. Sunday 03:00 AM - 03:42 AM: The three-person crew executes Valerie's sold blueprint as orchestrated decoy 'chum,' breaching the subterranean vault at 03:38 AM to find the pedestal already bare before being trapped by hardwired failsafe bulkheads.",
+    "physical_rate_or_duration": "Service freight elevator hydraulic recharge and maintenance sweep window: 11 minutes (660 seconds). Thermal lance heat dissipation rate: 1,400°C requiring 18 minutes to normalize, mathematically ensuring secondary ceiling differential sensors trip at 03:42 AM.",
+    "causal_exclusivity": "The loading dock access logs uniquely recorded a 0.4-second mechanical contact shunt at 02:18:04 AM on Thursday with a 128-bit checksum matching Valerie's custom emulator keycard, ruling out inside staff or system glitches. Conversely, the Sunday crew's 1,400°C thermal lance guaranteed a ceiling sensor trip at T+4 minutes, proving the blueprint was engineered to fail while the true theft was already complete and physically isolated."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Blueprint and the Chum",
+      "dramatic_goal": "In the frame set, Valerie pours a drink and introduces the 'impossible' Aurelia vault job to off-screen investigator Kent. Flashback montage sketches the three crew members (@KAZ, @MIRELA, @ORSON) with their distinct motifs. Valerie plants the tell: praising the execution as 'pure theory made flesh—not a millisecond of friction, not a single breath out of place.' End on her confident promise to walk him through the perfection.",
+      "key_props_used": [
+        "$SCOTCH_GLASS",
+        "$DOCK_KEYCARD",
+        "$CASE_DOSSIER",
+        "$NOTEPAD",
+        "$PENCIL"
+      ],
+      "part_cliffhanger": "Valerie raises her glass to the dark corner: 'Step one began at 03:00 sharp. And unlike every amateur job you've ever audited, Kent... nobody missed a cue.'"
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Embellished Plan",
+      "dramatic_goal": "Step-by-step montage of the heist as designed (veracity: embellished): Mirela drops down the elevator shaft on silk rigging, Kaz burns the secondary grid with the thermal lance, Orson acoustic-dials the 6-tumbler safe, grabbing the $SOLAR_TEAR. Kent's off-screen rasp interrupts, questioning why such a textbook job ended with the crew in handcuffs. Valerie answers a beat too smoothly that they simply paused to admire the stone.",
+      "key_props_used": [
+        "$THERMAL_TORCH",
+        "$STETHOSCOPE",
+        "$SOLAR_TEAR",
+        "$SCOTCH_GLASS",
+        "$NOTEPAD",
+        "$PENCIL"
+      ],
+      "part_cliffhanger": "Kent's pen stops in the dark: 'A forty-million-dollar crew doesn't freeze to admire the view, Valerie. What happened when the door swung open?'"
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Flawless Void",
+      "dramatic_goal": "The double timeline unfolds: RECALL replays Part 2's steps with truth footage (veracity: true) — yet every step is unsettlingly identical to the plan. Kaz's cut is millimeter-perfect; Orson's dial hits the exact acoustic drop at 03:38:12. But when the massive vault door glides open, the pedestal is completely bare. The alarm that traps them was pre-wired into the bypass itself. Kent delivers the climactic question: 'If they didn't take it, who did?'",
+      "key_props_used": [
+        "$STETHOSCOPE",
+        "$THERMAL_TORCH",
+        "$CASE_DOSSIER",
+        "$SCOTCH_GLASS",
+        "$NOTEPAD"
+      ],
+      "part_cliffhanger": "Kent's voice drops low from the shadows: 'The vault was already dry when they cracked it. Who was in that room before them?'"
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: Eleven Unglamorous Minutes",
+      "dramatic_goal": "The tell lands with devastating precision: Valerie slides the $DOCK_KEYCARD across the desk. Flashback reveals the true heist: Thursday night, 2:18 AM, Valerie in a gray utility jacket walking through the loading dock freight chute, swiping the keycard, unscrewing the maintenance hatch, and pocketing the $SOLAR_TEAR in 11 minutes flat. She sold the elaborate 'masterpiece plan' to the crew for $200k as chum to trigger the alarm, set the police timeline to Sunday, and force Kent's firm to pay out the loss.",
+      "key_props_used": [
+        "$DOCK_KEYCARD",
+        "$SOLAR_TEAR",
+        "$SCOTCH_GLASS",
+        "$CASE_DOSSIER"
+      ],
+      "part_cliffhanger": "Valerie finishes her scotch with a dry smile: 'A masterpiece takes four people and twenty years in federal prison. A real score takes eleven minutes and a service key.'"
+    }
+  ]
+}

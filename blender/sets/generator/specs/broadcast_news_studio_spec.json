@@ -1,0 +1,111 @@
+{
+  "set_id": "broadcast_news_studio",
+  "slug": "INT. BROADCAST NEWS STUDIO - NIGHT",
+  "description": "Live emergency television news broadcast studio: curved high-gloss laminate anchor desk with integrated video confidence monitors, multi-camera pedestal tracks with teleprompter hoods, overhead modular truss lighting grid, and high-resolution video wall backdrop showing breaking news emergency alert graphics.",
+  "dimensions_m": [
+    8.5,
+    9.5,
+    4.0
+  ],
+  "walls": {
+    "north": "Massive curved ultra-HD video display wall rendering live breaking news graphics, radar loops, and alert tickers",
+    "south": "Studio control room acoustic glass observation gallery with technical video switchers and director intercom stations",
+    "east": "Curved acoustic wall clad in dark brushed aluminum ribs with vertical LED strip accents and studio floor monitor",
+    "west": "Emergency studio soundproof stage entrance door with illuminated broadcast tally beacon and teleprompter rig"
+  },
+  "zones": [
+    {
+      "id": "anchor_desk_zone",
+      "posture": "seated",
+      "furniture": "curved anchor desk with executive swivel chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "anchor",
+      "description": "Seated at the primary news anchor position directly facing studio cameras and teleprompter."
+    },
+    {
+      "id": "co_anchor_desk_zone",
+      "posture": "seated",
+      "furniture": "anchor desk with swivel chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "co_anchor",
+      "description": "Seated at the secondary anchor position beside the primary host."
+    },
+    {
+      "id": "standing_report_zone",
+      "posture": "standing",
+      "furniture": "presentation video wall floor",
+      "facing": "south",
+      "wall": "north",
+      "role": "reporter",
+      "description": "Standing before the live video wall presenting breaking graphic updates."
+    },
+    {
+      "id": "teleprompter_camera_zone",
+      "posture": "standing",
+      "furniture": "studio pedestal camera track",
+      "facing": "north",
+      "wall": "south",
+      "role": "camera_op",
+      "description": "Operating the heavy studio pedestal camera with teleprompter hood."
+    },
+    {
+      "id": "studio_entrance_zone",
+      "posture": "standing",
+      "furniture": "soundproof stage door threshold",
+      "facing": "east",
+      "wall": "west",
+      "role": "entrance",
+      "description": "Entering through the soundproof studio soundstage door."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$ANCHOR_TABLET",
+      "placement_type": "surface",
+      "zone": "anchor_desk_zone",
+      "surface": "anchor_desk",
+      "character": null,
+      "prompt": "Sleek news anchor tablet computer displaying live breaking news wire copy",
+      "role": "tool"
+    },
+    {
+      "id": "$STUDIO_MICROPHONE",
+      "placement_type": "surface",
+      "zone": "anchor_desk_zone",
+      "surface": "anchor_desk",
+      "character": null,
+      "prompt": "Low-profile boundary desk microphone on weighted cast-iron base",
+      "role": "tool"
+    },
+    {
+      "id": "$EARPIECE_RECEIVER",
+      "placement_type": "surface",
+      "zone": "anchor_desk_zone",
+      "surface": "anchor_desk",
+      "character": null,
+      "prompt": "Coiled acoustic IFB earpiece tube with wireless beltpack receiver",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.3 lux balanced studio fill",
+    "key": "1.0 lux high-CRI 5600K Fresnel key floodlights from overhead truss",
+    "fill": "0.5 lux softbox diffuser fill",
+    "practical": "Motivated practical lighting matching glowing video wall displays and LED desk edge strips"
+  },
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "monologue_solo",
+    "threshold_2p",
+    "interview_table_2p"
+  ],
+  "cinematic_trope": "broadcast_studio",
+  "lighting_preset": "emergency_tv_broadcast_studio",
+  "dressing_kits": [
+    "briefing_room_kit",
+    "architectural_trim",
+    "cable_run_bundle"
+  ]
+}

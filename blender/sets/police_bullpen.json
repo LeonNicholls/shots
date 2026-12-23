@@ -1,0 +1,125 @@
+{
+  "set_id": "police_bullpen",
+  "summary": "Police detective bullpen \u2014 8.0m \u00d7 7.0m \u00d7 3.0m. Open-plan office with two pairs of partner desks, captain's office in the NE corner with half-glass partitions, evidence/case board on the south wall, filing cabinets along the north portion of the west wall, large daylight window on the north wall, fluorescent ceiling panels throughout, and a single entry door on the east wall. The first institutional set in the corpus.",
+  "description": "Police detective bullpen \u2014 8.0m \u00d7 7.0m \u00d7 3.0m. Open-plan office\nwith two pairs of partner desks, captain's office in the NE\ncorner with half-glass partitions, evidence/case board on the\nsouth wall, filing cabinets along the north portion of the west\nwall, large daylight window on the north wall, fluorescent\nceiling panels throughout, and a single entry door on the east\nwall. The first institutional set in the corpus.\n\nLayout (origin at floor center, looking north):\n  - Pair 1 desks: west-center (x=-2.0), two desks pushed long-\n    edge-to-long-edge forming a 1.5\u00d71.5 work island; detectives\n    face each other across it\n  - Pair 2 desks: east-center (x=+2.5), mirrors pair 1 across\n    the central aisle. Both pairs at y_center=-0.5, leaving the\n    south half of the bullpen as a clear entry foyer with room\n    to walk in from the east-wall door\n  - Captain's office: NE corner, 2.5m \u00d7 2.0m, partitioned from\n    bullpen by half-glass walls (solid kick wall below z=1.0,\n    open glass area z=1.0\u20132.40, solid top frame z=2.40\u2013H)\n  - Captain's south partition has the door (west end); west\n    partition has glass only (no door)\n  - Evidence board: 2.5m \u00d7 1.5m on south wall, centered\n  - 4 filing cabinets along west wall, north section\n  - Window: north wall, bullpen-only portion (4m wide)\n  - 5 ceiling fluorescent panels (4 in main bullpen, 1 in\n    captain's office)\n\nAction zones (7):\n  detective_pair1_N_zone \u2014 chair A (north-facing chair of pair 1)\n  detective_pair2_S_zone \u2014 chair D (south-facing chair of pair 2)\n  captain_seat_zone      \u2014 captain's chair behind captain's desk\n  captain_door_zone      \u2014 outside captain's office door, in bullpen\n  evidence_board_zone    \u2014 at the case board, presenting\n  bullpen_aisle_zone     \u2014 between desk pairs, walk-and-talk zone\n  bullpen_entry_zone     \u2014 at the entry door (east wall, south)\n\nThe captain's-office partitions use the same \"half-glass\" pattern\nthat the interrogation viewing room and hospital nurses' station\nwill use \u2014 solid kick wall below knee-height, open glass area\nabove with NB2 painting actual glass at styling time.",
+  "dimensions_m": [
+    8.0,
+    7.0,
+    3.0
+  ],
+  "lighting_style": "cool fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "police",
+    "bullpen",
+    "detective",
+    "open",
+    "plan",
+    "office",
+    "pairs",
+    "partner",
+    "desks",
+    "captain",
+    "corner",
+    "half",
+    "glass",
+    "partitions",
+    "evidence",
+    "case",
+    "board",
+    "filing",
+    "cabinets",
+    "along"
+  ],
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "crowd_protagonist",
+    "walking_corridor_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "detective_pair1_N_zone",
+      "archetype_tags": [
+        "single_seated",
+        "seated_at_desk",
+        "detective_at_work",
+        "phone_call_seated",
+        "looking_at_screen",
+        "paperwork",
+        "two_shot_partner_across_desk"
+      ]
+    },
+    {
+      "name": "detective_pair2_S_zone",
+      "archetype_tags": [
+        "single_seated",
+        "seated_at_desk",
+        "detective_at_work",
+        "phone_call_seated",
+        "two_shot_partner_across_desk"
+      ]
+    },
+    {
+      "name": "captain_seat_zone",
+      "archetype_tags": [
+        "single_seated",
+        "seated_at_desk",
+        "captain_position",
+        "authority_seat",
+        "boss_chair",
+        "delivering_orders"
+      ]
+    },
+    {
+      "name": "captain_door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "summoned_to_captain",
+        "leaving_captain",
+        "watching_through_glass",
+        "eavesdropping_outside_office"
+      ]
+    },
+    {
+      "name": "evidence_board_zone",
+      "archetype_tags": [
+        "single_close",
+        "presenting_case",
+        "explaining_to_team",
+        "examining_evidence",
+        "pinning_photo",
+        "string_theory_moment",
+        "group_at_board"
+      ]
+    },
+    {
+      "name": "bullpen_aisle_zone",
+      "archetype_tags": [
+        "single_traversing",
+        "walk_and_talk",
+        "passing_through",
+        "calling_across_room",
+        "group_meeting_standing",
+        "addressing_the_room"
+      ]
+    },
+    {
+      "name": "bullpen_entry_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_bullpen",
+        "leaving_bullpen",
+        "bringing_in_suspect",
+        "perp_walk"
+      ]
+    }
+  ],
+  "wall_features": {
+    "south": "solid, evidence board mounted on interior face",
+    "north": "window in bullpen-only portion",
+    "west": "solid; filing cabinets against it inside",
+    "east": "entry door at south part"
+  }
+}

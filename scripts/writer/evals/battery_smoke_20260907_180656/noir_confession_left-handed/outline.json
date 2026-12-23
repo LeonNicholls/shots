@@ -1,0 +1,230 @@
+{
+  "title": "The Oblique Nib",
+  "genre_id": "noir_confession",
+  "logline": "A master forger smugly confesses to faking a forty-million-dollar will, but his montage memories betray an inescapable physical tell—the left-handed stroke of a dying patriarch that no right-handed imposter can replicate.",
+  "setting": {
+    "set_id": "police_interrogation_room",
+    "exists_in_catalog": true,
+    "slug": "INT. POLICE INTERROGATION ROOM - NIGHT",
+    "desc": "A claustrophobic 3.0m x 3.5m interrogation cell with peeling grey acoustic panels, a scratched stainless steel table bolted to the linoleum floor, two utilitarian metal chairs, and a massive one-way observation mirror dominating the north wall. Harsh overhead fluorescent light pools cold white luminescence directly over the center of the table, leaving the corners in dim shadow.",
+    "zones": [
+      "suspect_seat_zone",
+      "detective_seat_zone",
+      "standing_over_table_zone",
+      "door_zone",
+      "back_corner_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@JULIAN_VANE",
+      "sex": "male",
+      "age": "40s",
+      "role": "Master Forger / Confessor",
+      "dna": "Sharp-featured man in early 40s with manicured fingernails, silver-streaked slicked hair, intense hawk-like grey eyes, immaculate posture, wearing a bespoke charcoal three-piece suit without a tie, loosened collar.",
+      "voice": "Deep, theatrical, velvet baritone with crisp Mid-Atlantic diction and controlled cadence.",
+      "wardrobe_default": "Tailored charcoal wool three-piece suit, unbuttoned collar, crisp white shirt with French cuffs, no cufflinks.",
+      "engine": "Desperation to maintain the illusion of an artistic mastermind to disguise that he sold out as a paid patsy.",
+      "tics": [
+        "Rhythmically taps right index finger against table surface",
+        "Smooths right lapel with right thumb when challenged"
+      ],
+      "mask_crack": "Sudden stiffening of right wrist and a sharp swallow when forced to look down at his hands.",
+      "gait": "Calculated, upright, minimal body sway; weight distributed strictly on his right hip when seated.",
+      "business_default": "Fingering the edge of the metal interrogation table or twirling the water glass with his right hand.",
+      "softening_target": "An underlying vanity about craftsmanship and pride in being called an 'artist' rather than a con man.",
+      "voice_profile": "Smug, rhythmic, calm cadence with deliberate pauses designed to mimic intellectual superiority.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@SPECIAL_AGENT_MERCER",
+      "sex": "female",
+      "age": "50s",
+      "role": "Interrogator / Financial Crimes Investigator",
+      "dna": "Imposing presence heard only off-screen or through observation glass; voice low, unhurried, razor-sharp with flat Midwestern authority.",
+      "voice": "Low, gravel-tinged alto, deadpan, deliberate pacing with razor-like pauses.",
+      "wardrobe_default": "Bureau-issue navy trench over dark wool suit (unseen on camera).",
+      "engine": "Methodical disassembly of the suspect's crafted narrative through physical evidentiary entrapment.",
+      "tics": [
+        "Long, unhurried pauses before asking one-sentence questions",
+        "Slow click of a ballpoint pen off-frame"
+      ],
+      "mask_crack": "Never cracks; tonal temperature drops by several degrees during the final trap.",
+      "gait": "Stationary off-camera presence, heavy deliberate pacing audible on audio bed.",
+      "business_default": "Turning pages of an evidence docket off-camera.",
+      "softening_target": "Total patience; allows the suspect to monologue until he hangs himself.",
+      "voice_profile": "Dry, methodical, devoid of theatrical inflection, clinical forensic precision.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Observation room recording tape hiss, distant paper shuffling, rhythmic pen click.",
+        "claimed": "Quiet institutional interrogation room hum with low fluorescent ballast buzz."
+      },
+      "render_fidelity": null
+    },
+    {
+      "name": "@LORD_ASHWORTH",
+      "sex": "male",
+      "age": "70s",
+      "role": "Deceased Patriarch / Genuine Testator",
+      "dna": "Frail, gaunt 78-year-old patriarch with trembling hands, deep liver spots, hollowed cheeks, silver hair, dressed in a burgundy silk dressing gown over white pajama shirt, holding pen in left hand with severe arthritic hook.",
+      "voice": "Whispering, rasping breath of an ailing octogenarian.",
+      "wardrobe_default": "Burgundy quilted silk smoking robe, white collarless linen nightshirt.",
+      "engine": "Fierce final act of justice to disinherit his corrupt eldest son before his heart stops.",
+      "tics": [
+        "Heavy breath after each pen stroke",
+        "Left index finger white-knuckled on pen barrel"
+      ],
+      "mask_crack": "Teardrop falling on parchment during final flourish.",
+      "gait": "Hunched, bedbound tremor, left-hand motor coordination intact despite stroke.",
+      "business_default": "Clutching the gold fountain pen in his left hand.",
+      "softening_target": "Protective devotion toward his estranged granddaughter.",
+      "voice_profile": "Faltering, dry, breathless.",
+      "presence": "flashback_only",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@VICTOR_ASHWORTH",
+      "sex": "male",
+      "age": "50s",
+      "role": "Disinherited Elder Son / Corrupt Beneficiary",
+      "dna": "Heavy-set 52-year-old man in a bespoke pinstripe double-breasted suit, oiled receding black hair, flushed florid complexion, predatory gold signet ring on right pinky.",
+      "voice": "Oily, urgent, low conspiratorial rasp.",
+      "wardrobe_default": "Bespoke navy pinstripe suit, silk tie, gold signet ring on right pinky.",
+      "engine": "Greed-driven desperation to void the genuine will by purchasing a fraudulent confession.",
+      "tics": [
+        "Twisting signet ring with right index finger",
+        "Checking platinum wristwatch"
+      ],
+      "mask_crack": "Sweat beading along hairline when sliding the cash envelope.",
+      "gait": "Pacing, predatory, looming over hotel desk.",
+      "business_default": "Sliding an envelope of bearer bonds across a mahogany desk.",
+      "softening_target": "Terrified of debtor prison and public disgrace.",
+      "voice_profile": "Aggressive, hushed, demanding.",
+      "presence": "flashback_only",
+      "audio_bed": null,
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$VINTAGE_WATERMAN_PEN",
+      "prompt": "A vintage 1948 Waterman fountain pen with a gold-plated fluted barrel, black celluloid section, and a custom ground 35-degree left-oblique gold nib resting uncapped on the steel table.",
+      "narrative_role": "The planted physical contradiction. In plain sight on the table since Part 1; designed exclusively for left-handed calligraphy, it will expose the right-handed forger.",
+      "initial_placement": "surface({detective_seat_zone}, east)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$WATER_GLASS",
+      "prompt": "A standard clear heavy-bottomed glass tumbler half-filled with tap water, condensation ring on the cold surface.",
+      "narrative_role": "Physical baseline anchor demonstrating Julian's natural right-handed motor dominance throughout the frame-set interrogation.",
+      "initial_placement": "surface({suspect_seat_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$ASHWORTH_WILL_DOCUMENT",
+      "prompt": "Official legal document on heavy cream cotton rag paper titled 'Last Will and Testament of Donald Ashworth', with handwritten bequest clauses and a dark ink signature at the base.",
+      "narrative_role": "The contested testament redirecting forty million dollars to the charity and granddaughter, which Julian claims he forged.",
+      "initial_placement": "surface({suspect_seat_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$WRITTEN_CONFESSION_STATEMENT",
+      "prompt": "Single-page typed confession statement with blank signature line at the bottom, placed inside a manila police evidentiary folder.",
+      "narrative_role": "The trap document presented by Mercer in Part 4 that Julian must sign with the vintage pen to finalize his deposition.",
+      "initial_placement": "surface({detective_seat_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "Julian Vane confesses to fabricating the Ashworth will, unaware that his memory slips and the custom left-oblique pen on the table will expose his confession as a paid fraud to void a genuine will.",
+  "status_quo_baseline": "Julian Vane sits in an interrogation room confidently delivering a step-by-step voluntary confession of forging the Ashworth fortune's disputed testament.",
+  "anomaly_or_flaw": "Motor chirality contradiction: the will was signed with a 35-degree left-oblique nib grind in a distinctive left-handed hook-grip pressure pattern, whereas Julian is strictly right-handed and physically incapable of replicating that neuromuscular stroke without gouging the paper.",
+  "dramatic_reversal": "Julian's confession is the only forgery: the forty-million-dollar will was 100% genuine, signed by the left-handed patriarch, and Julian was paid $500,000 by the disinherited son to falsely confess so the estate would revert to intestacy.",
+  "crime": "Fraudulent testamentary obstruction, perjury, and conspiracy to invalidate a lawful Last Will and Testament.",
+  "alibi": "Julian claims he spent seventy-two continuous hours isolated in his private studio forging Donald Ashworth's signature across all three testamentary clauses using vintage iron-gall ink and a 1948 Waterman pen.",
+  "flaw": "Motor chirality contradiction: the testament's left-oblique nib stroke and hook-grip slant could only be produced by a left-handed writer, whereas Julian is strictly right-handed.",
+  "columbo_turn": "When instructed to sign his confession statement using the vintage Waterman pen placed on the table, Julian reaches with his natural right hand—the 35-degree left-oblique nib tears through the paper, revealing he is physically incapable of having written the original will.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": [
+    {
+      "name": "&GOLD_WATERMAN_PEN",
+      "dna": "A vintage 1948 Waterman 52 fountain pen with 14k gold-plated barrel, fitted with a customized 35-degree left-oblique nib that shines under directional amber light."
+    },
+    {
+      "name": "&IRON_GALL_INK_BLOOM",
+      "dna": "Deep purplish-black iron gall ink bleeding into heavy cotton rag paper fibers, revealing unidirectional right-to-left pressure spurs and feathering."
+    },
+    {
+      "name": "&SEALED_WILL_PARCHMENT",
+      "dna": "Heavy 100% cotton cream bond paper with an embossed Ashworth family crest in crimson wax at the top margin, bearing three handwritten testamentary clauses."
+    }
+  ],
+  "causal_ledger": {
+    "incident_time": "October 14, 2025, 11:30 PM (Execution of Genuine Will at Ashworth Manor)",
+    "discovery_time": "November 03, 2025, 09:15 PM (Voluntary Confession & Deposition at Police Headquarters)",
+    "claimed_timeline": "October 18-20, 2025: Julian claims he meticulously forged Donald Ashworth's signature on stolen manor parchment at his drafting table using a vintage Waterman fountain pen. November 03, 2025: Julian surrenders voluntarily to Special Agent Mercer, confessing to the forgery in detail to claim artistic credit and negotiate immunity from civil racketeering charges.",
+    "actual_timeline": "October 14, 2025, 11:30 PM: Donald Ashworth, dying of congestive heart failure and suffering from right-side hemiparesis, uses his intact left hand to sign his true Last Will with his personal left-oblique Waterman pen, witnessed by appraiser Julian Vane. October 28, 2025: Disinherited elder son Victor Ashworth meets Julian in a hotel suite, paying $500,000 cash for Julian to falsely confess to forging the will to force the estate into intestacy. November 03, 2025: Julian attends the voluntary interrogation to execute the fraudulent confession.",
+    "physical_rate_or_duration": "Neuromuscular handwriting kinematics: Right-handed pull strokes apply flexural tine pressure at 45° to 60° relative to the paper baseline, whereas left-handed hook grips push the nib forward at 120° to 135°. The Waterman 52 is fitted with a specialized 35° left-oblique nib grind, which only deposits smooth ink without catching when pushed from the left quadrant; right-handed cursive motion results in immediate metal tine snagging and paper fiber tearing at 0.1mm depth within the first 3 millimeters of stroke.",
+    "causal_exclusivity": "The original will exhibits 100% left-oblique slit contact with zero right-side railroad feathering across all 42 characters of the signature. Julian is an exclusive right-handed writer with no left-hand neuromuscular motor conditioning. The physical geometry of the vintage 35-degree left-oblique nib grind physically precludes any right-handed writer from generating the uniform 0.4mm ink stroke present on the document without catching and gouging the cotton rag paper. Forensic banking ledgers confirm the $500,000 in Julian's deposit box was wired directly from Victor Ashworth's offshore shell company."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Masterpiece",
+      "dramatic_goal": "Establish the interrogation frame set, Julian's smug posture, and his polished account of crafting the false will. Montage (veracity: embellished) depicts the intricate forging process under lamplight. Motifs &GOLD_WATERMAN_PEN and &IRON_GALL_INK_BLOOM are planted in memory, while $VINTAGE_WATERMAN_PEN sits in plain sight on the interrogation table. Julian delivers his tale with effortless arrogance.",
+      "key_props_used": [
+        "$VINTAGE_WATERMAN_PEN",
+        "$ASHWORTH_WILL_DOCUMENT",
+        "$WATER_GLASS"
+      ],
+      "part_cliffhanger": "Julian leans back with a smug smile after declaring himself the greatest artist in the room, but his glass of water rests strictly in his right hand while the memory showed a left-handed maestro."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Drift",
+      "dramatic_goal": "Narration and montage diverge. While Julian describes meticulous line tracing, the montage (veracity: embellished) shows the pen held in an unnatural left-hand hook grip that contradicts his right-hand table gestures. Agent Mercer's off-screen voice asks a single, quiet question about the nib angle. Julian smooths it over, but his fingers freeze on the water glass.",
+      "key_props_used": [
+        "$VINTAGE_WATERMAN_PEN",
+        "$WATER_GLASS",
+        "$ASHWORTH_WILL_DOCUMENT"
+      ],
+      "part_cliffhanger": "Mercer quietly points out that the ink pressure on the fourth clause came from an angle no right-handed man could sustain without smudging, prompting Julian's first stutter."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Broken Memory",
+      "dramatic_goal": "The turning point: a RECALL directive shatters Julian's false narrative. The camera replays the Part 1 drafting montage, but the lie is stripped away (veracity: true): Julian was never at the drafting table; he was standing in the doorway of Ashworth's bedroom watching the dying, left-handed patriarch sign the will himself. Mercer asks who paid for the confession.",
+      "key_props_used": [
+        "$ASHWORTH_WILL_DOCUMENT",
+        "$VINTAGE_WATERMAN_PEN"
+      ],
+      "part_cliffhanger": "Mercer reveals the bank wire from Victor Ashworth and slides the formal typed confession forward: 'Sign it, Julian. With the pen you claim you used.'"
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Oblique Nib",
+      "dramatic_goal": "The decisive checkmate in the interrogation room: Mercer pushes $VINTAGE_WATERMAN_PEN and $WRITTEN_CONFESSION_STATEMENT to Julian. Julian reaches out with his dominant right hand, touches the left-oblique nib to the paper, and the tines violently catch and tear the sheet. Julian's mask cracks completely. Final RECALL (veracity: true) shows Victor handing Julian the cash payoff in a smoke-filled room. Julian drops the pen in silence.",
+      "key_props_used": [
+        "$VINTAGE_WATERMAN_PEN",
+        "$WRITTEN_CONFESSION_STATEMENT",
+        "$WATER_GLASS"
+      ],
+      "part_cliffhanger": "The torn paper and dry scrape of the pen echo in the silence as Julian whispers his true fee, realizing his confession has proven the will genuine."
+    }
+  ]
+}

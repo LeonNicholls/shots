@@ -1,0 +1,127 @@
+{
+  "set_id": "judges_chambers",
+  "slug": "INT. JUDGES CHAMBERS - DAY",
+  "description": "Judge's chambers \u2014 5.5m \u00d7 6.5m \u00d7 3.0m. The PRIVATE office\nbehind the public courtroom, the natural cinematic complement\nto courtroom_main. Where:\n  - The judge prepares opinions, drafts rulings, reads files\n  - Attorneys are summoned for off-the-record conversations\n    (\"counselors, in my chambers\")\n  - Plea deals are negotiated in confidence\n  - The judge takes off the robe and is just a person\n  - Sentencing is discussed before formal pronouncement\n  - Witnesses meet the judge for protective conversations\n  - The judge's authority shifts from institutional (the\n    elevated bench in a courtroom of strangers) to personal\n    (across a desk, looking someone in the eye)\n\nThe cinematic contract: same authority figure as courtroom,\nvastly different power dynamic. The chambers is where the\nJUDGE BECOMES A HUMAN \u2014 and that transition is the dramatic\npurpose of the set.\n\nLayout (origin at floor center, long axis north-south, judge's\ndesk at NORTH end facing south):\n  - Executive desk centered N-S, 1.80\u00d70.80\u00d70.75m, with slight\n    top overhang\n  - Judge's high-back executive chair behind desk (same chair\n    construction as courtroom but at FLOOR LEVEL \u2014 no platform;\n    this is a private office, not a public stage)\n  - 2 visitor chairs south of desk facing north (toward\n    judge), the \"summoned attorneys\" position\n  - 2 large bookshelves on NORTH wall flanking the judge's\n    chair \u2014 the iconic \"wall of legal volumes behind the\n    imposing figure\"\n  - Window on EAST wall (centered, 1.50m wide, sill 0.85m)\n    with daylight backdrop \u2014 the dignified afternoon light\n  - Door on SOUTH wall offset west at x=-1.50 (entry from\n    corridor or directly from courtroom)\n  - JUDGE'S ROBE hanging on west wall \u2014 the iconic chambers\n    prop, the literal symbol of authority that COMES OFF in\n    private; renders as a black panel that NB2 paints as\n    the robe\n  - Desk lamp on desk top for the warmer atmospheric light\n    that distinguishes chambers from courtroom\n\nMaterials \u2014 chambers vocabulary distinct from courtroom:\n  - Floor: CARPET_DARK (real chambers have CARPET, often\n    dark green or red \u2014 softens the space, distinguishes\n    from the courtroom's wood floor)\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Desk + bookshelves + chair frames: WOOD_DARK\n  - Bookshelf books: WOOD_MEDIUM (NB2 paints book spines,\n    gold lettering, varied sizes)\n  - Visitor chairs: WOOD_DARK frame + FABRIC_NEUTRAL seat\n    (matches courtroom counsel chairs \u2014 visual continuity\n    between the two sets)\n  - Robe: PLASTIC_BLACK (immediate visual reading: \"this is\n    the robe\"; NB2 paints fabric texture, judicial cut)\n  - Lighting: 2 ceiling fluorescents (energy 250 \u2014 softer\n    than courtroom's 400) + table lamp on desk +\n    east-window daylight shaft\n\nAction zones (7) \u2014 chambers cinematic vocabulary:\n  judge_at_desk_zone         \u2014 judge in chair behind desk,\n                               reading file, signing order,\n                               delivering verdict-in-private\n  visitor_chair_W_zone       \u2014 west visitor chair (summoned\n                               attorney, plaintiff in plea\n                               talks, witness in protective\n                               conversation)\n  visitor_chair_E_zone       \u2014 east visitor chair (opposing\n                               counsel, second attorney,\n                               second party)\n  door_zone                  \u2014 at south door, \"Come in\" /\n                               \"You wanted to see me\"\n  window_zone                \u2014 at east window, judge\n                               contemplating, looking out at\n                               the city, the moment of\n                               moral consideration\n  bookshelf_zone             \u2014 at north bookshelf, consulting\n                               precedent, \"let me check Smith\n                               v. Jones\", the research beat\n  standing_at_desk_zone      \u2014 attorney standing in front of\n                               desk, the confrontational\n                               position, \"Your Honor, with\n                               all due respect...\"\n\nIconic shots this set is built for:\n  - The summons: medium of attorney entering through door,\n    judge at desk in deep background, the long approach\n  - Across the desk: shot/reverse-shot between judge and\n    attorney(s), the desk dominating mid-frame\n  - Behind the bookshelf: low angle from behind judge's\n    chair looking south, books visible on either side of\n    judge's silhouette, attorneys small in foreground \u2014\n    the imposing-figure-of-authority composition\n  - Window contemplation: profile shot, judge by window\n    with afternoon light raking across face, decision\n    weighing\n  - Robe reveal: tight on the hanging robe on west wall,\n    rack focus to judge in chair beyond \u2014 the iconic\n    \"judge as person, robe as institution\" shot\n  - The standing-at-desk plea: medium of attorney standing\n    firm before desk, judge listening, high stakes\n    compressed into the still composition",
+  "dimensions_m": [
+    5.5,
+    6.5,
+    3.0
+  ],
+  "walls": {
+    "north": "Solid; bookshelves stand against it with window or credenza backdrop",
+    "south": "With door with entrance door",
+    "east": "With window with side wall storage",
+    "west": "Solid; robe hangs against it with side wall storage"
+  },
+  "zones": [
+    {
+      "id": "captain_at_desk_zone",
+      "posture": "seated",
+      "furniture": "desk",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Seated behind the desk in the authority command position facing visitors and the entrance door."
+    },
+    {
+      "id": "captain_standing_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Standing behind the desk leaning over or rising, facing the visitor across the desk."
+    },
+    {
+      "id": "visitor_chair_w_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the west visitor chair in front of the desk, facing the host."
+    },
+    {
+      "id": "visitor_chair_e_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the east visitor chair in front of the desk, facing the host."
+    },
+    {
+      "id": "before_desk_standing_zone",
+      "posture": "standing",
+      "furniture": "desk",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Standing defiantly in front of the desk, eye-level with the seated host."
+    },
+    {
+      "id": "door_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the entrance door, entering or dramatically exiting the room."
+    },
+    {
+      "id": "at_window_zone",
+      "posture": "standing",
+      "furniture": "window sill area",
+      "facing": "south",
+      "wall": "north",
+      "role": "observer",
+      "description": "At the window behind the desk, looking out over the city or turning toward the room."
+    },
+    {
+      "id": "judge_at_desk_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$CASE_DOSSIER",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$DESK_LAMP",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "office_executive_desk",
+    "interview_table_2p",
+    "office_desk_2p",
+    "monologue_solo"
+  ],
+  "cinematic_trope": "executive_office",
+  "lighting_preset": "judges_chambers",
+  "dressing_kits": [
+    "judges_chambers_kit",
+    "architectural_trim"
+  ]
+}

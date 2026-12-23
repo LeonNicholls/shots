@@ -1,0 +1,113 @@
+{
+  "set_id": "elevator",
+  "slug": "INT. ELEVATOR - DAY",
+  "description": "Elevator \u2014 2.0m \u00d7 1.7m \u00d7 2.4m. Modern passenger elevator\ncabin interior: chrome panels, sliding double-leaf doors,\nside-mounted control panel, handrails on three walls,\nmirrored back wall, ceiling fluorescent panel, floor\nindicator above door.\n\nThe smallest interior standing set so far. Claustrophobic by\ndesign \u2014 the cinematic power of an elevator is the FORCED\nproximity, the \"no escape\" geometry, the way time suspends\nbetween floors.\n\nCinematic vocabulary:\n  - The awkward elevator ride (strangers in a small box)\n  - The villain reveal in the elevator (close quarters,\n    no escape \u2014 the moment the protagonist realizes they're\n    trapped with the antagonist)\n  - The kiss in the elevator (forced intimacy)\n  - The fight in the elevator (claustrophobic combat \u2014\n    characters can't separate, no room to swing)\n  - The descent \u2014 characters processing news, looking down\n  - The elevator stops \u2014 power outage, between floors,\n    the trapped beat, claustrophobia building\n  - \"Going down\" \u2014 the doom signifier, falling into hell\n  - The mirror reflection beat \u2014 actor faces back wall,\n    sees themselves, has the moment of self-confrontation\n  - The control panel beat \u2014 pressing button, selecting\n    destination floor, the choice moment\n  - Arrival reveal \u2014 doors open onto something dramatic\n    (the body in the lobby, the gun-pointed-at-you reveal,\n    the empty floor that should have been bustling)\n  - The crowded lunch-hour ride \u2014 many passengers,\n    whispered conversations, awkward closeness\n  - The going-up character climbs to power; going-down\n    climbs to despair\n\nDistinguished from existing sets:\n  - Smallest interior set: 1.7m depth induces inherent\n    claustrophobia (vs hospital patient room 4m, hotel\n    4m+ depths)\n  - Sliding double-leaf doors (vs hinged doors elsewhere) \u2014\n    cinematically distinct: the WAITING for doors to open,\n    the SLOW REVEAL, the irreversible descent timer\n  - Mirrored back wall: enables \"reflection beat\" cinematics\n    unique to this set (see also: bathroom_mirror, but\n    elevator mirror is more public/exposed)\n  - Single environment, no pass-through \u2014 characters cannot\n    retreat to another room; they must exit via the door\n\nLayout (origin at floor center, door on SOUTH wall):\n  - Cabin interior: 2.0m wide \u00d7 1.7m deep \u00d7 2.4m tall\n  - Walls: thinner than building walls (0.05m) since cabin\n    walls are panel skins, not structural\n  - Floor: CARPET_DARK (dark commercial carpet, anchors\n    the eye and gives the cabin visual weight)\n  - Back wall (north): METAL_BRUSHED_STEEL (the \"mirror\" \u2014\n    NB2 paints reflection effect from prompt; our material\n    gives the polished metallic visual cue, and reads\n    clearly as a bright highlight against the dark\n    wood-paneled side walls)\n  - Side walls (east, west): WOOD_DARK (warm dark\n    paneling \u2014 iconic upscale-elevator vocabulary)\n  - Front wall (south, around door): WOOD_DARK\n    (matches sides)\n  - Door: 1.00m wide \u00d7 2.10m tall opening, with two\n    sliding chrome panels (METAL_BRUSHED_STEEL) meeting\n    at center in CLOSED position (cinematically: the\n    closed-doors elevator interior, doors can be\n    prompted to \"open\" via NB2 animation)\n  - Control panel: south wall east of door (x=+0.75),\n    STEEL_GREY_DARK backplate with 4 EMISSIVE_FLUORESCENT\n    button dots stacked vertically (z=0.95 to 1.25)\n  - Floor indicator: above door (z=2.20), EMISSIVE_SCREEN\n    glowing strip (NB2 paints floor number)\n  - Handrails: chrome bars at z=0.90m on N (back), W, E\n    walls \u2014 METAL_BRUSHED_STEEL\n  - Ceiling: WALL_PAINT_OFF_WHITE with large recessed\n    fluorescent panel covering most of ceiling\n\nMaterials \u2014 upscale office/hotel elevator vocabulary\n(chosen for value contrast \u2014 dark floor and warm wood\npaneling anchor the eye, with chrome accents flashing\nas highlights against the wood):\n  - Floor: CARPET_DARK (dark commercial carpet \u2014 the\n    anchor that gives the cabin visual weight)\n  - Ceiling: WALL_PAINT_OFF_WHITE (light, pushes down)\n  - Back wall (interior face): METAL_BRUSHED_STEEL\n    (mirror)\n  - Side walls (interior face): WOOD_DARK (warm dark\n    paneling \u2014 iconic upscale elevator, distinguishes\n    this set from the sterile-white hospital corridors)\n  - Front wall around door: WOOD_DARK (matches sides)\n  - Door panels: METAL_BRUSHED_STEEL (chrome \u2014 flashes\n    as accent against wood)\n  - Door seam (the visible center line): natural geometry\n  - Control panel backplate: STEEL_GREY_DARK\n  - Control panel buttons: EMISSIVE_FLUORESCENT (lit)\n  - Floor indicator: EMISSIVE_SCREEN (digital display)\n  - Handrails: METAL_BRUSHED_STEEL (chrome \u2014 accent\n    against wood walls)\n  - Ceiling fluorescent: handled by helper\n\nAction zones (6):\n  center_facing_door_zone \u2014 actor in middle of cabin facing\n                            south, the standard \"awaiting\n                            arrival\" pose\n  back_wall_zone          \u2014 actor against back wall facing\n                            south, the mirror-reflection beat\n  west_wall_zone          \u2014 actor leaning against west wall\n                            facing east (avoiding-gaze pose)\n  east_wall_zone          \u2014 actor leaning against east wall\n                            facing west (the looking-at-other-\n                            passenger pose)\n  doorway_zone            \u2014 actor at door threshold facing\n                            north, just-entered cabin or\n                            about-to-exit beat\n  at_panel_zone           \u2014 actor at control panel pressing\n                            button, the floor-selection beat\n\nIconic shots:\n  - Two-shot at corners: camera on diagonal, actor west and\n    actor east, awkward eye contact across cabin\n  - Mirror reflection: camera at south end facing north,\n    actor at center, back-wall mirror visible behind them\n  - Pressing the button: tight on actor at panel,\n    emissive button lights up\n  - The doors closing: camera at center facing south,\n    watching doors slide shut (NB2 animates close)\n  - The doors opening: camera inside facing south, doors\n    part to reveal exterior beat\n  - Tight overhead: camera high looking down, claustrophobic\n    cabin floor visible\n  - Panel POV: camera at panel level looking up at actor's\n    finger pressing button",
+  "dimensions_m": [
+    3.0,
+    3.5,
+    2.5
+  ],
+  "walls": {
+    "north": "Back, mirrored with observation viewport",
+    "south": "With door opening with pressure hatch",
+    "east": "Polished stainless steel elevator cabin paneling with life support panels",
+    "west": "Polished stainless steel elevator cabin paneling with instrument panels"
+  },
+  "zones": [
+    {
+      "id": "pilot_station_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "pilot",
+      "description": "Seated in pilot chair facing primary viewport and instrumentation."
+    },
+    {
+      "id": "co_pilot_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "co_pilot",
+      "description": "Seated beside pilot monitoring life support."
+    },
+    {
+      "id": "hatch_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "entrance",
+      "description": "At the rear pressure hatch."
+    },
+    {
+      "id": "center_facing_door_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "back_wall_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "west_wall_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "east_wall_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "doorway_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "elevator_confined_tension",
+    "monologue_solo",
+    "interior_standing_2p"
+  ],
+  "cinematic_trope": "confined_capsule",
+  "lighting_preset": "elevator",
+  "dressing_kits": [
+    "elevator_kit",
+    "architectural_trim"
+  ]
+}

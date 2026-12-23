@@ -1,0 +1,105 @@
+{
+  "set_id": "house_hallway_foyer",
+  "slug": "INT. RESIDENCE HALLWAY FOYER - DAY",
+  "description": "Residential hallway + foyer \u2014 3.0m \u00d7 4.5m \u00d7 2.7m, long axis\nnorth-south. Combines the entry foyer (south) with a corridor\nleading deeper into the house (north), plus a stair flight\nascending to an implied second floor.\n\nThe set is the canonical TRANSITIONAL space \u2014 it exists for\narrivals, departures, threshold confrontations, ascents and\ndescents, and the iconic \"sitting on the stairs\" intimate beat.\nTwo interior closed doors imply \"rest of the house\" without\nneeding those rooms modeled here.\n\nLayout (origin at floor center, looking north along +Y):\n  - South wall: front entry door (slightly east of center) plus\n    narrow vertical sidelight to its east\n  - West wall: 10-step stair flight ascending from y=-1.5 to\n    y=+1.0, rising z=0 to z=2.0; CEILING IS CUT OUT above the\n    stair zone to suggest the stairwell continuing to the\n    second floor\n  - East wall: console table + wall mirror in the foyer area;\n    secondary closed door at y=+0.5 (mid-hallway)\n  - North wall: secondary closed door at end of hallway\n  - Lighting: foyer pendant + 2 hallway recessed cans + 1 wall\n    sconce + daylight shaft from sidelight\n\nAction zones:\n  front_door_zone    \u2014 at the threshold, just inside the front door\n  stairs_bottom_zone \u2014 at the foot of the stairs\n  stairs_seated_zone \u2014 sitting mid-flight (on step 4, z=0.80)\n  hallway_mid_zone   \u2014 middle of the hallway\n  console_zone       \u2014 at the console table\n\nThe front door uses the same _interior_door_closed helper as\nother doors; \"exterior door\" character emerges from prompt\ncontext (heavier panel, weather stripping, door window).",
+  "dimensions_m": [
+    3.0,
+    6.0,
+    2.8
+  ],
+  "walls": {
+    "north": "Secondary closed door at end of hallway with interior room threshold",
+    "south": "Front entry door (slightly east of center) plus with exterior entrance door",
+    "east": "Console table + wall mirror in the foyer area with solid wall with fixtures",
+    "west": "Full, no openings \u2014 stair backs against it with solid wall with doors"
+  },
+  "zones": [
+    {
+      "id": "foyer_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the front entrance door looking down hallway."
+    },
+    {
+      "id": "hallway_mid_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "resident",
+      "description": "Mid-hallway encounter facing toward the entrance."
+    },
+    {
+      "id": "inner_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "south",
+      "wall": "north",
+      "role": "exit",
+      "description": "At the interior door leading deeper into the building."
+    },
+    {
+      "id": "front_door_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "stairs_bottom_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "stairs_seated_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "console_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching pendant warm practical"
+  },
+  "compatible_archetypes": [
+    "threshold_2p",
+    "walking_corridor_2p",
+    "alley_or_back_door_2p"
+  ],
+  "cinematic_trope": "corridor_hallway",
+  "lighting_preset": "house_hallway_foyer",
+  "dressing_kits": [
+    "house_hallway_foyer_kit",
+    "architectural_trim"
+  ]
+}

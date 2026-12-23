@@ -1,0 +1,87 @@
+{
+  "set_id": "parking_garage",
+  "summary": "Parking garage \u2014 12.0m \u00d7 17.0m \u00d7 2.7m. Underground concrete parking structure with realistic two-sided 90\u00b0 parking layout: 8 parking spaces (2.5m \u00d7 5.0m each, 4 per side), 6.5m two-way driving aisle, 4 concrete pillars at row/aisle boundaries, exposed pipes, fluorescent strip lighting plus single warm pendant over central aisle (the \"lone light over the deal\" beat).",
+  "description": "Parking garage \u2014 12.0m \u00d7 17.0m \u00d7 2.7m. Underground concrete\nparking structure with realistic two-sided 90\u00b0 parking layout:\n8 parking spaces (2.5m \u00d7 5.0m each, 4 per side), 6.5m two-way\ndriving aisle, 4 concrete pillars at row/aisle boundaries,\nexposed pipes, fluorescent strip lighting plus single warm\npendant over central aisle (the \"lone light over the deal\" beat).\n\nThe first set with INTERIOR PILLARS as a primary cinematic\nfeature. The pillars create natural framing zones, hiding\nspots for \"emerging from behind the pillar\" reveals, and\nlong sightlines down the aisle for \"approaching figure\"\nbeats. Distinguished from elevator (claustrophobic, single\nenclosed cabin) and warehouse (open industrial space, no\npillars) by this columnar geometry.\n\nCinematic vocabulary:\n  - The clandestine meeting (the briefcase exchange,\n    \"follow the money\", Deep Throat in All the President's\n    Men)\n  - The car ambush \u2014 gun pull through window, the trunk\n    pop, the trunk reveal of body/evidence/contraband\n  - The pursuit on foot through pillars (Bourne, Heat)\n  - The lone figure in vast empty aisle at night\n  - The tire-screech getaway (heard offscreen, lighting\n    flashes from headlights)\n  - The meeting with informant between cars\n  - The headlights in fog (NB2 paints atmosphere)\n  - The echoing footsteps approaching from distance\n  - The CCTV blind spot \u2014 \"no cameras here\"\n  - The down-ramp shot, headlights sweeping\n  - \"I'll meet you in the parking garage\"\n  - The valet handoff\n  - The iconic noir parking-garage pact\n\nDistinguished from existing sets:\n  - First set with INTERIOR PILLARS (6 of them) as\n    cinematic framing devices \u2014 vs warehouse (open),\n    any office (no pillars), any house (residential)\n  - Lowest \"large room\" ceiling (2.7m vs courtroom 3.6,\n    diner 3.0) \u2014 gives industrial-claustrophobic feel\n  - Concrete-on-concrete material palette (vs warm\n    diner / hospital sterile / office institutional)\n  - Long sightlines (12m east-west axis) support\n    \"approach from distance\" cinematics not possible\n    in smaller sets\n\nLayout (origin at floor center, door on SOUTH wall east):\n  - Floor: CONCRETE_FLOOR (light gray concrete slab) with\n    WHITE PAINTED PARKING LINES delineating 8 spaces\n  - Walls: STEEL_GREY_DARK (mid-dark industrial gray)\n  - Ceiling: STEEL_GREY_DARK (low at 2.7m, oppressive)\n  - PARKING SPACES (realistic dimensions):\n    * 4 spaces per row \u00d7 2 rows = 8 spaces total\n    * Each space: 2.5m wide \u00d7 5.0m deep\n    * North row: y range +3.5 to +8.5 (cars nose-in toward\n      north wall)\n    * South row: y range -8.5 to -3.5 (cars nose-in toward\n      south wall)\n    * Space x boundaries: -5.0, -2.5, 0.0, +2.5, +5.0\n    * White lines: 5 vertical column-boundary lines per row\n      (each 0.10m wide \u00d7 5.0m long) + 1 horizontal aisle-edge\n      line per row (0.10m wide \u00d7 10.0m long along x)\n  - DRIVING AISLE: y range -3.5 to +3.5 = 7.0m at row\n    boundaries, 6.5m clear between pillar boundaries \u2014\n    wide enough for two cars to pass in opposite directions\n  - 4 concrete pillars at corners of aisle/row boundaries:\n    x positions: -2.5, +2.5 (column boundaries between\n    space 1-2 and space 3-4 of each row \u2014 5m column spacing)\n    y positions: -3.5, +3.5 (at the aisle/parking-row edge)\n    Each pillar 0.50 \u00d7 0.50 \u00d7 2.70m (full height to ceiling)\n  - Pedestrian door on south wall, offset east at x=+4\n    (the stairwell-exit door \u2014 actor enters into south\n    parking row at space 4 location, walks N through\n    the parking row to reach the aisle)\n  - EXIT sign above door (EMISSIVE_SCREEN, NB2 paints text)\n  - 2 exposed ceiling pipes running along x:\n    * pipe_warm at y=+1.0, z=2.55, RUSTED_METAL_WARM\n      (orangey rust \u2014 the warm color anchor)\n    * pipe_cool at y=-1.0, z=2.50, METAL_BRUSHED_STEEL\n      (cool metal contrast)\n  - 6 ceiling fluorescents in 3\u00d72 grid over the parking\n    rows (at y=\u00b16.0, x=-3, 0, +3 \u2014 well clear of pillars\n    and aisle), energy 200\n  - 1 warm pendant centered over aisle at (0, 0):\n    the \"single light over the deal\" iconic beat \u2014\n    EMISSIVE_WARM_PRACTICAL shade dropping to z=2.30,\n    provides intimate warm pool of light contrasting\n    the cold fluorescents\n\nMaterials \u2014 industrial concrete vocabulary:\n  - Floor: CONCRETE_FLOOR\n  - Parking lines: PAPER_WHITE (white painted lines)\n  - Walls: STEEL_GREY_DARK\n  - Ceiling: STEEL_GREY_DARK\n  - Pillars: CONCRETE_FLOOR (matches floor \u2014 feels\n    like the slab extends upward)\n  - Pipe (warm): RUSTED_METAL_WARM\n  - Pipe (cool): METAL_BRUSHED_STEEL\n  - Door: STEEL_GREY_DARK (steel security door)\n  - Door trim: WALL_PAINT_OFF_WHITE (lighter trim\n    for visual contrast against dark walls)\n  - Door handle: METAL_BRUSHED_STEEL\n  - EXIT sign: EMISSIVE_SCREEN\n  - Pendant base: STEEL_GREY_DARK\n  - Pendant shade: EMISSIVE_WARM_PRACTICAL\n\nAction zones (6):\n  center_aisle_zone           \u2014 middle of aisle, the long-walk\n                                cinematic, lone-figure beat\n  near_NW_pillar_zone         \u2014 west of NW pillar (in NW parking\n                                row), facing east toward aisle\n                                (emerging beat)\n  near_NE_pillar_zone         \u2014 east of NE pillar (in NE parking\n                                row), facing west\n  near_SW_pillar_zone         \u2014 west of SW pillar\n  near_SE_pillar_zone         \u2014 east of SE pillar\n  door_zone                   \u2014 at stairwell exit (in SE parking\n                                space), the arrival beat\n                                (\"I came alone\")\n\nIconic shots:\n  - Long aisle wide: camera at one end (e.g., -5.5, 0, 1.5),\n    look toward opposite end. Pillars frame the aisle in\n    receding perspective. Single pendant glow at center.\n  - The approach: camera at center aisle, lone figure\n    at far end walking toward camera, pillars passing\n    in foreground\n  - Behind the pillar reveal: camera at one side of\n    middle pillar, actor steps out from behind pillar\n    into frame (the \"you weren't supposed to be here\" beat)\n  - Two-shot at center: camera looking down aisle from\n    side, two actors meet at center under the pendant\n  - Headlights sweep (NB2 animates): camera low, headlight\n    beams sweep across pillars, actor silhouetted\n  - Ramp arrival: camera at stairwell door, actor enters\n    and surveys garage before walking forward",
+  "dimensions_m": [
+    12.0,
+    17.0,
+    2.7
+  ],
+  "lighting_style": "warm fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "parking",
+    "garage",
+    "underground",
+    "concrete",
+    "structure",
+    "realistic",
+    "sided",
+    "spaces",
+    "side",
+    "way",
+    "driving",
+    "aisle",
+    "pillars",
+    "row",
+    "boundaries",
+    "exposed",
+    "pipes",
+    "fluorescent",
+    "strip",
+    "lighting"
+  ],
+  "compatible_archetypes": [
+    "exterior_parking_lot_2p",
+    "walking_corridor_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "center_aisle_zone",
+      "archetype_tags": [
+        "single_close",
+        "in_garage_aisle",
+        "the_long_walk_through_garage",
+        "approaching_through_pillars",
+        "the_lone_figure_in_aisle",
+        "the_clandestine_meeting_position",
+        "echoing_footsteps",
+        "under_the_lone_pendant_light",
+        "the_briefcase_exchange_position"
+      ]
+    },
+    {
+      "name": "single_close",
+      "archetype_tags": [
+        "single_close",
+        "next_to_pillar",
+        "f\"behind_{corner_lbl}_pillar",
+        "f\"{position_lbl}",
+        "obscured_by_pillar",
+        "the_emerging_from_behind_pillar_beat",
+        "the_hiding_position",
+        "the_pillar_pursuit_cover",
+        "weapons_drawn_at_pillar"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_garage",
+        "leaving_garage",
+        "the_stairwell_exit_door",
+        "the_arrival_at_meeting",
+        "I_came_alone_position",
+        "scanning_garage_before_advancing"
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "y range -8.5 to -3.5 (cars nose-in toward",
+    "south": "with door at east end",
+    "east": "solid, unfinished poured concrete wall",
+    "west": "solid, unfinished poured concrete wall"
+  }
+}

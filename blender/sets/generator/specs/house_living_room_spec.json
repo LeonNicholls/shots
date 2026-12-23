@@ -1,0 +1,115 @@
+{
+  "set_id": "house_living_room",
+  "slug": "INT. RESIDENCE LIVING ROOM - DAY",
+  "description": "Suburban middle-class living room \u2014 5.5m \u00d7 5.0m \u00d7 2.7m.\n\nLayout (origin at floor center):\n  - Sofa centered on the SOUTH wall, facing north (+Y).\n  - Coffee table directly in front of the sofa.\n  - Armchairs flanking east and west, angled inward toward center.\n  - TV stand against the NORTH wall, TV mounted above; screen faces\n    south toward the seating.\n  - Two windows on the EAST wall (afternoon sun source).\n  - Doorway entry on the WEST wall, near the south corner so an\n    entrant naturally faces the seating area.\n\nAction zones:\n  sofa_main          \u2014 primary 1-2 person seated zone on the sofa\n  armchair_E         \u2014 east armchair (angled toward center)\n  armchair_W         \u2014 west armchair\n  standing_center    \u2014 between coffee table and TV (pacing zone)\n  doorway_zone       \u2014 at the west doorway (entry/exit beats)\n  window_zone        \u2014 at the east windows (looking out)\n\nProp attachment snaps (small dressing items at runtime):\n  coffee_table_top   \u2014 surface for mugs, books, phone, paperwork\n  side_table_E_top   \u2014 east side-table surface\n  side_table_W_top   \u2014 west side-table surface\n  sofa_seat_L/C/R    \u2014 for throw pillows, blankets, props\n  armchair_E_seat / armchair_W_seat \u2014 for items on chairs\n  tv_screen_anchor   \u2014 for swapping screen content",
+  "dimensions_m": [
+    5.5,
+    6.0,
+    2.8
+  ],
+  "walls": {
+    "north": "Full, no openings with fireplace or window",
+    "south": "Full, no openings with entrance door",
+    "east": "With two windows with bookshelves",
+    "west": "With one doorway with credenza"
+  },
+  "zones": [
+    {
+      "id": "sofa_center_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "occupant",
+      "description": "Seated in the center of the sofa facing into the room."
+    },
+    {
+      "id": "armchair_w_zone",
+      "posture": "seated",
+      "furniture": "sofa chair",
+      "facing": "east",
+      "wall": "west",
+      "role": "visitor",
+      "description": "Seated in armchair facing toward the sofa."
+    },
+    {
+      "id": "coffee_table_zone",
+      "posture": "standing",
+      "furniture": "sofa",
+      "facing": "south",
+      "wall": "north",
+      "role": "center",
+      "description": "Standing over coffee table picking up items."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering through living room doorway."
+    },
+    {
+      "id": "sofa_main",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "armchair_E",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "armchair_W",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "standing_center",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm practical"
+  },
+  "compatible_archetypes": [
+    "living_room_2p_seated_facing",
+    "living_room_couch_2p_adjacent",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "living_room",
+  "lighting_preset": "house_living_room",
+  "dressing_kits": [
+    "house_living_room_kit",
+    "architectural_trim"
+  ]
+}

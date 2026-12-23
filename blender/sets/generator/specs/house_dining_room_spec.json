@@ -1,0 +1,108 @@
+{
+  "set_id": "house_dining_room",
+  "slug": "INT. RESIDENCE DINING ROOM - DAY",
+  "description": "Residential formal dining room \u2014 4.5m \u00d7 5.0m \u00d7 2.7m, long axis\nnorth-south. Six-seat rectangular table centered in the room\nwith a chandelier above, sideboard along the west wall, large\ndaylight window on the north wall, archway to \"kitchen beyond\"\non the east wall, and a closed door to the rest of the house on\nthe south wall.\n\nThe cinematic anchor is the cross-table two-shot \u2014 head and foot\nof the table separated by 2.0m of polished walnut, ideally framed\nby the north-wall window in the background. Two-shot blocking\noptions also exist along the long sides (parent/child side-by-\nside, couple's-quarrel across the table).\n\nLayout:\n  - Table: 0.95m \u00d7 2.00m \u00d7 0.75m, centered at origin\n  - Chairs: 2 west + 2 east (long sides, 0.55m N/S of center) +\n            head (north end) + foot (south end)\n  - Sideboard: 0.40 \u00d7 1.40 \u00d7 0.85, west wall, north of west chairs\n  - Window:    north wall, 2.0m wide, sill 0.85m, head 2.30m\n  - Door:      south wall, x=-1.0 (west of center)\n  - Archway:   east wall, mid-room, 1.5m wide \u00d7 2.4m tall, no\n               door panel; \"kitchen beyond\" backdrop with\n               EMISSIVE_WARM_AMBIENT for the warm-room-glimpsed-\n               through-the-doorway feel\n\nAction zones:\n  head_seat_zone     \u2014 north end (host/parent/presiding position)\n  foot_seat_zone     \u2014 south end (guest/visitor position)\n  table_seat_W_zone  \u2014 south-west chair\n  table_seat_E_zone  \u2014 south-east chair\n  sideboard_zone     \u2014 at sideboard, fetching/placing dishes\n  archway_zone       \u2014 at archway, entering or leaving with food",
+  "dimensions_m": [
+    4.5,
+    5.5,
+    2.8
+  ],
+  "walls": {
+    "north": "Warm painted dining room wall with window daylight",
+    "south": "Warm painted dining room wall with entrance door",
+    "east": "Warm painted dining room wall with kitchen archway",
+    "west": "Full, no openings \u2014 sideboard is against it with sideboard wall"
+  },
+  "zones": [
+    {
+      "id": "head_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Seated at head of table (north end), presiding over dinner."
+    },
+    {
+      "id": "foot_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "guest",
+      "description": "Seated at foot of table (south end), facing the host."
+    },
+    {
+      "id": "table_seat_w_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "east",
+      "wall": "west",
+      "role": "diner",
+      "description": "Seated on west side of table, facing east across the table."
+    },
+    {
+      "id": "table_seat_e_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "west",
+      "wall": "east",
+      "role": "diner",
+      "description": "Seated on east side of table, facing west across the table."
+    },
+    {
+      "id": "sideboard_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "service",
+      "description": "At the sideboard fetching wine or dishes."
+    },
+    {
+      "id": "archway_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "entrance",
+      "description": "At the kitchen archway, entering or serving."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$TABLE_CANDLE",
+      "placement_type": "surface",
+      "zone": "host_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "Glass votive candle casting flickering golden reflection on polished table",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$CERAMIC_MUG",
+      "placement_type": "surface",
+      "zone": "guest_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "White ceramic diner coffee mug with rising steam",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching pendant warm practical"
+  },
+  "compatible_archetypes": [
+    "restaurant_2p_table",
+    "table_seated_3_to_6p"
+  ],
+  "cinematic_trope": "dining_room",
+  "lighting_preset": "house_dining_room",
+  "dressing_kits": [
+    "house_dining_room_kit",
+    "architectural_trim"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "set_id": "radio_broadcast_booth",
+  "slug": "INT. RADIO BROADCAST BOOTH - NIGHT",
+  "description": "Graveyard-shift soundproof FM radio broadcast studio booth: charcoal acoustic foam wedge wall tiles, illuminated red neon 'ON AIR' lightbox, curved broadcast fader console with multi-channel audio mixer, heavy swivel boom arm with dynamic microphone, monitor stack, and large acoustic glass window viewing rainy highway night.",
+  "dimensions_m": [
+    5.5,
+    6.0,
+    3.0
+  ],
+  "walls": {
+    "north": "Double-pane soundproof studio glass viewing dark control room and exterior rainy transmitter tower night sky",
+    "south": "Heavy soundproof studio door with perimeter rubber acoustic gasket seal and red illuminated ON AIR lightbox above",
+    "east": "Charcoal acoustic foam pyramid wedge wall with mounted gold record awards, framed station call-sign poster, and clock",
+    "west": "Wall-to-wall vinyl record and CD library shelving with alphabetized divider cards and tape reel playback deck"
+  },
+  "zones": [
+    {
+      "id": "dj_console_zone",
+      "posture": "seated",
+      "furniture": "broadcast console with executive chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "dj",
+      "description": "Seated at the primary audio mixer desk facing the soundproof control window in Command Position."
+    },
+    {
+      "id": "guest_mic_zone",
+      "posture": "seated",
+      "furniture": "guest broadcast chair with boom mic",
+      "facing": "south",
+      "wall": "north",
+      "role": "visitor",
+      "description": "Seated across the console facing the host at the guest microphone."
+    },
+    {
+      "id": "turntable_station_zone",
+      "posture": "standing",
+      "furniture": "dual vinyl turntable console",
+      "facing": "west",
+      "wall": "east",
+      "role": "dj",
+      "description": "Standing at the cueing station cueing vinyl records or magnetic tape reels."
+    },
+    {
+      "id": "studio_door_zone",
+      "posture": "standing",
+      "furniture": "soundproof door threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering or exiting through the soundproof studio threshold."
+    },
+    {
+      "id": "tape_archive_zone",
+      "posture": "standing",
+      "furniture": "library shelving",
+      "facing": "east",
+      "wall": "west",
+      "role": "research",
+      "description": "Browsing the wall-to-wall vinyl record library."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$BROADCAST_MIC",
+      "placement_type": "surface",
+      "zone": "dj_console_zone",
+      "surface": "broadcast_console",
+      "character": null,
+      "prompt": "Shure SM7B vocal microphone on black articulating spring boom arm with foam pop filter",
+      "role": "tool"
+    },
+    {
+      "id": "$HEADPHONES",
+      "placement_type": "surface",
+      "zone": "dj_console_zone",
+      "surface": "broadcast_console",
+      "character": null,
+      "prompt": "Professional studio monitor headphones resting on mixer console",
+      "role": "tool"
+    },
+    {
+      "id": "$CALL_SHEET",
+      "placement_type": "surface",
+      "zone": "dj_console_zone",
+      "surface": "broadcast_console",
+      "character": null,
+      "prompt": "Yellow legal pad with scribbled caller log, timestamp, and frequency markings",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux moody indigo ambient fill",
+    "key": "0.85 lux warm tungsten task light pool over mixing console",
+    "fill": "0.3 lux soft cyan monitor glow",
+    "practical": "Motivated practical lighting matching red neon ON AIR lightbox and illuminated VU meters"
+  },
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "monologue_solo",
+    "threshold_2p",
+    "interview_table_2p"
+  ],
+  "cinematic_trope": "broadcast_studio",
+  "lighting_preset": "late_night_radio_station",
+  "dressing_kits": [
+    "briefing_room_kit",
+    "architectural_trim",
+    "cable_run_bundle"
+  ]
+}
+

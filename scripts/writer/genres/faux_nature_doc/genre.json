@@ -1,0 +1,135 @@
+{
+    "genre_id": "faux_nature_doc",
+    "display_name": "The Field Guide",
+    "description": "A nature documentary about a species that does not exist — alien, deep-sea, microscopic, post-human — narrated in classic wildlife-film register. The genre where model weaknesses become worldbuilding: physics oddities read as alien biology, and identity consistency is required only at SPECIES level, never for individuals. Multi-biome montage with no blocking, carried entirely by narration. Designed as a 4-part short-form vertical drama. SPEC-ONLY: no golden example; generate from this specification and the shared NSS conventions.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Habitat",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the world and introduce the species through behavior, not exposition: feeding, moving, resting. The narrator names it, gives one falsifiable-sounding fact, and states the species' governing RULE — the biological constraint the episode will turn on (Fair Play: the rule is declared before it matters). End on the first sign of the pressure to come: season turning, predator scent, the count being wrong."
+            },
+            {
+                "id": "part_2",
+                "name": "The Behavior",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The species' signature behavior in full: the hunt, the courtship, the migration, the construction. The rule from Part 1 is shown operating normally — cost and benefit visible. Introduce the individual-adjacent focus ('this female', 'the young male') carried by markings/motifs rather than facial identity. End on the behavior interrupted."
+            },
+            {
+                "id": "part_3",
+                "name": "The Pressure",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Conflict: predator, rival, scarcity, or environment turns against the focus individual. The rule becomes a trap — the very adaptation from Part 2 now has a price. Narration stays measured while imagery escalates (the register gap IS the tension). End at the decisive moment, narration withholding the outcome."
+            },
+            {
+                "id": "part_4",
+                "name": "The Turn of the Season",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Resolution consistent with the declared rule — survival, loss, or transformation, but never a rule violation. Optional dark coda: the observed observes back, the camera's presence acknowledged, or a final fact that reframes the species as closer to home than assumed. Narration closes in field-guide cadence."
+            }
+        ],
+        "rules": [
+            "The narrator is presence: voiceover; ZERO on-camera human characters — humans may appear only as distant traces (structures, lights, wreckage) unless the coda demands otherwise",
+            "The species is declared as a CAST entry with identity: species — its dna specifies morphology, locomotion, texture, and scale that ALL individuals share; individuals are distinguished only by declared motif markings (a scar, a color morph), never by face-level identity",
+            "All imagery is mode: montage; veracity is fixed at true — within the fiction, the documentary does not lie (the invented world obeys strict internal continuity)",
+            "The species' governing rule MUST be stated in narration in Part 1 and may not be violated by any subsequent imagery (Fair Play rule: the ending is constrained by declared biology)",
+            "Biomes replace sets: each distinct environment is declared in the SETS block as a montage-anchor set (no zones or blocking required); 2–3 biomes maximum, with lighting/palette declared per biome for cross-shot coherence",
+            "Motifs carry all continuity: the focus individual's marking, the landmark (the white tree, the vent plume), and the predator's silhouette are declared &MOTIFS, each appearing in at least two parts",
+            "Narration register is broadcast wildlife-documentary: measured, present-tense, second-person never; the register must NOT escalate with the imagery — restraint is the genre's voice",
+            "Scale and physics oddities are licensed as biology, but must be consistent once shown (an established locomotion or feeding mechanic cannot change between shots)",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention"
+        ]
+    },
+    "schema_extensions": {
+        "cast.identity": "New optional cast field: individual (default) | species. identity: species relaxes the identity-consistency contract to species level — the renderer must keep morphology, texture, scale, and locomotion consistent across all individuals, but individuals need not be the same instance. Individual tracking, where needed, rides on declared &MOTIF markings. This is the formal statement of the genre's core AI-friendliness.",
+        "reuses": "presence: voiceover; mode: montage from noir_confession with veracity pinned to true; MOTIFS block for markings and landmarks; multi-set (biome) declaration is the first use of more than one SETS entry in a single script — a linter edge case worth a golden test."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": false,
+        "forbidden_shots": [
+            "on-camera humans (traces only)",
+            "any shot violating the species' declared rule or established mechanics"
+        ],
+        "required_per_part": [
+            "At least one motif appearance (focus-individual marking or landmark)",
+            "At least one insert/ECU of species detail (texture, eye, mechanism) — the money shots of the genre",
+            "Narration present in every beat; no silent beats except the Part 3 decisive moment"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "field_observation_blind",
+        "supported": [
+            {
+                "trope_id": "field_observation_blind",
+                "display_name": "Weathered Wildlife Observation Field Blind",
+                "description": "Camouflaged wooden wildlife observation blind or research tower: rough-sawn timber framing, horizontal viewing slits overlooking dense misty woods, heavy tripod-mounted telephoto field camera, field notes on clipboard, audio shotgun mic on shock mount, and diffused cool overcast daylight.",
+                "lighting_preset": "overcast_field_daylight",
+                "dressing_kits": [
+                    "tripod_field_camera",
+                    "observation_slit_window",
+                    "audio_shotgun_boom",
+                    "field_notes_clipboard"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "VO",
+            "C0"
+        ],
+        "secondary_axes": [
+            "MV",
+            "CAM"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 0,
+            "max_on_camera": 0,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "min_zones": 0
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 2,
+            "max_sets": 3
+        },
+        "coverage_defaults": {
+            "subject": "SPECIMEN",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "ECU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "high",
+                "low"
+            ],
+            "orientations": [
+                "three_quarter_front",
+                "profile",
+                "frontal"
+            ]
+        },
+        "constraint_directives": [
+            "Omniscient Narrator Voice-Over (VO) Over Non-Human Species Montage: Drive the narrative through a deadpan off-screen `(V.O.)` wildlife-documentary narrator observing the invented species (`identity: species`, zero on-camera humans) across 2–3 distinct biomes.",
+            "Observational Telephoto Framing: Pair long-lens `WS`/`MS` behavioural staging with sudden `ECU`/`INSERT` shots of small physical gestures and territories."
+        ]
+    }
+}

@@ -1,0 +1,113 @@
+{
+  "set_id": "front_porch_driveway",
+  "slug": "INT. FRONT PORCH DRIVEWAY - DAY",
+  "description": "Front Porch & Driveway \u2014 13m \u00d7 10m \u00d7 3.5m. American suburban\nfront exterior: house facade with central front door flanked by\nwindows, a covered front porch with steps down to a concrete\nwalkway, asphalt driveway on the east side, lawn in front, and\na sidewalk running along the curb. The classic \"unexpected visit\"\nset \u2014 the spatial language of someone arriving, hand raised to\nknock, while inside the homeowner decides whether to open.\n\nThe visitor's approach is staged as a sequence of zones \u2014 sidewalk\n\u2192 walkway \u2192 porch step \u2192 porch \u2192 door \u2014 each a distinct beat the\ncamera can hold for tension. Long-lens compression from the\nsidewalk makes the walkway approach feel endless; from the side,\nthe same path becomes a brisk traverse. The driveway anchors car\narrivals/departures and \"getting out, walking to the door\" beats.\n\nCoordinate system:\n- +Y is INTO the property (toward the house)\n- -Y is toward the street (south edge)\n- House faces -Y (south, looking toward the street)\n- Door at (0, +5, 1.025); driveway on east side (+X)\n\nLighting: a single warm sun area light from south-west (afternoon\nfeel) plus two warm practical porch lights flanking the door for\nnight-scene flexibility. Day and night scenes both render\nplausibly from this lighting; NB2 paints the sky and dials the\npracticals on/off via prompt.\n\nCINEMATIC VOCABULARY:\n  * the_unexpected_visit_pose (visitor at door, hand raised)\n  * the_cop_at_the_door (death notification, plainclothes detective)\n  * the_jehovahs_witness_at_the_door\n  * the_process_server_with_papers\n  * the_ex_showing_up_uninvited\n  * the_pizza_delivery\n  * the_halloween_trick_or_treaters\n  * the_neighbor_checking_in (wellness check)\n  * the_door_to_door_salesman\n  * the_paranoid_peering_through_curtains (from inside)\n  * the_cracked_door_conversation\n  * the_chain_door_glance\n  * the_doorbell_ring_no_answer\n  * the_knock_and_wait\n  * the_lingering_after_knock (visitor waiting too long)\n  * the_walk_of_shame_back_to_car\n  * the_realtor_for_sale_showing\n  * the_arrival_in_driveway_pose\n  * the_checking_mail_innocuous_pose\n  * the_kids_playing_on_lawn\n  * the_packages_on_porch\n  * the_dog_at_the_door (sound from inside)\n  * the_overheard_argument_inside\n  * the_burglar_casing_pose (at window, peering in)\n  * the_suspicious_stranger_lingering\n\nAction zones (10 total):\n  at_door_outside_zone, on_porch_zone, on_porch_step_zone,\n  on_walkway_zone, on_sidewalk_zone, through_window_zone,\n  in_driveway_zone, at_mailbox_zone, on_lawn_zone, driveway_end_zone",
+  "dimensions_m": [
+    13.0,
+    10.0,
+    3.5
+  ],
+  "walls": {
+    "north": "Outdoor vinyl siding house facade with interior room threshold",
+    "south": "Outdoor vinyl siding house facade with exterior entrance door",
+    "east": "Outdoor vinyl siding house facade with solid wall with fixtures",
+    "west": "Outdoor vinyl siding house facade with solid wall with doors"
+  },
+  "zones": [
+    {
+      "id": "foyer_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the front entrance door looking down hallway."
+    },
+    {
+      "id": "hallway_mid_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "resident",
+      "description": "Mid-hallway encounter facing toward the entrance."
+    },
+    {
+      "id": "inner_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "south",
+      "wall": "north",
+      "role": "exit",
+      "description": "At the interior door leading deeper into the building."
+    },
+    {
+      "id": "at_door_outside_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "on_porch_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "on_porch_step_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "on_walkway_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "on_sidewalk_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm practical"
+  },
+  "compatible_archetypes": [
+    "threshold_2p",
+    "alley_or_back_door_2p",
+    "walking_corridor_2p"
+  ],
+  "cinematic_trope": "corridor_hallway",
+  "lighting_preset": "front_porch_driveway",
+  "dressing_kits": [
+    "front_porch_driveway_kit",
+    "architectural_trim"
+  ]
+}

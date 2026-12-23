@@ -1,0 +1,125 @@
+{
+  "set_id": "hospital_er_waiting",
+  "slug": "INT. HOSPITAL ER WAITING - DAY",
+  "description": "Hospital ER waiting room \u2014 9.0m \u00d7 6.5m \u00d7 2.7m. The chaotic\npublic-space anchor for hospital scenes \u2014 distinct from the\nintimate patient room, semi-private double room, and working\nnurses' station. This is where:\n  - Anxious family wait hours for news on a loved one\n  - Patients in pain wait to be triaged\n  - Doctors emerge to deliver outcomes (good or bad)\n  - The TV is always on, the news always grim, characters\n    glance up at it periodically\n  - Late-night quiet contrasts with daytime chaos\n\nLayout (origin at floor center, long axis east-west):\n  - Triage counter along NORTH portion (5m wide), centered\n    on north wall area (x=-2.5 to +2.5)\n  - Open service window above counter (no glass \u2014 different\n    from the police waiting room's bulletproof partition;\n    ER triage is more accessible)\n  - Reception area BEHIND counter (north of y=0): triage\n    nurse chair + computer monitor on the desk\n  - Side partitions full-height east and west of counter,\n    closing off the reception\n  - Wall header above counter (z=2.10 to ceiling)\n  - Waiting area south of counter (3.25m deep)\n  - 6 waiting chairs: 3 along east wall facing west,\n    3 along west wall facing east \u2014 the iconic \"rows\n    against the walls\" ER vocabulary\n  - TV mounted high on east wall (z=2.0): the muted news\n    screen \u2014 an ER signature feature\n  - Public entry door on SOUTH wall offset west (x=-2.0,\n    width 1.20m \u2014 wider for \"ambulance crew rolling\n    gurney\" beats)\n  - Treatment door on SOUTH wall offset east (x=+2.0,\n    width 0.95m \u2014 patients called back through here)\n\nMaterials \u2014 institutional but warmer than the holding cell:\n  - Floor: LINOLEUM_PALE\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Counter front: WOOD_DARK\n  - Counter top + reception desk: STONE_COUNTER_LIGHT\n  - Wall header above counter: WALL_PAINT_OFF_WHITE\n  - Chair frames: STEEL_GREY_DARK (the institutional\n    attached-chair-row feel)\n  - Chair seats: FABRIC_NEUTRAL (NB2 paints vinyl wear)\n  - TV body: PLASTIC_BLACK\n  - TV screen: EMISSIVE_SCREEN (NB2 paints muted news,\n    ticker, weather)\n  - Lighting: 4 ceiling fluorescents in 2x2 grid (energy\n    350 \u2014 bright institutional)\n\nAction zones (8) \u2014 the cinematic vocabulary of ER waiting:\n  triage_nurse_zone        \u2014 behind counter, \"next!\" position\n  at_triage_window_zone    \u2014 civilian at counter, demanding\n                             answers / checking in\n  waiting_chair_W_zone     \u2014 west-row middle chair, waiting\n  waiting_chair_E_zone     \u2014 east-row middle chair, waiting\n  anxious_pacing_zone      \u2014 center of waiting area, the\n                             family member who can't sit still\n  entry_door_zone          \u2014 at south entry, just walked in\n                             (ambulance arrival, family\n                             rushing in)\n  treatment_door_zone      \u2014 at treatment door, being called\n                             back, the relief moment\n  at_TV_zone               \u2014 looking up at the mounted TV,\n                             the \"muted news\" beat that's\n                             iconic for ER waiting rooms\n\nIconic shots this set is built for:\n  - Wide establishing: camera at south wall looking north,\n    the rows of chairs flanking the open corridor, triage\n    counter visible at the back\n  - Pacing OS over chair: camera over the shoulder of a\n    seated family member, the anxious pacer in mid-frame\n  - The doctor emerges: camera at chair area looking east,\n    treatment door opens, doctor steps out\n  - At the window: tight on civilian at triage glass-less\n    counter, nurse on the other side\n  - Up at the TV: low angle from chair area looking up at\n    the screen, the muted-news beat\n  - 3 a.m. quiet: long lens from one end of the waiting\n    area, single person huddled in a chair",
+  "dimensions_m": [
+    9.0,
+    6.5,
+    2.8
+  ],
+  "walls": {
+    "north": "Solid; behind reception with window daylight",
+    "south": "With two doors: entry and treatment with solid wall",
+    "east": "Solid; chairs along + tv mounted with wide hospital door",
+    "west": "Solid; chairs along with headwall with monitor"
+  },
+  "zones": [
+    {
+      "id": "patient_in_bed_zone",
+      "posture": "lying",
+      "furniture": "bed",
+      "facing": "east",
+      "wall": "west",
+      "role": "patient",
+      "description": "Patient supine in hospital bed with head toward west headwall."
+    },
+    {
+      "id": "visitor_chair_zone",
+      "posture": "seated",
+      "furniture": "bed chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the bedside visitor chair, close to patient's hand."
+    },
+    {
+      "id": "bedside_standing_zone",
+      "posture": "standing",
+      "furniture": "bed",
+      "facing": "south",
+      "wall": "north",
+      "role": "doctor",
+      "description": "Standing on the opposite side of the bed, reviewing chart or vitals."
+    },
+    {
+      "id": "doorway_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "west",
+      "wall": "east",
+      "role": "entrance",
+      "description": "At the entrance door, entering with chart or delivering news."
+    },
+    {
+      "id": "triage_nurse_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_triage_window_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "waiting_chair_W_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "waiting_chair_E_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$VITALS_MONITOR",
+      "placement_type": "surface",
+      "zone": "patient_in_bed_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Digital hospital vitals telemetry monitor with glowing green EKG pulse",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$MEDICAL_CLIPBOARD",
+      "placement_type": "surface",
+      "zone": "bedside_standing_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Stainless steel medical clipboard with diagnostic charts",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "waiting_room_2p",
+    "crowd_protagonist",
+    "bedside_visitor",
+    "bedside_intimate",
+    "hospital_room_3p"
+  ],
+  "cinematic_trope": "hospital_patient_room",
+  "lighting_preset": "hospital_er_waiting",
+  "dressing_kits": [
+    "hospital_er_waiting_kit",
+    "architectural_trim"
+  ]
+}

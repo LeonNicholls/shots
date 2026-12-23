@@ -1,0 +1,326 @@
+{
+  "title": "The Abyss Descent",
+  "genre_id": "bathysphere_descent",
+  "logline": "Trapped in a 3-meter steel bathysphere plunging toward the abyss floor after a cable failure, a sonar specialist discovers through hydrodynamic calculations that her pilot deliberately sabotaged the automatic ascent to force a clandestine encounter with a colossal deep-sea organism.",
+  "setting": {
+    "set_id": "bathysphere_interior",
+    "exists_in_catalog": false,
+    "slug": "INT. BATHYSPHERE CABIN - CONTINUOUS",
+    "desc": "Interior of a 3.0-meter spherical reinforced steel bathysphere cabin. Curved dark steel bulkheads covered in instrument racks, glowing CRT sonar scopes, brass analog pressure dials, and a thick 200mm quartz porthole looking out into the abyssal ocean. Two bucket seats mounted side-by-side facing the porthole and main console. Condensation glimmers on exposed rivets. Overhead low-voltage red and amber utility lights create deep contrast against the blue-green glow outside.",
+    "zones": [
+      "pilot_station_zone",
+      "specialist_station_zone",
+      "porthole_view_zone",
+      "ballast_panel_zone"
+    ],
+    "missing_set_description": "A 3.0m diameter spherical pressure vessel interior designed for two seated operators. North wall features a 0.6m diameter quartz porthole framed by navigation displays and CRT sonar. East wall houses the high-pressure pneumatic ballast manifold and emergency drop-weight levers. West wall holds acoustic comms transceivers and atmospheric scrubbing canisters. South wall features the heavy circular hatch dogging mechanism. Floor consists of slotted aluminum deck plates over battery wells.",
+    "missing_set_spec": {
+      "set_id": "bathysphere_interior",
+      "slug": "INT. BATHYSPHERE CABIN - CONTINUOUS",
+      "description": "Interior of a 3.0m diameter spherical diving vessel with side-by-side pilot and specialist stations, porthole, and pneumatic ballast panels.",
+      "dimensions_m": [
+        3.0,
+        3.0,
+        2.8
+      ],
+      "walls": {
+        "east": "High-pressure pneumatic ballast manifold, nitrogen purge lines, valve levers, and oxygen rebreather scrubbers.",
+        "north": "Reinforced 200mm thick quartz viewing porthole, primary flight console, sonar CRT display, and analog depth gauges.",
+        "south": "Circular reinforced steel entry hatch with heavy locking dogs and emergency battery telemetry panel.",
+        "west": "Acoustic comms transceiver rack, environmental monitoring board, and data-logging clipboard racks."
+      },
+      "zones": [
+        {
+          "id": "pilot_station_zone",
+          "posture": "seated",
+          "furniture": "pilot bucket seat with five-point harness",
+          "facing": "north",
+          "wall": "north",
+          "role": "primary_seating"
+        },
+        {
+          "id": "specialist_station_zone",
+          "posture": "seated",
+          "furniture": "sonar specialist bucket seat with telemetry console",
+          "facing": "north",
+          "wall": "north",
+          "role": "secondary_seating"
+        },
+        {
+          "id": "porthole_view_zone",
+          "posture": "seated",
+          "furniture": "reinforced quartz porthole bench and viewing shroud",
+          "facing": "north",
+          "wall": "north",
+          "role": "observation"
+        },
+        {
+          "id": "ballast_panel_zone",
+          "posture": "seated",
+          "furniture": "pneumatic ballast control console and valve rack",
+          "facing": "east",
+          "wall": "east",
+          "role": "mechanical_controls"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$DEPTH_SINK_GAUGE",
+          "placement_type": "surface",
+          "zone": "pilot_station_zone",
+          "surface": "main_instrument_console",
+          "character": null,
+          "prompt": "Dual analog-digital depth and sink rate gauge mounted on center console.",
+          "role": "solving_clue"
+        },
+        {
+          "id": "$BALLAST_PRESSURE_GAUGE",
+          "placement_type": "surface",
+          "zone": "ballast_panel_zone",
+          "surface": "ballast_manifold_rack",
+          "character": null,
+          "prompt": "High-pressure pneumatic manifold dial reading 320 bar.",
+          "role": "solving_clue"
+        },
+        {
+          "id": "$MANUAL_BALLAST_LEVER",
+          "placement_type": "surface",
+          "zone": "ballast_panel_zone",
+          "surface": "ballast_manifold_rack",
+          "character": null,
+          "prompt": "Red-lacquered emergency ballast blow handle with brass lockout pin.",
+          "role": "hero"
+        },
+        {
+          "id": "$SONAR_CRT_DISPLAY",
+          "placement_type": "surface",
+          "zone": "specialist_station_zone",
+          "surface": "specialist_console",
+          "character": null,
+          "prompt": "Circular green phosphor CRT acoustic display with rotating sweep line.",
+          "role": "hero"
+        }
+      ],
+      "lighting": {
+        "contrast": "high",
+        "fill": "CRT phosphor green and cyan external porthole glow",
+        "key": "Warm overhead 2800K low-intensity instrument spot",
+        "palette": "Deep navy steel, amber warning lights, emerald CRT green, electric cyan abyss luminescence"
+      },
+      "compatible_archetypes": [
+        "interior_standing_2p",
+        "cockpit_two_seater",
+        "submersible_cabin"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@DR_VANCE",
+      "sex": "female",
+      "age": "40s",
+      "role": "Chief Oceanographer & Sonar Specialist",
+      "dna": "Dr. Althea Vance: 44, sharp angular features, high cheekbones, intense hazel eyes, hair pulled back into a severe tactical bun with loose damp strands, composed analytical posture with rigid spinal alignment, wearing a dark navy flame-retardant dive jumpsuit with brass zippers.",
+      "voice": "althea_vance_submersible",
+      "wardrobe_default": "Navy blue flame-retardant submersible flight suit, insulated thermal undershirt, fingerless neoprene grip gloves.",
+      "engine": "Relentless empirical deduction driven by an absolute refusal to surrender to unverified panic or technical obfuscation.",
+      "tics": [
+        "Taps drafting pencil rhythmically against metal clipboard when calculating rates",
+        "Blinks slowly while tracking sonar sweep oscillations"
+      ],
+      "mask_crack": "Rapid shallow breathing and hard set of the jaw when hydrostatic calculations expose intentional deception.",
+      "gait": "Seated stillness; precise, measured micro-movements of hands and upper torso within confined cockpit space.",
+      "business_default": "Annotating descent telemetry and sink rates in refit logbook with steel drafting pencil",
+      "softening_target": "A fierce, protective awe for oceanic depths that overrides personal fear.",
+      "voice_profile": "Crisp, low-register alto with clipped cadences and precise scientific diction.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@THORNE",
+      "sex": "male",
+      "age": "50s",
+      "role": "Chief Submersible Engineer & Pilot",
+      "dna": "Marcus Thorne: 52, weathered jawline with grey-flecked stubble, sunken hooded grey eyes reflecting CRT green glow, broad hunched shoulders braced against the steel bulkheads, wearing an oil-stained olive technical coverall with emergency beacon lanyard.",
+      "voice": "marcus_thorne_pilot",
+      "wardrobe_default": "Faded olive-drab technical pilot coverall over dark wool turtleneck, heavy dive chronometer on wrist.",
+      "engine": "Obsessive scientific ambition masked as fatalistic resignation, willing to risk everything to witness the abyss floor.",
+      "tics": [
+        "Fingers the concealed wrench outline in right coverall pocket",
+        "Wipes condensed seawater from brow with back of hand"
+      ],
+      "mask_crack": "Defensive throat clearing and sudden avoidance of direct eye contact when ballast pressures are read aloud.",
+      "gait": "Seated bracing posture; heavy physical presence anchored to pilot controls with tight grip.",
+      "business_default": "Tuning hydrophone gain dials and monitoring hull strain transducers",
+      "softening_target": "A quiet, reverent yearning for discovery that breaks through his deceptive facade.",
+      "voice_profile": "Gravelly baritone, gravelly and deliberate, freighted with suppressed adrenaline.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@SURFACE_COMM",
+      "sex": "female",
+      "age": "30s",
+      "role": "Surface Support Controller (RV Nereus)",
+      "dna": "Surface radio operator aboard RV Nereus: voice crisp and operational through military-grade hydrophone comms before thermocline attenuation.",
+      "voice": "surface_controller_radio",
+      "wardrobe_default": "Standard marine expedition headset and radio console operator uniform.",
+      "engine": "Maintain mission protocol and vessel safety parameters against degrading acoustic transmission link.",
+      "tics": [
+        "Repeats callsign protocol when signal-to-noise ratio drops"
+      ],
+      "mask_crack": "Frantic audio clipping as winch load strain exceeds safety margins.",
+      "gait": "Voice modulation shifting from calm dispatch to distant static.",
+      "business_default": "Transmitting acoustic sync pings and winch tension readings",
+      "softening_target": "Helplessness as acoustic link drops below noise floor.",
+      "voice_profile": "Clear operational mezzo-soprano, modulated by radio bandwidth compression and acoustic echo.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Increasing thermal layer distortion, white noise hiss, and acoustic multipath echo degrading to total static",
+        "claimed": "High-frequency SSB radio chirp over muffled deck winch machinery and ocean wave chop"
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$DEPTH_SINK_GAUGE",
+      "prompt": "Heavy brass-bezel dive chronograph and depth telemetry gauge with luminescent needles and digital LED depth readout.",
+      "narrative_role": "solving_clue: Dual analog-digital instrument displaying depth (3,000m to 3,600m) and instantaneous terminal descent rate (steady 0.50 m/s).",
+      "initial_placement": "surface({pilot_station_zone}, center)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$BALLAST_PRESSURE_GAUGE",
+      "prompt": "Industrial stainless steel pneumatic pressure gauge with dial needle pinned at 320 bar and high-pressure copper piping.",
+      "narrative_role": "solving_clue: Manifold pressure dial reading 320 bar, proving nitrogen purge tanks are fully pressurized and uncompromised.",
+      "initial_placement": "surface({ballast_panel_zone}, center)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$REFIT_LOGBOOK",
+      "prompt": "Water-resistant aluminum binder containing stamped submersible maintenance schematics, ballast tare tables, and handwritten dive logs.",
+      "narrative_role": "solving_clue: Technical refit journal containing drydock maintenance schematics and Thorne's stamped lockout seal.",
+      "initial_placement": "held(@DR_VANCE)",
+      "held_by": "@DR_VANCE",
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$DRAFTING_PENCIL",
+      "prompt": "Matte-black knurled steel 0.5mm mechanical drafting pencil with pocket clip.",
+      "narrative_role": "Paired writing instrument used by Dr. Vance to calculate hydrodynamic drag, displaced volume, and net buoyant mass.",
+      "initial_placement": "held(@DR_VANCE)",
+      "held_by": "@DR_VANCE",
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$MANUAL_BALLAST_LEVER",
+      "prompt": "Heavy-duty red-lacquered steel ball-valve handle with safety catch collar and yellow warning stencil.",
+      "narrative_role": "Hero mechanical release handle for emergency 150 kg lead drop-weight hopper, fitted with a brass lockout shear collar.",
+      "initial_placement": "surface({ballast_panel_zone}, right)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$SONAR_CRT_DISPLAY",
+      "prompt": "Circular green phosphor CRT acoustic display with rotating sweep line, range rings, and bathymetric depth grids.",
+      "narrative_role": "Acoustic telemetry screen showing bathymetric floor approaching and the massive bioluminescent reflector at 3,600m.",
+      "initial_placement": "surface({specialist_station_zone}, center)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$BYPASS_PIN_WRENCH",
+      "prompt": "Polished chrome-vanadium hex key wrench with knurled grip and engraved inspection serial number.",
+      "narrative_role": "Climax tool: Steel hex bypass key concealed in Thorne's coveralls, required to release the mechanical lockout pin.",
+      "initial_placement": "held(@THORNE)",
+      "held_by": "@THORNE",
+      "persists": true,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "During a deep-sea descent past 3,000 meters in an abyssal trench, the steel bathysphere's surface support cable severs and comms cut out. The pilot claims the emergency pneumatic ballast system is frozen and fatal impact is inevitable, but empirical sensor readings and drydock refit logs indicate intentional tampering.",
+  "status_quo_baseline": "Chief Engineer Thorne asserts the descent is an uncontrollable free-fall due to an unspooled surface cable and frozen pneumatic ballast valves, claiming the crew cannot halt descent or ascend.",
+  "anomaly_or_flaw": "Hydrodynamic & Pneumatic Discrepancy: (1) At a steady terminal descent rate of 0.50 m/s, the 3.0m diameter sphere (displacing 14,533 kg of seawater with Cd=0.47) has exactly 62.7 kg of net negative buoyancy, proving that discharging the 150 kg lead trim hopper guarantees positive ascent (+87.3 kg net buoyancy at +0.71 m/s ascent rate). (2) The pneumatic manifold gauge reads a healthy 320 bar, contradicting Thorne's claim of frozen/depleted gas lines. (3) The drydock refit log confirms Thorne personally installed a mechanical lockout shear-pin on the emergency blow valve 48 hours prior to launch to intentionally prevent surface mission control from triggering an abort before reaching the 3,600m benthic anomaly.",
+  "dramatic_reversal": "At 14:20:00 (3,600m depth), as the sphere makes soft touchdown on the abyssal sediment floor, Vance confronts Thorne with the mathematical proof that the ballast blow is fully operational and has enough positive buoyancy for both of them. Thorne breaks down, produces the concealed bypass pin wrench from his jacket, and reveals he locked the valve only to prevent surface mission control from aborting before they could document the colossal bioluminescent organism pulsing outside the quartz porthole. Together, they unlock the valve and prepare for positive buoyant ascent with definitive scientific proof in hand.",
+  "crime": "During a deep-sea descent past 3,000 meters in an abyssal trench, the steel bathysphere's surface support cable severs and comms cut out. The pilot claims the emergency pneumatic ballast system is frozen and fatal impact is inevitable, but empirical sensor readings and drydock refit logs indicate intentional tampering.",
+  "alibi": "Chief Engineer Thorne asserts the descent is an uncontrollable free-fall due to an unspooled surface cable and frozen pneumatic ballast valves, claiming the crew cannot halt descent or ascend.",
+  "flaw": "Hydrodynamic & Pneumatic Discrepancy: (1) At a steady terminal descent rate of 0.50 m/s, the 3.0m diameter sphere (displacing 14,533 kg of seawater with Cd=0.47) has exactly 62.7 kg of net negative buoyancy, proving that discharging the 150 kg lead trim hopper guarantees positive ascent (+87.3 kg net buoyancy at +0.71 m/s ascent rate). (2) The pneumatic manifold gauge reads a healthy 320 bar, contradicting Thorne's claim of frozen/depleted gas lines. (3) The drydock refit log confirms Thorne personally installed a mechanical lockout shear-pin on the emergency blow valve 48 hours prior to launch to intentionally prevent surface mission control from triggering an abort before reaching the 3,600m benthic anomaly.",
+  "columbo_turn": "At 14:20:00 (3,600m depth), as the sphere makes soft touchdown on the abyssal sediment floor, Vance confronts Thorne with the mathematical proof that the ballast blow is fully operational and has enough positive buoyancy for both of them. Thorne breaks down, produces the concealed bypass pin wrench from his jacket, and reveals he locked the valve only to prevent surface mission control from aborting before they could document the colossal bioluminescent organism pulsing outside the quartz porthole. Together, they unlock the valve and prepare for positive buoyant ascent with definitive scientific proof in hand.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": [
+    {
+      "name": "&BIOLUMINESCENT_BLOOM",
+      "dna": "Pulsing cyan and cobalt bioluminescent photophore waves rolling across benthic siphonophores outside the thick quartz porthole, casting fluctuating rippling patterns across the steel cabin interior."
+    }
+  ],
+  "causal_ledger": {
+    "incident_time": "14:00:00",
+    "discovery_time": "14:15:00",
+    "claimed_timeline": "14:00:00 - Thorne claims descent is standard reconnaissance and all emergency ascent systems are fully automated.\n14:08:00 - Thorne claims sonar acoustic reflection is deep-sea geological clutter and surface radio drop is routine atmospheric fade.\n14:15:00 - Thorne claims the severed winch cable caused an unrecoverable hydraulic rupture and frozen pneumatic lines, making impact fatal and ascent physically impossible.\n14:20:00 - Thorne claims they have reached crush depth without hope of return.",
+    "actual_timeline": "14:00:00 - Bathysphere reaches 3,000m descending at steady terminal velocity 0.50 m/s (62.7 kg net negative trim). Surface support logs normal descent. Thorne monitors hydrophones; Vance logs 320 bar pneumatic pressure and steady sink rate.\n14:08:00 - Bathysphere reaches 3,240m (240m dropped over 480s). Exterior bioluminescent blooms appear. Forward active sonar detects stationary mass at 3,600m. Surface acoustic comms degrade through SOFAR thermocline.\n14:15:00 - Bathysphere reaches 3,450m (450m dropped over 900s). Surface cable winch shudders and severs under swell strain. Thorne claims pneumatic system is frozen and descent cannot be halted. Vance discovers the refit log inspection stamp showing Thorne installed a mechanical lockout pin on the blow valve.\n14:20:00 - Bathysphere reaches 3,600m (600m dropped over 1,200s). Sphere settles softly on abyssal sediment plain. Vance confronts Thorne with hydrodynamic calculations proving ballast blow will ascend both crew members. Thorne surrenders the bypass wrench, powers floodlights to document the benthic organism, and both engage the manual ballast release.",
+    "physical_rate_or_duration": "Descent rate: constant 0.50 m/s terminal velocity in 1,028 kg/m³ seawater (Cd=0.47, frontal area 7.07 m², buoyant weight = 615 N / 62.7 kg negative trim). Depth progression: 3,000m to 3,600m requires exactly 600m / 0.50 m/s = 1,200 seconds (20.0 minutes). Emergency ballast blow: dropping 150 kg external lead ballast converts net mass from -62.7 kg to +87.3 kg positive buoyancy, producing a terminal ascent velocity of 0.71 m/s (ascent time to surface: ~84 minutes). Manifold storage: 320 bar nitrogen across two 50L bottles provides 32,000 standard liters of gas, exceeding the 1,440 standard liters required to purge the ballast hopper at 360 bar ambient hydrostatic pressure.",
+    "causal_exclusivity": "The terminal sink rate (0.50 m/s), hull displacement (14.14 m³ / 14,533 kg seawater), and manifold pressure (320 bar) are governed exclusively by Newtonian hydrodynamics and pneumatic mechanics. The lockout pin bears Thorne's unique drydock inspector stamp, ruling out manufacturing defects or surface winch sabotage. The sealed single-compartment hull maintains a constant crew mass of 160 kg, and venting the 150 kg external lead ballast provides an unambiguous net positive buoyant force (+856 N / +87.3 kg) that ascends the entire vessel and both crew members safely."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: Past Crush Depth",
+      "dramatic_goal": "Establish the claustrophobic 3-meter sphere passing 3,000m depth at 14:00:00. Vance records the constant 0.50 m/s sink rate and verifies the 320 bar pneumatic charge. Surface comms report cable winch strain before acoustic fade begins. Condensation drips from the hull seam.",
+      "key_props_used": [
+        "$DEPTH_SINK_GAUGE",
+        "$BALLAST_PRESSURE_GAUGE",
+        "$REFIT_LOGBOOK",
+        "$DRAFTING_PENCIL"
+      ],
+      "part_cliffhanger": "A metallic shudder reverberates through the pressure hull as the surface cable winch tension spikes and abruptly drops to zero."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Benthic Bloom",
+      "dramatic_goal": "At 14:08:00 (3,240m), exterior quartz floodlights reveal pulsing cyan bioluminescent blooms. Sonar CRT detects a massive stationary acoustic mass at 3,600m. Surface radio dissolves into static. Vance notices a stamped lockout seal on Thorne's refit log schematic.",
+      "key_props_used": [
+        "$SONAR_CRT_DISPLAY",
+        "$REFIT_LOGBOOK",
+        "$DRAFTING_PENCIL"
+      ],
+      "part_cliffhanger": "Thorne claims the pneumatic ballast lines froze solid, but Vance spots the manifold gauge needle holding steady at full 320 bar pressure."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Lockout Flaw",
+      "dramatic_goal": "At 14:15:00 (3,450m), Vance uses her drafting pencil to calculate the hydrodynamic drag and buoyant mass: at 0.50 m/s terminal sink rate, releasing the 150 kg lead ballast guarantees positive ascent for both crew. She proves Thorne manually installed the lockout pin to prevent mission abort.",
+      "key_props_used": [
+        "$DEPTH_SINK_GAUGE",
+        "$BALLAST_PRESSURE_GAUGE",
+        "$MANUAL_BALLAST_LEVER",
+        "$DRAFTING_PENCIL"
+      ],
+      "part_cliffhanger": "Vance corners Thorne with the mathematical contradiction, demanding the bypass wrench before they reach the ocean floor."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Abyss Floor",
+      "dramatic_goal": "At 14:20:00 (3,600m), the bathysphere settles gently onto the abyssal plain. Thorne hands over the bypass wrench, admitting he staged the lockout to document the benthic organism. Quartz floodlights illuminate the colossal bioluminescent entity. United in discovery, they actuate the manual ballast release to begin ascent.",
+      "key_props_used": [
+        "$BYPASS_PIN_WRENCH",
+        "$MANUAL_BALLAST_LEVER",
+        "$SONAR_CRT_DISPLAY"
+      ],
+      "part_cliffhanger": "The bioluminescent organism pulses in harmonic resonance against the quartz glass as the manual ballast valve engages, buoyant ascent secured."
+    }
+  ]
+}

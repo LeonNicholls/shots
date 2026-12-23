@@ -1,0 +1,1229 @@
+{
+  "set_id": "house_bathroom",
+  "blend_path": "blender/sets/house_bathroom.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    6.4,
+    7.4,
+    3.2
+  ],
+  "lighting_style": "soft residential daylight with warm vanity sconce accents",
+  "lighting_preset": "warm_residential_interior",
+  "summary": "A spacious transitional residential bathroom featuring slate floor tiles, a floating white oak vanity alcove, and a freestanding soaking tub.",
+  "description": "The 6.0m \u00d7 7.0m set combines classic glazed subway wainscoting and slate-blue plaster with modern fixtures like a floating Carrara marble double vanity. Frosted tubular sconces and an east-facing privacy window cast a soft, tranquil glow across charcoal slate flooring and plush domestic dressing. The balanced layout provides ample framing space for reflective, intimate, or daily routine scenes.",
+  "keywords": [
+    "bathroom",
+    "residential",
+    "transitional",
+    "soaking tub",
+    "double vanity",
+    "marble",
+    "slate floor",
+    "subway tile",
+    "domestic interior"
+  ],
+  "compatible_archetypes": [
+    "bathroom_mirror_psychological",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "ACTOR_A_bathroom_mirror_psychological_zone",
+      "blender_name": "ACTOR_A_bathroom_mirror_psychological",
+      "aliases": [
+        "ACTOR_A_bathroom_mirror_psychological",
+        "ACTOR_A_mirror",
+        "at_mirror",
+        "ACTOR_A"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_mirror"
+      ]
+    },
+    {
+      "name": "ACTOR_A_monologue_zone",
+      "blender_name": "ACTOR_A_monologue",
+      "aliases": [
+        "ACTOR_A_monologue",
+        "ACTOR_A_monologue_solo",
+        "monologue",
+        "ACTOR_A"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "single_dramatic"
+      ]
+    },
+    {
+      "name": "ACTOR_A_threshold_2p_zone",
+      "blender_name": "ACTOR_A_threshold_2p",
+      "aliases": [
+        "ACTOR_A_threshold_2p",
+        "ACTOR_A_threshold",
+        "threshold",
+        "ACTOR_A"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "ACTOR_B_bathroom_mirror_psychological_zone",
+      "blender_name": "ACTOR_B_bathroom_mirror_psychological",
+      "aliases": [
+        "ACTOR_B_bathroom_mirror_psychological",
+        "ACTOR_B_mirror",
+        "at_mirror",
+        "ACTOR_B"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_mirror"
+      ]
+    },
+    {
+      "name": "ACTOR_B_threshold_2p_zone",
+      "blender_name": "ACTOR_B_threshold_2p",
+      "aliases": [
+        "ACTOR_B_threshold_2p",
+        "ACTOR_B_threshold",
+        "threshold",
+        "ACTOR_B"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_diagonal_zone",
+      "blender_name": "anchor_cam_CAM_master_diagonal",
+      "aliases": [
+        "anchor_cam_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_reverse_zone",
+      "blender_name": "anchor_cam_CAM_master_reverse",
+      "aliases": [
+        "anchor_cam_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_wide_zone",
+      "blender_name": "anchor_cam_CAM_master_wide",
+      "aliases": [
+        "anchor_cam_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_diagonal_zone",
+      "blender_name": "anchor_target_CAM_master_diagonal",
+      "aliases": [
+        "anchor_target_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_reverse_zone",
+      "blender_name": "anchor_target_CAM_master_reverse",
+      "aliases": [
+        "anchor_target_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_wide_zone",
+      "blender_name": "anchor_target_CAM_master_wide",
+      "aliases": [
+        "anchor_target_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "at_mirror_zone",
+      "blender_name": "at_mirror_zone",
+      "aliases": [
+        "at_mirror_zone",
+        "mirror",
+        "vanity",
+        "mirror_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_mirror",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "at_tub_zone",
+      "blender_name": "at_tub_zone",
+      "aliases": [
+        "at_tub_zone",
+        "tub",
+        "bathtub"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "bathtub_zone",
+      "blender_name": "bathtub_zone",
+      "aliases": [
+        "bathtub_zone",
+        "bathtub_coverage"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "door_threshold_zone",
+      "blender_name": "door_threshold_zone",
+      "aliases": [
+        "door_threshold_zone",
+        "entrance",
+        "door"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "blender_name": "door_zone",
+      "aliases": [
+        "door_zone",
+        "door_coverage"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "EastWindow_Backdrop_Anchor_zone",
+      "blender_name": "EastWindow_Backdrop_Anchor",
+      "aliases": [
+        "EastWindow_Backdrop_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "ground_surface_C_zone",
+      "blender_name": "ground_surface_C",
+      "aliases": [
+        "ground_surface_C"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "mirror_zone",
+      "blender_name": "mirror_zone",
+      "aliases": [
+        "mirror_zone",
+        "vanity_coverage"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_mirror",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "toilet_seated_zone",
+      "blender_name": "toilet_seated_zone",
+      "aliases": [
+        "toilet_seated_zone",
+        "toilet"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$hero_item",
+      "blender_name": "$HERO_ITEM",
+      "aliases": [
+        "$hero_item"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "ground_surface",
+      "blender_name": "GROUND_SURFACE",
+      "aliases": [
+        "ground_surface",
+        "floor_surface"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.65,
+        -3.0,
+        0.0
+      ]
+    },
+    {
+      "name": "hero_item",
+      "blender_name": "HERO_ITEM",
+      "aliases": [
+        "$hero_item",
+        "hero_item"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        3.25,
+        0.86
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "Floating Carrara marble and white oak double vanity alcove with dual mirrors and tubular frosted sconces",
+    "south": "Interior entrance doorway set within slate-blue plaster and white ceramic subway wainscoting",
+    "east": "East-facing privacy casement window situated above a toilet fixture and cast-iron heating unit",
+    "west": "Accent wall with glazed subway wainscoting framing a freestanding soaking tub"
+  },
+  "cameras": [
+    {
+      "name": "CAM_ACTOR_A_bathroom_mirror_psychological_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_bathroom_mirror_psychological",
+      "location": [
+        -0.2,
+        3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.93
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_bathroom_mirror_psychological_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_bathroom_mirror_psychological",
+      "location": [
+        -0.1,
+        3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.799
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_bathroom_mirror_psychological_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_bathroom_mirror_psychological",
+      "location": [
+        1.3,
+        2.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_monologue_ACTOR_B_bathroom_mirror_psychological_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_monologue+ACTOR_B_bathroom_mirror_psychological",
+      "location": [
+        -1.85,
+        2.4,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.499,
+        -0.0,
+        -1.824
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_monologue_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_monologue",
+      "location": [
+        0.025,
+        2.175,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.115
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_monologue_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_monologue",
+      "location": [
+        0.25,
+        2.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_monologue_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_monologue",
+      "location": [
+        1.65,
+        1.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_monologue_to_ACTOR_B_bathroom_mirror_psychological_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_bathroom_mirror_psychological",
+      "location": [
+        -0.5,
+        0.865,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.491,
+        0.0,
+        -0.467
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_threshold_2p_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_threshold_2p",
+      "location": [
+        -1.1,
+        -1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_threshold_2p_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_threshold_2p",
+      "location": [
+        -1.0,
+        -1.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_threshold_2p_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_threshold_2p",
+      "location": [
+        0.4,
+        -2.9,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_bathroom_mirror_psychological_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_bathroom_mirror_psychological",
+      "location": [
+        -0.101,
+        1.686,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.481
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_bathroom_mirror_psychological_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_bathroom_mirror_psychological",
+      "location": [
+        0.6,
+        3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.799
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_bathroom_mirror_psychological_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_bathroom_mirror_psychological",
+      "location": [
+        2.0,
+        2.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_bathroom_mirror_psychological_to_ACTOR_A_monologue_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_monologue",
+      "location": [
+        0.076,
+        3.086,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.491,
+        0.0,
+        3.101
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_threshold_2p_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_threshold_2p",
+      "location": [
+        -0.6,
+        -1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_threshold_2p_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_threshold_2p",
+      "location": [
+        -0.5,
+        -1.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_threshold_2p_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_threshold_2p",
+      "location": [
+        0.9,
+        -2.9,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_at_mirror_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_mirror",
+      "location": [
+        0.15,
+        3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.93
+      ]
+    },
+    {
+      "name": "CAM_at_mirror_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_mirror",
+      "location": [
+        0.25,
+        3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.799
+      ]
+    },
+    {
+      "name": "CAM_at_mirror_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_mirror",
+      "location": [
+        1.65,
+        2.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_at_tub_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_tub",
+      "location": [
+        -2.05,
+        0.65,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_at_tub_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_tub",
+      "location": [
+        -2.15,
+        0.05,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_at_tub_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_tub",
+      "location": [
+        -2.75,
+        1.8,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_bathtub_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bathtub",
+      "location": [
+        -2.05,
+        0.65,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_bathtub_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bathtub",
+      "location": [
+        -2.15,
+        0.05,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_bathtub_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bathtub",
+      "location": [
+        -2.75,
+        1.8,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -0.85,
+        -1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -0.75,
+        -0.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        0.65,
+        -2.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        -0.85,
+        -1.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        -0.75,
+        -1.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        0.65,
+        -3.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.8,
+        -0.8,
+        1.45
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        -0.0,
+        0.785
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 28.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        2.6,
+        1.4
+      ],
+      "rotation_euler_rad": [
+        1.538,
+        -0.0,
+        2.979
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 28.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -0.6,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.546,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_mirror_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "mirror",
+      "location": [
+        0.15,
+        3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.976
+      ]
+    },
+    {
+      "name": "CAM_mirror_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "mirror",
+      "location": [
+        0.25,
+        3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.871
+      ]
+    },
+    {
+      "name": "CAM_mirror_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "mirror",
+      "location": [
+        1.65,
+        2.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_toilet_seated_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "toilet_seated",
+      "location": [
+        2.15,
+        0.65,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_toilet_seated_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "toilet_seated",
+      "location": [
+        2.05,
+        0.05,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_toilet_seated_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "toilet_seated",
+      "location": [
+        0.65,
+        1.8,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

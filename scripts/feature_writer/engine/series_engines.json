@@ -1,0 +1,924 @@
+{
+  "engines": [
+    {
+      "engine_id": "puzzle_box_dystopia",
+      "label": "Contained High-Concept Dystopia / Survival Puzzle Box",
+      "dramatic_mode": "epistemic_mystery",
+      "three_second_frame": "Characters live or work inside a closed, rule-bound institution and uncover the sinister truth behind the system controlling them.",
+      "default_genre": "scifi",
+      "arena_clusters": [
+        {
+          "arena_id": "bureau_surveillance_wing",
+          "label": "Underground Bureaucratic Monitoring Wing",
+          "catalog_sets": [
+            "fbi_listening_post",
+            "psych_ward_observation",
+            "records_room",
+            "municipal_records_archive",
+            "covert_negotiation_listening_post",
+            "fbi_wiretap_bunker_window"
+          ],
+          "voice_only_roles": ["facility PA announcer", "intercom supervisor", "remote oversight handler"],
+          "props": ["keycard badge", "redacted dossier", "magnetic tape reel", "oscilloscope printout"],
+          "bespoke_hero_set_ideas": ["biometric_airlock_vestibule", "cleanroom_server_vault"],
+          "containment_rule": "All 6 episodes unfold inside <=3 interconnected rooms of one closed surveillance facility."
+        },
+        {
+          "arena_id": "retro_media_bunker",
+          "label": "Analog Telemetry & Briefing Bunker",
+          "catalog_sets": [
+            "vhs_media_lab",
+            "briefing_room",
+            "office_open_floor",
+            "subterranean_archival_media_lab",
+            "municipal_police_briefing_room"
+          ],
+          "voice_only_roles": ["archived voice recording", "facility PA announcer", "remote oversight handler"],
+          "props": ["magnetic tape reel", "sealed locker envelope", "calibration manual", "punch-card manifest"],
+          "bespoke_hero_set_ideas": ["bunker_command_room", "decontamination_chamber"],
+          "containment_rule": "Keep all action inside one subterranean briefing and archival wing with external orders strictly over PA or tape."
+        },
+        {
+          "arena_id": "extreme_containment_vessel",
+          "label": "Isolated Extreme-Environment Vessel",
+          "catalog_sets": ["deep_sea_bathysphere", "orbital_space_capsule", "orbital_command_capsule", "vhs_media_lab"],
+          "voice_only_roles": ["surface mission control", "automated life-support AI", "archived voice recording"],
+          "props": ["pressure-seal log", "telemetry strip", "oxygen scrubber key"],
+          "bespoke_hero_set_ideas": ["airlock_docking_hub", "cryo_monitoring_bay"],
+          "containment_rule": "Stage inside an isolated pressure hull or capsule paired with a single diagnostic relay room (or one bespoke docking hub)."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "fbi_listening_post",
+        "office_open_floor",
+        "psych_ward_observation",
+        "vhs_media_lab",
+        "records_room",
+        "deep_sea_bathysphere",
+        "orbital_space_capsule",
+        "orbital_command_capsule",
+        "briefing_room",
+        "municipal_records_archive",
+        "subterranean_archival_media_lab",
+        "municipal_police_briefing_room",
+        "covert_negotiation_listening_post",
+        "fbi_wiretap_bunker_window"
+      ],
+      "natural_voice_only_roles": [
+        "facility PA announcer",
+        "remote oversight handler",
+        "intercom supervisor",
+        "archived voice recording"
+      ],
+      "hero_prop_archetypes": [
+        "keycard badge",
+        "redacted dossier",
+        "magnetic tape reel",
+        "oscilloscope printout",
+        "sealed locker envelope"
+      ],
+      "containment_rule": "All 6 episodes unfold inside <=3 interconnected rooms of one closed rule-bound facility.",
+      "comps": ["Severance", "Silo", "Paradise"]
+    },
+    {
+      "engine_id": "workplace_crucible",
+      "label": "High-Pressure Institutional / Workplace Crucible",
+      "dramatic_mode": "pressure_escalation",
+      "three_second_frame": "Driven, flawed professionals navigate relentless real-time crises inside one pressure-cooker institution.",
+      "default_genre": "drama",
+      "arena_clusters": [
+        {
+          "arena_id": "hospital_overnight_shift",
+          "label": "Hospital Overnight Crisis Floor",
+          "catalog_sets": ["hospital_er_waiting", "hospital_nurses_station", "hospital_or"],
+          "voice_only_roles": ["emergency dispatcher", "on-call chief of surgery", "hospital risk counsel"],
+          "props": ["patient chart", "surgical consent tablet", "shift roster", "triage board"],
+          "bespoke_hero_set_ideas": ["biotech_cleanroom", "hospital_morbidity_conference_room"],
+          "containment_rule": "Lock action strictly inside the hospital wing during one overnight crisis shift."
+        },
+        {
+          "arena_id": "corporate_tower_after_hours",
+          "label": "Corporate Executive Suite & Floor",
+          "catalog_sets": ["executive_office", "office_break_room", "office_open_floor", "office_reception", "elevator_lobby", "authority_hq_audit_floor"],
+          "voice_only_roles": ["off-site chief counsel", "corporate compliance hotline", "board chair on speakerphone"],
+          "props": ["audit ledger", "NDA packet", "board proxy ballot", "badge access log"],
+          "bespoke_hero_set_ideas": ["boardroom_war_room", "server_cage_closet"],
+          "containment_rule": "Confine the crisis to <=3 rooms on one locked corporate floor across an overnight deadline."
+        },
+        {
+          "arena_id": "precinct_and_court_bench",
+          "label": "Courthouse & Precinct Crisis Wing",
+          "catalog_sets": ["courtroom_main", "judges_chambers", "police_bullpen", "municipal_police_briefing_room"],
+          "voice_only_roles": ["emergency dispatcher", "appeals clerk on phone", "off-site chief counsel"],
+          "props": ["subpoena folder", "sealed motion", "docket sheet"],
+          "bespoke_hero_set_ideas": ["jury_deliberation_room"],
+          "containment_rule": "Stage inside the courtroom, chambers, or bullpen during a single judicial or precinct emergency."
+        },
+        {
+          "arena_id": "live_newsroom_control",
+          "label": "Live Broadcast Studio & Office",
+          "catalog_sets": ["broadcast_news_studio", "executive_office", "office_break_room"],
+          "voice_only_roles": ["control-room producer", "network legal counsel", "live field correspondent"],
+          "props": ["live teleprompter script", "kill-switch memo", "broadcast rundown"],
+          "bespoke_hero_set_ideas": ["broadcast_control_booth", "backstage_green_room"],
+          "containment_rule": "Lock action inside the studio, break room, and executive suite during a live broadcast crisis."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "hospital_er_waiting",
+        "hospital_nurses_station",
+        "hospital_or",
+        "executive_office",
+        "authority_hq_audit_floor",
+        "office_break_room",
+        "office_open_floor",
+        "office_reception",
+        "elevator_lobby",
+        "police_bullpen",
+        "municipal_police_briefing_room",
+        "courtroom_main",
+        "judges_chambers",
+        "broadcast_news_studio"
+      ],
+      "natural_voice_only_roles": [
+        "emergency dispatcher",
+        "off-site chief counsel",
+        "corporate compliance hotline",
+        "control-room producer"
+      ],
+      "hero_prop_archetypes": [
+        "patient chart",
+        "audit ledger",
+        "subpoena folder",
+        "shift roster",
+        "live teleprompter script"
+      ],
+      "containment_rule": "Keep action locked inside <=3 rooms of the workplace across a single crisis window or deadline.",
+      "comps": ["The Pitt", "Slow Horses", "Industry", "The Lincoln Lawyer"]
+    },
+    {
+      "engine_id": "family_secret_conspiracy",
+      "label": "Contained Missing-Person / Family-Secret Conspiracy",
+      "dramatic_mode": "epistemic_mystery",
+      "three_second_frame": "An ordinary spouse or parent receives shocking evidence about a vanished loved one and uncovers a conspiracy among everyone they trust.",
+      "default_genre": "thriller",
+      "arena_clusters": [
+        {
+          "arena_id": "home_and_precinct_inquiry",
+          "label": "Family Residence & Precinct Inquiry",
+          "catalog_sets": ["house_living_room", "police_waiting_room", "police_interrogation_room", "front_porch_driveway"],
+          "voice_only_roles": ["missing relative's voicemail", "police dispatch", "anonymous burner caller"],
+          "props": ["burner phone", "forged passport", "annotated photograph"],
+          "bespoke_hero_set_ideas": ["attic_storage_loft"],
+          "containment_rule": "Anchor the search in <=3 interior hubs; external clues arrive via phone calls, voicemails, and physical files."
+        },
+        {
+          "arena_id": "loft_and_archive_trail",
+          "label": "Urban Loft & Back-Channel Records",
+          "catalog_sets": ["apartment_loft", "records_room", "municipal_records_archive", "vhs_media_lab", "fbi_listening_post", "executive_office"],
+          "voice_only_roles": ["private investigator on phone", "anonymous burner caller", "bank fraud desk"],
+          "props": ["old VHS tape", "bank statement", "burner phone", "safety deposit receipt"],
+          "bespoke_hero_set_ideas": ["safe_deposit_vault_room"],
+          "containment_rule": "Keep the conspiracy inside <=3 hubs where paper trails and recordings fracture family loyalties."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "apartment_loft",
+        "house_living_room",
+        "front_porch_driveway",
+        "police_waiting_room",
+        "police_interrogation_room",
+        "records_room",
+        "municipal_records_archive",
+        "executive_office",
+        "fbi_listening_post",
+        "vhs_media_lab"
+      ],
+      "natural_voice_only_roles": [
+        "anonymous burner caller",
+        "missing relative's voicemail",
+        "private investigator on phone",
+        "police dispatch"
+      ],
+      "hero_prop_archetypes": [
+        "burner phone",
+        "old VHS tape",
+        "forged passport",
+        "bank statement",
+        "annotated photograph"
+      ],
+      "containment_rule": "Anchor the conspiracy in <=3 interior hubs; external clues arrive via phone calls, voicemails, and physical files.",
+      "comps": ["Fool Me Once", "Run Away", "The Stranger"]
+    },
+    {
+      "engine_id": "amateur_sleuth_whodunit",
+      "label": "Quirky Amateur Sleuth / Comedic Whodunit",
+      "dramatic_mode": "epistemic_mystery",
+      "three_second_frame": "Mismatched amateur detectives team up inside a closed community to solve a murder mystery laced with banter and audience playalong clues.",
+      "default_genre": "dark_comedy",
+      "arena_clusters": [
+        {
+          "arena_id": "apartment_building_caper",
+          "label": "Urban Building & Booth Caper",
+          "catalog_sets": ["apartment_loft", "elevator", "elevator_lobby", "radio_broadcast_booth"],
+          "voice_only_roles": ["building intercom super", "live podcast call-in tipster", "true-crime rival host"],
+          "props": ["murder-board index cards", "condenser microphone", "master key ring"],
+          "bespoke_hero_set_ideas": ["rooftop_greenhouse", "building_basement_laundry"],
+          "containment_rule": "Confine the investigation to <=3 rooms inside one residential building and its broadcast booth."
+        },
+        {
+          "arena_id": "neighborhood_main_street",
+          "label": "Neighborhood Cafe, Pawn Shop & Diner",
+          "catalog_sets": ["antique_pawn_shop", "coffee_shop", "diner", "hotel_room", "house_dining_room"],
+          "voice_only_roles": ["anonymous tip voicemail", "live podcast call-in tipster", "precinct desk sergeant"],
+          "props": ["pawned heirloom", "guest ledger", "voice recorder", "receipt spindle"],
+          "bespoke_hero_set_ideas": ["backstage_green_room", "rare_book_backroom"],
+          "containment_rule": "Confine the amateur investigation to <=3 neighborhood interior hangouts."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "radio_broadcast_booth",
+        "apartment_loft",
+        "antique_pawn_shop",
+        "coffee_shop",
+        "diner",
+        "hotel_room",
+        "elevator",
+        "elevator_lobby",
+        "house_dining_room"
+      ],
+      "natural_voice_only_roles": [
+        "live podcast call-in tipster",
+        "building intercom super",
+        "anonymous tip voicemail",
+        "true-crime rival host"
+      ],
+      "hero_prop_archetypes": [
+        "murder-board index cards",
+        "condenser microphone",
+        "pawned heirloom",
+        "guest ledger",
+        "voice recorder"
+      ],
+      "containment_rule": "Confine the investigation to <=3 rooms inside one building, booth, or neighborhood hub.",
+      "comps": ["Only Murders in the Building", "The Residence", "Bad Monkey"]
+    },
+    {
+      "engine_id": "domestic_suburban_thriller",
+      "label": "Glossy Domestic Thriller (Perfect Life Shattered)",
+      "dramatic_mode": "epistemic_mystery",
+      "three_second_frame": "An affluent couple or household is blindsided by blackmail, betrayal, or a sudden crime that exposes the nightmare beneath their pristine home.",
+      "default_genre": "thriller",
+      "arena_clusters": [
+        {
+          "arena_id": "suburban_household_lockdown",
+          "label": "Family Home Rooms",
+          "catalog_sets": ["house_kitchen", "house_living_room", "house_dining_room", "house_bedroom", "suburban_primary_bedroom", "house_bathroom", "house_hallway_foyer", "front_porch_driveway"],
+          "voice_only_roles": ["blackmailer on speakerphone", "family lawyer on line", "security-gate intercom", "school principal voicemail"],
+          "props": ["sealed prenuptial folder", "smart-lock access log", "printed text transcript"],
+          "bespoke_hero_set_ideas": ["home_study_safe_room", "sunroom_conservatory"],
+          "containment_rule": "Stage domestic unraveling inside <=3 rooms of the family home driven by subtext and rising leverage."
+        },
+        {
+          "arena_id": "affair_hotel_and_office",
+          "label": "Hotel Suite, Restaurant Booth & Office",
+          "catalog_sets": ["hotel_room", "restaurant_booth", "korean_bbq_booth", "executive_office"],
+          "voice_only_roles": ["blackmailer on speakerphone", "family lawyer on line", "private concierge"],
+          "props": ["hidden keycard", "burnished wine glass", "NDA agreement", "wire receipt"],
+          "bespoke_hero_set_ideas": ["penthouse_terrace_bar"],
+          "containment_rule": "Confine the double-life collision to a hotel room, booth, and office."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "house_living_room",
+        "house_dining_room",
+        "house_kitchen",
+        "house_bedroom",
+        "suburban_primary_bedroom",
+        "house_bathroom",
+        "house_hallway_foyer",
+        "front_porch_driveway",
+        "executive_office",
+        "hotel_room",
+        "restaurant_booth",
+        "korean_bbq_booth"
+      ],
+      "natural_voice_only_roles": [
+        "blackmailer on speakerphone",
+        "family lawyer on line",
+        "security-gate intercom",
+        "school principal voicemail"
+      ],
+      "hero_prop_archetypes": [
+        "sealed prenuptial folder",
+        "smart-lock access log",
+        "burnished wine glass",
+        "hidden keycard",
+        "printed text transcript"
+      ],
+      "containment_rule": "Stage domestic unraveling across <=3 interior rooms (home + office/hotel) driven by subtext and tabletop evidence.",
+      "comps": ["Big Little Lies", "Anatomy of a Scandal", "Safe"]
+    },
+    {
+      "engine_id": "bottle_town_secret",
+      "label": "Bottle-Contained Town / Precinct With a Dark Secret",
+      "dramatic_mode": "epistemic_mystery",
+      "three_second_frame": "A shocking murder shatters a tight-knit community, exposing buried guilt across everyone trapped inside the local hub.",
+      "default_genre": "crime",
+      "arena_clusters": [
+        {
+          "arena_id": "precinct_and_diner_hub",
+          "label": "Precinct Office, Records & Town Diner",
+          "catalog_sets": ["police_captain_office", "records_room", "diner", "tavern", "the_precinct_tap_tavern", "police_waiting_room"],
+          "voice_only_roles": ["county sheriff radio", "forensics lab tech on phone", "local radio announcer"],
+          "props": ["cold-case file box", "county plat map", "coroner Polaroid"],
+          "bespoke_hero_set_ideas": ["town_council_chamber"],
+          "containment_rule": "Lock the town mystery inside <=3 interior hubs (precinct, diner/tavern, records room) — zero sprawling outdoor chases."
+        },
+        {
+          "arena_id": "morgue_and_interview_wing",
+          "label": "Morgue, Holding Cell & Viewing Wing",
+          "catalog_sets": ["police_interrogation_room", "police_viewing_room", "police_morgue", "police_holding_cell", "customs_holding_room", "hotel_room"],
+          "voice_only_roles": ["county sheriff radio", "forensics lab tech on phone", "anonymous witness tipster"],
+          "props": ["evidence bag", "microfiche printout", "coroner Polaroid", "property receipt"],
+          "bespoke_hero_set_ideas": ["motel_office_front_desk"],
+          "containment_rule": "Confine the cover-up to the precinct interview/holding/morgue wing and one witness motel room."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "police_interrogation_room",
+        "police_viewing_room",
+        "police_captain_office",
+        "police_waiting_room",
+        "police_holding_cell",
+        "customs_holding_room",
+        "diner",
+        "tavern",
+        "the_precinct_tap_tavern",
+        "records_room",
+        "police_morgue",
+        "hotel_room"
+      ],
+      "natural_voice_only_roles": [
+        "county sheriff radio",
+        "forensics lab tech on phone",
+        "local radio announcer",
+        "anonymous witness tipster"
+      ],
+      "hero_prop_archetypes": [
+        "cold-case file box",
+        "county plat map",
+        "coroner Polaroid",
+        "microfiche printout",
+        "evidence bag"
+      ],
+      "containment_rule": "Lock the town mystery inside <=3 interior hubs (precinct, diner/tavern, records/motel room) — zero sprawling outdoor chases.",
+      "comps": ["Sharp Objects", "His & Hers", "Deadloch"]
+    },
+    {
+      "engine_id": "eat_the_rich_enclave",
+      "label": "Contained Eat-the-Rich Wealth Satire & Mystery",
+      "dramatic_mode": "leverage_duel",
+      "three_second_frame": "Ultra-wealthy elites and desperate staff trapped inside an exclusive enclave unleash their worst impulses around a crime or con.",
+      "default_genre": "dark_comedy",
+      "arena_clusters": [
+        {
+          "arena_id": "luxury_hotel_and_dining",
+          "label": "Luxury Hotel, Fine Dining & Executive Wing",
+          "catalog_sets": ["hotel_room", "restaurant_main", "restaurant_booth", "korean_bbq_booth", "executive_office"],
+          "voice_only_roles": ["wealth manager on speakerphone", "private concierge intercom", "crisis-PR fixer on phone", "estate attorney"],
+          "props": ["offshore wire manifest", "guest folio", "will codicil", "NDA contract"],
+          "bespoke_hero_set_ideas": ["luxury_penthouse_terrace", "private_wine_cellar"],
+          "containment_rule": "Trap ultra-wealthy characters and staff inside <=3 luxe hotel/dining/office spaces — NEVER mix with an unrelated airplane."
+        },
+        {
+          "arena_id": "grounded_commercial_charter",
+          "label": "Commercial Airliner & VIP Lounge Transit",
+          "catalog_sets": ["airplane_cabin", "elevator_lobby", "hotel_room"],
+          "voice_only_roles": ["flight deck intercom", "airline VIP operations desk", "crisis-PR fixer on phone"],
+          "props": ["boarding manifest", "counterfeit watch", "customs declaration"],
+          "bespoke_hero_set_ideas": ["vip_tarmac_lounge"],
+          "containment_rule": "Stage around a commercial cabin (3-3 seating) and airport/hotel transfer — explain why elites are stuck in commercial transit."
+        },
+        {
+          "arena_id": "private_residence_dinner_party",
+          "label": "Loft & Formal Dining Enclave",
+          "catalog_sets": ["apartment_loft", "house_dining_room", "executive_office", "botanical_glasshouse_study"],
+          "voice_only_roles": ["wealth manager on speakerphone", "estate attorney", "security-gate intercom"],
+          "props": ["trust amendment", "counterfeit watch", "itemized caterer invoice"],
+          "bespoke_hero_set_ideas": ["private_art_gallery_vault"],
+          "containment_rule": "Confine the dinner-party con or inheritance standoff to one loft/residence and study."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "executive_office",
+        "hotel_room",
+        "restaurant_main",
+        "restaurant_booth",
+        "korean_bbq_booth",
+        "apartment_loft",
+        "botanical_glasshouse_study",
+        "airplane_cabin",
+        "elevator_lobby",
+        "house_dining_room"
+      ],
+      "natural_voice_only_roles": [
+        "wealth manager on speakerphone",
+        "private concierge intercom",
+        "crisis-PR fixer on phone",
+        "estate attorney"
+      ],
+      "hero_prop_archetypes": [
+        "offshore wire manifest",
+        "counterfeit watch",
+        "guest folio",
+        "will codicil",
+        "NDA contract"
+      ],
+      "containment_rule": "Trap ultra-wealthy characters and staff inside <=3 spatially connected luxe interior spaces.",
+      "comps": ["The White Lotus", "Your Friends & Neighbors", "Sirens"]
+    },
+    {
+      "engine_id": "scandal_rashomon",
+      "label": "Infamous Scandal / Shifting-Viewpoint Hearing",
+      "dramatic_mode": "epistemic_mystery",
+      "three_second_frame": "A notorious institutional or media scandal is re-litigated through shifting, unreliable viewpoints inside sealed rooms.",
+      "default_genre": "courtroom_drama",
+      "arena_clusters": [
+        {
+          "arena_id": "court_and_chambers_hearing",
+          "label": "Courtroom, Chambers & Viewing Wing",
+          "catalog_sets": ["courtroom_main", "judges_chambers", "executive_office", "seattle_law_office_interview"],
+          "voice_only_roles": ["off-screen deposition counsel", "leaked wiretap recording", "clerk intercom"],
+          "props": ["exhibit binder", "deposition transcript", "signed affidavit"],
+          "bespoke_hero_set_ideas": ["jury_deliberation_room"],
+          "containment_rule": "Re-litigate one scandal through conflicting testimonies inside <=3 legal/executive rooms."
+        },
+        {
+          "arena_id": "interrogation_and_prison_audit",
+          "label": "Interrogation, Viewing Room & Prison Visiting",
+          "catalog_sets": ["police_interrogation_room", "police_viewing_room", "prison_visiting", "prison_cell"],
+          "voice_only_roles": ["prison phone monitor", "leaked wiretap recording", "off-screen deposition counsel"],
+          "props": ["cassette recording", "signed affidavit", "visitation log"],
+          "bespoke_hero_set_ideas": ["parole_board_room"],
+          "containment_rule": "Confine the contested confession to interrogation, viewing, and prison visiting rooms."
+        },
+        {
+          "arena_id": "media_spin_trial",
+          "label": "Broadcast Studio & Executive Crisis Room",
+          "catalog_sets": ["broadcast_news_studio", "executive_office", "office_reception"],
+          "voice_only_roles": ["live studio earpiece producer", "network general counsel", "leaked wiretap recording"],
+          "props": ["press embargo memo", "exhibit binder", "raw interview transcript"],
+          "bespoke_hero_set_ideas": ["backstage_green_room"],
+          "containment_rule": "Stage the competing narratives strictly inside the broadcast studio, reception, and executive office."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "courtroom_main",
+        "judges_chambers",
+        "seattle_law_office_interview",
+        "police_interrogation_room",
+        "police_viewing_room",
+        "broadcast_news_studio",
+        "executive_office",
+        "office_reception",
+        "prison_visiting",
+        "prison_cell"
+      ],
+      "natural_voice_only_roles": [
+        "live studio earpiece producer",
+        "prison phone monitor",
+        "leaked wiretap recording",
+        "off-screen deposition counsel"
+      ],
+      "hero_prop_archetypes": [
+        "exhibit binder",
+        "deposition transcript",
+        "cassette recording",
+        "press embargo memo",
+        "signed affidavit"
+      ],
+      "containment_rule": "Re-litigate one scandal through conflicting testimonies inside <=3 institutional rooms.",
+      "comps": ["Anatomy of a Scandal", "Monster", "Adolescence"]
+    },
+    {
+      "engine_id": "hostage_ransom_negotiation",
+      "label": "Contained Hostage / Live Negotiation Standoff",
+      "dramatic_mode": "leverage_duel",
+      "three_second_frame": "Captor, hostage, and negotiator wage a real-time battle of nerves and shifting leverage inside a locked room as outside timers tick down.",
+      "default_genre": "thriller",
+      "arena_clusters": [
+        {
+          "arena_id": "transit_car_standoff",
+          "label": "Subway Car & Station Concourse Standoff",
+          "catalog_sets": ["subway_car", "elevator_lobby", "police_waiting_room"],
+          "voice_only_roles": ["lead hostage negotiator on radio", "transit control dispatcher", "tactical commander on intercom"],
+          "props": ["burner radio", "passenger manifest", "emergency brake override key"],
+          "bespoke_hero_set_ideas": ["subway_signal_control_booth"],
+          "containment_rule": "Confine the standoff to a stopped subway car and adjacent concourse/command desk."
+        },
+        {
+          "arena_id": "late_night_store_siege",
+          "label": "Corner Store & Garage Perimeter",
+          "catalog_sets": ["convenience_store", "parking_garage", "police_holding_cell"],
+          "voice_only_roles": ["lead hostage negotiator on phone", "911 dispatch operator", "outside accomplice on burner"],
+          "props": ["store register till", "security shutter key", "cashier panic button"],
+          "bespoke_hero_set_ideas": ["armored_negotiation_van"],
+          "containment_rule": "Lock the siege inside the store and adjacent garage/holding area with zero car chases."
+        },
+        {
+          "arena_id": "cellblock_and_visiting_standoff",
+          "label": "Prison Visiting & Cellblock Barricade",
+          "catalog_sets": ["prison_visiting", "prison_cell", "police_interrogation_room", "customs_holding_room"],
+          "voice_only_roles": ["warden on intercom", "state negotiator on prison line", "governor's counsel"],
+          "props": ["visitation phone handset", "warden key ring", "clemency fax"],
+          "bespoke_hero_set_ideas": ["prison_control_tower"],
+          "containment_rule": "Stage the live ultimatum entirely across the prison visiting partition, cellblock, and interview room."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "subway_car",
+        "elevator_lobby",
+        "police_waiting_room",
+        "convenience_store",
+        "parking_garage",
+        "police_holding_cell",
+        "customs_holding_room",
+        "prison_visiting",
+        "prison_cell",
+        "police_interrogation_room"
+      ],
+      "natural_voice_only_roles": [
+        "lead hostage negotiator on phone",
+        "tactical commander on radio",
+        "transit control dispatcher",
+        "outside accomplice on burner"
+      ],
+      "hero_prop_archetypes": [
+        "burner radio",
+        "security shutter key",
+        "visitation phone handset",
+        "clemency fax"
+      ],
+      "containment_rule": "Drive all 6 episodes through shifting human leverage, ultimata, and power flips inside <=3 locked rooms.",
+      "comps": ["Inside Man", "Dog Day Afternoon", "Hijack"]
+    },
+    {
+      "engine_id": "botched_heist_safehouse",
+      "label": "Botched Heist / Safe-House Meltdown",
+      "dramatic_mode": "pressure_escalation",
+      "three_second_frame": "After a job goes sideways, a desperate crew holes up inside one hideout where paranoia, missing loot, and an unseen double-cross turn allies into enemies.",
+      "default_genre": "crime",
+      "arena_clusters": [
+        {
+          "arena_id": "industrial_warehouse_drop",
+          "label": "Warehouse, Garage & Corner Store Rendezvous",
+          "catalog_sets": ["warehouse", "parking_garage", "convenience_store"],
+          "voice_only_roles": ["missing getaway driver on burner", "police scanner dispatch", "crime boss on speakerphone"],
+          "props": ["padlocked aluminum case", "burner phone", "bloodstained duffel"],
+          "bespoke_hero_set_ideas": ["safe_house_vault", "freight_loading_office"],
+          "containment_rule": "Lock the aftermath inside the warehouse drop, underground garage, and adjacent night shop — no highway chases."
+        },
+        {
+          "arena_id": "downtown_pawn_and_tavern_stash",
+          "label": "Pawn Shop, Tavern Backroom & Loft Hideout",
+          "catalog_sets": ["antique_pawn_shop", "tavern", "the_precinct_tap_tavern", "apartment_loft"],
+          "voice_only_roles": ["fence on encrypted line", "police scanner dispatch", "double-crossed insider on phone"],
+          "props": ["appraisal loupe", "cut diamond parcel", "ledger of buyers"],
+          "bespoke_hero_set_ideas": ["soundproof_back_office"],
+          "containment_rule": "Confine the melting crew to a pawn backroom, dim tavern, and loft hideout."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "warehouse",
+        "parking_garage",
+        "convenience_store",
+        "antique_pawn_shop",
+        "tavern",
+        "the_precinct_tap_tavern",
+        "apartment_loft"
+      ],
+      "natural_voice_only_roles": [
+        "missing getaway driver on burner",
+        "crime boss on speakerphone",
+        "fence on encrypted line",
+        "police scanner dispatch"
+      ],
+      "hero_prop_archetypes": [
+        "padlocked aluminum case",
+        "bloodstained duffel",
+        "burner phone",
+        "appraisal loupe"
+      ],
+      "containment_rule": "Zero getaway car chases; all 6 episodes escalate paranoia and shifting gunpoint/moral leverage inside <=3 hideout rooms.",
+      "comps": ["Reservoir Dogs", "A Simple Plan", "Uncut Gems"]
+    },
+    {
+      "engine_id": "moral_triage_crucible",
+      "label": "Closed-Room Moral Triage / Ethics Committee",
+      "dramatic_mode": "moral_dilemma",
+      "three_second_frame": "Four people with incompatible codes must reach an irreversible life-or-ruin decision behind closed doors before an unyielding deadline expires.",
+      "default_genre": "drama",
+      "arena_clusters": [
+        {
+          "arena_id": "hospital_bedside_ethics",
+          "label": "Hospital Patient Suite & Nurses' Station",
+          "catalog_sets": ["hospital_patient_room", "hospital_double_room", "hospital_nurses_station"],
+          "voice_only_roles": ["organ network coordinator on phone", "hospital ethics chair on speaker", "family member overseas on phone"],
+          "props": ["advance directive form", "donor match dossier", "ventilator chart"],
+          "bespoke_hero_set_ideas": ["hospital_ethics_boardroom", "biotech_cleanroom"],
+          "containment_rule": "Stage the entire ethical crisis inside the patient rooms and nurses' station."
+        },
+        {
+          "arena_id": "athletics_and_executive_tribunal",
+          "label": "Locker Room & Front Office Tribunal",
+          "catalog_sets": ["locker_room", "executive_office", "office_reception"],
+          "voice_only_roles": ["league commissioner on speakerphone", "team physician on phone", "reporter waiting outside"],
+          "props": ["signed waiver", "toxicity report", "captain's jersey"],
+          "bespoke_hero_set_ideas": ["team_video_review_room"],
+          "containment_rule": "Confine the career-defining cover-up or whistleblowing choice to the locker room, reception, and executive office."
+        },
+        {
+          "arena_id": "judicial_and_chambers_deadlock",
+          "label": "Chambers & Courtroom Deadlock",
+          "catalog_sets": ["judges_chambers", "courtroom_main", "office_break_room"],
+          "voice_only_roles": ["bailiff at door intercom", "appellate clerk on phone", "court reporter"],
+          "props": ["verdict slip", "sealed exhibit", "handwritten dissent"],
+          "bespoke_hero_set_ideas": ["jury_deliberation_room"],
+          "containment_rule": "Lock four decision-makers inside chambers, courtroom, and break room until a unanimous vote is cast."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "hospital_patient_room",
+        "hospital_double_room",
+        "hospital_nurses_station",
+        "locker_room",
+        "executive_office",
+        "office_reception",
+        "judges_chambers",
+        "courtroom_main",
+        "office_break_room"
+      ],
+      "natural_voice_only_roles": [
+        "organ network coordinator on phone",
+        "league commissioner on speakerphone",
+        "bailiff at door intercom",
+        "ethics committee chair"
+      ],
+      "hero_prop_archetypes": [
+        "advance directive form",
+        "verdict slip",
+        "signed waiver",
+        "donor match dossier"
+      ],
+      "containment_rule": "Conflict stems from irreconcilable moral duties and irreversible votes inside <=3 rooms — not whodunit clues.",
+      "comps": ["12 Angry Men", "Mass", "Five Days at Memorial"]
+    },
+    {
+      "engine_id": "relationship_faultline_chamber",
+      "label": "Intimate Rupture / Divorce or Inheritance Faultline",
+      "dramatic_mode": "relationship_faultline",
+      "three_second_frame": "Long-buried resentments, unspoken sacrifices, and fragile alliances detonate among four intimates trapped together across one charged night.",
+      "default_genre": "drama",
+      "arena_clusters": [
+        {
+          "arena_id": "suburban_family_reckoning",
+          "label": "Family Residence Kitchen, Porch & Bath",
+          "catalog_sets": ["house_kitchen", "house_hallway_foyer", "house_bathroom", "front_porch_driveway"],
+          "voice_only_roles": ["absent sibling on speakerphone", "family mediator on phone", "ride-share driver at curb"],
+          "props": ["unsent letter", "deed transfer", "wedding album"],
+          "bespoke_hero_set_ideas": ["family_chapel", "backyard_garage_workshop"],
+          "containment_rule": "Confine the family fracture to the kitchen, foyer/porch, and bathroom — grounded human emotional stakes."
+        },
+        {
+          "arena_id": "dinner_and_coffee_faultline",
+          "label": "Formal Dining Room, Cafe & Loft",
+          "catalog_sets": ["house_dining_room", "coffee_shop", "apartment_loft", "house_living_room"],
+          "voice_only_roles": ["estate attorney on speakerphone", "ex-partner voicemail", "caterer at intercom"],
+          "props": ["separation term sheet", "heirloom ring", "joint lease"],
+          "bespoke_hero_set_ideas": ["backstage_green_room"],
+          "containment_rule": "Stage the breakup, estate split, or reunion across <=3 intimate domestic/cafe rooms."
+        },
+        {
+          "arena_id": "coastal_cottage_reckoning",
+          "label": "Coastal Sunroom, Boatshed & Kitchen",
+          "catalog_sets": ["maine_cottage_sunroom_interview", "maine_boatshed_interview", "house_kitchen"],
+          "voice_only_roles": ["harbor master on marine radio", "estate attorney on speakerphone", "absent sibling on speakerphone"],
+          "props": ["tide chart", "boat deed", "unsent letter"],
+          "bespoke_hero_set_ideas": ["boathouse_repair_loft"],
+          "containment_rule": "Confine the family reckoning to the coastal sunroom, timber boatshed, and kitchen."
+        }
+      ],
+      "recommended_catalog_sets": [
+        "house_kitchen",
+        "house_hallway_foyer",
+        "house_bathroom",
+        "front_porch_driveway",
+        "house_dining_room",
+        "coffee_shop",
+        "apartment_loft",
+        "house_living_room",
+        "maine_cottage_sunroom_interview",
+        "maine_boatshed_interview"
+      ],
+      "natural_voice_only_roles": [
+        "absent sibling on speakerphone",
+        "estate attorney on speakerphone",
+        "family mediator on phone",
+        "ex-partner voicemail"
+      ],
+      "hero_prop_archetypes": [
+        "unsent letter",
+        "separation term sheet",
+        "deed transfer",
+        "heirloom ring"
+      ],
+      "containment_rule": "Drive tension through unspoken history, shifting emotional alliances, and concrete sacrifices inside <=3 intimate rooms.",
+      "comps": ["Succession", "Marriage Story", "The Bear (Fishes)"]
+    }
+  ],
+  "lenses": [
+    {
+      "lens_id": "hidden_scifi_apocalypse",
+      "family": "genre_mashup",
+      "label": "Hidden Sci-Fi Apocalypse / Closed-World Reveal",
+      "twist_rule": "Grounded mystery or institutional frame hides a quiet post-catastrophe or closed-world sci-fi reality revealed strictly through tabletop exhibits, telemetry, and sealed-door anomalies.",
+      "tone_register": "paranoid_restraint",
+      "genre_override": "scifi",
+      "incompatible_engines": ["eat_the_rich_enclave", "relationship_faultline_chamber"],
+      "comps": ["Paradise"]
+    },
+    {
+      "lens_id": "corporate_memory_scifi",
+      "family": "genre_mashup",
+      "label": "Surgical / Algorithmic Memory-Partition Sci-Fi",
+      "twist_rule": "Mundane workplace or domestic friction conceals a surgical, algorithmic, or memory-partitioning protocol where characters discover prior versions of their own logs.",
+      "tone_register": "clinical_uncanny",
+      "genre_override": "scifi",
+      "incompatible_engines": ["bottle_town_secret", "botched_heist_safehouse"],
+      "comps": ["Severance"]
+    },
+    {
+      "lens_id": "analog_folk_horror",
+      "family": "genre_mashup",
+      "label": "Analog Media / Supernatural Intrusion",
+      "twist_rule": "Realistic procedural or civic inquiry uncovers an eerie supernatural or cursed-media anomaly grounded in concrete physical behavior (never vague 'walls overwriting people' clichés).",
+      "tone_register": "creeping_dread",
+      "genre_override": "horror",
+      "incompatible_engines": ["eat_the_rich_enclave", "moral_triage_crucible"],
+      "comps": ["Widow's Bay"]
+    },
+    {
+      "lens_id": "grounded_paranoid_wiretap",
+      "family": "genre_mashup",
+      "label": "Signal-Forensics & Wiretap Espionage",
+      "twist_rule": "Cross the premise with obsessive audio surveillance, counter-taps, and eavesdropping leverage where what someone overhears flips who holds power.",
+      "tone_register": "cold_paranoia",
+      "genre_override": "thriller",
+      "incompatible_engines": ["relationship_faultline_chamber"],
+      "comps": ["The Conversation", "Three Days of the Condor"]
+    },
+    {
+      "lens_id": "marriage_as_espionage",
+      "family": "genre_mashup",
+      "label": "Intimate Partnership Friction as Covert Op",
+      "twist_rule": "Play a lethal conspiracy or cover-up through the petty, funny, razor-sharp intimacy of two partners forced to keep up a domestic or professional cover together.",
+      "tone_register": "wry_tense_intimacy",
+      "genre_override": null,
+      "incompatible_engines": ["scandal_rashomon", "moral_triage_crucible"],
+      "comps": ["Mr. & Mrs. Smith"]
+    },
+    {
+      "lens_id": "pitch_black_murder_comedy",
+      "family": "tonal_inversion",
+      "label": "Pitch-Black Deadpan Murder Comedy",
+      "twist_rule": "Play a grim body count or high-stakes crisis as razor-sharp deadpan dark comedy driven by bruised egos, bureaucratic absurdity, and petty local rivalries.",
+      "tone_register": "deadpan_dark_comedy",
+      "genre_override": "dark_comedy",
+      "incompatible_engines": ["moral_triage_crucible"],
+      "comps": ["Deadloch"]
+    },
+    {
+      "lens_id": "misfit_exile_office_comedy",
+      "family": "tonal_inversion",
+      "label": "Disgraced Misfit Exile Workplace Comedy",
+      "twist_rule": "Center a lethal crisis on burned-out administrative rejects exiled to a basement hub under an acid-tongued, slovenly boss.",
+      "tone_register": "acerbic_british_satire",
+      "genre_override": "dark_comedy",
+      "incompatible_engines": ["domestic_suburban_thriller", "relationship_faultline_chamber"],
+      "comps": ["Slow Horses"]
+    },
+    {
+      "lens_id": "heartwarming_senior_infiltration",
+      "family": "tonal_inversion",
+      "label": "Empathetic Older Outsider Infiltration",
+      "twist_rule": "Reframe an undercover mole, standoff, or investigation through a gentle, observant older outsider navigating grief, dignity, and disarming politeness.",
+      "tone_register": "warm_wry_mystery",
+      "genre_override": "drama",
+      "incompatible_engines": ["puzzle_box_dystopia", "botched_heist_safehouse"],
+      "comps": ["A Man on the Inside"]
+    },
+    {
+      "lens_id": "reluctant_introvert_satire",
+      "family": "tonal_inversion",
+      "label": "Irritated Introvert Forced-Hero Satire",
+      "twist_rule": "Filter a life-or-death crisis through an exhausted introvert who resents being dragged into heroics and just wants quiet routine back.",
+      "tone_register": "dry_misfit_satire",
+      "genre_override": "dark_comedy",
+      "incompatible_engines": ["scandal_rashomon"],
+      "comps": ["Murderbot", "Pluribus"]
+    },
+    {
+      "lens_id": "bitter_class_farce",
+      "family": "tonal_inversion",
+      "label": "Status-Anxiety Class Satire",
+      "twist_rule": "Treat a dangerous crisis as biting social satire where privilege, NDAs, and status panic matter more to the participants than morality or survival.",
+      "tone_register": "biting_social_satire",
+      "genre_override": "dark_comedy",
+      "incompatible_engines": [],
+      "comps": ["The White Lotus", "Your Friends & Neighbors"]
+    },
+    {
+      "lens_id": "realtime_single_shift",
+      "family": "structural_constraint",
+      "label": "Real-Time Single-Shift Ticking Clock",
+      "twist_rule": "All 6 episodes unfold in unbroken real time across one continuous 60-to-72-minute crisis window where every delay compounds the trap.",
+      "tone_register": "relentless_realtime",
+      "genre_override": null,
+      "incompatible_engines": ["scandal_rashomon"],
+      "comps": ["The Pitt"]
+    },
+    {
+      "lens_id": "live_broadcast_podcast",
+      "family": "structural_constraint",
+      "label": "Live On-Air / Podcast Pressure Cooker",
+      "twist_rule": "Characters duel or negotiate while microphones or cameras are live (or about to go live), turning callers and playback scrubbing into active leverage.",
+      "tone_register": "meta_playalong_suspense",
+      "genre_override": null,
+      "incompatible_engines": ["puzzle_box_dystopia", "botched_heist_safehouse"],
+      "comps": ["Only Murders in the Building"]
+    },
+    {
+      "lens_id": "asymmetric_audio_antagonist",
+      "family": "structural_constraint",
+      "label": "Strictly Voice-Only Antagonist on Open Line",
+      "twist_rule": "The primary antagonist or puppet-master remains strictly voice_only over phone, intercom, or wiretap all season while cameras stay locked on the listener's silent reactions.",
+      "tone_register": "claustrophobic_audio_duel",
+      "genre_override": null,
+      "incompatible_engines": [],
+      "comps": ["The Conversation", "Locke"]
+    },
+    {
+      "lens_id": "rashomon_shifting_pov",
+      "family": "structural_constraint",
+      "label": "Rashomon Shifting-Testimony Structure",
+      "twist_rule": "Each episode reframes the same decisive night from a different participant's compromised memory, exposed through concrete behavioral contradictions.",
+      "tone_register": "forensic_psychological",
+      "genre_override": null,
+      "incompatible_engines": ["hostage_ransom_negotiation"],
+      "comps": ["Adolescence", "Rashomon"]
+    },
+    {
+      "lens_id": "inverted_columbo_open_cards",
+      "family": "structural_constraint",
+      "label": "Inverted Open-Cards Cat-and-Mouse",
+      "twist_rule": "Episode 1 reveals the culprit or secret betrayal upfront; Episodes 2-6 escalate a psychological and tactical vice that forces irreversible mistakes.",
+      "tone_register": "clinical_cat_and_mouse",
+      "genre_override": null,
+      "incompatible_engines": ["moral_triage_crucible"],
+      "comps": ["Columbo", "Poker Face"]
+    }
+  ],
+  "banned_antipatterns": [
+    "Generic straight crime or workplace procedural with no genuine second-half genre, tonal, or structural lens.",
+    "Globe-trotting espionage, highway car chases, helicopter rescues, or sprawling multi-city location hops.",
+    "More than 4 on-camera speaking series regulars or large crowd/action battle setpieces.",
+    "Didactic moralizing speeches explaining the theme aloud instead of subtext and concrete physical/behavioral stakes.",
+    "Hot-mic confession finales where culprits accidentally confess over an open microphone.",
+    "Cliché sci-fi twist: 'they were test subjects in an automated simulation/compliance loop all along' or 'crash the AI with contradictory HR rules'.",
+    "Unfilmable supernatural abstractions like 'the architecture overwrites them' or 'a parasitic memory in the walls'.",
+    "Single-timestamp or single-document verification loops repeated passively across 30 chapters without irreversible power flips."
+  ],
+  "character_name_bank": {
+    "first_names": [
+      "Nora", "Caleb", "Iris", "Darius", "Gideon", "Tessa", "Hector", "Simone",
+      "Owen", "Rhea", "Felix", "Camille", "Rafael", "Vera", "Jonah", "Nadine",
+      "Malcolm", "Sylvie", "Declan", "Priyanka", "Bram", "Leila", "Walter", "Corinne",
+      "Soren", "Hannah", "Tomas", "Audrey", "Kenji", "Paloma", "Gavin", "Esther",
+      "Isaac", "Miriam", "Desmond", "Claire", "Victor", "Anika", "Warren", "Lydia",
+      "Hassan", "Beatrice", "Colin", "Farah", "Martin", "Gloria", "Bennett", "Carmen"
+    ],
+    "last_names": [
+      "Alvarez", "Bauer", "Callahan", "Delgado", "Eaton", "Farrell", "Gallagher", "Halvorsen",
+      "Ibrahim", "Jansen", "Kowalski", "Langley", "Marchetti", "Nolan", "Okafor", "Park",
+      "Quintero", "Ramirez", "Sato", "Taggart", "Ullman", "Valdez", "Whitaker", "Yamamoto",
+      "Zimmer", "Ashford", "Brennan", "Castellano", "Drummond", "Ellison", "Fletcher", "Graves",
+      "Haddad", "Ingram", "Keller", "Lombardi", "MacLeod", "Navarro", "Olsen", "Prescott",
+      "Redmond", "Salazar", "Townsend", "Vega", "Walsh", "Yates", "Zelinski", "Cavanaugh"
+    ],
+    "banned_cliche_names": [
+      "Arthur", "Vance", "Mara", "Maren", "Margo", "Elena",
+      "Julian", "Mercer", "Sterling", "Thorne", "Sloane", "Voss"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+    "genre_id": "emergency_broadcast",
+    "display_name": "The Emergency Broadcast",
+    "description": "A live-news thriller: one anchor at a studio desk covering an escalating event through remote feeds, while the graphics layer — ticker, lower thirds, alert banners — tells a second story the anchor is not allowed to say. The genre that opens the last two untested dimensions: direct address into the lens, and typeset graphics composited over footage, letting story advance via overlay text on reused takes at zero generation cost. On-air composure vs. off-air truth is the engine. Designed as a 4-part short-form vertical drama.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Bulletin",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the broadcast grammar: anchor in direct address, bug and ticker running, the event introduced in official language, first remote feed shown. One off-air beat plants the crack — a producer's earpiece instruction or a feed detail the broadcast doesn't mention. End on a ticker update that arrives before the anchor is told about it."
+            },
+            {
+                "id": "part_2",
+                "name": "The Divergence",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The two channels split: what the feeds and ticker show begins contradicting the official line the anchor reads. Fair Play: the contradicting evidence must be LEGIBLE on screen — in a feed image or graphics text — before anyone names it. A feed degrades or drops (SIGNAL LOST). Off-air, the anchor asks the earpiece a direct question and gets a non-answer. End on the anchor's on-air composure costing visible effort."
+            },
+            {
+                "id": "part_3",
+                "name": "The Script",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The anchor is handed the official script — reassurance language directly contradicted by what the audience (and anchor) can see in the live feed or studio monitor. The earpiece producer applies pressure; the off-air beats carry the real conflict. The anchor begins reading it on-air. End mid-sentence, at the exact word where the anchor stops."
+            },
+            {
+                "id": "part_4",
+                "name": "Off Script",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "The choice, live: the anchor abandons the script and names what the feeds have shown, in plain direct address. The apparatus responds — feed cut, transmission ends via SIGNAL LOST into a stock CARD (test pattern, 'broadcasting suspended'). The last authored ticker or banner line lands the irony. No aftermath; the cut IS the aftermath."
+            }
+        ],
+        "rules": [
+            "Exactly ONE on-camera character (the anchor); the producer/control room is presence: voice_only via earpiece; figures in remote feeds carry render_fidelity: below_noise_floor",
+            "Exactly ONE set declared in the SETS block — the studio; the event exists ONLY through remote feeds and graphics, never as its own scene",
+            "Every shot binds to a declared camera: the clean studio camera(s) plus degraded remote %FEED cameras (CAMERAS block reused from security_cam conventions, degradation profiles mandatory on feeds)",
+            "Every beat declares on_air: true or false — on-air beats composite the declared graphics and permit direct address; off-air beats drop all graphics, forbid lens address, and are where the anchor's mask comes off",
+            "Direct address (eyeline into lens) is permitted ONLY in on-air beats — the first and only genre grammar where a character may look into the camera",
+            "All graphics elements (^NAME) must be declared in the GRAPHICS block; per-beat gfx: states are authored, legible, and monotonic in escalation — graphics text is narrative data with the same status as security_cam timestamps",
+            "The contradiction between official language and observable reality MUST be legible in a feed or graphics element before the anchor names it (Fair Play rule)",
+            "Graphics compile to typeset overlays composited over footage — never generated pixels; a beat may reuse a prior beat's footage with changed gfx text (asset_mode: reuse + overlay), advancing story at zero generation cost",
+            "The earpiece producer's audio follows open_line audio_bed conventions (control-room bed, never the studio's room tone)",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If the studio set does not exist in the standing set catalog, generate a detailed 3D set specification for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "header.GRAPHICS_block": "New top-level header block '== GRAPHICS =='. Declares ^NAME overlay elements with kind (ticker | lower_third | bug | alert_banner | pip), position, and style. Graphics are typeset compositor assets, not generated imagery; ^PIP elements reference a declared %FEED camera for screen-within-screen.",
+        "beat.gfx": "New beat parameter setting the graphics state for the beat, e.g. gfx: ^TICKER(\"NO EVACUATION ORDERED — OFFICIALS\"), ^LOWER_THIRD(\"Grace Okafor — KLW-9 Live Desk\"), ^PIP(%FEED_TRAFFIC). Text payloads are authored narrative content. Unmentioned declared elements persist from the previous on-air beat; gfx: none clears all.",
+        "beat.on_air": "New beat parameter: true | false. Governs the broadcast contract: on-air composites gfx and permits addressing_lens; off-air drops gfx, forbids lens address, switches to naturalistic coverage. The on/off alternation is the genre's dramatic engine and lints as a structural requirement.",
+        "blocking.addressing_lens": "New blocking action: the character's eyeline targets the active camera's lens (direct address). Legal only in on_air: true beats bound to a studio camera.",
+        "beat.reuses": "Composes existing machinery: CAMERAS + degradation + render_fidelity from security_cam for remote feeds; presence: voice_only + audio_bed from open_line for the earpiece producer; >SIGNAL LOST. and >CARD: directives; asset_mode: reuse for footage-with-new-overlay beats."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "any first-hand scene of the event outside feeds and graphics",
+            "direct address in an off-air beat"
+        ],
+        "required_per_part": [
+            "At least one on-air beat and at least one off-air beat (the film breathes between broadcast and backstage)",
+            "At least one legible graphics payload that is narratively load-bearing (ticker line, banner, or PIP)",
+            "Clear Z-axis staging: the desk faces the lens; feeds and monitors sit behind the anchor in depth"
+        ],
+        "notes": "Diegetic justification for 9:16: a streaming-first vertical news channel — the broadcast frame IS the delivery frame, so all graphics are designed portrait-native."
+    },
+    "cinematic_tropes": {
+        "default": "emergency_tv_broadcast_studio",
+        "supported": [
+            {
+                "trope_id": "emergency_tv_broadcast_studio",
+                "display_name": "Emergency Television Broadcast Studio",
+                "description": "High-tension local news broadcast stage under emergency protocol: illuminated ON AIR tally lights, curved anchor desk with emergency script telemetry, cold overhead TV studio key lights, and background production control gallery behind glass window.",
+                "lighting_preset": "news_studio_emergency",
+                "dressing_kits": [
+                    "broadcast_anchor_desk",
+                    "control_room_window",
+                    "studio_camera_rig",
+                    "emergency_crawl_monitor"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "LA",
+            "GR"
+        ],
+        "secondary_axes": [
+            "C1",
+            "PL"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 1,
+            "max_on_camera": 1,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "posture_lock": "seated",
+            "min_zones": 1
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "ANCHOR",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "ECU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front"
+            ]
+        },
+        "constraint_directives": [
+            "Direct-to-Lens Teleprompter Gaze (LA) & Broadcast Lower-Third Chyrons (GR): Keep the solo anchor seated at the broadcast desk locked in frontal direct-to-lens address (`frontal` orientation) while on-screen lower-third graphics/tickers update across the parts."
+        ],
+        "axis_variants": {
+            "LA": {
+                "trigger_keywords": [
+                    "camera two",
+                    "camera 2",
+                    "teleprompter",
+                    "lens",
+                    "gaze",
+                    "look away",
+                    "eye contact",
+                    "red tally"
+                ],
+                "active_axes": [
+                    "LA",
+                    "C1",
+                    "PL"
+                ],
+                "constraint_directives": [
+                    "Direct-to-Lens Eyeline Discipline (LA): Lock the anchor's gaze directly into the primary broadcast lens (`frontal` orientation at `eye_level`) and treat any momentary glance off-axis toward the studio door or secondary monitor as a major dramatic beat."
+                ]
+            },
+            "GR": {
+                "trigger_keywords": [
+                    "ticker",
+                    "crawl",
+                    "chyron",
+                    "lower-third",
+                    "lower third",
+                    "headline",
+                    "banner",
+                    "graphic"
+                ],
+                "active_axes": [
+                    "GR",
+                    "LA",
+                    "C1",
+                    "PL"
+                ],
+                "constraint_directives": [
+                    "On-Screen Broadcast Chyrons & Ticker Progression (GR): Specify explicit lower-third chyrons, breaking-news banners, or bottom crawl text in every part that actively contradict or escalate what the anchor is reading aloud."
+                ]
+            }
+        }
+    }
+}

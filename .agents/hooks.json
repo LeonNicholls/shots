@@ -1,0 +1,30 @@
+{
+  "shots-cost-and-safety-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/cost_and_safety_guard.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "shots-blender-post-edit-check": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/blender_post_edit_check.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

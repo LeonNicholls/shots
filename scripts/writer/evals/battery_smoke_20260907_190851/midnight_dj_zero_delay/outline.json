@@ -1,0 +1,387 @@
+{
+  "title": "The Zero-Delay Transmission",
+  "genre_id": "midnight_dj",
+  "logline": "During a ferocious midnight squall, a late-night radio DJ fielding calls from stranded drivers realizes the violent thunder in a caller's phone is shaking the studio roof with zero delay—and the caller is inside the building.",
+  "setting": {
+    "set_id": "radio_broadcast_booth",
+    "exists_in_catalog": false,
+    "slug": "INT. RADIO BROADCAST BOOTH - NIGHT",
+    "desc": "Soundproof midnight radio broadcast booth with dark charcoal acoustic wedge foam, curved melamine control console, glowing red ON AIR sign over the sound-lock door, and rain-lashed double-pane glass overlooking the pulsing red transmitter mast.",
+    "zones": [
+      "dj_console_zone",
+      "mic_stand_zone",
+      "equipment_rack_zone",
+      "studio_door_zone",
+      "blinds_window_zone"
+    ],
+    "missing_set_description": "A compact 4.5m x 4.0m soundproof broadcast booth designed for late-night radio suspense. North wall features acoustic wedge foam with an illuminated cherry-red ON AIR sign mounted above a heavy sound-lock door with a small wired-glass portal. South wall has floor-to-ceiling double-glazed studio glass with rain streaking down the exterior side and Venetian blinds partially revealing the flashing red transmitter tower light. East wall holds a 19-inch steel equipment rack with flashing VU meters and CRT radar. West wall has wood acoustic diffusers and vinyl storage. Center contains a curved broadcast desk with 12-channel audio mixer, boom-mounted mic, and hybrid phone system.",
+    "missing_set_spec": {
+      "set_id": "radio_broadcast_booth",
+      "slug": "INT. RADIO BROADCAST BOOTH - NIGHT",
+      "description": "Soundproof midnight radio broadcast booth with dark charcoal acoustic wedge foam, curved melamine control console, glowing red ON AIR sign over the sound-lock door, and rain-lashed double-pane glass overlooking the pulsing red transmitter mast.",
+      "dimensions_m": [
+        4.5,
+        4.0,
+        2.8
+      ],
+      "walls": {
+        "east": "Acoustic diffuser wood slat wall with 19-inch equipment rack and CRT radar terminal",
+        "north": "Acoustic foam wedge panels with wall-mounted glowing ON AIR sign and soundproof exit door with glass portal",
+        "south": "Double-pane acoustic studio glass with rain streaking down and view of pulsing red transmission mast through blinds",
+        "west": "Fabric-wrapped acoustic panels with vintage vinyl record shelves and a silent sweep wall clock"
+      },
+      "zones": [
+        {
+          "id": "dj_console_zone",
+          "posture": "seated",
+          "furniture": "Ergonomic leather swivel task chair at curved melamine broadcast desk with recessed 12-channel audio mixer",
+          "facing": "south",
+          "wall": "south",
+          "role": "primary_broadcast"
+        },
+        {
+          "id": "mic_stand_zone",
+          "posture": "seated",
+          "furniture": "Heavy articulating spring-loaded boom arm holding broadcast microphone with foam pop filter",
+          "facing": "south",
+          "wall": "south",
+          "role": "microphone_mount"
+        },
+        {
+          "id": "equipment_rack_zone",
+          "posture": "standing",
+          "furniture": "19-inch steel audio equipment server rack with blinking modular limiter/compressor units and CRT radar",
+          "facing": "west",
+          "wall": "east",
+          "role": "auxiliary_gear"
+        },
+        {
+          "id": "studio_door_zone",
+          "posture": "standing",
+          "furniture": "Heavy sound-lock acoustic door with drop-down rubber seal and wire-mesh viewing portal",
+          "facing": "north",
+          "wall": "north",
+          "role": "entrance_exit"
+        },
+        {
+          "id": "blinds_window_zone",
+          "posture": "standing",
+          "furniture": "Venetian aluminum window blinds overlooking the rain-lashed transmission mast yard",
+          "facing": "south",
+          "wall": "south",
+          "role": "observation"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$BROADCAST_MIC",
+          "placement_type": "surface",
+          "zone": "dj_console_zone",
+          "surface": "mic boom arm at dj_console_zone",
+          "character": null,
+          "prompt": "Matte black Shure SM7B broadcast mic on scissor boom arm.",
+          "role": "hero"
+        },
+        {
+          "id": "$AUDIO_MIXER",
+          "placement_type": "surface",
+          "zone": "dj_console_zone",
+          "surface": "desk surface at dj_console_zone",
+          "character": null,
+          "prompt": "12-channel radio console with motorized faders and dual analog VU meters.",
+          "role": "hero"
+        },
+        {
+          "id": "$STUDIO_HEADPHONES",
+          "placement_type": "held",
+          "zone": "dj_console_zone",
+          "surface": null,
+          "character": "@LEO_VANCE",
+          "prompt": "Professional over-ear monitor headphones with coiled cable.",
+          "role": "solving_clue"
+        },
+        {
+          "id": "$ON_AIR_SIGN",
+          "placement_type": "wall",
+          "zone": "studio_door_zone",
+          "surface": "north wall above door",
+          "character": null,
+          "prompt": "Brushed aluminum box sign with glowing red ON AIR neon letters.",
+          "role": "hero"
+        }
+      ],
+      "lighting": {
+        "contrast": "High contrast chiaroscuro noir ratio 4:1 with harsh red spill from the ON AIR fixture",
+        "fill": "Diffused cool cyan 5600K bounce off acoustic foam",
+        "key": "Warm tungsten 3200K desk gooseneck lamp illuminating mixing board and host face",
+        "palette": "Midnight navy, tungsten amber, cherry neon red, muted storm gray"
+      },
+      "compatible_archetypes": [
+        "interior_standing_1p",
+        "broadcast_booth",
+        "radio_studio"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@LEO_VANCE",
+      "sex": "male",
+      "age": "50s",
+      "role": "Late-Night Radio DJ / Host",
+      "dna": "Weathered 52-year-old radio veteran with silver-streaked dark hair pushed back, deep laugh lines around tired eyes, heavy stubble along a sharp jawline, wearing tortoiseshell glasses and a slouchy posture behind the console.",
+      "voice": "Deep, resonant baritone with a smooth late-night cadence and slight gravel",
+      "wardrobe_default": "Washed charcoal denim shirt over a faded black band t-shirt, loose olive corduroy trousers, and heavy brown leather boots.",
+      "engine": "Desperation to maintain on-air vocal control and calm authority while private terror mounts.",
+      "tics": [
+        "Rhythmically tapping index finger on the master fader knob",
+        "Tugging right earphone off his ear to compare raw room sound with headphone feed",
+        "Rapidly adjusting glasses bridge with thumb"
+      ],
+      "mask_crack": "A sudden stammer in his smooth radio voice followed by a sharp intake of breath as his hand trembles over the mute button.",
+      "gait": "Slow, deliberate slouching lean over the mixing console; shifts into rigid, defensive paralysis.",
+      "business_default": "Riding the gain fader on the mixer with right fingertips while cradling studio headphones with left hand",
+      "softening_target": "A worn silver wedding ring he continuously twists when anxious on air.",
+      "voice_profile": "Intimate, velvety FM-radio baritone; transitions under pressure into a sharp, breathy staccato cadence.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": "high_res_close"
+    },
+    {
+      "name": "@CALLER_DAVID",
+      "sex": "male",
+      "age": "40s",
+      "role": "Stranded Caller / Stalker Intruder",
+      "dna": "Disembodied voice characterized by an unnaturally calm cadence, shallow nasal breathing, and cold, deliberate diction.",
+      "voice": "Soft, flat midwestern tenor with chillingly polite, measured pacing",
+      "wardrobe_default": "Damp dark hooded utility jacket, fingerless grip gloves, and rain-splattered work trousers.",
+      "engine": "To force the host into a terrifying realization of intimate physical proximity without raising his voice.",
+      "tics": [
+        "Pausing mid-sentence to allow ambient studio sounds to register",
+        "Gentle rhythmic clicking of a ballpoint pen near the phone mic"
+      ],
+      "mask_crack": "A low, satisfied throat chuckle when Leo cuts the hallway monitor volume.",
+      "gait": "Slow, predatory stalking pace on carpeted studio corridors.",
+      "business_default": "Holding burner phone close to mouth while pressing an ear against the acoustic door",
+      "softening_target": "An eerie nostalgic politeness, repeatedly thanking Leo for years of midnight companionship.",
+      "voice_profile": "Flat, soft-spoken tenor with a clinical, unhurried cadence and subtle rhythmic pauses.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Station HVAC compressor drone, zero-delay studio monitor bleed, subtle carpet floorboard creak",
+        "claimed": "Wipers slapping against windshield, heavy rain drumming on car roof, distant highway rumble"
+      },
+      "render_fidelity": "below_noise_floor"
+    }
+  ],
+  "props": [
+    {
+      "name": "$BROADCAST_MIC",
+      "prompt": "Professional matte black Shure SM7B broadcast microphone with cylindrical foam windscreen on an adjustable scissor boom arm.",
+      "narrative_role": "Primary vocal capture for the host; records his shifting composure from suave confidence to whispered terror.",
+      "initial_placement": "surface({mic_stand_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$AUDIO_MIXER",
+      "prompt": "12-channel radio broadcast mixing console with linear motorized faders, illuminated red mute buttons, and dual analog needle VU meters.",
+      "narrative_role": "12-channel audio console used by Leo to balance caller levels, mute the live airchain, and isolate the hallway monitor pot.",
+      "initial_placement": "surface({dj_console_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$STUDIO_HEADPHONES",
+      "prompt": "Over-ear professional studio monitor headphones with thick padded headband and coiled black cable plugged into console jack.",
+      "narrative_role": "The primary investigative clue prop: allows Leo to detect the acoustic synchronization of thunder and zero broadcast latency.",
+      "initial_placement": "held(@LEO_VANCE)",
+      "held_by": "@LEO_VANCE",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$ON_AIR_SIGN",
+      "prompt": "Rectangular brushed aluminum light box mounted above the soundproof door with glowing cherry-red neon acrylic lettering: ON AIR.",
+      "narrative_role": "Visual anchor for live broadcasting; flickers ominously during the storm power surges.",
+      "initial_placement": "surface({studio_door_zone}, wall_mount)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$ROTARY_PHONE_HYBRID",
+      "prompt": "Broadcast telco phone hybrid unit with illuminated flashing line buttons and caller-hold toggle switches.",
+      "narrative_role": "Telco interface routing the caller into the mixer with flashing line indicator LEDs.",
+      "initial_placement": "surface({dj_console_zone}, left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$RADAR_MONITOR",
+      "prompt": "Flickering CRT weather radar terminal displaying green-and-yellow Doppler precipitation bands across the county map.",
+      "narrative_role": "CRT weather display providing visual proof that the storm is centered solely over the studio mountain.",
+      "initial_placement": "surface({equipment_rack_zone}, top_shelf)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$COFFEE_MUG",
+      "prompt": "Heavy white ceramic diner coffee mug with WKLY 94.7 FM logo in faded navy print.",
+      "narrative_role": "Physical anchor for the host; coffee surface ripples when thunder shakes the building.",
+      "initial_placement": "surface({dj_console_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$NOTEPAD",
+      "prompt": "Yellow legal notepad with handwritten call logs and station ad copy scribbled in blue ink.",
+      "narrative_role": "Legal pad where Leo logs caller locations and timestamps.",
+      "initial_placement": "surface({dj_console_zone}, center_right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$PEN",
+      "prompt": "Brushed metal ballpoint pen with click mechanism.",
+      "narrative_role": "Writing instrument paired with the notepad.",
+      "initial_placement": "held(@LEO_VANCE)",
+      "held_by": "@LEO_VANCE",
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "During a ferocious midnight thunderstorm, graveyard FM host Leo Vance takes a live call from a driver claiming to be stranded 40 miles away on Route 9, only to realize the thunder on the line hits the studio roof with zero delay—and the station's unbuffered broadcast audio is echoing directly through the caller's phone.",
+  "status_quo_baseline": "Leo Vance anchors the 2:00 AM graveyard shift on WKLY 94.7 FM ('The Night Wire'), projecting a calm, soothing presence as he fields live calls from long-haul truckers and stranded motorists along stormy state highways.",
+  "anomaly_or_flaw": "Decisive physical or sensory contradiction",
+  "dramatic_reversal": "In Part 4, Leo realizes David is not forty miles away on Route 9, but inside the transmitter facility hallway. When Leo cuts the master monitor fader on the console, the background echo in David's phone line vanishes instantly, confirming zero-latency proximity. David then taps on the acoustic viewing window in sync with his phone line as the door handle begins to slowly turn.",
+  "crime": "During a ferocious midnight thunderstorm, graveyard FM host Leo Vance takes a live call from a driver claiming to be stranded 40 miles away on Route 9, only to realize the thunder on the line hits the studio roof with zero delay—and the station's unbuffered broadcast audio is echoing directly through the caller's phone.",
+  "alibi": "Leo Vance anchors the 2:00 AM graveyard shift on WKLY 94.7 FM ('The Night Wire'), projecting a calm, soothing presence as he fields live calls from long-haul truckers and stranded motorists along stormy state highways.",
+  "flaw": "Decisive physical or sensory contradiction",
+  "columbo_turn": "In Part 4, Leo realizes David is not forty miles away on Route 9, but inside the transmitter facility hallway. When Leo cuts the master monitor fader on the console, the background echo in David's phone line vanishes instantly, confirming zero-latency proximity. David then taps on the acoustic viewing window in sync with his phone line as the door handle begins to slowly turn.",
+  "loop_spec": null,
+  "cameras": [
+    {
+      "id": "%CAM_01_CONSOLE",
+      "mount": "tripod(south, {dj_console_zone}), height_m: 1.3",
+      "lens": "35mm prime, f/1.8 shallow depth of field",
+      "mode": "color_lowlight",
+      "degradation": "clean filmic 4k, subtle anamorphic streak",
+      "osd": null
+    },
+    {
+      "id": "%CAM_02_MIC_ECU",
+      "mount": "articulating_arm(east, {mic_stand_zone}), height_m: 1.2",
+      "lens": "85mm macro, tilt: -10",
+      "mode": "color_lowlight",
+      "degradation": "macro detail, high-contrast bokeh reflections",
+      "osd": null
+    },
+    {
+      "id": "%CAM_03_DOOR_WIDE",
+      "mount": "wall(south_corner, {studio_door_zone}), height_m: 2.2",
+      "lens": "24mm wide, tilt: -20",
+      "mode": "color_lowlight",
+      "degradation": "deep shadow chiaroscuro, red neon spill",
+      "osd": null
+    }
+  ],
+  "graphics": [
+    {
+      "id": "^ON_AIR_BANNER",
+      "kind": "bug",
+      "position": "top_left",
+      "style": "Solid crimson red badge with glowing white sans-serif text [● LIVE ON AIR - WKLY 94.7 FM]"
+    },
+    {
+      "id": "^CALLER_ID",
+      "kind": "lower_third",
+      "position": "lower_third",
+      "style": "Translucent dark glass lower-third with cyan monospace text [LINE 1: DAVID - ROUTE 9 / PINE RIDGE]"
+    },
+    {
+      "id": "^STATION_BUG",
+      "kind": "bug",
+      "position": "top_left",
+      "style": "Small glowing amber station logo in top corner reading [94.7 THE NIGHT WIRE]"
+    }
+  ],
+  "series_spec": null,
+  "motifs": [
+    {
+      "name": "&HIGHWAY_RAIN",
+      "dna": "Cinematic vertical b-roll cuts of blinding torrential rain sweeping across black asphalt and streaking across neon transmission tower beacons."
+    },
+    {
+      "name": "&PULSING_TOWER_BEACON",
+      "dna": "The rhythmic, hypnotic ruby-red pulse of the station transmitter beacon cutting through rain-streaked window blinds."
+    }
+  ],
+  "causal_ledger": {
+    "incident_time": "02:14:10 AM",
+    "discovery_time": "02:17:35 AM",
+    "claimed_timeline": "02:00 AM - Caller claims to be driving eastbound on Route 9; 02:08 AM - Caller claims vehicle broke down near mile marker 78 in Pine Ridge (40 miles west); 02:14 AM - Caller claims the severe storm front just made landfall directly over his windshield.",
+    "actual_timeline": "01:30 AM - Stalker/caller breaches station outer security with a stolen technician pass; 02:00 AM - Caller steps into the acoustic hallway directly outside the broadcast booth; 02:08 AM - Caller dials studio line 1 on a mobile burner; 02:14 AM - A lightning strike directly over the transmitter tower produces an instantaneous roof thunderclap recorded simultaneously on phone and room mic; 02:17 AM - Caller taps on the booth glass viewing portal in sync with phone clicks.",
+    "physical_rate_or_duration": "Speed of sound in air at 18°C is 342.2 m/s (~1,122 ft/s), dictating a 188.4-second propagation delay over 40 miles. The WKLY digital FM airchain introduces a fixed 7.42-second digital buffer delay for FCC compliance and HD multiplexing. Zero-latency acoustic bleed (<15ms) is physically impossible over broadcast airwaves and exclusively proves direct physical proximity to the studio monitor speakers.",
+    "causal_exclusivity": "The simultaneous thunderclap rules out regional highway locations (Pine Ridge at 40 miles distance requires a 188.4-second acoustic lag). Furthermore, the unbuffered acoustic leakage of Leo's live voice into the caller's phone line rules out any FM/digital radio broadcast receiver (which imposes an unavoidable 7.42-second digital HD airchain buffer). This uniquely and exclusively isolates the caller to within 5 meters of the control room hallway monitor."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Graveyard Shift",
+      "dramatic_goal": "Establish the late-night booth: rain against acoustic glass, glowing ON AIR sign, host cueing up the call-in line. Leo introduces WKLY 94.7 FM atop Black Mountain. First caller dials in claiming to be stalled on Route 9 during the squall.",
+      "key_props_used": [
+        "$BROADCAST_MIC",
+        "$AUDIO_MIXER",
+        "$STUDIO_HEADPHONES",
+        "$ON_AIR_SIGN",
+        "$ROTARY_PHONE_HYBRID"
+      ],
+      "part_cliffhanger": "The caller describes the squall hitting his windshield—and an ear-splitting crack of thunder rocks the phone line at the exact microsecond the studio ceiling violently shudders."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Roadside Anomaly",
+      "dramatic_goal": "Caller describes being stranded 40 miles out near Pine Ridge. Atmospheric b-roll montage of rain-soaked highway. The caller's background audio bed reveals an acoustic detail—a rhythmic mechanical drone matching the station's HVAC compressor—that alarms Leo. Leo checks Doppler radar and sees the storm front is exclusively over Black Mountain.",
+      "key_props_used": [
+        "$STUDIO_HEADPHONES",
+        "$AUDIO_MIXER",
+        "$RADAR_MONITOR",
+        "$BROADCAST_MIC",
+        "$COFFEE_MUG"
+      ],
+      "part_cliffhanger": "The radar confirms zero storm activity near Pine Ridge—the squall is centered squarely over the station's transmitter."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Zero-Delay Feed",
+      "dramatic_goal": "Leo mutes the on-air feed to speak directly off-mic to the caller. Through his headphones, Leo hears his own off-mic vocal cue leaking faintly through David's phone with zero broadcast delay (impossible across an FM airchain with 7.4s latency). Leo realizes the caller is listening to the hallway studio monitor.",
+      "key_props_used": [
+        "$AUDIO_MIXER",
+        "$STUDIO_HEADPHONES",
+        "$BROADCAST_MIC",
+        "$ON_AIR_SIGN",
+        "$NOTEPAD",
+        "$PEN"
+      ],
+      "part_cliffhanger": "Leo pulls down the hallway monitor fader pot—and the background voice on David's phone cuts to dead, hollow silence."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Final Transmission",
+      "dramatic_goal": "Checkmate: David admits he has been in the building all night. The red transmitter beacon flashes through the blinds as David taps three times on the soundproof glass portal in sync with phone clicks, while the brass door handle begins to slowly turn.",
+      "key_props_used": [
+        "$BROADCAST_MIC",
+        "$STUDIO_HEADPHONES",
+        "$ON_AIR_SIGN",
+        "$ROTARY_PHONE_HYBRID"
+      ],
+      "part_cliffhanger": "Leo whispers a final sign-off into the live mic as the heavy studio door latch clicks open."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "set_id": "hospital_nurses_station",
+  "slug": "INT. HOSPITAL NURSES STATION - DAY",
+  "description": "Hospital nurses' station + corridor \u2014 10.0m \u00d7 6.0m \u00d7 2.7m. The\nlargest set in the Wave 2 corpus and the canonical \"hospital\nwing\" anchor: a working nurses' station on the south side with\na perpendicular corridor running E-W across the north side,\npatient-room doors lining the corridor wall, and a daylight\nwindow terminating the corridor view at the west end.\n\nLayout (origin at floor center, long axis east-west):\n  - Corridor: north half (y=0..+3), full 10m E-W, ENCLOSED by\n    full-height partition wall at y=0 (the partition has the\n    counter as a service window cut into it; staff door on east\n    end for nurse access)\n  - Nurses' station: south half (y=-3..0), enclosed behind the\n    partition\n  - Counter at the partition (y=-0.50..0): patron-facing high\n    front (1.10m) + service window opening (z=1.10..2.10) +\n    wall header above (z=2.10..H) + lower work surface behind\n    (0.75m)\n  - Staff door on partition at x=+4.0, allows nurse entry from\n    corridor into the enclosed station\n  - 2 patient room doors on north wall at x=\u00b13, leading to\n    rooms beyond (NB2 paints signage / room numbers)\n  - Corridor end door on east wall at y=+1.5 \u2014 \"main hallway\n    continues that way\"\n  - Window on west wall at y=+1.5, sill 0.85, head 2.30 \u2014 the\n    iconic \"hallway leading to light\" composition\n  - Whiteboard on south wall behind station (NB2 paints patient\n    list, room assignments, schedules)\n  - 3 waiting chairs along corridor's north wall, facing south\n    \u2014 for \"anxious family in the hallway\" beats\n  - 4 filing cabinets along station's west wall, drawers face\n    east \u2014 fills the visible space behind the counter\n  - 2 office chairs at the counter desk; 2 computer monitors\n    on the desk (hidden from corridor by the high counter front,\n    visible from station-side)\n  - 6 ceiling fluorescents in 3\u00d72 grid: 3 along corridor at\n    y=+1.5, 3 over station at y=-1.5; energy 350 (bright clinical)\n  - Daylight shaft from west window casting down the corridor\n\nAction zones (8) \u2014 sized for the cinematic vocabulary:\n  nurse_at_station_zone   \u2014 west chair, working at desk\n  second_nurse_zone       \u2014 east chair, second nurse\n  counter_visitor_zone    \u2014 corridor side of counter, leaning on\n                            it (\"Where's my mother?\")\n  corridor_walking_zone   \u2014 mid-corridor, walk-and-talk position\n  waiting_chair_zone      \u2014 center waiting chair, \"anxious family\"\n  patient_door_W_zone     \u2014 at the west patient room door\n  patient_door_E_zone     \u2014 at the east patient room door\n  corridor_end_zone       \u2014 at the east-wall corridor end door,\n                            entry/exit (\"doctor arriving, code blue\")\n\nThe partition-wall fix was discovered during cycles validation:\nthe original counter-only boundary read as one open room because\nthe upper space (z=1.10..H) was visually continuous. Hospital\ncorridors require enclosure on both long sides; the partition +\nservice-window pattern creates a proper enclosed corridor while\npreserving the patron-counter interaction. This is now the\ncanonical pattern for any \"service window in a wall\" set \u2014\nDMV counters, clerk windows, hotel reception, will-call ticket\nbooths.",
+  "dimensions_m": [
+    10.0,
+    7.0,
+    3.0
+  ],
+  "walls": {
+    "north": "With 2 patient doors with back office doors and records",
+    "south": "Solid; whiteboard mounted on interior face with main building entrance",
+    "east": "Clean plaster wall with hospital counter trim with waiting lounge seating",
+    "west": "Clean plaster wall with hospital counter trim with service counter and desks"
+  },
+  "zones": [
+    {
+      "id": "staff_behind_counter_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "east",
+      "wall": "west",
+      "role": "staff",
+      "description": "Staff seated behind the reception counter facing incoming public."
+    },
+    {
+      "id": "visitor_at_counter_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "visitor",
+      "description": "Visitor standing at the counter interacting with staff."
+    },
+    {
+      "id": "waiting_bench_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "visitor",
+      "description": "Seated in the waiting lounge chairs."
+    },
+    {
+      "id": "entrance_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering through the main lobby doors."
+    },
+    {
+      "id": "nurse_at_station_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "second_nurse_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "counter_visitor_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "corridor_walking_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$VITALS_MONITOR",
+      "placement_type": "surface",
+      "zone": "patient_in_bed_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Digital hospital vitals telemetry monitor with glowing green EKG pulse",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$MEDICAL_CLIPBOARD",
+      "placement_type": "surface",
+      "zone": "bedside_standing_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Stainless steel medical clipboard with diagnostic charts",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "across_a_counter_2p",
+    "walking_corridor_2p",
+    "waiting_room_2p",
+    "crowd_protagonist",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "reception_lobby",
+  "lighting_preset": "hospital_nurses_station",
+  "dressing_kits": [
+    "hospital_nurses_station_kit",
+    "architectural_trim"
+  ]
+}

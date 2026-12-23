@@ -1,0 +1,113 @@
+{
+  "set_id": "convenience_store",
+  "slug": "INT. CONVENIENCE STORE - DAY",
+  "description": "Convenience store / small grocery \u2014 10.0 \u00d7 8.0 \u00d7 2.7m. Modern\ngray retail style. The defining elements are TWO DOUBLE-SIDED\nGONDOLA AISLES running N-S through the center, FIVE VERTICAL\nSINGLE-DOOR COMMERCIAL REFRIGERATORS along the north wall (the\niconic \"cooler wall\"), an ICE CREAM CHEST FREEZER along the\neast wall, SINGLE-SIDED WALL SHELVING along the west wall, a\nCHECKOUT COUNTER in the SW corner with a CIGARETTE CABINET\nWALL mounted above it, and a STOREFRONT GLASS DOOR offset east\non the south wall.\n\nCinematic vocabulary:\n  - The robbery \u2014 gun across the counter, \"give me the money,\n    all of it\", clerk's hands going up, robber pacing\n  - The clerk reading magazine \u2014 dead-eyed graveyard shift,\n    bell jingling at door entry\n  - The chase down the aisles \u2014 cop pursuing suspect, gondolas\n    as obstacles, the cross-aisle dodge\n  - The midnight beer run \u2014 lonely customer at the cooler\n    wall, blue light from inside the fridge on their face\n  - The post-tragedy comfort buy \u2014 character at counter\n    buying cigarettes and a lottery ticket\n  - The hostage situation \u2014 clerk hidden under counter, robber\n    pacing the aisles with gun\n  - The kid stealing candy \u2014 small thief stealthily working\n    an aisle, the over-shoulder reveal\n  - The Tarantino moment \u2014 characters arguing over snacks\n    and pop in front of the chest freezer\n  - The CCTV reveal \u2014 surveillance footage POV from corner\n    camera looking down at the counter\n  - The energy-drink reach \u2014 forensic flashback \"what was she\n    buying?\" close-up on the cooler door opening\n  - The end-of-shift cleanup \u2014 clerk wiping the counter,\n    bringing in the sidewalk display\n  - The storefront-window shot \u2014 customer visible from the\n    outside through glass door, bell ringing as they leave\n\nDistinguished from existing sets:\n  - vs warehouse: retail-organized, customer-facing displays,\n    smaller and more curated, has checkout/refrigeration/\n    product display features specific to consumer retail.\n  - vs office_break_room: not employee space, full retail\n    store with multiple aisles and a serving counter.\n  - vs restaurant_booth: not for eating, no booth seating,\n    all goods are pre-packaged.\n  - vs tavern: not a bar, retail-only, no alcohol service.\n  - First set with: DOUBLE-SIDED GONDOLA SHELVING running\n    through the center (2 aisles), VERTICAL COMMERCIAL\n    REFRIGERATORS as a wall of coolers, CHEST ICE CREAM\n    FREEZER (horizontal with glass top), CHECKOUT COUNTER\n    with CIGARETTE CABINET WALL behind clerk (the iconic\n    wall of locked-glass cigarette displays), SINGLE-SIDED\n    WALL SHELVING along perimeter wall, STOREFRONT GLASS\n    DOOR.\n\nLayout (origin at floor center; door on SOUTH wall offset east):\n  - Floor: LINOLEUM_PALE (institutional polished tile)\n  - Walls: WALL_PAINT_OFF_WHITE (clean retail neutral)\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - 2 GONDOLA AISLES running N-S through center:\n    * Gondola 1 at x=-1.5, y range -1 to +3 (length 4m)\n    * Gondola 2 at x=+1.5, y range -1 to +3 (length 4m)\n    * Each: 0.80m wide \u00d7 4.0m long \u00d7 1.80m tall\n    * Solid body: STEEL_GREY_DARK (DARK ANCHOR mass\n      on each gondola)\n    * 4 SHELF SURFACES per side (8 per gondola): each\n      0.40m deep \u00d7 4.0m long \u00d7 0.03m thick at z=0.30,\n      0.70, 1.10, 1.50, METAL_BRUSHED_STEEL (lighter\n      shelves protrude from each side for visible\n      \"shelving unit\" structure \u2014 NB2 paints product\n      display on shelves)\n  - 5 COMMERCIAL REFRIGERATORS along NORTH wall:\n    * Each: 0.78m wide \u00d7 0.80m deep \u00d7 2.10m tall\n    * Body: STEEL_GREY_DARK (the iconic dark cooler\n      frame)\n    * Glass front door: 0.78 \u00d7 0.04 \u00d7 1.95m at front\n      face, GLASS_CLEAR (Transparent BSDF \u2014 NB2 paints\n      interior wire shelves with bottles/cans/products\n      visible through glass)\n    * y center: +3.60 (touching north wall)\n    * x centers: -1.6, -0.8, 0.0, +0.8, +1.6 (5 fridges\n      centered, with 0.02m visible seams between)\n    * The \"cooler wall\" \u2014 full north wall feature\n  - ICE CREAM CHEST FREEZER along EAST wall:\n    * Rotated parallel to east wall (long axis N-S)\n    * Body: 0.80 \u00d7 1.50 \u00d7 0.85m at (+4.60, -1.5, 0.425),\n      STEEL_GREY_DARK\n    * Glass top: 0.80 \u00d7 1.50 \u00d7 0.10m at (+4.60, -1.5,\n      0.90), GLASS_CLEAR (NB2 paints ice cream tubs\n      visible through glass)\n  - SINGLE-SIDED WALL SHELVES along WEST wall:\n    * Length: 6.0m (y range -3 to +3)\n    * Depth: 0.40m extending into room from wall\n    * Back panel: 0.05 \u00d7 6.0 \u00d7 2.10 at (x=-4.95),\n      STEEL_GREY_DARK\n    * 5 SHELF SURFACES at z=0.30, 0.70, 1.10, 1.50,\n      1.90: each 0.40 \u00d7 6.0 \u00d7 0.03, METAL_BRUSHED_STEEL\n  - CHECKOUT COUNTER (south wall, west portion):\n    * Length: 3.0m (x range -4.5 to -1.5)\n    * Depth: 0.80m (y range -4.0 to -3.20)\n    * Height: 1.10m\n    * Front body: 3.0 \u00d7 0.80 \u00d7 1.10m at (-3, -3.60,\n      0.55), STEEL_GREY_DARK\n    * Top with overhang: 3.10 \u00d7 0.85 \u00d7 0.04m at\n      (-3, -3.575, 1.12), STONE_COUNTER_LIGHT\n    * NB2 paints register, scanner, lottery display,\n      impulse buys\n  - CIGARETTE CABINET WALL above counter:\n    * Mounted on south wall behind clerk\n    * x range: -4.5 to -1.5 (matches counter)\n    * z range: 1.30 to 2.50 (height 1.20m)\n    * Depth: 0.30m extending from wall\n    * Body: 3.0 \u00d7 0.30 \u00d7 1.20m at (-3, -3.85, 1.90),\n      WOOD_DARK (warm dark anchor \u2014 the locked\n      cigarette display)\n    * Glass front: 3.0 \u00d7 0.04 \u00d7 1.20m at (-3, -3.70,\n      1.90), GLASS_CLEAR\n    * NB2 paints individual cigarette packs in vertical\n      columns visible through glass, with wooden\n      shelf dividers\n  - STOREFRONT GLASS DOOR:\n    * South wall, offset east at x=+3\n    * 1.0m \u00d7 2.10m\n    * Door material: GLASS_CLEAR (transparent storefront)\n    * Frame trim: METAL_BRUSHED_STEEL (chrome trim)\n    * Knob: METAL_BRUSHED_STEEL\n  - 8 ceiling fluorescents (4 cols \u00d7 2 rows) at energy\n    150 \u2014 bright commercial retail lighting calibrated\n    for white-walled rooms\n\nMaterials \u2014 modern gray retail palette:\n  - Floor: LINOLEUM_PALE (light institutional tile)\n  - Walls: WALL_PAINT_OFF_WHITE (light)\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - Gondola bodies: STEEL_GREY_DARK (DARK ANCHOR \u2014 2 large\n    masses in center)\n  - Gondola shelves: METAL_BRUSHED_STEEL (lighter shelf\n    surfaces protruding from dark gondola bodies)\n  - Refrigerator bodies: STEEL_GREY_DARK (DARK ANCHOR \u2014\n    full N wall)\n  - Refrigerator door glass: GLASS_CLEAR\n  - Ice cream freezer body: STEEL_GREY_DARK\n  - Freezer glass top: GLASS_CLEAR\n  - Wall shelf back panel: STEEL_GREY_DARK\n  - Wall shelf surfaces: METAL_BRUSHED_STEEL\n  - Counter front: STEEL_GREY_DARK (DARK ANCHOR \u2014 south\n    wall west)\n  - Counter top: STONE_COUNTER_LIGHT (light highlight)\n  - Cigarette cabinet body: WOOD_DARK (warm dark anchor \u2014\n    the iconic display)\n  - Cigarette cabinet glass: GLASS_CLEAR\n  - Storefront door: GLASS_CLEAR\n  - Door trim: METAL_BRUSHED_STEEL (chrome storefront)\n  - Door knob: METAL_BRUSHED_STEEL\n  - Fluorescent panels: EMISSIVE_FLUORESCENT\n\nAction zones (8):\n  clerk_at_counter_zone     \u2014 behind counter (-3, -3.60,\n                              0) facing N \u2014 the graveyard-\n                              shift clerk pose, behind\n                              cash register\n  customer_at_counter_zone  \u2014 at counter front (-3, -2.7,\n                              0) facing S \u2014 the customer/\n                              robber/comfort-buyer pose\n  browsing_W_aisle_zone     \u2014 between W wall shelves and\n                              gondola 1 (-3, 0, 0) facing\n                              E \u2014 the W aisle browse pose\n  browsing_central_aisle_zone \u2014 between the two gondolas\n                                (0, 0, 0) facing E \u2014 THE\n                                CHASE BLOCKING POSITION,\n                                the central aisle that\n                                leads to the cooler wall\n  browsing_E_aisle_zone     \u2014 between gondola 2 and east\n                              wall (+3, 0, 0) facing E \u2014\n                              the E aisle browse pose\n  at_freezer_zone           \u2014 at ice cream chest freezer\n                              (+3.6, -1.5, 0) facing E \u2014\n                              the meet-cute / Tarantino\n                              argument blocking\n  at_fridge_zone            \u2014 at refrigerator wall (0,\n                              +2.5, 0) facing N \u2014 the\n                              midnight beer run, the\n                              energy-drink reach\n  door_entry_zone           \u2014 at storefront door (+3,\n                              -3.5, 0) facing N \u2014 the\n                              bell-rings entry, the\n                              customer arrival, the\n                              robber's entrance\n\nIconic shots:\n  - Master wide \u2014 camera at SE corner (+4.5, -3.7, 1.7),\n    look NW: storefront foreground, full store revealed,\n    gondolas + cooler wall + checkout counter visible\n  - Down the central aisle \u2014 camera at (0, -2, 1.65) look\n    N at (0, +3.5, 1.5): tunnel-vision shot through the\n    gondolas to the cooler wall\n  - The robbery \u2014 camera at (-2, -2.5, 1.5) look at\n    (-3, -3.6, 1.6): three-quarter on counter showing\n    clerk's face above counter top, cigarette cabinet\n    looming behind, robber's shoulder in foreground\n  - The cooler-wall midnight buy \u2014 camera at (0, +1, 1.4)\n    look at (0, +3.5, 1.4): customer's POV walking up to\n    fridges, the blue light of cooler interiors visible\n  - The chest freezer Tarantino \u2014 camera at (+1.5, -2,\n    1.5) look at (+4.5, -1.5, 1.0): two characters\n    argued over the freezer in middle ground, full east\n    wall context\n  - The CCTV-corner shot \u2014 camera at (-4.5, +3.5, 2.5)\n    look at (0, -3, 0.5): high corner POV looking down\n    at counter and aisles, surveillance camera framing\n  - The chase break-out \u2014 camera at (+3, -3, 1.65) look\n    at (-3, +3, 1.5): diagonal through store, suspect\n    running toward the back, cop foreground\n  - The clerk's POV reverse \u2014 camera at clerk eye level\n    (-3, -3.6, 1.65) look S at door (+3, -4, 1.65):\n    full view of customer space, door visible at right\n  - Ice cream freezer top-down \u2014 camera at (+4.6, -1.5,\n    1.8) look down: showing the glass top opening up,\n    the iconic moment\n  - NE-counter master \u2014 22.78mm wide camera at (+4.89,\n    -0.96, 1.78) look SW at (1.93, -3.71, 1.0): east\n    aisle POV across the gondolas toward checkout counter\n    and cigarette cabinet, full store depth visible",
+  "dimensions_m": [
+    10.0,
+    8.0,
+    3.0
+  ],
+  "walls": {
+    "north": "Commercial metal shelving and grocery products with display shelving behind counter",
+    "south": "Glass_clear (transparent storefront) with store entrance door",
+    "east": "Commercial metal shelving and grocery products with curio cases",
+    "west": "Commercial metal shelving and grocery products with curio cases"
+  },
+  "zones": [
+    {
+      "id": "clerk_behind_counter_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "clerk",
+      "description": "Standing behind the counter inspecting items or ringing register."
+    },
+    {
+      "id": "customer_at_counter_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "customer",
+      "description": "Standing in front of the counter presenting item to clerk."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering shop from street doorway."
+    },
+    {
+      "id": "clerk_at_counter_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_storage_door_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "browsing_W_aisle_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "browsing_central_aisle_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "browsing_E_aisle_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "across_a_counter_2p",
+    "crowd_protagonist",
+    "bar_counter_2p"
+  ],
+  "cinematic_trope": "retail_counter",
+  "lighting_preset": "convenience_store",
+  "dressing_kits": [
+    "convenience_store_kit",
+    "architectural_trim"
+  ]
+}

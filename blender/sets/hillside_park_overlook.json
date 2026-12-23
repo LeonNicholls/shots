@@ -1,0 +1,1814 @@
+{
+  "set_id": "hillside_park_overlook",
+  "blend_path": "blender/sets/hillside_park_overlook.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    14.1,
+    12.1,
+    4.54
+  ],
+  "lighting_style": "natural late-afternoon daylight",
+  "lighting_preset": "golden_hour",
+  "summary": "An open-air hillside park overlook featuring a flagstone terrace, ornate iron railings, a memorial bench, and late-afternoon western sunlight.",
+  "description": "This open-air 14m by 12m hillside park overlook features a weathered flagstone terrace bordered by a curved stone retaining wall and an ornate iron safety railing. Bathed in realistic late-afternoon daylight with crisp western sun contrast, the serene mood is enhanced by a carved stone memorial bench, potted marigolds, and custodian tools.",
+  "keywords": [
+    "hillside",
+    "park",
+    "overlook",
+    "terrace",
+    "outdoor",
+    "golden hour",
+    "memorial bench",
+    "wrought-iron"
+  ],
+  "compatible_archetypes": [
+    "bench_park_2p",
+    "mexican_standoff_triangular"
+  ],
+  "action_zones": [
+    {
+      "name": "entry_gate_zone",
+      "blender_name": "entry_gate_zone",
+      "aliases": [
+        "entry_gate_zone",
+        "gate",
+        "entry gate",
+        "north gate",
+        "entrance"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        4.35,
+        0.0
+      ]
+    },
+    {
+      "name": "iron_railing_zone",
+      "blender_name": "iron_railing_zone",
+      "aliases": [
+        "iron_railing_zone",
+        "railing",
+        "iron railing",
+        "overlook railing",
+        "rail"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.65,
+        -4.55,
+        0.0
+      ]
+    },
+    {
+      "name": "retaining_wall_zone",
+      "blender_name": "retaining_wall_zone",
+      "aliases": [
+        "retaining_wall_zone",
+        "retaining wall",
+        "crack",
+        "fracture",
+        "weep hole"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        4.421,
+        1.1,
+        0.0
+      ]
+    },
+    {
+      "name": "stone_bench_zone",
+      "blender_name": "stone_bench_zone",
+      "aliases": [
+        "stone_bench_zone",
+        "bench",
+        "stone bench",
+        "memorial bench",
+        "planter ledge"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "outdoor_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -4.31,
+        -0.18,
+        0.0
+      ],
+      "chair_object": "Limestone_Memorial_Bench",
+      "surface_object": "Limestone_Memorial_Bench",
+      "seat_pan_z": 0.46
+    },
+    {
+      "name": "stone_bench_zone_b_zone",
+      "blender_name": "stone_bench_zone_b",
+      "aliases": [
+        "stone_bench_zone_b",
+        "bench right",
+        "stone bench seat 2"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "outdoor_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -4.31,
+        -1.08,
+        0.0
+      ],
+      "chair_object": "Limestone_Memorial_Bench",
+      "surface_object": "Limestone_Memorial_Bench",
+      "seat_pan_z": 0.46
+    },
+    {
+      "name": "terrace_center_zone",
+      "blender_name": "terrace_center_zone",
+      "aliases": [
+        "terrace_center_zone",
+        "center",
+        "terrace center",
+        "work stool",
+        "flagstone apron"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.65,
+        0.55,
+        0.0
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "blue_enamel_mug",
+      "blender_name": "BLUE_ENAMEL_MUG",
+      "aliases": [
+        "blue_enamel_mug",
+        "blue mug",
+        "enamel mug",
+        "camp mug"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.05,
+        -0.4,
+        0.464
+      ]
+    },
+    {
+      "name": "brass_padlock",
+      "blender_name": "BRASS_PADLOCK",
+      "aliases": [
+        "brass_padlock",
+        "padlock",
+        "brass lock",
+        "municipal lock"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        1.25,
+        -4.85,
+        0.15
+      ]
+    },
+    {
+      "name": "iced_tea_thermos",
+      "blender_name": "ICED_TEA_THERMOS",
+      "aliases": [
+        "iced_tea_thermos",
+        "thermos",
+        "flask",
+        "iced tea"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.1,
+        -0.33,
+        0.464
+      ]
+    },
+    {
+      "name": "marigold_pots",
+      "blender_name": "MARIGOLD_POTS",
+      "aliases": [
+        "marigold_pots",
+        "marigolds",
+        "terracotta pots",
+        "flower pots"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -4.41,
+        -1.95,
+        0.0
+      ]
+    },
+    {
+      "name": "tin_camp_mug",
+      "blender_name": "TIN_CAMP_MUG",
+      "aliases": [
+        "tin_camp_mug",
+        "tin mug",
+        "metal mug"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.13,
+        -0.29,
+        0.464
+      ]
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "BLUE_ENAMEL_MUG",
+      "blender_name": "Prop_BLUE_ENAMEL_MUG",
+      "location": [
+        0.097,
+        -0.749,
+        0.455
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "BRASS_PADLOCK",
+      "blender_name": "Prop_BRASS_PADLOCK",
+      "location": [
+        1.723,
+        -5.128,
+        0.417
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "ICED_TEA_THERMOS",
+      "blender_name": "Prop_ICED_TEA_THERMOS",
+      "location": [
+        -0.079,
+        -0.78,
+        0.455
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "MARIGOLD_POTS",
+      "blender_name": "Prop_MARIGOLD_POTS",
+      "location": [
+        -4.312,
+        -1.927,
+        0.0
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "TIN_CAMP_MUG",
+      "blender_name": "Prop_TIN_CAMP_MUG",
+      "location": [
+        0.159,
+        -0.757,
+        0.455
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Open-air low stone border and black wrought-iron double entry gate with unfastened chain loop opening onto a paved hillside footpath and distant eucalyptus and oak trees under open sky.",
+    "south": "Open-air flaking forest-green cast-iron overlook railing overlooking a sweeping distant valley ridge and unobstructed western horizon sky; canvas drop cloth and custodian tool caddy beside the rail.",
+    "east": "Open-air curved dressed-stone retaining wall (1.6m parapet above hillside drop) with ankle-level cast-iron drainage weep-hole, dry autumn leaves, and a clear half-inch diagonal structural mortar fracture; open hillside sky above.",
+    "west": "Open-air low stone planter wall and weathered limestone memorial bench with bronze plaque shaded by an overhanging gnarled oak limb; four terracotta pots of orange-gold marigolds; open sky above."
+  },
+  "cameras": [
+    {
+      "name": "CAM_entry_gate_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_gate",
+      "location": [
+        0.318,
+        3.02,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.234
+      ]
+    },
+    {
+      "name": "CAM_entry_gate_iron_railing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_gate+iron_railing",
+      "location": [
+        3.118,
+        0.104,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        1.644
+      ]
+    },
+    {
+      "name": "CAM_entry_gate_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_gate",
+      "location": [
+        -0.25,
+        2.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_entry_gate_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_gate",
+      "location": [
+        -1.65,
+        4.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_entry_gate_to_iron_railing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "iron_railing",
+      "location": [
+        0.366,
+        4.828,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.555,
+        -0.0,
+        -3.111
+      ]
+    },
+    {
+      "name": "CAM_iron_railing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "iron_railing",
+      "location": [
+        0.103,
+        -3.296,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.73
+      ]
+    },
+    {
+      "name": "CAM_iron_railing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "iron_railing",
+      "location": [
+        0.4,
+        -5.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.223
+      ]
+    },
+    {
+      "name": "CAM_iron_railing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "iron_railing",
+      "location": [
+        -1.0,
+        -4.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_iron_railing_stone_bench_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "iron_railing+stone_bench",
+      "location": [
+        -3.681,
+        -4.466,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -0.722
+      ]
+    },
+    {
+      "name": "CAM_iron_railing_terrace_center_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "iron_railing+terrace_center",
+      "location": [
+        -2.713,
+        -2.692,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.321
+      ]
+    },
+    {
+      "name": "CAM_iron_railing_to_entry_gate_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_gate",
+      "location": [
+        1.082,
+        -4.97,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.555,
+        -0.0,
+        0.116
+      ]
+    },
+    {
+      "name": "CAM_iron_railing_to_stone_bench_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench",
+      "location": [
+        0.723,
+        -5.147,
+        1.656
+      ],
+      "rotation_euler_rad": [
+        1.492,
+        0.0,
+        0.792
+      ]
+    },
+    {
+      "name": "CAM_iron_railing_to_terrace_center_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "terrace_center",
+      "location": [
+        0.374,
+        -5.085,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.545,
+        0.0,
+        0.18
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 25.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        4.1,
+        -4.4,
+        1.85
+      ],
+      "rotation_euler_rad": [
+        1.448,
+        0.0,
+        0.935
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 25.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -3.1,
+        -4.6,
+        1.75
+      ],
+      "rotation_euler_rad": [
+        1.471,
+        -0.0,
+        -0.724
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.1,
+        5.15,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.474,
+        -0.0,
+        3.129
+      ]
+    },
+    {
+      "name": "CAM_retaining_wall_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "retaining_wall",
+      "location": [
+        3.103,
+        0.736,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.301
+      ]
+    },
+    {
+      "name": "CAM_retaining_wall_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "retaining_wall",
+      "location": [
+        6.171,
+        0.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_retaining_wall_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "retaining_wall",
+      "location": [
+        4.421,
+        -0.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_retaining_wall_stone_bench_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "retaining_wall+stone_bench",
+      "location": [
+        0.462,
+        -2.31,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        0.146
+      ]
+    },
+    {
+      "name": "CAM_retaining_wall_terrace_center_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "retaining_wall+terrace_center",
+      "location": [
+        2.187,
+        -1.959,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        0.108
+      ]
+    },
+    {
+      "name": "CAM_retaining_wall_to_stone_bench_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench",
+      "location": [
+        4.924,
+        0.769,
+        1.649
+      ],
+      "rotation_euler_rad": [
+        1.512,
+        0.0,
+        1.673
+      ]
+    },
+    {
+      "name": "CAM_retaining_wall_to_terrace_center_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "terrace_center",
+      "location": [
+        4.912,
+        0.751,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.544,
+        -0.0,
+        1.607
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench",
+      "location": [
+        -3.036,
+        0.298,
+        1.337
+      ],
+      "rotation_euler_rad": [
+        1.471,
+        0.0,
+        1.93
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench",
+      "location": [
+        -2.56,
+        -0.43,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench",
+      "location": [
+        -4.31,
+        -1.83,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_terrace_center_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench+terrace_center",
+      "location": [
+        -3.028,
+        2.931,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        -2.945
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_to_iron_railing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "iron_railing",
+      "location": [
+        -4.912,
+        -0.183,
+        1.224
+      ],
+      "rotation_euler_rad": [
+        1.607,
+        0.0,
+        -2.236
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_to_retaining_wall_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "retaining_wall",
+      "location": [
+        -4.697,
+        -0.641,
+        1.231
+      ],
+      "rotation_euler_rad": [
+        1.598,
+        0.0,
+        -1.382
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_to_terrace_center_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "terrace_center",
+      "location": [
+        -4.827,
+        0.125,
+        1.204
+      ],
+      "rotation_euler_rad": [
+        1.636,
+        -0.0,
+        -1.469
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_zone_b_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench_zone_b",
+      "location": [
+        -3.172,
+        -0.332,
+        1.327
+      ],
+      "rotation_euler_rad": [
+        1.477,
+        -0.0,
+        2.152
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_zone_b_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench_zone_b",
+      "location": [
+        -2.56,
+        -1.33,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_zone_b_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench_zone_b",
+      "location": [
+        -4.31,
+        -2.73,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_zone_b_terrace_center_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench_zone_b+terrace_center",
+      "location": [
+        -3.619,
+        2.293,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        -2.723
+      ]
+    },
+    {
+      "name": "CAM_stone_bench_zone_b_to_terrace_center_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "terrace_center",
+      "location": [
+        -4.882,
+        -0.897,
+        1.208
+      ],
+      "rotation_euler_rad": [
+        1.632,
+        0.0,
+        -1.241
+      ]
+    },
+    {
+      "name": "CAM_terrace_center_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "terrace_center",
+      "location": [
+        -1.967,
+        0.204,
+        1.453
+      ],
+      "rotation_euler_rad": [
+        1.664,
+        -0.0,
+        -1.314
+      ]
+    },
+    {
+      "name": "CAM_terrace_center_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "terrace_center",
+      "location": [
+        -0.9,
+        -1.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_terrace_center_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "terrace_center",
+      "location": [
+        -2.3,
+        0.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_terrace_center_to_iron_railing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "iron_railing",
+      "location": [
+        -1.149,
+        0.887,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.545,
+        -0.0,
+        -2.822
+      ]
+    },
+    {
+      "name": "CAM_terrace_center_to_retaining_wall_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "retaining_wall",
+      "location": [
+        -1.054,
+        0.104,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.544,
+        -0.0,
+        -1.391
+      ]
+    },
+    {
+      "name": "CAM_terrace_center_to_stone_bench_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench",
+      "location": [
+        -0.289,
+        1.03,
+        1.676
+      ],
+      "rotation_euler_rad": [
+        1.435,
+        -0.0,
+        1.863
+      ]
+    },
+    {
+      "name": "CAM_terrace_center_to_stone_bench_zone_b_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stone_bench_zone_b",
+      "location": [
+        -0.403,
+        1.098,
+        1.672
+      ],
+      "rotation_euler_rad": [
+        1.443,
+        -0.0,
+        2.079
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_entry_gate_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "exterior_hillside_context"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_gate_iron_railing_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "exterior_hillside_context",
+        "terrace_flagstone_floor",
+        "west_planter_wall_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_gate_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "exterior_hillside_context"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_gate_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context",
+        "north_entry_gate_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_gate_to_iron_railing_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_overlook_railing_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_iron_railing_CU": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_iron_railing_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context",
+        "park_trash_bin"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_iron_railing_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context",
+        "south_overlook_railing_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_iron_railing_stone_bench_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context",
+        "terrace_flagstone_floor"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_iron_railing_terrace_center_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_park_notice_root",
+        "east_retaining_wall_root",
+        "exterior_hillside_context",
+        "terrace_flagstone_floor"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_iron_railing_to_entry_gate_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "exterior_hillside_context",
+        "north_entry_gate_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_iron_railing_to_stone_bench_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "limestone_memorial_bench",
+        "overhanging_oak_tree",
+        "terrace_flagstone_floor",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_iron_railing_to_terrace_center_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "exterior_hillside_context",
+        "north_entry_gate_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "West",
+      "visible_features": [
+        "exterior_hillside_context",
+        "terrace_flagstone_floor",
+        "west_planter_wall_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context",
+        "terrace_flagstone_floor"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "South",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "south_overlook_railing_root",
+        "terrace_flagstone_floor",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_retaining_wall_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_retaining_wall_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_retaining_wall_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_park_notice_root",
+        "east_retaining_wall_root",
+        "north_entry_gate_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_retaining_wall_stone_bench_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "exterior_hillside_context",
+        "north_entry_gate_root",
+        "terrace_flagstone_floor"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_retaining_wall_terrace_center_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "exterior_hillside_context",
+        "north_entry_gate_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_retaining_wall_to_stone_bench_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "planter_shrub",
+        "terrace_flagstone_floor",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_retaining_wall_to_terrace_center_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "marigold_pots",
+        "planter_shrub",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "limestone_memorial_bench",
+        "planter_shrub",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "limestone_memorial_bench",
+        "overhanging_oak_tree",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "limestone_memorial_bench",
+        "north_entry_gate_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_terrace_center_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_overlook_railing_root",
+        "terrace_flagstone_floor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_to_iron_railing_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "south_overlook_railing_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_to_retaining_wall_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_to_terrace_center_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_zone_b_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "planter_shrub",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_zone_b_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "limestone_memorial_bench",
+        "planter_shrub",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_zone_b_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_entry_gate_root",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_zone_b_terrace_center_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_overlook_railing_root",
+        "terrace_flagstone_floor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stone_bench_zone_b_to_terrace_center_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_terrace_center_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_terrace_center_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "exterior_hillside_context",
+        "north_entry_gate_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_terrace_center_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_terrace_center_to_iron_railing_OTS": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_terrace_center_to_retaining_wall_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_retaining_wall_root",
+        "exterior_hillside_context"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_terrace_center_to_stone_bench_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "limestone_memorial_bench",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_terrace_center_to_stone_bench_zone_b_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "limestone_memorial_bench",
+        "west_planter_wall_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "lighting_states": [
+    {
+      "id": "late_afternoon_sun",
+      "window_kelvin": 5200,
+      "exterior": "day"
+    },
+    {
+      "id": "golden_hour_slant",
+      "window_kelvin": 3400,
+      "exterior": "dusk"
+    },
+    {
+      "id": "amber_last_light",
+      "window_kelvin": 2400,
+      "exterior": "dusk"
+    }
+  ],
+  "explicit_dimensions": true
+}

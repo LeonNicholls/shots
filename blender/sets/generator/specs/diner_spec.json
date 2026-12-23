@@ -1,0 +1,126 @@
+{
+  "set_id": "diner",
+  "slug": "INT. DINER - DAY",
+  "description": "Diner \u2014 9.0m \u00d7 7.5m \u00d7 3.0m. Classic Route 66 Americana diner\nwith multiple booths, free-standing tables with red-vinyl chairs,\ncounter with stools, visible grill with hood vent. The iconic\n24-hour diner setting \u2014 packed seating capacity for the full\ndiner-as-social-space cinematic vocabulary.\n\nDESIGN NOTE: Earlier (v1) version had only 2 booths (corners of\nsouth wall) and a counter. Current version expands to a fully\npopulated diner: 4 booths along south wall + 2 free-standing\ntables with 4 chairs each in the middle of the floor, matching\nclassic Route 66 Americana reference (red vinyl on every seat,\nchrome trim, checkered floor painted by NB2 from prompt).\n\nCinematic vocabulary:\n  - The road trip stop, 3am breakfast\n  - \"What can I get ya, hon?\" \u2014 the waitress with coffee pot\n  - Detective questioning a witness over coffee\n  - Two strangers meet at the counter\n  - The diner booth conversation: criminals planning, lovers\n    reuniting, parents with kids\n  - The lonely diner at the end of the counter\n  - The cook visible at grill, calling \"order up\"\n  - The car-chase fugitive ducking into a diner\n  - The packed lunch rush \u2014 multiple beats happening across\n    booths and tables, the waitress weaves between them\n\nDistinguished from existing food/social sets:\n  - tavern: bar with bottles, dim warm pub atmosphere,\n    social drinking. Diner is BRIGHT, casual, food-focused.\n  - restaurant_booth: single booth, more upscale restaurant\n  - office_break_room: workplace fluorescent, sterile\n  - house_kitchen: residential\n  - Diner: PUBLIC EATING + counter culture, the iconic\n    American social space\n\nLayout (origin at floor center, counter on NORTH wall):\n  - Counter (5.0m long \u00d7 0.55m deep \u00d7 1.00m tall) along\n    north wall \u2014 slightly LOWER than tavern bar (1.10m) to\n    differentiate the eating-counter feel from drinking-bar\n  - Counter top (with south overhang for elbows)\n  - Cook alley between counter back and grill (0.95m wide)\n  - Grill against north wall: 4.0m \u00d7 0.40m \u00d7 0.85m + cooking\n    surface + hood vent above (chrome ventilation hood at\n    z=1.60-2.00 \u2014 the iconic visual marker of \"diner\")\n  - Pie display case on counter top, west end (GLASS_CLEAR)\n  - Cash register on counter top, east end (PLASTIC_BLACK)\n  - 4 chrome-and-vinyl bar stools at y=+0.55 (METAL_BRUSHED_STEEL\n    pedestal + PLASTIC_BLACK seat \u2014 the iconic diner stool)\n  - 4 vinyl booths along south wall at x=-3.0, -1.5, +1.5, +3.0\n    (length 1.20 each, with 0.30m gap between adjacent booths\n    and 0.40m gap between middle booths and door)\n  - Door centered south wall at x=0 (between booths W1 and E1)\n  - 2 free-standing tables in middle of floor:\n    * Table W at (-1.0, -0.30), 0.80\u00d70.80m \u00d7 0.74m height\n    * Table E at (+1.0, -0.30), same dimensions\n    * Each table has 4 dining chairs (N, S, E, W) at offset\n      0.50m from table center \u2014 the classic 4-top diner table\n      with red-vinyl chrome chairs\n  - Server walking corridor between tables runs at x=0,\n    connecting door to counter (0.275m clearance from chair\n    edges \u2014 tight but realistic diner)\n\nMaterials \u2014 classic Route 66 Americana vocabulary:\n  - Floor: LINOLEUM_PALE (NB2 paints checkered B/W from prompt)\n  - Walls: WALL_PAINT_OFF_WHITE (clean bright)\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - Counter front: STEEL_GREY_DARK (chrome trim feel)\n  - Counter top: STONE_COUNTER_LIGHT (Formica/laminate)\n  - Grill body: METAL_BRUSHED_STEEL (stainless steel)\n  - Grill cooking surface: STEEL_GREY_DARK (blackened)\n  - Hood vent: METAL_BRUSHED_STEEL (chrome hood)\n  - Bar stools: METAL_BRUSHED_STEEL pedestal +\n    PLASTIC_BLACK seat (chrome and red/blue vinyl \u2014\n    NB2 paints color)\n  - Booth benches: WOOD_MEDIUM frame + FABRIC_NEUTRAL\n    upholstery (NB2 paints \"red vinyl\" or \"blue vinyl\"\n    from prompt)\n  - Booth tables: STONE_COUNTER_LIGHT top +\n    STEEL_GREY_DARK base (chrome trim + Formica)\n  - Free-standing tables: STONE_COUNTER_LIGHT top +\n    STEEL_GREY_DARK legs (matching booth tables)\n  - Free-standing chairs: STEEL_GREY_DARK frame (chrome) +\n    FABRIC_NEUTRAL seat (NB2 paints red vinyl)\n  - Pie case: GLASS_CLEAR (display dome)\n  - Cash register: PLASTIC_BLACK\n  - Door: WOOD_DARK\n  - Lighting: 2 ceiling fluorescents over counter (bright\n    diner light) + 4 warm pendants \u2014 2 over booths + 2\n    over free-standing tables (intimate Americana feel)\n\nAction zones (16):\n  cook_at_grill_zone     \u2014 cook at grill, \"order up\", flipping\n                           burgers, the visible-cook beat\n  stool_1_zone           \u2014 W-most stool, lone diner / end seat\n  stool_2_zone           \u2014 second-W stool\n  stool_3_zone           \u2014 second-E stool\n  stool_4_zone           \u2014 E-most stool\n  booth_W2_S_zone        \u2014 south bench of W-most booth\n  booth_W2_N_zone        \u2014 north bench of W-most booth\n  booth_W1_S_zone        \u2014 south bench of W-middle booth\n  booth_W1_N_zone        \u2014 north bench of W-middle booth\n  booth_E1_S_zone        \u2014 south bench of E-middle booth\n  booth_E1_N_zone        \u2014 north bench of E-middle booth\n  booth_E2_S_zone        \u2014 south bench of E-most booth\n  booth_E2_N_zone        \u2014 north bench of E-most booth\n  table_W_chair_N_zone   \u2014 north chair of west free-standing table\n  table_W_chair_S_zone   \u2014 south chair of west free-standing table\n  table_E_chair_N_zone   \u2014 north chair of east free-standing table\n  table_E_chair_S_zone   \u2014 south chair of east free-standing table\n  door_zone              \u2014 entry beat, \"let me get a table\"\n\nIconic shots:\n  - The Hopper \"Nighthawks\" wide: from outside looking in\n    (or wide interior establishing), counter dominating, a\n    few patrons scattered, the late-night feel\n  - At the counter two-shot: side angle on counter, two\n    characters at adjacent stools, conversation\n  - Across the booth: shot/reverse-shot at booth, two\n    characters facing each other across vinyl bench tops\n  - Across the table: similar shot/reverse-shot at\n    free-standing table, but with chairs (chrome backs\n    visible behind characters)\n  - Cook's POV through grill pass-through: looking south\n    over grill at customers\n  - Order up: medium of grill cook setting plate on\n    pass-through, hood vent looming above\n  - The packed-diner wide: lots of chairs and booths\n    visible, layered seating depth\n  - The waitress walks: tracking shot of waitress moving\n    from counter through center aisle to booth row",
+  "dimensions_m": [
+    9.0,
+    7.5,
+    3.0
+  ],
+  "walls": {
+    "north": "4.0m \u00d7 0.40m \u00d7 0.85m + cooking with window daylight",
+    "south": "4 booths along south wall + 2 free-standing with entrance door",
+    "east": "Retro diner wall paneling with chrome accents with kitchen archway",
+    "west": "Retro diner wall paneling with chrome accents with sideboard wall"
+  },
+  "zones": [
+    {
+      "id": "head_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Seated at head of table (north end), presiding over dinner."
+    },
+    {
+      "id": "foot_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "guest",
+      "description": "Seated at foot of table (south end), facing the host."
+    },
+    {
+      "id": "table_seat_w_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "east",
+      "wall": "west",
+      "role": "diner",
+      "description": "Seated on west side of table, facing east across the table."
+    },
+    {
+      "id": "table_seat_e_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "west",
+      "wall": "east",
+      "role": "diner",
+      "description": "Seated on east side of table, facing west across the table."
+    },
+    {
+      "id": "sideboard_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "service",
+      "description": "At the sideboard fetching wine or dishes."
+    },
+    {
+      "id": "archway_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "entrance",
+      "description": "At the kitchen archway, entering or serving."
+    },
+    {
+      "id": "cook_at_grill_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "single_seated",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$TABLE_CANDLE",
+      "placement_type": "surface",
+      "zone": "host_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "Glass votive candle casting flickering golden reflection on polished table",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$CERAMIC_MUG",
+      "placement_type": "surface",
+      "zone": "guest_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "White ceramic diner coffee mug with rising steam",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "bar_counter_2p",
+    "restaurant_2p_table",
+    "across_a_counter_2p",
+    "table_seated_3_to_6p"
+  ],
+  "cinematic_trope": "dining_room",
+  "lighting_preset": "diner",
+  "dressing_kits": [
+    "diner_kit",
+    "architectural_trim"
+  ]
+}

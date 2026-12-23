@@ -1,0 +1,235 @@
+[OverlordV2] Multi-set spec contains 4 sets; building 'concierge_night_manager_back_office' (pass --set-id <id> to select another).
+[OverlordV2][Stage0] set_id='concierge_night_manager_back_office' dims=[6, 5.2, 3] provider=gemini planner=gemini-helium vision=qwen4:35b-a3b-q4_K_M fast=gemma4:26b engine=EEVEE zones=['desk_forensics_zone', 'switchboard_console_zone', 'ledger_archive_zone', 'tea_cart_zone', 'doorway_zone'] hero_props=18
+[OverlordV2][Stage0] session_dir=/run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session output_dir=blender/sets/
+
+[Set Previs] Synthesizing cinematic visual prompt for set 'concierge_night_manager_back_office' using gemini-helium...
+
+[Set Previs] Trope Deconstructed: Grand Hotel Night Manager Tabletop Forensics Command Post
+[Set Previs] Generated Reference Image Prompt:
+>>> Wide-angle architectural interior establishing photograph of a completely empty, unpeopled vintage grand hotel concierge and night manager back office at night, completely devoid of humans, silhouettes, or figures anywhere in frame or reflections. Shot on a 24mm rectilinear lens from an eye-level camera height of 1.5 meters positioned just inside the recessed south doorway threshold looking straight north, framing the dark herringbone parquet wood floor with a worn Persian rug, the 3-meter-tall dark walnut coffered ceiling with deep crown molding and a suspended antique brass opal-glass pendant lamp, and three intersecting walls across the 6m by 5.2m room with crisp vertical lines and zero lens distortion. Along the center north wall stand floor-to-ceiling dark walnut bookshelves packed tightly with worn leather-bound hotel guest ledgers, compartments of numbered brass key pigeonholes holding hanging keys, and a flush concealed wall safe seam blended into the lower paneling; on a waist-high pull-out ledger ledge of the bookshelf lies a heavy leather-bound switchboard call log ledger propped open to ruled trunk-line pages showing Extension 1010 circled neatly in oval ink with 9:30 written beside it. In command position in the north quadrant directly in front of the bookshelves sits a heavy carved walnut executive desk facing south toward the doorway with a single dark tufted leather swivel chair positioned behind it; the circulation floor area directly in front of the desk is completely open and unobstructed with zero visitor chairs, zero guest chairs, and zero stools anywhere in front of the desk. Arranged precisely across the dark green leather desk blotter and walnut surface under the glowing pool of a brass-and-emerald-glass banker's lamp are a creased, unfolded paper wire receipt folio showing faint staple holes, a torn corner, blue-black initials T.F., a boxed four-character origination code, and a countersignature; a formal document bearing a prominent red ink CODE-4X stamp; a sleek black fountain pen resting beside a cream wax-sealed envelope; a white typed guest registration card peeking partially out from beneath the edge of the leather desk blotter; a polished silver champagne key laid on a small folded soft cloth; and a small framed vintage black-and-white photograph of a man angled away from the banker's lamp so its glass catches a soft warm amber glint. Along the east wall, set flush into dark vertical wood paneling so an operator would stand facing east, is a recessed vintage brass-and-bakelite hotel switchboard console laced with braided cloth patch cords, neat plug jacks, amber indicator bulbs, and a cold brass lockdown lever pulled firmly downward beneath a small glowing red penthouse telltale light, flanked above by neatly aligned framed archival monochrome photographs of hotel staff and two muted amber brass sconces. Along the west wall stands a tall rain-washed mezzanine window beaded with streaking night rain behind half-open slatted dark wooden blinds; beside the window sits a single worn oxblood leather reading chair clearly separated from the desk area next to a gleaming rolling silver tea and service cart holding a silver teapot, porcelain cups, and folded white linen. Clear unobstructed hardwood floor circulation paths lead from the south doorway threshold between the tea cart area, the front of the executive desk, and the east switchboard console. Moody 3:1 cinematic film-noir lighting blends warm 3200K tungsten pools from the banker's lamp, wall sconces, and overhead brass pendant against cool 4000K night-rain ambient fill filtering through the wet west window slats, accented by the lone glowing crimson telltale bulb on the brass switchboard panel. Rich tactile patina across scuffed walnut grain, tarnished brass hardware, patinated leather bindings, wet window glass, faint atmospheric dust motes suspended in the amber lamp beam, shot on 35mm cinema film aesthetic, photorealistic, high architectural clarity, sharp focus front to back, strictly empty standing set.
+
+[Set Previs] Generating 16:9 reference image locally with ComfyUI...
+[ComfyUI] Connecting to http://127.0.0.1:8188/prompt ...
+[ComfyUI] Prompt queued successfully. Prompt ID: 0cbcb4d1-b3f2-4853-b9f0-5a26bfdbe847
+[ComfyUI] Downloading generated image from http://127.0.0.1:8188/view?filename=image_00204_.png&subfolder=&type=output ...
+[ComfyUI] Successfully saved texture to /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/reference_concierge_night_manager_back_office.png
+[ComfyUI] Freed GPU VRAM (/free, unload_models=True).
+[Set Previs] ✅ Successfully saved reference image: /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/reference_concierge_night_manager_back_office.png
+[Set Previs] ✅ Successfully saved previs metadata: /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/reference_concierge_night_manager_back_office.json
+[OverlordV2] Partitioned hero_props for base set: kept 8 (omitted 6 held, 4 ephemeral).
+[OverlordV2][Stage1] Synthesis attempt 1/3 finished in 52.60s (cost=$0.0397)
+[Solver] Auto-fix: Adjusted opening 'transom_south' along south wall to 1.20m to avoid overlap.
+[Solver] Auto-fix: Capped wainscoting 'east_wainscoting' thickness to 0.035m.
+[Solver] Auto-fix: Capped wainscoting 'east_wainscoting' height to dado height (1.20m) so upper walls and fixtures stay exposed.
+[Solver] Auto-fix: Capped wainscoting 'west_wainscoting' thickness to 0.035m.
+[Solver] Auto-fix: Curated remap 'dark_wood_desk.glb' -> 'white_dresser2.glb' for 'ledger_credenza'.
+[Solver] Auto-fix: Matched practical_light 'sconce_west_north' (Amber Brass Wall Sconce North) -> 'sconce_light.glb'.
+[Solver] Auto-fix: Matched practical_light 'sconce_west_south' (Amber Brass Wall Sconce South) -> 'sconce_light.glb'.
+[Solver] Auto-fix: Clamped oversized surface proxy 'SWITCHBOARD_CALL_LOG_LEDGER_IV' to [0.32, 0.3, 0.04]m.
+[Solver] Auto-fix: Clamped oversized surface proxy 'GUEST_REGISTRATION_CARD' to [0.12, 0.12, 0.04]m.
+[Solver] Auto-fix: Clamped oversized surface proxy 'SILVER_CHAMPAGNE_KEY' to [0.12, 0.05, 0.04]m.
+[Solver] Auto-fix: Clamped oversized surface proxy 'second_open_ledger' to [0.12, 0.12, 0.04]m.
+[Solver] Auto-fix: Moved 'ledger_credenza' inward off congested north wall.
+[Solver] Auto-fix: Relocated wall item 'brass_key_pigeonholes' from full north wall to south wall.
+[Solver] Auto-fix: Grounded 'concealed_wall_safe' moved inward off congested north wall.
+[Solver] Auto-fix: Slid wall item 'switchboard_telltale_light' along east wall to 0.45m to clear collision.
+[Solver] Auto-fix: Slid wall item 'reading_armchair' along west wall to 1.55m to clear collision.
+[Solver] Auto-fix: Slid wall item 'tea_cart' along west wall to -1.15m to clear collision.
+[Solver] Auto-fix: Snapped window blind 'window_blinds_west' onto window 'window_west' on west wall.
+[Solver] Auto-fix: Mounted ceiling fixture 'ceiling_pendant_lamp' at Z=2.10m instead of floor.
+[Solver] Auto-fix: Slid wall item 'BRASS_LOCKDOWN_LEVER' along east wall to -1.05m to clear collision.
+[Solver] Auto-fix: Slid wall item 'archival_portrait_main' along east wall to -1.55m to clear collision.
+[Solver] Auto-fix: Slid wall item 'staff_photo_1' along east wall to 0.85m to clear collision.
+[Solver] Auto-fix: Slid wall item 'staff_photo_2' along east wall to 1.40m to clear collision.
+[Solver] Auto-fix: Slid wall item 'staff_photo_3' along east wall to 1.95m to clear collision.
+[Solver] Auto-fix: Slid wall item 'staff_photo_4' along east wall to -2.15m to clear collision.
+[Solver] Auto-fix: Relocated wall item 'staff_photo_5' from full east wall to south wall.
+[Solver] Auto-fix: Relocated wall item 'staff_photo_6' from full east wall to south wall.
+[Solver] Auto-fix: Separated overlapping floor furniture 'manager_chair' and 'ledger_credenza'.
+[Solver] Auto-fix: Separated overlapping floor furniture 'manager_desk' and 'manager_chair'.
+[Solver] Auto-fix: Packed 11 surface prop(s) cleanly on 'manager_desk'.
+[Solver] Auto-fix: Packed 2 surface prop(s) cleanly on 'tea_cart'.
+[Solver] Auto-fix: Nudged standing zone 'ledger_archive_zone' clear of solid furniture.
+[Solver] Auto-fix: Bound unbound chair 'reading_armchair' as seated action zone 'reading_armchair_zone' to satisfy compatible_archetypes.
+[Solver] Auto-fix: Clamped practical light 'sconce_west_north_light' inside safe room bounds.
+[Solver] Auto-fix: Clamped practical light 'sconce_west_south_light' inside safe room bounds.
+[Solver] Auto-fix: Clamped practical light 'switchboard_red_beacon_light' inside safe room bounds.
+
+[Solver][Initial Solve] set='concierge_night_manager_back_office' room=[6.0, 5.2, 3.0] ceiling=coffered alcoves=0 openings=3 arch=3 placements=39 zones=6 rugs=0 practicals=5
+  Opening: door_south | door | wall=south off=0.0m size=1.0x2.15m
+  Opening: transom_south | window | wall=south off=1.2m size=1.0x0.5m wet_glass
+  Opening: window_west | window | wall=west off=0.2m size=1.5x1.75m wet_glass
+  Arch: north_builtin_shelving | builtin_shelving | wall=north loc=[0.0, 2.39, 0.0] dims=[5.4, 0.42, 2.9]
+  Arch: east_wainscoting | wainscoting | wall=east loc=[2.982, 0.0, 0.0] dims=[5.0, 0.035, 1.2]
+  Arch: west_wainscoting | wainscoting | wall=west loc=[-2.982, 0.0, 0.0] dims=[5.0, 0.035, 0.85]
+  Placement: area_rug | furniture | asset=PROXY (primitive_proxy) | floor | loc=[0.0, -0.35, 0.0] | dims=[3.2, 2.3, 0.04] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: manager_desk | furniture | asset=executive_desk.glb (exact) | floor | loc=[0.0, -0.351, 0.0] | dims=[1.7, 0.82, 0.77] | scale=[1.0329, 1.0637, 1.0039] | compass=0.0
+  Placement: manager_chair | furniture | asset=office_chair.glb (exact) | relative_to | loc=[0.0, 0.53, 0.0] | dims=[0.68, 0.7, 1.12] | scale=[0.9944, 1.0033, 0.8825] | compass=180.0
+  Placement: ledger_credenza | furniture | asset=white_dresser2.glb (curated_remap) | floor | loc=[0.0, 1.282, 0.0] | dims=[2.1, 0.52, 0.84] | scale=[1.3121, 0.9498, 1.0496] | compass=180.0
+  Placement: brass_key_pigeonholes | wall_fixture | asset=PROXY (primitive_proxy) | wall | loc=[-1.4, -2.24, 1.48] | dims=[1.35, 0.16, 0.48] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: concealed_wall_safe | furniture | asset=PROXY (primitive_proxy) | floor | loc=[1.65, 1.62, 0.0] | dims=[0.55, 0.3, 0.55] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: switchboard_console | hero_prop | asset=PROXY (primitive_proxy) | wall | loc=[2.855, -0.35, 0.9] | dims=[0.95, 0.18, 1.05] | scale=[1.0, 1.0, 1.0] | compass=270.0
+  Placement: switchboard_telltale_light | practical_light | asset=PROXY (primitive_proxy) | wall | loc=[2.87, 0.45, 2.02] | dims=[0.16, 0.16, 0.18] | scale=[1.0, 1.0, 1.0] | compass=270.0
+  Placement: reading_armchair | furniture | asset=armchair.glb (exact) | wall | loc=[-2.375, 1.55, 0.001] | dims=[0.76, 0.78, 0.86] | scale=[1.0999, 1.1186, 1.0054] | compass=90.0
+  Placement: tea_cart | furniture | asset=PROXY (primitive_proxy) | wall | loc=[-2.595, -1.15, 0.0] | dims=[0.78, 0.46, 0.82] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: window_blinds_west | wall_fixture | asset=window_blinds.glb (exact) | wall | loc=[-2.96, 0.2, 2.354] | dims=[1.45, 0.04, 0.5] | scale=[1.1067, 1.7467, 0.8224] | compass=90.0
+  Placement: desk_waste_bin | furniture | asset=bin.glb (exact) | relative_to | loc=[-1.27, -0.35, 0.0] | dims=[0.28, 0.28, 0.34] | scale=[0.6729, 0.6729, 0.8391] | compass=180.0
+  Placement: bankers_lamp | practical_light | asset=black_desk_lamp.glb (exact) | on:manager_desk | loc=[0.612, -0.231, 0.77] | dims=[0.28, 0.2, 0.4] | scale=[0.8805, 1.0411, 0.8634] | compass=0.0
+  Placement: ceiling_pendant_lamp | practical_light | asset=PROXY (primitive_proxy) | ceiling | loc=[0.0, -0.15, 2.1] | dims=[0.42, 0.42, 0.55] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: sconce_west_north | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[-2.87, 1.34, 2.052] | dims=[0.18, 0.22, 0.28] | scale=[1.2996, 1.0951, 1.2993] | compass=90.0
+  Placement: sconce_west_south | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[-2.87, -0.94, 2.052] | dims=[0.18, 0.22, 0.28] | scale=[1.2996, 1.0951, 1.2993] | compass=90.0
+  Placement: SWITCHBOARD_CALL_LOG_LEDGER_IV | dynamic_prop | asset=PROXY (primitive_proxy) | on:ledger_credenza | loc=[-0.579, 1.282, 0.84] | dims=[0.32, 0.3, 0.04] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: FOUNTAIN_PEN | dynamic_prop | asset=fountain_pen.glb (exact) | on:manager_desk | loc=[0.415, -0.552, 0.785] | dims=[0.15, 0.03, 0.03] | scale=[1.0504, 2.5641, 2.0134] | compass=0.0
+  Placement: GUEST_REGISTRATION_CARD | dynamic_prop | asset=PROXY (primitive_proxy) | on:manager_desk | loc=[-0.424, -0.563, 0.77] | dims=[0.12, 0.12, 0.04] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: SILVER_CHAMPAGNE_KEY | dynamic_prop | asset=PROXY (primitive_proxy) | on:manager_desk | loc=[0.509, -0.474, 0.77] | dims=[0.12, 0.05, 0.04] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: WIRE_RECEIPT_FOLIO_1010A | dynamic_prop | asset=documents.glb (exact) | on:manager_desk | loc=[-0.026, -0.351, 0.771] | dims=[0.32, 0.24, 0.03] | scale=[0.403, 0.4909, 1.0638] | compass=0.0
+  Placement: PHOTO_CL | dynamic_prop | asset=picture_frame.glb (exact) | on:manager_desk | loc=[-0.394, -0.107, 0.91] | dims=[0.22, 0.03, 0.28] | scale=[0.4546, 0.9317, 0.7754] | compass=0.0
+  Placement: BRASS_LOCKDOWN_LEVER | dynamic_prop | asset=PROXY (primitive_proxy) | wall | loc=[2.76, -1.05, 1.25] | dims=[0.06, 0.12, 0.18] | scale=[1.0, 1.0, 1.0] | compass=270.0
+  Placement: REF_1010_A | dynamic_prop | asset=file_folder.glb (exact) | on:manager_desk | loc=[0.301, -0.203, 0.773] | dims=[0.28, 0.21, 0.03] | scale=[0.8811, 0.871, 1.6484] | compass=0.0
+  Placement: desk_pen_holder | hero_prop | asset=pencil_case.glb (exact) | on:manager_desk | loc=[-0.654, -0.488, 0.77] | dims=[0.12, 0.12, 0.16] | scale=[0.8633, 0.8633, 0.4172] | compass=0.0
+  Placement: desk_call_bell | hero_prop | asset=service_call_bell.glb (exact) | on:manager_desk | loc=[-0.663, -0.145, 0.77] | dims=[0.09, 0.09, 0.06] | scale=[1.049, 1.049, 1.0676] | compass=0.0
+  Placement: desk_telephone | hero_prop | asset=office_phone2.glb (exact) | on:manager_desk | loc=[-0.601, -0.312, 0.77] | dims=[0.22, 0.18, 0.09] | scale=[0.983, 1.0239, 1.6129] | compass=0.0
+  Placement: desk_magnifying_glass | hero_prop | asset=magnifying_glass.glb (exact) | on:manager_desk | loc=[0.648, -0.564, 0.77] | dims=[0.09, 0.19, 0.03] | scale=[1.0239, 1.0026, 1.7647] | compass=0.0
+  Placement: second_open_ledger | hero_prop | asset=PROXY (primitive_proxy) | on:ledger_credenza | loc=[0.643, 1.282, 0.84] | dims=[0.12, 0.12, 0.04] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: ledger_book_stack | hero_prop | asset=book_stack.glb (exact) | on:ledger_credenza | loc=[0.0, 1.322, 0.84] | dims=[0.34, 0.26, 0.14] | scale=[0.7658, 0.5884, 0.9162] | compass=180.0
+  Placement: tea_service_teapot | hero_prop | asset=PROXY (primitive_proxy) | on:tea_cart | loc=[-2.695, -1.15, 0.82] | dims=[0.18, 0.18, 0.2] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: tea_cart_napkins | hero_prop | asset=cloth_napkins.glb (exact) | on:tea_cart | loc=[-2.508, -1.15, 0.821] | dims=[0.24, 0.14, 0.05] | scale=[0.7348, 0.9038, 0.9042] | compass=90.0
+  Placement: archival_portrait_main | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, -1.55, 2.659] | dims=[0.46, 0.03, 0.56] | scale=[0.9506, 0.9317, 1.5508] | compass=270.0
+  Placement: staff_photo_1 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, 0.85, 2.25] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=270.0
+  Placement: staff_photo_2 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, 1.4, 2.25] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=270.0
+  Placement: staff_photo_3 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, 1.95, 2.25] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=270.0
+  Placement: staff_photo_4 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, -2.15, 1.75] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=270.0
+  Placement: staff_photo_5 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.1, -2.555, 1.75] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=0.0
+  Placement: staff_photo_6 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[-2.4, -2.555, 1.75] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=0.0
+  Zone: desk_forensics_zone | seated | loc=[0.0, 0.53, 0.0] facing=180.0 | chair=manager_chair surface=manager_desk
+  Zone: switchboard_console_zone | standing | loc=[2.115, -0.35, 0.0] facing=90.0 | chair=None surface=switchboard_console
+  Zone: ledger_archive_zone | standing | loc=[0.0, -0.227, 0.0] facing=0.0 | chair=None surface=ledger_credenza
+  Zone: tea_cart_zone | standing | loc=[-1.715, -1.15, 0.0] facing=270.0 | chair=None surface=tea_cart
+  Zone: doorway_zone | standing | loc=[0.0, -1.9, 0.0] facing=0.0 | chair=None surface=None
+  Zone: reading_armchair_zone | seated | loc=[-2.375, 1.55, 0.0] facing=90.0 | chair=reading_armchair surface=None
+  Practical: bankers_lamp_light | lamp | loc=[0.612, -0.231, 1.29] 2800K energy=65.0
+  Practical: pendant_light | pendant | loc=[0.0, -0.15, 1.9] 3100K energy=110.0
+  Practical: sconce_west_north_light | sconce | loc=[-2.75, 1.34, 2.25] 2700K energy=45.0
+  Practical: sconce_west_south_light | sconce | loc=[-2.75, -0.94, 2.25] 2700K energy=45.0
+  Practical: switchboard_red_beacon_light | lamp | loc=[2.75, 0.45, 2.32] 1800K energy=25.0
+[HeroCodegen] Synthesized bespoke builder for 'switchboard_console' -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/hero_props/switchboard_console.py
+[HeroCodegen] Synthesized bespoke builder for 'tea_cart' -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/hero_props/tea_cart.py
+[HeroCodegen] Synthesized bespoke builder for 'SWITCHBOARD_CALL_LOG_LEDGER_IV' -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/hero_props/SWITCHBOARD_CALL_LOG_LEDGER_IV.py
+[HeroCodegen] Synthesized bespoke builder for 'BRASS_LOCKDOWN_LEVER' -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/hero_props/BRASS_LOCKDOWN_LEVER.py
+[ComfyUI] Connecting to http://127.0.0.1:8188/prompt ...
+[ComfyUI] Prompt queued successfully. Prompt ID: d70a00c6-4890-4ec4-a3a7-7349aed0bf1d
+[ComfyUI] Downloading generated image from http://127.0.0.1:8188/view?filename=image_00205_.png&subfolder=&type=output ...
+[ComfyUI] Successfully saved texture to /run/media/leon/oldlarge/Downloads/shots/blender/sets/textures/overlord_cache/wall_dark_wood_panel_2_1_0/diffuse.png
+[PBRTextures] Synthesized wall PBR set (comfyui) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/textures/overlord_cache/wall_dark_wood_panel_2_1_0
+[ComfyUI] Connecting to http://127.0.0.1:8188/prompt ...
+[ComfyUI] Prompt queued successfully. Prompt ID: c4087f61-712b-4ea0-bced-8990b655c24d
+[ComfyUI] Downloading generated image from http://127.0.0.1:8188/view?filename=image_00206_.png&subfolder=&type=output ...
+[ComfyUI] Successfully saved texture to /run/media/leon/oldlarge/Downloads/shots/blender/sets/textures/overlord_cache/floor_herringbone_parquet_2_1_1/diffuse.png
+[PBRTextures] Synthesized floor PBR set (comfyui) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/textures/overlord_cache/floor_herringbone_parquet_2_1_1
+[ComfyUI] Freed GPU VRAM (/free, unload_models=True).
+  [Blender] [Compiler] Bespoke codegen fallback for 'BRASS_LOCKDOWN_LEVER': Execution error: faces.new(...): face already exists
+  [Blender] [LightingState] Successfully set scene lighting state to normal
+  [Blender] [LightingState] Successfully set scene lighting state to normal
+  [Blender] [Compiler] Adjusted CAM_master_wide from (-2.52, -2.18, 1.6) to (-2.52, -1.25, 1.6) to clear foreground occluder.
+  [Blender] [Compiler] Adjusted CAM_master_reverse from (2.52, 2.18, 1.6) to (2.52, 1.25, 1.6) to clear foreground occluder.
+  [Blender] === SCENE INTEGRITY AUDIT: PASSED (0 COLLISIONS / 0 WARNINGS) ===
+  [Blender] [Compiler] Rendered 3 preview view(s) in-process -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session
+  [Blender] [Compiler] Built 'concierge_night_manager_back_office' (362 objects, 0 integrity warnings) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/session_scene.blend
+[CompileReport][Initial Build] engine=BLENDER_EEVEE objects=362 zones=6 warnings=0
+  zone_visibility: {"desk_forensics_zone": ["CAM_master_wide", "CAM_master_reverse"], "switchboard_console_zone": ["CAM_master_wide", "CAM_master_reverse"], "ledger_archive_zone": ["CAM_master_wide", "CAM_master_reverse"], "tea_cart_zone": ["CAM_master_wide", "CAM_master_reverse"], "doorway_zone": ["CAM_master_wide", "CAM_master_reverse"], "reading_armchair_zone": ["CAM_master_wide", "CAM_master_reverse"]}
+  focal_visibility: {"Door_door_south": ["CAM_master_wide", "CAM_master_reverse"], "Window_transom_south": ["CAM_master_wide", "CAM_master_reverse"], "Window_window_west": ["CAM_master_wide", "CAM_master_reverse"], "manager_desk": ["CAM_master_wide", "CAM_master_reverse"], "desk_waste_bin": ["CAM_master_wide"]}
+  conversational_axes: [{"zones": ["desk_forensics_zone", "ledger_archive_zone"], "distance_m": 0.76, "clear": true, "blocker": null}, {"zones": ["desk_forensics_zone", "doorway_zone"], "distance_m": 2.43, "clear": true, "blocker": null}, {"zones": ["ledger_archive_zone", "reading_armchair_zone"], "distance_m": 2.97, "clear": true, "blocker": null}, {"zones": ["doorway_zone", "reading_armchair_zone"], "distance_m": 4.19, "clear": true, "blocker": null}]
+[Exposure][Initial Build] ok=True | preview_master_wide.png(luma=0.3139, dark=0.0132, bright=0.0001), preview_master_reverse.png(luma=0.3448, dark=0.0484, bright=0.0003), preview_plan_topdown.png(luma=0.2788, dark=0.061, bright=0.0)
+[LLMClient] Attaching 3 image(s) to Ollama model 'qwen4:35b-a3b-q4_K_M' (staging_review).
+
+[Reviewer][Stage2] VLM verdict=REVISE in 11.75s | issues=2 patches=2 | summary=Spatial layout and primary architectural features are generally sound, but the west wall opening requires a frosted-glass style for narrative compliance with the rain-washed mezzanine window concept, and lighting contrast should be shifted to 'balanced' to ensure readability of hero props and spatial depth in the night office environment.
+  [Reviewer Issue] West wall opening (window_west) lacks frosted-glass style specification; SetSpec describes a 'rain-washed mezzanine window with slatted wooden blinds', implying diffused/translucent appearance that affects spatial perception and lighting interaction.
+  [Reviewer Issue] Lighting contrast_ratio set to 'dramatic_3_to_1' may obstruct clear visibility of macro-scale spatial relationships and hero prop placement for downstream generative staging, especially in low-light night interior.
+  [Reviewer RawPatch 1] {"op": "update", "section": "openings", "target_id": "window_west", "value": {"id": "window_west", "kind": "window", "wall": "west", "offset_along_m": 0.2, "width_m": 1.5, "height_m": 1.75, "sill_z_m": 0.85, "door_style": "glass"}}
+  [Reviewer RawPatch 2] {"op": "update", "section": "lighting", "target_id": "lighting", "value": {"preset": "moody_walnut_desk_lamp", "time_of_day": "night", "contrast_ratio": "balanced", "key_direction": "overhead_and_desk_right", "practicals": [{"id": "practical_bankers_lamp", "kind": "point", "anchor_placement_id": "bankers_lamp", "z_m": 0.35, "color_temp_k": 2700, "intensity": 80}, {"id": "practical_ceiling_pendant", "kind": "point", "anchor_placement_id": "ceiling_pendant_lamp", "z_m": 2.65, "color_temp_k": 2200, "intensity": 120}, {"id": "practical_sconce_north", "kind": "spot", "anchor_placement_id": "sconce_west_north", "z_m": 1.85, "color_temp_k": 3000, "intensity": 45}, {"id": "practical_sconce_south", "kind": "spot", "anchor_placement_id": "sconce_west_south", "z_m": 1.85, "color_temp_k": 3000, "intensity": 45}, {"id": "practical_telltale_beacon", "kind": "point", "anchor_placement_id": "switchboard_telltale_light", "z_m": 2.02, "color_temp_k": 0, "intensity": 35}]}}
+[Reviewer] Applying 2 patch(es) (revision 1/2): Spatial layout and primary architectural features are generally sound, but the west wall opening requires a frosted-glass style for narrative compliance with the rain-washed mezzanine window concept, and lighting contrast should be shifted to 'balanced' to ensure readability of hero props and spatial depth in the night office environment.
+[Reviewer]   Updated 'window_west' in openings.
+[Reviewer]   Updated lighting specification.
+
+[Solver][Revision 1] set='concierge_night_manager_back_office' room=[6.0, 5.2, 3.0] ceiling=coffered alcoves=0 openings=3 arch=3 placements=39 zones=6 rugs=0 practicals=5
+  Opening: door_south | door | wall=south off=0.0m size=1.0x2.15m
+  Opening: transom_south | window | wall=south off=1.2m size=1.0x0.5m wet_glass
+  Opening: window_west | window | wall=west off=0.2m size=1.5x1.75m wet_glass
+  Arch: north_builtin_shelving | builtin_shelving | wall=north loc=[0.0, 2.39, 0.0] dims=[5.4, 0.42, 2.9]
+  Arch: east_wainscoting | wainscoting | wall=east loc=[2.982, 0.0, 0.0] dims=[5.0, 0.035, 1.2]
+  Arch: west_wainscoting | wainscoting | wall=west loc=[-2.982, 0.0, 0.0] dims=[5.0, 0.035, 0.85]
+  Placement: area_rug | furniture | asset=PROXY (primitive_proxy) | floor | loc=[0.0, -0.35, 0.0] | dims=[3.2, 2.3, 0.04] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: manager_desk | furniture | asset=executive_desk.glb (exact) | floor | loc=[0.0, -0.351, 0.0] | dims=[1.7, 0.82, 0.77] | scale=[1.0329, 1.0637, 1.0039] | compass=0.0
+  Placement: manager_chair | furniture | asset=office_chair.glb (exact) | relative_to | loc=[0.0, 0.53, 0.0] | dims=[0.68, 0.7, 1.12] | scale=[0.9944, 1.0033, 0.8825] | compass=180.0
+  Placement: ledger_credenza | furniture | asset=white_dresser2.glb (curated_remap) | floor | loc=[0.0, 1.282, 0.0] | dims=[2.1, 0.52, 0.84] | scale=[1.3121, 0.9498, 1.0496] | compass=180.0
+  Placement: brass_key_pigeonholes | wall_fixture | asset=PROXY (primitive_proxy) | wall | loc=[-1.4, -2.24, 1.48] | dims=[1.35, 0.16, 0.48] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: concealed_wall_safe | furniture | asset=PROXY (primitive_proxy) | floor | loc=[1.65, 1.62, 0.0] | dims=[0.55, 0.3, 0.55] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: switchboard_console | hero_prop | asset=PROXY (primitive_proxy) | wall | loc=[2.855, -0.35, 0.9] | dims=[0.95, 0.18, 1.05] | scale=[1.0, 1.0, 1.0] | compass=270.0
+  Placement: switchboard_telltale_light | practical_light | asset=PROXY (primitive_proxy) | wall | loc=[2.87, 0.45, 2.02] | dims=[0.16, 0.16, 0.18] | scale=[1.0, 1.0, 1.0] | compass=270.0
+  Placement: reading_armchair | furniture | asset=armchair.glb (exact) | wall | loc=[-2.375, 1.55, 0.001] | dims=[0.76, 0.78, 0.86] | scale=[1.0999, 1.1186, 1.0054] | compass=90.0
+  Placement: tea_cart | furniture | asset=PROXY (primitive_proxy) | wall | loc=[-2.595, -1.15, 0.0] | dims=[0.78, 0.46, 0.82] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: window_blinds_west | wall_fixture | asset=window_blinds.glb (exact) | wall | loc=[-2.96, 0.2, 2.354] | dims=[1.45, 0.04, 0.5] | scale=[1.1067, 1.7467, 0.8224] | compass=90.0
+  Placement: desk_waste_bin | furniture | asset=bin.glb (exact) | relative_to | loc=[-1.27, -0.35, 0.0] | dims=[0.28, 0.28, 0.34] | scale=[0.6729, 0.6729, 0.8391] | compass=180.0
+  Placement: bankers_lamp | practical_light | asset=black_desk_lamp.glb (exact) | on:manager_desk | loc=[0.612, -0.231, 0.77] | dims=[0.28, 0.2, 0.4] | scale=[0.8805, 1.0411, 0.8634] | compass=0.0
+  Placement: ceiling_pendant_lamp | practical_light | asset=PROXY (primitive_proxy) | ceiling | loc=[0.0, -0.15, 2.1] | dims=[0.42, 0.42, 0.55] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: sconce_west_north | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[-2.87, 1.34, 2.052] | dims=[0.18, 0.22, 0.28] | scale=[1.2996, 1.0951, 1.2993] | compass=90.0
+  Placement: sconce_west_south | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[-2.87, -0.94, 2.052] | dims=[0.18, 0.22, 0.28] | scale=[1.2996, 1.0951, 1.2993] | compass=90.0
+  Placement: SWITCHBOARD_CALL_LOG_LEDGER_IV | dynamic_prop | asset=PROXY (primitive_proxy) | on:ledger_credenza | loc=[-0.579, 1.282, 0.84] | dims=[0.32, 0.3, 0.04] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: FOUNTAIN_PEN | dynamic_prop | asset=fountain_pen.glb (exact) | on:manager_desk | loc=[0.415, -0.552, 0.785] | dims=[0.15, 0.03, 0.03] | scale=[1.0504, 2.5641, 2.0134] | compass=0.0
+  Placement: GUEST_REGISTRATION_CARD | dynamic_prop | asset=PROXY (primitive_proxy) | on:manager_desk | loc=[-0.424, -0.563, 0.77] | dims=[0.12, 0.12, 0.04] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: SILVER_CHAMPAGNE_KEY | dynamic_prop | asset=PROXY (primitive_proxy) | on:manager_desk | loc=[0.509, -0.474, 0.77] | dims=[0.12, 0.05, 0.04] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: WIRE_RECEIPT_FOLIO_1010A | dynamic_prop | asset=documents.glb (exact) | on:manager_desk | loc=[-0.026, -0.351, 0.771] | dims=[0.32, 0.24, 0.03] | scale=[0.403, 0.4909, 1.0638] | compass=0.0
+  Placement: PHOTO_CL | dynamic_prop | asset=picture_frame.glb (exact) | on:manager_desk | loc=[-0.394, -0.107, 0.91] | dims=[0.22, 0.03, 0.28] | scale=[0.4546, 0.9317, 0.7754] | compass=0.0
+  Placement: BRASS_LOCKDOWN_LEVER | dynamic_prop | asset=PROXY (primitive_proxy) | wall | loc=[2.76, -1.05, 1.25] | dims=[0.06, 0.12, 0.18] | scale=[1.0, 1.0, 1.0] | compass=270.0
+  Placement: REF_1010_A | dynamic_prop | asset=file_folder.glb (exact) | on:manager_desk | loc=[0.301, -0.203, 0.773] | dims=[0.28, 0.21, 0.03] | scale=[0.8811, 0.871, 1.6484] | compass=0.0
+  Placement: desk_pen_holder | hero_prop | asset=pencil_case.glb (exact) | on:manager_desk | loc=[-0.654, -0.488, 0.77] | dims=[0.12, 0.12, 0.16] | scale=[0.8633, 0.8633, 0.4172] | compass=0.0
+  Placement: desk_call_bell | hero_prop | asset=service_call_bell.glb (exact) | on:manager_desk | loc=[-0.663, -0.145, 0.77] | dims=[0.09, 0.09, 0.06] | scale=[1.049, 1.049, 1.0676] | compass=0.0
+  Placement: desk_telephone | hero_prop | asset=office_phone2.glb (exact) | on:manager_desk | loc=[-0.601, -0.312, 0.77] | dims=[0.22, 0.18, 0.09] | scale=[0.983, 1.0239, 1.6129] | compass=0.0
+  Placement: desk_magnifying_glass | hero_prop | asset=magnifying_glass.glb (exact) | on:manager_desk | loc=[0.648, -0.564, 0.77] | dims=[0.09, 0.19, 0.03] | scale=[1.0239, 1.0026, 1.7647] | compass=0.0
+  Placement: second_open_ledger | hero_prop | asset=PROXY (primitive_proxy) | on:ledger_credenza | loc=[0.643, 1.282, 0.84] | dims=[0.12, 0.12, 0.04] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: ledger_book_stack | hero_prop | asset=book_stack.glb (exact) | on:ledger_credenza | loc=[0.0, 1.322, 0.84] | dims=[0.34, 0.26, 0.14] | scale=[0.7658, 0.5884, 0.9162] | compass=180.0
+  Placement: tea_service_teapot | hero_prop | asset=PROXY (primitive_proxy) | on:tea_cart | loc=[-2.695, -1.15, 0.82] | dims=[0.18, 0.18, 0.2] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: tea_cart_napkins | hero_prop | asset=cloth_napkins.glb (exact) | on:tea_cart | loc=[-2.508, -1.15, 0.821] | dims=[0.24, 0.14, 0.05] | scale=[0.7348, 0.9038, 0.9042] | compass=90.0
+  Placement: archival_portrait_main | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, -1.55, 2.659] | dims=[0.46, 0.03, 0.56] | scale=[0.9506, 0.9317, 1.5508] | compass=270.0
+  Placement: staff_photo_1 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, 0.85, 2.25] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=270.0
+  Placement: staff_photo_2 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, 1.4, 2.25] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=270.0
+  Placement: staff_photo_3 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, 1.95, 2.25] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=270.0
+  Placement: staff_photo_4 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.955, -2.15, 1.75] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=270.0
+  Placement: staff_photo_5 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[2.1, -2.555, 1.75] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=0.0
+  Placement: staff_photo_6 | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[-2.4, -2.555, 1.75] | dims=[0.32, 0.03, 0.4] | scale=[0.6613, 0.9317, 1.1077] | compass=0.0
+  Zone: desk_forensics_zone | seated | loc=[0.0, 0.53, 0.0] facing=180.0 | chair=manager_chair surface=manager_desk
+  Zone: switchboard_console_zone | standing | loc=[2.115, -0.35, 0.0] facing=90.0 | chair=None surface=switchboard_console
+  Zone: ledger_archive_zone | standing | loc=[0.0, -0.227, 0.0] facing=0.0 | chair=None surface=ledger_credenza
+  Zone: tea_cart_zone | standing | loc=[-1.715, -1.15, 0.0] facing=270.0 | chair=None surface=tea_cart
+  Zone: doorway_zone | standing | loc=[0.0, -1.9, 0.0] facing=0.0 | chair=None surface=None
+  Zone: reading_armchair_zone | seated | loc=[-2.375, 1.55, 0.0] facing=90.0 | chair=reading_armchair surface=None
+  Practical: practical_bankers_lamp | lamp | loc=[0.612, -0.231, 1.29] 2700K energy=80.0
+  Practical: practical_ceiling_pendant | lamp | loc=[0.0, -0.15, 1.9] 2200K energy=120.0
+  Practical: practical_sconce_north | lamp | loc=[-2.75, 1.34, 2.25] 3000K energy=45.0
+  Practical: practical_sconce_south | lamp | loc=[-2.75, -0.94, 2.25] 3000K energy=45.0
+  Practical: practical_telltale_beacon | lamp | loc=[2.75, 0.45, 2.32] 1500K energy=35.0
+  [Blender] [Compiler] Bespoke codegen fallback for 'BRASS_LOCKDOWN_LEVER': Execution error: faces.new(...): face already exists
+  [Blender] [LightingState] Successfully set scene lighting state to normal
+  [Blender] [LightingState] Successfully set scene lighting state to normal
+  [Blender] [Compiler] Adjusted CAM_master_wide from (-2.52, -2.18, 1.6) to (-2.52, -1.25, 1.6) to clear foreground occluder.
+  [Blender] [Compiler] Adjusted CAM_master_reverse from (2.52, 2.18, 1.6) to (2.52, 1.25, 1.6) to clear foreground occluder.
+  [Blender] === SCENE INTEGRITY AUDIT: PASSED (0 COLLISIONS / 0 WARNINGS) ===
+  [Blender] [Compiler] Rendered 3 preview view(s) in-process -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session
+  [Blender] [Compiler] Built 'concierge_night_manager_back_office' (362 objects, 0 integrity warnings) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/session_scene.blend
+[CompileReport][Revision 1] engine=BLENDER_EEVEE objects=362 zones=6 warnings=0
+  zone_visibility: {"desk_forensics_zone": ["CAM_master_wide", "CAM_master_reverse"], "switchboard_console_zone": ["CAM_master_wide", "CAM_master_reverse"], "ledger_archive_zone": ["CAM_master_wide", "CAM_master_reverse"], "tea_cart_zone": ["CAM_master_wide", "CAM_master_reverse"], "doorway_zone": ["CAM_master_wide", "CAM_master_reverse"], "reading_armchair_zone": ["CAM_master_wide", "CAM_master_reverse"]}
+  focal_visibility: {"Door_door_south": ["CAM_master_wide", "CAM_master_reverse"], "Window_transom_south": ["CAM_master_wide", "CAM_master_reverse"], "Window_window_west": ["CAM_master_wide", "CAM_master_reverse"], "manager_desk": ["CAM_master_wide", "CAM_master_reverse"], "desk_waste_bin": ["CAM_master_wide"]}
+  conversational_axes: [{"zones": ["desk_forensics_zone", "ledger_archive_zone"], "distance_m": 0.76, "clear": true, "blocker": null}, {"zones": ["desk_forensics_zone", "doorway_zone"], "distance_m": 2.43, "clear": true, "blocker": null}, {"zones": ["ledger_archive_zone", "reading_armchair_zone"], "distance_m": 2.97, "clear": true, "blocker": null}, {"zones": ["doorway_zone", "reading_armchair_zone"], "distance_m": 4.19, "clear": true, "blocker": null}]
+[Exposure][Revision 1] ok=True | preview_master_wide.png(luma=0.3253, dark=0.0051, bright=0.0001), preview_master_reverse.png(luma=0.3519, dark=0.0242, bright=0.0003), preview_plan_topdown.png(luma=0.2563, dark=0.0608, bright=0.0)
+[LLMClient] Attaching 3 image(s) to Ollama model 'qwen4:35b-a3b-q4_K_M' (staging_review).
+
+[Reviewer][Stage2] VLM verdict=PASS in 7.40s | issues=0 patches=0 | summary=The macro 3D staging strictly aligns with the architectural requirements, spatial flow, and zone usability defined in the SetSpec. All primary furniture, custom architectural elements, and lighting directions match the requirements.
+[Finalize] Copying blend file to /run/media/leon/oldlarge/Downloads/shots/blender/sets/concierge_night_manager_back_office.blend...
+[Finalize] Running single-pass Blender finalizer on /run/media/leon/oldlarge/Downloads/shots/blender/sets/concierge_night_manager_back_office.blend...
+[Finalize] Calling Ollama to generate cinematic metadata...
+[Finalize] Synchronized coverage cameras and raycast backdrop metadata to /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/concierge_night_manager_back_office_session/set_spec.json.
+[Finalize] Writing companion JSON metadata to /run/media/leon/oldlarge/Downloads/shots/blender/sets/concierge_night_manager_back_office.json...
+[Finalize] Refreshed /run/media/leon/oldlarge/Downloads/shots/blender/standing_sets_catalog.json (74 sets)
+[Finalize] Set 'concierge_night_manager_back_office' successfully finalized and exported!
+[OverlordV2][Stage3] Archetype compliance (['office_desk_2p', 'table_seated_3_to_6p', 'interior_standing_3p']): passed=True issues=[]
+[OverlordV2] Completed 'concierge_night_manager_back_office' in 544.59s (7 LLM calls, $0.0397) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/concierge_night_manager_back_office.json

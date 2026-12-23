@@ -1,0 +1,140 @@
+{
+  "convenience_store": {
+    "snaps": {
+      "counter_top_E_register": {
+        "assets": ["donut_display_case", "counter_wire_rack"],
+        "offset": [0, 0, 0],
+        "yaw": 180
+      },
+      "counter_top_C": {
+        "assets": ["cash_register_modern"],
+        "offset": [-0.7, 0, 0],
+        "yaw": 0
+      },
+      "counter_top_W_lottery": {
+        "assets": ["lottery_display_board", "checkout_divider_bar"],
+        "offset": [0, 0, 0],
+        "yaw": 180
+      },
+      "cig_cabinet_glass_C": {
+        "assets": ["cig_cabinet_facade"],
+        "offset": [0, -0.10, 0],
+        "yaw": 0
+      },
+      "fridge_1_glass_face": { "assets": ["fridge_drinks"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_2_glass_face": { "assets": ["fridge_drinks"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_3_glass_face": { "assets": ["fridge_drinks"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_4_glass_face": { "assets": ["fridge_drinks"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_5_glass_face": { "assets": ["fridge_milk"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_6_glass_face": { "assets": ["fridge_milk"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_7_glass_face": { "assets": ["fridge_milk"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_8_glass_face": { "assets": ["fridge_beer"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_9_glass_face": { "assets": ["fridge_beer"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_10_glass_face": { "assets": ["fridge_beer"], "offset": [0, 0.10, 0], "yaw": 0 },
+      "fridge_11_glass_face": { "assets": ["fridge_beer"], "offset": [0, 0.10, 0], "yaw": 0 },
+      
+      "gondola_1_face_W": { "assets": ["shelf_bread"], "offset": [0, 0, 0], "yaw": 90 },
+      "gondola_1_face_E": { "assets": ["shelf_snacks"], "offset": [0, 0, 0], "yaw": 270 },
+      "gondola_2_face_W": { "assets": ["shelf_candy"], "offset": [0, 0, 0], "yaw": 90 },
+      "gondola_2_face_E": { "assets": ["shelf_cans"], "offset": [0, 0, 0], "yaw": 270 },
+      "gondola_3_face_W": { "assets": ["shelf_snacks"], "offset": [0, 0, 0], "yaw": 90 },
+      "gondola_3_face_E": { "assets": ["shelf_auto"], "offset": [0, 0, 0], "yaw": 270 },
+
+      "gondola_1_endcap_S": { "assets": ["shelf_endcap_snacks"], "offset": [0, 0, 0], "yaw": 180 },
+      "gondola_1_endcap_N": { "assets": ["shelf_endcap_candy"], "offset": [0, 0, 0], "yaw": 0 },
+      "gondola_2_endcap_S": { "assets": ["shelf_endcap_cans"], "offset": [0, 0, 0], "yaw": 180 },
+      "gondola_2_endcap_N": { "assets": ["shelf_endcap_snacks"], "offset": [0, 0, 0], "yaw": 0 },
+      "gondola_3_endcap_S": { "assets": ["shelf_endcap_candy"], "offset": [0, 0, 0], "yaw": 180 },
+      "gondola_3_endcap_N": { "assets": ["shelf_endcap_cans"], "offset": [0, 0, 0], "yaw": 0 },
+
+      "wall_shelves_W_face": { "assets": ["shelf_wall_W_snacks"], "offset": [0, 0, 0], "yaw": 270 },
+      "wall_shelves_E_S_face": { "assets": ["shelf_wall_E_S_candy"], "offset": [0, 0, 0], "yaw": 90 },
+      "wall_shelves_E_N_face": { "assets": ["shelf_wall_E_N_household"], "offset": [0, 0, 0], "yaw": 90 }
+    },
+    "floor_placements": [
+      {
+        "id": "atm",
+        "assets": ["atm_machine"],
+        "position": [-1.0, -3.7, 0.0],
+        "yaw": 180.0
+      },
+      {
+        "id": "card_rack",
+        "assets": ["card_display_rack"],
+        "position": [2.7, -3.7, 0.0],
+        "yaw": 0.0
+      },
+      {
+        "id": "basket_stack",
+        "assets": ["shopping_basket_stack"],
+        "position": [4.6, -3.7, 0.0],
+        "yaw": 0.0
+      },
+      {
+        "id": "trash_bin",
+        "assets": ["trash_can_indoor"],
+        "position": [-4.4, -1.45, 0.0],
+        "yaw": 0.0
+      }
+    ],
+    "ceiling_placements": [
+      {
+        "id": "cctv_1",
+        "assets": ["cctv_camera"],
+        "position": [-4.5, 3.5, 2.7],
+        "yaw": 135.0
+      },
+      {
+        "id": "cctv_2",
+        "assets": ["cctv_camera"],
+        "position": [4.5, -3.5, 2.7],
+        "yaw": 315.0
+      },
+      {
+        "id": "security_mirror_1",
+        "assets": ["security_mirror_convex"],
+        "position": [-4.7, 3.7, 2.5],
+        "yaw": 225.0
+      },
+      {
+        "id": "aisle_sign_1",
+        "assets": ["hanging_aisle_sign"],
+        "position": [-1.25, 0.5, 2.7],
+        "yaw": 90.0
+      },
+      {
+        "id": "aisle_sign_2",
+        "assets": ["hanging_aisle_sign"],
+        "position": [1.25, 0.5, 2.7],
+        "yaw": 90.0
+      }
+    ],
+    "outdoor_placements": [
+      {
+        "id": "ice_bin",
+        "assets": ["ice_bag_bin_outdoor"],
+        "position": [4.7, -4.5, 0.0],
+        "yaw": 0.0
+      }
+    ]
+  },
+  "warehouse": {
+    "snaps": {
+      "barrel_anchor_1": { "assets": ["steel_barrel"], "offset": [0, 0, 0], "yaw": 0 },
+      "barrel_anchor_2": { "assets": ["steel_barrel"], "offset": [0, 0, 0], "yaw": 45 },
+      "barrel_anchor_3": { "assets": ["steel_barrel"], "offset": [0, 0, 0], "yaw": 15 },
+      "barrel_anchor_4": { "assets": ["steel_barrel"], "offset": [0, 0, 0], "yaw": 90 },
+      "barrel_anchor_5": { "assets": ["steel_barrel"], "offset": [0, 0, 0], "yaw": 30 },
+      "barrel_anchor_6": { "assets": ["steel_barrel"], "offset": [0, 0, 0], "yaw": 60 },
+      "pallet_anchor_1": { "assets": ["wooden_pallet"], "offset": [0, 0, 0], "yaw": 270 },
+      "pallet_anchor_2": { "assets": ["wooden_pallet"], "offset": [0, 0, 0], "yaw": 270 },
+      "pallet_anchor_3": { "assets": ["wooden_pallet"], "offset": [0, 0, 0], "yaw": 90 },
+      "pallet_anchor_4": { "assets": ["wooden_pallet"], "offset": [0, 0, 0], "yaw": 90 },
+      "tire_anchor_1":   { "assets": ["tire_stack"], "offset": [0, 0, 0], "yaw": 0 },
+      "tire_anchor_2":   { "assets": ["tire_stack"], "offset": [0, 0, 0], "yaw": 180 }
+    },
+    "floor_placements": [],
+    "ceiling_placements": [],
+    "outdoor_placements": []
+  }
+}

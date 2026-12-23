@@ -1,0 +1,8 @@
+{
+  "track_id": "asset_driven_archetypes_20260505",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-05-05T12:00:00Z",
+  "updated_at": "2026-05-05T12:00:00Z",
+  "description": "Generating Scene Archetype Templates produces blender files with generic/abstract objects that doesn't match any real scenes and shot coverage. The user is expected to add props and characters and fine-tune the camera angles. However, the scene is so generic, the user might as well design the scene from scratch. Update the scene archetype template generation so it uses the assets library ('@blender/props_library.manifest.json') containing objects for props and characters. The generated template blender files (and Python code) should represent an instance of an actual scene with realistic props/characters that the user can then tweak."
+}

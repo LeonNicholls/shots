@@ -1,0 +1,1298 @@
+{
+  "set_id": "hospital_nurses_station",
+  "blend_path": "blender/sets/hospital_nurses_station.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    10.4,
+    12.4,
+    4.18
+  ],
+  "lighting_style": "clinical fluorescent with accent underlighting",
+  "lighting_preset": "hospital_interior",
+  "summary": "A detailed hospital corridor and nurses' station set featuring clinical finishes, patient room doors, and telemetry monitoring workstations.",
+  "description": "This authentic hospital standing set pairs an active medical corridor with a fully equipped nurses' station divided by a dual-height reception desk. Clinical white vinyl floors and wipeable eggshell walls reflect crisp ambient lighting, accented by subtle architectural under-counter glows and venetian-blind daylight. The environment conveys a sterile, high-pressure healthcare atmosphere ideal for medical emergencies, professional interactions, and walk-and-talk sequences.",
+  "keywords": [
+    "hospital",
+    "nurses station",
+    "clinic",
+    "corridor",
+    "hallway",
+    "medical",
+    "healthcare",
+    "telemetry",
+    "reception",
+    "wheelchair",
+    "doctor"
+  ],
+  "compatible_archetypes": [
+    "across_a_counter_2p",
+    "walking_corridor_2p",
+    "waiting_room_2p",
+    "crowd_protagonist",
+    "threshold_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "corridor_end_zone",
+      "blender_name": "corridor_end_zone",
+      "aliases": [
+        "corridor_end_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "corridor_walking_zone",
+      "blender_name": "corridor_walking_zone",
+      "aliases": [
+        "corridor_walking_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "in_corridor",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "counter_visitor_zone",
+      "blender_name": "counter_visitor_zone",
+      "aliases": [
+        "counter_visitor_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_counter",
+        "across_counter",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "entrance_threshold_zone",
+      "blender_name": "entrance_threshold_zone",
+      "aliases": [
+        "entrance_threshold_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "nurse_at_station_zone",
+      "blender_name": "nurse_at_station_zone",
+      "aliases": [
+        "nurse_at_station_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "at_desk",
+        "nurse_position",
+        "looking_at_monitor",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "patient_door_E_zone",
+      "blender_name": "patient_door_E_zone",
+      "aliases": [
+        "patient_door_E_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "patient_door_W_zone",
+      "blender_name": "patient_door_W_zone",
+      "aliases": [
+        "patient_door_W_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "second_nurse_zone",
+      "blender_name": "second_nurse_zone",
+      "aliases": [
+        "second_nurse_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "at_desk",
+        "second_nurse",
+        "two_shot_at_station",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "staff_behind_counter_zone",
+      "blender_name": "staff_behind_counter_zone",
+      "aliases": [
+        "staff_behind_counter_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "behind_counter",
+        "seated_at_bar",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "visitor_at_counter_zone",
+      "blender_name": "visitor_at_counter_zone",
+      "aliases": [
+        "visitor_at_counter_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_counter",
+        "across_counter",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "waiting_bench_zone",
+      "blender_name": "waiting_bench_zone",
+      "aliases": [
+        "waiting_bench_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_seating_area",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "waiting_chair_zone",
+      "blender_name": "waiting_chair_zone",
+      "aliases": [
+        "waiting_chair_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "in_seating_area"
+      ]
+    },
+    {
+      "name": "West_Daylight_Backdrop_Anchor_zone",
+      "blender_name": "West_Daylight_Backdrop_Anchor",
+      "aliases": [
+        "West_Daylight_Backdrop_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "West_Window_Blinds_Anchor_zone",
+      "blender_name": "West_Window_Blinds_Anchor",
+      "aliases": [
+        "West_Window_Blinds_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$medical_clipboard",
+      "blender_name": "$MEDICAL_CLIPBOARD",
+      "aliases": [
+        "$medical_clipboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$vitals_monitor",
+      "blender_name": "$VITALS_MONITOR",
+      "aliases": [
+        "$vitals_monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "medical_clipboard",
+      "blender_name": "MEDICAL_CLIPBOARD",
+      "aliases": [
+        "medical_clipboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.2,
+        -0.15,
+        1.12
+      ]
+    },
+    {
+      "name": "vitals_monitor",
+      "blender_name": "VITALS_MONITOR",
+      "aliases": [
+        "vitals_monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.2,
+        -0.45,
+        1.0
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "Nurses' station back wall lined with chart binder carousels, telemetry screens, and built-in filing cabinetry",
+    "south": "Corridor wall with patient room doorways topped with glowing emergency call dome lights",
+    "east": "Exterior wall equipped with a wide horizontal window fitted with venetian blinds",
+    "west": "Open corridor wall featuring wall-mounted handrail bumpers, waiting chairs, and a parked transit wheelchair"
+  },
+  "cameras": [
+    {
+      "name": "CAM_corridor_end_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_end",
+      "location": [
+        4.75,
+        2.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.305
+      ]
+    },
+    {
+      "name": "CAM_corridor_end_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_end",
+      "location": [
+        4.75,
+        2.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.144
+      ]
+    },
+    {
+      "name": "CAM_corridor_end_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_end",
+      "location": [
+        4.2,
+        1.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_corridor_walking_counter_visitor_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_walking+counter_visitor",
+      "location": [
+        2.651,
+        1.185,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        1.44
+      ]
+    },
+    {
+      "name": "CAM_corridor_walking_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_walking",
+      "location": [
+        0.081,
+        1.426,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.075
+      ]
+    },
+    {
+      "name": "CAM_corridor_walking_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_walking",
+      "location": [
+        -1.75,
+        2.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_corridor_walking_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_walking",
+      "location": [
+        -0.0,
+        4.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_corridor_walking_to_counter_visitor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_visitor",
+      "location": [
+        0.455,
+        2.894,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.508,
+        0.0,
+        2.843
+      ]
+    },
+    {
+      "name": "CAM_counter_visitor_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_visitor",
+      "location": [
+        0.106,
+        1.616,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.805
+      ]
+    },
+    {
+      "name": "CAM_counter_visitor_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_visitor",
+      "location": [
+        0.0,
+        2.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_counter_visitor_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_visitor",
+      "location": [
+        1.4,
+        0.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_counter_visitor_to_corridor_walking_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_walking",
+      "location": [
+        0.088,
+        0.102,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.508,
+        -0.0,
+        0.037
+      ]
+    },
+    {
+      "name": "CAM_entrance_threshold_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entrance_threshold",
+      "location": [
+        3.15,
+        -4.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_entrance_threshold_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entrance_threshold",
+      "location": [
+        3.25,
+        -3.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_entrance_threshold_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entrance_threshold",
+      "location": [
+        4.65,
+        -5.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 28.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -3.6,
+        1.4,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.513,
+        -0.0,
+        -1.377
+      ]
+    },
+    {
+      "name": "CAM_master_station",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 28.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -4.2,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.414,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 22.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        4.3,
+        2.8,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.543,
+        0.0,
+        1.653
+      ]
+    },
+    {
+      "name": "CAM_nurse_at_station_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "nurse_at_station",
+      "location": [
+        -0.1,
+        -0.93,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.768
+      ]
+    },
+    {
+      "name": "CAM_nurse_at_station_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "nurse_at_station",
+      "location": [
+        -1.45,
+        -2.9,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_nurse_at_station_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "nurse_at_station",
+      "location": [
+        -2.85,
+        -1.15,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_nurse_at_station_second_nurse_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "nurse_at_station+second_nurse",
+      "location": [
+        -0.2,
+        1.65,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_nurse_at_station_to_second_nurse_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "second_nurse",
+      "location": [
+        -1.65,
+        -0.75,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.51,
+        0.0,
+        -1.733
+      ]
+    },
+    {
+      "name": "CAM_patient_door_E_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_door_E",
+      "location": [
+        1.643,
+        5.159,
+        1.412
+      ],
+      "rotation_euler_rad": [
+        1.694,
+        -0.0,
+        -1.541
+      ]
+    },
+    {
+      "name": "CAM_patient_door_E_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_door_E",
+      "location": [
+        2.75,
+        3.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_patient_door_E_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_door_E",
+      "location": [
+        1.35,
+        5.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_patient_door_E_to_waiting_bench_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_bench",
+      "location": [
+        3.39,
+        4.744,
+        1.686
+      ],
+      "rotation_euler_rad": [
+        1.405,
+        -0.0,
+        1.324
+      ]
+    },
+    {
+      "name": "CAM_patient_door_E_waiting_bench_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_door_E+waiting_bench",
+      "location": [
+        1.13,
+        2.625,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -0.133
+      ]
+    },
+    {
+      "name": "CAM_patient_door_W_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_door_W",
+      "location": [
+        -3.15,
+        4.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_patient_door_W_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_door_W",
+      "location": [
+        -3.25,
+        3.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_patient_door_W_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_door_W",
+      "location": [
+        -4.65,
+        5.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_second_nurse_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "second_nurse",
+      "location": [
+        -0.3,
+        -0.93,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.768
+      ]
+    },
+    {
+      "name": "CAM_second_nurse_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "second_nurse",
+      "location": [
+        0.55,
+        -2.9,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_second_nurse_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "second_nurse",
+      "location": [
+        -0.85,
+        -1.15,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_second_nurse_to_nurse_at_station_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "nurse_at_station",
+      "location": [
+        1.25,
+        -0.75,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.51,
+        -0.0,
+        1.733
+      ]
+    },
+    {
+      "name": "CAM_staff_behind_counter_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "staff_behind_counter",
+      "location": [
+        -0.4,
+        -1.8,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_staff_behind_counter_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "staff_behind_counter",
+      "location": [
+        -0.5,
+        -2.4,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_staff_behind_counter_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "staff_behind_counter",
+      "location": [
+        -1.9,
+        -0.65,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_visitor_at_counter_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_at_counter",
+      "location": [
+        -1.05,
+        1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_visitor_at_counter_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_at_counter",
+      "location": [
+        -0.95,
+        2.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_visitor_at_counter_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_at_counter",
+      "location": [
+        0.45,
+        0.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_waiting_bench_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_bench",
+      "location": [
+        1.299,
+        5.205,
+        1.368
+      ],
+      "rotation_euler_rad": [
+        1.448,
+        -0.0,
+        1.275
+      ]
+    },
+    {
+      "name": "CAM_waiting_bench_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_bench",
+      "location": [
+        0.25,
+        5.75,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.111
+      ]
+    },
+    {
+      "name": "CAM_waiting_bench_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_bench",
+      "location": [
+        1.65,
+        5.6,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_waiting_bench_to_patient_door_E_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_door_E",
+      "location": [
+        -0.495,
+        5.263,
+        1.194
+      ],
+      "rotation_euler_rad": [
+        1.652,
+        -0.0,
+        -1.589
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair",
+      "location": [
+        1.65,
+        5.75,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.356
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair",
+      "location": [
+        1.75,
+        5.75,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.111
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair",
+      "location": [
+        3.15,
+        5.6,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

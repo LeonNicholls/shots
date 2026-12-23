@@ -1,0 +1,134 @@
+{
+    "genre_id": "deposition",
+    "display_name": "The Deposition",
+    "description": "A legal two-hander: examining attorney vs. deponent across a conference table, built on the on-record/off-record boundary and numbered exhibits as authored narrative data. Courtroom stakes without courtroom crowds. The on-record read-back and numbered exhibits drive the turn: the deponent's own earlier sworn answer either springs a contradiction or forces an irreversible moral or loyalty reckoning on the record. Designed as a 4-part short-form vertical drama. SPEC-ONLY: no golden example; generate from this specification and the shared NSS conventions.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "On the Record",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Swear-in ritual, ground rules, the deponent's composed stance. First exhibit introduced and marked (insert ECU of the exhibit sticker — Fair Play: the decisive object enters here, treated as routine). The stenography audio bed establishes the record as a presence. End on a routine question the deponent answers a beat too carefully."
+            },
+            {
+                "id": "part_2",
+                "name": "The Foundation",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The attorney lays foundation with pointed questions, locking the deponent into specific sworn commitments, loyalties, or timelines. One off-record beat — a break, hushed exchange, coffee — where composure slips and personal stakes surface. Back on record, the deponent commits to a position they cannot walk back. End on the attorney marking the next exhibit without looking up."
+            },
+            {
+                "id": "part_3",
+                "name": "The Read-Back",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The turn lands: the attorney requests a verbatim read-back of the deponent's earlier sworn answer, then places the Part 1 exhibit beside it. The contradiction or agonizing dilemma is now legible on the table. Counsel objects to form; the question stands. End mid-silence, the deponent's choice pending."
+            },
+            {
+                "id": "part_4",
+                "name": "The Record Reflects",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Resolution on the record: the deponent recants, invokes the Fifth, sacrifices their own protection for someone else, or doubles down at fatal personal cost. The attorney's closing is administrative ('Let the record reflect...'). Final insert: the exhibit and the transcript line. The typing stops. Off the record."
+            }
+        ],
+        "rules": [
+            "Exactly TWO on-camera characters: examining attorney and deponent; defending counsel, if present, is presence: voice_only from just off-frame; the stenographer exists ONLY as audio (keystroke bed) and read-back voice (presence: voice_only)",
+            "Single set — a law-office conference room, chambers, or executive room; the table is the proscenium",
+            "Every beat declares the record state via on_air semantics: on_air: true = on the record (formal register, stenography bed audible, exhibits handled by procedure); on_air: false = off the record (naturalistic register, masks slip). Both states required in Parts 2 and 3",
+            "All documentary evidence must be declared $PROPS with role: exhibit and an authored exhibit label (e.g. 'Exhibit 4'); exhibit numbers are monotonic narrative data with the same status as security_cam timestamps",
+            "The central exhibit carries role: solving_clue and MUST be marked and shown via insert in Part 1, before its full weight lands in Part 3",
+            "The read-back is the genre's signature beat: the deponent's own earlier dialogue line repeated verbatim by the stenographer's voice — the script must quote it exactly as first spoken",
+            "Speech is the action; blocking is minimal and lawyerly — sliding an exhibit across the table is the genre's largest physical gesture",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If the chosen set does not exist in the standing set catalog, generate a detailed 3D set specification for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "prop.role.exhibit": "New role value for documentary evidence carrying an authored exhibit label. Exhibit numbering must be monotonic in order of marking; the linter may audit this like timestamp monotonicity.",
+        "reuses": "on_air semantics from emergency_broadcast repurposed as the on/off-record boundary; presence: voice_only + audio_bed from open_line for stenographer and defending counsel; role: solving_clue + part: directives for the W008 Fair Play audit; one_room_mystery table blocking conventions."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "any shot of the stenographer or defending counsel"
+        ],
+        "required_per_part": [
+            "At least one insert/ECU of an exhibit, its marking sticker, or the transcript",
+            "Clear Z-axis spatial blocking: the two principals face each other along the lens axis across the table",
+            "At least one on-record and one off-record beat in Parts 2 and 3"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "corporate_law_war_room",
+        "supported": [
+            {
+                "trope_id": "corporate_law_war_room",
+                "display_name": "Corporate Law Firm Deposition War Room",
+                "description": "High-floor glass-walled corporate boardroom with dark mahogany executive conference table, black leather executive chairs, court reporter steno machine, stacks of indexed legal binders and banker boxes, ceiling fluorescent troffers, and floor-to-ceiling windows overlooking downtown towers.",
+                "lighting_preset": "boardroom_corporate",
+                "dressing_kits": [
+                    "boardroom_table_suite",
+                    "bankers_boxes",
+                    "steno_machine",
+                    "window_skyline_backdrop"
+                ],
+                "compatible_archetypes": [
+                    "table_seated_3_to_6p",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "CAM",
+            "PL",
+            "LA"
+        ],
+        "secondary_axes": [
+            "C1",
+            "PR",
+            "GR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 2,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "posture_lock": "seated",
+            "min_zones": 1
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "DEPONENT",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "ECU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front"
+            ]
+        },
+        "constraint_directives": [
+            "Locked Tripod Witness Framing (CAM) & Seated Posture Lock (PL): Keep the witness seated at the conference table under an unflinching eye-level legal video camera while examining attorney and deponent face off across the table (defending counsel/stenographer off-screen) and exhibits (`Exhibit A/B/C`) are slid into `INSERT` framing."
+        ]
+    }
+}

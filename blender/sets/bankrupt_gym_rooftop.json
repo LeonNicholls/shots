@@ -1,0 +1,2214 @@
+{
+  "set_id": "bankrupt_gym_rooftop",
+  "blend_path": "blender/sets/bankrupt_gym_rooftop.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    14.08,
+    20.66,
+    10.51
+  ],
+  "lighting_style": "motivated night urban rooftop",
+  "lighting_preset": "neon_night",
+  "summary": "A 14\u00d714 m urban rooftop standing set with perimeter parapet, chain-link fencing, water tank, headhouse, and scattered props, dressed for confrontational and standoff scenes under motivated night lighting.",
+  "description": "This rooftop set captures a gritty urban atmosphere with weathered concrete, faded painted names on the east parapet, and a safety rail along the north chain-link fence. Scattered crates, mail stacks, and a waste bin add lived-in detail, while a water tank and small headhouse anchor the west and south edges. The dressed city-skyline backdrop and motivated night lighting create a tense, cinematic mood ideal for rooftop-edge confrontations and Mexican-standoff scenarios.",
+  "keywords": [
+    "rooftop",
+    "urban",
+    "night",
+    "standing set",
+    "chain-link fence",
+    "parapet",
+    "water tank",
+    "headhouse",
+    "crates",
+    "mail stacks",
+    "waste bin",
+    "city skyline",
+    "confrontation",
+    "standoff",
+    "action zones",
+    "master cameras"
+  ],
+  "compatible_archetypes": [
+    "rooftop_edge_confrontation",
+    "mexican_standoff_triangular"
+  ],
+  "action_zones": [
+    {
+      "name": "ACTOR_A_zone",
+      "blender_name": "ACTOR_A",
+      "aliases": [
+        "ACTOR_A",
+        "actor a"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        4.0,
+        0.6,
+        0.0
+      ]
+    },
+    {
+      "name": "ACTOR_B_zone",
+      "blender_name": "ACTOR_B",
+      "aliases": [
+        "ACTOR_B",
+        "actor b"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -2.55,
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "name": "ACTOR_C_zone",
+      "blender_name": "ACTOR_C",
+      "aliases": [
+        "ACTOR_C",
+        "actor c"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.2,
+        -3.0,
+        0.0
+      ]
+    },
+    {
+      "name": "fence_glove_zone",
+      "blender_name": "fence_glove_zone",
+      "aliases": [
+        "fence_glove_zone",
+        "fence",
+        "gloves",
+        "poster"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.9,
+        6.0,
+        0.0
+      ]
+    },
+    {
+      "name": "parapet_names_zone",
+      "blender_name": "parapet_names_zone",
+      "aliases": [
+        "parapet_names_zone",
+        "parapet",
+        "names",
+        "ledge"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        6.0,
+        1.6,
+        0.0
+      ]
+    },
+    {
+      "name": "ring_canvas_zone",
+      "blender_name": "ring_canvas_zone",
+      "aliases": [
+        "ring_canvas_zone",
+        "ring",
+        "boxing ring",
+        "canvas"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.4,
+        -3.3,
+        0.0
+      ]
+    },
+    {
+      "name": "roof_access_zone",
+      "blender_name": "roof_access_zone",
+      "aliases": [
+        "roof_access_zone",
+        "roof access",
+        "headhouse",
+        "spigot"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.6,
+        -3.75,
+        0.0
+      ]
+    },
+    {
+      "name": "service_walkway_zone",
+      "blender_name": "service_walkway_zone",
+      "aliases": [
+        "service_walkway_zone",
+        "walkway",
+        "path"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        1.6,
+        -3.4,
+        0.0
+      ]
+    },
+    {
+      "name": "water_tank_shadow_zone",
+      "blender_name": "water_tank_shadow_zone",
+      "aliases": [
+        "water_tank_shadow_zone",
+        "water tank",
+        "tank shade"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -2.75,
+        1.6,
+        0.0
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "fight_poster",
+      "blender_name": "FIGHT_POSTER",
+      "aliases": [
+        "fight_poster"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.9,
+        6.0,
+        0.46
+      ]
+    },
+    {
+      "name": "galvanized_bucket",
+      "blender_name": "GALVANIZED_BUCKET",
+      "aliases": [
+        "galvanized_bucket"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.6,
+        -3.75,
+        0.46
+      ]
+    },
+    {
+      "name": "laced_gloves",
+      "blender_name": "LACED_GLOVES",
+      "aliases": [
+        "laced_gloves"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.9,
+        6.0,
+        0.46
+      ]
+    },
+    {
+      "name": "mouthguard",
+      "blender_name": "MOUTHGUARD",
+      "aliases": [
+        "mouthguard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.4,
+        -3.3,
+        0.46
+      ]
+    },
+    {
+      "name": "ring_canvas",
+      "blender_name": "RING_CANVAS",
+      "aliases": [
+        "ring_canvas"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.4,
+        -3.3,
+        0.46
+      ]
+    },
+    {
+      "name": "ring_rope",
+      "blender_name": "RING_ROPE",
+      "aliases": [
+        "ring_rope"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.4,
+        -3.3,
+        0.46
+      ]
+    },
+    {
+      "name": "shears",
+      "blender_name": "SHEARS",
+      "aliases": [
+        "shears"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.4,
+        -3.3,
+        0.46
+      ]
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "FIGHT_POSTER",
+      "blender_name": "Prop_FIGHT_POSTER",
+      "location": [
+        -0.55,
+        6.83,
+        1.05
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "GALVANIZED_BUCKET",
+      "blender_name": "Prop_GALVANIZED_BUCKET",
+      "location": [
+        2.1,
+        -5.1,
+        0.02
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "LACED_GLOVES",
+      "blender_name": "Prop_LACED_GLOVES",
+      "location": [
+        -1.11,
+        6.79,
+        2.36
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "MOUTHGUARD",
+      "blender_name": "Prop_MOUTHGUARD",
+      "location": [
+        0.4,
+        0.2,
+        0.0
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "RING_CANVAS",
+      "blender_name": "Prop_RING_CANVAS",
+      "location": [
+        47.572,
+        11.283,
+        0.0
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "RING_ROPE",
+      "blender_name": "Prop_RING_ROPE",
+      "location": [
+        -2.1,
+        -0.8,
+        1.9
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "SHEARS",
+      "blender_name": "Prop_SHEARS",
+      "location": [
+        -2.95,
+        -1.0,
+        0.472
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Open chain-link boundary fence with safety rail and neighboring roofs beyond; no enclosed wall.",
+    "south": "Low exterior stair-headhouse facade and roof-access door, with open sky above and no interior staging.",
+    "east": "Waist-high weathered concrete parapet carrying faded painted names; open skyline beyond.",
+    "west": "Low parapet and cylindrical water-tank support structure; open skyline beyond."
+  },
+  "cameras": [
+    {
+      "name": "CAM_ACTOR_A_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        2.85,
+        0.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.7
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        2.25,
+        0.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        4.0,
+        2.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -2.092,
+        4.289,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.8
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_fence_glove_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B+fence_glove",
+      "location": [
+        -4.178,
+        5.849,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -2.074
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -0.8,
+        2.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -2.55,
+        1.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_to_fence_glove_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fence_glove",
+      "location": [
+        -3.117,
+        2.798,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.532,
+        0.0,
+        -0.606
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_C_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_C",
+      "location": [
+        1.35,
+        -1.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_C_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_C",
+      "location": [
+        1.45,
+        -1.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_C_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_C",
+      "location": [
+        2.85,
+        -3.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_fence_glove_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fence_glove",
+      "location": [
+        -1.743,
+        4.923,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.664
+      ]
+    },
+    {
+      "name": "CAM_fence_glove_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fence_glove",
+      "location": [
+        -1.15,
+        4.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_fence_glove_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fence_glove",
+      "location": [
+        -2.55,
+        6.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_fence_glove_to_ACTOR_B_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -1.034,
+        6.587,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.532,
+        0.0,
+        2.742
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -8.6,
+        -6.4,
+        2.6
+      ],
+      "rotation_euler_rad": [
+        1.456,
+        -0.0,
+        -0.872
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        3.4,
+        9.2,
+        2.5
+      ],
+      "rotation_euler_rad": [
+        1.441,
+        -0.0,
+        2.803
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 21.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        6.4,
+        -11.2,
+        3.2
+      ],
+      "rotation_euler_rad": [
+        1.405,
+        -0.0,
+        0.509
+      ]
+    },
+    {
+      "name": "CAM_parapet_names_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "parapet_names",
+      "location": [
+        5.129,
+        0.545,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.69
+      ]
+    },
+    {
+      "name": "CAM_parapet_names_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "parapet_names",
+      "location": [
+        5.75,
+        -0.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_parapet_names_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "parapet_names",
+      "location": [
+        4.35,
+        1.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_parapet_names_ring_canvas_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "parapet_names+ring_canvas",
+      "location": [
+        5.044,
+        -2.957,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        0.719
+      ]
+    },
+    {
+      "name": "CAM_parapet_names_to_ring_canvas_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas",
+      "location": [
+        6.602,
+        1.595,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.552,
+        -0.0,
+        2.239
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas",
+      "location": [
+        -0.515,
+        -2.283,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.409
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas",
+      "location": [
+        0.15,
+        -5.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas",
+      "location": [
+        -1.25,
+        -3.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_roof_access_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas+roof_access",
+      "location": [
+        2.145,
+        -2.794,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        0.0,
+        1.989
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_service_walkway_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas+service_walkway",
+      "location": [
+        1.15,
+        -1.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        -0.0,
+        3.058
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_to_parapet_names_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "parapet_names",
+      "location": [
+        0.325,
+        -3.897,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.552,
+        0.0,
+        -0.801
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_to_roof_access_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "roof_access",
+      "location": [
+        0.583,
+        -2.726,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.425,
+        -0.0,
+        -3.125
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_to_service_walkway_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "service_walkway",
+      "location": [
+        -0.015,
+        -2.864,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.483,
+        -0.0,
+        -1.891
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_to_water_tank_shadow_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "water_tank_shadow",
+      "location": [
+        0.307,
+        -3.895,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.547,
+        0.0,
+        0.508
+      ]
+    },
+    {
+      "name": "CAM_ring_canvas_water_tank_shadow_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas+water_tank_shadow",
+      "location": [
+        -3.53,
+        -2.364,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -0.999
+      ]
+    },
+    {
+      "name": "CAM_roof_access_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "roof_access",
+      "location": [
+        -0.303,
+        -2.723,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.421
+      ]
+    },
+    {
+      "name": "CAM_roof_access_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "roof_access",
+      "location": [
+        0.35,
+        -5.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_roof_access_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "roof_access",
+      "location": [
+        -1.05,
+        -3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_roof_access_to_ring_canvas_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas",
+      "location": [
+        1.148,
+        -3.999,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.425,
+        0.0,
+        0.82
+      ]
+    },
+    {
+      "name": "CAM_roof_access_to_water_tank_shadow_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "water_tank_shadow",
+      "location": [
+        0.5,
+        -4.344,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.549,
+        -0.0,
+        0.5
+      ]
+    },
+    {
+      "name": "CAM_roof_access_water_tank_shadow_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "roof_access+water_tank_shadow",
+      "location": [
+        -3.448,
+        -2.561,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -1.011
+      ]
+    },
+    {
+      "name": "CAM_service_walkway_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "service_walkway",
+      "location": [
+        0.672,
+        -3.102,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.882
+      ]
+    },
+    {
+      "name": "CAM_service_walkway_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "service_walkway",
+      "location": [
+        1.35,
+        -5.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_service_walkway_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "service_walkway",
+      "location": [
+        -0.05,
+        -3.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_service_walkway_to_ring_canvas_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas",
+      "location": [
+        2.082,
+        -3.039,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.483,
+        0.0,
+        1.725
+      ]
+    },
+    {
+      "name": "CAM_water_tank_shadow_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "water_tank_shadow",
+      "location": [
+        -2.22,
+        0.339,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.398
+      ]
+    },
+    {
+      "name": "CAM_water_tank_shadow_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "water_tank_shadow",
+      "location": [
+        -3.0,
+        -0.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_water_tank_shadow_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "water_tank_shadow",
+      "location": [
+        -4.4,
+        1.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_water_tank_shadow_to_ring_canvas_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ring_canvas",
+      "location": [
+        -3.33,
+        1.762,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.547,
+        0.0,
+        -2.507
+      ]
+    },
+    {
+      "name": "CAM_water_tank_shadow_to_roof_access_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "roof_access",
+      "location": [
+        -3.328,
+        1.769,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.549,
+        0.0,
+        -2.523
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_ACTOR_A_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "neighbor",
+        "parapet_east_cap"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "neighbor",
+        "parapet_east",
+        "parapet_east_cap",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "barrel",
+        "crate_stack1",
+        "neighbor",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_B_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "neighbor",
+        "neighbor_0_cap",
+        "parapet_south_w",
+        "parapet_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_B_fence_glove_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "parapet_east",
+        "parapet_east_cap",
+        "ring_root",
+        "roofdeck"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_B_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "neighbor",
+        "parapet_west",
+        "ring_root",
+        "tank_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_B_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "chainlinkmesh",
+        "neighbor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_B_to_fence_glove_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "chainlinkmesh",
+        "neighbor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_C_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "hh_east",
+        "hh_pier_r",
+        "ring_root",
+        "roofaccessdoor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_C_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "hh_pier_r",
+        "neighbor",
+        "roofaccessdoor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_C_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "neighbor_0_cap",
+        "parapet_west",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_fence_glove_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "chainlinkmesh",
+        "fencerail_mid",
+        "neighbor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_fence_glove_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "chainlinkmesh",
+        "fencerail_mid",
+        "neighbor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_fence_glove_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "chainlinkmesh",
+        "fencepost",
+        "neighbor",
+        "parapet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_fence_glove_to_ACTOR_B_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "neighbor",
+        "parapet_south_w",
+        "ring_root",
+        "roofdeck",
+        "tank_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "West",
+      "visible_features": [
+        "hh_west",
+        "neighbor",
+        "parapet_east",
+        "parapet_west_cap",
+        "patchmembrane",
+        "tank_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "chainlinkmesh",
+        "fencepost",
+        "neighbor",
+        "parapet_south_e",
+        "roofdeck"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "South",
+      "visible_features": [
+        "hh_back",
+        "parapet_east_cap",
+        "parapet_south_e",
+        "ring_root",
+        "roofdeck"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_parapet_names_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "neighbor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_parapet_names_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "fencepost",
+        "neighbor",
+        "parapet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_parapet_names_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "neighbor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_parapet_names_ring_canvas_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "neighbor",
+        "ring_root",
+        "tank_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_parapet_names_to_ring_canvas_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "hh_east",
+        "hh_pier_l",
+        "hh_pier_r",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "hh_pier_r",
+        "parapet_south_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "roofaccessdoor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "crate_stack1",
+        "neighbor",
+        "parapet_east",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_roof_access_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "parapet_west",
+        "roofaccessdoor",
+        "roofdeck"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_service_walkway_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "hh_pier_r",
+        "neighbor",
+        "parapet_south_e",
+        "roofaccessdoor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_to_parapet_names_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "parapet_east",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_to_roof_access_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "hh_pier_r",
+        "roofaccessdoor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_to_service_walkway_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "crate_stack1",
+        "neighbor",
+        "parapet_east",
+        "parapet_south_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_to_water_tank_shadow_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "neighbor",
+        "ring_root",
+        "roofdeck",
+        "tank_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ring_canvas_water_tank_shadow_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "neighbor",
+        "parapet_east",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_roof_access_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "hh_pier_r",
+        "parapet_south_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_roof_access_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "hh_pier_r",
+        "roofaccessdoor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_roof_access_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "crate_stack1",
+        "neighbor",
+        "parapet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_roof_access_to_ring_canvas_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "neighbor",
+        "parapet_west",
+        "ring_root",
+        "roofdeck"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_roof_access_to_water_tank_shadow_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "neighbor",
+        "ring_root",
+        "tank_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_roof_access_water_tank_shadow_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "parapet_east",
+        "ring_root",
+        "ring_rope"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_service_walkway_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "crate_stack1",
+        "neighbor",
+        "parapet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_service_walkway_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "hh_east",
+        "hh_pier_r"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_service_walkway_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "crate_stack1",
+        "neighbor",
+        "parapet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_service_walkway_to_ring_canvas_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "pallet_lean",
+        "parapet_south_w",
+        "parapet_west",
+        "roofdeck"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_water_tank_shadow_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "fencepost",
+        "neighbor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_water_tank_shadow_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "neighbor",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_water_tank_shadow_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "parapet_east",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_water_tank_shadow_to_ring_canvas_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "barrel",
+        "hh_pier_l",
+        "hh_pier_r",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_water_tank_shadow_to_roof_access_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "barrel",
+        "hh_pier_l",
+        "hh_pier_r",
+        "ring_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "lighting_states": [
+    {
+      "id": "late_afternoon_sun",
+      "window_kelvin": 5200,
+      "exterior": "day"
+    },
+    {
+      "id": "warm_open_sky",
+      "window_kelvin": 4300,
+      "exterior": "day"
+    },
+    {
+      "id": "golden_hour_slant",
+      "window_kelvin": 3400,
+      "exterior": "dusk"
+    },
+    {
+      "id": "deep_amber_long_shadows",
+      "window_kelvin": 2800,
+      "exterior": "dusk"
+    },
+    {
+      "id": "last_light_open_sky",
+      "window_kelvin": 2400,
+      "exterior": "dusk"
+    }
+  ],
+  "explicit_dimensions": true
+}

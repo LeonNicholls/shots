@@ -1,0 +1,344 @@
+{
+  "title": "The Forty-Wick Vigil",
+  "genre_id": "time_loop_room",
+  "logline": "Trapped in a blizzard-bound rectory guest room where every sleep resets the world back to 11:42 PM, a guilt-ridden traveler discovers that her bedside candle is a budgeted forty-loop fuse—and breaking the cycle requires facing the unopened bereavement letter she fled into the storm to escape before the wick drowns forever.",
+  "setting": {
+    "set_id": "rectory_guest_room",
+    "exists_in_catalog": false,
+    "slug": "INT. RECTORY GUEST ROOM - NIGHT",
+    "desc": "A sparse, high-ceilinged 19th-century parish rectory guest room with rough whitewashed lime plaster walls, exposed dark timber ceiling beams, a single gothic lancet window battered by a raging snow blizzard, an iron bedstead with wool linens, a heavy oak writing desk with a leather blotter, and a cold stone hearth with an iron mantel.",
+    "zones": [
+      "bed_zone",
+      "nightstand_zone",
+      "writing_desk_zone",
+      "arched_window_zone",
+      "mantelpiece_zone",
+      "heavy_door_zone",
+      "key_dish_zone"
+    ],
+    "missing_set_description": "A 4.5m x 4.0m x 3.2m historical stone rectory chamber. North wall features a tall narrow lancet window with stained glass tracery showing swirling blizzard snow outside. South wall contains a heavy dark oak door with iron strap hinges and a small pewter key dish on a corner stand. East wall has a rustic stone fireplace with an iron mantel clock. West wall holds an iron frame twin bed flanked by a dark mahogany nightstand. High timber ceiling with cast iron hook.",
+    "missing_set_spec": {
+      "set_id": "rectory_guest_room",
+      "slug": null,
+      "description": null,
+      "dimensions_m": [
+        4.5,
+        4.0,
+        3.2
+      ],
+      "walls": {
+        "east": "Chiseled fieldstone fireplace chimney breast with a cold soot hearth, iron grate, and heavy timber mantel shelf holding the gothic clock.",
+        "north": "Rough whitewashed plaster with a 2.2m tall gothic lancet arched window in carved limestone frame; blizzard snow battering the outside panes.",
+        "south": "Dark rough stone with a heavy plank oak door, iron strap hinges, slide bolt, and a small carved wooden corner shelf.",
+        "west": "Whitewashed lime plaster wall with a low iron frame single bedstead, mahogany nightstand, and brass wall sconce."
+      },
+      "zones": [
+        {
+          "id": "bed_zone",
+          "posture": "lying",
+          "furniture": "iron frame single bedstead with coarse ticking mattress",
+          "facing": "east",
+          "wall": "west",
+          "role": "wake_anchor"
+        },
+        {
+          "id": "nightstand_zone",
+          "posture": "standing",
+          "furniture": "small mahogany single-drawer nightstand",
+          "facing": "east",
+          "wall": "west",
+          "role": "persistent_prop_surface"
+        },
+        {
+          "id": "writing_desk_zone",
+          "posture": "seated",
+          "furniture": "heavy oak library desk with leather blotter and straight-backed chair",
+          "facing": "north",
+          "wall": "north",
+          "role": "break_condition_station"
+        },
+        {
+          "id": "arched_window_zone",
+          "posture": "standing",
+          "furniture": "stone window sill beneath lancet window",
+          "facing": "north",
+          "wall": "north",
+          "role": "exterior_blizzard_view"
+        },
+        {
+          "id": "mantelpiece_zone",
+          "posture": "standing",
+          "furniture": "timber fireplace mantelpiece",
+          "facing": "west",
+          "wall": "east",
+          "role": "temporal_anchor_surface"
+        },
+        {
+          "id": "heavy_door_zone",
+          "posture": "standing",
+          "furniture": "heavy oak plank door with iron mortise latch",
+          "facing": "south",
+          "wall": "south",
+          "role": "false_exit"
+        },
+        {
+          "id": "key_dish_zone",
+          "posture": "standing",
+          "furniture": "pewter dish on wooden corner pedestal",
+          "facing": "south",
+          "wall": "south",
+          "role": "prop_holding"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$ALTAR_CANDLE",
+          "placement_type": "surface",
+          "zone": "nightstand_zone",
+          "surface": "mahogany nightstand",
+          "character": null,
+          "prompt": "15cm beeswax candle in brass saucer with pooling golden wax",
+          "role": "persistent_fuse"
+        },
+        {
+          "id": "$SEALED_LETTER",
+          "placement_type": "surface",
+          "zone": "writing_desk_zone",
+          "surface": "oak desk blotter",
+          "character": null,
+          "prompt": "Cream linen envelope with unbroken red wax seal",
+          "role": "break_condition_target"
+        },
+        {
+          "id": "$FOUNTAIN_PEN",
+          "placement_type": "surface",
+          "zone": "writing_desk_zone",
+          "surface": "oak desk blotter",
+          "character": null,
+          "prompt": "Black lacquer fountain pen with gold nib",
+          "role": "writing_instrument"
+        },
+        {
+          "id": "$IRON_MANTEL_CLOCK",
+          "placement_type": "surface",
+          "zone": "mantelpiece_zone",
+          "surface": "timber mantelpiece",
+          "character": null,
+          "prompt": "Cast iron mantel clock frozen at 11:42",
+          "role": "time_anchor"
+        },
+        {
+          "id": "$WOOL_BED_BLANKET",
+          "placement_type": "surface",
+          "zone": "bed_zone",
+          "surface": "iron bed foot",
+          "character": null,
+          "prompt": "Crimson wool blanket folded taut",
+          "role": "spatial_anchor"
+        },
+        {
+          "id": "$BRASS_KEY",
+          "placement_type": "surface",
+          "zone": "key_dish_zone",
+          "surface": "pewter dish",
+          "character": null,
+          "prompt": "4-inch solid brass skeleton key",
+          "role": "false_exit_key"
+        }
+      ],
+      "lighting": {
+        "contrast": "High contrast chiaroscuro vertical staging (8:1 ratio) accentuating actor's cheekbones and candle wick detail",
+        "fill": "Deep icy cyan moonlight and blizzard scatter diffusing through lancet window at 6500K",
+        "key": "Warm golden directional flame light from $ALTAR_CANDLE at 2200K casting long flickering shadows along plaster walls",
+        "palette": [
+          "#1A1612",
+          "#D4AF37",
+          "#4A6B82",
+          "#8C2D19",
+          "#E8E2D2"
+        ]
+      },
+      "compatible_archetypes": [
+        "interior_standing_1p",
+        "period_guest_room",
+        "time_loop_chamber"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@ELENA",
+      "sex": "female",
+      "age": "30s",
+      "role": "Snowbound Archivist / Grieving Sister",
+      "dna": "Slender, sharp-featured woman in her mid-30s with hollow exhaustion beneath dark amber eyes, pale winter-chapped lips, and dark auburn hair hastily pinned into a fraying knot; wears a damp charcoal wool traveling coat over an oatmeal cable-knit turtleneck and salt-spattered corduroy trousers.",
+      "voice": "Low-register alto strained by cold mountain air and repressed tremors, speaking in clipped, analytical self-talk that fractures into ragged whispers during panic resets.",
+      "wardrobe_default": "Heavy charcoal wool overcoat over an oatmeal cable-knit turtleneck sweater, dark slate corduroy trousers, and distressed leather traveling boots.",
+      "engine": "Desperation to outrun the crushing guilt of an unanswered call, masking unbearable grief behind compulsive physical problem-solving.",
+      "tics": [
+        "Presses thumb knuckle into her sternum when fighting off sleep",
+        "Repeatedly counts physical objects in sets of four under her breath",
+        "Scratches the dry wax buildup on her thumbnail when cornered"
+      ],
+      "mask_crack": "A sharp, involuntary intake of breath followed by an unsteady jaw tremor whenever her eyes touch the red wax seal on the writing desk.",
+      "gait": "Rigid, forward-leaning strides on the balls of her feet, pacing the tight 4-meter room perimeter with tense, cornered-animal pivots.",
+      "business_default": "Testing physical resistance of fixtures—running fingertips over cold brass, pulling iron latches, measuring candle wick height against index knuckle",
+      "softening_target": "A silver-framed locket worn beneath her collar that she clutches only when she believes she is about to freeze or reset.",
+      "voice_profile": "Rapid, hushed cadence transitioning from brisk clinical deduction to ragged, hyperventilating whispers during panic resets.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$ALTAR_CANDLE",
+      "prompt": "A 15cm tapered natural beeswax altar candle held in an ornate heavy brass saucer with a finger loop; pooling golden wax forms concentric ridged tiers around a glowing cotton wick.",
+      "narrative_role": "The sole persistent object in the loop and temporal fuse. It burns continuously across resets, losing approximately 0.35cm of wax height per loop iteration.",
+      "initial_placement": "surface({nightstand_zone}, center)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": {
+        "1": "Tall 14.5cm golden beeswax pillar in brass saucer; pristine smooth surface with first pool of molten wax forming around a steady 1cm flame.",
+        "2": "Burned down to 10.2cm; outer rim scarred by 10 distinct guttered wax tiers from prior resets; wax pool widening toward brass edge.",
+        "3": "Reduced to a 3.8cm stub; wick tilted and curling, struggling above a deep molten pool; 35 tally marks etched into the brass saucer edge.",
+        "4": "Final 0.8cm wax disc; wick trimmed to ember-thin tip; molten pool drains and cools into a solid translucent disc as dawn light hits."
+      }
+    },
+    {
+      "name": "$SEALED_LETTER",
+      "prompt": "A thick cream linen envelope addressed to 'Elena' in trembling black fountain pen ink, sealed with an intact crimson church-parish wax stamp.",
+      "narrative_role": "The emotional anchor and break condition. Contains the final testament and forgiveness plea from her late brother, which Elena fled across the county to avoid opening.",
+      "initial_placement": "surface({writing_desk_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$FOUNTAIN_PEN",
+      "prompt": "A heavy black lacquer fountain pen with a tarnished gold nib, laid horizontally parallel to the writing blotter.",
+      "narrative_role": "Paired writing instrument for the letter/desk; resets to capped position on the desk blotter at every wake.",
+      "initial_placement": "surface({writing_desk_zone}, right)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$IRON_MANTEL_CLOCK",
+      "prompt": "A heavy black cast-iron gothic mantel clock with an ornate filigree face, roman numerals, and a stationary brass second hand.",
+      "narrative_role": "Temporal anchor prop. Displays exactly 11:42 PM at every wake, remaining frozen until the loop break condition is fulfilled.",
+      "initial_placement": "surface({mantelpiece_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$WOOL_BED_BLANKET",
+      "prompt": "A coarse, crimson wool parish blanket with fraying black stitching along the hem, folded across the foot of the iron bedstead.",
+      "narrative_role": "Spatial reset anchor. Restores to its exact taut hospital fold at every wake frame.",
+      "initial_placement": "surface({bed_zone}, foot)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$BRASS_KEY",
+      "prompt": "A heavy 4-inch mortise skeleton key made of tarnished solid brass, sitting on a round pewter dish near the door.",
+      "narrative_role": "False exit prop. Elena uses it to unlock the heavy door to face the lethal blizzard in Part 3, triggering hypothermic sleep reset.",
+      "initial_placement": "surface({key_dish_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "Stranded by an alpine blizzard, Elena Corbin collapses in a secluded parish rectory guest room. Whenever she succumbs to exhaustion and falls asleep, the room snaps back to her initial wake moment at 11:42 PM. However, the beeswax altar candle on the nightstand does not reset—it retains its cumulative burn, transforming the loop from an infinite playground into a budgeted 40-reset countdown fuse.",
+  "status_quo_baseline": "Elena initially treats the time reset as a cost-free psychological retreat, taking repeated naps to delay confronting her late brother's unopened bereavement letter.",
+  "anomaly_or_flaw": "Decisive physical or sensory contradiction",
+  "dramatic_reversal": "In Part 3, Elena discovers 35 tally notches scratched into the candle's brass saucer by her own hand in forgotten cycles, realizing she has already burned through nearly all her allotted time in futile escape attempts. The wick is drowning in molten wax with only one final cycle left to confront the letter, read the truth aloud, and stay awake past 11:42 PM.",
+  "crime": "Stranded by an alpine blizzard, Elena Corbin collapses in a secluded parish rectory guest room. Whenever she succumbs to exhaustion and falls asleep, the room snaps back to her initial wake moment at 11:42 PM. However, the beeswax altar candle on the nightstand does not reset—it retains its cumulative burn, transforming the loop from an infinite playground into a budgeted 40-reset countdown fuse.",
+  "alibi": "Elena initially treats the time reset as a cost-free psychological retreat, taking repeated naps to delay confronting her late brother's unopened bereavement letter.",
+  "flaw": "Decisive physical or sensory contradiction",
+  "columbo_turn": "In Part 3, Elena discovers 35 tally notches scratched into the candle's brass saucer by her own hand in forgotten cycles, realizing she has already burned through nearly all her allotted time in futile escape attempts. The wick is drowning in molten wax with only one final cycle left to confront the letter, read the truth aloud, and stay awake past 11:42 PM.",
+  "loop_spec": {
+    "trigger": "falling asleep (eyes closing in surrender or exhaustion)",
+    "reset_state": {
+      "$ALTAR_CANDLE": "surface({nightstand_zone}, center) [EXEMPT: retains cumulative burn height and guttered wax tiers]",
+      "$BRASS_KEY": "surface({key_dish_zone}, center), sitting on pewter dish",
+      "$FOUNTAIN_PEN": "surface({writing_desk_zone}, right), capped on leather blotter",
+      "$IRON_MANTEL_CLOCK": "surface({mantelpiece_zone}, center), hands fixed at 11:42 PM",
+      "$SEALED_LETTER": "surface({writing_desk_zone}, center), crimson wax seal intact",
+      "$WOOL_BED_BLANKET": "surface({bed_zone}, foot), folded in hospital corners",
+      "@ELENA": "{bed_zone} lying supine on iron bedstead, waking with a violent gasp and right hand gripping mattress edge"
+    },
+    "persists": [
+      "$ALTAR_CANDLE"
+    ],
+    "anchors": [
+      "Three-pronged frost crystal pattern on lower-left pane of arched lancet window",
+      "Cast iron mantel clock hands pinned precisely at 11:42 PM",
+      "Taut hospital corner folds of crimson wool blanket across iron bed foot",
+      "Pristine unbroken circular impression on the red wax seal of $SEALED_LETTER"
+    ]
+  },
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "11:42 PM",
+    "discovery_time": "11:42 PM (Canonical Loop Wake 1)",
+    "claimed_timeline": "Elena assumes the room resets completely with every sleep cycle, believing she has infinite risk-free iterations to rest and delay confronting the sealed letter until the blizzard passes.",
+    "actual_timeline": "Loop 1–10 (11:42 PM - 02:12 AM cumulative waking burn): Elena naps repeatedly to evade the letter on the desk, consuming 4.8cm of wax without noticing the countdown. Loop 11–30: Elena tests reset boundaries, audits props, and attacks physical exits into the blizzard, consuming another 6.4cm of wax. Loop 31–39: Panic cycles where cold and exhaustion force rapid sleep resets while the candle gutters to a 3.8cm stub. Loop 40: Elena breaks the seal on $SEALED_LETTER, reads her late brother's forgiveness plea aloud, stays awake past the 11:42 PM boundary, and breaks the loop as the clock ticks to 11:43 PM.",
+    "physical_rate_or_duration": "Standard church-grade beeswax pillar (15cm height, 3.8cm diameter, 180g mass) burns at 12g/hr (~1.0cm vertical drop per hour of conscious wakefulness). Each wake cycle lasts approximately 15 minutes before exhaustion or hypothermia forces sleep onset, consuming exactly 0.25cm–0.35cm of vertical wax height per loop iteration. Total available fuel equals ~40 discrete reset cycles before the wick drowns in its molten reservoir.",
+    "causal_exclusivity": "The rectory guest room is a sealed, draft-free stone chamber with an ambient temperature of 8°C during the blizzard, containing zero secondary heat sources, electrical appliances, or third parties. The candle flame burns perfectly vertical without draft-induced acceleration. Therefore, wax consumption is strictly and exclusively a physical function of Elena's elapsed waking duration across loop iterations, making the candle an immutable, irreversible physical fuse."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The First Repeat",
+      "dramatic_goal": "Establish the blizzard-bound rectory room, Elena's exhaustion, her deliberate avoidance of the sealed letter on the desk, and the sleep trigger fired unknowingly. End on the hard match-cut >RESET. back to the canonical wake frame and Elena's first chilling realization that the mantel clock has not moved from 11:42 PM while the bedside candle is noticeably shorter.",
+      "key_props_used": [
+        "$ALTAR_CANDLE",
+        "$SEALED_LETTER",
+        "$IRON_MANTEL_CLOCK",
+        "$WOOL_BED_BLANKET"
+      ],
+      "part_cliffhanger": "Elena gasps awake on the iron bedstead, staring in horror as the mantel clock sits frozen at 11:42 PM, but the candle flame flickers over a puddle of freshly pooled wax that shouldn't be there."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Inventory",
+      "dramatic_goal": "Systematic testing along the vertical Z-axis: Elena deliberately upends room props, tips the writing chair, and closes her eyes to trigger a reset. She audits the restored room—everything reverts to pristine placement except $ALTAR_CANDLE. ECU reveal shows 10 hardened wax ridges on the candle trunk: she has already burned 10 loops in oblivious sleep. She calculates the burn rate and realizes the terrifying truth: the loop is not infinite, but a budgeted 40-reset fuse.",
+      "key_props_used": [
+        "$ALTAR_CANDLE",
+        "$IRON_MANTEL_CLOCK",
+        "$SEALED_LETTER"
+      ],
+      "part_cliffhanger": "ECU insert on the candle stem reveals ten distinct hardened wax drip ridges: Elena realizes with mounting dread that she has already squandered a quarter of her finite lives without knowing it."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The False Exit",
+      "dramatic_goal": "Desperation escalates: Elena seizes $BRASS_KEY, unlocks the heavy oak door, and plunges into the howling blizzard hallway, only for sub-zero shock to knock her unconscious, instantly firing >RESET. Back in the bed, she examines the brass saucer and discovers 35 tally marks scratched into the metal by her own fingernail in forgotten loops. The wick is now drowning in a molten wax lake with less than 20 minutes of fuel left. She looks from the drowning wick to the unbroken red seal of $SEALED_LETTER: physical escape is impossible; the only way out is through the truth.",
+      "key_props_used": [
+        "$ALTAR_CANDLE",
+        "$BRASS_KEY",
+        "$SEALED_LETTER",
+        "$IRON_MANTEL_CLOCK"
+      ],
+      "part_cliffhanger": "Elena's trembling fingers find 35 tally notches carved into the brass candle base—leaving her with one final loop of wax before the wick drowns forever in its molten pool."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Stillness",
+      "dramatic_goal": "Checkmate by restraint: Elena sits at the writing desk, forces her eyes wide, and firmly breaks the red wax seal of $SEALED_LETTER. She reads her late brother's final words of forgiveness aloud, weeping through the grief and confession she spent weeks running from. Refusing to sleep, she holds absolute stillness through the dread 11:42 PM boundary. The drowning wick steadies, the iron clock's second hand releases with a loud mechanical CLACK to 11:43 PM, and morning sunlight cuts through the cleared lancet window. The loop is broken.",
+      "key_props_used": [
+        "$SEALED_LETTER",
+        "$FOUNTAIN_PEN",
+        "$ALTAR_CANDLE",
+        "$IRON_MANTEL_CLOCK"
+      ],
+      "part_cliffhanger": "The iron clock's second hand snaps forward to 11:43 PM with a resounding mechanical click, as golden winter dawn breaches the lancet glass across the unbroken room."
+    }
+  ]
+}

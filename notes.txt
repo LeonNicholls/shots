@@ -1,0 +1,1622 @@
+scp leon@100.74.20.30:/home/leon/Downloads/shots/output/final_production/9c5f7c98-8886-4a7a-b4a6-b3f7a52b4fd0/movie_sequence.json  "C:\Users\Leon Nicholls\Downloads\tmp"
+
+scp -r leon@100.74.20.30:/home/leon/Downloads/shots/output/final_production/9c5f7c98-8886-4a7a-b4a6-b3f7a52b4fd0/vault "C:\Users\Leon Nicholls\Downloads\tmp\vault"
+
+
+scp -r leon@100.74.20.30:/home/leon/Downloads/shots/output/final_production/f8edc257-3647-484b-ae02-93fb2c17788e/vault/characters "C:\Users\Leon Nicholls\Downloads\tmp\vault\chararacters"
+
+scp leon@100.74.20.30:/home/leon/Downloads/shots/output/f8edc257-3647-484b-ae02-93fb2c17788e/movie_sequence.json  "C:\Users\Leon Nicholls\Downloads\tmp"
+
+
+
+The character reference sheets are not styled correctly. For example: '/home/leon/Downloads/shots/output/final_production/9c5f7c98-8886-4a7a-b4a6-b3f7a52b4fd0/vault/characters/SARAH/dna_sheet.png'
+
+The character description used for generating the character reference sheet should not contain emotions (e.g. "eyes are slightly red from crying", "expression is completely cold, sharp, and determined", "a nervous, guilty, and defensive expression", "visibly tense and flinching under pressure") and should not place the character in a pose (like sitting). The reference prompt will handle the pose and views.
+
+Reference prompt for a character sheet image:
+```
+Create a professional character reference sheet of [PUT YOUR CHARACTER DESCRIPTION HERE]. Use a solid, seamless neutral grey studio backdrop and present the sheet as a technical model reference in a photographic style. STRICT REQUIREMENT: Character must be a completely original, fictional person. DO NOT base on, imitate, or depict any real person, celebrity, public figure, famous actor, or recognizable TV/film character. The character must have an original, unique facial appearance and likeness. STRICT REQUIREMENT: Full natural color photography with authentic skin tones, natural hair color, and realistic clothing colors. DO NOT produce black and white, greyscale, desaturated, or sepia images. The character reference sheet must be in full rich natural color. STRICT REQUIREMENT: Character only. NO props, NO furniture, NO beds, NO chairs, NO tables, NO equipment, NO background objects. Subject stands isolated on a solid seamless neutral grey studio background with zero clutter. Arrange the composition into exactly three vertical panels side-by-side in a single horizontal row (16:9 ratio): Left panel: full-body standing front view (subject facing camera directly, relaxed upright posture, arms resting naturally at sides). Middle panel: full-body standing back view (subject facing away from camera, showing the back of head, hair, and clothing from behind). Right panel: highly detailed close-up portrait of the character's head and face (front-facing, eye-level, showing crisp facial features, skin texture, eyes, hair, neck, and upper collar). Maintain perfect identity and wardrobe consistency across all three panels. The subject must maintain a completely calm, relaxed, neutral facial expression with relaxed eyes, neutral brow, closed relaxed mouth, and a calm neutral gaze across all views (DO NOT depict surprised, shocked, fearful, angry, crying, smiling, or exaggerated expressions). Maintain consistent scale, alignment, accurate anatomy, clear silhouette, and clean panel separation with thin dividers. Lighting should be consistent across all panels with soft, even studio lighting that preserves detail. Output a crisp, print-ready reference sheet look, sharp details, full natural color. Photorealistic, DSLR, full color. No Text.
+```
+
+The blocking diagrams are too detailed, for example: '/home/leon/Downloads/shots/output/final_production/9c5f7c98-8886-4a7a-b4a6-b3f7a52b4fd0/vault/shots/scene_1/shot_6/blocking_diagram.png'
+
+It should look more like: '@references/two_people_table_medium.png'
+It has a white background with black line drawings and just the essential text for the character and camera placement and camera shot information.
+
+C:\Users\Leon Nicholls\Downloads\tmp\vault\shots\scene_1\shot_6
+
+$env:TERM="xterm-color"
+ssh leon@100.74.20.30
+
+npx kill-port 3000
+pkill -9 -f npx
+source comfy_env/bin/activate
+cd /media/leon/newlarge/ComfyUI
+python main.py --listen 127.0.0.1 --port 8188 --disable-fast-disk --cache-ram 32 96
+
+foo > log.txt 2>&1
+
+Git LFS Data: git lfs ls-files -s
+
+Ollama To unload the model and free up memory use:
+ollama ps
+curl http://localhost:11434/api/generate -d '{"model": "llama2", "keep_alive": 0}'
+
+Unload models:
+ollama ps | awk 'NR>1 {print $1}' | xargs -r -n1 ollama stop
+curl -X POST http://127.0.0.1:8188/free -H "Content-Type: application/json" -d '{"unload_models": true, "free_memory": true}'
+pkill -9 -f showtime
+
+Assets:
+https://blendswap.com/3d/vault
+https://sketchfab.com/search?q=double+door&type=models
+
+
+git reset --hard 725a40598c76ef81c21176f4495e0710614340ff
+git push --force
+
+Fix git bus error:
+rm .git/index
+git reset
+git fsck
+
+
+npx tsx src/utils/metadata-generator.ts scripts/AFewGoodMen.fountain scripts/AFewGoodMen_metadata.json
+npx tsx src/utils/metadata-generator.ts scripts/BigFish.fountain scripts/BigFish_metadata.json
+npx tsx src/utils/metadata-generator.ts scripts/ButchCassidyAndTheSundanceKid.fountain scripts/ButchCassidyAndTheSundanceKid_metadata.json
+npx tsx src/utils/metadata-generator.ts scripts/Drama.fountain scripts/Drama_metadata.json
+npx tsx src/utils/metadata-generator.ts scripts/Short.fountain scripts/Short_metadata.json
+
+npx tsx src/utils/metadata-generator.ts scripts/micro_drama.fountain scripts/micro_drama_metadata.json
+
+
+
+Courtroom:
+https://gemini.google.com/app/abb1836fb7bfcbf8
+npx tsx src/utils/metadata-generator.ts scripts/courtroom_scene.fountain scripts/courtroom_scene_metadata.json
+npx tsx src/cli.ts generate -i scripts/courtroom_scene.fountain -m scripts/courtroom_scene_metadata.json --mode storyboard
+npx tsx src/cli.ts generate -i scripts/courtroom_scene.fountain -m scripts/courtroom_scene_metadata.json --images-only --resolution 512
+npx tsx src/cli.ts generate -i scripts/courtroom_scene.fountain -m scripts/courtroom_scene_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p
+npx tsx src/cli.ts generate -i scripts/courtroom_scene.fountain -m scripts/courtroom_scene_metadata.json --resolution 1K --image-model openai-gpt-image-2 --video-model veo-3.1-lite --video-resolution 720p
+
+npx tsx src/cli.ts generate -i scripts/courtroom_scene.fountain -m scripts/courtroom_scene_metadata.json --images-only --resolution 512 --mannequin-edit --render-engine EEVEE
+npx tsx src/cli.ts generate -i scripts/courtroom_scene.fountain -m scripts/courtroom_scene_metadata.json --mode storyboard --mannequin-edit
+npx tsx src/cli.ts generate -i scripts/courtroom_scene.fountain -m scripts/courtroom_scene_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit
+npx tsx src/cli.ts regenerate -i scripts/courtroom_scene.fountain -m scripts/courtroom_scene_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 72p --mannequin-edit --scene 1 --shot 1
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --mode storyboard --mannequin-edit > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --images-only --resolution 512 --mannequin-edit > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --images-only --resolution 512 --mannequin-edit --scene 1 --shot 1 --phases style > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --movie-id d7da8f87-1ada-40d6-9c31-627e2d097e68 --phases motion > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --scene 1 --shot 10 --phases style,motion
+
+npx tsx src/cli.ts generate -i scripts/store.fountain -m scripts/store_metadata.json --mode storyboard --mannequin-edit > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/store.fountain -m scripts/store_metadata.json --mannequin-edit --phases block,render > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/store.fountain -m scripts/store_metadata.json --images-only --resolution 1k --mannequin-edit --movie-id 0aa763cf-f1db-4ec9-8935-70638b4a7fb3 --phases style > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/store.fountain -m scripts/store_metadata.json --images-only --resolution 1k --mannequin-edit --scene 1 --shot 1 --movie-id 0aa763cf-f1db-4ec9-8935-70638b4a7fb3 --phases style > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/store.fountain -m scripts/store_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --movie-id 0aa763cf-f1db-4ec9-8935-70638b4a7fb3 --phases motion > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/store.fountain -m scripts/store_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --scene 1 --shot 10 --movie-id 0aa763cf-f1db-4ec9-8935-70638b4a7fb3 --phases motion --skip-ambient
+
+npx tsx src/cli.ts generate -i scripts/warehouse.fountain -m scripts/warehouse_metadata.json --mode storyboard --mannequin-edit > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/warehouse.fountain -m scripts/warehouse_metadata.json --mannequin-edit --phases block,render > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/warehouse.fountain -m scripts/warehouse_metadata.json --images-only --resolution 1k --mannequin-edit --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases style > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/warehouse.fountain -m scripts/warehouse_metadata.json --images-only --resolution 1k --mannequin-edit --scene 1 --shot 1 --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases style > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/warehouse.fountain -m scripts/warehouse_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases motion > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/warehouse.fountain -m scripts/warehouse_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --scene 1 --shot 10 --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases motion --skip-ambient
+
+npx tsx src/cli.ts generate -i scripts/test_city.fountain -m scripts/test_city_metadata.json --mode storyboard --mannequin-edit > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/test_city.fountain -m scripts/test_city_metadata.json --mannequin-edit --phases block,render > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/test_city.fountain -m scripts/test_city_metadata.json --images-only --resolution 1k --mannequin-edit --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases style > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/test_city.fountain -m scripts/test_city_metadata.json --images-only --resolution 1k --mannequin-edit --scene 1 --shot 1 --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases style > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/test_city.fountain -m scripts/test_city_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases motion > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/test_city.fountain -m scripts/test_city_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --scene 1 --shot 10 --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases motion --skip-ambient
+
+npx tsx src/cli.ts generate -i scripts/test_city_bench.fountain -m scripts/test_city_metadata.json --mode storyboard --mannequin-edit > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/test_city_bench.fountain -m scripts/test_city_metadata.json --mannequin-edit --phases block,render > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/test_city_bench.fountain -m scripts/test_city_metadata.json --images-only --resolution 1k --mannequin-edit --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases style > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/test_city_bench.fountain -m scripts/test_city_metadata.json --images-only --resolution 1k --mannequin-edit --scene 1 --shot 1 --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases style > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/test_city_bench.fountain -m scripts/test_city_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases motion > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/test_city_bench.fountain -m scripts/test_city_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --scene 1 --shot 10 --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases motion --skip-ambient
+
+npx tsx src/cli.ts generate -i scripts/hospital_conversation.nss.md -m scripts/hospital_conversation_metadata.json --mode storyboard --mannequin-edit > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/hospital_conversation.nss.md -m scripts/hospital_conversation_metadata.json --mannequin-edit --phases block,render --unattended > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/hospital_conversation.nss.md -m scripts/hospital_conversation_metadata.json --images-only --resolution 1k --mannequin-edit --movie-id 434855a2-be89-4611-a0ed-442d34a73be6 --phases style --unattended > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/hospital_conversation.nss.md -m scripts/hospital_conversation_metadata.json --images-only --resolution 1k --mannequin-edit --scene 1 --shot 1 --movie-id 434855a2-be89-4611-a0ed-442d34a73be6 --phases style --unattended > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/hospital_conversation.nss.md -m scripts/hospital_conversation_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --movie-id 434855a2-be89-4611-a0ed-442d34a73be6 --phases motion --unattended > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/hospital_conversation.nss.md -m scripts/hospital_conversation_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --scene 1 --shot 10 --movie-id 434855a2-be89-4611-a0ed-442d34a73be6 --phases motion --skip-ambient --unattended > log.txt 2>&1
+
+
+npx tsx src/cli.ts generate -i scripts/micro_drama.fountain -m scripts/micro_drama_metadata.json --mode storyboard --mannequin-edit --video-type micro-drama > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/micro_drama.fountain -m scripts/micro_drama_metadata.json --mannequin-edit --phases block,render --video-type micro-drama > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/micro_drama.fountain -m scripts/micro_drama_metadata.json --images-only --resolution 1k --mannequin-edit --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases style --video-type micro-drama > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/micro_drama.fountain -m scripts/micro_drama_metadata.json --images-only --resolution 1k --mannequin-edit --scene 1 --shot 1 --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases style --video-type micro-drama > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/micro_drama.fountain -m scripts/micro_drama_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases motion --video-type micro-drama > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/micro_drama.fountain -m scripts/micro_drama_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --scene 1 --shot 10 --movie-id 3c0c3a60-5f94-44fc-86fa-c1757b6edf5c --phases motion --video-type micro-drama > log.txt 2>&1
+
+
+npx tsx src/cli.ts generate -i scripts/store_golden.nss.md --mode storyboard --mannequin-edit --video-type micro-drama > log.txt 2>&1
+
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --images-only --resolution 512
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --images-only --resolution 1k --image-model openai-gpt-image-2
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --images-only --variations 2 --resolution 1K  // `512`, `1K`, `2K`, or `4K`
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --images-only --variations 2 --resolution 512
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --resolution 1K --image-model openai-gpt-image-2 --video-model veo-3.1-lite --video-resolution 720p
+
+
+The shot selection can be improved. Use the following in the context for the shot selection LLM prompt:
+'@references/Cinematography_Shot_Sequences_For_Scenes.md'
+'@references/Common_Film_Scene_Shot_Sequences_Explained.md'
+
+
+npx tsx src/cli.ts generate --input scripts/Drama.fountain --metadata scripts/Drama_metadata.json --output ./output/final_production
+npx tsx src/cli.ts generate --input scripts/Drama.fountain --metadata scripts/Drama_metadata.json --output ./output/final_production --images-only
+
+npx tsx src/cli.ts generate --input scripts/Drama.fountain --metadata scripts/Drama_metadata.json --output ./output/final_production --images-only --skip-blocking --resolution 1K --contextual
+
+
+npx tsx src/cli.ts generate --input scripts/Drama.fountain --metadata scripts/Drama_metadata.json --output ./output/final_production_v2 --images-only
+
+npx tsx src/cli.ts generate --input scripts/Drama.fountain --metadata scripts/Drama_metadata.json --output ./output/final_production_v2 --blocking-only
+
+npx tsx src/cli.ts generate --input scripts/Drama.fountain --metadata scripts/Drama_metadata.json --output ./output/final_production --locations-only
+
+npx tsx src/cli.ts assemble --output ./output/final_production/921325cd-a330-4d55-a9b5-8706bdf8af2b
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain --metadata scripts/Drama_metadata.json --output ./output/final_production --blocking-mode 3d --images-only
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain --metadata scripts/Drama_metadata.json --output ./output/final_production --blocking-mode 3d --phases block,render
+
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain --metadata scripts/Drama_metadata.json --output output/test_staging --images-only
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --python src/pipelines/blender3d/compiler/build_scene.py -- --spec conductor/tracks/3d_mode_20260426/dummy_spec.json --out-dir output/TEST_SCENE
+
+npx tsx src/cli.ts generate -i scripts/Drama.fountain -m scripts/Drama_metadata.json --mode storyboard
+
+
+
+--palette "#353C58, #B8BECA, #525D4F, #D4D1C6, #212623"
+--palette "Muted earth tones, atmospheric, moody"
+--palette "#353C58, #B8BECA, Low contrast, diffuse lighting"
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python scene_builder.py -- /media/leon/oldlarge/Downloads/shots/output/final_production/dcfca63f-e1fb-4cbc-bc68-b50d18b85ca8/movie_sequence.json --pose-library poses --asset-registry blender/asset_registry.json --out output/scene.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python scene_builder.py -- test_movie_sequence.json --pose-library poses --asset-registry blender/asset_registry.json --out output/my_scene.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python blender/scene_builder.py -- validation_movie_sequence.json --props-library blender/props_library.blend --asset-registry blender/asset_registry.json --pose-library poses --out output/validation_scene_final.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python blender/scene_builder.py -- /media/leon/oldlarge/Downloads/shots/output/final_production/f2a28375-ed02-4d6d-bb1f-11d6db0d65d2/movie_sequence.json --props-library blender/props_library.blend --out output/scene_preview.blend
+
+
+TODO
+#Don't do location; start with wide with characters in place
+#Image resolution
+#Props images should be realistic photographic style.
+
+Grid rendering
+#Styling color palette
+
+https://openposes.com/
+
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python load_and_pose_character.py -- \
+    --example 1 \
+    --rig female_base_mesh.blend \
+    --out test_load.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python load_and_pose_character.py -- \
+    --example 1 \
+    --rig female_base_mesh.blend \
+    --out test_load.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python load_and_pose_character.py -- \
+    --example 2 \
+    --rig female_base_mesh.blend \
+    --pose ../poses/dance_01.json \
+    --out posed_dance.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python debug_bone_rest.py -- \
+    --rig female_base_mesh.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python load_and_pose_character.py -- \
+    --example 2 \
+    --rig female_base_mesh.blend \
+    --pose ../poses/dance_01.json \
+    --out posed_dance.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python blender/scene_builder.py -- test_movie_sequence.json --props-library blender/props_library.blend --out output/validation_scene_final_primitive.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python load_and_pose_character.py -- \
+    --example 2 \
+    --rig female_base_mesh.blend \
+    --pose ../poses/dance_01.json \
+    --out posed_dance.blend
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background --factory-startup --python load_and_pose_character.py -- \
+    --example 2 \
+    --rig male.blend \
+    --pose ../poses/dance_01.json \
+    --armature-name "bip" \
+    --bone-map "biped" \
+    --facing-offset-deg -90 \
+    --out posed_dance.blend
+
+    
+
+
+alias blender=/home/leon/Downloads/blender-5.1.1-linux-x64/blender
+
+blender --background --python blender/props_library_builder.py
+
+https://claude.ai/chat/bb1bbc81-8d22-4e1e-9ab5-04d6b1314533
+$ blender --background --factory-startup --python props_library_builder.py --     --out props_library.blend --manifest props_library.manifest.json
+
+
+
+for id in templates/*/; do
+  archetype_id=$(basename "$id")
+  blender --background --python blender/archetype_generator.py -- \
+    --archetype-id "$archetype_id" \
+    --props-lib blender/props_library.blend \
+    --out "templates/$archetype_id"
+done
+
+
+Poses: http://www.makehumancommunity.org/posegallery.html
+User contributed assets: http://www.makehumancommunity.org/content/user_contributed_assets.html
+
+Update Antigravity Agent SDKs:
+./blender/sets/generator/.venv/bin/python -m pip install --upgrade google-antigravity
+./scripts/writer/.venv/bin/python -m pip install --upgrade google-antigravity
+
+Update google-genai:
+./blender/sets/generator/.venv/bin/python -m pip install --upgrade google-genai
+./scripts/writer/.venv/bin/python -m pip install --upgrade google-genai
+
+Install the bundled Antigravity plugin so agents always write current SDK syntax:
+agy plugin install https://github.com/google-gemini/gemini-skills
+Connect the Gemini Docs MCP server:
+npx add-mcp "https://gemini-api-docs-mcp.dev"
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "kitchen" \
+  --prompt "A modern kitchen with white cabinets, a kitchen counter, and a refrigerator."
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "kitchen_plan" \
+  --reference-image "/home/leon/Downloads/Kitchen-3D-Floor-Plan.jpg" \
+  --prompt "A modern kitchen."  
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "apartment" \
+  --reference-image "/home/leon/Downloads/ghows-LK-9eb8b68a-a8d8-426d-9ef5-0827a1639b20-823e4f4a.webp" \
+  --prompt "A NYC apartment: Carrie Bradshaw's Apartment"  
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "apartment" \
+  --reference-image "/home/leon/Pictures/Screenshots/Screenshot from 2026-07-02 21-06-33.png" \
+  --prompt "Jerry Seinfeld's apartment: A NYC apartment"  
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "apartment" \
+  --reference-image "/home/leon/Downloads/ghows-LK-9eb8b68a-a8d8-426d-9ef5-0827a1639b20-823e4f4a.webp" \
+  --prompt-file "/home/leon/Downloads/shots/blender/sets/generator/sessions/prompt.txt"
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "ballroom_replication" \
+  --reference-image "blender/sets/ballroom.jpg" \
+  --prompt "Replicate this ballroom layout in 3D. Add two standing snap anchors in the middle."
+
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "ballroom_replication" \
+  --reference-image "blender/sets/ballroom.jpg" \
+  --existing-script "blender/sets/generator/sessions/ballroom_replication_session/scene_builder.py" \
+  --prompt "Add doors to the north and south walls"
+
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "dungeon_corridor" \
+  --prompt "A medieval stone dungeon corridor with a rustic wooden door, iron torch wall fixtures, and a textured flagstone floor."
+
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "stone_dungeon_corridor" \
+  --prompt "Create a breathtaking, photorealistic, and cinematic shot of a medieval stone dungeon corridor. Captured on Kodak Vision3 500T film using a 50mm anamorphic lens, the scene features a heavy, rustic wooden door set deep within the damp architecture. The intricately textured flagstone floor gleams, reflecting the vibrant, colorful, and warm golden light cast by blazing fire from forged iron torch wall fixtures. This dramatic lighting contrasts beautifully with the cool, deep blue ambient shadows of the rough stone walls. The composition utilizes a precise depth of field, with soft atmospheric bokeh and volumetric smoke in the distance, while maintaining hyper sharp focus on the intricate textures of the iron, wood, and stone in the foreground, resulting in an epic and immersive visual experience."
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "convenience_store_generated" \
+  --prompt-file "/home/leon/Downloads/shots/blender/sets/generator/sessions/prompt.txt"
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "convenience_store_generated" \
+  --existing-script "/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/convenience_store_generated_session/scene_builder_021.py" \
+  --prompt-file "/home/leon/Downloads/shots/blender/sets/generator/sessions/prompt.txt"
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "cyberpunk_office" \
+  --prompt "A dark cyberpunk office..." \
+  --auto-complete
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "ballroom_replication" \
+  --reference-image "blender/sets/ballroom.jpg" \
+  --prompt "A fancy ballroom" \
+  --auto-complete
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "courtroom_studio" \
+  --reference-image "/home/leon/Pictures/Screenshots/Screenshot from 2026-07-15 16-17-25.png" \
+  --prompt "This American federal courtroom interior is ideal for legal dramas, educational simulations, or historical recreations. Its design features traditional elements such as wooden benches, a judge’s bench, and a witness stand, providing an authentic setting for courtroom proceedings. The layout supports various uses, including mock trials, legal training modules, or as a backdrop for storytelling in film and television. The dignified atmosphere of the space enhances narratives centered on justice, law, and order." \
+  --auto-complete
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "movie_theater" \
+  --reference-image "/home/leon/Pictures/Screenshots/Screenshot from 2026-07-15 20-35-37.png" \
+  --prompt "This movie theatre interior model captures the immersive environment of a cinema hall where audiences gather to watch films. It includes tiered rows of comfortable seating, a wide projection screen, and strategically placed wall-mounted speakers for an authentic sound experience. The minimal lighting and soft carpeting create the perfect atmosphere for an indoor theatre setting, ideal for visualizing movie screenings, private viewings, or entertainment scenes in films and games." \
+  --auto-complete
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "hospital_room" \
+  --reference-image "/home/leon/Downloads/hospital-for-filming-in-la-022.jpg" \
+  --prompt "The Double Patient Room Standing Set includes access from our Hospital Hallways. Many real medical devices included as props. LED Headlamps above each bed. Functional hospital beds move into different positions. Blue curtains divide the patient beds and a large window is available for lighting opportunities." \
+  --auto-complete
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py --set-id "kitchen" --prompt "A modern kitchen."
+
+
+Prepare GLB:
+Center object on 3D cursor
+Resize
+Decimate modifier, Planar
+Join
+Set original
+Apply all transformations
+Pack resources
+Export to GLB: selected, apply modifiers, no animation
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender -b -P blender/assets/generate_catalog.py
+
+Standing sets: 
+https://www.filmstudiola.com/set/warehouse/
+https://www.fab.com/sellers/Zeps3D
+
+
+npx tsx scripts/convert_to_nss.ts scripts/hospital_conversation.fountain scripts/hospital_conversation_metadata.json scripts/hospital_conversation.nss.md
+npx tsx src/cli.ts generate -i scripts/hospital_conversation.nss.md -m scripts/hospital_conversation_metadata.json --mode storyboard --mannequin-edit
+
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "hospital_room_patient" \
+  --reference-image "/home/leon/Downloads/hospital-for-filming-in-la-022.jpg" \
+  --prompt "The Double Patient Room Standing Set includes access from our Hospital Hallways. Many real medical devices included as props. LED Headlamps above each bed. Functional hospital beds move into different positions. Blue curtains divide the patient beds and a large window is available for lighting opportunities." \
+  --archetype "bedside_visitor" \
+  --auto-complete
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "warehouse_meeting" \
+  --reference-image "/home/leon/Pictures/Screenshots/Screenshot from 2026-07-16 17-46-34.png" \
+  --prompt "Simple Warehouse asset." \
+  --archetype "interior_standing_2p" \
+  --auto-complete
+
+
+Manual workflow:
+npx tsx src/cli.ts export-prompts --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 1
+npx tsx src/cli.ts export-prompts --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 1 --video-type micro-drama
+
+
+npx tsx src/cli.ts import-manual --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 1 --image "/media/leon/oldlarge/Downloads/Gemini_Generated_Image_83o0hc83o0hc83o0.jpeg" --video "/media/leon/oldlarge/Downloads/INSTRUCTIONS__Create_a_x_h (4).mp4" --resume
+npx tsx src/cli.ts import-manual --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 2 --image "/media/leon/oldlarge/Downloads/Gemini_Generated_Image_z79kvlz79kvlz79k.jpeg" --video "/media/leon/oldlarge/Downloads/Image_first_photo_camera.mp4" --resume
+npx tsx src/cli.ts import-manual --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 3 --image "/media/leon/oldlarge/Downloads/Gemini_Generated_Image_fazkt9fazkt9fazk.jpeg" --video "/media/leon/oldlarge/Downloads/Image_first_photo_camera (2).mp4" --resume
+
+npx tsx src/cli.ts assemble -o output/89db62c2-44e8-4f72-9e59-6b5238fc9495 --skip-ambient
+
+
+# Interactive mode
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre one_room_mystery \
+  --prompt "A lead software engineer is accused of sabotaging the server room during a live release, but proves her innocence using a cold coffee cup and thermal logs."
+
+# Non-interactive / Auto-complete mode
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre one_room_mystery \
+  --prompt "A CFO is framed..." \
+  --auto-complete
+
+
+Plots:
+https://gemini.google.com/app/ec0883841d101b56
+https://docs.google.com/document/d/1LgyYxrE4Cyo9jkTHoBwC18XATPhFwn0phC1t6LztkrY/edit?tab=t.0
+https://claude.ai/chat/5f5689ba-a884-4dc2-8cb8-ffba655b0bf0
+
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre one_room_mystery \
+  --prompt "# ONE-ROOM MYSTERY SHORTS
+### Micro-Procedurals for Vertical (9:16, 90 seconds each)
+
+**The episode format rules applied:**
+
+* **One room.** Each episode is compressed into a single continuous location. No cutaways, no flashbacks -- anything we need to know gets *said* or *noticed*.
+* **Vanished or framed, never shown.** Per the trope, the inciting crime is a high-profile disappearance or a frame-up. The original murders become vanishings, staged deaths, or setups; the darkness stays off-screen and the drama stays in the dialogue.
+* **The Detail.** Every original episode's signature clue survives as the one overlooked object or behavior in the room that unravels the conspiracy.
+* **The Detective.** An unnamed, rumpled Lieutenant -- apologetic, digressive, underestimated by everyone in the room. The 90-second spine is always: *arrive (0:00-0:15) -> circle (0:15-0:60) -> the Detail (0:60-0:75) -> the Turn (0:75-0:90).*
+
+**1 . 'SHE WOULD HAVE ANSWERED'**
+**Room:** A high-rise apartment living room, luggage by the door.
+**Setup:** A celebrity psychiatrist reports his wealthy wife missing after a trip; his young actress client swears she saw the wife board a flight. The Lieutenant putters around the sofa asking about throw pillows.
+**The Detail:** The doctor walked in, hung his coat, poured a drink -- and never once called his wife's name.
+**The Turn:** 'People who don't know a room is empty announce themselves, Doctor. You knew.' The actress, listening from the hallway, quietly puts down her rehearsed statement."
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "apartment_loft_generated" \
+  --archetype "interior_standing_3p" \
+  --prompt "#APARTMENT_LOFT
+  slug: INT. APARTMENT LOFT - NIGHT
+  set_id: apartment_loft
+  desc: high-rise luxury apartment loft featuring floor-to-ceiling city windows, dark hardwood flooring, elegant leather sofa seating, and luggage resting near the door frame
+  size_m: [8.0, 9.0, 3.5]
+  zones: {sofa_zone}, {armchair_zone}, {kitchen_counter_zone}, {bed_zone}, {window_zone}, {fire_escape_zone}, {door_zone}
+  walls:
+    south: entryway + front door
+    north: floor-to-ceiling city windows
+    east: kitchen counter + side table
+    west: living area + leather sofa
+  lighting:
+    key: ambient_warm_tungsten 3200K
+    fill: 4000K
+    contrast: 3:1
+    palette: warm amber, dark hardwood, city night blue
+    film: Fujifilm Superia 400" \
+  --auto-complete
+
+npx tsx scripts/generator/cli.ts compile scripts/writer/output/one_room_mystery_20260725_123805/she_would_have_answered.nss.md -o scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered_metadata.json
+
+
+
+npx tsx src/cli.ts generate -i scripts/writer/output/one_room_mystery_20260725_123805/she_would_have_answered.nss.md -m scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered_metadata.json --mode storyboard --mannequin-edit > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/writer/output/one_room_mystery_20260725_123805/she_would_have_answered.nss.md -m scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered_metadata.json --mannequin-edit --phases block,render --unattended > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/writer/output/one_room_mystery_20260725_123805/she_would_have_answered.nss.md -m scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered_metadata.json --images-only --resolution 1k --mannequin-edit --movie-id 434855a2-be89-4611-a0ed-442d34a73be6 --phases style --unattended > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/writer/output/one_room_mystery_20260725_123805/she_would_have_answered.nss.md -m scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered_metadata.json --images-only --resolution 1k --mannequin-edit --scene 1 --shot 1 --movie-id 434855a2-be89-4611-a0ed-442d34a73be6 --phases style --unattended > log.txt 2>&1
+npx tsx src/cli.ts generate -i scripts/writer/output/one_room_mystery_20260725_123805/she_would_have_answered.nss.md -m scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --movie-id 434855a2-be89-4611-a0ed-442d34a73be6 --phases motion --unattended > log.txt 2>&1
+npx tsx src/cli.ts regenerate -i scripts/writer/output/one_room_mystery_20260725_123805/she_would_have_answered.nss.md -m scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered_metadata.json --resolution 1K --video-model veo-3.1-lite --video-resolution 720p --mannequin-edit --scene 1 --shot 10 --movie-id 434855a2-be89-4611-a0ed-442d34a73be6 --phases motion --skip-ambient --unattended > log.txt 2>&1
+
+Manual previs:
+# 1. Setup Previs Scene in existing production directory
+npx tsx src/cli.ts generate -i scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered.nss.md -m scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered_metadata.json --blocking-mode manual-3d --phases block --unattended > log.txt 2>&1
+# 2. [MANUAL] Open output/78ceda1e-0ed9-4b11-ae9f-5fe41d69b785/blocking_3d/scene_01/previs_scene.blend in Blender GUI, adjust mannequin/camera keyframes, and save.
+# 3. Export reference renders from edited previs blend
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background output/78ceda1e-0ed9-4b11-ae9f-5fe41d69b785/blocking_3d/scene_01/previs_scene.blend --python blender/previs_exporter.py -- --manifest output/78ceda1e-0ed9-4b11-ae9f-5fe41d69b785/blocking_3d/scene_01/previs_manifest.json --binding output/78ceda1e-0ed9-4b11-ae9f-5fe41d69b785/blocking_3d/scene_01/binding.json --out-dir output/78ceda1e-0ed9-4b11-ae9f-5fe41d69b785/blocking_3d/scene_01 > log.txt 2>&1
+# 4. Continue with style phase
+npx tsx src/cli.ts generate -i scripts/writer/output/one_room_mystery_20260725_123805/she_would_have_answered.nss.md -m scripts/writer/output/one_room_mystery_20260724_171257/she_would_have_answered_metadata.json --images-only --resolution 1k --mannequin-edit --movie-id 78ceda1e-0ed9-4b11-ae9f-5fe41d69b785 --phases style --unattended > log.txt 2>&1
+
+
+------
+Generate script for micro-drama (from references/ONE_ROOM_MYSTERY_SHORTS.md):
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre one_room_mystery \
+  --prompt "# ONE-ROOM MYSTERY SHORTS
+### Micro-Procedurals for Vertical (9:16, 90 seconds each)
+
+**The episode format rules applied:**
+
+* **One room.** Each episode is compressed into a single continuous location. No cutaways, no flashbacks -- anything we need to know gets *said* or *noticed*.
+* **Vanished or framed, never shown.** Per the trope, the inciting crime is a high-profile disappearance or a frame-up. The original murders become vanishings, staged deaths, or setups; the darkness stays off-screen and the drama stays in the dialogue.
+* **The Detail.** Every original episode's signature clue survives as the one overlooked object or behavior in the room that unravels the conspiracy.
+* **The Detective.** An unnamed, rumpled Lieutenant -- apologetic, digressive, underestimated by everyone in the room. The 90-second spine is always: *arrive (0:00-0:15) -> circle (0:15-0:60) -> the Detail (0:60-0:75) -> the Turn (0:75-0:90).*
+
+**1 . \"SHE WOULD HAVE ANSWERED\"**
+**Room:** A high-rise apartment living room, luggage by the door.
+**Setup:** A celebrity psychiatrist reports his wealthy wife missing after a trip; his young actress client swears she saw the wife board a flight. The Lieutenant putters around the sofa asking about throw pillows.
+**The Detail:** The doctor walked in, hung his coat, poured a drink -- and never once called his wife's name.
+**The Turn:** \"People who don't know a room is empty announce themselves, Doctor. You knew.\" The actress, listening from the hallway, quietly puts down her rehearsed statement."
+
+Project Overlord 3D Set Spec Export:
+npx tsx scripts/generator/cli.ts compile-set-spec scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md -o output/set_spec.json
+
+Set generator:
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-id "apartment_loft_generated_improved_zones" \
+  --archetype "interior_standing_3p" \
+  --prompt-file "/home/leon/Downloads/set.txt" \
+  --auto-complete \
+  > log.txt 2>&1
+
+Update script:
+scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md
+"set_id: apartment_loft_generated"
+
+Previs setup:
+npx tsx src/cli.ts generate \
+  -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md \
+  --blocking-mode shot-per-file \
+  --phases block,render \
+  --unattended > log.txt 2>&1
+
+Make manual changes to Blender file:
+1. Open `previs_scene.blend` in Blender GUI:
+   ```
+   output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01/previs_scene.blend
+   ```
+2. Scrub the timeline to **frame 71 (Shot 8)** and **frame 91 (Shot 10)**.
+3. Select `ACTOR_A` (or its root empty), rotate it (`R` -> `Z`) so the mannequin faces toward the camera (or move/reorient `CAM_mcu_a_clean`), and press **`I` → Location/Rotation** to save the keyframe.
+4. Save the `.blend` file and re-export the renders.
+
+Generate shot list:
+npx tsx src/cli.ts generate \
+  -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md \
+  --phases parse \
+  --new-movie-id > log.txt 2>&1
+
+npx tsx src/cli.ts generate \
+  -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md \
+  --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 \
+  --phases direct > log.txt 2>&1
+
+npx tsx src/cli.ts generate \
+  -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md \
+  --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 \
+  --phases editor > log.txt 2>&1
+
+Manually edit: 
+- movie_sequence.json
+
+npx tsx src/cli.ts generate \
+  -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md \
+  --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 \
+  --blocking-mode shot-per-file \
+  --phases block,render \
+  --unattended > log.txt 2>&1
+
+Run server for UI:
+npx tsx src/village/server.ts
+http://localhost:3000/
+
+Storyboard:
+npx tsx src/cli.ts generate \
+  -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md \
+  --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 \
+  --blocking-mode shot-per-file \
+  --mode storyboard \
+  --phases style,motion \
+  --skip-ambient \
+  -o output \
+  --unattended > log.txt 2>&1
+
+Manual updates:
+- Move camera (I for keyframes)
+- Move characters
+- Start and end frame  
+
+Sync objects between Blender files (camera + FT):
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background \
+  --python blender/sync_object_transform.py -- \
+  --source output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01/shot_files/shot_011.blend \
+  --target output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01/shot_files/shot_013.blend \
+  --object LIEUTENANT.rig \
+  --source-frame 10 \
+  --target-frame 1
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background \
+  --python blender/sync_object_transform.py -- \
+  --source output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01/shot_files/shot_008.blend \
+  --target output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01/shot_files/shot_*.blend \
+  --object CAM_cu_b_clean \
+  --subsequent \
+  --source-frame 1 \
+  --target-frame 1
+
+Add new shots to the movie_sequence.json:
+To split `shot_010` without touching or overwriting any of your manual edits in `shot_001` through `shot_009`:
+
+### Step 1: Update the Shot List in `movie_sequence.json` & `binding.json`
+1. Open `output/the_brass_padlock_at_ridgeway/movie_sequence.json` (or use Video Village UI at `http://localhost:3000/`).
+2. Split `shot_010` into two entries:
+   * **`shot_010`** (or `shot_010a`): The movement shot for LIEUTENANT.
+   * **`shot_010b`**: Clean reaction/dialogue shot for DR_VALENTINE.
+3. Update `output/the_brass_padlock_at_ridgeway/blocking_3d/scene_01/binding.json` with the new shot entry.
+
+---
+
+### Step 2: Derive ONLY the New/Updated Shot Files
+Use the `--shot` flag to derive **only** the specific new shot file without re-deriving earlier shots:
+
+```bash
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background \
+  --python blender/shot_scene_builder.py -- \
+  --binding output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01/binding.json \
+  --out-dir output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01 \
+  --props-library blender/props_library.blend \
+  --standing-set apartment_loft_generated_improved \
+  --standing-set-catalog blender/standing_sets_catalog.json \
+  --shot shot_018b \
+  --skip-render
+```
+
+---
+
+### Step 3: Render ONLY the Modified Shots
+Render just the updated/new shots to preserve all manual adjustments:
+
+```bash
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background \
+  --python blender/shot_scene_builder.py -- \
+  --binding output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01/binding.json \
+  --out-dir output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01 \
+  --props-library blender/props_library.blend \
+  --standing-set apartment_loft_generated_improved \
+  --standing-set-catalog blender/standing_sets_catalog.json \
+  --shot shot_018b \
+  --render-only --force-render
+```
+
+
+Export reference renders from edited previs blend (remember to update movie id):
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background \
+  --python blender/shot_scene_builder.py -- \
+  --binding output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01/binding.json \
+  --out-dir output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01 \
+  --props-library blender/props_library.blend \
+  --standing-set apartment_loft_generated_improved \
+  --standing-set-catalog blender/standing_sets_catalog.json \
+  --skip-render > log.txt 2>&1
+
+/home/leon/Downloads/blender-5.1.1-linux-x64/blender --background \
+  --python blender/shot_scene_builder.py -- \
+  --binding output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01/binding.json \
+  --out-dir output/89db62c2-44e8-4f72-9e59-6b5238fc9495/blocking_3d/scene_01 \
+  --props-library blender/props_library.blend \
+  --standing-set apartment_loft_generated_improved \
+  --standing-set-catalog blender/standing_sets_catalog.json \
+  --shot shot_015 \
+  --render-only --force-render > log.txt 2>&1
+
+Manual workflow (using Gemini app):
+npx tsx src/cli.ts export-prompts --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 1
+npx tsx src/cli.ts export-prompts --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 1 --video-type micro-drama
+
+
+npx tsx src/cli.ts import-manual --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 1 --image "/media/leon/oldlarge/Downloads/Gemini_Generated_Image_83o0hc83o0hc83o0.jpeg" --video "/media/leon/oldlarge/Downloads/INSTRUCTIONS__Create_a_x_h (4).mp4" --resume
+npx tsx src/cli.ts import-manual --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 2 --image "/media/leon/oldlarge/Downloads/Gemini_Generated_Image_z79kvlz79kvlz79k.jpeg" --video "/media/leon/oldlarge/Downloads/Image_first_photo_camera.mp4" --resume
+npx tsx src/cli.ts import-manual --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 --scene 1 --shot 3 --image "/media/leon/oldlarge/Downloads/Gemini_Generated_Image_fazkt9fazkt9fazk.jpeg" --video "/media/leon/oldlarge/Downloads/Image_first_photo_camera (2).mp4" --resume
+
+npx tsx src/cli.ts assemble -o output/89db62c2-44e8-4f72-9e59-6b5238fc9495 --skip-ambient
+
+```
+Generate a set in Blender 5.1 using Python code. The set must match the spec in the attached JSON file. You may use basic shapes to represent various furniture and props. Ensure this is a livable space with realistic layout and design. Use basic materials and colors for shading. Add lighting that makese sense for the set.
+```
+
+
+TODO:
+Character sheet holds note/prop
+How to handle inserts (hero closeups)
+Camera names don't match between UI and shot blender file
+Cameras in shot blender files are not associated with FP for Depth of Field
+Minimax H3 local video model via ComfyUI
+Edit rig in shot: The rig armature data-block is linked and not editable. Use "Make Local" to make it editable.
+qwen4:35b-a3b-q4_K_M to gemma4:26b/ollama run muse-glimmer
+Nano Banana 2 Lite
+Add LTX 2.5 local video model
+Improve prompts with model-specific prompting guides.
+nss.md writer should specify age
+
+
+
+npx tsx src/cli.ts regenerate \
+  -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md \
+  --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 \
+  --scene 1 \
+  --shot 1 \
+  --video-model minimax-h3 \
+  --video-resolution 1080p \
+  --phases motion
+
+
+npx tsx src/cli.ts regenerate \
+  -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md \
+  --movie-id 89db62c2-44e8-4f72-9e59-6b5238fc9495 \
+  --scene 1 \
+  --shot 2 \
+  --image-model nano-banana-3 \
+  --variations 2 \
+  --video-model minimax-h3 \
+  --video-resolution 1080p \
+  --phases style,motion
+
+
+=====
+################################################
+
+python3 -m scripts.feature_writer.cli run projects/my_feature \
+  --premise "A machine learning engineer auditing token-usage anomalies uncovers a scrubbed inference log that ties her mentor to an unauthorized, autonomous agent operating on the company's internal network." \
+  --genre thriller \
+  --tier low_indie \
+  --plan-model gemini:gemini-4-neon \
+  --draft-model gemini-helium \
+  --tension-model ollama:qwen4:35b-a3b-q4_K_M \
+  --coverage-judges ollama:qwen4:35b-a3b-q4_K_M \
+  --max-cost-usd 25.00 > log.txt 2>&1
+
+Generate script for micro-drama (from references/ONE_ROOM_MYSTERY_SHORTS.md):
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre one_room_mystery \
+  --prompt "A wine bottle standing upright on the table, decanted, half drunk. The suspect says he opened it after the argument, at 10. But the sediment in an aged bottle takes hours to settle after standing, and the decanter's throw is clean — meaning the bottle stood upright since at least 4 PM, in a house he swore he entered at 9:30. The tell is that he's a wine snob who would never have poured muddy, and his own expertise is the trap."
+
+Using scripts/writer/genres/STORY_IDEAS.md:
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre heist_reconstruction \
+  --story "Sixty Hertz" \
+  --auto-complete
+
+python3 scripts/writer/main.py \
+  --genre heist_reconstruction \
+  --set-id fbi_listening_post \
+  --story "Sixty Hertz" \
+  --auto-complete
+
+Project Overlord 3D Set Spec Export:
+npx tsx scripts/generator/cli.ts compile-set-spec "scripts/writer/output/one_room_mystery_20260904_172116/the_sommelier's_throw.nss.md" -o output/set_spec.json
+
+Reference image:
+./blender/sets/generator/.venv/bin/python blender/sets/generator/previs.py \
+  --set-spec output/set_spec1.json \
+  -o output/reference_police_captain_office.png
+
+Set generator:
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --auto-complete > log.txt 2>&1
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec1.json \
+  --reference-image output/reference_police_captain_office.png \
+  --auto-complete
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec1.json \
+  --generate-reference \
+  --auto-complete
+
+Update script:
+scripts/writer/output/one_room_mystery_20260904_172116/the_sommelier's_throw.nss.md
+"set_id: house_dining_room"
+
+
+# 1. Parse screenplay into minimal shot list format
+npx tsx src/cli.ts director shotlist -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md > log.txt 2>&1
+npx tsx src/cli.ts director shotlist -i scripts/writer/output/one_room_mystery_20260727_084812/she_would_have_answered.nss.md --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed > log.txt 2>&1
+
+npx tsx src/cli.ts director setup \
+  --blend blender/sets/apartment_loft_generated_improved.blend \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --save-as output/4755fc7c-aa67-44a2-a2a2-9776cb8f55ed/apartment_loft_staged.blend > log.txt 2>&1
+
+
+# 2. Manually make Blender set
+- Select Blender set
+- Import rigged mannequins from @blender/humans (see @blender/humans/human_models.json for neutral poses), one for each character in the scene
+- Name mannequins after characters (Char_CHLOE)
+- Color mannequins (Red:#FF0000FF, Green:#00E759FF, Blue:#0059F3FF, etc.)
+- Place mannequin rigs in the set in a way that makes sense for the scene (use the named empties in the scene for reference)
+- Adjust CAM_Master_Wide to include all the characters in the scene or alternately a wide view of the set.
+- Add rigged cameras from @blender/cameras/RiggedCamera.blend, one for each camera in the shot list
+- Name rigged cameras after cameras in shot list (CAM_OTS_CHLOE, etc)
+- Position and orient rigged cameras to match camera in shot list. Note: Each rigged camera has a focal target (FT) empty, and a focal point (FP) empty. The camera is configured to use the FT empty to control depth of field. Place the FT on the subject character's eyes for each shot.
+- Use the timeline markers to control the animation of the characters and cameras (M to mark, Ctrl+B to bind camera to mark):
+  - Each timeline position represents a shot frame image.
+  - Time 0 CAM_Master_Wide, hide character meshes to get a clean render of the set (used as the establishing shot for the set)
+  - Time 1, show character meshes and setup the camera for the first frame of shot 1 and time 10 for the last frame of shot 1. 
+  - Time 11, setup camera for shot 2 first frame, and time 20 for shot 2 last frame. 
+  - Etc for subsequent shots.
+
+# 3. Render beauty/depth passes from Blender timeline markers & cameras
+npx tsx src/cli.ts director render --blend output/4755fc7c-aa67-44a2-a2a2-9776cb8f55ed/apartment_loft_staged.blend --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed --force-render > log.txt 2>&1
+npx tsx src/cli.ts director render \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --blend output/4755fc7c-aa67-44a2-a2a2-9776cb8f55ed/apartment_loft_staged.blend \
+  --force-render --shot shot_006
+
+# 4. Create video storyboard with TTS audio
+npx tsx src/cli.ts director storyboard --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed > log.txt 2>&1
+
+# 5. Generate AI keyframe image styling
+npx tsx src/cli.ts director style --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed --image-model nano-banana-3 > log.txt 2>&1
+npx tsx src/cli.ts director style \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --force-render \
+  --shot shot_001 > log.txt 2>&1
+npx tsx src/cli.ts director style \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --image-model nano-banana-3-lite \
+  --resolution 1K \
+  --force-render \
+  --shot shot_001 > log.txt 2>&1
+npx tsx src/cli.ts director style \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --image-model flux-2-dev \
+  --resolution 1K \
+  --force-render \
+  --shot shot_001 > log.txt 2>&1
+npx tsx src/cli.ts director style \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --image-model nano-banana-pro \
+  --resolution 1K \
+  --force-render \
+  --shot shot_001 > log.txt 2>&1
+npx tsx src/cli.ts director style \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --image-model nano-banana-pro \
+  --resolution 1K \
+  --interactive \
+  --shot shot_001
+
+Manual:
+# Export
+npx tsx src/cli.ts director export-prompts --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed --image-model nano-banana-3 --video-model veo-3.1-fast --shot shot_001
+npx tsx src/cli.ts director export-prompts --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed --image-model flux-2-dev --video-model ltx-2.5 --shot shot_001
+
+# Import both start and end frames for a moving shot
+npx tsx src/cli.ts director import-manual \
+  --movie-id the_brass_padlock_at_ridgeway \
+  --shot 2 \
+  --image "/path/to/styled_start.png" \
+  --end-image "/path/to/styled_end.png" \
+  --resume
+
+
+# 6. Generate AI video motion and final movie assembly
+npx tsx src/cli.ts director motion --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed --video-model ltx-2.5 > log.txt 2>&1
+npx tsx src/cli.ts director motion \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --video-model ltx-2.5 \
+  --shot shot_001 > log.txt 2>&1
+
+
+
+---
+character sheets:
+npx tsx src/cli.ts director style --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed --shot none
+
+npx tsx src/cli.ts director style \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --resolution 1K \
+  --force-render \
+  --shot shot_001 > log.txt 2>&1
+
+npx tsx src/cli.ts director style \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --resolution 1K \
+  --upscale 2 \
+  --force-render \
+  --shot shot_001 > log.txt 2>&1
+
+
+npx tsx src/cli.ts director motion --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed --video-model gemini-omni-1.2-flash --video-resolution 360p --shot shot_001 > log.txt 2>&1
+
+npx tsx src/cli.ts director motion \
+  --movie-id 4755fc7c-aa67-44a2-a2a2-9776cb8f55ed \
+  --video-model gemini-omni-1.2-flash \
+  --video-resolution 360p \
+  --video-upscale 2 \
+  --shot shot_001 > log.txt 2>&1
+
+
+===========================================
+Generate story idea (see scripts/writer/README.md):
+./scripts/writer/.venv/bin/python scripts/writer/ideation/ideate.py --genre heist_reconstruction --count 8
+
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre heist_reconstruction \
+  --prompt-file scripts/writer/ideas/selected/heist_reconstruction_the_briefing_room_confession.txt \
+  --auto-complete > log.txt 2>&1
+
+Using scripts/writer/genres/CAPABILITY_PROMPTS.md:
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre heist_reconstruction \
+  --prompt "Finish Each Other's: two estranged brothers, interviewed separately on opposite coasts, about the family boatyard they refuse to co-own. Neither will say the other's name, each blaming the other for their father's final debt, while the edit catches them completing each other's sentences across the cut until their mother's part 3 revelation and the part 4 supercut force a costly concession." \
+  --auto-complete > log.txt 2>&1
+
+Using scripts/writer/genres/STORY_IDEAS.md:
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre heist_reconstruction \
+  --story "Sixty Hertz" \
+  --auto-complete
+
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre heist_reconstruction \
+  --prompt "A wine bottle standing upright on the table, decanted, half drunk. The suspect says he opened it after the argument, at 10. But the sediment in an aged bottle takes hours to settle after standing, and the decanter's throw is clean — meaning the bottle stood upright since at least 4 PM, in a house he swore he entered at 9:30. The tell is that he's a wine snob who would never have poured muddy, and his own expertise is the trap."
+
+Artifacts:
+scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md
+
+Generate set spec:
+npx tsx scripts/generator/cli.ts compile-set-spec \
+  "scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md" \
+  -o output/set_spec.json > log.txt 2>&1
+
+Artifacts:
+output/set_spec.json
+
+Create Blender set from set spec:
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --generate-reference \
+  --auto-complete > log.txt 2>&1
+
+Artifacts:  
+blender/sets/hillside_park_overlook.blend
+
+Update script:
+scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md
+"set_id: hillside_park_overlook"
+
+Generate shot list:
+npx tsx src/cli.ts director shotlist \
+  -i scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md \
+  --movie-id the_brass_padlock_at_ridgeway > log.txt 2>&1
+
+Artifacts:
+output/the_brass_padlock_at_ridgeway/director/director_sequence.json
+
+"The next command in the director pipeline is director setup, which populates your Blender standing set with character mannequins, rigged cameras, beat keyframes, and timeline markers from director_sequence.json:"
+
+npx tsx src/cli.ts director setup --movie-id the_brass_padlock_at_ridgeway > log.txt 2>&1
+  
+Artifacts:  
+output/the_brass_padlock_at_ridgeway/director/hillside_park_overlook_staged.blend
+  
+**Render 3D Passes (`beauty`, `depth`, `id`, and `render_manifest.json`)**:
+
+npx tsx src/cli.ts director render --movie-id the_brass_padlock_at_ridgeway --force-render > log.txt 2>&1
+
+Fix a render:
+npx tsx src/cli.ts director render \
+  --movie-id the_brass_padlock_at_ridgeway \
+  --force-render --shot shot_026 > log.txt 2>&1
+
+Artifacts:
+output/the_brass_padlock_at_ridgeway/director/shots (beauty images)
+output/the_brass_padlock_at_ridgeway/director/render_preview.html
+
+**Generate Video Storyboard (Optional Preview with TTS)**:
+npx tsx src/cli.ts director storyboard \
+     --movie-id the_brass_padlock_at_ridgeway > log.txt 2>&1
+
+Artifacts:     
+output/the_brass_padlock_at_ridgeway/director/storyboard.mp4
+
+**Style Keyframes (`director style`)**:
+npx tsx src/cli.ts director style \
+     --movie-id the_brass_padlock_at_ridgeway \
+     --force-render \
+     --no-comfy-free-cache \
+     --image-model qwen-image-2.1 > log.txt 2>&1
+
+npx tsx src/cli.ts director style \
+     --movie-id the_brass_padlock_at_ridgeway \
+     --resolution 1K \
+     --force-render \
+     --image-model nano-banana-3 \
+     --batch > log.txt 2>&1
+
+Fix a shot: 
+npx tsx src/cli.ts director style \
+  --movie-id the_brass_padlock_at_ridgeway \
+  --force-render \
+  --no-comfy-free-cache \
+  --image-model qwen-image-2.1 \
+  --shots shot_017 > log.txt 2>&1
+
+npx tsx src/cli.ts director style \
+  --movie-id the_brass_padlock_at_ridgeway \
+  --resolution 1K \
+  --force-render \
+  --image-model nano-banana-3 \
+  --shots shot_013,shot_017,shot_028,shot_036,shot_043,shot_049,shot_055 > log.txt 2>&1
+  
+**Generate Motion & Final Assembly (`director motion`)**:
+npx tsx src/cli.ts director motion \
+     --movie-id the_brass_padlock_at_ridgeway \
+     --silent-video-model ltx-2.5 \
+     --optimizer-provider gemini \
+     --video-model ltx-2.5 > log.txt 2>&1
+
+npx tsx src/cli.ts director motion \
+     --movie-id the_brass_padlock_at_ridgeway \
+     --silent-video-model ltx-2.5 \
+     --optimizer-provider gemini \
+     --video-model gemini-omni-1.2-flash > log.txt 2>&1
+
+Fix a shot:
+npx tsx src/cli.ts director motion \
+  --movie-id the_brass_padlock_at_ridgeway \
+  --video-model ltx-2.5 \
+  --silent-video-model ltx-2.5 \
+  --optimizer-provider gemini \
+  --shots shot_053 > log.txt 2>&1
+
+npx tsx src/cli.ts director motion \
+  --movie-id the_brass_padlock_at_ridgeway \
+  --video-model gemini-omni-1.2-flash \
+  --silent-video-model ltx-2.5 \
+  --shot shot_018 > log.txt 2>&1
+
+Artifacts:
+output/the_brass_padlock_at_ridgeway/director/final_movie.mp4
+output/the_brass_padlock_at_ridgeway/director/timeline.otio 
+output/the_brass_padlock_at_ridgeway/director/timeline.fcpxml
+
+** Edit movie **
+# npx tsx src/cli.ts director edit --movie-id <id> [--pre-handle 0.25] [--post-handle 0.35] [--dry-run]
+npx tsx src/cli.ts director edit \
+  --movie-id the_brass_padlock_at_ridgeway > log.txt 2>&1
+
+
+--------------------------
+
+Using scripts/writer/genres/STORY_IDEAS.md:
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre heist_reconstruction \
+  --story "Sixty Hertz" \
+  --auto-complete
+
+/run/media/leon/oldlarge/Downloads/shots/scripts/writer/output/heist_reconstruction_20261020_114503/sixty_cycles_per_second.nss.md
+
+
+============================================
+
+Generate story idea (see scripts/writer/README.md):
+
+**1. Google Gemini (default, unchanged):**
+```bash
+./scripts/writer/.venv/bin/python scripts/writer/ideation/ideate.py --genre golden_hour_exterior --count 8
+
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre golden_hour_exterior \
+  --prompt-file scripts/writer/ideas/selected/golden_hour_exterior_last_round_on_the_roof.txt \
+  --auto-complete > log.txt 2>&1
+```
+
+**2. Local RTX 4090 GPU (`--provider ollama`):**
+```bash
+./scripts/writer/.venv/bin/python scripts/writer/ideation/ideate.py \
+  --genre golden_hour_exterior --count 8 \
+  --provider ollama --thinking-model ollama:qwen4:35b-a3b-q4_K_M --model ollama:qwen4:35b-a3b-q4_K_M --embedding-model ollama:embeddinggemma-2
+
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre golden_hour_exterior \
+  --prompt-file scripts/writer/ideas/selected/golden_hour_exterior_last_round_on_the_roof.txt \
+  --provider ollama --thinking-model ollama:qwen4:35b-a3b-q4_K_M --draft-model ollama:qwen4:35b-a3b-q4_K_M --critic-model qwen3.8:27b \
+  --auto-complete > log.txt 2>&1
+```
+
+**3. Ollama Cloud (`--provider ollama-cloud`, with cross-family critic option):**
+```bash
+./scripts/writer/.venv/bin/python scripts/writer/ideation/ideate.py \
+  --genre golden_hour_exterior --count 8 \
+  --provider ollama-cloud \
+  --thinking-model ollama:kimi-k3.1-pro:cloud \
+  --model deepseek-v4.1-flash:1214-cloud \
+  --fast-model ollama:deepseek-v4.1-flash:1214-cloud
+
+./scripts/writer/.venv/bin/python scripts/writer/main.py \
+  --genre golden_hour_exterior \
+  --prompt-file scripts/writer/ideas/selected/golden_hour_exterior_last_round_on_the_roof.txt \
+  --provider ollama-cloud \
+  --thinking-model ollama:kimi-k3.1-pro:cloud \
+  --draft-model deepseek-v4.1-flash:1214-cloud \
+  --critic-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --auto-complete > log.txt 2>&1
+```
+
+Artifacts:
+scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md
+
+Generate set spec:
+npx tsx scripts/generator/cli.ts compile-set-spec \
+  "scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md" \
+  -o output/set_spec.json > log.txt 2>&1
+
+Artifacts:
+output/set_spec.json
+
+Create Blender set from set spec:
+
+# 1. Default Google Gemini (unchanged)
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --provider gemini \
+  --thinking-model gemini-4-neon \
+  --model gemini-helium \
+  --vision-model gemini-4-neon \
+  --fast-model gemini-helium \
+  --image-provider gemini \
+  --generate-reference \
+  --clean-session \
+  --auto-complete > log.txt 2>&1
+
+# 2. Local RTX 4090 Ollama (zero GEMINI_API_KEY; ComfyUI reference + auto VRAM eviction)
+# Planner=ollama:qwen4:35b-a3b-q4_K_M | Builder=ollama:inkling-2-mini | Vision=ollama:gemma4:26b | Fast=ollama:gemma4:26b
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --provider ollama \
+  --thinking-model ollama:qwen4:35b-a3b-q4_K_M \
+  --model ollama:qwen4:35b-a3b-q4_K_M \
+  --vision-model ollama:gemma4:26b \
+  --fast-model ollama:gemma4:26b \
+  --image-provider comfyui \
+  --generate-reference \
+  --clean-session \
+  --auto-complete > log.txt 2>&1
+
+# 3. Ollama Cloud (kimi planner/vision, mistral-large-4 builder, deepseek fast)
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --provider ollama-cloud \
+  --thinking-model ollama:kimi-k3.1-pro:cloud \
+  --model ollama:mistral-large-4:cloud \
+  --vision-model ollama:kimi-k3.1-pro:cloud \
+  --fast-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --image-provider comfyui \
+  --generate-reference \
+  --clean-session \
+  --auto-complete > log.txt 2>&1
+
+Artifacts:  
+blender/sets/hillside_park_overlook.blend
+
+Update script:
+scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md
+"set_id: hillside_park_overlook"
+
+
+----
+
+Starting from an existing `.nss.md` screenplay (with its standing set `.blend` files already in `blender/sets/`), here is the updated sequence in [cli.ts](file:///run/media/leon/oldlarge/Downloads/shots/src/cli.ts) with full multi-provider model parameters (**Google Gemini**, **Local RTX 4090 Ollama**, **Ollama Cloud**, and mixed `provider:model` routing):
+
+### Provider Presets (Quick Reference)
+
+All LLM-using `director` subcommands (`shotlist`, `assets`, `location-ref`, `style`, `motion`, `video`, `audio`) accept `--provider <gemini|ollama|ollama-cloud>` (or `DIRECTOR_LLM_PROVIDER` in `.env`) and per-tier `provider:model` overrides (`--model`, `--thinking-model`, `--fast-model`, `--qa-model`, `--decision-model`):
+
+| Mode | LLM / QA Flags | Image / Video Models | API Key Needed |
+| :--- | :--- | :--- | :--- |
+| **Google Gemini (default)** | `--provider gemini` *(defaults: `gemini-4-neon`, `gemini-helium`, `gemini-helium`, `gemini-decision-2`)* | `nano-banana-3`, `gemini-omni-1.2-flash` / `veo-3.1` | `GEMINI_API_KEY` |
+| **Local RTX 4090 (100% offline)** | `--provider ollama` *(defaults: `qwen4:35b-a3b-q4_K_M`, QA `gemma4:26b`, Tier-0 `nimble`)* | `qwen-image-2.1` or `flux-2-dev`, `ltx-2.5` or `ltx-2.3` | **None** |
+| **Ollama Cloud** | `--provider ollama-cloud` *(defaults: `kimi-k3.1-pro:cloud`, `kimi-k3.1-pro:cloud`, `deepseek-v4.1-flash:1214-cloud`)* | Local ComfyUI (`qwen-image-2.1`, `ltx-2.5`) or Gemini media | `OLLAMA_API_KEY` *(or `ollama signin`)* |
+
+---
+
+### Standard End-to-End Sequence
+
+1. **Compile shot list (`director_sequence.json`)**
+   - **Gemini (default):**
+     ```bash
+     npx tsx src/cli.ts director shotlist \
+       -i scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider gemini \
+       --thinking-model gemini-4-neon \
+       --model gemini-helium \
+       --decision-model gemini-decision-2 > log.txt 2>&1
+     ```
+   - **Local RTX 4090 (Ollama):**
+     ```bash
+     npx tsx src/cli.ts director shotlist \
+       -i scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider ollama \
+       --thinking-model ollama:qwen4:35b-a3b-q4_K_M \
+       --model ollama:qwen4:35b-a3b-q4_K_M \
+       --decision-provider ollama \
+       --decision-model nimble > log.txt 2>&1
+     ```
+   - **Ollama Cloud (or mixed tiers):**
+     ```bash
+     npx tsx src/cli.ts director shotlist \
+       -i scripts/writer/output/golden_hour_exterior_20261204_154338/not_before_supper.nss.md \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider ollama-cloud \
+       --thinking-model ollama:kimi-k3.1-pro:cloud \
+       --model deepseek-v4.1-flash:1214-cloud \
+       --fast-model ollama:deepseek-v4.1-flash:1214-cloud > log.txt 2>&1
+     ```
+   *(Optional: omit `--movie-id` to auto-generate one, or pass `--palette "..."` / `--blend <set.blend>`.)*
+
+2. **Stage 3D set(s) in Blender (`<set_id>_staged.blend` + `setup_qa_report.json`)** *(local Blender, no AI model)*
+   ```bash
+   npx tsx src/cli.ts director setup --movie-id the_brass_padlock_at_ridgeway > log.txt 2>&1
+   ```
+   *(Tip: pass `--render` here to chain Step 3 in the same Blender invocation, or pass `--blend <path>` if not auto-resolving from `blender/sets/<set_id>.blend`.)*
+
+3. **Render 3D passes (`beauty.png`, `depth.png`, `id_pass.png`, `location_ref.png`, `render_manifest.json`)** *(local Blender, no AI model)*
+   ```bash
+   npx tsx src/cli.ts director render --movie-id the_brass_padlock_at_ridgeway > log.txt 2>&1
+   ```
+Fix a render:
+npx tsx src/cli.ts director render \
+  --movie-id the_brass_padlock_at_ridgeway \
+  --force-render --shots shot_003,shot_066,shot_073 > log.txt 2>&1
+
+
+4. **Inspect health & optionally prune / preview storyboard (zero AI image/video cost)**
+   ```bash
+   npx tsx src/cli.ts director status --movie-id the_brass_padlock_at_ridgeway > log.txt 2>&1
+   npx tsx src/cli.ts director prune --movie-id the_brass_padlock_at_ridgeway --priority must > log.txt 2>&1        # optional
+   npx tsx src/cli.ts director storyboard --movie-id the_brass_padlock_at_ridgeway > log.txt 2>&1                  # optional
+   ```
+   *(If `status` or `render_preview.html` flags bad framing/occlusions, fix them now before styling with `director adjust-camera --movie-id <id> --shot <shot_id> ... --re-render` or `director patch-shot`.)*
+
+5. **Generate styled keyframes (`styled_base.png` + mid/end frames)**
+   - **One-shot — Gemini:**
+     ```bash
+     npx tsx src/cli.ts director style \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider gemini \
+       --image-model nano-banana-3 \
+       --resolution 1K \
+       --upscale 2 \
+       --fast-model gemini-helium \
+       --qa-provider gemini \
+       --qa-model gemini-helium \
+       --decision-model gemini-decision-2 \
+       --batch > log.txt 2>&1
+     ```
+     ```bash
+     npx tsx src/cli.ts director style \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider gemini \
+       --no-comfy-free-cache \
+       --image-model qwen-image-2.1 \
+       --resolution 1K \
+       --fast-model gemini-helium \
+       --qa-provider gemini \
+       --qa-model gemini-helium \
+       --decision-model gemini-decision-2 \
+       --batch > log.txt 2>&1
+     ```
+   - **One-shot — 100% Local RTX 4090 (Ollama + ComfyUI, zero `GEMINI_API_KEY`):**
+     ```bash
+     npx tsx src/cli.ts director style \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider ollama \
+       --image-model qwen-image-2.1 \
+       --resolution 1K \
+       --fast-model ollama:qwen4:35b-a3b-q4_K_M \
+       --qa-provider ollama \
+       --qa-model ollama:gemma4:26b \
+       --decision-provider ollama \
+       --decision-model nimble > log.txt 2>&1
+     ```
+   - **One-shot — Ollama Cloud prompt optimization + Local ComfyUI images:**
+     ```bash
+     npx tsx src/cli.ts director style \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider ollama-cloud \
+       --no-comfy-free-cache \
+       --image-model qwen-image-2.1 \
+       --resolution 1K \
+       --fast-model ollama:deepseek-v4.1-flash:1214-cloud \
+       --qa-provider ollama \
+       --qa-model ollama:gemma4:26b > log.txt 2>&1
+     ```
+   - **Or stage-gated (recommended so you can inspect character DNA & room plate before styling all shots):**
+     ```bash
+     # Pass the same --provider / --image-model / --fast-model / --qa-model flags across all 3 steps:
+     npx tsx src/cli.ts director assets --movie-id the_brass_padlock_at_ridgeway --provider <gemini|ollama|ollama-cloud> --image-model <model> [--batch]
+     npx tsx src/cli.ts director location-ref --movie-id the_brass_padlock_at_ridgeway --provider <gemini|ollama|ollama-cloud> --image-model <model> [--qa-model <spec>] [--batch]
+     npx tsx src/cli.ts director style --movie-id the_brass_padlock_at_ridgeway --provider <gemini|ollama|ollama-cloud> --image-model <model> --skip-assets --skip-location-ref [--batch]
+     ```
+
+     Fix a shot: 
+npx tsx src/cli.ts director style \
+  --movie-id the_brass_padlock_at_ridgeway \
+  --provider gemini \
+  --force-render \
+  --no-comfy-free-cache \
+  --image-model qwen-image-2.1 \
+  --fast-model gemini-helium \
+  --qa-provider gemini \
+  --qa-model gemini-helium \
+  --decision-model gemini-decision-2 \
+  --batch \
+  --shots shot_009 > log.txt 2>&1
+
+6. **Generate video clips, dialogue audio/VC, and raw concatenated movie (`final_movie.mp4`)**
+   - **Gemini + local cutaway hybrid:**
+     ```bash
+     npx tsx src/cli.ts director motion \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider gemini \
+       --video-model gemini-omni-1.2-flash \
+       --silent-video-model ltx-2.5 \
+       --video-resolution 360p \
+       --video-upscale 2 \
+       --fast-model gemini-helium \
+       --qa-model gemini-helium > log.txt 2>&1
+     ```
+   - **100% Local RTX 4090 (Ollama + ComfyUI LTX 2.5, zero `GEMINI_API_KEY`):**
+     ```bash
+     npx tsx src/cli.ts director motion \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider ollama \
+       --video-model ltx-2.5 \
+       --video-resolution 720p \
+       --fast-model ollama:qwen4:35b-a3b-q4_K_M \
+       --qa-provider ollama \
+       --qa-model ollama:gemma4:26b \
+       --decision-provider ollama \
+       --decision-model nimble > log.txt 2>&1
+     ```
+   - **Ollama Cloud prompt optimization + Local ComfyUI LTX 2.5:**
+     ```bash
+     npx tsx src/cli.ts director motion \
+       --movie-id the_brass_padlock_at_ridgeway \
+       --provider ollama-cloud \
+       --video-model ltx-2.5 \
+       --video-resolution 720p \
+       --fast-model ollama:deepseek-v4.1-flash:1214-cloud \
+       --qa-provider ollama \
+       --qa-model ollama:gemma4:26b > log.txt 2>&1
+     ```
+
+7. **Automated rough cut & NLE export (`edited_movie.mp4`, `timeline.otio`, `timeline.fcpxml`)** *(local FFmpeg/Python, no AI model)*
+   ```bash
+   npx tsx src/cli.ts director edit --movie-id the_brass_padlock_at_ridgeway > log.txt 2>&1
+   ```
+
+---
+
+### Surgical Single-Shot Repair (Between Steps 3–7)
+If only specific shots fail QA or need audio/camera tweaks, use the atomic commands instead of re-running full phases:
+- **Fix 3D framing & re-render one shot:** `director adjust-camera --movie-id <id> --shot shot_004 --offset-local 0.15,0,0.3 --aim-actor CHAR --re-render`
+- **Re-style one shot:** `director style --movie-id <id> --shot shot_004 --provider <gemini|ollama|ollama-cloud> --image-model <model> --skip-assets --skip-location-ref --force-render`
+- **Re-generate video / audio / mux separately:** `director video --movie-id <id> --shot shot_004 --provider <provider> --video-model <model>` → `director audio --movie-id <id> --shot shot_004` → `director assemble --movie-id <id>`
+- **Or let the autonomous triage runner diagnose & repair failed/stale shots (supports Gemini, Local RTX 4090 Ollama, and Ollama Cloud):**
+  ```bash
+  # Gemini (default)
+  ./scripts/writer/.venv/bin/python scripts/director_agent/main.py \
+    --movie-id the_brass_padlock_at_ridgeway --mode triage --provider gemini --model gemini-4-neon
+
+  # Local RTX 4090 Ollama (no GEMINI_API_KEY needed)
+  ./scripts/writer/.venv/bin/python scripts/director_agent/main.py \
+    --movie-id the_brass_padlock_at_ridgeway --mode triage --provider ollama --model ollama:qwen4:35b-a3b-q4_K_M
+
+  # Ollama Cloud (uses OLLAMA_API_KEY loopback proxy or local `ollama signin`)
+  ./scripts/writer/.venv/bin/python scripts/director_agent/main.py \
+    --movie-id the_brass_padlock_at_ridgeway --mode triage --provider ollama-cloud --model ollama:kimi-k3.1-pro:cloud
+  ```
+
+See [README.md](file:///run/media/leon/oldlarge/Downloads/shots/README.md#L1305-L1350), [director-producer/SKILL.md](file:///run/media/leon/oldlarge/Downloads/shots/.agent/skills/director-producer/SKILL.md), and [scripts/director_agent/README.md](file:///run/media/leon/oldlarge/Downloads/shots/scripts/director_agent/README.md) for full flag details.
+
+
+========================
+Limited series
+
+# 1. Generate a 6-concept slate grounded in blender/standing_sets_catalog.json
+python3 -m scripts.feature_writer.cli pitch projects/slate_01 --count 6 --max-cost-usd 3.00 > log.txt 2>&1
+
+Flagship:
+python3 -m scripts.feature_writer.cli pitch projects/slate_flagship \
+  --count 6 --oversample 2 \
+  --plan-models gemini:gemini-4-neon,ollama:kimi-k3.1-pro:cloud,ollama:deepseek-v4-pro:cloud,ollama:glm-5.4:cloud \
+  --fast-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --critic-model openai:gpt-6.2-sol \
+  --punchup-model ollama:kimi-k3.1-pro:cloud \
+  --embed-model ollama \
+  --max-cost-usd 5.00 > log_flagship.txt 2>&1
+
+Budget:
+python3 -m scripts.feature_writer.cli pitch projects/slate_budget \
+  --count 6 --oversample 2.5 \
+  --plan-models ollama:kimi-k3.1-pro:cloud,ollama:deepseek-v4-pro:cloud,ollama:glm-5.4:cloud \
+  --fast-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --critic-model openai:gpt-6.2-sol \
+  --punchup-model ollama:kimi-k3.1-pro:cloud \
+  --embed-model ollama \
+  --max-cost-usd 2.00 > log_budget.txt 2>&1
+
+
+# 2. Pick a concept from projects/slate_flagship/slate.md and run the 6-episode season
+python3 -m scripts.feature_writer.cli select-concept projects/slate_flagship --concept-id 05_bench_of_last_resort > log.txt 2>&1
+
+python3 -m scripts.feature_writer.cli run projects/compliments_of_the_house_v4 \
+  --concept-file projects/slate_flagship/concepts/10_compliments_of_the_house.json \
+  --preset cine-mas \
+  --coverage-judges openai:gpt-6.2-sol,gemini:gemini-4-neon \
+  --auto-revise \
+  --max-revise-rounds 2 \
+  --punchup \
+  --max-cost-usd 25.00 > log.txt 2>&1
+
+python3 -m scripts.feature_writer.cli run projects/slate_flagship \
+  --concept-file projects/slate_flagship/concepts/05_bench_of_last_resort.json \
+  --provider gemini \
+  --plan-model gemini:gemini-4-neon \
+  --sandbox-model gemini:gemini-helium \
+  --draft-model gemini:gemini-helium \
+  --polish-model gemini:gemini-4-neon \
+  --fast-model gemini:gemini-helium \
+  --tension-model gemini:gemini-helium \
+  --coverage-judges openai:gpt-6.2-sol \
+  --max-cost-usd 25.00 \
+  > log_gemini_tiered.txt 2>&1
+
+python3 -m scripts.feature_writer.cli run projects/05_margin_of_error_local_best \
+  --concept-file projects/slate_flagship/concepts/05_bench_of_last_resort.json \
+  --provider ollama \
+  --plan-model ollama:qwen4:35b-a3b-q4_K_M \
+  --sandbox-model ollama:gemma4:26b \
+  --draft-model ollama:inkling-2-mini \
+  --polish-model ollama:inkling-2-mini \
+  --fast-model ollama:gemma4:26b \
+  --tension-model ollama:gemma4:26b \
+  --coverage-judges openai:gpt-6.2-sol \
+  --max-cost-usd 25.00 \
+  > log_local_best.txt 2>&1
+
+python3 -m scripts.feature_writer.cli run projects/05_margin_of_error_ollama_cloud \
+  --concept-file projects/slate_flagship/concepts/05_bench_of_last_resort.json \
+  --provider ollama \
+  --plan-model ollama:kimi-k3.1-pro:cloud \
+  --sandbox-model ollama:gemma4:cloud \
+  --draft-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --polish-model ollama:kimi-k3.1-pro:cloud \
+  --fast-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --tension-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --coverage-judges openai:gpt-6.2-sol \
+  --max-cost-usd 25.00 \
+  > log_ollama_cloud.txt 2>&1
+
+Best hybrid:
+python3 -m scripts.feature_writer.cli run projects/compliments_of_the_house_v4 \
+  --concept-file projects/slate_flagship/concepts/10_compliments_of_the_house.json \
+  --provider ollama \
+  --plan-model gemini:gemini-4-neon \
+  --sandbox-model ollama:gemma4:cloud \
+  --draft-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --showrunner-model gemini:gemini-4-neon \
+  --fast-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --tension-model ollama:deepseek-v4.1-flash:1214-cloud \
+  --coverage-judges openai:gpt-6.2-sol,ollama:kimi-k3.1-pro:cloud \
+  --auto-revise \
+  --max-revise-rounds 2 \
+  --max-cost-usd 25.00 \
+  > log_run_compliments_v3.txt 2>&1
+
+python3 -m scripts.feature_writer.cli revise projects/bench_of_last_resort_v5 \
+  --model gemini:gemini-4-neon \
+  --drafting-family gemini \
+  --run-coverage \
+  --coverage-judges openai:gpt-6.2-sol \
+  --re-export > log_revise_v5.txt 2>&1
+
+python3 -m scripts.feature_writer.cli run projects/line_4b_wiretap \
+  --premise "A forensic audio analyst intercepts a scrubbed mirror wiretap pointing to her own deputy director." \
+  --format limited_series \
+  --genre thriller \
+  --max-cost-usd 25.00 > log.txt 2>&1
+
+Table read:
+python3 -m scripts.feature_writer.cli table-read projects/compliments_of_the_house_v4 --episode 1 --tts > log_table_read_tts.txt 2>&1
+
+Generate set spec:
+npx tsx scripts/generator/cli.ts compile-set-spec \
+  projects/compliments_of_the_house_v4/exports/episodes/ep01.nss.md \
+  projects/compliments_of_the_house_v4/exports/episodes/ep02.nss.md \
+  projects/compliments_of_the_house_v4/exports/episodes/ep03.nss.md \
+  projects/compliments_of_the_house_v4/exports/episodes/ep04.nss.md \
+  projects/compliments_of_the_house_v4/exports/episodes/ep05.nss.md \
+  projects/compliments_of_the_house_v4/exports/episodes/ep06.nss.md \
+  -o output/set_spec.json > log.txt 2>&1
+
+Create Blender set from set spec:
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --clean-session > log.txt 2>&1
+
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --set-id vintage_brass_and_cherrywood_elevator_cabin \
+  --provider gemini \
+  --planner-model gemini:gemini-helium \
+  --vision-model ollama:qwen4:35b-a3b-q4_K_M \
+  --fast-model ollama:gemma4:26b \
+  --image-provider comfyui \
+  --generate-reference \
+  --clean-session > log.txt 2>&1
+
+for sid in penthouse_suite_1010_anniversary_salon concierge_night_manager_back_office vintage_brass_and_cherrywood_elevator_cabin the_oak_room_private_alcove_booth; do
+  ./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+    --set-spec output/set_spec.json \
+    --set-id "$sid" \
+    --provider gemini \
+    --planner-model gemini:gemini-helium \
+    --vision-model ollama:qwen4:35b-a3b-q4_K_M \
+    --fast-model ollama:gemma4:26b \
+    --image-provider comfyui \
+    --generate-reference \
+    --clean-session > log_"$sid".txt 2>&1
+done
+
+Update scripts:
+python3 -m scripts.feature_writer.cli sync-set-ids \
+  projects/compliments_of_the_house_v4 \
+  --set-spec output/set_spec.json
+
+Director pipeline:
+With all 4 standing sets finalized and `ep01.nss.md`–`ep06.nss.md` synced, there is no Director run in `output/` yet for `compliments_of_the_house`. You start at **Stage 1 (`director shotlist`)** with Episode 1.
+
+Because `ep01.nss.md`–`ep06.nss.md` include `== SERIES ==` (`series_id: compliments_of_the_house`), Director will automatically use a shared series vault at `output/series/compliments_of_the_house/vault` so character DNA sheets, prop references, styled location plates, and voice cast lock in once on Episode 1 and are reused across Episodes 2–6.
+
+### Stage-Gate Sequence (starting with Episode 1)
+
+1. **Generate the shotlist** *(next step)*:
+   ```bash
+npx tsx src/cli.ts director shotlist \
+  -i projects/compliments_of_the_house_v4/exports/episodes/ep01.nss.md \
+  --movie-id compliments_v4_ep01 \
+  --provider gemini \
+  > log.txt 2>&1
+   ```
+   *(Add `--provider ollama` / `--provider ollama-cloud` or explicit `--model` / `--thinking-model` flags if you want to route away from default Gemini.)*
+
+2. **Stage 3D sets & render Blender ground-truth plates** *(zero AI image/video cost)*:
+   ```bash
+npx tsx src/cli.ts director setup --movie-id compliments_v4_ep01 > log.txt 2>&1
+
+npx tsx src/cli.ts director render --movie-id compliments_v4_ep01 --previz-video > log.txt 2>&1
+npx tsx src/cli.ts director render --movie-id compliments_v4_ep01 --render-engine CYCLES > log.txt 2>&1
+
+npx tsx src/cli.ts director status --movie-id compliments_v4_ep01 > log.txt 2>&1
+   ```
+   Check `status` for any `setup_qa_status == "fail"` or `sync_errors` (occlusions, eyelines, frustum misses) and fix camera/staging issues before paying for styling.
+
+3. **Optional zero-AI rough check & prune**:
+   ```bash
+npx tsx src/cli.ts director storyboard --movie-id compliments_v4_ep01
+   # Optional: keep only must-have shots before styling
+npx tsx src/cli.ts director prune --movie-id compliments_v4_ep01 --priority must
+   ```
+
+4. **Lock pre-production lookdev plates** *(saved to the shared series vault for Ep 2–6)*:
+   ```bash
+npx tsx src/cli.ts director assets --movie-id compliments_v4_ep01
+npx tsx src/cli.ts director location-ref --movie-id compliments_v4_ep01
+   ```
+   Inspect `dna_sheet.png`, prop `reference.png`, and `location_ref_realistic*.png` before styling shots.
+
+5. **Style shot keyframes** *(skipping already-locked pre-prod; add `--batch` for Nano Banana batch savings, or `--shot <id>` to test one shot first)*:
+   ```bash
+npx tsx src/cli.ts director style --movie-id compliments_v4_ep01 \
+  --skip-assets --skip-location-ref
+npx tsx src/cli.ts director status --movie-id compliments_v4_ep01
+   ```
+
+6. **Motion, audio & assembly**:
+   ```bash
+npx tsx src/cli.ts director motion --movie-id compliments_v4_ep01 \
+  --video-model gemini-omni-1.1-flash \
+  --silent-video-model ltx-2.5 \
+  --video-resolution 360p \
+  --video-upscale 2 \
+  --lens-pass anamorphic_warm \
+  --upscale-stage final 
+   ```
+   *(For local-only RTX 4090 runs, route video to local `ltx-2.5`.)*
+
+7. **Rough-cut edit / NLE export**:
+- 35mm_subtle — light halation + fine grain, neutral color  
+- 35mm_gritty — heavier grain, slight contrast lift, slightly desaturated
+- anamorphic_warm — wider warm halation + warm shadow/highlight tint (fits Compliments of the House's warm amber night palette well)
+
+   ```bash
+npx tsx src/cli.ts director edit --movie-id compliments_v4_ep01 --lens-pass anamorphic_warm
+   ```
+
+Full stage-gate reference: [director-producer/SKILL.md](file:///run/media/leon/oldlarge/Downloads/shots/.agents/skills/director-producer/SKILL.md).

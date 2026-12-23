@@ -1,0 +1,214 @@
+{
+  "title": "The Last Course of the Premier",
+  "genre_id": "dinner",
+  "logline": "In a crumbling exile villa, a deposed autocrat summons his retired royal food taster to clear a four-course feast, only for her to pass over the poisoned dessert and force him to confront the bitter betrayal of his last loyal servant.",
+  "setting": {
+    "set_id": "house_dining_room",
+    "exists_in_catalog": true,
+    "slug": "INT. EXILE VILLA DINING ROOM - NIGHT",
+    "desc": "A heavy, shadow-draped formal dining room in a crumbling Mediterranean exile villa. A polished dark mahogany dining table spans the room beneath a wrought-iron crystal chandelier. High arched north windows look out onto rain-swept cypress trees; an ornate sideboard rests against the west wall and an arched passageway leads toward the dark kitchen.",
+    "zones": [
+      "head_seat_zone",
+      "foot_seat_zone",
+      "table_seat_W_zone",
+      "table_seat_E_zone",
+      "sideboard_zone",
+      "archway_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@VARGA",
+      "sex": "male",
+      "age": "60s",
+      "role": "Deposed Autocrat / Host",
+      "dna": "Silver hair combed back with severe precision, sharp aristocratic jawline with deep marionette lines, cold predatory gray eyes behind rimless bifocals, upright rigid military posture masking physical frailty, tailored charcoal velvet smoking jacket over an unbuttoned silk shirt.",
+      "voice": "Low, gravelly baritone with clipped patrician consonants and an aristocratic rasp.",
+      "wardrobe_default": "Charcoal velvet smoking jacket with satin lapels, pearl-gray silk shirt, tailored black wool trousers, polished oxfords.",
+      "engine": "Desperation to reclaim absolute sovereign control through theatrical mastery and forced fealty.",
+      "tics": [
+        "adjusting cuff links with thumb and forefinger when thwarted",
+        "tapping index finger rhythmically against the rim of his crystal glass",
+        "shallow, controlled breathing through his nose"
+      ],
+      "mask_crack": "Tremor in his right hand when reaching for the untouched dessert plate, breaking his imperious posture.",
+      "gait": "Stiff, measured parade-ground pacing; steps with heel-first deliberate weight as if inspecting troops.",
+      "business_default": "Twirling a heavy gold signet ring on his pinky while inspecting silverware.",
+      "softening_target": "An old fear of suffocating in the dark, betrayed by an obsessive need for all candles lit.",
+      "voice_profile": "Low, gravelly baritone with clipped patrician consonants and an aristocratic rasp.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@ELENA",
+      "sex": "female",
+      "age": "50s",
+      "role": "Former Official Food Taster / Guest",
+      "dna": "Weathered olive skin with fine crow's feet around hyper-vigilant dark eyes, dark hair streaked with silver pinned in an austere bun, straight spine of a survivor accustomed to remaining motionless for hours, faded linen travel blazer over a high-collar navy blouse, callus on her right thumb from decades of handling silver cutlery.",
+      "voice": "Quiet, steady contralto; dry, neutral cadence stripped of emotional inflection.",
+      "wardrobe_default": "Charcoal-navy structured linen travel coat, muted ivory silk scarf tucked into collar, dark trousers, flat leather boots.",
+      "engine": "Preserving her hard-won autonomy and surviving the shadow of a fallen regime without becoming its casualty.",
+      "tics": [
+        "subconsciously sniffing the air before any plate is placed",
+        "swallowing twice before speaking after inspecting food",
+        "keeping palms flat against the tablecloth"
+      ],
+      "mask_crack": "A momentary micro-pause and slight dilation of her pupils as she looks at the untouched pear glaze.",
+      "gait": "Silent, gliding economy of motion; light on her soles, minimizing all bodily footprint.",
+      "business_default": "Polishing her designated silver tasting spoon with a linen napkin edge.",
+      "softening_target": "A lingering grief for her younger brother who died during Varga's early political purges.",
+      "voice_profile": "Quiet, steady contralto; dry, neutral cadence stripped of emotional inflection.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$SILVER_TASTING_SPOON",
+      "prompt": "An ornate antique 925 sterling silver tasting spoon with an elongated thin handle and polished mirror bowl, engraved with the imperial eagle.",
+      "narrative_role": "solving_clue",
+      "initial_placement": "surface({foot_seat_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CRYSTAL_WINE_DECANTER",
+      "prompt": "Heavy lead-crystal decanter filled with deep burgundy vintage wine, faceted stopper.",
+      "narrative_role": "Aperitif vessel establishing the power dynamic and ritual pouring.",
+      "initial_placement": "surface({head_seat_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$WINE_GLASS_VARGA",
+      "prompt": "Faceted crystal goblet filled with red wine, smudged with oily fingerprints.",
+      "narrative_role": "Varga's drinking vessel, used to emphasize his declining physical steadiness.",
+      "initial_placement": "surface({head_seat_zone}, left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$WINE_GLASS_ELENA",
+      "prompt": "Faceted crystal goblet filled with red wine, pristine and untouched.",
+      "narrative_role": "Elena's glass, remaining full to demonstrate her unyielding discipline.",
+      "initial_placement": "surface({foot_seat_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$FIRST_COURSE_BROTH",
+      "prompt": "Shallow porcelain bowl of clear golden consommé with floating herb pearls.",
+      "narrative_role": "First course establishing the old taster protocol without incident.",
+      "initial_placement": "surface({foot_seat_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$MAIN_COURSE_PHEASANT",
+      "prompt": "Silver serving platter bearing carved roast pheasant breast in rich brown juniper reduction.",
+      "narrative_role": "Second/main course where power negotiation peaks and pheasant is tasted and passed.",
+      "initial_placement": "surface({head_seat_zone}, center_right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$POACHED_PEAR_PLATE",
+      "prompt": "Porcelain dessert plate featuring a spiced poached pear glazed in glossy lavender honey, surrounded by dried lavender sprigs.",
+      "narrative_role": "The poisoned fourth course containing volatile cyanogen, skipped by Elena.",
+      "initial_placement": "surface({sideboard_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$VILLA_DEED_ENVELOPE",
+      "prompt": "Thick parchment envelope bearing a wax seal of the exiled estate deed offered as her retainer bribe.",
+      "narrative_role": "The hollow bribe Varga uses to tempt Elena into exile servitude.",
+      "initial_placement": "surface({head_seat_zone}, front_left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "Deposed autocrat Lucian Varga invites his retired royal food taster Elena Ramos to clear a four-course meal and rejoin his household, unaware that his trusted villa steward has laced the final dish with cyanide.",
+  "status_quo_baseline": "Exiled Premier Varga attempts to recreate the aristocratic illusion of his imperial court, believing he can purchase absolute safety and loyalty from his former taster.",
+  "anomaly_or_flaw": "Instantaneous dark silver-cyanide tarnish on the rim of the 925 sterling spoon upon touching the glaze, paired with the volatile aromatic tell of bruised peach pits (hydrogen cyanide) masked by mountain lavender.",
+  "dramatic_reversal": "Elena refuses the fourth dish not to save Varga out of loyalty, but to deny him martyrdom and sentence him to a lingering life of complete, paranoid isolation.",
+  "crime": "Attempted poisoning via cyanogen-laced lavender honey dessert.",
+  "alibi": "Villa steward Marcus claims the banquet was prepared entirely from sealed imperial stores with zero outsider access.",
+  "flaw": "The dessert's lavender honey was pulled from Varga's locked private pantry reserve, which only steward Marcus had the physical key to access.",
+  "columbo_turn": "Elena reveals that the lavender garnish was Marcus's signature culinary tell to mask the bitter almond aftertaste of cyanide, proving Varga's assassin was standing outside the dining room door the entire night.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "7:45 PM",
+    "discovery_time": "8:35 PM",
+    "claimed_timeline": "8:00 PM: Elena arrives for dinner under the pretense of negotiating her return to Varga's exile household. 8:10 PM: Aperitif and first course served; Varga boasts of his impenetrable exile security. 8:25 PM: Main course served; Varga expects seamless clearance. 8:35 PM: Fourth course served; Varga expects Elena to taste and validate the dish as a matter of routine fealty.",
+    "actual_timeline": "7:45 PM: Villa steward Marcus laces the poached pear's lavender honey glaze with volatile cyanogen extract from Varga's locked private orchard reserve. 8:00 PM: Elena arrives and is seated at the dining table. 8:12 PM: Elena tests the consommé with her silver spoon and clears it. 8:26 PM: Elena tests the pheasant and clears it. 8:35 PM: The cloche is lifted on the dessert; Elena detects cyanogen volatility and observes silver tarnishing, recognizing Marcus's lavender masking technique. 8:40 PM: Elena passes over the plate, revealing Marcus's betrayal and condemning Varga to total isolation.",
+    "physical_rate_or_duration": "Volatile cyanogen gas vaporizes immediately upon cloche removal at 22°C ambient room temperature; silver-cyanide micro-film surface oxidation darkens polished 925 sterling silver in under 2.5 seconds upon liquid contact.",
+    "causal_exclusivity": "The lavender honey glaze was drawn exclusively from Varga's locked private pantry key, held solely by his personal steward Marcus. External assassins had zero access to the villa's perimeter, and Elena was thoroughly searched upon entry with no personal cutlery or vials."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Aperitif",
+      "dramatic_goal": "Seat both characters at opposite ends of the dining table; establish Varga's summons under the guise of an exile reunion and retainer offer. The full banquet tableware and $SILVER_TASTING_SPOON are laid out. Varga pours the wine and Elena tastes the first broth, but the toast lands on Varga's chilling admission that he suspects his own retinue.",
+      "key_props_used": [
+        "$CRYSTAL_WINE_DECANTER",
+        "$WINE_GLASS_VARGA",
+        "$WINE_GLASS_ELENA",
+        "$SILVER_TASTING_SPOON",
+        "$FIRST_COURSE_BROTH"
+      ],
+      "part_cliffhanger": "Varga pushes the deed envelope across the linen, declaring he trusts only her — while Elena's eyes fix on the locked kitchen door where his steward lingers."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Main",
+      "dramatic_goal": "The main course of roast pheasant is served. The negotiation intensifies through table business: Varga demands Elena's permanent oath of service, slicing meat aggressively while Elena methodically tastes the pheasant with the silver spoon and clears it. Elena exposes Varga's physical decay and delusion of returning to power.",
+      "key_props_used": [
+        "$MAIN_COURSE_PHEASANT",
+        "$SILVER_TASTING_SPOON",
+        "$VILLA_DEED_ENVELOPE",
+        "$WINE_GLASS_VARGA"
+      ],
+      "part_cliffhanger": "Elena slides the deed back across the table untouched, warning Varga that loyalty bought with stolen gold rots from the inside out."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Dessert",
+      "dramatic_goal": "False sweetness arrives with the fourth course: the lavender-honey poached pear. Varga smiles, assuming the ritual is complete, and gestures for her to clear it. Elena lifts the $SILVER_TASTING_SPOON, pauses inches from the glaze as the silver instantly darkens and the faint bitter almond odor rises, and deliberately places the spoon face-down on the linen without tasting.",
+      "key_props_used": [
+        "$POACHED_PEAR_PLATE",
+        "$SILVER_TASTING_SPOON",
+        "$WINE_GLASS_VARGA"
+      ],
+      "part_cliffhanger": "Elena pushes the plate squarely into the center of the table untouched, whispering that the dish was seasoned by someone who knows his private honey reserve."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Check",
+      "dramatic_goal": "The final settlement and revelation. Varga demands to know why she warned him if she owes him nothing. Elena reveals the cruel truth: dying of poison tonight would turn him into a political martyr, but living means surviving as a pathetic, paranoid prisoner betrayed by his last loyal steward. Elena stands and leaves the table, abandoning Varga alone with the poisoned pear and the tarnished spoon.",
+      "key_props_used": [
+        "$POACHED_PEAR_PLATE",
+        "$SILVER_TASTING_SPOON",
+        "$WINE_GLASS_ELENA",
+        "$VILLA_DEED_ENVELOPE"
+      ],
+      "part_cliffhanger": "Varga stares at the blackened silver spoon and the closed archway in deafening silence as the candles flicker out."
+    }
+  ]
+}

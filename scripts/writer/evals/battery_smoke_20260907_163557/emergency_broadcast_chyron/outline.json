@@ -1,0 +1,338 @@
+{
+  "title": "THE ROGUE LOWER THIRD",
+  "genre_id": "emergency_broadcast",
+  "logline": "When a live news station's graphics engine begins displaying verified municipal corruption evidence that contradicts her sanitized prompter, an anchor must choose whether to protect the network's legal cover or read the truth crawling beneath her own chin.",
+  "setting": {
+    "set_id": "broadcast_news_studio",
+    "exists_in_catalog": false,
+    "slug": "INT. NEWS BROADCAST STUDIO - NIGHT",
+    "desc": "A sleek, soundproofed metropolitan broadcast news studio centered on a curved brushed-aluminum anchor desk. In the background, dark acoustic baffling panels are framed by vertical blue LED edge-lit glass louvers and four wall-mounted 55-inch broadcast monitors showing muted multi-feed mosaics. Suspended grid lighting provides crisp 5600K key and rim lights, casting a clinical, sterile glow over the desk surface.",
+    "zones": [
+      "desk_zone",
+      "monitors_wall_zone",
+      "standing_wing_zone",
+      "studio_entrance_zone"
+    ],
+    "missing_set_description": "A 7.5m x 6.5m x 3.2m broadcast television news studio. North wall features a floor-to-ceiling dark acoustic panel backdrop intersected by vertical brushed-steel pylons with embedded RGB LED light tubes set to cool news-blue (460nm) and a 4-panel video wall. Center floor hosts a curved semi-circular anchor desk constructed of smoked glass and brushed aluminum with integrated flush-mounted confidence monitors and hidden cable chases. South area provides open space for pedestal camera dollies and teleprompter rigs. East wall holds soundproofed studio access door and tally light box. West wall contains an auxiliary standing touch-screen presentation wing.",
+    "missing_set_spec": {
+      "set_id": "broadcast_news_studio",
+      "slug": null,
+      "description": "High-tech metropolitan broadcast news studio optimized for 9:16 vertical single-anchor coverage with depth-staged background video walls and suspended broadcast lighting grid.",
+      "dimensions_m": [
+        7.5,
+        6.5,
+        3.2
+      ],
+      "walls": {
+        "east": "Heavy soundproof studio entrance door with red backlit 'ON AIR' tally box mounted at 2.2m height.",
+        "north": "Dark grey micro-perforated acoustic panels framed by two vertical brushed-steel pillars with blue LED light ribbons, mounting a 2x2 matrix of 55-inch ultra-thin bezel studio monitors.",
+        "south": "Black soundproof acoustic curtains with floor cable conduits, housing the pedestal camera tracks and studio teleprompter positions.",
+        "west": "Frosted architectural glass wall with backlight gradient and standing graphics wing."
+      },
+      "zones": [
+        {
+          "id": "desk_zone",
+          "posture": "seated",
+          "furniture": "Curved brushed-aluminum anchor desk with smoked-glass inlay and recessed confidence monitor",
+          "facing": "south",
+          "wall": "north",
+          "role": "primary_anchor"
+        },
+        {
+          "id": "monitors_wall_zone",
+          "posture": "standing",
+          "furniture": "4-panel video wall display array",
+          "facing": "south",
+          "wall": "north",
+          "role": "background_visual"
+        },
+        {
+          "id": "standing_wing_zone",
+          "posture": "standing",
+          "furniture": "Standing presentation podium with 65-inch vertical touchscreen",
+          "facing": "east",
+          "wall": "west",
+          "role": "secondary_presentation"
+        },
+        {
+          "id": "studio_entrance_zone",
+          "posture": "standing",
+          "furniture": "Heavy studio door with sound lock threshold",
+          "facing": "west",
+          "wall": "east",
+          "role": "entrance"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$SCRIPT_PAGES",
+          "placement_type": "surface",
+          "zone": "desk_zone",
+          "surface": "anchor desk",
+          "character": null,
+          "prompt": "Collated white broadcast script pages with black legal clearance stamps",
+          "role": "official copy"
+        },
+        {
+          "id": "$STUDIO_PEN",
+          "placement_type": "held",
+          "zone": "desk_zone",
+          "surface": "anchor desk",
+          "character": "@KATHERINE_VALE",
+          "prompt": "Matte black stainless steel broadcast pen",
+          "role": "anchor annotation pen"
+        },
+        {
+          "id": "$CONFIDENCE_MONITOR",
+          "placement_type": "surface",
+          "zone": "desk_zone",
+          "surface": "desk inset",
+          "character": null,
+          "prompt": "14-inch high-brightness SDI video monitor showing live broadcast with lower thirds",
+          "role": "program monitor"
+        }
+      ],
+      "lighting": {
+        "contrast": "High-definition broadcast standard 3:1 ratio with cool 460nm cyan rim/hair backlight",
+        "fill": "3200K diffused fill panel from camera-left reducing harsh shadows",
+        "key": "5600K daylight LED softbox at 45-degree frontal angle, providing clean wrap around anchor face",
+        "palette": "Studio navy blue, frosted glass cyan, clinical white key light, emergency amber accents"
+      },
+      "compatible_archetypes": [
+        "interior_standing_1p",
+        "interior_broadcast_studio",
+        "interior_desk_anchor"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@KATHERINE_VALE",
+      "sex": "female",
+      "age": "40s",
+      "role": "Lead Broadcast Anchor",
+      "dna": "Sharp sculpted features, intense focused hazel eyes, perfectly set dark hair styled in a severe broadcast bob, upright posture with rigid spine; wearing a midnight-blue studio blazer with crisp white silk blouse, subtle studio makeup with slight perspiration under 5600K key lights.",
+      "voice": "Katherine_Vale_MidAtlantic_Anchor.wav",
+      "wardrobe_default": "Tailored midnight-blue single-breasted studio blazer over a high-collar ivory silk blouse, magnetic lapel microphone clipped to left collar.",
+      "engine": "Relentless commitment to journalistic integrity battling institutional cowardice under live network pressure.",
+      "tics": [
+        "Subtle tightening of jaw muscle when prompter copy deviates",
+        "Index finger tapping against teleprompter foot pedal / desk surface",
+        "Brief swallow before delivering sanitized lines"
+      ],
+      "mask_crack": "A visible pause in vocal cadence followed by lowering her gaze from the teleprompter down to her desktop confidence monitor.",
+      "gait": "Precision anchor posture: seated square to camera, minimal torso sway, controlled upper-body stillness calibrated for 9:16 vertical broadcast framing.",
+      "business_default": "Holding $STUDIO_PEN over $SCRIPT_PAGES while glancing between teleprompter glass and confidence monitor",
+      "softening_target": "A quiet catch in her throat when realizing the whistleblower is risking imprisonment to broadcast the truth.",
+      "voice_profile": "Crisp, authoritative mid-Atlantic broadcast baritone with immaculate diction, shifting into taut, hushed urgency during off-air beats.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": "high_definition"
+    },
+    {
+      "name": "@MARCUS_CRANE",
+      "sex": "male",
+      "age": "50s",
+      "role": "Executive Broadcast Producer",
+      "dna": "Off-camera veteran news director with decades of network crisis management experience, voice strained by corporate liability paranoia.",
+      "voice": "Marcus_Crane_Intercom_Squawk.wav",
+      "wardrobe_default": "Wrinkled charcoal Oxford shirt with sleeves rolled up, headset resting around neck.",
+      "engine": "Frantic imperative to protect network licensing and avoid multimillion-dollar corporate defamation lawsuits at all costs.",
+      "tics": [
+        "Rapid exhales into the intercom mic",
+        "Interrupting anchor mid-sentence with count-ins"
+      ],
+      "mask_crack": "Dropping professional control-room cadence into panicked profanity and raw pleading.",
+      "gait": "Pacing behind the switcher console in master control.",
+      "business_default": "Mashing override buttons and shouting into comms console",
+      "softening_target": "Secretly knows Katherine is right, but paralyzed by executive directives.",
+      "voice_profile": "Compressed intercom squawk, breathless, rapid-fire staccato with harsh low-pass filter.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Clattering mechanical keyboard strikes, frantic overlapping voices shouting about graphics server overrides, intermittent comms feedback buzz",
+        "claimed": "Quiet sterile master control console tone"
+      },
+      "render_fidelity": "below_noise_floor"
+    }
+  ],
+  "props": [
+    {
+      "name": "$SCRIPT_PAGES",
+      "prompt": "Collated white broadcast script pages with black legal clearance stamps",
+      "narrative_role": "The pre-cleared corporate script shielding the mayor; later abandoned.",
+      "initial_placement": "surface({desk_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$STUDIO_PEN",
+      "prompt": "Matte black stainless steel broadcast ballpoint pen",
+      "narrative_role": "Paired writing utensil for annotating script; used for anchor tactile grounding.",
+      "initial_placement": "held(@KATHERINE_VALE)",
+      "held_by": "@KATHERINE_VALE",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CONFIDENCE_MONITOR",
+      "prompt": "14-inch high-brightness SDI video monitor showing live broadcast with lower thirds",
+      "narrative_role": "Displays the live program output with overlaid lower thirds; anchor's mirror into the rogue chyrons.",
+      "initial_placement": "surface({desk_zone}, recessed_center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$EARPIECE_RECEIVER",
+      "prompt": "Coiled clear acoustic IFB tube and collar clip",
+      "narrative_role": "Direct audio conduit to Marcus in control room.",
+      "initial_placement": "held(@KATHERINE_VALE)",
+      "held_by": "@KATHERINE_VALE",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$WATER_TUMBLER",
+      "prompt": "Heavy lowball studio water tumbler with mineral water",
+      "narrative_role": "Anchor reaches for it during off-air beat to mask vocal tremor.",
+      "initial_placement": "surface({desk_zone}, left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "During an 11:00 PM live breaking news bulletin on Mayor Arthur Vance's alleged water infrastructure slush fund, the automated lower-third graphics generator is hijacked by an upstream cryptographic leak that posts verified bank accounts and wire logs directly over the live broadcast.",
+  "status_quo_baseline": "Station anchor Katherine Vale reads pre-cleared corporate legal copy absolving the Mayor, while control room maintains standard broadcast decorum.",
+  "anomaly_or_flaw": "The lower-third graphic text and bottom ticker display exact cryptographic transaction hashes and offshore account numbers in real time, persisting and mutating even after the control room CG operator physically unplugs the character generator keyboard from the local network.",
+  "dramatic_reversal": "Rather than reciting the station's pre-cleared legal disclaimer, Katherine abandons the teleprompter entirely and reads the whistleblower's offshore bank receipts directly off her confidence monitor into the live camera lens.",
+  "crime": "During an 11:00 PM live breaking news bulletin on Mayor Arthur Vance's alleged water infrastructure slush fund, the automated lower-third graphics generator is hijacked by an upstream cryptographic leak that posts verified bank accounts and wire logs directly over the live broadcast.",
+  "alibi": "Station anchor Katherine Vale reads pre-cleared corporate legal copy absolving the Mayor, while control room maintains standard broadcast decorum.",
+  "flaw": "The lower-third graphic text and bottom ticker display exact cryptographic transaction hashes and offshore account numbers in real time, persisting and mutating even after the control room CG operator physically unplugs the character generator keyboard from the local network.",
+  "columbo_turn": "Rather than reciting the station's pre-cleared legal disclaimer, Katherine abandons the teleprompter entirely and reads the whistleblower's offshore bank receipts directly off her confidence monitor into the live camera lens.",
+  "loop_spec": null,
+  "cameras": [
+    {
+      "id": "%CAM_STUDIO_CLEAN",
+      "mount": "pedestal(south, {desk_zone}), height_m: 1.35",
+      "lens": "50mm prime, portrait 9:16 vertical crop, eye-level tilt: 0",
+      "mode": "broadcast_clean_1080p60",
+      "degradation": null,
+      "osd": null
+    },
+    {
+      "id": "%CAM_STUDIO_TIGHT",
+      "mount": "pedestal(south, {desk_zone}), height_m: 1.35",
+      "lens": "85mm prime, tight portrait framing on anchor chest and face",
+      "mode": "broadcast_clean_1080p60",
+      "degradation": null,
+      "osd": null
+    },
+    {
+      "id": "%FEED_CITY_HALL",
+      "mount": "tripod(exterior_city_hall), height_m: 1.8",
+      "lens": "24-70mm zoom at 70mm, harsh press-corps lighting",
+      "mode": "remote_sng_satellite_feed",
+      "degradation": "1080i, interlace comb artifacts, 150ms satellite latency, audio phase jitter",
+      "osd": "LIVE | CITY HALL ROTUNDA | FEED 04"
+    },
+    {
+      "id": "%FEED_REVENUE_OFFICE",
+      "mount": "fixed_wall(city_treasury_lobby), height_m: 2.8",
+      "lens": "3.6mm wide security",
+      "mode": "ir_nightvision_surveillance",
+      "degradation": "720p, 10fps, h264 macroblocking, high compression artifacts",
+      "osd": "MUNICIPAL ARCHIVE 02 - REC [08-14 22:58:12]"
+    }
+  ],
+  "graphics": [
+    {
+      "id": "^BUG",
+      "kind": "bug",
+      "position": "top_left",
+      "style": "Translucent white 'WNLS NEWS 24' logo with pulsing red 'LIVE' pip"
+    },
+    {
+      "id": "^ALERT_BANNER",
+      "kind": "alert_banner",
+      "position": "top_center",
+      "style": "Amber caution banner with bold black DIN 1451 font: 'DEVELOPING BREAKING SPECIAL REPORT'"
+    },
+    {
+      "id": "^LOWER_THIRD",
+      "kind": "lower_third",
+      "position": "lower_third",
+      "style": "Dual-tier broadcast slab (dark navy header / bright gold body text, stark Helvetica Bold)"
+    },
+    {
+      "id": "^TICKER",
+      "kind": "ticker",
+      "position": "bottom",
+      "style": "Continuous crawl ribbon with white uppercase text on solid black bar, red delimiter diamonds"
+    },
+    {
+      "id": "^PIP",
+      "kind": "pip",
+      "position": "top_right",
+      "style": "Picture-in-picture box framed in 2px white border displaying %FEED_CITY_HALL"
+    }
+  ],
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "11:00:00 PM EST",
+    "discovery_time": "11:02:15 PM EST",
+    "claimed_timeline": "11:00:00 PM - Standard bulletin intro; 11:02:00 PM - Mayor Vance statement denying all slush fund connections; 11:05:00 PM - Handover to weather/sports; station management claims chyron server had a temporary character-encoding glitch.",
+    "actual_timeline": "11:00:00 PM - Live bulletin commences; 11:02:15 PM - Upstream automated API ingest hijacked via hardcoded root key by municipal whistleblower; 11:03:00 PM - Downstream DVE layer receives verified banking transaction hash strings directly into lower third; 11:05:20 PM - Control room fails to override locked GPU rendering pipeline; 11:06:10 PM - Anchor Katherine Vale reads financial transaction hashes from her own on-screen chyron; 11:06:45 PM - Master control pulls transmission breaker.",
+    "physical_rate_or_duration": "Downstream SDI broadcast loop latency is exactly 33.3ms (1 frame at 30fps). Studio confidence monitor renders SDI-return at 66ms. Character generator hardware engine executes automated XML payload injections in 12ms per frame, bypassing the manual CG operator keyboard queue via direct PCIe framebuffer DMA injection.",
+    "causal_exclusivity": "The rogue graphics appear strictly inside the pre-rendered DVE compositor layer downstream of master control switching. The control room CG operator's physical keyboard was unplugged at 11:03:10 PM with zero effect on the chyron updates, proving the text is generated via upstream automated cryptographic API feed directly parsing the Municipal Treasury's real-time audit ledger, ruling out local pranksters, keyboard malfunction, or operator error."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Bulletin",
+      "dramatic_goal": "Katherine opens the 11:00 PM bulletin in strict composure, delivering Mayor Vance's pre-cleared denial. The lower-third graphic suddenly mutates live on air from 'MAYOR DENIES ACCUSATIONS' to 'MAYOR LIES'. Off-air beat: Marcus in earpiece screams it's a character generator typo. Katherine resumes on-air composure, only for the ticker to crawl an unverified municipal wire transfer receipt.",
+      "key_props_used": [
+        "$SCRIPT_PAGES",
+        "$STUDIO_PEN",
+        "$CONFIDENCE_MONITOR",
+        "$EARPIECE_RECEIVER"
+      ],
+      "part_cliffhanger": "The bottom ticker updates with a specific offshore bank routing number before Marcus or the control room has even received the wire copy."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Divergence",
+      "dramatic_goal": "The on-air split widens: Katherine reads sanitized talking points about municipal infrastructure bonds while %FEED_CITY_HALL and the lower third explicitly list $4.2M bribes deposited into Vance's shell company. Off-air beat: Katherine demands to know who has the root keys; Marcus admits the CG keyboard is physically unplugged and the injection is upstream. Katherine's on-air composure frays as she struggles to look into the lens.",
+      "key_props_used": [
+        "$CONFIDENCE_MONITOR",
+        "$EARPIECE_RECEIVER",
+        "$WATER_TUMBLER"
+      ],
+      "part_cliffhanger": "City Hall's remote feed abruptly crashes to static (>SIGNAL LOST.) just as the lower third displays the timestamped PDF hash of the mayor's signed confession."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Script",
+      "dramatic_goal": "Marcus forcefully pushes a new legal ultimatum into Katherine's ear: read the station liability disclaimer or be taken off air and sued for breach. Katherine starts reading the corporate script on-air, but her gaze is pulled down to her confidence monitor where the chyron beneath her own chin reads: 'READ LINE 4: THE AUDIT WAS SIGNED BY YOUR PRODUCER'. She halts mid-sentence.",
+      "key_props_used": [
+        "$SCRIPT_PAGES",
+        "$CONFIDENCE_MONITOR",
+        "$STUDIO_PEN",
+        "$EARPIECE_RECEIVER"
+      ],
+      "part_cliffhanger": "Katherine stops dead in the middle of reading the word 'unsubstantiated', the silence stretching over live network air as Marcus screams in her ear."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: Off Script",
+      "dramatic_goal": "Katherine makes her choice live on air: she pushes her script aside, looks straight into the camera lens, and reads verbatim the offshore account numbers and embezzlement totals displayed across her own lower third. Marcus threatens her, then orders the master breaker cut. The transmission crashes into a test card, with one final ticker line landing the ultimate journalistic blow.",
+      "key_props_used": [
+        "$SCRIPT_PAGES",
+        "$CONFIDENCE_MONITOR",
+        "$EARPIECE_RECEIVER"
+      ],
+      "part_cliffhanger": "Master control cuts the feed to a static 'TRANSMISSION SUSPENDED' card as the ticker crawls its final un-killable line: 'FULL LEDGER DUMP ARCHIVED TO PUBLIC DOMAIN.'"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "1": {
+    "inputs": {
+      "speaker_name": "am_puck"
+    },
+    "class_type": "KokoroSpeaker",
+    "_meta": {
+      "title": "Kokoro Speaker"
+    }
+  },
+  "2": {
+    "inputs": {
+      "speaker_name": "af_sky"
+    },
+    "class_type": "KokoroSpeaker",
+    "_meta": {
+      "title": "Kokoro Speaker"
+    }
+  },
+  "3": {
+    "inputs": {
+      "weight": 0.5,
+      "speaker_a": [
+        "1",
+        0
+      ],
+      "speaker_b": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "KokoroSpeakerCombiner",
+    "_meta": {
+      "title": "Kokoro Speaker Combiner"
+    }
+  },
+  "4": {
+    "inputs": {
+      "text": "i am now going to show you how to install comfy UI, its very simple and fast.",
+      "speed": 0.88,
+      "lang": "English",
+      "speaker": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "KokoroGenerator",
+    "_meta": {
+      "title": "Kokoro Generator"
+    }
+  },
+  "6": {
+    "inputs": {
+      "filename_prefix": "speech",
+      "quality": "128k",
+      "audioUI": "/api/view?filename=ComfyUI_00003_.mp3&type=output&subfolder=audio&rand=0.4705478318143558",
+      "audio": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "SaveAudioMP3",
+    "_meta": {
+      "title": "Save Audio (MP3)"
+    }
+  }
+}

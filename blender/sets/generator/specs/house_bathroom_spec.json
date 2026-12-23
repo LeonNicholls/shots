@@ -1,0 +1,105 @@
+{
+  "set_id": "house_bathroom",
+  "slug": "INT. RESIDENCE BATHROOM - DAY",
+  "description": "Residential bathroom \u2014 2.5m \u00d7 3.0m \u00d7 2.7m, long axis north-south.\n\nThree-fixture layout: alcove bathtub on west wall, vanity with\nmirror on north wall (the cinematic anchor), floor-mount toilet\non east wall (south end). Door on south wall, offset to the west\nside. Small high window on east wall above toilet for ventilation\ncue and a daylight shaft.\n\nThe mirror over the vanity is the signature element. The \"mirror\ntwo-shot\" \u2014 character on one side of the room, reflection on the\nother \u2014 is the iconic bathroom beat (post-confrontation\nself-examination, makeup application before a difficult dinner,\nsplashing water on the face after crying). NB2 reads the\nMETAL_BRUSHED_STEEL panel above the vanity in bathroom-prompt\ncontext as a mirror and paints reflections accordingly.\n\nLayout (origin at floor center):\n  - Door:    south wall, x=-0.50 (west side)\n  - Bathtub: west wall, centered y=0 (extends y=-0.75 to +0.75)\n  - Vanity:  north wall, centered x=0\n  - Mirror:  north wall above vanity, centered x=0\n  - Toilet:  east wall, y=-0.40 (south end)\n  - Window:  east wall above toilet, small frosted-style\n\nAction zones:\n  mirror_zone        \u2014 at vanity, facing the mirror (north)\n  toilet_seated_zone \u2014 sitting on toilet seat\n  bathtub_zone       \u2014 kneeling beside the bathtub\n  door_zone          \u2014 at the entry door",
+  "dimensions_m": [
+    2.5,
+    3.0,
+    2.7
+  ],
+  "walls": {
+    "north": "Full, no openings \u2014 vanity wall with vanity mirror and sink",
+    "south": "White ceramic tile wall with entrance door",
+    "east": "Small window opening above toilet with shower or tub",
+    "west": "Full, no openings \u2014 bathtub wall with towel rails and toilet"
+  },
+  "zones": [
+    {
+      "id": "at_mirror_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "protagonist",
+      "description": "Standing at sink looking into the North vanity mirror."
+    },
+    {
+      "id": "door_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the entrance door."
+    },
+    {
+      "id": "at_tub_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "occupant",
+      "description": "Seated on the tub rim."
+    },
+    {
+      "id": "mirror_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "toilet_seated_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "bathtub_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm practical"
+  },
+  "compatible_archetypes": [
+    "bathroom_mirror_psychological",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "residential_bathroom",
+  "lighting_preset": "house_bathroom",
+  "dressing_kits": [
+    "house_bathroom_kit",
+    "architectural_trim"
+  ]
+}

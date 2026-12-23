@@ -1,0 +1,892 @@
+{
+  "set_id": "radio_broadcast_booth",
+  "blend_path": "blender/sets/radio_broadcast_booth.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    6.4,
+    7.43,
+    3.18
+  ],
+  "lighting_style": "moody late-night broadcast with crimson accents",
+  "lighting_preset": "nocturnal_studio",
+  "summary": "A soundproof commercial FM radio broadcast booth featuring professional audio gear and a rainy nighttime skyline view.",
+  "description": "This intimate 6m x 7m radio booth combines charcoal acoustic foam, rich walnut wainscoting, and high-end broadcast equipment arranged around a curved console. Glowing crimson 'ON AIR' lights, monitor screens, and mixer LEDs provide atmospheric contrast against the dark interior. A large observation window showcases a rainy nocturnal city view, reinforcing a cozy, late-night broadcast mood.",
+  "keywords": [
+    "radio booth",
+    "broadcast studio",
+    "audio console",
+    "soundproof",
+    "acoustic foam",
+    "on air",
+    "vinyl archive",
+    "turntable",
+    "late night",
+    "rainy skyline"
+  ],
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "monologue_solo",
+    "threshold_2p",
+    "interview_table_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "anchor_cam_CAM_master_diagonal_zone",
+      "blender_name": "anchor_cam_CAM_master_diagonal",
+      "aliases": [
+        "anchor_cam_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_reverse_zone",
+      "blender_name": "anchor_cam_CAM_master_reverse",
+      "aliases": [
+        "anchor_cam_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_wide_zone",
+      "blender_name": "anchor_cam_CAM_master_wide",
+      "aliases": [
+        "anchor_cam_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_diagonal_zone",
+      "blender_name": "anchor_target_CAM_master_diagonal",
+      "aliases": [
+        "anchor_target_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_reverse_zone",
+      "blender_name": "anchor_target_CAM_master_reverse",
+      "aliases": [
+        "anchor_target_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_wide_zone",
+      "blender_name": "anchor_target_CAM_master_wide",
+      "aliases": [
+        "anchor_target_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "dj_console_zone",
+      "blender_name": "dj_console_zone",
+      "aliases": [
+        "dj_console_zone",
+        "host_zone",
+        "dj_chair",
+        "console_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "doorway_guest_zone",
+      "blender_name": "doorway_guest_zone",
+      "aliases": [
+        "doorway_guest_zone",
+        "doorway_visitor",
+        "door_partner"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "guest_mic_zone",
+      "blender_name": "guest_mic_zone",
+      "aliases": [
+        "guest_mic_zone",
+        "guest_chair",
+        "guest_stool",
+        "interview_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "Riser_Umbilical_Bundle_Anchor_zone",
+      "blender_name": "Riser_Umbilical_Bundle_Anchor",
+      "aliases": [
+        "Riser_Umbilical_Bundle_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "studio_door_zone",
+      "blender_name": "studio_door_zone",
+      "aliases": [
+        "studio_door_zone",
+        "door_zone",
+        "entrance",
+        "soundproof_threshold"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "tape_archive_zone",
+      "blender_name": "tape_archive_zone",
+      "aliases": [
+        "tape_archive_zone",
+        "record_library",
+        "vinyl_stacks",
+        "archive_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "Transmitter_Tower_Backdrop_Anchor_zone",
+      "blender_name": "Transmitter_Tower_Backdrop_Anchor",
+      "aliases": [
+        "Transmitter_Tower_Backdrop_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Troffer_Turntable_Station_Anchor_zone",
+      "blender_name": "Troffer_Turntable_Station_Anchor",
+      "aliases": [
+        "Troffer_Turntable_Station_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Troffer_Vinyl_Archive_Anchor_zone",
+      "blender_name": "Troffer_Vinyl_Archive_Anchor",
+      "aliases": [
+        "Troffer_Vinyl_Archive_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "turntable_station_zone",
+      "blender_name": "turntable_station_zone",
+      "aliases": [
+        "turntable_station_zone",
+        "turntable_zone",
+        "vinyl_cue_station"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "single_dramatic",
+        "interior_standing"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$broadcast_mic",
+      "blender_name": "$BROADCAST_MIC",
+      "aliases": [
+        "$broadcast_mic"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$call_sheet",
+      "blender_name": "$CALL_SHEET",
+      "aliases": [
+        "$call_sheet"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$headphones",
+      "blender_name": "$HEADPHONES",
+      "aliases": [
+        "$headphones"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "broadcast_mic",
+      "blender_name": "BROADCAST_MIC",
+      "aliases": [
+        "broadcast_mic",
+        "vocal_mic",
+        "shure_sm7b",
+        "boom_mic"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.18,
+        0.12,
+        1.1
+      ]
+    },
+    {
+      "name": "call_sheet",
+      "blender_name": "CALL_SHEET",
+      "aliases": [
+        "call_sheet",
+        "legal_pad",
+        "yellow_pad",
+        "caller_log"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.12,
+        0.22,
+        0.745
+      ]
+    },
+    {
+      "name": "headphones",
+      "blender_name": "HEADPHONES",
+      "aliases": [
+        "headphones",
+        "studio_headphones",
+        "monitor_headphones"
+      ],
+      "facing_deg": 25.0,
+      "location": [
+        0.02,
+        0.28,
+        0.745
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "Large double-pane soundproof observation window overlooking a rainy nighttime skyline",
+    "south": "Heavy acoustic entryway doors with an illuminated crimson 'ON AIR' lightbox mounted above",
+    "east": "Massive 6-bay vinyl record archive shelving against dark walnut wainscoting and acoustic tiles",
+    "west": "Dedicated turntable cueing station set against charcoal acoustic pyramid foam wall tiles"
+  },
+  "cameras": [
+    {
+      "name": "CAM_dj_console_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "dj_console",
+      "location": [
+        -0.692,
+        -0.13,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.831
+      ]
+    },
+    {
+      "name": "CAM_dj_console_guest_mic_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "dj_console+guest_mic",
+      "location": [
+        -1.093,
+        -1.705,
+        0.9
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        -0.0,
+        -0.487
+      ]
+    },
+    {
+      "name": "CAM_dj_console_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "dj_console",
+      "location": [
+        0.5,
+        1.37,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_dj_console_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "dj_console",
+      "location": [
+        1.9,
+        -0.38,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_dj_console_to_guest_mic_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "guest_mic",
+      "location": [
+        0.46,
+        -0.944,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.479,
+        -0.0,
+        0.836
+      ]
+    },
+    {
+      "name": "CAM_doorway_guest_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway_guest",
+      "location": [
+        -1.38,
+        -3.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.228
+      ]
+    },
+    {
+      "name": "CAM_doorway_guest_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway_guest",
+      "location": [
+        -1.85,
+        -3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.214
+      ]
+    },
+    {
+      "name": "CAM_doorway_guest_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway_guest",
+      "location": [
+        -2.75,
+        -2.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_doorway_guest_studio_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway_guest+studio_door",
+      "location": [
+        0.2,
+        -2.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_doorway_guest_to_studio_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "studio_door",
+      "location": [
+        -1.2,
+        -1.65,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.465,
+        -0.0,
+        2.854
+      ]
+    },
+    {
+      "name": "CAM_guest_mic_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "guest_mic",
+      "location": [
+        -0.014,
+        -0.489,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.856
+      ]
+    },
+    {
+      "name": "CAM_guest_mic_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "guest_mic",
+      "location": [
+        1.0,
+        -0.1,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_guest_mic_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "guest_mic",
+      "location": [
+        -0.75,
+        -1.5,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_guest_mic_to_dj_console_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "dj_console",
+      "location": [
+        -1.335,
+        0.007,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.479,
+        -0.0,
+        -1.81
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.1,
+        -2.4,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.403,
+        -0.0,
+        -0.711
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.1,
+        2.6,
+        1.65
+      ],
+      "rotation_euler_rad": [
+        1.382,
+        -0.0,
+        -3.127
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.85,
+        -2.4,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.41,
+        -0.0,
+        0.603
+      ]
+    },
+    {
+      "name": "CAM_studio_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "studio_door",
+      "location": [
+        -1.38,
+        -2.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.914
+      ]
+    },
+    {
+      "name": "CAM_studio_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "studio_door",
+      "location": [
+        -1.35,
+        -1.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_studio_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "studio_door",
+      "location": [
+        0.05,
+        -3.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_studio_door_to_doorway_guest_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway_guest",
+      "location": [
+        -1.2,
+        -3.25,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.448,
+        -0.0,
+        0.335
+      ]
+    },
+    {
+      "name": "CAM_tape_archive_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tape_archive",
+      "location": [
+        -0.95,
+        -0.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.441
+      ]
+    },
+    {
+      "name": "CAM_tape_archive_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tape_archive",
+      "location": [
+        -0.35,
+        -0.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_tape_archive_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tape_archive",
+      "location": [
+        -2.1,
+        -1.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_turntable_station_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "turntable_station",
+      "location": [
+        0.95,
+        0.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.7
+      ]
+    },
+    {
+      "name": "CAM_turntable_station_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "turntable_station",
+      "location": [
+        0.35,
+        0.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_turntable_station_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "turntable_station",
+      "location": [
+        2.1,
+        2.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

@@ -1,0 +1,112 @@
+{
+  "set_id": "orbital_space_capsule",
+  "slug": "INT. ORBITAL SPACE CAPSULE - NIGHT",
+  "description": "Hermetic, curved spacecraft command capsule: padded thermal insulation blankets on bulkheads, glowing telemetry instrumentation arrays with physical toggle switch guards, dual contoured astronaut flight couches, small reinforced quartz observation porthole viewing the curvature of Earth and starry void, and emergency amber interior cabin status lights.",
+  "dimensions_m": [
+    4.5,
+    4.5,
+    2.8
+  ],
+  "walls": {
+    "north": "Curved pressure bulkhead with Earth and starry void quartz observation porthole, framed by status warning strobes",
+    "south": "Airtight airlock hatch with rotating locking wheel, emergency manual release lever, and thermal insulation quilting",
+    "east": "Primary avionics instrument rack with glowing telemetry displays, CRT flight readouts, and guarded toggle switch arrays",
+    "west": "Life-support environmental control rack with oxygen flow regulators, copper bypass lines, and pressure gauges"
+  },
+  "zones": [
+    {
+      "id": "pilot_couch_zone",
+      "posture": "seated",
+      "furniture": "flight couch",
+      "facing": "north",
+      "wall": "south",
+      "role": "pilot",
+      "description": "Strapped into the contoured astronaut flight couch facing the observation porthole and main displays."
+    },
+    {
+      "id": "co_pilot_couch_zone",
+      "posture": "seated",
+      "furniture": "flight couch",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the secondary astronaut couch facing forward into the instrument array."
+    },
+    {
+      "id": "instrument_panel_zone",
+      "posture": "standing",
+      "furniture": "avionics console",
+      "facing": "east",
+      "wall": "west",
+      "role": "pilot",
+      "description": "Standing or hovering before the primary telemetry console manipulating manual toggle overrides."
+    },
+    {
+      "id": "airlock_hatch_zone",
+      "posture": "standing",
+      "furniture": "airlock threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the rear pressure hatch entering the command module or inspecting the seal."
+    },
+    {
+      "id": "viewport_observation_zone",
+      "posture": "standing",
+      "furniture": "observation porthole",
+      "facing": "south",
+      "wall": "north",
+      "role": "observation",
+      "description": "Positioned at the thick quartz porthole observing Earth and the starry void."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$FLIGHT_CHRONOMETER",
+      "placement_type": "surface",
+      "zone": "pilot_couch_zone",
+      "surface": "avionics_console",
+      "character": null,
+      "prompt": "Mechanical bulkhead chronometer with sweep second hand and glowing radium dial",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$COMM_HEADSET",
+      "placement_type": "surface",
+      "zone": "pilot_couch_zone",
+      "surface": "avionics_console",
+      "character": null,
+      "prompt": "Lightweight astronaut comm headset with coiled cable and boom microphone",
+      "role": "tool"
+    },
+    {
+      "id": "$CIRCUIT_BREAKER_TOOL",
+      "placement_type": "surface",
+      "zone": "instrument_panel_zone",
+      "surface": "avionics_console",
+      "character": null,
+      "prompt": "Insulated emergency circuit breaker pull tool with yellow warning tags",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.15 lux deep void cool fill",
+    "key": "0.85 lux glowing instrument amber/green spill",
+    "fill": "0.3 lux indirect bulkhead bounce",
+    "practical": "Motivated practical lighting matching illuminated flight console displays"
+  },
+  "compatible_archetypes": [
+    "monologue_solo",
+    "office_desk_2p",
+    "threshold_2p",
+    "elevator_confined_tension"
+  ],
+  "cinematic_trope": "confined_capsule",
+  "lighting_preset": "orbital_capsule_interior",
+  "dressing_kits": [
+    "airplane_cabin_kit",
+    "architectural_trim",
+    "cable_run_bundle"
+  ]
+}
+

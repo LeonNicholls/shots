@@ -1,0 +1,117 @@
+{
+  "set_id": "airplane_cabin",
+  "slug": "INT. AIRPLANE CABIN - DAY",
+  "description": "Airplane Cabin \u2014 3.6m \u00d7 5.5m \u00d7 2.2m. Narrow-body economy cabin.\n\nThe iconic 3-3 economy class cabin. 5 rows of 6 passenger seats\nseparated by a narrow 0.58m center aisle. Overhead bins running the\nfull length on both sides taper the cabin width at bin level\n(0.80m aisle between bins) \u2014 the recognizable airplane \"tube\"\nshape. Small rectangular windows along each side wall, one per\nrow, EMIT daylight (EMISSIVE_DAYLIGHT_SKY) as the iconic in-cabin\nlight source \u2014 every face by a window is half lit by sky-blue\ndaylight and half by warm strip light from the bin underside.\n\nThe cabin runs N-S with forward (cockpit/nose) at +Y and aft\n(galley/lavatory) at -Y. Seats face forward (+Y direction). Rows\nare at 0.85m pitch (standard economy). Row 3 (y=0) is the canonical\n\"camera row\" with action zones positioned at each of the six seats\nplus aisle positions for cart service, bathroom queues, and\noverhead-bin reaches.\n\nCINEMATIC VOCABULARY:\n  * the_window_seat_stare (Lost in Translation, Up in the Air)\n  * the_lost_in_translation_pose\n  * the_middle_seat_anxiety (squished between strangers)\n  * the_aisle_seat_boundary\n  * the_cart_service_pose\n  * the_flight_attendant_stance\n  * the_pre_flight_safety_demo\n  * the_turbulence_grip_armrest\n  * the_asleep_on_neighbor_shoulder\n  * the_reading_paperback_under_light\n  * the_laptop_work_on_tray_table\n  * the_is_there_a_doctor_pose\n  * the_overhead_bin_open_pose\n  * the_bourne_seatback_exchange\n  * the_bathroom_queue_pose\n  * the_in_flight_contemplation\n  * the_passenger_swap_in_aisle\n\nDISTINCT FROM:\n  - Any other set in the library \u2014 this is the FIRST transportation\n    set. No comparable confined-tube interior with rows of seats\n    and daylight windows exists otherwise.\n  - It is NOT a bus (which would have larger windows and a\n    different seat configuration), NOT a train (which has facing\n    seats), NOT a car (single row).",
+  "dimensions_m": [
+    3.6,
+    8.5,
+    2.4
+  ],
+  "walls": {
+    "north": "Interior passenger cabin paneling with cockpit or cab bulkhead",
+    "south": "Interior passenger cabin paneling with aft galley or end doors",
+    "east": "Interior passenger cabin paneling with window apertures",
+    "west": "Interior passenger cabin paneling with window apertures"
+  },
+  "zones": [
+    {
+      "id": "window_seat_W_zone",
+      "posture": "seated",
+      "furniture": "passenger seats chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "passenger",
+      "description": "Seated in the west window seat looking forward or turning to the window."
+    },
+    {
+      "id": "aisle_seat_W_zone",
+      "posture": "seated",
+      "furniture": "passenger seats chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "passenger",
+      "description": "Seated in west aisle seat with direct sightline down the aisle."
+    },
+    {
+      "id": "window_seat_E_zone",
+      "posture": "seated",
+      "furniture": "passenger seats chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "passenger",
+      "description": "Seated in the east window seat."
+    },
+    {
+      "id": "aisle_seat_E_zone",
+      "posture": "seated",
+      "furniture": "passenger seats chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "passenger",
+      "description": "Seated in east aisle seat."
+    },
+    {
+      "id": "in_aisle_standing_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "transit",
+      "description": "Standing in the narrow central aisle between seat rows."
+    },
+    {
+      "id": "door_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the aft entrance/galley threshold."
+    },
+    {
+      "id": "middle_seat_W_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "in_aisle_FWD_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$PASSENGER_BRIEFCASE",
+      "placement_type": "floor",
+      "zone": "window_seat_W_zone",
+      "surface": "cabin_floor",
+      "character": null,
+      "prompt": "Leather attach\u00e9 case stowed beneath seat",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "public_transport_row_seating",
+    "backseat_passengers",
+    "bench_park_2p",
+    "walking_corridor_2p"
+  ],
+  "cinematic_trope": "transit_cabin",
+  "lighting_preset": "airplane_cabin",
+  "dressing_kits": [
+    "airplane_cabin_kit",
+    "architectural_trim"
+  ]
+}

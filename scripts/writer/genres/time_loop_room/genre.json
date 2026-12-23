@@ -1,0 +1,185 @@
+{
+    "genre_id": "time_loop_room",
+    "display_name": "Time Loop Room",
+    "description": "A single character wakes in a single room that resets. Story is told through iterations: everything returns to a declared reset_state except explicitly authored persistent objects, whose accumulated changes are both the mystery and the escape mechanism. The one genre where regeneration drift is diegetic — small unauthored variations between loops read as loop instability — while declared anchors double as a measurable continuity QC target for the pipeline. Designed as a 4-part short-form vertical drama.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The First Repeat",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the room, the character's ordinary intent (leave, sleep, finish a task), and the reset trigger fired unknowingly. End on the hard match-cut back to the canonical wake frame and the character's first flicker of deja vu — the clock/detail that should have changed but didn't."
+            },
+            {
+                "id": "part_2",
+                "name": "The Inventory",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Systematic testing along the Z-axis: character deliberately alters props, triggers a reset, audits what reverted. Discover the ONE persistent object and reveal via insert ECU that it carries accumulated state from loops the character does not remember (tally marks, burnt matches, prior notes). Fair Play: the persistent object and its accumulation are fully shown here. End on the count being far higher than expected."
+            },
+            {
+                "id": "part_3",
+                "name": "The False Exit",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Escalation: the character attacks the obvious exits with rising speed and desperation across one or more rapid loops — every attempt fires the reset. Then the turn: the persistent object yields a message from an earlier iteration (their own hand) reframing the rules — the exit everyone tries IS the trigger. End on the character absorbing the instruction they have already given themselves."
+            },
+            {
+                "id": "part_4",
+                "name": "The Stillness",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Checkmate by restraint: the character obeys the persistent evidence, refuses the trigger, and holds still through the moment the loop always fires. The declared invariant finally changes on screen (the clock advances, the needle reaches the next song, the light shifts) — proof the loop broke, delivered through the same anchor props used to prove the loop existed. Quiet resolution button."
+            }
+        ],
+        "rules": [
+            "Exactly ONE on-screen character; dialogue is self-talk, muttering, or V.O. — no second face ever appears",
+            "Single location only — exactly ONE set declared in the SETS block; the world outside exists only through the window, never as its own shot",
+            "The LOOP block MUST declare: a physical repeatable trigger, a reset_state (character blocking + every prop's placement at wake), a persists list, and an anchors list",
+            "Every loop MUST open on the canonical wake frame: one generated wake shot reused verbatim for every loop start (guaranteed continuity + the reference against which drift is measured)",
+            "Objects reset to reset_state on every loop UNLESS declared with persists: true; persistent objects accumulate authored state monotonically across loops",
+            "Authored deltas on persistent objects MUST be introduced via insert/ECU before they are used to break the loop (Fair Play rule)",
+            "The loop-break condition must be derivable from persistent evidence shown by end of Part 3 — never from information the audience hasn't seen",
+            "Unauthored generation drift is diegetic ONLY in non-anchor details; every item in the anchors list must match the canonical wake frame in all loops",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If the chosen set does not exist in the standing set catalog, generate a detailed 3D set specification for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "header.LOOP_block": "New top-level header block '== LOOP =='. Declares trigger: (the physical action/event that fires a reset), reset_state: (character zone/posture and per-prop placement restored at every wake), persists: (props exempt from reset), and anchors: (props/details that must be pixel-faithful to the canonical wake frame every loop — the pipeline's continuity QC checklist).",
+        "beat.loop": "New beat parameter, e.g. '>> wake | loop: 3 | ...'. Integer iteration index. Beats sharing a name across loop values are coverage of the same staging in different iterations; the renderer may reuse conditioning (camera, blocking, set pass) across them.",
+        "prop.persists": "New optional prop field. persists: true exempts the prop from reset_state restoration; its state changes are authored per loop via state(loop_n) lines and accumulate.",
+        "prop.state(loop_n)": "Authored per-loop state override, e.g. state(3): 48 tally marks, page corner torn. Defines exactly what the persistent object shows in a given iteration — deltas between consecutive states are the story.",
+        "directive.RESET": "New transition directive '>RESET.' — a hard match-cut to the canonical wake frame. Compiles to reuse of the stored wake shot, not a new generation."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "any shot of the world outside the room except through the window frame"
+        ],
+        "required_per_part": [
+            "At least one explicit insert/ECU shot of a persistent or anchor prop documenting its exact state",
+            "At least one >RESET. match-cut to the canonical wake frame (Parts 1–3); Part 4 must conspicuously withhold it",
+            "Clear Z-axis spatial blocking and beat directives (>>)"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "motel_room_time_loop",
+        "supported": [
+            {
+                "trope_id": "motel_room_time_loop",
+                "display_name": "Faded Roadside Motel Room",
+                "description": "Seedy roadside motel room stuck in an existential time loop: cheap laminate nightstand with glowing red LED alarm clock reading 6:00 AM, faded floral bedspread, vintage telephone, acoustic stucco walls, and slatted venetian blinds over exterior window casting slashes of morning light.",
+                "lighting_preset": "motel_morning_dawn",
+                "dressing_kits": [
+                    "motel_bed_suite",
+                    "digital_alarm_clock",
+                    "venetian_blinds",
+                    "motel_nightstand_phone"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "PS",
+            "FR"
+        ],
+        "secondary_axes": [
+            "SR",
+            "C1"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 1,
+            "max_on_camera": 1
+        },
+        "blocking_constraints": {
+            "min_zones": 2
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "PROTAGONIST",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "high",
+                "low"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Prop State Progression (PS) & Fixed Spatial Anchors (FR): Track explicit state changes on key room props across every reset/part while keeping the room's architectural anchor elements in identical coordinates.",
+            "Include dedicated INSERT shots verifying the prop/anchor state at the start of each cycle."
+        ],
+        "axis_variants": {
+            "PS": {
+                "trigger_keywords": [
+                    "disappear",
+                    "gone",
+                    "missing",
+                    "belongings",
+                    "subtract",
+                    "polaroid",
+                    "photo",
+                    "develop",
+                    "notebook",
+                    "erase",
+                    "half-empty"
+                ],
+                "active_axes": [
+                    "PS",
+                    "SR",
+                    "PR"
+                ],
+                "constraint_directives": [
+                    "Cumulative Prop State Progression (PS): Define explicit multi-stage `state_progression` for the room's key props (e.g., items disappearing, photographs developing, markings accumulating) across Parts 1–5 and verify each change with an `INSERT` shot."
+                ]
+            },
+            "FR": {
+                "trigger_keywords": [
+                    "anchor",
+                    "clock",
+                    "reset",
+                    "crack",
+                    "stain",
+                    "fixture",
+                    "exact same",
+                    "geometry",
+                    "decay",
+                    "peeling",
+                    "water stain"
+                ],
+                "active_axes": [
+                    "FR",
+                    "PS",
+                    "SR"
+                ],
+                "constraint_directives": [
+                    "Architectural Anchor Invariance (FR): Lock 3 permanent architectural anchor elements in the room (`anchor_element` / `key_props`) that remain in identical screen geometry at every loop reset while subtle physical wear or prop state shifts around them."
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,133 @@
+{
+  "set_id": "motel_room",
+  "dimensions": {"width": 4.5, "depth": 5.0, "height": 2.6},
+  "floor": {"material": "CARPET_DARK"},
+  "ceiling": {"material": "WALL_PAINT_OFF_WHITE"},
+  "walls": [
+    {"side": "N", "material": "WALL_PAINT_OFF_WHITE"},
+    {"side": "S", "material": "WALL_PAINT_OFF_WHITE", "openings": [
+      {"type": "door", "width": 0.9, "height": 2.1, "offset_x": -1.2}
+    ]},
+    {"side": "E", "material": "WALL_PAINT_OFF_WHITE", "openings": [
+      {"type": "window", "width": 1.2, "height": 1.0, "offset_x": 0}
+    ]},
+    {"side": "W", "material": "WALL_PAINT_OFF_WHITE"}
+  ],
+  "furniture": [
+    {
+      "name": "bed_frame_base",
+      "type": "box",
+      "size": [2.0, 1.5, 0.35],
+      "location": [0, 1.0, 0.175],
+      "material": "WOOD_DARK"
+    },
+    {
+      "name": "bed_mattress",
+      "type": "box",
+      "size": [1.9, 1.4, 0.20],
+      "location": [0, 1.0, 0.45],
+      "material": "FABRIC_NEUTRAL"
+    },
+    {
+      "name": "nightstand",
+      "type": "box",
+      "size": [0.45, 0.40, 0.55],
+      "location": [-1.3, 1.5, 0.275],
+      "material": "WOOD_MEDIUM"
+    },
+    {
+      "name": "dresser",
+      "type": "box",
+      "size": [1.0, 0.45, 0.80],
+      "location": [0, -1.8, 0.40],
+      "material": "WOOD_MEDIUM"
+    },
+    {
+      "name": "tv_screen",
+      "type": "box",
+      "size": [0.80, 0.05, 0.50],
+      "location": [0, -1.5, 1.20],
+      "material": "EMISSIVE_SCREEN"
+    },
+    {
+      "name": "chair",
+      "type": "box",
+      "size": [0.45, 0.45, 0.45],
+      "location": [1.5, -1.0, 0.225],
+      "material": "FABRIC_NEUTRAL"
+    }
+  ],
+  "lights": [
+    {
+      "name": "ceiling_fixture",
+      "type": "area",
+      "energy": 150,
+      "color": [1.0, 0.95, 0.88],
+      "location": [0, 0, 2.55],
+      "size": [0.6, 0.6]
+    },
+    {
+      "name": "nightstand_lamp",
+      "type": "point",
+      "energy": 30,
+      "color": [1.0, 0.85, 0.65],
+      "location": [-1.3, 1.5, 0.90],
+      "radius": 0.08
+    },
+    {
+      "name": "window_daylight",
+      "type": "area",
+      "energy": 400,
+      "color": [0.85, 0.92, 1.0],
+      "location": [2.3, 0, 1.5],
+      "size": [0.05, 1.0],
+      "rotation_deg": [0, 90, 0]
+    }
+  ],
+  "action_zones": [
+    {
+      "name": "bed_zone",
+      "location": [0, 1.0, 0.55],
+      "facing_deg": 180,
+      "archetype_tags": ["single_seated", "lying_down", "the_sleepless_night_stare"]
+    },
+    {
+      "name": "door_zone",
+      "location": [-1.2, -2.3, 0],
+      "facing_deg": 0,
+      "archetype_tags": ["standing_at_door", "arrival", "departure"]
+    },
+    {
+      "name": "window_zone",
+      "location": [1.8, 0, 0],
+      "facing_deg": 90,
+      "archetype_tags": ["standing_at_window", "the_window_contemplation", "silhouette"]
+    },
+    {
+      "name": "dresser_zone",
+      "location": [0, -1.5, 0],
+      "facing_deg": 180,
+      "archetype_tags": ["standing_at_dresser", "the_mirror_beat"]
+    }
+  ],
+  "anchor_cameras": [
+    {
+      "name": "master",
+      "location": [3.5, -3.5, 2.2],
+      "target": [0, 0.5, 1.0],
+      "focal_length": 35
+    },
+    {
+      "name": "bedside",
+      "location": [-2.0, 2.5, 1.2],
+      "target": [0, 1.0, 0.55],
+      "focal_length": 50
+    },
+    {
+      "name": "door_pov",
+      "location": [-1.2, -2.8, 1.6],
+      "target": [0, 1.0, 1.0],
+      "focal_length": 28
+    }
+  ]
+}

@@ -1,0 +1,1192 @@
+{
+  "set_id": "convenience_store",
+  "blend_path": "blender/sets/convenience_store.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    10.4,
+    10.4,
+    4.31
+  ],
+  "lighting_style": "cool fluorescent retail",
+  "lighting_preset": "retail_fluorescent",
+  "summary": "A modern, fully-stocked convenience store featuring central gondola aisles, glowing beverage coolers, and a southwest checkout counter under commercial troffer lighting.",
+  "description": "Rendered in a contemporary gray commercial aesthetic, this 10x10m convenience store combines packed retail gondolas with vibrant illuminated beverage coolers and chest freezers. Commercial drop-tile ceiling troffers cast uniform fluorescent light across dense product shelving, creating an authentic everyday retail environment. The southwest checkout station and expansive glass storefront anchor realistic staging for retail encounters, casual drama, or tense late-night interactions.",
+  "keywords": [
+    "convenience store",
+    "retail",
+    "bodega",
+    "grocery",
+    "gondola shelves",
+    "checkout counter",
+    "beverage cooler",
+    "modern commercial",
+    "storefront",
+    "fluorescent lighting"
+  ],
+  "compatible_archetypes": [
+    "across_a_counter_2p",
+    "crowd_protagonist",
+    "bar_counter_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "ACTOR_PROTAGONIST_zone",
+      "blender_name": "ACTOR_PROTAGONIST",
+      "aliases": [
+        "ACTOR_PROTAGONIST"
+      ],
+      "archetype_tags": [
+        "single_standing"
+      ]
+    },
+    {
+      "name": "at_freezer_zone",
+      "blender_name": "at_freezer_zone",
+      "aliases": [
+        "at_freezer_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "at_fridge_zone",
+      "blender_name": "at_fridge_zone",
+      "aliases": [
+        "at_fridge_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "at_storage_door_zone",
+      "blender_name": "at_storage_door_zone",
+      "aliases": [
+        "at_storage_door_zone",
+        "door_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "browsing_central_aisle_zone",
+      "blender_name": "browsing_central_aisle_zone",
+      "aliases": [
+        "browsing_central_aisle_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "browsing_E_aisle_zone",
+      "blender_name": "browsing_E_aisle_zone",
+      "aliases": [
+        "browsing_E_aisle_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "browsing_W_aisle_zone",
+      "blender_name": "browsing_W_aisle_zone",
+      "aliases": [
+        "browsing_W_aisle_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "clerk_at_counter_zone",
+      "blender_name": "clerk_at_counter_zone",
+      "aliases": [
+        "clerk_at_counter_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "behind_counter",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "clerk_behind_counter_zone",
+      "blender_name": "clerk_behind_counter_zone",
+      "aliases": [
+        "clerk_behind_counter_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "seated_at_bar",
+        "behind_counter",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "Counter_Floor_Cable_Bundle_Anchor_zone",
+      "blender_name": "Counter_Floor_Cable_Bundle_Anchor",
+      "aliases": [
+        "Counter_Floor_Cable_Bundle_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "customer_at_counter_zone",
+      "blender_name": "customer_at_counter_zone",
+      "aliases": [
+        "customer_at_counter_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "seated_at_bar",
+        "at_counter",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "blender_name": "door_zone",
+      "aliases": [
+        "door_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "Storefront_Exterior_Backdrop_Anchor_zone",
+      "blender_name": "Storefront_Exterior_Backdrop_Anchor",
+      "aliases": [
+        "Storefront_Exterior_Backdrop_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$hero_item",
+      "blender_name": "$HERO_ITEM",
+      "aliases": [
+        "$hero_item"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "hero_item",
+      "blender_name": "HERO_ITEM",
+      "aliases": [
+        "hero_item"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -4.15,
+        -1.6,
+        0.0
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "Five-bay illuminated refrigerated beverage cooler wall spanning the perimeter",
+    "south": "Storefront glass entrance assembly offering visibility to the exterior",
+    "east": "Perimeter wall lined with a chest freezer and commercial gas range prep station",
+    "west": "Single-sided dry-goods shelving units and a wall-mounted cigarette display cabinet"
+  },
+  "cameras": [
+    {
+      "name": "CAM_ACTOR_PROTAGONIST_browsing_central_aisle_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_PROTAGONIST+browsing_central_aisle",
+      "location": [
+        -2.8,
+        -0.2,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_PROTAGONIST_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_PROTAGONIST",
+      "location": [
+        -0.22,
+        -0.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.944
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_PROTAGONIST_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_PROTAGONIST",
+      "location": [
+        0.25,
+        0.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_PROTAGONIST_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_PROTAGONIST",
+      "location": [
+        1.65,
+        -1.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_PROTAGONIST_to_browsing_central_aisle_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_central_aisle",
+      "location": [
+        -0.4,
+        -1.65,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.51,
+        0.0,
+        -0.162
+      ]
+    },
+    {
+      "name": "CAM_at_freezer_browsing_E_aisle_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_freezer+browsing_E_aisle",
+      "location": [
+        0.541,
+        -0.83,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.399
+      ]
+    },
+    {
+      "name": "CAM_at_freezer_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_freezer",
+      "location": [
+        3.063,
+        -0.273,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.8
+      ]
+    },
+    {
+      "name": "CAM_at_freezer_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_freezer",
+      "location": [
+        4.75,
+        -1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.373
+      ]
+    },
+    {
+      "name": "CAM_at_freezer_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_freezer",
+      "location": [
+        3.5,
+        -3.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_at_freezer_to_browsing_E_aisle_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_E_aisle",
+      "location": [
+        3.183,
+        -2.012,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.518,
+        0.0,
+        0.03
+      ]
+    },
+    {
+      "name": "CAM_at_fridge_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_fridge",
+      "location": [
+        0.15,
+        4.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_at_fridge_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_fridge",
+      "location": [
+        0.25,
+        4.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.982
+      ]
+    },
+    {
+      "name": "CAM_at_fridge_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_fridge",
+      "location": [
+        1.65,
+        3.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_at_storage_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_storage_door",
+      "location": [
+        -3.85,
+        4.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_at_storage_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_storage_door",
+      "location": [
+        -3.75,
+        4.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.928
+      ]
+    },
+    {
+      "name": "CAM_at_storage_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_storage_door",
+      "location": [
+        -2.35,
+        3.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_browsing_central_aisle_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_central_aisle",
+      "location": [
+        -0.22,
+        -0.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.197
+      ]
+    },
+    {
+      "name": "CAM_browsing_central_aisle_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_central_aisle",
+      "location": [
+        0.25,
+        2.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_browsing_central_aisle_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_central_aisle",
+      "location": [
+        1.65,
+        0.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_browsing_central_aisle_to_ACTOR_PROTAGONIST_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_PROTAGONIST",
+      "location": [
+        -0.4,
+        1.25,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.51,
+        -0.0,
+        -2.98
+      ]
+    },
+    {
+      "name": "CAM_browsing_E_aisle_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_E_aisle",
+      "location": [
+        3.103,
+        -0.503,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.002
+      ]
+    },
+    {
+      "name": "CAM_browsing_E_aisle_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_E_aisle",
+      "location": [
+        4.75,
+        0.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.42
+      ]
+    },
+    {
+      "name": "CAM_browsing_E_aisle_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_E_aisle",
+      "location": [
+        3.1,
+        -0.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_browsing_E_aisle_to_at_freezer_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_freezer",
+      "location": [
+        2.629,
+        1.175,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.518,
+        -0.0,
+        -2.827
+      ]
+    },
+    {
+      "name": "CAM_browsing_W_aisle_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_W_aisle",
+      "location": [
+        -2.842,
+        -0.504,
+        1.26
+      ],
+      "rotation_euler_rad": [
+        1.807,
+        0.0,
+        0.196
+      ]
+    },
+    {
+      "name": "CAM_browsing_W_aisle_customer_at_counter_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_W_aisle+customer_at_counter",
+      "location": [
+        -0.251,
+        -0.818,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.372,
+        0.0,
+        1.6
+      ]
+    },
+    {
+      "name": "CAM_browsing_W_aisle_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_W_aisle",
+      "location": [
+        -1.35,
+        0.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_browsing_W_aisle_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_W_aisle",
+      "location": [
+        -3.1,
+        -0.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_browsing_W_aisle_to_customer_at_counter_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "customer_at_counter",
+      "location": [
+        -2.713,
+        1.249,
+        1.737
+      ],
+      "rotation_euler_rad": [
+        1.296,
+        0.0,
+        3.067
+      ]
+    },
+    {
+      "name": "CAM_central_aisle",
+      "type": "MS",
+      "use_for": [],
+      "lens_mm": 28.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -2.6,
+        1.65
+      ],
+      "rotation_euler_rad": [
+        1.535,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_checkout_counter",
+      "type": "MS",
+      "use_for": [],
+      "lens_mm": 32.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.4,
+        -2.2,
+        1.5
+      ],
+      "rotation_euler_rad": [
+        1.435,
+        -0.0,
+        2.26
+      ]
+    },
+    {
+      "name": "CAM_clerk_at_counter_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "clerk_at_counter",
+      "location": [
+        -2.85,
+        -2.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_clerk_at_counter_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "clerk_at_counter",
+      "location": [
+        -2.75,
+        -1.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_clerk_at_counter_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "clerk_at_counter",
+      "location": [
+        -1.35,
+        -3.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_clerk_behind_counter_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "clerk_behind_counter",
+      "location": [
+        -2.85,
+        -2.95,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_clerk_behind_counter_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "clerk_behind_counter",
+      "location": [
+        -2.75,
+        -2.35,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_clerk_behind_counter_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "clerk_behind_counter",
+      "location": [
+        -1.35,
+        -4.1,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_customer_at_counter_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "customer_at_counter",
+      "location": [
+        -2.819,
+        -1.283,
+        1.07
+      ],
+      "rotation_euler_rad": [
+        1.335,
+        -0.0,
+        3.005
+      ]
+    },
+    {
+      "name": "CAM_customer_at_counter_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "customer_at_counter",
+      "location": [
+        -3.25,
+        -4.35,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_customer_at_counter_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "customer_at_counter",
+      "location": [
+        -4.65,
+        -2.6,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_customer_at_counter_to_browsing_W_aisle_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "browsing_W_aisle",
+      "location": [
+        -2.587,
+        -3.025,
+        0.693
+      ],
+      "rotation_euler_rad": [
+        1.772,
+        0.0,
+        0.133
+      ]
+    },
+    {
+      "name": "CAM_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        3.15,
+        -3.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        3.25,
+        -2.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        4.65,
+        -4.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 22.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        4.2,
+        -3.9,
+        1.75
+      ],
+      "rotation_euler_rad": [
+        1.476,
+        0.0,
+        0.816
+      ]
+    },
+    {
+      "name": "CAM_reference_view",
+      "type": "MS",
+      "use_for": [],
+      "lens_mm": 21.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.7,
+        -4.3,
+        1.45
+      ],
+      "rotation_euler_rad": [
+        1.55,
+        -0.0,
+        -0.47
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

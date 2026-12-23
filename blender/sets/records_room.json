@@ -1,0 +1,104 @@
+{
+  "set_id": "records_room",
+  "summary": "Records room \u2014 8.0m \u00d7 10.0m \u00d7 3.0m. Institutional archive with 4 long parallel shelf rows (each 6m long \u00d7 2.10m tall) running north-south, creating cinematic aisle sightlines. Reading desk at north end for spreading out files. Single door at south wall opens directly onto the central aisle.",
+  "description": "Records room \u2014 8.0m \u00d7 10.0m \u00d7 3.0m. Institutional archive\nwith 4 long parallel shelf rows (each 6m long \u00d7 2.10m tall)\nrunning north-south, creating cinematic aisle sightlines.\nReading desk at north end for spreading out files. Single\ndoor at south wall opens directly onto the central aisle.\n\nCinematic vocabulary:\n  - The detective digging through old case files (the\n    iconic \"looking for the lead\" beat)\n  - The reporter searching old archives at midnight, alone\n  - The whistleblower copying classified documents\n  - The lawyer pulling old case files (the law firm\n    associate sent to find one specific binder)\n  - The clandestine meeting between shelves \u2014 two\n    characters whispering across an aisle, hidden from view\n  - The midnight infiltration \u2014 sneaking in after hours,\n    flashlight beam down the aisle\n  - The stack of boxes about to fall \u2014 comedic or dramatic\n  - The \"I found it!\" reveal \u2014 pulling a specific file from\n    the shelf, holding it up to the fluorescent light\n  - The cardboard box being carried out \u2014 leaving with the\n    evidence\n  - The long tracking shot \u2014 camera following character\n    down the central aisle, shelves receding into perspective\n  - The ladder reach \u2014 actor climbing for a top-shelf box\n  - The dust cloud \u2014 pulling a long-untouched file\n  - The labyrinthine search \u2014 character lost in the rows\n\nDistinguished from existing sets:\n  - vs office_open_floor: NOT working desks for staff \u2014\n    this is STORAGE, with shelves replacing cubicles.\n  - vs warehouse: NOT industrial pallets \u2014 this is\n    document/file storage with folders, binders, boxes,\n    on tall metal shelving with narrow aisles.\n  - vs judges_chambers: institutional archive (could be\n    any organization's records room \u2014 court, news, gov,\n    corporate), not personal study.\n  - vs office_break_room / office_reception: not a\n    social/work space, archival storage with one small\n    reading area only.\n  - First set with: LONG PARALLEL SHELF ROWS as the\n    defining geometry (4 shelves, each 6m long, creating\n    narrow aisles of cinematic perspective depth),\n    VERTICAL TIERED SHELVING with multiple levels of\n    contents visible.\n\nLayout (origin at floor center, door on SOUTH wall):\n  - Floor: LINOLEUM_PALE (institutional pale linoleum)\n  - Walls (all 4): WALL_PAINT_OFF_WHITE (faded\n    institutional paint \u2014 NB2 paints water stains,\n    scuff marks, faded labels)\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - 4 PARALLEL SHELF ROWS at x = -3, -1, +1, +3:\n    * Each shelf is 0.50m deep (along x) \u00d7 6.0m long\n      (along y, from y=-3 to y=+3) \u00d7 2.10m tall\n    * Each shelf has 5 contents levels with 4 dividers\n      between them, plus kickplate at floor and top cap\n    * Contents alternate: WOOD_DARK (boxes/binders),\n      FABRIC_NEUTRAL (folders), PAPER_WHITE (paper\n      stacks \u2014 light highlight middle for value variety),\n      FABRIC_NEUTRAL, WOOD_DARK\n    * 4 corner posts per shelf at the corners\n    * Frame elements (kickplate, dividers, top cap,\n      posts): STEEL_GREY_DARK\n  - AISLES between shelves:\n    * Side aisles (next to W and E walls): 0.75m\n      wide each (the \"squeeze through\" aisles)\n    * Inner aisles (between adjacent shelf rows):\n      1.50m wide each \u2014 comfortable for browsing\n      and tracking shots, narrow enough to feel\n      intimate\n    * Central aisle (between shelves 2 and 3):\n      1.50m wide \u2014 door opens directly onto this\n      aisle for the iconic \"looking down the\n      archive\" entrance shot\n  - READING DESK at north end:\n    * Position: (0, +4.0, 0)\n    * Size: 2.0m \u00d7 0.80m \u00d7 0.75m\n    * Material: WOOD_DARK top + STEEL_GREY_DARK legs\n  - 1 READING CHAIR south of desk:\n    * Position: (0, +3.30) facing north (toward desk)\n    * _dining_chair (institutional plain chair)\n  - DOOR on south wall, centered at x=0:\n    * Single 1.0m wide swing door\n    * Walker enters and looks directly down the\n      central aisle (the iconic entrance shot)\n  - 6 ceiling fluorescents (3 columns \u00d7 2 rows over\n    the inner aisles, energy 180 \u2014 the institutional\n    cool-white archive feel without bleaching)\n\nMaterials \u2014 institutional archive vocabulary:\n  - Floor: LINOLEUM_PALE\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - Shelf frames (kickplate, dividers, top cap, posts):\n    STEEL_GREY_DARK (the dark anchor \u2014 4 large dark\n    masses creating value contrast against pale\n    room)\n  - Shelf contents level 1, 5: WOOD_DARK (warm dark)\n  - Shelf contents level 2, 4: FABRIC_NEUTRAL (mid)\n  - Shelf contents level 3 (middle): PAPER_WHITE\n    (light highlight, value variety)\n  - Reading desk top: WOOD_DARK\n  - Reading desk legs: STEEL_GREY_DARK\n  - Reading chair frame: WOOD_DARK\n  - Reading chair seat/back: FABRIC_NEUTRAL\n  - Door: WOOD_DARK + STEEL_GREY_DARK trim\n\nAction zones (5):\n  central_aisle_zone        \u2014 actor in center of central\n                              aisle, facing N (looking down\n                              the long sightline \u2014 the\n                              iconic tracking-shot pose)\n  west_aisle_browsing_zone  \u2014 actor in W inner aisle facing E\n                              (browsing shelf 2 for a file \u2014\n                              the pulling-files-from-shelf\n                              pose)\n  east_aisle_browsing_zone  \u2014 actor in E inner aisle facing W\n                              (browsing shelf 3)\n  reading_desk_zone         \u2014 actor seated at reading desk\n                              facing N (spreading out files,\n                              late-night research, lone\n                              researcher)\n  door_zone                 \u2014 actor at south door (entering\n                              the archives, leaving with\n                              files)\n\nIconic shots:\n  - Central aisle wide: camera at door at z=1.5 looking\n    N down the central aisle, shelves receding to the\n    reading desk at the back wall \u2014 the dramatic\n    \"archive perspective\" master shot\n  - Tracking down aisle: camera tracking with character\n    walking N, shelves slipping by on both sides\n  - Behind the shelf reveal: camera behind one shelf\n    looking down the aisle, character emerging into\n    view from the next aisle over\n  - Pulling the file: tight on character's hands at\n    eye-level shelf (z=1.50), pulling a folder out,\n    dust falling\n  - Reading desk wide: camera in central aisle looking\n    N at reading desk at the back, character seated\n    with files spread out, single pool of fluorescent\n    light overhead\n  - Across the aisle: 2-shot of two characters in\n    adjacent aisles, separated by a shelf row,\n    whispering across (the clandestine meeting beat)\n  - High angle from shelf top: camera up at z=2.5\n    looking down at the aisles, geometric grid of\n    shelves like a maze",
+  "dimensions_m": [
+    8.0,
+    10.0,
+    3.0
+  ],
+  "lighting_style": "warm fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "records",
+    "room",
+    "institutional",
+    "archive",
+    "long",
+    "parallel",
+    "shelf",
+    "rows",
+    "tall",
+    "running",
+    "creating",
+    "cinematic",
+    "aisle",
+    "sightlines",
+    "reading",
+    "desk",
+    "end",
+    "spreading",
+    "out",
+    "files"
+  ],
+  "compatible_archetypes": [
+    "walking_corridor_2p",
+    "monologue_solo"
+  ],
+  "action_zones": [
+    {
+      "name": "central_aisle_zone",
+      "archetype_tags": [
+        "single_close",
+        "in_central_aisle",
+        "looking_down_aisle",
+        "the_long_sightline_tracking_shot",
+        "between_shelves_walking",
+        "the_archive_aisle_pose",
+        "the_searching_for_a_lead_pose"
+      ]
+    },
+    {
+      "name": "west_aisle_browsing_zone",
+      "archetype_tags": [
+        "single_close",
+        "browsing_shelf",
+        "pulling_a_file_from_shelf",
+        "the_searching_archive_pose",
+        "scanning_for_a_specific_box",
+        "the_detective_at_the_shelf_pose",
+        "reading_a_label_close_up"
+      ]
+    },
+    {
+      "name": "east_aisle_browsing_zone",
+      "archetype_tags": [
+        "single_close",
+        "browsing_shelf",
+        "pulling_a_file_from_shelf",
+        "the_searching_archive_pose",
+        "scanning_for_a_specific_box",
+        "the_reporter_finding_evidence_pose"
+      ]
+    },
+    {
+      "name": "reading_desk_zone",
+      "archetype_tags": [
+        "single_seated",
+        "at_reading_desk",
+        "spreading_files_on_table",
+        "the_late_night_research_pose",
+        "studying_documents",
+        "the_lone_researcher_at_desk",
+        "the_breakthrough_moment_at_desk"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_archives",
+        "the_first_step_into_the_records_room",
+        "leaving_archives_with_files",
+        "the_arrival_at_the_archive"
+      ]
+    }
+  ],
+  "wall_features": {
+    "south": "with door",
+    "north": "solid painted wall with metal records shelving",
+    "east": "solid painted wall with metal records shelving",
+    "west": "solid painted wall with metal records shelving"
+  }
+}

@@ -1,0 +1,144 @@
+{
+    "genre_id": "interrogation",
+    "display_name": "The Interrogation",
+    "description": "Two-hander in a windowless institutional interview or interrogation room between two opposing figures across a steel table, where spatial compression and a decisive physical item force an irreversible fracture—shattering an alibi, exposing a moral dilemma, or breaking a pact—across 4 parts.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Opening Stance",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the immediate stakes and power dynamic across the table or desk: what each person urgently needs before time runs out, and the opening position, demand, or cover story between them."
+            },
+            {
+                "id": "part_2",
+                "name": "The Pressure Shift",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "One character shifts posture or position in the room, pressing on a specific behavioral tell, shared history, or gap in the story. Leverage begins to tilt across the Z-axis."
+            },
+            {
+                "id": "part_3",
+                "name": "The Physical Turn",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "A concrete physical object, document, or personal item already in the room is placed between them on the table or desk. Spatial distance collapses, forcing the central truth, moral dilemma, or contradiction into the open."
+            },
+            {
+                "id": "part_4",
+                "name": "The Reckoning",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Composure breaks as the human cost becomes unavoidable, culminating in an irreversible choice, role reversal, or confession before the scene closes."
+            }
+        ],
+        "rules": [
+            "Single enclosed institutional interview, office, or holding set anchored around a central table or desk",
+            "Two speaking characters facing off across the table or desk",
+            "The central physical object or leverage item MUST be declared with role: solving_clue (or role: hero) in PROPS and introduced before Part 4",
+            "Every beat MUST include part: N directives and blocking annotations along the Z-axis",
+            "Each part must end on a dramatic cliffhanger, leverage shift, or physical reveal"
+        ]
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [],
+        "required_per_part": [
+            "At least one tight insert shot on evidence props, hands, or facial micro-expressions",
+            "Clear Z-axis spatial blocking and beat directives (>>)"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "police_interrogation_box",
+        "supported": [
+            {
+                "trope_id": "police_interrogation_box",
+                "display_name": "Cold Concrete Police Interrogation Room",
+                "description": "Windowless, brutalist institutional chamber with stained cinderblock or concrete walls, a single bolted metal two-pedestal table, two mismatched metal/wood chairs, a large reflective two-way observation mirror on one wall, and an exposed overhead industrial caged fluorescent fixture casting stark top-down interrogation shadows.",
+                "lighting_preset": "interrogation_box",
+                "dressing_kits": [
+                    "interrogation_table_kit",
+                    "two_way_mirror",
+                    "overhead_caged_fixture",
+                    "acoustic_wall_cleats"
+                ],
+                "compatible_archetypes": [
+                    "office_desk_2p",
+                    "threshold_2p",
+                    "interview_seated_2p"
+                ]
+            },
+            {
+                "trope_id": "federal_deposition_chamber",
+                "display_name": "Federal Holding / Soundproof Deposition Chamber",
+                "description": "Windowless corporate-industrial holding room with soundproofing wall panels, acoustic ceiling tiles, institutional linoleum floor, a heavy laminate interview table with recording microphone, and cool sterile fluorescent downlighting.",
+                "lighting_preset": "institutional_sterile",
+                "dressing_kits": [
+                    "interview_table_kit",
+                    "soundproof_wall_panels",
+                    "security_camera_dome"
+                ],
+                "compatible_archetypes": [
+                    "office_desk_2p",
+                    "threshold_2p",
+                    "interview_seated_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "PR",
+            "C2"
+        ],
+        "secondary_axes": [
+            "PT",
+            "SR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 2,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 2,
+            "min_posture_transitions": 2
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ],
+            "min_two_shots": 4,
+            "min_inserts_per_part": 1
+        },
+        "constraint_directives": [
+            "Tactile Evidence Props & Macro Inserts (PR): Introduce concrete physical evidence items on the interrogation table and cut to dedicated `INSERT` / `ECU` shots whenever an item is slid, opened, or contested.",
+            "Two-Person Power Geometry (C2): Both characters speak in every part, using high/low angle reversals and seated-vs-standing posture shifts across the table."
+        ]
+    }
+}

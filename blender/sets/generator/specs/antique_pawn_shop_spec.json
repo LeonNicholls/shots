@@ -1,0 +1,111 @@
+{
+  "set_id": "antique_pawn_shop",
+  "slug": "INT. ANTIQUE PAWN SHOP - DAY",
+  "description": "Atmospheric, claustrophobic curio pawn shop and antique appraisal parlor: dark mahogany wood paneling, ornate glass display cases housing vintage jewelry and strange occult curios, heavy brass cash register, velvet appraisal counter, green banker's desk lamp, and floor-to-ceiling shelves packed with clocks, cameras, and dusty artifacts.",
+  "dimensions_m": [
+    7.0,
+    8.0,
+    3.4
+  ],
+  "walls": {
+    "north": "Floor-to-ceiling dark carved mahogany curiosity shelves stacked with antique pendulum clocks, taxidermy, and curios",
+    "south": "Street-facing shopfront with leaded stained glass transom window, security accordion gate, and brass entrance door with bell",
+    "east": "Curio glass display counter running north-south with velvet jewelry lining and heavy mechanical brass cash register",
+    "west": "Exposed brick wall adorned with framed vintage nautical charts, antique mirrors in tarnished gilt frames, and pawn ledger safe"
+  },
+  "zones": [
+    {
+      "id": "appraiser_counter_zone",
+      "posture": "standing",
+      "furniture": "antique wooden counter with velvet pad",
+      "facing": "west",
+      "wall": "east",
+      "role": "appraiser",
+      "description": "Standing behind the glass appraisal counter inspecting items in Command Position."
+    },
+    {
+      "id": "customer_counter_zone",
+      "posture": "standing",
+      "furniture": "customer side of glass counter",
+      "facing": "east",
+      "wall": "west",
+      "role": "customer",
+      "description": "Standing on the customer side of the appraisal counter presenting an object."
+    },
+    {
+      "id": "curio_shelf_zone",
+      "posture": "standing",
+      "furniture": "tall mahogany curio cabinet",
+      "facing": "south",
+      "wall": "north",
+      "role": "browsing",
+      "description": "Standing before the floor-to-ceiling artifact shelves examining curios."
+    },
+    {
+      "id": "shop_entrance_zone",
+      "posture": "standing",
+      "furniture": "shop entrance doorway threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering through the shop doorway with brass shopkeeper bell overhead."
+    },
+    {
+      "id": "back_safe_zone",
+      "posture": "standing",
+      "furniture": "heavy cast-iron floor safe",
+      "facing": "east",
+      "wall": "west",
+      "role": "secure_storage",
+      "description": "At the antique combination floor safe retrieving locked items."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$BRASS_SCALES",
+      "placement_type": "surface",
+      "zone": "appraiser_counter_zone",
+      "surface": "display_counter",
+      "character": null,
+      "prompt": "Antique brass balance beam scale with precision calibration gram weights",
+      "role": "tool"
+    },
+    {
+      "id": "$JEWELER_LOUPE",
+      "placement_type": "surface",
+      "zone": "appraiser_counter_zone",
+      "surface": "display_counter",
+      "character": null,
+      "prompt": "Brass monocular jeweler inspection loupe on wooden appraisal stand",
+      "role": "tool"
+    },
+    {
+      "id": "$CURSED_LEDGER",
+      "placement_type": "surface",
+      "zone": "appraiser_counter_zone",
+      "surface": "display_counter",
+      "character": null,
+      "prompt": "Heavy leather-bound pawn transaction ledger book with brass lock clasp",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux warm sepia ambient fill",
+    "key": "0.85 lux warm 2700K pool from green glass banker lamp",
+    "fill": "0.35 lux warm chandelier bounce",
+    "practical": "Motivated practical lighting matching glowing glass display cases and brass accent lamps"
+  },
+  "compatible_archetypes": [
+    "across_a_counter_2p",
+    "office_desk_2p",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "retail_counter",
+  "lighting_preset": "antique_curio_pawn_shop",
+  "dressing_kits": [
+    "convenience_store_kit",
+    "architectural_trim"
+  ]
+}
+

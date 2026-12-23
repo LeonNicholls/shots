@@ -1,0 +1,516 @@
+{
+  "set_id": "botanical_glasshouse_study",
+  "blend_path": "blender/sets/botanical_glasshouse_study.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    7.4,
+    8.4,
+    3.96
+  ],
+  "lighting_style": "interior nocturnal dusk with warm candlelight accents",
+  "lighting_preset": "nocturnal_candlelight",
+  "summary": "A moody Victorian botanical glasshouse conservatory illuminated by dusk light and a warm chamberstick candle.",
+  "description": "This atmospheric Victorian conservatory features a condensation-beaded wrought-iron glass roof, weathered limestone knee-walls, and a damp slate flagstone floor. Filled with lush botanical specimens like Night-Blooming Cereus cacti and Boston ferns, the space centers around a dark-walnut writing and potting bench. A 5:1 nocturnal-dusk and candlelight lighting scheme casts an intimate, mysterious glow across the vintage apothecary props, brass misting pipes, and terracotta pots.",
+  "keywords": [
+    "Victorian",
+    "conservatory",
+    "glasshouse",
+    "greenhouse",
+    "botanical",
+    "nocturnal",
+    "candlelight",
+    "potting bench",
+    "plants",
+    "cacti",
+    "ferns",
+    "wrought-iron",
+    "limestone",
+    "slate floor",
+    "moody",
+    "historical",
+    "apothecary"
+  ],
+  "compatible_archetypes": [
+    "table_seated_3_to_6p",
+    "interior_standing_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "Backdrop_East_Garden_Anchor_zone",
+      "blender_name": "Backdrop_East_Garden_Anchor",
+      "aliases": [
+        "Backdrop_East_Garden_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Backdrop_North_Garden_Anchor_zone",
+      "blender_name": "Backdrop_North_Garden_Anchor",
+      "aliases": [
+        "Backdrop_North_Garden_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Backdrop_South_Garden_Anchor_zone",
+      "blender_name": "Backdrop_South_Garden_Anchor",
+      "aliases": [
+        "Backdrop_South_Garden_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Backdrop_West_Garden_Anchor_zone",
+      "blender_name": "Backdrop_West_Garden_Anchor",
+      "aliases": [
+        "Backdrop_West_Garden_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "door_threshold_zone",
+      "blender_name": "door_threshold_zone",
+      "aliases": [
+        "door_threshold_zone",
+        "conservatory door",
+        "door",
+        "entrance",
+        "threshold"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P"
+      ]
+    },
+    {
+      "name": "potting_bench_zone",
+      "blender_name": "potting_bench_zone",
+      "aliases": [
+        "potting_bench_zone",
+        "potting bench",
+        "desk",
+        "table",
+        "writing bench"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P"
+      ]
+    },
+    {
+      "name": "specimen_shelf_zone",
+      "blender_name": "specimen_shelf_zone",
+      "aliases": [
+        "specimen_shelf_zone",
+        "specimen shelf",
+        "west shelf",
+        "cereus shelf"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "care_letters",
+      "blender_name": "CARE_LETTERS",
+      "aliases": [
+        "care_letters",
+        "care letters",
+        "envelopes",
+        "stationery"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.82,
+        3.35,
+        0.77
+      ]
+    },
+    {
+      "name": "ink_bottle",
+      "blender_name": "INK_BOTTLE",
+      "aliases": [
+        "ink_bottle",
+        "ink bottle",
+        "inkwell"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.58,
+        3.37,
+        0.77
+      ]
+    },
+    {
+      "name": "sealing_wax_stamp",
+      "blender_name": "SEALING_WAX_STAMP",
+      "aliases": [
+        "sealing_wax_stamp",
+        "sealing wax",
+        "spirit lamp"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.48,
+        3.33,
+        0.77
+      ]
+    },
+    {
+      "name": "terracotta_pots",
+      "blender_name": "TERRACOTTA_POTS",
+      "aliases": [
+        "terracotta_pots",
+        "terracotta pots",
+        "numbered pots"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        3.57,
+        0.77
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "weathered limestone knee-wall with glass panes above, anchored by a dark-walnut writing and potting bench dressed with terracotta pots, writing correspondence, and a candle",
+    "south": "weathered limestone knee-wall with glass panes above, featuring an arched entrance doorway flanked by Boston ferns",
+    "east": "weathered limestone knee-wall with glass panes above, lined with tiered cedar staging racks and vintage cast-iron radiators",
+    "west": "weathered limestone knee-wall with glass panes above, featuring a specimen shelf of tall Night-Blooming Cereus cacti and vintage cast-iron radiators"
+  },
+  "cameras": [
+    {
+      "name": "CAM_door_threshold_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        0.15,
+        -2.0,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        0.25,
+        -1.4,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        1.65,
+        -3.15,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.1,
+        -2.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        -0.0,
+        -0.464
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.85,
+        2.35,
+        1.62
+      ],
+      "rotation_euler_rad": [
+        1.492,
+        0.0,
+        2.724
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 16.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -1.8,
+        1.38
+      ],
+      "rotation_euler_rad": [
+        1.555,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_potting_bench_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "potting_bench",
+      "location": [
+        -1.32,
+        2.152,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.306
+      ]
+    },
+    {
+      "name": "CAM_potting_bench_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "potting_bench",
+      "location": [
+        0.25,
+        3.95,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.97
+      ]
+    },
+    {
+      "name": "CAM_potting_bench_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "potting_bench",
+      "location": [
+        1.65,
+        2.51,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_potting_bench_specimen_shelf_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "potting_bench+specimen_shelf",
+      "location": [
+        -0.967,
+        -0.405,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        0.103
+      ]
+    },
+    {
+      "name": "CAM_potting_bench_to_specimen_shelf_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "specimen_shelf",
+      "location": [
+        0.489,
+        2.158,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.521,
+        -0.0,
+        1.54
+      ]
+    },
+    {
+      "name": "CAM_specimen_shelf_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "specimen_shelf",
+      "location": [
+        -1.145,
+        2.17,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.512
+      ]
+    },
+    {
+      "name": "CAM_specimen_shelf_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "specimen_shelf",
+      "location": [
+        -3.45,
+        2.5,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.831
+      ]
+    },
+    {
+      "name": "CAM_specimen_shelf_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "specimen_shelf",
+      "location": [
+        -2.51,
+        3.9,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_specimen_shelf_to_potting_bench_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "potting_bench",
+      "location": [
+        -2.916,
+        1.806,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.521,
+        0.0,
+        -1.334
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

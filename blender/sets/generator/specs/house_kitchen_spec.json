@@ -1,0 +1,114 @@
+{
+  "set_id": "house_kitchen",
+  "slug": "INT. RESIDENCE KITCHEN - DAY",
+  "description": "Suburban middle-class kitchen with central island \u2014 5.5m \u00d7 4.5m\n\u00d7 2.7m. Designed for the two canonical micro-drama kitchen beats:\nmeal-prep (working at island prep side, sink, or stove) and\nlate-night confrontation (two characters separated by the island\nas a physical/emotional barrier).\n\nLayout (origin at floor center):\n  - North wall: continuous L-counter run with sink (centered, with\n    window above for backlight), stove east of sink, fridge against\n    the east wall.\n  - Island: 2.4m \u00d7 1.0m base centered slightly south of room center.\n    Counter top has a 0.30m overhang on the south side for bar-stool\n    seating.\n  - South wall: doorway near the east corner (x=+1.5) so anyone\n    entering sees the island broadside, with sink/stove visible\n    in the back.\n  - Window above sink (north wall) \u2014 afternoon light source, also\n    creates \"silhouette at sink\" beats with character backlit.\n  - 2 warm pendants over island + 4 cool recessed cans + range hood\n    downlight = layered three-source kitchen lighting.\n\nAction zones:\n  island_prep_side    \u2014 north side of island, working at counter\n  island_seating_side \u2014 south side at bar stools\n  sink_zone           \u2014 at the kitchen sink (working, looking out)\n  stove_zone          \u2014 at the cooktop (cooking, back to camera)\n  fridge_zone         \u2014 at the fridge\n  doorway_zone        \u2014 south wall doorway\n\nProp attachment snaps:\n  island_top_W/C/E    \u2014 surfaces along the island top\n  counter_top_W/E     \u2014 north wall counter surfaces\n  stove_burner        \u2014 pot/pan position on cooktop\n  sink_basin          \u2014 items in the sink (mug, vegetables)\n  fridge_top          \u2014 items on top of the fridge (cookbooks)",
+  "dimensions_m": [
+    5.5,
+    5.0,
+    2.8
+  ],
+  "walls": {
+    "north": "Continuous l-counter run with sink (centered, with with cabinetry and window",
+    "south": "With doorway near east corner with dining or hallway threshold",
+    "east": "Full, no openings with refrigerator and pantry",
+    "west": "Full, no openings with sink and prep counter"
+  },
+  "zones": [
+    {
+      "id": "cook_prep_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "cook",
+      "description": "Standing behind the counter preparing food/drinks, commanding the room."
+    },
+    {
+      "id": "counter_stools_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated on stool at counter facing the cook."
+    },
+    {
+      "id": "refrigerator_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "east",
+      "wall": "west",
+      "role": "prep",
+      "description": "At the refrigerator retrieving ingredients."
+    },
+    {
+      "id": "entry_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering through the kitchen doorway threshold."
+    },
+    {
+      "id": "island_prep_side",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "island_seating_side",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "sink_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "stove_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "kitchen_counter_2p",
+    "table_seated_3_to_6p",
+    "across_a_counter_2p"
+  ],
+  "cinematic_trope": "residential_kitchen",
+  "lighting_preset": "house_kitchen",
+  "dressing_kits": [
+    "house_kitchen_kit",
+    "architectural_trim"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+    "genre_id": "walk_and_talk",
+    "name": "The Walkthrough (Multi-Room Walk & Talk)",
+    "description": "Continuous real-time two-person dramas moving through 3 connected interior rooms or spaces (e.g., front hall -> kitchen -> back patio; lobby -> corridor -> freight elevator) where each doorway threshold shifts the power dynamic and every part visits at least two spaces.",
+    "structure": {
+        "parts": 5,
+        "part_names": [
+            "Part 1: Front Threshold",
+            "Part 2: Moving Through the Core",
+            "Part 3: The Back Room",
+            "Part 4: Retracing Steps",
+            "Part 5: The Final Doorway"
+        ],
+        "target_duration_per_part_seconds": 90,
+        "total_duration_minutes": 7.5
+    },
+    "rules": {
+        "max_locations": 3,
+        "allowed_locations": [
+            "Three contiguous, physically connected spaces that characters can walk between in real time (e.g., Front Living Room, Galley Kitchen, and Back Sunroom/Patio; or Office Bullpen, Glass Hallway, and Server Room)"
+        ],
+        "max_characters": 2,
+        "character_archetypes": [
+            "The Guide / Inspector / Departing Partner leading the walk through the spaces",
+            "The Counterpart following, questioning, or contesting each room's history"
+        ],
+        "pacing": "Propulsive, mobile, and threshold-driven. Characters never stay static in a single room for a full part — every part crosses at least one doorway between two connected sets.",
+        "twist_requirement": "Reaching the third space forces an irreversible reckoning, admission, or discovery that makes them retrace their steps and confront an earlier room in a new light."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "framing_guidelines": "Use doorways, hallways, and room-to-room depth apertures that naturally fit 9:16 framing, staging one character in the foreground room and the other across the threshold when tension peaks.",
+        "hook_duration_seconds": 5
+    },
+    "cinematic_tropes": [
+        "Three distinct connected sets with clear threshold crossings in every part",
+        "Leading and following staging along corridors and through doorways",
+        "Room-specific environmental props (clipboards, keys, light switches, packing boxes) triggered as they pass through",
+        "Distinct lighting color temperature or acoustic texture for each of the three connected spaces"
+    ],
+    "capability_profile": {
+        "primary_axes": [
+            "WT",
+            "MS",
+            "MV"
+        ],
+        "secondary_axes": [
+            "C2",
+            "DIR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 2,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 3,
+            "require_zone_shift_per_beat": true,
+            "connected_rooms_walk": true
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 3,
+            "max_sets": 3,
+            "min_sets_per_part": 2
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile",
+                "three_quarter_back"
+            ],
+            "min_two_shots": 4
+        },
+        "constraint_directives": [
+            "Multi-Set Walk-and-Talk (WT / MS): Define 3 distinct, physically connected sets in `locations`, and ensure EVERY part of the script visits at least 2 of those sets with explicit scene headings (`INT. ...` / `EXT. ...`) as the characters walk and talk.",
+            "Zone Traversal (MV): Move the characters across thresholds and zones from beat to beat rather than parking them in a single static conversation spot.",
+            "Both characters speak in every part."
+        ]
+    }
+}

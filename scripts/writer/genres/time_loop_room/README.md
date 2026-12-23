@@ -1,0 +1,13 @@
+Time Loop Room — same minimal load as genre open_line, but it inverts the challenge: instead of avoiding regeneration drift, it measures it, since the same #SET gets generated repeatedly and the deltas between loops are supposed to be authored, not accidental. That would tell you exactly how much continuity your set/zone conditioning actually buys.
+
+Done — **"Time Loop Room"** genre spec plus *Room 408*, a four-loop example. The design decisions that matter for the pipeline:
+
+**The `== LOOP ==` header block is the big extension.** It declares four things: the `trigger` (opening the door), the `reset_state` (Iris's blocking plus every prop's placement at wake), the `persists` list (only the `$NOTEBOOK`), and — most importantly — an `anchors` list (clock hands at 3:33, neon blink rhythm, quilt rumple, needle position). The anchors list is your continuity QC checklist made machine-readable: after each loop's generation, those are the exact details to diff against the reference frame.
+
+**The `>RESET.` directive compiles to shot reuse, not regeneration.** Every loop opens on one canonical wake shot — generate it once, replay it verbatim. That's free, guaranteed continuity at each loop boundary, and it makes drift *measurable*: every other shot in the film can be scored against that fixed reference. This is also why the genre is the ideal instrumentation piece — same `#SET`, same conditioning, generated dozens of times, with the deltas supposed to be authored rather than accidental.
+
+**Persistent state is authored per-loop via `state(loop_n)`.** The notebook's four declared states (3 tallies → 47 → 48 + the message → the final instruction) are the entire narrative payload, each delivered as an insert ECU — the shot type models handle best. Fair Play holds: the notebook and its impossible accumulation are fully shown in Part 2, the self-message lands in Part 3, and Part 4's checkmate is pure restraint — the loop breaks when she *doesn't* act, proven by the anchor prop finally changing (3:33 → 3:34), with the required `>RESET.` conspicuously withheld.
+
+**Generation load is even lighter than *The Same Storm*:** one face, one set, four zones, five props, and heavy conditioning reuse since beats sharing a name across `loop:` values (the repeated `wake`) can share camera and blocking passes.
+
+Between the two (open_line, time_loop_room) you now have a complementary test pair: *The Open Line* stresses the audio/voice layer with minimal visual risk, and *Room 408* stresses visual continuity with minimal audio risk. Running both through the pipeline would isolate which layer contributes more error.

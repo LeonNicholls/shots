@@ -1,0 +1,118 @@
+{
+  "set_id": "police_captain_office",
+  "slug": "INT. POLICE PRECINCT CAPTAIN OFFICE - DAY",
+  "description": "Police captain's office (standalone) \u2014 4.5m \u00d7 5.0m \u00d7 2.7m,\nlong axis north-south. The canonical \"you're off the case\"\nset: distinct from the captain's office embedded in the bullpen\nNE corner \u2014 this version has full walls (not glass partitions),\na window with city view (not interior glass to the bullpen),\nand richer dressing for scenes where the captain's office is\nthe focus.\n\nLayout (origin at floor center, long axis north-south):\n  - Door on south wall at x=-1.5 \u2014 visitor enters and faces\n    the captain across the room (the iconic \"summons to the\n    captain's office\" entry composition)\n  - Captain's desk at the north end, large executive desk\n    (1.80 \u00d7 0.85m) facing south toward the visitor\n  - Captain's executive chair behind the desk\n  - 2 visitor chairs in front of the desk, facing north\n  - Window on north wall behind the captain \u2014 daylight backdrop\n    (city view), enables silhouette compositions and the\n    \"captain rising from chair against the city\" beat\n  - Bookshelves on east wall (2 units, NB2 paints law books,\n    case files, awards)\n  - Filing cabinets on west wall (2 units)\n  - Floor: WOOD_DARK (executive feel; departs from the\n    institutional LINOLEUM_PALE of the hospital corridor and\n    the WALL_PAINT_INSTITUTIONAL_GREEN of the interrogation room)\n  - 2 ceiling recessed cans (warm executive lighting, NOT\n    fluorescent troffers like the bullpen) + desk lamp + window\n    daylight shaft\n  - Computer monitor + desk lamp on the desk surface\n\nAction zones (7) \u2014 the cinematic vocabulary of captain's-office\nscenes:\n  captain_at_desk_zone        \u2014 captain seated, the dressing-down\n                                posture, on-the-phone-with-mayor\n  captain_standing_zone       \u2014 captain behind desk, leaning over\n                                or rising; faces both south\n                                (toward visitor) and north\n                                (toward window)\n  visitor_chair_W_zone        \u2014 detective seated, getting reamed\n  visitor_chair_E_zone        \u2014 detective seated (or partner)\n  before_desk_standing_zone   \u2014 \"I won't sit down\" defiance pose,\n                                eye-level with seated captain\n  at_window_zone              \u2014 captain or detective at window,\n                                looking out at the city (the\n                                contemplation beat, \"the night\n                                we lost three officers\")\n  door_threshold_zone         \u2014 at door, entering or leaving;\n                                the dramatic exit (\"we're done\n                                here\") position\n\nIconic shots this set is built for:\n  - Dressing-down two-shot: camera south of desk looking north,\n    captain seated mid-frame, detective(s) in foreground in\n    visitor chairs (back of head visible), captain in focus\n  - Silhouette at window: captain backlit by daylight, visible\n    from south side of room\n  - Wide establishing: from door looking in, captain at desk,\n    full scope of office visible\n  - Phone call with mayor: tight on captain at desk, hand\n    gripping receiver, free hand on temple",
+  "dimensions_m": [
+    5.0,
+    6.0,
+    3.0
+  ],
+  "walls": {
+    "north": "With window with window or credenza backdrop",
+    "south": "With door with entrance door",
+    "east": "Solid with side wall storage",
+    "west": "Solid with side wall storage"
+  },
+  "zones": [
+    {
+      "id": "captain_at_desk_zone",
+      "posture": "seated",
+      "furniture": "desk",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Seated behind the desk in the authority command position facing visitors and the entrance door."
+    },
+    {
+      "id": "captain_standing_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Standing behind the desk leaning over or rising, facing the visitor across the desk."
+    },
+    {
+      "id": "visitor_chair_w_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the west visitor chair in front of the desk, facing the host."
+    },
+    {
+      "id": "visitor_chair_e_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the east visitor chair in front of the desk, facing the host."
+    },
+    {
+      "id": "before_desk_standing_zone",
+      "posture": "standing",
+      "furniture": "desk",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Standing defiantly in front of the desk, eye-level with the seated host."
+    },
+    {
+      "id": "door_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the entrance door, entering or dramatically exiting the room."
+    },
+    {
+      "id": "at_window_zone",
+      "posture": "standing",
+      "furniture": "window sill area",
+      "facing": "south",
+      "wall": "north",
+      "role": "observer",
+      "description": "At the window behind the desk, looking out over the city or turning toward the room."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$CASE_DOSSIER",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$DESK_LAMP",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "office_executive_desk",
+    "monologue_solo"
+  ],
+  "cinematic_trope": "executive_office",
+  "lighting_preset": "police_captain_office",
+  "dressing_kits": [
+    "police_captain_office_kit",
+    "cable_run_bundle"
+  ]
+}

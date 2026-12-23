@@ -1,0 +1,812 @@
+{
+  "set_id": "the_oak_room_private_alcove_booth",
+  "blend_path": "blender/sets/the_oak_room_private_alcove_booth.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    6.15,
+    4.13,
+    3.3
+  ],
+  "lighting_style": "intimate moody lounge",
+  "lighting_preset": "intimate_sconce_booth_noir",
+  "summary": "A secluded, high-backed oxblood leather booth within a hushed, luxury hotel dining lounge.",
+  "description": "An opulent, private dining alcove featuring rich oxblood leather and dark oak, designed for clandestine meetings and quiet observations. The atmosphere is heavy with tension and luxury, illuminated by warm, low-level brass lighting.",
+  "keywords": [
+    "luxury",
+    "secluded",
+    "booth",
+    "oxblood",
+    "leather",
+    "hotel",
+    "dining",
+    "clandestine",
+    "noir",
+    "opulent",
+    "private"
+  ],
+  "compatible_archetypes": [
+    "table_seated_3_to_6p",
+    "interior_standing_3p"
+  ],
+  "action_zones": [
+    {
+      "name": "alcove_curtain_entry_zone",
+      "blender_name": "alcove_curtain_entry_zone",
+      "aliases": [
+        "alcove_curtain_entry_zone",
+        "alcove_entry",
+        "doorway"
+      ],
+      "archetype_tags": [
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -1.35,
+        0.68,
+        0.0
+      ],
+      "surface_object": "entry_side_table"
+    },
+    {
+      "name": "booth_table_zone",
+      "blender_name": "booth_table_zone",
+      "aliases": [
+        "booth_table_zone",
+        "booth",
+        "table"
+      ],
+      "archetype_tags": [
+        "table_seated_3_to_6p",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.45,
+        1.083,
+        0.0
+      ],
+      "chair_object": "booth_banquette_north",
+      "surface_object": "dining_table",
+      "seat_pan_z": 0.48
+    },
+    {
+      "name": "waiter_stand_zone",
+      "blender_name": "waiter_stand_zone",
+      "aliases": [
+        "waiter_stand_zone",
+        "service_stand"
+      ],
+      "archetype_tags": [
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        0.955,
+        -0.86,
+        0.0
+      ],
+      "surface_object": "waiter_stand"
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "apron",
+      "blender_name": "APRON",
+      "aliases": [
+        "apron"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.65,
+        0.62,
+        0.762
+      ]
+    },
+    {
+      "name": "concierge_apron",
+      "blender_name": "HERO_PROP_concierge_apron",
+      "aliases": [
+        "concierge_apron",
+        "Folded Dark Concierge Apron"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.898,
+        0.824,
+        0.762
+      ],
+      "prop_id": "APRON"
+    },
+    {
+      "name": "key_10_card",
+      "blender_name": "HERO_PROP_key_10_card",
+      "aliases": [
+        "key_10_card",
+        "Brass Key Override Card No 10"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.807,
+        -0.99,
+        0.874
+      ],
+      "prop_id": "KEY_10"
+    },
+    {
+      "name": "porcelain_saucer",
+      "blender_name": "HERO_PROP_porcelain_saucer",
+      "aliases": [
+        "porcelain_saucer",
+        "White Porcelain Saucer"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.939,
+        0.425,
+        0.782
+      ],
+      "prop_id": "SAUCER"
+    },
+    {
+      "name": "silver_serving_tray",
+      "blender_name": "HERO_PROP_silver_serving_tray",
+      "aliases": [
+        "silver_serving_tray",
+        "Polished Silver Serving Tray"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.423,
+        0.62,
+        0.762
+      ],
+      "prop_id": "TRAY"
+    },
+    {
+      "name": "wine_glass_accent",
+      "blender_name": "HERO_PROP_wine_glass_accent",
+      "aliases": [
+        "wine_glass_accent",
+        "Stemmed Red Wine Glass"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.968,
+        0.662,
+        0.762
+      ],
+      "prop_id": "wine_glass_accent"
+    },
+    {
+      "name": "key_10",
+      "blender_name": "KEY_10",
+      "aliases": [
+        "key_10"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.95,
+        -0.99,
+        0.802
+      ]
+    },
+    {
+      "name": "saucer",
+      "blender_name": "SAUCER",
+      "aliases": [
+        "saucer"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.65,
+        0.62,
+        0.762
+      ]
+    },
+    {
+      "name": "tray",
+      "blender_name": "TRAY",
+      "aliases": [
+        "tray"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.65,
+        0.62,
+        0.762
+      ]
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "APRON",
+      "blender_name": "Prop_APRON",
+      "location": [
+        0.898,
+        0.824,
+        0.762
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "KEY_10",
+      "blender_name": "Prop_KEY_10",
+      "location": [
+        -0.807,
+        -0.99,
+        0.874
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "SAUCER",
+      "blender_name": "Prop_SAUCER",
+      "location": [
+        0.939,
+        0.425,
+        0.782
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "TRAY",
+      "blender_name": "Prop_TRAY",
+      "location": [
+        0.423,
+        0.62,
+        0.762
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "WINE_GLASS_ACCENT",
+      "blender_name": "Prop_WINE_GLASS_ACCENT",
+      "location": [
+        0.968,
+        0.662,
+        0.762
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Curved oxblood tufted leather banquette backed by dark oak paneling and a beveled antique mirror.",
+    "south": "Etched leaded-glass privacy partition and a low mahogany half-wall screening the booth from the empty lounge.",
+    "east": "Dark oak wainscoting with a warm brass wall sconce and a small wooden waiter's stand holding menus and napkins.",
+    "west": "Heavy brocade alcove curtain pulled partially closed beside a framed oil still-life and a discreet service bell."
+  },
+  "cameras": [
+    {
+      "name": "CAM_alcove_curtain_entry_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "alcove_curtain_entry",
+      "location": [
+        -0.105,
+        0.113,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.143
+      ]
+    },
+    {
+      "name": "CAM_alcove_curtain_entry_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "alcove_curtain_entry",
+      "location": [
+        0.4,
+        0.43,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_alcove_curtain_entry_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "alcove_curtain_entry",
+      "location": [
+        -1.35,
+        -0.97,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_alcove_curtain_entry_to_waiter_stand_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiter_stand",
+      "location": [
+        -1.502,
+        1.263,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        0.0,
+        -2.283
+      ]
+    },
+    {
+      "name": "CAM_alcove_curtain_entry_waiter_stand_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "alcove_curtain_entry+waiter_stand",
+      "location": [
+        1.358,
+        1.7,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.508,
+        0.0,
+        2.426
+      ]
+    },
+    {
+      "name": "CAM_booth_table_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "booth_table",
+      "location": [
+        0.3,
+        -0.067,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_booth_table_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "booth_table",
+      "location": [
+        0.2,
+        -0.667,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_booth_table_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "booth_table",
+      "location": [
+        -1.2,
+        1.083,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.764,
+        0.912,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.307,
+        0.0,
+        2.092
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.008,
+        -1.596,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.299,
+        0.0,
+        -0.536
+      ]
+    },
+    {
+      "name": "CAM_waiter_stand_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiter_stand",
+      "location": [
+        -0.045,
+        0.073,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.321
+      ]
+    },
+    {
+      "name": "CAM_waiter_stand_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiter_stand",
+      "location": [
+        -0.795,
+        -0.61,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_waiter_stand_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiter_stand",
+      "location": [
+        0.955,
+        0.79,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_waiter_stand_to_alcove_curtain_entry_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "alcove_curtain_entry",
+      "location": [
+        1.551,
+        -0.777,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        -0.0,
+        1.105
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_alcove_curtain_entry_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_entry_alcove_back",
+        "alcove_entry_alcove_north",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_alcove_curtain_entry_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "alcove_entry_alcove_back",
+        "alcove_entry_alcove_north",
+        "alcove_entry_alcove_south",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_alcove_curtain_entry_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_alcove_curtain_entry_to_waiter_stand_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "wainscoting_east",
+        "window_leaded_glass_partition_east"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_alcove_curtain_entry_waiter_stand_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "service_bell",
+        "south_pier",
+        "wainscoting_south",
+        "west_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_booth_table_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "booth_banquette_north",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_booth_table_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "antique_mirror",
+        "booth_banquette_north",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_booth_table_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "booth_banquette_east_return",
+        "booth_banquette_north",
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "West",
+      "visible_features": [
+        "alcove_entry_alcove_back",
+        "entry_side_table",
+        "framed_still_life",
+        "wainscoting_south",
+        "window_leaded_glass_partition_west"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "arearug_rug_dining",
+        "booth_banquette_east_return",
+        "booth_banquette_north",
+        "dining_table",
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_waiter_stand_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "south_pier_end",
+        "window_leaded_glass_partition_east"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_waiter_stand_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "sconce_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_waiter_stand_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "window_leaded_glass_partition_east"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_waiter_stand_to_alcove_curtain_entry_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_entry_alcove_back",
+        "alcove_entry_alcove_north",
+        "north_pier_end",
+        "wainscoting_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true,
+  "layout_blueprint": "restaurant_booth"
+}

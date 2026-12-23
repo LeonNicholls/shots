@@ -1,0 +1,8 @@
+{
+  "track_id": "simple_shapes_fallback_20260429",
+  "type": "chore",
+  "status": "new",
+  "created_at": "2026-04-29T00:00:00Z",
+  "updated_at": "2026-04-29T00:00:00Z",
+  "description": "The use of OpenPose poses ('@poses' folder) and the use of rigged meshes ('@blender/female_base_mesh.blend' and '@blender/male_base_mesh.blend') isn't working as expected. Instead of using poses and meshes, just fall back on character representation using simple shapes (which is the current fallback design). Remove the poses and meshes code and dependencies."
+}

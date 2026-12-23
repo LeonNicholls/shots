@@ -1,0 +1,314 @@
+{
+  "set_id": "apartment_loft",
+  "dimensions": {
+    "width": 8.0,
+    "depth": 9.0,
+    "height": 3.5
+  },
+  "floor": {
+    "material": "WOOD_MEDIUM"
+  },
+  "ceiling": {
+    "material": "WALL_PAINT_OFF_WHITE"
+  },
+  "walls": [
+    {
+      "side": "N",
+      "material": "RUSTED_METAL_WARM",
+      "openings": [
+        {
+          "type": "window",
+          "width": 3.0,
+          "height": 2.0,
+          "offset_x": 0.5
+        }
+      ]
+    },
+    {
+      "side": "S",
+      "material": "WALL_PAINT_OFF_WHITE",
+      "openings": [
+        {
+          "type": "door",
+          "width": 1.0,
+          "height": 2.1,
+          "offset_x": 2.5
+        }
+      ]
+    },
+    {
+      "side": "E",
+      "material": "WALL_PAINT_OFF_WHITE"
+    },
+    {
+      "side": "W",
+      "material": "WALL_PAINT_OFF_WHITE"
+    }
+  ],
+  "furniture": [
+    {
+      "name": "bedroom_half_wall",
+      "type": "box",
+      "size": [3.0, 0.10, 1.40],
+      "location": [-2.5, 1.0, 0.70],
+      "material": "WALL_PAINT_OFF_WHITE"
+    },
+    {
+      "name": "bed_frame",
+      "type": "box",
+      "size": [2.0, 1.5, 0.35],
+      "location": [-2.95, 2.75, 0.175],
+      "material": "WOOD_DARK"
+    },
+    {
+      "name": "bed_mattress",
+      "type": "box",
+      "size": [1.9, 1.4, 0.20],
+      "location": [-2.95, 2.75, 0.45],
+      "material": "FABRIC_NEUTRAL"
+    },
+    {
+      "name": "nightstand_north",
+      "type": "box",
+      "size": [0.50, 0.50, 0.55],
+      "location": [-3.5, 3.65, 0.275],
+      "material": "WOOD_DARK"
+    },
+    {
+      "name": "nightstand_south",
+      "type": "box",
+      "size": [0.50, 0.50, 0.55],
+      "location": [-3.5, 1.85, 0.275],
+      "material": "WOOD_DARK"
+    },
+    {
+      "name": "sofa_base",
+      "type": "box",
+      "size": [2.20, 0.90, 0.45],
+      "location": [-1.5, -2.0, 0.225],
+      "material": "FABRIC_NEUTRAL"
+    },
+    {
+      "name": "sofa_backrest",
+      "type": "box",
+      "size": [2.20, 0.25, 0.45],
+      "location": [-1.5, -2.325, 0.675],
+      "material": "FABRIC_NEUTRAL"
+    },
+    {
+      "name": "coffee_table",
+      "type": "box",
+      "size": [1.20, 0.60, 0.40],
+      "location": [-1.5, -0.30, 0.20],
+      "material": "WOOD_DARK"
+    },
+    {
+      "name": "armchair_base",
+      "type": "box",
+      "size": [0.90, 0.85, 0.45],
+      "location": [0, -0.30, 0.225],
+      "material": "FABRIC_NEUTRAL"
+    },
+    {
+      "name": "armchair_back",
+      "type": "box",
+      "size": [0.25, 0.85, 0.45],
+      "location": [0.325, -0.30, 0.675],
+      "material": "FABRIC_NEUTRAL"
+    },
+    {
+      "name": "kitchen_counter_base",
+      "type": "box",
+      "size": [0.50, 4.0, 0.88],
+      "location": [3.75, 1.0, 0.44],
+      "material": "WOOD_DARK"
+    },
+    {
+      "name": "kitchen_counter_top",
+      "type": "box",
+      "size": [0.60, 4.0, 0.04],
+      "location": [3.70, 1.0, 0.90],
+      "material": "STONE_COUNTER_LIGHT"
+    },
+    {
+      "name": "refrigerator",
+      "type": "box",
+      "size": [0.65, 0.80, 1.80],
+      "location": [3.675, 3.40, 0.90],
+      "material": "METAL_BRUSHED_STEEL"
+    },
+    {
+      "name": "fire_escape_platform",
+      "type": "box",
+      "size": [1.50, 0.80, 0.05],
+      "location": [0.50, 4.90, 0.025],
+      "material": "RUSTED_METAL_WARM"
+    }
+  ],
+  "lights": [
+    {
+      "name": "ambient_top",
+      "type": "area",
+      "energy": 300,
+      "color": [1.0, 0.97, 0.92],
+      "location": [0, 0, 3.45],
+      "size": [4.0, 4.5]
+    },
+    {
+      "name": "window_sunlight",
+      "type": "area",
+      "energy": 600,
+      "color": [0.85, 0.92, 1.0],
+      "location": [0.50, 4.4, 2.0],
+      "size": [3.0, 2.0]
+    },
+    {
+      "name": "pendant_kitchen",
+      "type": "point",
+      "energy": 60,
+      "color": [1.0, 0.88, 0.70],
+      "location": [3.50, 1.0, 2.50],
+      "radius": 0.15
+    },
+    {
+      "name": "pendant_bedroom",
+      "type": "point",
+      "energy": 40,
+      "color": [1.0, 0.85, 0.65],
+      "location": [-2.93, 2.75, 2.40],
+      "radius": 0.15
+    }
+  ],
+  "action_zones": [
+    {
+      "name": "sofa_zone",
+      "location": [-1.5, -1.525, 0.45],
+      "facing_deg": 0,
+      "archetype_tags": [
+        "single_seated",
+        "on_sofa",
+        "the_loft_sofa_evening_pose",
+        "facing_window_for_city_view"
+      ]
+    },
+    {
+      "name": "armchair_zone",
+      "location": [0, -0.30, 0.45],
+      "facing_deg": 270,
+      "archetype_tags": [
+        "single_seated",
+        "on_armchair",
+        "facing_sofa_for_conversation"
+      ]
+    },
+    {
+      "name": "kitchen_counter_zone",
+      "location": [3.10, 1.0, 0],
+      "facing_deg": 90,
+      "archetype_tags": [
+        "single_close",
+        "at_kitchen_counter",
+        "cooking_breakfast",
+        "the_morning_coffee_pose"
+      ]
+    },
+    {
+      "name": "bed_zone",
+      "location": [-2.93, 1.85, 0.55],
+      "facing_deg": 180,
+      "archetype_tags": [
+        "single_seated",
+        "on_bed_edge",
+        "the_morning_wake_up_pose"
+      ]
+    },
+    {
+      "name": "window_zone",
+      "location": [0.5, 3.5, 0],
+      "facing_deg": 0,
+      "archetype_tags": [
+        "single_close",
+        "at_window",
+        "looking_out_at_city"
+      ]
+    },
+    {
+      "name": "fire_escape_zone",
+      "location": [0.5, 4.9, 0.05],
+      "facing_deg": 180,
+      "archetype_tags": [
+        "single_close",
+        "on_fire_escape",
+        "the_smoke_break_pose"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "location": [2.5, -4.0, 0],
+      "facing_deg": 0,
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_loft"
+      ]
+    }
+  ],
+  "anchor_cameras": [
+    {
+      "name": "establishing",
+      "location": [0, -3.00, 1.6],
+      "target": [0, 2.0, 1.4],
+      "focal_length": 24
+    },
+    {
+      "name": "wall_north",
+      "location": [0, -3.00, 1.5],
+      "target": [0, 4.50, 1.5],
+      "focal_length": 35
+    },
+    {
+      "name": "wall_south",
+      "location": [0, 3.00, 1.5],
+      "target": [0, -4.50, 1.5],
+      "focal_length": 35
+    },
+    {
+      "name": "wall_east",
+      "location": [-2.50, 0, 1.5],
+      "target": [4.00, 0, 1.5],
+      "focal_length": 35
+    },
+    {
+      "name": "wall_west",
+      "location": [2.50, 0, 1.5],
+      "target": [-4.00, 0, 1.5],
+      "focal_length": 35
+    }
+  ],
+  "snaps": [
+    {
+      "name": "counter_top_C",
+      "location": [3.65, 1.0, 0.96]
+    },
+    {
+      "name": "counter_top_S",
+      "location": [3.65, -0.5, 0.96]
+    },
+    {
+      "name": "coffee_table_top",
+      "location": [-1.5, -0.30, 0.40]
+    },
+    {
+      "name": "bed_top",
+      "location": [-2.93, 2.75, 0.55]
+    },
+    {
+      "name": "window_sill",
+      "location": [0.5, 4.45, 1.0]
+    },
+    {
+      "name": "fire_escape_center",
+      "location": [0.5, 4.90, 0.05]
+    }
+  ]
+}

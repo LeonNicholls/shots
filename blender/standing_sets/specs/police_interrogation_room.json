@@ -1,0 +1,191 @@
+{
+  "set_id": "police_interrogation_room",
+  "dimensions": {
+    "width": 3.0,
+    "depth": 3.5,
+    "height": 2.7
+  },
+  "floor": {
+    "material": "LINOLEUM_PALE"
+  },
+  "ceiling": {
+    "material": "WALL_PAINT_OFF_WHITE"
+  },
+  "walls": [
+    {
+      "side": "N",
+      "material": "WALL_PAINT_INSTITUTIONAL_GREEN"
+    },
+    {
+      "side": "S",
+      "material": "WALL_PAINT_INSTITUTIONAL_GREEN"
+    },
+    {
+      "side": "E",
+      "material": "WALL_PAINT_INSTITUTIONAL_GREEN",
+      "openings": [
+        {
+          "type": "door",
+          "width": 0.85,
+          "height": 2.10,
+          "offset_x": 1.0
+        }
+      ]
+    },
+    {
+      "side": "W",
+      "material": "WALL_PAINT_INSTITUTIONAL_GREEN"
+    }
+  ],
+  "furniture": [
+    {
+      "name": "interrogation_table",
+      "type": "box",
+      "size": [0.70, 1.20, 0.75],
+      "location": [0, 0, 0.375],
+      "material": "STEEL_GREY_DARK"
+    },
+    {
+      "name": "chair_suspect",
+      "type": "box",
+      "size": [0.45, 0.45, 0.45],
+      "location": [0, -0.925, 0.225],
+      "material": "PLASTIC_BLACK"
+    },
+    {
+      "name": "chair_detective",
+      "type": "box",
+      "size": [0.45, 0.45, 0.45],
+      "location": [0, 0.925, 0.225],
+      "material": "PLASTIC_BLACK"
+    },
+    {
+      "name": "mirror_panel",
+      "type": "box",
+      "size": [2.0, 0.02, 1.4],
+      "location": [0, 1.74, 1.55],
+      "material": "METAL_BRUSHED_STEEL"
+    }
+  ],
+  "lights": [
+    {
+      "name": "fluor_overhead",
+      "type": "area",
+      "energy": 400,
+      "color": [0.95, 0.98, 1.0],
+      "location": [0, 0, 2.65],
+      "size": [1.20, 0.30]
+    }
+  ],
+  "action_zones": [
+    {
+      "name": "suspect_seat_zone",
+      "location": [0, -0.925, 0.45],
+      "facing_deg": 0,
+      "archetype_tags": [
+        "single_seated",
+        "seated_at_table",
+        "suspect_position",
+        "facing_mirror",
+        "psychological_pressure",
+        "vulnerable_seat",
+        "two_shot_across_table",
+        "subject_of_interrogation"
+      ]
+    },
+    {
+      "name": "detective_seat_zone",
+      "location": [0, 0.925, 0.45],
+      "facing_deg": 180,
+      "archetype_tags": [
+        "single_seated",
+        "seated_at_table",
+        "detective_position",
+        "interrogating",
+        "back_to_mirror",
+        "two_shot_across_table",
+        "controlling_the_room"
+      ]
+    },
+    {
+      "name": "standing_over_table_zone",
+      "location": [0.65, 0, 0],
+      "facing_deg": 270,
+      "archetype_tags": [
+        "single_close",
+        "leaning_over_table",
+        "intimidating_pose",
+        "approaching_suspect",
+        "looming_over_suspect",
+        "slamming_evidence",
+        "side_of_table_lean"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "location": [1.0, 1.0, 0],
+      "facing_deg": 270,
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_interrogation",
+        "leaving_interrogation",
+        "watching_from_doorway",
+        "dramatic_entrance",
+        "slamming_door"
+      ]
+    },
+    {
+      "name": "back_corner_zone",
+      "location": [-1.0, -1.2, 0],
+      "facing_deg": 45,
+      "archetype_tags": [
+        "single_wide",
+        "shadow_observer",
+        "corner_stance",
+        "arms_crossed_observing",
+        "silent_partner_pose",
+        "waiting_in_shadows"
+      ]
+    }
+  ],
+  "anchor_cameras": [
+    {
+      "name": "master_2shot",
+      "location": [2.2, 0, 1.4],
+      "target": [0, 0, 0.8],
+      "focal_length": 35
+    },
+    {
+      "name": "cu_suspect",
+      "location": [0, 0.3, 1.2],
+      "target": [0, -0.925, 1.15],
+      "focal_length": 50
+    },
+    {
+      "name": "cu_detective",
+      "location": [0, -0.3, 1.2],
+      "target": [0, 0.925, 1.15],
+      "focal_length": 50
+    }
+  ],
+  "wall_features": {
+    "N": "One-way observation mirror (2.0m x 1.4m) dominating the north wall in dark steel frame.",
+    "S": "Solid institutional green interrogation wall behind suspect chair.",
+    "E": "Closed heavy dark wood door with brushed steel hardware.",
+    "W": "Solid institutional green interrogation room wall."
+  },
+  "summary": "Police Interrogation Room — 3.0m x 3.5m x 2.7m. Small, oppressive room with one-way mirror and center table.",
+  "iconic_shots": [
+    "Suspect illuminated by harsh overhead fluorescent looking into one-way mirror.",
+    "Detective leaning over metal table invading suspect's space from the side.",
+    "Two-shot profile across metal table with harsh chiaroscuro overhead light."
+  ],
+  "cinematic_vocabulary": [
+    "suspect_position",
+    "detective_position",
+    "leaning_over_table",
+    "two_shot_across_table"
+  ],
+  "lighting_style": "Single harsh 400W overhead fluorescent panel casting steep directional top-light."
+}

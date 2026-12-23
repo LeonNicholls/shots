@@ -1,0 +1,207 @@
+{
+  "title": "Second Bell",
+  "genre_id": "open_line",
+  "logline": "Locked in a covert listening post from dusk to deep night, a scarred crisis negotiator tracks a half-second cathedral bell echo on a hostage caller's line—realizing from the shrinking millisecond delay that there is no hostage, and the caller is walking block by block toward her door.",
+  "setting": {
+    "set_id": "fbi_listening_post",
+    "exists_in_catalog": true,
+    "slug": "INT. FBI LISTENING POST - DUSK TO NIGHT (CONTINUOUS 4-HOUR SPAN)",
+    "desc": "A cramped, claustrophobic FBI covert surveillance listening post converted from an upper-floor urban loft two blocks from St. Jude Cathedral. Slatted aluminum venetian blinds on the tall window cast sharp linear light bars across folding console tables packed with reel-to-reel audio decks, dual-trace waveform monitors, 19-inch equipment racks, and tangled coaxial cables. Across the four-hour timeline, the exterior light filtering through the blinds shifts progressively from 6:00 PM warm amber dusk, to 7:00 PM cool cobalt blue hour, to 8:00 PM deep twilight, to 9:00 PM harsh sodium-orange streetlight. Zero reflective mirrors or glass surfaces showing a second face.",
+    "zones": [
+      "ACTOR_A_office_desk_2p_zone",
+      "ACTOR_A_monologue_zone",
+      "ACTOR_A_threshold_2p_zone",
+      "Acoustic_Baffle_West_Anchor_zone",
+      "Acoustic_Baffle_South_Anchor_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@DANA",
+      "sex": "female",
+      "age": "30s",
+      "role": "Protagonist / Crisis Negotiator",
+      "dna": "Sharp-featured, hyper-focused female crisis negotiator in her late 30s with olive skin, intense dark eyes, and a distinct small white scar bisecting her left eyebrow. Dark hair pulled back into a tight, unchanging low bun. Wears an identical tailored charcoal wool blazer over a dark crew-neck top and a sleek silver single-ear communications headset ($SILVER_HEADSET) across all four hours. Zero wardrobe changes, zero hair changes.",
+      "voice": "female_calm_authoritative_negotiator",
+      "wardrobe_default": "Tailored charcoal blazer, dark crew-neck undershirt, silver tactical headset ($SILVER_HEADSET) over right ear, small scar visible through left eyebrow.",
+      "engine": "Methodical acoustic hunter who uses calm, maternal concession as bait to keep a killer on the line long enough to triangulate his exact physical vector.",
+      "tics": [
+        "Tapping the tip of her $PEN silently against the rubber mute key on $SPEAKERPHONE",
+        "Slight narrowing of her scarred left eyebrow when isolating low-frequency audio bleed"
+      ],
+      "mask_crack": "Her left thumb involuntarily traces the small scar through her left eyebrow while her breath catches for half a second when the 9:00 PM chime arrives on the phone BEFORE the window.",
+      "gait": "Controlled, predatory slow pacing along the Z-axis between the foreground console, mid-room rack, and background window/door; weight balanced on the balls of her feet.",
+      "business_default": "Adjusting the silver boom of her $SILVER_HEADSET, logging millisecond delay values in $NOTEPAD with $PEN, and riding the hardware mute switch on $SPEAKERPHONE",
+      "softening_target": "Speaks in a quiet, confessional cadence about her own exhaustion and past failures to make @GIDEON feel he is dominating the psychological tempo.",
+      "voice_profile": "Measured, velvety contralto; warm and yielding when unmuted, razor-sharp and clinical when muted.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@GIDEON",
+      "sex": "male",
+      "age": "40s",
+      "role": "Antagonist / Unseen Caller",
+      "dna": "Voice-only unseen caller; never appears in frame or reflections.",
+      "voice": "male_calculated_low_baritone",
+      "wardrobe_default": "None (voice_only)",
+      "engine": "Sadistic cat-and-mouse stalker using a fabricated hostage standoff to pin the negotiator to her desk while he walks the final four blocks to her covert listening post.",
+      "tics": [
+        "Checking the hour aloud with mock politeness",
+        "Soft rhythmic exhale into the mic capsule before making a demand"
+      ],
+      "mask_crack": "A sharp, involuntary intake of breath and a metallic stairwell click when @DANA asks him to hold up his watch to the 'foundry pipe' and instead traps his live acoustic reflection.",
+      "gait": "None (voice_only)",
+      "business_default": "None (voice_only character)",
+      "softening_target": "Ego attachment to his own cleverness; cannot resist proving he is in total control of the clock.",
+      "voice_profile": "Close-mic'd, intimate baritone with telephony band-pass filtering (300Hz-3.4kHz), unhurried and chillingly polite.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Open-air urban street acoustics filtered through a low-cut cardioid mic: the 131 Hz + 397 Hz St. Jude Cathedral bronze bell tolling on the hour with shrinking Time-of-Arrival delay (+500ms at 6PM, +300ms at 7PM, +150ms at 8PM, 0ms at 9PM), faint grit of shoe leather on wet pavement, and sodium-vapor ballast buzz outside the listening post.",
+        "claimed": "Subterranean industrial foundry vault 6.5 miles away: a steady 60 Hz diesel generator hum (actually played from a pocket loop device) and claustrophobic concrete room tone."
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$SPEAKERPHONE",
+      "prompt": "A rugged black tactical full-duplex conference speakerphone unit with a glowing red/green LED mute toggle button and braided coiled cord.",
+      "narrative_role": "Primary eyeline anchor and acoustic conduit for @GIDEON's voice and the delayed cathedral bell bleed; features a physical red-LED hardware mute button.",
+      "initial_placement": "surface({ACTOR_A_office_desk_2p_zone}, center)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$WAVEFORM_MONITOR",
+      "prompt": "A dual-trace digital forensic audio oscilloscope monitor displaying two synchronized waveform tracks (Ch1 ROOM / Ch2 LINE) with a millisecond delta readout counter.",
+      "narrative_role": "Visualizes the two audio channels in real time: Channel 1 (Room Window Mic, green trace) and Channel 2 (Caller Line, amber trace), displaying the shrinking millisecond Time-of-Arrival offset (500ms -> 300ms -> 150ms -> -30ms).",
+      "initial_placement": "surface({ACTOR_A_office_desk_2p_zone}, left)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$DECIBEL_METER",
+      "prompt": "A rack-mounted analog-digital hybrid VU and spectral peak decibel meter with LED bar-graph columns peaking at 131 Hz.",
+      "narrative_role": "Forensic frequency and dB peak meter that isolates the 131 Hz fundamental and 397 Hz cracked-bell overtone of St. Jude Cathedral.",
+      "initial_placement": "surface({ACTOR_A_office_desk_2p_zone}, right)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$SILVER_HEADSET",
+      "prompt": "A sleek brushed-silver single-ear professional communications headset with a thin articulated boom microphone.",
+      "narrative_role": "Signature visual continuity anchor worn by @DANA across all four hours and all 24+ camera setups; houses her close-talk boom mic.",
+      "initial_placement": "held(@DANA)",
+      "held_by": "@DANA",
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$NOTEPAD",
+      "prompt": "A yellow legal forensic notepad marked with handwritten acoustic time-of-arrival columns (6:00: +500ms / 7:00: +300ms / 8:00: +150ms) and concentric street-block radii.",
+      "narrative_role": "Physical calculation pad where @DANA logs the hourly bell timestamps, millisecond deltas (500ms, 300ms, 150ms, 0ms), and distance radii (340 m/s).",
+      "initial_placement": "surface({ACTOR_A_office_desk_2p_zone}, center_right)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$PEN",
+      "prompt": "A matte-black metal precision ballpoint pen held in @DANA's right hand.",
+      "narrative_role": "Paired writing instrument for $NOTEPAD; @DANA taps it silently against the mute switch when calculating acoustic speed.",
+      "initial_placement": "held(@DANA)",
+      "held_by": "@DANA",
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$COFFEE_CUP",
+      "prompt": "A dark ceramic mug half-filled with black coffee sitting beside the mixing console.",
+      "narrative_role": "Time-passage and physical resonance prop on the console; its cold black surface ripples faintly when the real cathedral bell tolls outside the window.",
+      "initial_placement": "surface({ACTOR_A_office_desk_2p_zone}, far_left)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "During a four-hour dusk-to-night hostage negotiation, crisis negotiator @DANA realizes the cathedral bells ringing outside her listening-post window are bleeding through the caller's phone line a half-second late—and each hour the delay shrinks as he walks toward her building.",
+  "status_quo_baseline": "At 6:00 PM (dusk, warm amber window light), Crisis Negotiator @DANA sits at her console in the FBI listening post wearing her charcoal blazer and silver headset ($SILVER_HEADSET), managing what appears to be a routine high-stakes remote standoff with @GIDEON, who claims to be barricaded 6.5 miles away in the waterfront foundry.",
+  "anomaly_or_flaw": "Acoustic Time-of-Arrival (ToA) & Codec Latency Delta: St. Jude Cathedral's bronze bourdon bell rings on the hour, half-hour, and quarter-hour. In the listening post (170m from the cathedral, 0.50s direct air transit), @DANA hears the chime through her venetian-blinded window, and then hears the exact same chime bleed through @GIDEON's phone line 500ms later (at 6:00 PM). Accounting for 150ms of cellular VoIP codec encoding/transmission latency, the additional 350ms of acoustic air delay proves @GIDEON is 289m from the cathedral (within two city blocks of @DANA). Worse, each hour the delay shrinks—and at 9:00 PM, the phone chime arrives 50ms BEFORE the window chime, proving @GIDEON is now inside her building's ground-floor lobby (where the cellular signal travels at light speed in 150ms while the outdoor acoustic wave takes 500ms to reach her window).",
+  "dramatic_reversal": "At 9:00 PM (deep night, harsh sodium-orange streetlight), the fourth hourly bell tolls: the spike on the $SPEAKERPHONE line hits the $WAVEFORM_MONITOR 30ms BEFORE the muffled chime through the window glass—proving @GIDEON is now inside the building's ground-floor vestibule closer to the cathedral face than her upper window. @DANA unmutes, tells him his math is off by one floor, and locks the heavy deadbolt while triggering the tactical hallway flood-breach.",
+  "crime": "Targeted assassination / ambush of a federal crisis negotiator under the guise of a remote hostage-bomb standoff.",
+  "alibi": "The caller (@GIDEON) claims he is locked inside the sub-basement vault of the abandoned St. Jude Maritime Foundry on the industrial waterfront (6.5 miles away), wired to a dead-man's detonator with a hostage, completely cut off from the city center.",
+  "flaw": "The caller's portable 60 Hz 'foundry generator' loop masks steady background noise, but whenever he speaks on the hour, his voice-activated mic gate opens and lets in the 131 Hz St. Jude Cathedral bell. Because sound travels at 340 m/s in air while cellular packets travel near light speed with a fixed 150ms codec latency, the shrinking delay between the window sound and the phone sound (500ms -> 300ms -> 150ms -> 0ms) acts as a real-time acoustic rangefinder tracking him walking two blocks straight to her door.",
+  "columbo_turn": "In Part 3 (8:00 PM, twilight turning to sodium-orange), @DANA feigns defeat and promises the wire transfer code, then casually says: 'Just one small thing for my supervisor's audit log—hold your mic against the vault's steel water pipe so I can log the pump vibration.' @GIDEON obliges, pressing his phone to a cold metal surface—just as the 8:00 PM cathedral bell tolls and an emergency siren passes. The metal conducts a crisp resonance on $WAVEFORM_MONITOR with only a 150ms VoIP delay (0ms acoustic delta)—he isn't touching a foundry pipe 6.5 miles away; he is pressing his phone against the cast-iron streetlamp pole directly beneath her window.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "6:00 PM to 9:00 PM (Four-hour continuous standoff across Dusk, Blue Hour, Twilight, and Deep Night)",
+    "discovery_time": "6:00 PM (Start of the four-hour negotiation shift at dusk; final acoustic inversion at 9:00 PM)",
+    "claimed_timeline": "6:00 PM - 9:00 PM: @GIDEON claims he has been stationary inside the soundproofed, subterranean concrete vault of the St. Jude Maritime Foundry (6.5 miles away) since 5:30 PM, sitting beside an industrial compressor and a hostage, waiting for a $2M bearer-bond wire transfer before the 9:00 PM deadline.",
+    "actual_timeline": "6:00 PM (Dusk / Warm Amber Light): Cathedral tolls 6 times. Acoustic wave hits @DANA's window at T+0.50s (170m). Acoustic wave hits @GIDEON on 4th Street at T+0.85s (289m) + 0.15s VoIP latency = T+1.00s arrival at @DANA's speakerphone (net +500ms lag).\n7:00 PM (Blue Hour Light): Cathedral tolls 7 times. @GIDEON has walked one block closer (221m from cathedral, 68m from @DANA). Net lag shrinks to +300ms (0.65s air + 0.15s VoIP vs 0.50s direct air).\n8:00 PM (Deep Twilight / Early Sodium Glow): Cathedral tolls 8 times. @GIDEON is across the street at the corner newsstand (170m equidistant from cathedral). Net lag shrinks to +150ms (pure VoIP latency; acoustic arrival is simultaneous).\n9:00 PM (Deep Night / Harsh Sodium-Orange Streetlight): @GIDEON steps inside the vestibule directly beneath the cathedral side-street / listening post annex (119m from bell tower, 51m closer to the bell than @DANA's upper-floor window). Acoustic wave hits @GIDEON at T+0.35s + 0.15s VoIP = T+0.50s, matching and then beating the damped window wave as he enters the stairwell—followed by the direct physical sound of the elevator/stairwell fire door clicking open outside @DANA's threshold.",
+    "physical_rate_or_duration": "Speed of sound in dry evening air (15°C): v = 340 m/s (0.34 meters per millisecond). Cellular/VoIP codec processing and network transit latency: L_voip = 150 ms (constant). Observed lag on @DANA's dual-channel oscilloscope ($WAVEFORM_MONITOR): Δt = (d_caller - d_window)/340 + 0.150s. At 6:00 PM, Δt = +500 ms (caller is 119m farther from cathedral than Dana, ~2 blocks away). At 7:00 PM, Δt = +300 ms (caller is 51m farther, ~1 block away). At 8:00 PM, Δt = +150 ms (caller is equidistant, directly across the street). At 9:00 PM, Δt = 0 ms to -30 ms (caller is closer to the bell/entering the ground floor entrance toward her listening post).",
+    "causal_exclusivity": "St. Jude Cathedral's low-C bourdon bell has a unique 131 Hz fundamental frequency with a cracked-lip overtone at 397 Hz (the only active striking tower in the municipal district; the waterfront foundry has no bells and is 6.5 miles away in an acoustic shadow). Pre-recorded playback is ruled out because in Part 3 (at 8:15 PM), a municipal siren and a sudden thunderclap produce the exact same shrinking 150ms cross-correlation spike on the $WAVEFORM_MONITOR as the quarter-hour chime, proving live open-air acoustic capture. Ambient echo is ruled out by the gated cardioid threshold of @GIDEON's headset mic, which only opens when he speaks or breathes across the diaphragm."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Half-Second Echo (6:00 PM - Dusk)",
+      "dramatic_goal": "6:00 PM — DUSK (Warm Amber Window Light). Establish @DANA's solitary command in the listening post—charcoal blazer, silver headset, small scar through her left eyebrow—and @GIDEON's chilling voice-only threat from the 'waterfront foundry.' Establish multi-angle visual grammar (wide, medium, MCU, CU, ECU; eye-level, low, high, profile, 3/4 back). As the 6:00 PM cathedral bell tolls outside her venetian blinds, @DANA hears the second bell through $SPEAKERPHONE 500ms late. She freezes and eyes the dual-trace $WAVEFORM_MONITOR.",
+      "key_props_used": [
+        "$SILVER_HEADSET",
+        "$SPEAKERPHONE",
+        "$WAVEFORM_MONITOR",
+        "$NOTEPAD",
+        "$PEN"
+      ],
+      "part_cliffhanger": "@DANA hits the mute button on $SPEAKERPHONE, taps her $PEN against the +500ms delta on $WAVEFORM_MONITOR, and whispers to the empty room: 'Three hundred and forty meters per second... you're not at the waterfront. You're two blocks away.'"
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Shrinking Delta (7:00 PM - Blue Hour)",
+      "dramatic_goal": "7:00 PM — BLUE HOUR (Cool Cobalt Window Light). The window light shifts from warm amber to deep blue hour while @DANA's face, scar, hair, and charcoal blazer remain identical. @DANA works the room along the Z-axis (from console to window blinds to rack) while keeping @GIDEON talking. When the 7:00 PM bell tolls, an ECU of $WAVEFORM_MONITOR and $DECIBEL_METER shows the acoustic delta has shrunk from 500ms to 300ms. @GIDEON smoothly claims the sound is a barge horn on the river. @DANA mutes the mic and calculates his walking speed on $NOTEPAD.",
+      "key_props_used": [
+        "$WAVEFORM_MONITOR",
+        "$DECIBEL_METER",
+        "$SPEAKERPHONE",
+        "$NOTEPAD",
+        "$PEN"
+      ],
+      "part_cliffhanger": "Muted, @DANA draws a circle on her $NOTEPAD two hundred meters tighter around her building: 'Two hundred milliseconds closer. You're not pacing a vault, Gideon. You're walking toward me.'"
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The False Calm (8:00 PM - Twilight)",
+      "dramatic_goal": "8:00 PM — TWILIGHT TO EARLY SODIUM GLOW (Amber-Orange Edge on Cool Blue). @DANA feigns psychological exhaustion and concedes to @GIDEON's wire demand, moving along the Z-axis toward the threshold while maintaining eyeline with $SPEAKERPHONE. She executes the Columbo turn: asking him to press his phone against the 'foundry water pipe' to verify his location for her supervisor. As the 8:00 PM bell rings, the $WAVEFORM_MONITOR shows a 150ms delay—pure VoIP codec latency, zero air-transit lag—and the metallic resonance of a hollow cast-iron streetlamp pole directly across the street.",
+      "key_props_used": [
+        "$SPEAKERPHONE",
+        "$WAVEFORM_MONITOR",
+        "$SILVER_HEADSET",
+        "$COFFEE_CUP"
+      ],
+      "part_cliffhanger": "@DANA stands at a three-quarter back angle by the venetian blinds as sodium-orange streetlight slices across her scarred eyebrow; on the line, @GIDEON stops breathing as he realizes why she asked him to touch the iron pole."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Same Storm (9:00 PM - Deep Night)",
+      "dramatic_goal": "9:00 PM — DEEP NIGHT (Harsh Sodium-Orange Streetlight). Full night outside; high-contrast sodium-orange slats cut across @DANA's identical charcoal blazer and silver headset. The 9:00 PM cathedral bell tolls. On $WAVEFORM_MONITOR, the phone spike arrives 30ms BEFORE the window microphone spike—because @GIDEON is now in the ground-floor lobby closer to the bell tower, where cellular packets beat the 340 m/s air wave up to her window. The two sound worlds merge as the hallway stairwell buzzes outside her door. @DANA delivers the verbal checkmate, slams the deadbolt, and pulls the console kill-switch.",
+      "key_props_used": [
+        "$WAVEFORM_MONITOR",
+        "$SPEAKERPHONE",
+        "$SILVER_HEADSET",
+        "$DECIBEL_METER"
+      ],
+      "part_cliffhanger": "@DANA unmutes $SPEAKERPHONE as the stairwell fire door clicks outside her wall: 'The phone bell beat the window, Gideon. Which means you're on my ground floor—and SWAT just locked the lobby behind you.' She yanks the main audio patch cord, plunging the speaker into dead silence."
+    }
+  ]
+}

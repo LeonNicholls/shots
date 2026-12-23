@@ -1,0 +1,28 @@
+{
+  "run_id": "battery_smoke_20260907_160035",
+  "timestamp": "2026-09-07T16:00:36.076533",
+  "total_evaluated": 1,
+  "passed_count": 1,
+  "failed_count": 0,
+  "evaluations": [
+    {
+      "genre_id": "time_loop_room",
+      "story_title": "The Votive",
+      "prompt": "A snowed-in traveler loops a rectory guest room; the trigger is falling asleep. The only persist is a lit candle \u2014 and it keeps burning down. The loop isn't infinite, it's *budgeted*: roughly forty resets of wax remain, and she spends the first ten wastefully before understanding that the candle is not a clock but a fuse. Break condition: whatever she's avoiding must be done before the wick drowns.",
+      "linter_passed": true,
+      "logic_passed": true,
+      "continuity_passed": true,
+      "format_passed": true,
+      "invariants_passed": true,
+      "overall_passed": true,
+      "warnings_count": 0,
+      "runtime_est": null,
+      "elapsed_seconds": 284.77,
+      "error": null,
+      "script_path": "/media/leon/oldlarge1/Downloads/shots/scripts/writer/evals/battery_smoke_20260907_160035/time_loop_room_the_votive/the_forty-wick_vigil.nss.md",
+      "linter_output": "\u2713 render-ready (0 warning(s))",
+      "invariant_issues": [],
+      "verification_summary": "Linter: PASS | Logic: PASS | Continuity: PASS | Format: PASS | Est Runtime: ~3m 30s"
+    }
+  ]
+}

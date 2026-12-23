@@ -1,0 +1,157 @@
+{
+  "set_id": "warehouse",
+  "summary": "Industrial warehouse \u2014 ~18m \u00d7 13m \u00d7 5m. Rusted corrugated metal walls punctured by light shafts, suspended fluorescent fixtures along the ceiling, central steel support pillar.",
+  "description": "Industrial warehouse \u2014 ~18m \u00d7 13m \u00d7 5m. Rusted corrugated metal\nwalls punctured by light shafts, suspended fluorescent fixtures\nalong the ceiling, central steel support pillar.\n\nOrigin at floor center. Long axis runs east-west (X). The roll-up\nvehicle door is on the SOUTH wall (-Y); a human-scale service door\nis on the WEST wall (-X).\n\nAction zones (queried via library.snap_world(root, name)):\n\n  center_floor       \u2014 main standoff space (face-to-face, group)\n  crate_opening_zone \u2014 graveside/crate interaction spot (face-to-face, group)\n  pillar_cover_n/s   \u2014 flanking the central pillar (cover_reveal)\n  shaft_E_zone       \u2014 caught in eastern light shaft (silhouette)\n  shaft_W_zone       \u2014 caught in western light shaft (silhouette)\n  barrel_cluster_NE  \u2014 pre-staged northeast prop area\n  barrel_cluster_SW  \u2014 pre-staged southwest prop area\n  roll_door_zone     \u2014 south entry, vehicle-scale arrival\n  service_door_zone  \u2014 west entry, human-scale arrival\n\nProp attachment snaps (where the scene builder spawns dressing):\n\n  barrel_anchor_1..6 \u2014 for steel_barrel spawns\n  pallet_anchor_1..4 \u2014 for wooden_pallet spawns (against walls)\n  tire_anchor_1..2   \u2014 for tire_stack spawns",
+  "dimensions_m": [
+    18.0,
+    13.0,
+    5.0
+  ],
+  "lighting_style": "warm fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "warehouse",
+    "industrial",
+    "rusted",
+    "corrugated",
+    "metal",
+    "walls",
+    "punctured",
+    "light",
+    "shafts",
+    "suspended",
+    "fluorescent",
+    "fixtures",
+    "along",
+    "central",
+    "steel",
+    "support",
+    "pillar"
+  ],
+  "compatible_archetypes": [],
+  "action_zones": [
+    {
+      "name": "center_floor",
+      "archetype_tags": [
+        "face_to_face_OTS_2P",
+        "standoff_3P",
+        "group_around_object",
+        "single_standing"
+      ]
+    },
+    {
+      "name": "crate_opening_zone",
+      "archetype_tags": [
+        "face_to_face_OTS_2P",
+        "group_around_object",
+        "single_standing"
+      ]
+    },
+    {
+      "name": "pillar_cover_n",
+      "archetype_tags": [
+        "cover_reveal",
+        "single_close"
+      ]
+    },
+    {
+      "name": "pillar_cover_s",
+      "archetype_tags": [
+        "cover_reveal",
+        "single_close"
+      ]
+    },
+    {
+      "name": "shaft_E_zone",
+      "archetype_tags": [
+        "backlit_silhouette",
+        "single_dramatic"
+      ]
+    },
+    {
+      "name": "shaft_W_zone",
+      "archetype_tags": [
+        "backlit_silhouette",
+        "single_dramatic"
+      ]
+    },
+    {
+      "name": "barrel_cluster_NE",
+      "archetype_tags": [
+        "face_to_face_OTS_2P",
+        "standing_over_seated",
+        "group_around_object",
+        "single_standing"
+      ]
+    },
+    {
+      "name": "barrel_cluster_SW",
+      "archetype_tags": [
+        "face_to_face_OTS_2P",
+        "standing_over_seated",
+        "group_around_object",
+        "single_standing"
+      ]
+    },
+    {
+      "name": "roll_door_zone",
+      "archetype_tags": [
+        "arrival_wide",
+        "entrance_reveal",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "service_door_zone",
+      "archetype_tags": [
+        "single_entry",
+        "arrival_close",
+        "doorway_threshold"
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "weathered corrugated metal wall",
+    "south": "weathered corrugated metal wall",
+    "east": "weathered corrugated metal wall",
+    "west": "weathered corrugated metal wall"
+  },
+  "master_cameras": [
+    {
+      "name": "CAM_master",
+      "type": "WIDE",
+      "use_for": [
+        "establishing",
+        "scene_master"
+      ],
+      "lens_mm": 32.6
+    },
+    {
+      "name": "CAM_master_nw_high",
+      "type": "WIDE",
+      "use_for": [
+        "establishing",
+        "scene_master"
+      ],
+      "lens_mm": 30.3
+    },
+    {
+      "name": "CAM_master_sw_high",
+      "type": "WIDE",
+      "use_for": [
+        "establishing",
+        "scene_master"
+      ],
+      "lens_mm": 30.82
+    },
+    {
+      "name": "CAM_master_ne",
+      "type": "WIDE",
+      "use_for": [
+        "establishing",
+        "scene_master"
+      ],
+      "lens_mm": 30.82
+    }
+  ]
+}

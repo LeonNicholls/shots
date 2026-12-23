@@ -1,0 +1,159 @@
+{
+    "genre_id": "one_room_mystery",
+    "display_name": "One-Room Mystery",
+    "description": "A Columbo-style micro-procedural locked in a single room where dynamic staging, prop utility, and sharp dialogue unravel a suspect's alibi across a 4-part short-form vertical drama.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Disarming Entrance",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish suspect's rigid control/alibi and investigator's deceptive, shambling disarming persona. Introduce key physical props. End on a seemingly irrelevant question about a minor room detail."
+            },
+            {
+                "id": "part_2",
+                "name": "The Physical Anomaly",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Investigator orbits the room, changing power dynamics and uncovering a single physical contradiction in the suspect's timeline. Suspect deflects smoothly while investigator quietly adjusts/handles a key prop."
+            },
+            {
+                "id": "part_3",
+                "name": "The Turn",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "False departure to expand spatial distance → 'Just one more thing' reversal. Collapse spatial distance. Connect the physical prop to the critical flaw in the suspect's alibi."
+            },
+            {
+                "id": "part_4",
+                "name": "The Checkmate",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Undeniable physical proof laid out in plain sight. Suspect's composure breaks completely. Officers enter/resolution button."
+            }
+        ],
+        "rules": [
+            "ALL physical clues must exist as declared props in the PROPS block",
+            "The solving clue MUST be visually introduced BEFORE the final reveal in Part 4 (Fair Play rule)",
+            "Single location only — exactly ONE set declared in the SETS block",
+            "Two primary characters: investigator + suspect",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If the chosen set does not exist in the standing set catalog, generate a detailed 3D set specification for Project Overlord"
+        ]
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [],
+        "required_per_part": [
+            "At least one explicit insert/ECU shot of a physical prop or detail",
+            "Clear Z-axis spatial blocking and beat directives (>>)"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "victorian_study_mystery",
+        "supported": [
+            {
+                "trope_id": "victorian_study_mystery",
+                "display_name": "Classic Victorian Manor Private Study & Library",
+                "description": "Rich, moody Victorian manor study: dark mahogany paneling, towering floor-to-ceiling bookshelves lined with leather volumes and brass library ladder, ornate fireplace with glowing embers, heavy chesterfield leather armchairs flanking an antique tea table, velvet draperies, and rain against diamond-paned leaded glass window.",
+                "lighting_preset": "manor_fireplace_rain",
+                "dressing_kits": [
+                    "manor_library_suite",
+                    "fireplace_mantel_kit",
+                    "chesterfield_armchair_pair",
+                    "rain_window_leaded"
+                ],
+                "compatible_archetypes": [
+                    "table_seated_3_to_6p",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "C2",
+            "MV"
+        ],
+        "secondary_axes": [
+            "SR",
+            "PR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 3,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 3,
+            "require_zone_shift_per_beat": false
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ],
+            "min_two_shots": 4
+        },
+        "constraint_directives": [
+            "Two-Person / Small-Cast Room Duel (C2): Ensure every on-camera character speaks in every part, with sharply contrasting visual DNA (height, wardrobe color, silhouette) and at least 4 two-shots (`WS`/`MS`/`OTS`) holding both characters in frame.",
+            "Multi-Zone Room Staging (MV): Define at least 3 distinct spatial zones inside the single room and move characters purposefully between zones as power shifts."
+        ],
+        "axis_variants": {
+            "MV": {
+                "trigger_keywords": [
+                    "kettle",
+                    "boil",
+                    "stove",
+                    "window",
+                    "door",
+                    "cross",
+                    "pace",
+                    "walk",
+                    "zone",
+                    "station",
+                    "counter",
+                    "boiling"
+                ],
+                "active_axes": [
+                    "MV",
+                    "C2",
+                    "SR"
+                ],
+                "blocking_constraints": {
+                    "min_zones": 3,
+                    "require_zone_shift_per_beat": false
+                },
+                "constraint_directives": [
+                    "Motivated Status-Arc Blocking & Conversational Proximity (MV): Anchor the room around at least 3 distinct physical stations/zones (e.g., island prep counter, island seating side, stove/appliance, doorway), but ONLY move characters when motivated by the story and power arc (e.g., suspect initially standing over seated investigator, moving to inspect a physical clue prop, a false retreat to the doorway, and the climactic power reversal where the investigator takes the standing dominant position while the suspect yields/sits). NEVER ping-pong characters back and forth between the same zones across beats, and NEVER station conversing characters on opposite perimeter walls (e.g. fridge vs stove across the room); keep conversing characters in natural adjacent/across-counter proximity.",
+                    "Ensure both on-camera characters speak in every part and share at least 4 two-shots."
+                ]
+            }
+        }
+    }
+}

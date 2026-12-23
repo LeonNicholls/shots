@@ -1,0 +1,169 @@
+{
+  "set_id": "subway_car",
+  "summary": "Subway train car \u2014 2.80m \u00d7 9.0m \u00d7 2.60m. Interior section of a metro train car with side benches running along both long walls, 2 sliding doors per side, 2 end-of-car doors connecting to adjacent cars, vertical grab poles, continuous overhead handrails, and ceiling fluorescent strips.",
+  "description": "Subway train car \u2014 2.80m \u00d7 9.0m \u00d7 2.60m. Interior section of a\nmetro train car with side benches running along both long walls,\n2 sliding doors per side, 2 end-of-car doors connecting to adjacent\ncars, vertical grab poles, continuous overhead handrails, and\nceiling fluorescent strips.\n\nThe car runs north-south. Side benches face inward (passengers\nsitting on west bench face east, etc). End doors at +Y and -Y\nconnect to adjacent cars; passengers can pass through them.\nThe aisle (between the two benches, 1.70m wide) runs the full\nlength of the car. Side door openings at y=\u00b11.5 split each bench\ninto three segments (south, middle, north), with vertical poles\nat the bench-door transitions for the iconic \"subway pole grab\".\n\nSide windows are PLASTIC_BLACK panels suggesting the dark tunnel\nbeyond the train. End-of-car door windows are also dark \u2014 visible\nseam frames in a STEEL_GREY_DARK material against METAL_BRUSHED_STEEL\nwalls. The whole car reads as classic NYC subway stainless steel.\n\nCINEMATIC VOCABULARY:\n  * the_rush_hour_crush (packed standing, no personal space)\n  * the_subway_nap (head dropping, dozing on bench)\n  * the_subway_eye_contact_avoidance (staring at ads above)\n  * the_phone_scroll_pose (head down, doomscrolling)\n  * the_listening_to_music_pose (earbuds, head bobbing)\n  * the_overhead_pole_grab (one-handed pole hold)\n  * the_swaying_with_the_train (standing, no handhold)\n  * the_about_to_get_off_pose (at the door, watching for stop)\n  * the_lean_against_door_pose\n  * the_homeless_sleeper (lying on bench, late night)\n  * the_busker_performer (entertaining captive audience)\n  * the_late_night_isolated_rider (empty car, single passenger)\n  * the_subway_thousand_yard_stare\n  * the_anxious_glance_at_other_passenger\n  * the_subway_announcer_voice_listener (looking up at speaker)\n  * the_door_open_threshold (transitional, just boarded)\n  * the_unwanted_seatmate (squished closer than wanted)\n  * the_facing_someone_across_the_aisle (the eye contact moment)\n  * the_train_car_brawl\n  * the_subway_proposal (or any public spectacle)\n  * the_inter_car_door_through_passage (through end door)\n\nAction zones (10 total):\n  seated_W_S_zone, seated_W_mid_zone, seated_W_N_zone \u2014 west bench\n  seated_E_S_zone, seated_E_mid_zone, seated_E_N_zone \u2014 east bench\n  holding_pole_S_zone, holding_pole_N_zone \u2014 at vertical grab poles\n  at_door_W_zone \u2014 by west doors (south door position)\n  standing_aisle_center_zone \u2014 middle of car aisle\n\nSnap points include side door faces (4), end door faces (2),\npole grab heights (2), and through-car sightlines for vanishing\npoint shots through the end doors.",
+  "dimensions_m": [
+    2.8,
+    9.0,
+    2.6
+  ],
+  "lighting_style": "cool fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "subway",
+    "car",
+    "train",
+    "interior",
+    "section",
+    "metro",
+    "side",
+    "benches",
+    "running",
+    "along",
+    "both",
+    "long",
+    "walls",
+    "sliding",
+    "doors",
+    "end",
+    "connecting",
+    "adjacent",
+    "cars",
+    "vertical"
+  ],
+  "compatible_archetypes": [
+    "public_transport_row_seating",
+    "bench_park_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "seated_W_S_zone",
+      "archetype_tags": [
+        "single_close",
+        "seated_on_bench",
+        "the_subway_nap",
+        "the_phone_scroll_pose",
+        "the_listening_to_music_pose",
+        "the_subway_eye_contact_avoidance",
+        "the_late_night_isolated_rider",
+        "the_unwanted_seatmate",
+        "the_subway_thousand_yard_stare"
+      ]
+    },
+    {
+      "name": "seated_W_mid_zone",
+      "archetype_tags": [
+        "single_close",
+        "seated_on_bench",
+        "the_subway_eye_contact_avoidance",
+        "the_rush_hour_crush",
+        "the_subway_announcer_voice_listener",
+        "the_facing_someone_across_the_aisle",
+        "the_unwanted_seatmate"
+      ]
+    },
+    {
+      "name": "seated_W_N_zone",
+      "archetype_tags": [
+        "single_close",
+        "seated_on_bench",
+        "the_subway_nap",
+        "the_phone_scroll_pose",
+        "the_homeless_sleeper",
+        "the_late_night_isolated_rider",
+        "the_subway_thousand_yard_stare"
+      ]
+    },
+    {
+      "name": "seated_E_S_zone",
+      "archetype_tags": [
+        "single_close",
+        "seated_on_bench",
+        "the_subway_nap",
+        "the_phone_scroll_pose",
+        "the_listening_to_music_pose",
+        "the_subway_eye_contact_avoidance",
+        "the_unwanted_seatmate"
+      ]
+    },
+    {
+      "name": "seated_E_mid_zone",
+      "archetype_tags": [
+        "single_close",
+        "seated_on_bench",
+        "the_subway_eye_contact_avoidance",
+        "the_rush_hour_crush",
+        "the_facing_someone_across_the_aisle",
+        "the_phone_scroll_pose"
+      ]
+    },
+    {
+      "name": "seated_E_N_zone",
+      "archetype_tags": [
+        "single_close",
+        "seated_on_bench",
+        "the_phone_scroll_pose",
+        "the_late_night_isolated_rider",
+        "the_subway_thousand_yard_stare",
+        "the_subway_nap"
+      ]
+    },
+    {
+      "name": "holding_pole_S_zone",
+      "archetype_tags": [
+        "single_close",
+        "standing_with_pole",
+        "the_overhead_pole_grab",
+        "the_swaying_with_the_train",
+        "the_rush_hour_pole_holder",
+        "the_about_to_get_off_pose",
+        "the_phone_scroll_standing"
+      ]
+    },
+    {
+      "name": "holding_pole_N_zone",
+      "archetype_tags": [
+        "single_close",
+        "standing_with_pole",
+        "the_overhead_pole_grab",
+        "the_swaying_with_the_train",
+        "the_rush_hour_pole_holder",
+        "the_about_to_get_off_pose",
+        "the_phone_scroll_standing"
+      ]
+    },
+    {
+      "name": "at_door_W_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_subway_door",
+        "the_about_to_get_off_pose",
+        "the_watching_for_my_stop",
+        "the_lean_against_door_pose",
+        "the_door_open_threshold",
+        "the_boarding_subway_pose",
+        "the_anxious_glance_check_for_stop"
+      ]
+    },
+    {
+      "name": "standing_aisle_center_zone",
+      "archetype_tags": [
+        "single_close",
+        "standing_in_aisle",
+        "the_swaying_with_the_train",
+        "the_holding_overhead_strap",
+        "the_late_night_alone_in_car",
+        "the_subway_announcer_voice_listener",
+        "the_phone_scroll_standing",
+        "the_busker_performer",
+        "the_train_car_brawl"
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "brushed stainless steel subway cabin interior",
+    "south": "brushed stainless steel subway cabin interior",
+    "east": "brushed stainless steel subway cabin interior",
+    "west": "brushed stainless steel subway cabin interior"
+  }
+}

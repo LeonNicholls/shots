@@ -1,0 +1,283 @@
+{
+  "title": "The Glass Meridian: A Field Guide to the High-Altitude Vitreous Swift (Cypseloides vitrifaciens)",
+  "genre_id": "faux_nature_doc",
+  "logline": "In the deathly sub-zero stratosphere, an aerial species must maintain continuous kinetic wingbeat to prevent their silica-dense blood from vitrifying into solid glass. When a juvenile swift with a fractured primary feather faces the evening thermal collapse, he calculates his final glide path to deliberately anchor into the living reef of his ancestors.",
+  "setting": {
+    "set_id": "tropospheric_vitreous_reef",
+    "exists_in_catalog": false,
+    "slug": "EXT. HIGH TROPOSPHERE - VITREOUS REEF - DUSK",
+    "desc": "A vast sub-zero aerial biome at 9,000 meters above sea level, dominated by towering crystalline spires formed from centuries of vitrified swift ancestors piercing a sea of violet cirrus clouds.",
+    "zones": [
+      "updraft_shear_zone",
+      "leeward_nesting_zone",
+      "crystalline_leading_edge_zone",
+      "high_altitude_thermal_zone"
+    ],
+    "missing_set_description": "A 100m x 100m x 80m open tropospheric sky-space at 9,000m altitude. The central feature is the Vitreous Spire Reef: a monolithic 60m-tall ridge of translucent, opalescent glass arches formed from thousands of calcified, vitrified birds facing into the prevailing west wind. The leeward (east) side provides a sheltered calm vortex for flying fledglings. The windward (west) side faces a 180 km/h freezing jetstream. Above lies the empty deep-violet stratosphere; below, an endless floor of golden-lit cirrus clouds.",
+    "missing_set_spec": {
+      "set_id": "tropospheric_vitreous_reef",
+      "slug": null,
+      "description": null,
+      "dimensions_m": [
+        100.0,
+        100.0,
+        80.0
+      ],
+      "walls": {
+        "east": "Leeward calm zone behind the main glass ridge, swirling vortexes of snow crystals and resting juvenile flock",
+        "north": "Endless atmospheric expanse of thinning blue-black troposphere, distant cirrus ribbons",
+        "south": "The migratory flyway corridor, open horizon descending toward warmer low-pressure valleys",
+        "west": "Incoming gale-force jetstream headwind (180 km/h), biting sub-zero turbulence and sinking cold fronts"
+      },
+      "zones": [
+        {
+          "id": "crystalline_leading_edge_zone",
+          "posture": "standing",
+          "furniture": "sharp glassy pinnacle ridge of vitrified swifts",
+          "facing": "west",
+          "wall": "west",
+          "role": "primary_seating"
+        },
+        {
+          "id": "leeward_nesting_zone",
+          "posture": "standing",
+          "furniture": "hollow glass cavern pockets formed between frozen wings",
+          "facing": "east",
+          "wall": "east",
+          "role": "entrance"
+        },
+        {
+          "id": "high_altitude_thermal_zone",
+          "posture": "standing",
+          "furniture": "swirling updraft column over cloud deck",
+          "facing": "south",
+          "wall": "south",
+          "role": "presentation"
+        },
+        {
+          "id": "updraft_shear_zone",
+          "posture": "standing",
+          "furniture": "knife-edge atmospheric boundary layer between jetstream and spire ridge",
+          "facing": "west",
+          "wall": "north",
+          "role": "presentation"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$VITRIFIED_ELDER_CREST",
+          "placement_type": "surface",
+          "zone": "crystalline_leading_edge_zone",
+          "surface": "crystalline_leading_edge_zone",
+          "character": null,
+          "prompt": "Towering crystalline spine of interlocking vitrified swift bodies.",
+          "role": "hero"
+        },
+        {
+          "id": "$STRATOSPHERIC_PLANKTON_CLOUD",
+          "placement_type": "surface",
+          "zone": "high_altitude_thermal_zone",
+          "surface": "high_altitude_thermal_zone",
+          "character": null,
+          "prompt": "Drifting bioluminescent aeroplankton spores glowing in stratospheric updrafts.",
+          "role": "environmental"
+        }
+      ],
+      "lighting": {
+        "contrast": "High contrast razor specular highlights across glass surfaces",
+        "fill": "Ambient deep cyan stratospheric skylight",
+        "key": "Direct low-angle amber-gold sunlight (5600K -> 2800K)",
+        "palette": "Indigo, translucent quartz, amber sunset, polar white"
+      },
+      "compatible_archetypes": [
+        "exterior_open_biome",
+        "nature_aerial_montage"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@NARRATOR",
+      "sex": "male",
+      "age": "60s",
+      "role": "Wildlife Documentary Narrator",
+      "dna": "Unseen archival wildlife documentarian. Cadence is crisp, low-timbered, measured, and unsentimental, characteristic of mid-century high-end natural history broadcasts.",
+      "voice": "British BBC-style documentary naturalist voiceover",
+      "wardrobe_default": "Voiceover only: crisp broadcast studio acoustic isolation.",
+      "engine": "Relentless commitment to empirical observation and evolutionary truth without anthropomorphic sentimentality.",
+      "tics": [
+        "Precise pause before biological classifications",
+        "Slight intake of breath at macro footage shifts"
+      ],
+      "mask_crack": "A momentary dropping of pitch to an intimate whisper as the juvenile touches down.",
+      "gait": "Stationary vocal delivery with steady diaphragmatic projection.",
+      "business_default": "Holding reading glasses beside an illuminated natural history field guide ledger",
+      "softening_target": "Reverence for the mechanical elegance of evolutionary sacrifice.",
+      "voice_profile": "Rich baritone with sharp consonant articulation, clinical pacing, and understated awe.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Low subsonic room tone with faint high-altitude wind resonance",
+        "claimed": "Quiet high-end broadcast studio dead space"
+      },
+      "render_fidelity": null
+    },
+    {
+      "name": "@SWIFT_SPECIES",
+      "sex": "female",
+      "age": "30s",
+      "role": "Stratospheric Aerial Flock (Cypseloides vitrifaciens)",
+      "dna": "Sleek scythe-winged avian morphology with iridescent, translucent silica-sheathed plumage; obsidian eyes with double nictitating membranes; hollow titanium-dense skeletal struts; no functional landing feet, only obsidian anchoring talons.",
+      "voice": "High-frequency ultrasonic chirps (14-22 kHz) and blade-like wind whistles",
+      "wardrobe_default": "Iridescent midnight-indigo and translucent silica feathering.",
+      "engine": "Perpetual synchronized kinetic velocity; total flock preservation through hydrodynamic draft clustering.",
+      "tics": [
+        "High-frequency wing flutter (48-52 Hz)",
+        "Micro-adjustments of tail forks in response to barometric shifts"
+      ],
+      "mask_crack": "Sudden breaking of flock formation when thermals thin below sustaining buoyancy.",
+      "gait": "Continuous high-speed aerial gliding, banking, and rapid flutter-bursts at 220 km/h.",
+      "business_default": "Scooping aerial aeroplankton with wide, bristled bill in high-speed slipstream",
+      "softening_target": "Instinctive clustering around fledglings to shield them from headwind shear.",
+      "voice_profile": "Piercing, crystalline calls blending into high-altitude wind shear.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@CHIPPED_WING",
+      "sex": "male",
+      "age": "20s",
+      "role": "Focus Juvenile Vitreous Swift",
+      "dna": "First-year fledgling swift with a distinctive V-notch fracture on the third left primary feather; slightly leaner chest profile with faint luminous azure pulsing along the pectoral vascular sheath.",
+      "voice": "Short, staccato distress trills transitioning to complete silent aerodynamic focus",
+      "wardrobe_default": "Dusty slate-blue and translucent quartz plumage with jagged notch on left wing.",
+      "engine": "Desperate aerodynamic calculation to maximize every meter of glide distance before kinetic cessation.",
+      "tics": [
+        "Compensatory left-wing over-stroke to offset drag",
+        "Rapid blinking of azure nictitating membrane against ice glare"
+      ],
+      "mask_crack": "Tremor in the left primary feather as pectoral muscle fatigue forces a gliding lock.",
+      "gait": "Asymmetric banking, wobbling glide angle, dropping 1.5m per 100m of forward travel.",
+      "business_default": "Testing air density with micro-pitch adjustments of wingtips against crosswind shear",
+      "softening_target": "Tenacious focus on the silhouette of the Ancestral Spire.",
+      "voice_profile": "Faint, breathless chirps fading into silent kinetic flight.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$CHIPPED_PRIMARY_FEATHER",
+      "prompt": "A fractured, iridescent silica-laced primary flight feather with a distinct 4mm jagged notch that whistles and creates turbulent vortices in high-speed airflow.",
+      "narrative_role": "The physical flaw creating aerodynamic drag and forcing the juvenile's descent arithmetic.",
+      "initial_placement": "held(@CHIPPED_WING)",
+      "held_by": "@CHIPPED_WING",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$VITRIFIED_TALON_ANCHOR",
+      "prompt": "Razor-sharp, needle-pointed obsidian and silica talons designed exclusively for locking onto glassy crystalline surfaces upon terminal impact.",
+      "narrative_role": "The mechanical interface enabling the swift to lock permanently onto the crystalline reef structure upon terminal impact.",
+      "initial_placement": "held(@CHIPPED_WING)",
+      "held_by": "@CHIPPED_WING",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$STRATOSPHERIC_PLANKTON_CLOUD",
+      "prompt": "Microscopic, bioluminescent airborne spores and ice-algae drifting in thermal updrafts, glowing with faint phosphor under high-altitude ultraviolet rays.",
+      "narrative_role": "The high-altitude food source sustaining metabolic kinetic heat during stratospheric transit.",
+      "initial_placement": "surface({high_altitude_thermal_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$VITRIFIED_ELDER_CREST",
+      "prompt": "A towering, translucent glass spire formed by hundreds of interlocking vitrified swift bodies frozen in perfect windward aerodynamic arches.",
+      "narrative_role": "The ancestral windbreak reef that shelters fledglings and receives new generational anchors.",
+      "initial_placement": "surface({crystalline_leading_edge_zone}, north)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "At an altitude of 9,000 meters, the annual autumn jetstream shift causes an irreversible collapse of the high-altitude thermal updrafts, forcing the migratory swift flock to reach terminal migratory speed or freeze in perpetual glass.",
+  "status_quo_baseline": "The flock maintains unbroken perpetual kinetic flight at 220 km/h, utilizing high-frequency wing oscillation (48 Hz) to generate metabolic heat and prevent the supercooled amorphous silica in their vascular lining from crystalizing.",
+  "anomaly_or_flaw": "A micro-fracture along the third primary feather of a juvenile swift creates a 14% aerodynamic drag penalty, requiring 1.3x kinetic metabolic expenditure and draining his caloric reservoir 42 minutes before reaching the southern thermal corridor.",
+  "dramatic_reversal": "Rather than dying in a free-fall stall, the juvenile calculates his remaining altitude and velocity to execute a final, deliberate flare against the windward crest of the Ancestral Spire, locking his wings into an aerodynamic arch that vitrifies in 1.8 seconds, expanding the colony's defensive windbreak for the next generation.",
+  "crime": "At an altitude of 9,000 meters, the annual autumn jetstream shift causes an irreversible collapse of the high-altitude thermal updrafts, forcing the migratory swift flock to reach terminal migratory speed or freeze in perpetual glass.",
+  "alibi": "The flock maintains unbroken perpetual kinetic flight at 220 km/h, utilizing high-frequency wing oscillation (48 Hz) to generate metabolic heat and prevent the supercooled amorphous silica in their vascular lining from crystalizing.",
+  "flaw": "A micro-fracture along the third primary feather of a juvenile swift creates a 14% aerodynamic drag penalty, requiring 1.3x kinetic metabolic expenditure and draining his caloric reservoir 42 minutes before reaching the southern thermal corridor.",
+  "columbo_turn": "Rather than dying in a free-fall stall, the juvenile calculates his remaining altitude and velocity to execute a final, deliberate flare against the windward crest of the Ancestral Spire, locking his wings into an aerodynamic arch that vitrifies in 1.8 seconds, expanding the colony's defensive windbreak for the next generation.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": [
+    {
+      "name": "&CHIPPED_PRIMARY_NOTCH",
+      "dna": "A distinct jagged V-shaped gap in the translucent third primary feather of the left wing, shedding a tiny vapor trail of micro-turbulence against the sky."
+    },
+    {
+      "name": "&VITREOUS_SPIRE_REEF",
+      "dna": "Monolithic, cathedral-like crystalline pinnacles thrusting through cloud decks, composed entirely of iridescent, vitrified avian silhouettes fused wing-to-wing."
+    },
+    {
+      "name": "&EVENING_SOLAR_CORONA",
+      "dna": "A blazing amber-gold twilight sun sinking behind cirrus clouds, casting knife-edge silhouettes and signaling the rapid collapse of rising air currents."
+    }
+  ],
+  "causal_ledger": {
+    "incident_time": "05:45 AM (Autumnal Polar Jetstream Inversion)",
+    "discovery_time": "06:18 PM (Evening Thermal Collapse & Vitrification Point)",
+    "claimed_timeline": "05:45 AM: Flock enters the 9,000m tropospheric corridor. 12:00 PM: Midday solar thermals sustain 48 Hz wingbeats across all age classes. 05:30 PM: Flock accelerates south on evening tailwinds. 06:18 PM: The entire generation expected to clear the Cirrus Gap into winter feeding grounds.",
+    "actual_timeline": "05:45 AM: Juvenile sustains a primary feather fracture during morning crosswind shear. 01:15 PM: Drag induces metabolic hyper-consumption; silica enzyme levels drop toward the crystallization threshold. 05:50 PM: Solar thermals extinguish; juvenile drops 600m below flock cruising altitude. 06:17 PM: Velocity drops below the 34 km/h critical stall speed. 06:18 PM: Juvenile flares onto the windward reef apex; biogenic vitrification completes in 1.8 seconds.",
+    "physical_rate_or_duration": "Silica-vascular vitrification occurs in precisely 1.8 seconds whenever wingbeat frequency falls below 32 Hz or groundspeed drops below 9.4 m/s. Kinetic heat dissipation rate: 4.2 J/s at -45°C ambient temperature. Drag coefficient increase from chipped feather: +0.038 Cd, reducing glide ratio from 18:1 to 12.4:1.",
+    "causal_exclusivity": "The vitreous spires are chemically identical to biogenic hydrated silica (opal-A) with microscopic vascular striations matching avian skeletal morphology, ruling out abiotic mineral karst, volcanic obsidian, or ice accretion. Vitrification is strictly endogenously triggered by cessation of biomechanical wing oscillation below 32 Hz, uniquely distinguishing it from hypothermic death."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Habitat",
+      "dramatic_goal": "Establish the stratospheric habitat at 9,000 meters and introduce the Vitreous Swift in flight. The narrator declares the species' governing law: motion is life — the supercooled silica in their vascular network crystalizes into solid glass in 1.8 seconds if wing oscillation ceases. Extreme close-ups reveal that the towering nesting spires below are not stone, but hundreds of thousands of ancestral elders who landed deliberately. End on the first sign of pressure: the autumn polar front causes the midday thermal columns to decay.",
+      "key_props_used": [
+        "$VITRIFIED_ELDER_CREST",
+        "$STRATOSPHERIC_PLANKTON_CLOUD"
+      ],
+      "part_cliffhanger": "The evening sun touches the cloud line as the first thermal updraft collapses beneath the flock."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Behavior",
+      "dramatic_goal": "Showcase the species' perpetual kinetic flight: synchronized aerodynamic harvesting of aeroplankton in high-speed slipstreams. Introduce the focus juvenile carrying the chipped left primary feather (&CHIPPED_PRIMARY_NOTCH). The rule is shown in action: the flock must burn 48 wingbeats per second to maintain internal heat. Macro inserts show the micro-turbulence whistling through the juvenile's notched wing, forcing his pectoral muscles to overcompensate.",
+      "key_props_used": [
+        "$CHIPPED_PRIMARY_FEATHER",
+        "$STRATOSPHERIC_PLANKTON_CLOUD"
+      ],
+      "part_cliffhanger": "A sudden gust shears off the juvenile's draft position, dropping him into dead, cold air."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Pressure",
+      "dramatic_goal": "Twilight descends and the ambient temperature plummets to -48°C. Without thermals, flight becomes pure metabolic combustion. The juvenile calculates his aerodynamic deficit: his glide ratio has decayed to 12:1, leaving him 800 vertical meters short of the southern corridor. The camera cuts between the ascending flock escaping south and the juvenile dropping toward the frozen void. The narration withholds the outcome as his wingbeat frequency slows toward the fatal 32 Hz threshold.",
+      "key_props_used": [
+        "$CHIPPED_PRIMARY_FEATHER",
+        "$VITRIFIED_ELDER_CREST"
+      ],
+      "part_cliffhanger": "His left wing stiffens with creeping quartz frost as he banks toward the jagged reef crest."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Turn of the Season",
+      "dramatic_goal": "The juvenile completes his final arithmetic: not escape, but architecture. He dives into the windward gale, flaring his wings at the exact apex of the growing reef edge. His talons lock into the glassy brow of an elder; in 1.8 seconds, a wave of opalescent crystallization rushes through his plumage, fusing his arched body into the new leading edge that deflects the jetstream for next year's fledglings. The narrator closes in solemn, field-guide cadence.",
+      "key_props_used": [
+        "$VITRIFIED_TALON_ANCHOR",
+        "$VITRIFIED_ELDER_CREST"
+      ],
+      "part_cliffhanger": "The final ray of twilight glints off the new glass arch at the reef's expanding edge."
+    }
+  ]
+}

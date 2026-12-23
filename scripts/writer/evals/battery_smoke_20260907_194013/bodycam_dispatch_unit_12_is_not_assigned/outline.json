@@ -1,0 +1,207 @@
+{
+  "title": "Ghost Frequency",
+  "genre_id": "bodycam_dispatch",
+  "logline": "A solo patrol officer responds to a midnight domestic disturbance call, only for dispatch to insist twenty minutes later that the call never existed—leaving him on a dark suburban porch to uncover that the voice in his ear is transmitting from inside the locked house.",
+  "setting": {
+    "set_id": "front_porch_driveway",
+    "exists_in_catalog": true,
+    "slug": "EXT. SUBURBAN FRONT PORCH - NIGHT",
+    "desc": "American suburban front exterior under heavy overcast midnight skies: weathered wooden front porch with paint peeling on the balustrades, concrete steps leading down to a cracked walkway, dark asphalt driveway flanked by an overgrown lawn, and a heavy wooden front door flanked by narrow frosted sidelight windows. Ambient illumination from a distant flickering sodium streetlamp.",
+    "zones": [
+      "at_door_outside_zone",
+      "on_porch_zone",
+      "on_porch_step_zone",
+      "on_walkway_zone",
+      "on_sidewalk_zone",
+      "through_window_zone",
+      "in_driveway_zone",
+      "at_mailbox_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@MILLER",
+      "sex": "male",
+      "age": "30s",
+      "role": "Solo Patrol Officer",
+      "dna": "Lean, weather-beaten tactical patrol officer with tired sunken eyes, close-cropped brown hair, taut jawline, rigid procedural posture, alert tactical scanning habits.",
+      "voice": "Low gravelly baritone, clipped radio cadence, professional calm strained by rising adrenaline",
+      "wardrobe_default": "Navy tactical patrol uniform, high-visibility ballistic vest with MOLLE webbing, duty belt with holster, tactical chest-mounted bodycam with illuminated green LED, badge #4412",
+      "engine": "Obsessive procedural adherence to protect civilian life while battling the rising dread of isolation and deception.",
+      "tics": [
+        "Taps index finger rhythmically against the bodycam record toggle",
+        "Rubs chin with gloved thumb when analyzing conflicting data"
+      ],
+      "mask_crack": "Sudden heavy breath catching in his throat when the CAD terminal displays 'NO RECORD' while the dispatch voice still echoes in his earpiece.",
+      "gait": "Deliberate heel-to-toe tactical sweep, keeping center of gravity low and weapon side protected.",
+      "business_default": "Holding high-lumen tactical flashlight in weak hand, resting strong hand near duty sidearm holster",
+      "softening_target": "A worn silver St. Michael medal clipped to the inner collar of his vest, touched instinctively before approaching an unlit threshold.",
+      "voice_profile": "Controlled, gravelly law enforcement cadence with tight tactical breathing",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@DISPATCH",
+      "sex": "female",
+      "age": "40s",
+      "role": "Police Communications Dispatcher",
+      "dna": "Unseen voice; clinical, measured, unflappable institutional vocal posture backed by rhythmic keyboard key clicks and ambient dispatch room chatter.",
+      "voice": "Crisp, flat institutional cadence filtered through narrowband police radio compression and sidetone hiss",
+      "wardrobe_default": "Dispatcher headset and civilian municipal uniform (off-screen)",
+      "engine": "Maintain rigid protocol, verify officer safety, and enforce procedural reality.",
+      "tics": [
+        "Short sharp intake of breath before keying transmitter when delivering contradictory news"
+      ],
+      "mask_crack": "Slight fracture in clinical monotone when repeating the direct command to disengage and withdraw immediately.",
+      "gait": "Stationary console operator posture",
+      "business_default": "Typing CAD queries and keying console radio pedal",
+      "softening_target": "Uses officer's first name under her breath when urgency spikes",
+      "voice_profile": "Crisp, unflappable institutional dispatcher delivery over radio static",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Narrowband VHF police channel with standard 800MHz digital vocoder compression, 750Hz DTMF bursts, and squelch tails",
+        "claimed": "Municipal dispatch center with low hum of CAD servers and distant keyboard clicks"
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$TACTICAL_FLASHLIGHT",
+      "prompt": "Heavy matte-black anodized aluminum tactical flashlight with a high-intensity 1200-lumen LED beam casting sharp circular throw and harsh shadows.",
+      "narrative_role": "Primary light source illuminating the porch, physical evidence, and mail slot; drives vertical frame visual contrast.",
+      "initial_placement": "held(@MILLER)",
+      "held_by": "@MILLER",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CAD_TERMINAL",
+      "prompt": "Ruggedized tactical wrist/chest mobile data terminal with monochrome green LCD display showing duty status, dispatch queue timestamps, and CAD call logs.",
+      "narrative_role": "Displays the contradictory CAD queue showing 'UNIT 4-A: UNASSIGNED / NO ACTIVE DISPATCH' contrasting the bodycam OSD.",
+      "initial_placement": "surface({on_porch_zone}, chest_mount)",
+      "held_by": "@MILLER",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$TACTICAL_PEN",
+      "prompt": "Black matte tungsten carbide tactical pen clipped to duty vest pocket.",
+      "narrative_role": "Used by Miller to probe the mail slot and inspect the door jamb without contaminating prints.",
+      "initial_placement": "held(@MILLER)",
+      "held_by": "@MILLER",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$DUTY_NOTEPAD",
+      "prompt": "Pocket-sized spiraled police notepad with handwritten call notes: '23:04 - 10-72 Domestic - 144 Elmwood - Complainant Vance'.",
+      "narrative_role": "Physical written proof of the original dispatched address and caller name logged at shift start.",
+      "initial_placement": "surface({on_porch_zone}, vest_pocket)",
+      "held_by": "@MILLER",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$ROGUE_ANTENNA",
+      "prompt": "Thin flexible black whip antenna protruding 3 inches through the brass mail slot of the front door, connected to a concealed transmitter.",
+      "narrative_role": "The solving physical tell: proves the spoofed dispatch transmission originated from inside 144 Elmwood.",
+      "initial_placement": "surface({at_door_outside_zone}, door_slot)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$PADLOCK_AND_CHAIN",
+      "prompt": "Heavy hardened steel padlock looped through a steel eyebolt on the exterior porch frame, showing fresh silver friction gouges and unoxidized brass shavings.",
+      "narrative_role": "Physical clue in Part 1 showing recent external tampering locking the threshold from outside.",
+      "initial_placement": "surface({at_door_outside_zone}, door_frame)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "A solo officer arrives at an isolated suburban residence responding to a Priority 1 domestic dispatch, only for headquarters to deny ever issuing the call, revealing a rogue localized transmitter mimicking dispatch from behind the front door.",
+  "status_quo_baseline": "Standard solo patrol response to a routine CAD-dispatched domestic disturbance call, where the officer relies on central dispatch instructions and official departmental call logs.",
+  "anomaly_or_flaw": "The bodycam's OSD audio track recorded a 2-second cross-talk overlap containing a 60Hz mains transformer hum and zero digital packet latency (0.2ms speed-of-light transit vs. standard 42ms simulcast latency), physically proving the dispatch call originated from an unshielded local transmitter behind the front door rather than municipal headquarters.",
+  "dramatic_reversal": "Officer Miller identifies the rogue whip antenna protruding through the front door's mail slot vibrating in sync with the dispatch audio, proving the entire call was a localized radio spoof designed to lure a lone officer into an ambush.",
+  "crime": "A solo officer arrives at an isolated suburban residence responding to a Priority 1 domestic dispatch, only for headquarters to deny ever issuing the call, revealing a rogue localized transmitter mimicking dispatch from behind the front door.",
+  "alibi": "Standard solo patrol response to a routine CAD-dispatched domestic disturbance call, where the officer relies on central dispatch instructions and official departmental call logs.",
+  "flaw": "The bodycam's OSD audio track recorded a 2-second cross-talk overlap containing a 60Hz mains transformer hum and zero digital packet latency (0.2ms speed-of-light transit vs. standard 42ms simulcast latency), physically proving the dispatch call originated from an unshielded local transmitter behind the front door rather than municipal headquarters.",
+  "columbo_turn": "Officer Miller identifies the rogue whip antenna protruding through the front door's mail slot vibrating in sync with the dispatch audio, proving the entire call was a localized radio spoof designed to lure a lone officer into an ambush.",
+  "loop_spec": null,
+  "cameras": [
+    {
+      "id": "%BODYCAM_01",
+      "mount": "chest(@MILLER), height_m: 1.4",
+      "lens": "2.8mm ultra-wide fisheye, FOV 140 deg, dynamic tilt synchronized with torso movement",
+      "mode": "color_lowlight",
+      "degradation": "720p, 24fps, h264_macroblocking in low-light shadows, high-contrast flashlight bloom, digital sensor noise",
+      "osd": "AXON BODY 3 | UNIT 4-A | %Y-%m-%d %H:%M:%S"
+    }
+  ],
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "11:04:12 PM (23:04:12)",
+    "discovery_time": "11:24:10 PM (23:24:10)",
+    "claimed_timeline": "23:00:00 - Officer Miller logged '10-8 In Service / Active Patrol' in Sector 4.\n23:04:12 - CAD system logs zero dispatches for District 4; Central Dispatch records show dead air on channel 2.\n23:24:10 - Dispatch supervisor queries Unit 4-A GPS beacon, observing him stationary at 144 Elmwood without an active CAD incident, and issues an immediate recall order.",
+    "actual_timeline": "23:04:12 - Localized rogue VHF transmitter inside 144 Elmwood transmits spoofed 10-72 priority dispatch over tactical sub-band.\n23:04:14 - Officer Miller arrives on front porch; bodycam records 2-second acoustic overlap with 60Hz transformer drone matching the house meter.\n23:14:30 - Miller sweeps locked threshold; notes exterior padlock and zero domestic noise.\n23:24:10 - Central Dispatch informs Miller that CAD log shows Unit 4-A unassigned; Miller cross-checks bodycam buffer against CAD terminal.\n23:25:30 - Miller locates rogue antenna protruding through front door mail slot; confirms localized RF spoofing ambush and prepares tactical breach.",
+    "physical_rate_or_duration": "Standard municipal simulcast repeater network latency is 42ms with a 150ms carrier squelch tail. The rogue broadcast exhibited zero network latency (0.2ms speed-of-light propagation across 15m) and lacked the 150ms squelch tail, exhibiting a 60Hz ground-loop acoustic hum characteristic of unshielded AC mains inside the target structure.",
+    "causal_exclusivity": "The 2-second audio cross-talk overlap recorded at 23:04:14 captures the 60Hz transformer drone matching the house's external utility meter spin rate, ruling out central dispatch error, software glitch, atmospheric skip, or officer auditory hallucination. The presence of zero squelch latency exclusively attributes the transmission to a localized rogue RF transmitter powered inside 144 Elmwood."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Dispatched Threshold",
+      "dramatic_goal": "Officer Miller arrives at 144 Elmwood at 23:04:14 following a priority 10-72 domestic disturbance dispatch. Flashlight beam sweeps the front porch, catching the padlock and chain on the exterior frame, while the bodycam audio logs the initial 2-second cross-talk overlap between dispatch DTMF and local 60Hz hum.",
+      "key_props_used": [
+        "$TACTICAL_FLASHLIGHT",
+        "$PADLOCK_AND_CHAIN",
+        "$DUTY_NOTEPAD",
+        "$CAD_TERMINAL"
+      ],
+      "part_cliffhanger": "Miller keys his radio to confirm his arrival, but Dispatch responds with dead silence followed by an unexpected automated query tone."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Silent Channel",
+      "dramatic_goal": "Miller sweeps the porch and window, noting no domestic sounds inside. He checks his chest CAD terminal at 23:14:30; the screen flashes 'UNIT 4-A: ACTIVE PATROL - NO ASSIGNMENT'. He replays the initial dispatch voice note on his duty radio, but dispatch comes back confused.",
+      "key_props_used": [
+        "$TACTICAL_FLASHLIGHT",
+        "$CAD_TERMINAL",
+        "$DUTY_NOTEPAD",
+        "$TACTICAL_PEN"
+      ],
+      "part_cliffhanger": "Dispatcher Vance's calm voice breaks through the channel: 'Unit 4-A, central CAD has no record of that call. Who authorized your dispatch?'"
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Ghost Frequency",
+      "dramatic_goal": "At 23:24:10, Dispatch Vance issues an immediate 10-19 recall order, stating Miller is 4 miles outside his assigned sector. Miller, refusing to retreat blindly, aligns his flashlight beam directly with the front door and re-examines the audio OSD timestamp, realizing the 60Hz hum came from behind the threshold.",
+      "key_props_used": [
+        "$TACTICAL_FLASHLIGHT",
+        "$CAD_TERMINAL",
+        "$ROGUE_ANTENNA",
+        "$TACTICAL_PEN"
+      ],
+      "part_cliffhanger": "Miller spots a black whip antenna poking through the brass mail slot, vibrating in exact sync with the dispatcher's voice on his earpiece."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Point of Origin",
+      "dramatic_goal": "At 23:25:30, Miller pulls the rogue antenna with his tactical pen, severing the feed as the radio crackles violently with local feedback. Trusting the physical recording over the manipulated official log, he draws his sidearm and kicks the unlatched threshold, realizing he was lured into an active kill-zone ambush.",
+      "key_props_used": [
+        "$TACTICAL_FLASHLIGHT",
+        "$ROGUE_ANTENNA",
+        "$TACTICAL_PEN",
+        "$PADLOCK_AND_CHAIN"
+      ],
+      "part_cliffhanger": "The bodycam feed flares with strobe flashlight bloom as a dark figure shifts beyond the doorway, cutting to static as the OSD timestamp freezes at 23:26:00."
+    }
+  ]
+}

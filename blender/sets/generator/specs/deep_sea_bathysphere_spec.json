@@ -1,0 +1,112 @@
+{
+  "set_id": "deep_sea_bathysphere",
+  "slug": "INT. DEEP SEA BATHYSPHERE - NIGHT",
+  "description": "Spherical deep-sea bathysphere research diving vessel: thick bolted riveted steel pressure hull, dripping condensation seams, central heavy circular quartz abyss viewing porthole showing pitch-black oceanic depths, sonar CRT vector screen, mechanical brass ballast blow valves, and dim green instrument illumination.",
+  "dimensions_m": [
+    4.0,
+    4.0,
+    2.8
+  ],
+  "walls": {
+    "north": "Riveted steel pressure bulkhead with thick brass-rimmed circular quartz abyss porthole revealing deep ocean darkness",
+    "south": "Reinforced dome ceiling entry hatch with heavy mechanical dog clamps and emergency air recirculator manifold",
+    "east": "Analog acoustic sonar console with circular CRT vector sweep, mechanical depth barometer, and paper roll recorder",
+    "west": "Ballast blow manifold with heavy brass high-pressure valves, copper pneumatic lines, and emergency battery rack"
+  },
+  "zones": [
+    {
+      "id": "pilot_seat_zone",
+      "posture": "seated",
+      "furniture": "swivel metal stool",
+      "facing": "north",
+      "wall": "south",
+      "role": "pilot",
+      "description": "Seated at the central controls facing the deep ocean abyss porthole."
+    },
+    {
+      "id": "researcher_seat_zone",
+      "posture": "seated",
+      "furniture": "swivel metal stool",
+      "facing": "east",
+      "wall": "west",
+      "role": "researcher",
+      "description": "Seated before the sonar console monitoring depth acoustics."
+    },
+    {
+      "id": "sonar_station_zone",
+      "posture": "standing",
+      "furniture": "sonar console",
+      "facing": "east",
+      "wall": "west",
+      "role": "operator",
+      "description": "Standing at the acoustic sonar workstation tuning acoustic hydrophones."
+    },
+    {
+      "id": "ballast_valve_zone",
+      "posture": "standing",
+      "furniture": "ballast manifold",
+      "facing": "west",
+      "wall": "east",
+      "role": "engineer",
+      "description": "Standing beside the emergency pneumatic blow valves ready to drop ascent weights."
+    },
+    {
+      "id": "porthole_view_zone",
+      "posture": "standing",
+      "furniture": "abyss porthole",
+      "facing": "south",
+      "wall": "north",
+      "role": "observation",
+      "description": "Standing close to the condensation-streaked quartz porthole peering into the benthic void."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$DEPTH_GAUGE",
+      "placement_type": "surface",
+      "zone": "pilot_seat_zone",
+      "surface": "sonar_console",
+      "character": null,
+      "prompt": "Heavy brass circular depth gauge with needle trembling at 3200 meters",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$SONAR_HEADPHONES",
+      "placement_type": "surface",
+      "zone": "sonar_station_zone",
+      "surface": "sonar_console",
+      "character": null,
+      "prompt": "Vintage bakelite sonar operator headphones with dual leather cups",
+      "role": "tool"
+    },
+    {
+      "id": "$BALLAST_WRENCH",
+      "placement_type": "surface",
+      "zone": "ballast_valve_zone",
+      "surface": "sonar_console",
+      "character": null,
+      "prompt": "Heavy cast-iron valve wrench with knurled handle for emergency pneumatic blow",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.1 lux abyssal dark green bounce",
+    "key": "0.7 lux sonar phosphor green screen spill",
+    "fill": "0.2 lux warm halogen gauge backlight",
+    "practical": "Motivated practical lighting matching glowing amber dial backlights"
+  },
+  "compatible_archetypes": [
+    "monologue_solo",
+    "office_desk_2p",
+    "threshold_2p",
+    "elevator_confined_tension"
+  ],
+  "cinematic_trope": "confined_capsule",
+  "lighting_preset": "deep_sea_bathysphere",
+  "dressing_kits": [
+    "subway_car_kit",
+    "architectural_trim",
+    "cable_run_bundle"
+  ]
+}
+

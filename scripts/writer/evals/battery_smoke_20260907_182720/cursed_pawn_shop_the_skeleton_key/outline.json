@@ -1,0 +1,345 @@
+{
+  "title": "The Turn of the Key",
+  "genre_id": "cursed_pawn_shop",
+  "logline": "A grieving widow rents an antique skeleton key that opens any lock to uncover her late husband's secrets, only to learn that every door it unlocks permanently welds shut another threshold in her life.",
+  "setting": {
+    "set_id": "cursed_pawn_shop",
+    "exists_in_catalog": false,
+    "slug": "INT. CURSED PAWN SHOP - NIGHT",
+    "desc": "A narrow, atmospheric Victorian-era curio pawn shop bathed in amber sodium streetlight and low-wattage tungsten bulbs. A heavy dark oak appraisal counter stretches across the room acting as a proscenium separating host from visitor. Behind the counter, a massive multi-tiered curio shelf displays previous cursed items in numbered velvet alcoves. The front entrance features a frosted security glass door with an overhead brass chime bell.",
+    "zones": [
+      "counter_customer_zone",
+      "counter_shopkeeper_zone",
+      "curio_shelf_zone",
+      "appraisal_table_zone",
+      "shop_entrance_zone"
+    ],
+    "missing_set_description": "A 6.0m x 7.5m x 3.2m dedicated standing pawn shop interior set designed for vertical 9:16 Z-axis blocking. The north wall is dominated by a full-height dark mahogany curio cabinet wall with 12 numbered velvet-lined alcoves and an iron-reinforced stockroom door. The south wall features the storefront entrance with frosted wire-glass panels, security grilles, and an oak entry door with a brass overhead chime. Running east-west across y=0 is a massive 1.1m high dark oak appraisal counter that acts as the physical proscenium between host and guest. West and east walls feature dense floor-to-ceiling shelves stacked with antique horological instruments, brass scales, and curiosities. Lighting is moody and high-contrast: warm 3200K tungsten counter drop-pendants with cool amber sodium backlighting through the front entrance glass.",
+    "missing_set_spec": {
+      "set_id": "cursed_pawn_shop",
+      "slug": "INT. CURSED PAWN SHOP - NIGHT",
+      "description": "A 6.0m x 7.5m x 3.2m dedicated standing pawn shop interior set designed for vertical 9:16 Z-axis blocking. The north wall is dominated by a full-height dark mahogany curio cabinet wall with 12 numbered velvet-lined alcoves and an iron-reinforced stockroom door. The south wall features the storefront entrance with frosted wire-glass panels, security grilles, and an oak entry door with a brass overhead chime. Running east-west across y=0 is a massive 1.1m high dark oak appraisal counter that acts as the physical proscenium between host and guest. West and east walls feature dense floor-to-ceiling shelves stacked with antique horological instruments, brass scales, and curiosities. Lighting is moody and high-contrast: warm 3200K tungsten counter drop-pendants with cool amber sodium backlighting through the front entrance glass.",
+      "dimensions_m": [
+        6.0,
+        7.5,
+        3.2
+      ],
+      "walls": {
+        "east": "Floor-to-ceiling shelving laden with antique horological instruments, brass scales, tarnished silver, and leather-bound ledgers.",
+        "north": "Full-height mahogany curio cabinet wall with 12 numbered velvet-lined display cubbies, flanking an iron-reinforced stockroom door.",
+        "south": "Storefront facade with frosted wire-glass windows, exterior security grilles, street sodium backlighting, and heavy oak entry door with overhead chime bell.",
+        "west": "Wood-paneled wall with barred high clerestory window casting geometric moonlit shadows, vintage appraisal certificates, and a tarnished brass mirror."
+      },
+      "zones": [
+        {
+          "id": "counter_customer_zone",
+          "posture": "standing",
+          "furniture": "heavy dark oak appraisal counter customer side",
+          "facing": "north",
+          "wall": "south",
+          "role": "primary_seating"
+        },
+        {
+          "id": "counter_shopkeeper_zone",
+          "posture": "standing",
+          "furniture": "high-backed leather stool behind counter",
+          "facing": "south",
+          "wall": "north",
+          "role": "host"
+        },
+        {
+          "id": "curio_shelf_zone",
+          "posture": "standing",
+          "furniture": "multi-tiered mahogany curio display shelving",
+          "facing": "south",
+          "wall": "north",
+          "role": "display"
+        },
+        {
+          "id": "appraisal_table_zone",
+          "posture": "standing",
+          "furniture": "green-felt padded appraisal extension on counter",
+          "facing": "south",
+          "wall": "north",
+          "role": "inspection"
+        },
+        {
+          "id": "shop_entrance_zone",
+          "posture": "standing",
+          "furniture": "heavy oak doorframe with brass overhead bell",
+          "facing": "north",
+          "wall": "south",
+          "role": "entrance"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$LEDGER",
+          "placement_type": "surface",
+          "zone": "counter_shopkeeper_zone",
+          "surface": "counter",
+          "character": null,
+          "prompt": "A massive, weathered ledger bound in cracked oxblood leather with yellowed parchment pages.",
+          "role": "series_persists"
+        },
+        {
+          "id": "$FOUNTAIN_PEN",
+          "placement_type": "held",
+          "zone": "counter_shopkeeper_zone",
+          "surface": null,
+          "character": "@CORBIN",
+          "prompt": "A vintage black-lacquered fountain pen with an ornate 18k gold nib.",
+          "role": "tool"
+        },
+        {
+          "id": "$CHIMERA_SKELETON_KEY",
+          "placement_type": "surface",
+          "zone": "appraisal_table_zone",
+          "surface": "appraisal_felt",
+          "character": null,
+          "prompt": "An intricate, centuries-old blackened iron skeleton key whose bit dynamically morphs with shifting mechanical ward-fins.",
+          "role": "object_of_week"
+        },
+        {
+          "id": "$TEST_PADLOCK_AND_CHAIN",
+          "placement_type": "surface",
+          "zone": "appraisal_table_zone",
+          "surface": "appraisal_felt",
+          "character": null,
+          "prompt": "A heavy vintage steel padlock and rusted iron chain wrapped around a small birdcage.",
+          "role": "demonstration"
+        },
+        {
+          "id": "$CURIO_SHELF",
+          "placement_type": "surface",
+          "zone": "curio_shelf_zone",
+          "surface": "north_wall",
+          "character": null,
+          "prompt": "A heavy, floor-to-ceiling dark mahogany display shelving unit with velvet-lined numbered cubbies.",
+          "role": "series_persists"
+        }
+      ],
+      "lighting": {
+        "contrast": "High (3:1) with deep atmospheric rim shadows",
+        "fill": "Soft warm bounce off dark oak and aged mahogany wood surfaces",
+        "key": "3200K low-wattage tungsten drop-pendant directly illuminating the counter felt",
+        "palette": "Amber sodium, antique mahogany, tarnished brass, oxblood leather, inky shadow"
+      },
+      "compatible_archetypes": [
+        "interior_standing_2p",
+        "retail_counter_appraisal"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@CORBIN",
+      "sex": "male",
+      "age": "60s",
+      "role": "Pawn Shop Host / Appraiser",
+      "dna": "Gaunt, austere man in his late 60s with swept-back silver hair, razor-sharp hazel eyes behind brass-rimmed half-moon spectacles, calloused fingertips with ink stains, and an unreadable, impassive countenance. Wears a charcoal wool waistcoat over a rolled ecru linen shirt and dark tailored trousers.",
+      "voice": "Low, measured baritone with dry acoustic weight, formal cadence, and precise enunciation with no wasted breath.",
+      "wardrobe_default": "Charcoal wool waistcoat, pressed ecru linen shirt with rolled cuffs, dark charcoal trousers, and brass half-moon appraisal spectacles.",
+      "engine": "Absolute, unflinching adherence to universal transactional equilibrium; maintaining administrative detachment while documenting human folly.",
+      "tics": [
+        "Polishing counter glass with velvet cloth when evaluating lies",
+        "Tapping fountain pen nib once against the inkwell rim before recording an entry"
+      ],
+      "mask_crack": "A brief, silent pause with pen hovering above paper when a guest accepts terms with complete tragic certainty.",
+      "gait": "Slow, deliberate, silent weight shift behind the counter; economical movements that never cross the proscenium plane.",
+      "business_default": "Maintaining the leather-bound ledger, cleaning appraisal loupes with velvet, weighing vintage coins on a brass counter scale.",
+      "softening_target": "A quiet, reverent respect for genuine master craftsmanship and the agonizing grief of unresolved human love.",
+      "voice_profile": "Dry, calm, clinical baritone with zero emotional modulation.",
+      "presence": "host",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@HELENA",
+      "sex": "female",
+      "age": "50s",
+      "role": "The Locksmith's Widow / Guest",
+      "dna": "Mid-50s woman with hollowed cheekbones, graying auburn hair pinned into a fraying chignon, dark rings of sleepless grief beneath pale blue eyes, trembling fingers bearing faint machine-oil stains, wearing a heavy faded wool mourning coat over a simple black knit dress.",
+      "voice": "Husky, breathy contralto strained with suppressed grief; sharp and defensive when challenged.",
+      "wardrobe_default": "Faded black wool mourning overcoat, dark knit dress, worn leather gloves with oil-darkened fingertips, and an oversized brass wedding band on her thumb.",
+      "engine": "Consuming obsession to uncover her late husband's secret life and prove their thirty-year marriage was not built on a fabricated lie.",
+      "tics": [
+        "Fidgeting with her late husband's heavy brass wedding band on her thumb",
+        "Rapid, shallow breathing when confronted with locked barriers or questions about her marriage"
+      ],
+      "mask_crack": "A severe tremor in her lower lip and sudden tightening of the throat when realizing her daughter's silence is permanent.",
+      "gait": "Urgent, forward-leaning cadence along the shop's center axis; rigid shoulders clutching her satchel defensively against her chest.",
+      "business_default": "Clutching her worn leather satchel tight to her ribs and nervously twisting her late husband's brass wedding band on her thumb.",
+      "softening_target": "Maternal vulnerability and desperate terror that her estranged daughter will inherit the father's deceit.",
+      "voice_profile": "Frayed, tense contralto marked by sharp intakes of breath and defensive pauses.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$CHIMERA_SKELETON_KEY",
+      "prompt": "An intricate, centuries-old blackened iron skeleton key whose bit dynamically morphs with shifting mechanical ward-fins, forged with an ouroboros loop handle containing three etched closed eyelets.",
+      "narrative_role": "object_of_week",
+      "initial_placement": "surface({appraisal_table_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$LEDGER",
+      "prompt": "A massive, weathered ledger bound in cracked oxblood leather with yellowed parchment pages, dense with numbered calligraphic names, dates, and unpayable debts.",
+      "narrative_role": "series_persists anchor tracking the cumulative toll of pawned cursed relics across the season; records transaction #104.",
+      "initial_placement": "surface({counter_shopkeeper_zone}, right)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$FOUNTAIN_PEN",
+      "prompt": "A vintage black-lacquered fountain pen with an ornate 18k gold nib and dark sepia ink stains around the grip.",
+      "narrative_role": "Black-lacquered gold-nibbed pen used by @CORBIN to inscribe and check off ledger entries.",
+      "initial_placement": "held(@CORBIN)",
+      "held_by": "@CORBIN",
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$CURIO_SHELF",
+      "prompt": "A heavy, floor-to-ceiling dark mahogany display shelving unit with velvet-lined numbered cubbies housing eerie cursed curiosities from previous transactions.",
+      "narrative_role": "series_persists anchor; multi-tiered dark mahogany display shelving behind counter with numbered glass cubbies housing previous cursed artifacts.",
+      "initial_placement": "surface({curio_shelf_zone}, wall_center)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$TEST_PADLOCK_AND_CHAIN",
+      "prompt": "A heavy vintage steel padlock and rusted iron chain wrapped around a small birdcage containing a delicate white rose.",
+      "narrative_role": "A hardened steel padlock binding a miniature iron cage containing a fresh white rose; used by @CORBIN to demonstrate the key's instantaneous unlocking rule and the immediate reciprocal snapping shut/sealing of the shop's back stockroom iron door.",
+      "initial_placement": "surface({appraisal_table_zone}, left)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$LEATHER_SATCHEL",
+      "prompt": "A cracked, dark brown leather satchel with brass buckles and frayed shoulder strap, bulging with locksmith files and documents.",
+      "narrative_role": "Weathered satchel carried by @HELENA containing her late husband's workshop keys, death certificate, and mourning items.",
+      "initial_placement": "held(@HELENA)",
+      "held_by": "@HELENA",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$HUSBAND_TOOLBOX_RECEIPT",
+      "prompt": "A yellowed, hand-inscribed pawn ticket and receipt for an antique brass locksmith kit, creased and stained with machine grease.",
+      "narrative_role": "Pawn collateral and proof of ownership for her late husband's antique brass lock-testing kit deposited as security.",
+      "initial_placement": "held(@HELENA)",
+      "held_by": "@HELENA",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$BRASS_COUNTER_BELL",
+      "prompt": "A classic domed service bell made of aged polished brass, mounted on a solid walnut base.",
+      "narrative_role": "Small polished brass bell on the front counter that chimes when walk-ins arrive and leave.",
+      "initial_placement": "surface({counter_shopkeeper_zone}, front_left)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "A locksmith's grieving widow rents a mythical skeleton key capable of unlocking any mechanism to search her late husband's sealed workshop, unaware that every lock it frees permanently seals an open door in her personal life.",
+  "status_quo_baseline": "Helena seeks closure regarding her late husband's supposed betrayal, believing a simple mechanical master key will allow her to unlock his workshop without collateral damage.",
+  "anomaly_or_flaw": "The Chimera Key provides effortless mechanical release of any lock cylinder, but its equal-exchange law instantaneously crystallizes another familial threshold into a fused, homogenous iron plug with zero clearance (blanked keyway).",
+  "dramatic_reversal": "Helena discovers her late husband was not a deceptive adulterer but a heroic craftsman protecting refugees—yet in opening every lock to discover this redemptive truth, she has permanently fused the front door of her living daughter, severing her final family bond.",
+  "crime": "A locksmith's grieving widow rents a mythical skeleton key capable of unlocking any mechanism to search her late husband's sealed workshop, unaware that every lock it frees permanently seals an open door in her personal life.",
+  "alibi": "Helena seeks closure regarding her late husband's supposed betrayal, believing a simple mechanical master key will allow her to unlock his workshop without collateral damage.",
+  "flaw": "The Chimera Key provides effortless mechanical release of any lock cylinder, but its equal-exchange law instantaneously crystallizes another familial threshold into a fused, homogenous iron plug with zero clearance (blanked keyway).",
+  "columbo_turn": "Helena discovers her late husband was not a deceptive adulterer but a heroic craftsman protecting refugees—yet in opening every lock to discover this redemptive truth, she has permanently fused the front door of her living daughter, severing her final family bond.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": {
+    "series_id": "the_cursed_pawn_shop_s01",
+    "episode": 1,
+    "standing_set": "cursed_pawn_shop",
+    "recurring_cast": [
+      "@CORBIN"
+    ],
+    "series_persists": [
+      "$LEDGER",
+      "$CURIO_SHELF",
+      "$FOUNTAIN_PEN",
+      "$BRASS_COUNTER_BELL"
+    ],
+    "series_anchors": [
+      "$CURIO_SHELF compartment grid with velvet alcoves",
+      "$LEDGER open on leather desk blotter",
+      "Brass appraisal loupe and counter service bell",
+      "Amber sodium street lamp glowing through frosted wire-glass windows",
+      "Heavy dark oak proscenium appraisal counter separating host and guest"
+    ]
+  },
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "11:42 PM",
+    "discovery_time": "12:15 AM",
+    "claimed_timeline": "09:30 PM: Helena claims she needs the skeleton key solely to open one jammed exterior mortise lock on her late husband's workshop to retrieve estate tax paperwork.\n10:15 PM: Helena claims she will turn the key once, inspect the workshop desk, and return the key undamaged before midnight with zero collateral consequences.",
+    "actual_timeline": "09:35 PM: @CORBIN conducts live demonstration with $CHIMERA_SKELETON_KEY on $TEST_PADLOCK_AND_CHAIN; the padlock pops open instantly, while the shop's back stockroom door deadbolt simultaneously fires and permanently welds inside its mortise.\n09:45 PM: @CORBIN logs rental to @HELENA on line #104 of $LEDGER; warning stated once.\n10:30 PM: Helena uses key to unlock late husband Thomas's private workshop exterior door (Lock 1 opens -> Consequence 1: Thomas's bank safe-deposit box tumbler welds shut).\n11:15 PM - 11:42 PM: Helena unlocks Thomas's three-tiered steel filing cabinet (Locks 2, 3, and 4) revealing Thomas's true history—fabricating locks for domestic abuse refugees and establishing a secret trust for Claire.\n11:42 PM: Upon the fourth tumbler release, Claire's front door deadbolt undergoes molecular fusion.\n12:15 AM: Helena arrives at Claire's porch; the deadbolt is fused solid, keyway blanked, and Claire turns away from the unresponsive door.\n12:50 AM: Helena returns $CHIMERA_SKELETON_KEY to the shop in mute despair.",
+    "physical_rate_or_duration": "Metaphysical conservation of mechanical closure: instantaneous latency (0.0s) between tumbler actuation and remote threshold fusion. Thermal energy of fused lock cylinders displays immediate sub-atomic crystallization of brass tumbler pins into a homogenous alloy plug. Four distinct unlock operations produce exactly four irreversible threshold closures across the holder's direct lineage.",
+    "causal_exclusivity": "The sealed front door of Helena's daughter exhibits complete molecular fusion across all tumbler pins and shear lines, transforming the cylinder into solid bronze with a blanked keyway. This absolute physical anomaly eliminates ordinary mechanical jamming, weathering, lockbox malfunction, or deliberate latching by Claire. The exact 1:1 mathematical pairing between the 4 locks Helena unlocked in the workshop and the 4 sealed thresholds across her life confirms the exclusive, supernatural execution of the key's equal-exchange curse."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Walk-In",
+      "dramatic_goal": "Establish the pawn shop via its series anchors ($CURIO_SHELF, $LEDGER, appraisal counter ritual), recurring host @CORBIN's appraisal routine, and guest @HELENA's desperate want. The object of the week ($CHIMERA_SKELETON_KEY) is revealed from a velvet box; insert ECU of its shifting iron ward-fins. @CORBIN recognizes its true nature while @HELENA assumes it is an ordinary master pick. End on @CORBIN warning her that its rental fee is not paid in currency alone.",
+      "key_props_used": [
+        "$CHIMERA_SKELETON_KEY",
+        "$LEDGER",
+        "$FOUNTAIN_PEN",
+        "$BRASS_COUNTER_BELL"
+      ],
+      "part_cliffhanger": "@CORBIN slides the key across the dark oak counter: 'The rental is three silver crowns, madam. But the real cost is a door of your own for every door you breach.'"
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Provenance",
+      "dramatic_goal": "The key's dark provenance is recounted through a sharp montage (forged by a Renaissance locksmith to escape an oubliette at the cost of his family home). @CORBIN conducts the live demonstration in the shop: inserts the key into $TEST_PADLOCK_AND_CHAIN binding an iron cage; the padlock pops open effortlessly, but simultaneously the shop's heavy back stockroom door audibly slams and its deadbolt permanently welds solid (Fair Play rule demonstrated). @HELENA dismisses the stockroom thud as draft, blinded by her obsession to crack her husband's secrets. End on her gripping the key.",
+      "key_props_used": [
+        "$CHIMERA_SKELETON_KEY",
+        "$TEST_PADLOCK_AND_CHAIN",
+        "$HUSBAND_TOOLBOX_RECEIPT"
+      ],
+      "part_cliffhanger": "@HELENA closes her fist around the cold iron key: 'My husband hid thirty years of lies in that workshop. I don't care what locks behind me—as long as I get inside.'"
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Deal",
+      "dramatic_goal": "The transaction is finalized. @CORBIN records @HELENA's name on line #104 of $LEDGER and delivers the formal warning exactly once. Intercut visual progression: @HELENA in the midnight workshop using the key. One turn: workshop outer door unlocks. Two, three, four turns: unlocking her husband's triple-locked steel filing cabinet. The truth unfolds—he was saving endangered refugees and funded Claire's trust fund. But with each satisfying click, an unseen door in her life shudders and seals. End on the final heavy brass drawer popping open.",
+      "key_props_used": [
+        "$CHIMERA_SKELETON_KEY",
+        "$LEDGER",
+        "$FOUNTAIN_PEN",
+        "$LEATHER_SATCHEL"
+      ],
+      "part_cliffhanger": "As the fourth drawer yields Thomas's love letters, miles away, the deadbolt on her estranged daughter's front door suddenly shifts and fuses into dead, seamless iron."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Ledger",
+      "dramatic_goal": "The consequence lands with chilling restraint: ECU insert of @HELENA's bruised hands knocking violently on Claire's front door; the lock is a fused blank cylinder, and Claire's shadow walks away into darkness. Administrative resolution: @HELENA returns to the quiet shop, mutely placing $CHIMERA_SKELETON_KEY on the felt. @CORBIN checks off line #104 in $LEDGER, lifts the key with brass tongs, and places it into Alcove #104 on $CURIO_SHELF beside previous episodes' relics. Tag: overhead brass bell chimes; a new customer silhouette enters.",
+      "key_props_used": [
+        "$CHIMERA_SKELETON_KEY",
+        "$LEDGER",
+        "$FOUNTAIN_PEN",
+        "$CURIO_SHELF",
+        "$BRASS_COUNTER_BELL"
+      ],
+      "part_cliffhanger": "The brass counter bell rings into the silent shop; a new silhouette stands in the doorway holding a locked antique music box. The shop is the only thing that never pays."
+    }
+  ]
+}

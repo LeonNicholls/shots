@@ -1,0 +1,3581 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shots Video Village — Live Board & Governance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f19;
+        --panel: rgba(17, 24, 39, 0.7);
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #f3f4f6;
+        --text-muted: #9ca3af;
+        --primary: #06b6d4;
+        --primary-hover: #0891b2;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      header {
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .logo-badge {
+        background: linear-gradient(135deg, var(--primary), #3b82f6);
+        color: #fff;
+        font-weight: 700;
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        letter-spacing: 0.05em;
+      }
+
+      header h1 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .status-indicator {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--success);
+        box-shadow: 0 0 10px var(--success);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.4;
+        }
+      }
+
+      main {
+        flex: 1;
+        padding: 2rem;
+        max-width: 1600px;
+        width: 100%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        gap: 2rem;
+      }
+
+      .dashboard-main {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .panel-card {
+        background: var(--panel);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+      }
+
+      .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.75rem;
+      }
+
+      .panel-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* Storyboard Grid */
+      .storyboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .shot-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .shot-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(6, 182, 212, 0.4);
+        box-shadow: 0 8px 24px rgba(6, 182, 212, 0.1);
+      }
+
+      /* Coverage modal cards — dedicated styles to avoid grid-stretch conflicts */
+      .coverage-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        transition: border-color 0.2s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .coverage-card:hover {
+        border-color: rgba(6, 182, 212, 0.4);
+      }
+      .coverage-card.selected {
+        border: 2px solid var(--primary);
+      }
+      .coverage-media {
+        position: relative;
+        width: 100%;
+        background: #000;
+        line-height: 0;
+        border-radius: 7px 7px 0 0; /* clip image to card's top corners */
+        overflow: hidden;
+      }
+      .coverage-media img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .coverage-info {
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .shot-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .shot-media img,
+      .shot-media video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .shot-badge {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .badge-camera-movement {
+        position: absolute;
+        top: 2.5rem;
+        right: 0.5rem;
+        background: rgba(139, 92, 246, 0.55);
+        color: #ede9fe;
+        border: 1px solid rgba(139, 92, 246, 0.7);
+        padding: 0.2rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        backdrop-filter: blur(6px);
+        pointer-events: none;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        letter-spacing: 0.02em;
+      }
+
+      .btn-frame-toggle {
+        position: absolute;
+        bottom: 0.5rem;
+        left: 0.5rem;
+        padding: 0.2rem 0.5rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        background: rgba(0, 0, 0, 0.85);
+        border: 1px solid rgba(6, 182, 212, 0.4);
+        border-radius: 4px;
+        color: #06b6d4;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 3;
+      }
+      .btn-frame-toggle:hover {
+        background: rgba(6, 182, 212, 0.2);
+        border-color: #06b6d4;
+      }
+      .btn-frame-toggle.showing-end {
+        color: #fbbf24;
+        border-color: rgba(251, 191, 36, 0.4);
+      }
+      .btn-frame-toggle.showing-end:hover {
+        background: rgba(251, 191, 36, 0.2);
+        border-color: #fbbf24;
+      }
+
+      .frame-pair-container {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .frame-pair-container .frame-slot {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .frame-pair-container .frame-slot img {
+        width: 100%;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+      }
+      .frame-pair-container .frame-label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .frame-label-start {
+        color: #06b6d4;
+      }
+      .frame-label-end {
+        color: #fbbf24;
+      }
+
+      .stage-switcher {
+        display: flex;
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 0.25rem;
+        gap: 0.25rem;
+        z-index: 2;
+      }
+
+      .stage-btn {
+        flex: 1;
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-muted);
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.3rem 0.4rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        user-select: none;
+      }
+
+      .stage-btn:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+
+      .stage-btn.active {
+        background: rgba(6, 182, 212, 0.25);
+        border-color: rgba(6, 182, 212, 0.6);
+        color: #06b6d4;
+        font-weight: 700;
+      }
+
+      .stage-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      .shot-info {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        flex: 1;
+      }
+
+      .shot-details {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .shot-dialogue {
+        font-style: italic;
+        color: #fff;
+        font-size: 0.875rem;
+        border-left: 2px solid var(--primary);
+        padding-left: 0.5rem;
+        margin-top: 0.35rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .shot-speaker {
+        font-weight: 600;
+        font-style: normal;
+        color: #38bdf8;
+        font-size: 0.8rem;
+        margin-bottom: 0.15rem;
+      }
+
+      .shot-action {
+        font-size: 0.75rem;
+        color: #cbd5e1;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        padding: 0.4rem 0.6rem;
+        margin-top: 0.35rem;
+        margin-bottom: 0.35rem;
+        line-height: 1.4;
+      }
+
+      /* Ledger Board */
+      .ledger-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .stat-box {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      /* Gates & Decisions List */
+      .table-container {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+      }
+
+      th,
+      td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+
+      th {
+        color: var(--text-muted);
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+      }
+
+      tr:hover td {
+        background: rgba(255, 255, 255, 0.01);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.125rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .badge-pass {
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+      }
+      .badge-warn {
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+      .badge-fail {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+      }
+
+      /* Approvals Card */
+      .approval-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(6, 182, 212, 0.1),
+          rgba(59, 130, 246, 0.1)
+        );
+        border: 1px solid rgba(6, 182, 212, 0.2);
+      }
+
+      .btn {
+        font-family: inherit;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+        font-size: 0.875rem;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+        box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Live Feed Sidebar */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .log-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 0.5rem;
+      }
+
+      .log-item {
+        background: rgba(255, 255, 255, 0.01);
+        border: 1px solid var(--border);
+        padding: 0.75rem;
+        border-radius: 6px;
+        font-size: 0.8125rem;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .log-ts {
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .log-body {
+        color: #fff;
+        word-break: break-all;
+      }
+
+      .command-bar-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .command-col {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .col-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+        padding-bottom: 0.25rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .form-group label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .form-group select,
+      .form-group input[type="text"] {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: #fff;
+        padding: 0.6rem;
+        font-family: inherit;
+        font-size: 0.875rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      select option {
+        background-color: #111827;
+        color: #fff;
+      }
+
+      .form-group select:focus,
+      .form-group input[type="text"]:focus {
+        border-color: var(--primary);
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .checkbox-group input {
+        accent-color: var(--primary);
+        width: 16px;
+        height: 16px;
+      }
+
+      /* History job styles */
+      .job-history-item {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--border);
+        padding: 0.5rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .job-history-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--primary);
+      }
+      .job-history-item .status-badge {
+        font-weight: 600;
+        font-size: 0.7rem;
+      }
+
+      /* Scene Tabs */
+      .scene-tabs {
+        display: flex;
+        gap: 0.25rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
+      }
+      .scene-tab {
+        padding: 0.5rem 1rem;
+        border-radius: 8px 8px 0 0;
+        border: 1px solid var(--border);
+        border-bottom: none;
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--text-muted);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s;
+      }
+      .scene-tab:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+      .scene-tab.active {
+        background: rgba(6, 182, 212, 0.1);
+        color: var(--primary);
+        border-color: var(--primary);
+        font-weight: 600;
+      }
+
+      /* Shot Editor Table */
+      .shot-editor-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8125rem;
+      }
+      .shot-editor-table th {
+        text-align: left;
+        padding: 0.5rem 0.5rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+      }
+      .shot-editor-table td {
+        padding: 0.4rem 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        vertical-align: middle;
+      }
+      .shot-editor-table tr:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .shot-editor-table tr.dirty {
+        border-left: 3px solid var(--warning);
+      }
+      .shot-editor-table select,
+      .shot-editor-table input[type="text"],
+      .shot-editor-table input[type="number"] {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        color: #fff;
+        padding: 0.25rem 0.4rem;
+        font-family: inherit;
+        font-size: 0.8125rem;
+        outline: none;
+        width: 100%;
+      }
+      .shot-editor-table select:focus,
+      .shot-editor-table input:focus {
+        border-color: var(--primary);
+      }
+      .shot-editor-table .dialogue-preview {
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text-muted);
+        font-style: italic;
+        font-size: 0.75rem;
+      }
+      .shot-editor-actions {
+        display: flex;
+        gap: 0.25rem;
+      }
+      .shot-editor-actions button {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.75rem;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-muted);
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .shot-editor-actions button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text);
+      }
+      .shot-editor-actions button.danger:hover {
+        background: rgba(239, 68, 68, 0.2);
+        color: var(--error);
+        border-color: var(--error);
+      }
+      .shot-editor-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        gap: 0.75rem;
+      }
+      .shot-editor-toolbar .dirty-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--warning);
+        animation: pulse 1.5s infinite;
+      }
+
+      /* Shot Detail Edit Modal */
+      .edit-modal-body {
+        padding: 1.5rem;
+        overflow-y: auto;
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .edit-modal-body .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .edit-modal-body .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+      .edit-modal-body label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .edit-modal-body input,
+      .edit-modal-body select,
+      .edit-modal-body textarea {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: #fff;
+        padding: 0.5rem;
+        font-family: inherit;
+        font-size: 0.875rem;
+        outline: none;
+      }
+      .edit-modal-body textarea {
+        min-height: 80px;
+        resize: vertical;
+      }
+      .edit-modal-body input:focus,
+      .edit-modal-body select:focus,
+      .edit-modal-body textarea:focus {
+        border-color: var(--primary);
+      }
+      .edit-modal-footer {
+        padding: 1rem 1.5rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        .command-bar-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        .edit-modal-body {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo-container">
+        <div class="logo-badge">GREENLIGHT</div>
+        <h1>Shots Video Village</h1>
+      </div>
+      <div class="status-indicator">
+        <div class="status-dot" id="ws-dot"></div>
+        <span id="ws-status">Live Connected</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="dashboard-main">
+        <!-- Director's Command Bar -->
+        <div class="panel-card" style="margin-bottom: 0.5rem">
+          <div
+            class="panel-header"
+            style="
+              margin-bottom: 1rem;
+              padding-bottom: 0.5rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div class="panel-title">
+              <span>🎬</span> Director's Command Bar
+            </div>
+            <button
+              class="btn btn-secondary"
+              style="padding: 0.25rem 0.75rem; font-size: 0.75rem"
+              onclick="saveDefaults()"
+            >
+              💾 Save Settings as Default
+            </button>
+          </div>
+          <div class="command-bar-grid">
+            <!-- Step 1: Selection -->
+            <div class="command-col">
+              <h3 class="col-title">1. Script & Production</h3>
+              <div class="form-group">
+                <label for="script-select">Input NSS Script</label>
+                <select
+                  id="script-select"
+                  onchange="onScriptChanged()"
+                ></select>
+              </div>
+              <div class="form-group" style="margin-top: 0.75rem">
+                <label for="metadata-select">Metadata JSON</label>
+                <select id="metadata-select"></select>
+              </div>
+              <div class="form-group" style="margin-top: 0.75rem">
+                <label for="movie-select">Resume Production ID</label>
+                <select id="movie-select" onchange="onMovieChanged()"></select>
+              </div>
+              <div
+                id="regen-scope-container"
+                style="display: none; margin-top: 0.75rem; gap: 0.75rem"
+              >
+                <div class="form-group" style="flex: 1">
+                  <label for="regen-scene-input">Scene #</label>
+                  <input
+                    type="text"
+                    id="regen-scene-input"
+                    placeholder="e.g., 1"
+                    style="
+                      background: rgba(255, 255, 255, 0.03);
+                      border: 1px solid var(--border);
+                      border-radius: 6px;
+                      color: #fff;
+                      padding: 0.6rem;
+                      font-family: inherit;
+                      font-size: 0.875rem;
+                    "
+                  />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label for="regen-shot-input">Shot #</label>
+                  <input
+                    type="text"
+                    id="regen-shot-input"
+                    placeholder="All"
+                    style="
+                      background: rgba(255, 255, 255, 0.03);
+                      border: 1px solid var(--border);
+                      border-radius: 6px;
+                      color: #fff;
+                      padding: 0.6rem;
+                      font-family: inherit;
+                      font-size: 0.875rem;
+                    "
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Configuration -->
+            <div class="command-col">
+              <h3 class="col-title">2. Model Configurations</h3>
+              <div class="form-group">
+                <label for="phase-select">Pipeline Phase</label>
+                <select id="phase-select">
+                  <option value="block,render,style,motion">
+                    Full Pipeline (All Phases)
+                  </option>
+                  <option value="block">Block Only (Shot Planning)</option>
+                  <option value="block,render">
+                    Block + Render (3D Staging)
+                  </option>
+                  <option value="style">Style (AI Keyframes)</option>
+                  <option value="motion">Motion (AI Video + Audio)</option>
+                </select>
+              </div>
+              <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem">
+                <div class="form-group" style="flex: 2">
+                  <label for="image-model-select">Image Model</label>
+                  <select
+                    id="image-model-select"
+                    onchange="updateImageResolutions()"
+                  >
+                    <option value="nano-banana-3" selected>
+                      nano-banana-3 (Gemini Nano Banana 3)
+                    </option>
+                    <option value="nano-banana-2.1">
+                      nano-banana-2.1 (Gemini Nano Banana 2.1)
+                    </option>
+                    <option value="nano-banana-2">
+                      nano-banana-2 (Gemini 3.1 Flash)
+                    </option>
+                    <option value="nano-banana-pro">
+                      nano-banana-pro (Gemini 3 Pro)
+                    </option>
+                    <option value="nano-banana-2-lite">
+                      nano-banana-2-lite (Gemini Lite)
+                    </option>
+                    <option value="flux-2-dev">
+                      flux-2-dev (Local Flux.2 Dev)
+                    </option>
+                    <option value="qwen-image-2.1">
+                      qwen-image-2.1 (Local Qwen Image 2.1)
+                    </option>
+                    <option value="openai-gpt-image-2">
+                      openai-gpt-image-2 (OpenAI)
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label for="image-res-select">Img Res</label>
+                  <select id="image-res-select">
+                    <option value="1K" selected>1K</option>
+                    <option value="2K">2K</option>
+                    <option value="4K">4K</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem">
+                <div class="form-group" style="flex: 2">
+                  <label for="video-model-select">Video Model</label>
+                  <select
+                    id="video-model-select"
+                    onchange="updateVideoResolutions()"
+                  >
+                    <option value="ltx-2.3">ltx-2.3 (Local ComfyUI)</option>
+                    <option value="ltx-2.5">ltx-2.5 (Local ComfyUI)</option>
+                    <option value="minimax-h3">
+                      minimax-h3 (Local ComfyUI)
+                    </option>
+                    <option value="veo-3.1-lite">
+                      veo-3.1-lite (Cloud Gemini)
+                    </option>
+                    <option value="veo-3.1-fast">
+                      veo-3.1-fast (Cloud Veo Fast)
+                    </option>
+                    <option value="veo-3.1">veo-3.1 (Cloud Veo High)</option>
+                    <option value="gemini-omni-1.2-flash">
+                      gemini-omni-1.2-flash (Cloud Omni 1.2)
+                    </option>
+                    <option value="gemini-omni-1.2-flash">
+                      gemini-omni-1.2-flash (Cloud Omni 1.1)
+                    </option>
+                    <option value="gemini-omni-flash-preview">
+                      gemini-omni-flash (Cloud Omni Preview)
+                    </option>
+                    <option value="seedance-2.0">
+                      seedance-2.0 (Cloud fal.ai)
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label for="video-res-select">Vid Res</label>
+                  <select id="video-res-select">
+                    <option value="720p">720p</option>
+                    <option value="1080p">1080p</option>
+                    <option value="4k">4k</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Options & Execution -->
+            <div class="command-col">
+              <h3 class="col-title">3. Options & Execution</h3>
+              <div class="form-group">
+                <label for="palette-input">Style Palette</label>
+                <input
+                  type="text"
+                  id="palette-input"
+                  value="Cinematic"
+                  placeholder="Cinematic, Neo-Noir, watercolor..."
+                />
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 0.75rem;
+                  margin-top: 0.75rem;
+                  align-items: center;
+                  min-height: 38px;
+                "
+              >
+                <div class="form-group" style="flex: 1">
+                  <label for="render-engine-select">Blender Engine</label>
+                  <select id="render-engine-select">
+                    <option value="EEVEE">EEVEE (Fast)</option>
+                    <option value="CYCLES">CYCLES (Realistic)</option>
+                  </select>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.4rem;
+                    justify-content: center;
+                    margin-top: 0.8rem;
+                  "
+                >
+                  <label class="checkbox-group">
+                    <input type="checkbox" id="mannequin-edit-check" checked />
+                    Mannequin Edit
+                  </label>
+                  <label class="checkbox-group">
+                    <input type="checkbox" id="skip-ambient-check" /> Skip
+                    Ambient
+                  </label>
+                </div>
+              </div>
+              <div style="margin-top: 1rem">
+                <button
+                  class="btn btn-primary"
+                  id="launch-job-btn"
+                  style="
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.5rem;
+                    padding: 0.85rem;
+                  "
+                  onclick="launchJob()"
+                >
+                  <span id="launch-btn-icon">🎬</span>
+                  <span id="launch-btn-text">Generate New Movie</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Storyboard Approval Gate -->
+        <div
+          class="panel-card approval-section"
+          id="approval-card"
+          style="display: none"
+        >
+          <div>
+            <h2
+              style="
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin-bottom: 0.25rem;
+              "
+            >
+              Storyboard Approval Required
+            </h2>
+            <p
+              style="font-size: 0.875rem; color: var(--text-muted)"
+              id="approval-scene-info"
+            >
+              Scene is ready for review. Approve storyboard to trigger motion
+              generation phase.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.75rem">
+            <button class="btn btn-secondary" onclick="refineShots()">
+              Request Refinement
+            </button>
+            <button class="btn btn-primary" onclick="approveStoryboard()">
+              Approve & Render Motion
+            </button>
+          </div>
+        </div>
+
+        <!-- Scene Tab Bar -->
+        <div
+          class="panel-card"
+          id="scene-tabs-panel"
+          style="display: none; padding-bottom: 0"
+        >
+          <div class="scene-tabs" id="scene-tabs-bar">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Shot List Editor -->
+        <div class="panel-card" id="shot-editor-panel" style="display: none">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span>📋</span> Shot List Editor —
+              <span id="shot-editor-scene-label">Scene</span>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center">
+              <span
+                id="shot-editor-dirty-badge"
+                class="dirty-badge"
+                style="display: none"
+                >● Unsaved</span
+              >
+              <button
+                class="btn btn-secondary"
+                style="padding: 0.25rem 0.75rem; font-size: 0.75rem"
+                id="shot-editor-toggle-btn"
+                onclick="toggleShotEditor()"
+              >
+                ▼ Collapse
+              </button>
+            </div>
+          </div>
+          <div
+            id="shot-editor-body"
+            style="max-height: 450px; overflow-y: auto"
+          >
+            <table class="shot-editor-table">
+              <thead>
+                <tr>
+                  <th style="width: 30px">#</th>
+                  <th style="width: 70px">Shot ID</th>
+                  <th style="width: 70px">Type</th>
+                  <th style="width: 100px">Subject</th>
+                  <th style="width: 120px">Anchor</th>
+                  <th style="width: 55px">Dur(s)</th>
+                  <th>Dialogue</th>
+                  <th style="width: 70px">Priority</th>
+                  <th style="width: 110px">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shot-editor-tbody">
+                <!-- Populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+          <div class="shot-editor-toolbar" id="shot-editor-toolbar">
+            <button
+              class="btn btn-secondary"
+              style="padding: 0.35rem 0.75rem; font-size: 0.8125rem"
+              onclick="addNewShot()"
+            >
+              ➕ Add Shot
+            </button>
+            <div style="display: flex; gap: 0.5rem">
+              <button
+                class="btn btn-secondary"
+                style="padding: 0.35rem 0.75rem; font-size: 0.8125rem"
+                id="shot-editor-discard-btn"
+                onclick="discardShotEdits()"
+                disabled
+              >
+                Discard
+              </button>
+              <button
+                class="btn btn-primary"
+                style="padding: 0.35rem 0.75rem; font-size: 0.8125rem"
+                id="shot-editor-save-btn"
+                onclick="saveShotEdits()"
+                disabled
+              >
+                💾 Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Storyboard Board -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>🖼️</span> Storyboard Viewport</div>
+            <div
+              style="font-size: 0.875rem; color: var(--text-muted)"
+              id="active-scene-id"
+            >
+              Scene ID: None
+            </div>
+          </div>
+          <div class="storyboard-grid" id="storyboard-grid">
+            <!-- Populated by JavaScript -->
+            <div
+              style="
+                grid-column: 1/-1;
+                text-align: center;
+                color: var(--text-muted);
+                padding: 4rem 0;
+              "
+            >
+              No shots generated yet. Start the pipeline to view live
+              storyboard.
+            </div>
+          </div>
+        </div>
+
+        <!-- Contract Gates Ledger -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span>🛡️</span> Governance Contract Gates
+            </div>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gate ID</th>
+                  <th>Phase</th>
+                  <th>Subject</th>
+                  <th>Measured Value</th>
+                  <th>Limit / Promise</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="gates-body">
+                <tr>
+                  <td
+                    colspan="6"
+                    style="
+                      text-align: center;
+                      color: var(--text-muted);
+                      padding: 2rem 0;
+                    "
+                  >
+                    No gate evaluations recorded.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Budget & Live Decisions -->
+      <div class="sidebar">
+        <!-- Budget Ledger Stats -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title"><span>💰</span> Budget Ledger</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 1rem">
+            <div style="display: flex; justify-content: space-between">
+              <span style="color: var(--text-muted)">Spend Cap Limit</span>
+              <span style="font-weight: 600" id="budget-cap">$0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between">
+              <span style="color: var(--text-muted)">Spent to Date</span>
+              <span
+                style="font-weight: 600; color: var(--primary)"
+                id="budget-spent"
+                >$0.00</span
+              >
+            </div>
+            <div style="display: flex; justify-content: space-between">
+              <span style="color: var(--text-muted)">Halted Status</span>
+              <span
+                class="badge"
+                id="halted-badge"
+                style="background: rgba(255, 255, 255, 0.05); color: #fff"
+                >Running</span
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Regeneration Jobs Console -->
+        <div
+          class="panel-card"
+          id="jobs-panel"
+          style="display: none; flex-direction: column; margin-bottom: 1.5rem"
+        >
+          <div class="panel-header">
+            <div class="panel-title"><span>⚙️</span> Job Monitor</div>
+            <button
+              class="btn btn-secondary"
+              style="padding: 0.25rem 0.5rem; font-size: 0.75rem"
+              onclick="closeJobPanel()"
+            >
+              Close
+            </button>
+          </div>
+          <div
+            id="job-status-line"
+            style="font-size: 0.875rem; margin-bottom: 0.5rem; font-weight: 600"
+          >
+            Job Status: Running
+          </div>
+          <pre
+            id="job-log-console"
+            style="
+              background: rgba(0, 0, 0, 0.4);
+              border: 1px solid var(--border);
+              padding: 0.75rem;
+              border-radius: 6px;
+              font-family: &quot;JetBrains Mono&quot;, monospace;
+              font-size: 0.75rem;
+              height: 180px;
+              overflow-y: auto;
+              white-space: pre-wrap;
+              color: #a5f3fc;
+            "
+          ></pre>
+        </div>
+
+        <!-- Job History List -->
+        <div
+          class="panel-card"
+          style="display: flex; flex-direction: column; margin-bottom: 1.5rem"
+        >
+          <div class="panel-header">
+            <div class="panel-title"><span>📜</span> Job History</div>
+          </div>
+          <div
+            id="job-history-list"
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 0.5rem;
+              max-height: 180px;
+              overflow-y: auto;
+            "
+          >
+            <div
+              style="
+                text-align: center;
+                color: var(--text-muted);
+                font-size: 0.75rem;
+                padding: 1rem 0;
+              "
+            >
+              No job history yet.
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Decisions Audit Log -->
+        <div
+          class="panel-card"
+          style="flex: 1; display: flex; flex-direction: column"
+        >
+          <div class="panel-header">
+            <div class="panel-title"><span>🔍</span> Decision Audit Trail</div>
+          </div>
+          <div class="log-list" id="decisions-log">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Coverage Gallery Modal -->
+    <div
+      id="coverage-modal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(11, 15, 25, 0.95);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(8px);
+      "
+    >
+      <div
+        style="
+          background: var(--bg);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          width: 90%;
+          max-width: 1000px;
+          max-height: 85vh;
+          display: flex;
+          flex-direction: column;
+          box-shadow: var(--shadow);
+          overflow: hidden;
+        "
+      >
+        <div
+          style="
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h2 style="font-size: 1.25rem; font-weight: 600" id="modal-title">
+            Camera Coverage: Shot
+          </h2>
+          <button
+            class="btn btn-secondary"
+            style="padding: 0.4rem 0.8rem"
+            onclick="closeCoverageModal()"
+          >
+            ✕ Close
+          </button>
+        </div>
+        <div
+          id="modal-grid"
+          style="
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+          "
+        >
+          <!-- Camera previews will be inserted dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Shot Detail Edit Modal -->
+    <div
+      id="shot-edit-modal"
+      style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(11, 15, 25, 0.95);
+        z-index: 1001;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(8px);
+      "
+    >
+      <div
+        style="
+          background: var(--bg);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          width: 90%;
+          max-width: 800px;
+          max-height: 85vh;
+          display: flex;
+          flex-direction: column;
+          box-shadow: var(--shadow);
+          overflow: hidden;
+        "
+      >
+        <div
+          style="
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h2
+            style="font-size: 1.25rem; font-weight: 600"
+            id="shot-edit-modal-title"
+          >
+            Edit Shot
+          </h2>
+          <button
+            class="btn btn-secondary"
+            style="padding: 0.4rem 0.8rem"
+            onclick="closeShotEditModal()"
+          >
+            ✕ Close
+          </button>
+        </div>
+        <div class="edit-modal-body" id="shot-edit-modal-body">
+          <!-- Populated by JavaScript -->
+        </div>
+        <div class="edit-modal-footer">
+          <button class="btn btn-secondary" onclick="closeShotEditModal()">
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="applyShotEditModal()">
+            ✓ Apply Changes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let activeMovieId = "";
+      let activeSceneId = "";
+      let scriptsList = [];
+      let moviesList = [];
+      let isGeneratingNewMovie = false;
+      let latestState = null;
+      const selectedShotStageMap = {};
+
+      // --- Shot Editor State ---
+      let selectedEditorSceneId = null;
+      let editorShots = []; // working copy of shots for the selected scene
+      let editorShotsOriginal = []; // snapshot for dirty detection
+      let editModalShotIndex = -1; // index into editorShots for the modal
+      let shotEditorCollapsed = false;
+
+      // Connect to SSE stream
+      let eventSource = null;
+      function connectSSE(movieId) {
+        if (eventSource) {
+          eventSource.close();
+        }
+        const url = movieId
+          ? `/api/events?movieId=${encodeURIComponent(movieId)}`
+          : "/api/events";
+        eventSource = new EventSource(url);
+
+        eventSource.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            if (data.type === "state_update") {
+              updateUI(data.state);
+            } else if (data.type === "job_progress") {
+              const consolePre = document.getElementById("job-log-console");
+              const statusLine = document.getElementById("job-status-line");
+              const panel = document.getElementById("jobs-panel");
+
+              panel.style.display = "flex";
+              statusLine.innerText = `Job Status: ${data.status.toUpperCase()} (${data.jobId})`;
+
+              if (data.chunk) {
+                consolePre.innerText += data.chunk;
+              } else if (data.log) {
+                consolePre.innerText = data.log;
+              }
+              consolePre.scrollTop = consolePre.scrollHeight;
+
+              // Also reload active jobs list
+              fetchJobs();
+            }
+          } catch (err) {
+            console.error("Failed to parse SSE event:", err);
+          }
+        };
+
+        eventSource.onerror = (err) => {
+          document.getElementById("ws-dot").style.background = "var(--error)";
+          document.getElementById("ws-dot").style.boxShadow =
+            "0 0 10px var(--error)";
+          document.getElementById("ws-status").innerText = "Offline";
+        };
+      }
+
+      async function fetchScripts() {
+        try {
+          const res = await fetch("/api/scripts");
+          scriptsList = await res.json();
+
+          const select = document.getElementById("script-select");
+          select.innerHTML = '<option value="">-- Select a Script --</option>';
+          scriptsList.forEach((s) => {
+            const opt = document.createElement("option");
+            opt.value = s.script_path;
+            opt.innerText = s.script_name;
+            select.appendChild(opt);
+          });
+        } catch (e) {
+          console.error("Failed to fetch scripts:", e);
+        }
+      }
+
+      async function fetchMovies() {
+        try {
+          const res = await fetch("/api/movies");
+          moviesList = await res.json();
+          updateMovieIdDropdown();
+        } catch (e) {
+          console.error("Failed to fetch movies:", e);
+        }
+      }
+
+      function updateMovieIdDropdown() {
+        const movieSelect = document.getElementById("movie-select");
+        const currentVal = movieSelect.value;
+        movieSelect.innerHTML =
+          '<option value="new">🆕 Start New Production</option>';
+
+        let foundActive = false;
+        moviesList.forEach((m) => {
+          const opt = document.createElement("option");
+          opt.value = m.movie_id;
+          if (
+            activeMovieId &&
+            (m.movie_id === activeMovieId ||
+              m.movie_id.startsWith(activeMovieId) ||
+              activeMovieId.startsWith(m.movie_id))
+          ) {
+            foundActive = true;
+            activeMovieId = m.movie_id;
+          }
+          const dateStr = new Date(m.created_at).toLocaleDateString();
+          opt.innerText = `${m.title} (${m.movie_id.substring(0, 8)}) — ${dateStr} [${m.shot_count} shots]`;
+          movieSelect.appendChild(opt);
+        });
+
+        if (activeMovieId && !foundActive) {
+          const opt = document.createElement("option");
+          opt.value = activeMovieId;
+          opt.innerText = `New Production (${activeMovieId.substring(0, 8)}) — In Progress...`;
+          if (movieSelect.options.length > 1) {
+            movieSelect.insertBefore(opt, movieSelect.options[1]);
+          } else {
+            movieSelect.appendChild(opt);
+          }
+        }
+
+        const targetVal = activeMovieId || currentVal;
+        if (
+          targetVal &&
+          Array.from(movieSelect.options).some((o) => o.value === targetVal)
+        ) {
+          movieSelect.value = targetVal;
+        }
+      }
+
+      function onScriptChanged() {
+        const scriptPath = document.getElementById("script-select").value;
+        const metaSelect = document.getElementById("metadata-select");
+
+        metaSelect.innerHTML =
+          '<option value="">(Auto-compile from script)</option>';
+        if (!scriptPath) return;
+
+        const script = scriptsList.find((s) => s.script_path === scriptPath);
+        if (script && script.has_metadata) {
+          const opt = document.createElement("option");
+          opt.value = script.metadata_path;
+          opt.innerText = `Auto-detected (${script.metadata_path.split("/").pop()})`;
+          opt.selected = true;
+          metaSelect.appendChild(opt);
+        }
+      }
+
+      function onMovieChanged() {
+        const movieSelect = document.getElementById("movie-select");
+        const movieVal = movieSelect.value;
+        const scopeContainer = document.getElementById("regen-scope-container");
+        const launchText = document.getElementById("launch-btn-text");
+        const launchIcon = document.getElementById("launch-btn-icon");
+        const grid = document.getElementById("storyboard-grid");
+
+        if (movieVal === "new") {
+          activeMovieId = "";
+          scopeContainer.style.display = "none";
+          launchText.innerText = "Generate New Movie";
+          launchIcon.innerText = "🎬";
+          grid.innerHTML =
+            '<div class="no-preview" style="grid-column: 1 / -1; padding: 4rem 2rem; text-align: center; color: var(--text-muted); font-size: 1rem;">No shots generated yet. Start the pipeline to view live storyboard.</div>';
+          connectSSE(null);
+        } else {
+          activeMovieId = movieVal;
+          scopeContainer.style.display = "flex";
+          launchText.innerText = "Continue Pipeline / Regen";
+          launchIcon.innerText = "🔄";
+          grid.innerHTML = "";
+
+          // Fetch specific movie state immediately
+          fetchState(movieVal);
+          connectSSE(movieVal);
+        }
+      }
+
+      async function fetchState(movieId) {
+        try {
+          const res = await fetch(
+            `/api/state?movieId=${encodeURIComponent(movieId)}`,
+          );
+          const state = await res.json();
+          updateUI(state);
+        } catch (e) {
+          console.error("Failed to fetch state:", e);
+        }
+      }
+
+      function updateImageResolutions() {
+        const model = document.getElementById("image-model-select").value;
+        const resSelect = document.getElementById("image-res-select");
+        const val = resSelect.value;
+
+        resSelect.innerHTML = "";
+
+        const addOption = (value, label) => {
+          const opt = document.createElement("option");
+          opt.value = value;
+          opt.innerText = label;
+          resSelect.appendChild(opt);
+        };
+
+        if (
+          model === "nano-banana-2" ||
+          model === "flux-2-dev" ||
+          model === "qwen-image-2.1"
+        ) {
+          addOption("512", "512");
+        }
+        addOption("1K", "1K");
+        if (model !== "nano-banana-2-lite") {
+          addOption("2K", "2K");
+          if (model !== "qwen-image-2.1") {
+            addOption("4K", "4K");
+          }
+        }
+
+        const options = Array.from(resSelect.options).map((o) => o.value);
+        if (options.includes(val)) {
+          resSelect.value = val;
+        } else {
+          resSelect.value = "1K";
+        }
+      }
+
+      function updateVideoResolutions() {
+        const model = document.getElementById("video-model-select").value;
+        const resSelect = document.getElementById("video-res-select");
+        const val = resSelect.value;
+
+        resSelect.innerHTML = "";
+
+        const addOption = (value, label) => {
+          const opt = document.createElement("option");
+          opt.value = value;
+          opt.innerText = label;
+          resSelect.appendChild(opt);
+        };
+
+        if (
+          model === "ltx-2.3" ||
+          model === "gemini-omni-flash-preview" ||
+          model === "seedance-2.0"
+        ) {
+          addOption("720p", "720p");
+        } else if (model === "veo-3.1-lite" || model === "minimax-h3") {
+          addOption("720p", "720p");
+          addOption("1080p", "1080p");
+        } else if (
+          model === "gemini-omni-1.2-flash" ||
+          model === "gemini-omni-1.2-flash"
+        ) {
+          addOption("360p", "360p");
+          addOption("720p", "720p");
+          addOption("1080p", "1080p");
+          addOption("4k", "4k");
+        } else if (model === "ltx-2.5") {
+          addOption("720p", "720p");
+          addOption("1080p", "1080p");
+          addOption("1440p", "1440p");
+          addOption("4k", "4k");
+        } else {
+          addOption("720p", "720p");
+          addOption("1080p", "1080p");
+          addOption("4k", "4k (Veo only)");
+        }
+
+        const options = Array.from(resSelect.options).map((o) => o.value);
+        if (options.includes(val)) {
+          resSelect.value = val;
+        } else {
+          resSelect.value = options[0];
+        }
+      }
+
+      async function fetchDefaults() {
+        try {
+          const res = await fetch("/api/defaults");
+          const data = await res.json();
+
+          document.getElementById("image-model-select").value =
+            data.image_model || "nano-banana-3";
+          updateImageResolutions();
+          const imageResSelect = document.getElementById("image-res-select");
+          const desiredImageRes = data.resolution || "1K";
+          const allowedImageRes = Array.from(imageResSelect.options).map(
+            (o) => o.value,
+          );
+          imageResSelect.value = allowedImageRes.includes(desiredImageRes)
+            ? desiredImageRes
+            : "1K";
+
+          document.getElementById("video-model-select").value =
+            data.video_model || "ltx-2.3";
+
+          updateVideoResolutions();
+          document.getElementById("video-res-select").value =
+            data.video_resolution || "720p";
+
+          document.getElementById("render-engine-select").value =
+            data.render_engine || "EEVEE";
+          document.getElementById("mannequin-edit-check").checked =
+            data.mannequin_edit !== false;
+          document.getElementById("skip-ambient-check").checked =
+            !!data.skip_ambient;
+          document.getElementById("palette-input").value =
+            data.palette || "Cinematic";
+        } catch (e) {
+          console.error("Failed to fetch defaults:", e);
+        }
+      }
+
+      async function saveDefaults() {
+        const payload = {
+          image_model: document.getElementById("image-model-select").value,
+          video_model: document.getElementById("video-model-select").value,
+          resolution: document.getElementById("image-res-select").value,
+          video_resolution: document.getElementById("video-res-select").value,
+          render_engine: document.getElementById("render-engine-select").value,
+          mannequin_edit: document.getElementById("mannequin-edit-check")
+            .checked,
+          skip_ambient: document.getElementById("skip-ambient-check").checked,
+          palette: document.getElementById("palette-input").value,
+        };
+
+        try {
+          const res = await fetch("/api/defaults", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (data.success) {
+            alert("Defaults saved successfully!");
+          } else {
+            alert("Failed to save defaults: " + data.error);
+          }
+        } catch (e) {
+          alert("Save defaults failed: " + e.message);
+        }
+      }
+
+      async function fetchJobs() {
+        try {
+          const res = await fetch("/api/jobs");
+          const list = await res.json();
+
+          const runningJob = list.find((j) => j.status === "running");
+          const launchBtn = document.getElementById("launch-job-btn");
+          const launchText = document.getElementById("launch-btn-text");
+
+          if (runningJob) {
+            launchBtn.disabled = true;
+            launchBtn.style.opacity = "0.6";
+            launchBtn.style.cursor = "not-allowed";
+            launchText.innerText = "Pipeline Job Running...";
+
+            document.getElementById("jobs-panel").style.display = "flex";
+            document.getElementById("job-status-line").innerText =
+              `Job Status: RUNNING (${runningJob.id})`;
+            const consolePre = document.getElementById("job-log-console");
+            consolePre.innerText = runningJob.log;
+            consolePre.scrollTop = consolePre.scrollHeight;
+          } else {
+            if (isGeneratingNewMovie && activeMovieId) {
+              isGeneratingNewMovie = false;
+              await fetchMovies();
+              const movieSelect = document.getElementById("movie-select");
+              if (
+                Array.from(movieSelect.options).some(
+                  (o) => o.value === activeMovieId,
+                )
+              ) {
+                movieSelect.value = activeMovieId;
+                onMovieChanged();
+              }
+            }
+            const movieVal = document.getElementById("movie-select").value;
+            launchBtn.disabled = false;
+            launchBtn.style.opacity = "1";
+            launchBtn.style.cursor = "pointer";
+            launchText.innerText =
+              movieVal === "new"
+                ? "Generate New Movie"
+                : "Continue Pipeline / Regen";
+          }
+
+          const historyContainer = document.getElementById("job-history-list");
+          historyContainer.innerHTML = "";
+
+          if (list.length === 0) {
+            historyContainer.innerHTML =
+              '<div style="text-align: center; color: var(--text-muted); font-size: 0.75rem; padding: 1rem 0;">No job history yet.</div>';
+            return;
+          }
+
+          const sorted = [...list].reverse();
+          sorted.forEach((job) => {
+            const item = document.createElement("div");
+            item.className = "job-history-item";
+            item.onclick = () => showJobLog(job.id, job.status, job.log);
+
+            let statusBadgeClass = "badge badge-pass";
+            if (job.status === "running") statusBadgeClass = "badge badge-warn";
+            else if (job.status === "failed")
+              statusBadgeClass = "badge badge-fail";
+
+            const timeStr = job.id.replace("job_", "");
+            let dateStr = "Unknown";
+            try {
+              dateStr = new Date(parseInt(timeStr)).toLocaleTimeString();
+            } catch {}
+
+            item.innerHTML = `
+            <div>
+              <strong>${job.id}</strong> <span style="color:var(--text-muted); margin-left:0.25rem;">${dateStr}</span>
+            </div>
+            <span class="${statusBadgeClass}">${job.status.toUpperCase()}</span>
+          `;
+            historyContainer.appendChild(item);
+          });
+        } catch (e) {
+          console.error("Failed to fetch jobs:", e);
+        }
+      }
+
+      function showJobLog(jobId, status, log) {
+        document.getElementById("jobs-panel").style.display = "flex";
+        document.getElementById("job-status-line").innerText =
+          `Job Status: ${status.toUpperCase()} (${jobId})`;
+        const consolePre = document.getElementById("job-log-console");
+        consolePre.innerText = log;
+        consolePre.scrollTop = consolePre.scrollHeight;
+      }
+
+      async function launchJob() {
+        const scriptPath = document.getElementById("script-select").value;
+        const metadataPath = document.getElementById("metadata-select").value;
+        const movieSelect = document.getElementById("movie-select");
+        const movieVal = movieSelect.value;
+        const phases = document.getElementById("phase-select").value;
+
+        const imageModel = document.getElementById("image-model-select").value;
+        const imageRes = document.getElementById("image-res-select").value;
+        const videoModel = document.getElementById("video-model-select").value;
+        const videoRes = document.getElementById("video-res-select").value;
+
+        const renderEngine = document.getElementById(
+          "render-engine-select",
+        ).value;
+        const mannequinEdit = document.getElementById(
+          "mannequin-edit-check",
+        ).checked;
+        const skipAmbient =
+          document.getElementById("skip-ambient-check").checked;
+        const palette = document.getElementById("palette-input").value;
+
+        if (!scriptPath) {
+          alert("Please select an NSS script file.");
+          return;
+        }
+
+        let endpoint = "/api/generate";
+        let payload = {
+          script_path: scriptPath,
+          metadata_path: metadataPath || null,
+          movie_id: movieVal === "new" ? null : movieVal,
+          phases,
+          image_model: imageModel,
+          video_model: videoModel,
+          resolution: imageRes,
+          video_resolution: videoRes,
+          mannequin_edit: mannequinEdit,
+          skip_ambient: skipAmbient,
+          render_engine: renderEngine,
+          palette,
+        };
+
+        if (movieVal !== "new") {
+          const sceneNum = document
+            .getElementById("regen-scene-input")
+            .value.trim();
+          const shotNum = document
+            .getElementById("regen-shot-input")
+            .value.trim();
+
+          if (sceneNum === "") {
+            alert("Please enter the Scene # to regenerate.");
+            return;
+          }
+
+          endpoint = "/api/regenerate";
+          payload.scene = parseInt(sceneNum, 10);
+          payload.shot = shotNum || null;
+        }
+
+        const launchBtn = document.getElementById("launch-job-btn");
+        launchBtn.disabled = true;
+
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (data.success) {
+            if (movieVal === "new" && data.movieId) {
+              isGeneratingNewMovie = true;
+              activeMovieId = data.movieId;
+              connectSSE(data.movieId);
+            }
+            fetchJobs();
+            await fetchMovies();
+          } else {
+            alert("Pipeline launch failed: " + data.error);
+            launchBtn.disabled = false;
+          }
+        } catch (e) {
+          alert("Request failed: " + e.message);
+          launchBtn.disabled = false;
+        }
+      }
+      // --- Shot Editor Functions ---
+
+      function renderSceneTabs() {
+        const panel = document.getElementById("scene-tabs-panel");
+        const bar = document.getElementById("scene-tabs-bar");
+        if (
+          !latestState ||
+          !latestState.scenes ||
+          latestState.scenes.length === 0
+        ) {
+          panel.style.display = "none";
+          return;
+        }
+
+        panel.style.display = "";
+        bar.innerHTML = "";
+
+        for (const scene of latestState.scenes) {
+          const tab = document.createElement("div");
+          tab.className =
+            "scene-tab" +
+            (selectedEditorSceneId === scene.scene_id ? " active" : "");
+          const locShort = scene.location_id
+            ? scene.location_id.substring(0, 30)
+            : "";
+          tab.innerText = `${scene.scene_id.replace("scene_", "Scene ")} — ${locShort} (${scene.shot_count})`;
+          tab.onclick = () => selectEditorScene(scene.scene_id);
+          bar.appendChild(tab);
+        }
+
+        // Auto-select first scene if none selected
+        if (!selectedEditorSceneId && latestState.scenes.length > 0) {
+          selectEditorScene(latestState.scenes[0].scene_id);
+        }
+      }
+
+      function selectEditorScene(sceneId) {
+        if (selectedEditorSceneId === sceneId) return;
+
+        // Warn about unsaved changes
+        if (isEditorDirty()) {
+          const proceed = confirm(
+            "You have unsaved shot edits. Discard them and switch scenes?",
+          );
+          if (!proceed) return;
+        }
+
+        selectedEditorSceneId = sceneId;
+
+        // Load shots from latestState.scenes
+        const scene = (latestState?.scenes || []).find(
+          (s) => s.scene_id === sceneId,
+        );
+        if (scene) {
+          editorShots = JSON.parse(JSON.stringify(scene.shots));
+          editorShotsOriginal = JSON.parse(JSON.stringify(scene.shots));
+        } else {
+          editorShots = [];
+          editorShotsOriginal = [];
+        }
+
+        renderSceneTabs();
+        renderShotEditor();
+      }
+
+      function isEditorDirty() {
+        return (
+          JSON.stringify(editorShots) !== JSON.stringify(editorShotsOriginal)
+        );
+      }
+
+      function updateDirtyState() {
+        const dirty = isEditorDirty();
+        const badge = document.getElementById("shot-editor-dirty-badge");
+        const saveBtn = document.getElementById("shot-editor-save-btn");
+        const discardBtn = document.getElementById("shot-editor-discard-btn");
+        badge.style.display = dirty ? "" : "none";
+        saveBtn.disabled = !dirty;
+        discardBtn.disabled = !dirty;
+      }
+
+      function toggleShotEditor() {
+        shotEditorCollapsed = !shotEditorCollapsed;
+        const body = document.getElementById("shot-editor-body");
+        const toolbar = document.getElementById("shot-editor-toolbar");
+        const btn = document.getElementById("shot-editor-toggle-btn");
+        body.style.display = shotEditorCollapsed ? "none" : "";
+        toolbar.style.display = shotEditorCollapsed ? "none" : "";
+        btn.innerText = shotEditorCollapsed ? "▶ Expand" : "▼ Collapse";
+      }
+
+      function renderShotEditor() {
+        const panel = document.getElementById("shot-editor-panel");
+        const tbody = document.getElementById("shot-editor-tbody");
+        const label = document.getElementById("shot-editor-scene-label");
+
+        if (!selectedEditorSceneId || editorShots.length === 0) {
+          // Still show the panel if we have a selected scene (just no shots yet)
+          if (selectedEditorSceneId) {
+            panel.style.display = "";
+            label.innerText = `${selectedEditorSceneId} (0 shots)`;
+            tbody.innerHTML =
+              '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:2rem 0;">No shots in this scene. Click "Add Shot" to create one.</td></tr>';
+            updateDirtyState();
+            return;
+          }
+          panel.style.display = "none";
+          return;
+        }
+
+        panel.style.display = "";
+        const scene = (latestState?.scenes || []).find(
+          (s) => s.scene_id === selectedEditorSceneId,
+        );
+        const locLabel = scene?.location_id
+          ? ` — ${scene.location_id.substring(0, 40)}`
+          : "";
+        label.innerText = `${selectedEditorSceneId} (${editorShots.length} shots)${locLabel}`;
+
+        tbody.innerHTML = "";
+        const shotTypes = [
+          "WS",
+          "MS",
+          "MCU",
+          "CU",
+          "ECU",
+          "OTS",
+          "INSERT",
+          "FS",
+          "MLS",
+        ];
+        const priorities = ["must", "should", "could"];
+        const characterIds = latestState?.characterIds || [];
+
+        editorShots.forEach((shot, idx) => {
+          const origShot = editorShotsOriginal.find(
+            (s) => s.shot_id === shot.shot_id,
+          );
+          const isDirty =
+            !origShot || JSON.stringify(shot) !== JSON.stringify(origShot);
+
+          const tr = document.createElement("tr");
+          if (isDirty) tr.className = "dirty";
+
+          // # column
+          const tdNum = document.createElement("td");
+          tdNum.style.color = "var(--text-muted)";
+          tdNum.style.fontSize = "0.75rem";
+          tdNum.innerText = String(idx + 1);
+          tr.appendChild(tdNum);
+
+          // Shot ID
+          const tdId = document.createElement("td");
+          tdId.style.fontFamily = "'JetBrains Mono', monospace";
+          tdId.style.fontSize = "0.75rem";
+          tdId.style.color = "var(--primary)";
+          tdId.innerText = shot.shot_id;
+          tr.appendChild(tdId);
+
+          // Type (dropdown)
+          const tdType = document.createElement("td");
+          const typeSelect = document.createElement("select");
+          typeSelect.style.width = "70px";
+          shotTypes.forEach((t) => {
+            const opt = document.createElement("option");
+            opt.value = t;
+            opt.innerText = t;
+            if (t === (shot.camera?.shot_type || "MS")) opt.selected = true;
+            typeSelect.appendChild(opt);
+          });
+          typeSelect.onchange = () => {
+            if (!shot.camera) shot.camera = {};
+            shot.camera.shot_type = typeSelect.value;
+            updateDirtyState();
+            renderShotEditor();
+          };
+          tdType.appendChild(typeSelect);
+          tr.appendChild(tdType);
+
+          // Subject (text input)
+          const tdSubject = document.createElement("td");
+          const subjectInput = document.createElement("input");
+          subjectInput.type = "text";
+          subjectInput.value = shot.subject || "";
+          subjectInput.style.width = "90px";
+          subjectInput.setAttribute("list", "character-list");
+          subjectInput.onchange = () => {
+            shot.subject = subjectInput.value;
+            updateDirtyState();
+            renderShotEditor();
+          };
+          tdSubject.appendChild(subjectInput);
+          tr.appendChild(tdSubject);
+
+          // Anchor
+          const tdAnchor = document.createElement("td");
+          const anchorInput = document.createElement("input");
+          anchorInput.type = "text";
+          anchorInput.value = shot.blocking_anchor || "";
+          anchorInput.style.width = "110px";
+          anchorInput.onchange = () => {
+            shot.blocking_anchor = anchorInput.value;
+            updateDirtyState();
+          };
+          tdAnchor.appendChild(anchorInput);
+          tr.appendChild(tdAnchor);
+
+          // Duration
+          const tdDur = document.createElement("td");
+          const durInput = document.createElement("input");
+          durInput.type = "number";
+          durInput.value = shot.target_duration_seconds || 4;
+          durInput.min = "0.5";
+          durInput.max = "30";
+          durInput.step = "0.5";
+          durInput.style.width = "50px";
+          durInput.onchange = () => {
+            shot.target_duration_seconds = parseFloat(durInput.value) || 4;
+            updateDirtyState();
+          };
+          tdDur.appendChild(durInput);
+          tr.appendChild(tdDur);
+
+          // Dialogue (preview)
+          const tdDia = document.createElement("td");
+          if (shot.dialogue && shot.dialogue.text) {
+            const diaSpan = document.createElement("span");
+            diaSpan.className = "dialogue-preview";
+            diaSpan.title = shot.dialogue.text;
+            diaSpan.innerText = `"${shot.dialogue.text}"`;
+            tdDia.appendChild(diaSpan);
+          } else {
+            tdDia.innerHTML =
+              '<span style="color:var(--text-muted);font-size:0.75rem;">—</span>';
+          }
+          tr.appendChild(tdDia);
+
+          // Priority (dropdown)
+          const tdPri = document.createElement("td");
+          const priSelect = document.createElement("select");
+          priSelect.style.width = "68px";
+          const noPriOpt = document.createElement("option");
+          noPriOpt.value = "";
+          noPriOpt.innerText = "—";
+          if (!shot.director_priority) noPriOpt.selected = true;
+          priSelect.appendChild(noPriOpt);
+          priorities.forEach((p) => {
+            const opt = document.createElement("option");
+            opt.value = p;
+            opt.innerText = p;
+            if (p === shot.director_priority) opt.selected = true;
+            priSelect.appendChild(opt);
+          });
+          priSelect.onchange = () => {
+            shot.director_priority = priSelect.value || null;
+            updateDirtyState();
+          };
+          tdPri.appendChild(priSelect);
+          tr.appendChild(tdPri);
+
+          // Actions
+          const tdActions = document.createElement("td");
+          const actionsDiv = document.createElement("div");
+          actionsDiv.className = "shot-editor-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.title = "Edit full details";
+          editBtn.innerText = "✏️";
+          editBtn.onclick = () => openShotEditModal(idx);
+          actionsDiv.appendChild(editBtn);
+
+          const upBtn = document.createElement("button");
+          upBtn.title = "Move up";
+          upBtn.innerText = "⬆";
+          upBtn.disabled = idx === 0;
+          upBtn.onclick = () => moveShotInEditor(idx, -1);
+          actionsDiv.appendChild(upBtn);
+
+          const downBtn = document.createElement("button");
+          downBtn.title = "Move down";
+          downBtn.innerText = "⬇";
+          downBtn.disabled = idx === editorShots.length - 1;
+          downBtn.onclick = () => moveShotInEditor(idx, 1);
+          actionsDiv.appendChild(downBtn);
+
+          const delBtn = document.createElement("button");
+          delBtn.title = "Delete shot";
+          delBtn.className = "danger";
+          delBtn.innerText = "🗑";
+          delBtn.onclick = () => deleteShotInEditor(idx);
+          actionsDiv.appendChild(delBtn);
+
+          tdActions.appendChild(actionsDiv);
+          tr.appendChild(tdActions);
+
+          tbody.appendChild(tr);
+        });
+
+        // Add datalist for character autocomplete
+        let datalist = document.getElementById("character-list");
+        if (!datalist) {
+          datalist = document.createElement("datalist");
+          datalist.id = "character-list";
+          document.body.appendChild(datalist);
+        }
+        datalist.innerHTML = "";
+        characterIds.forEach((id) => {
+          const opt = document.createElement("option");
+          opt.value = id;
+          datalist.appendChild(opt);
+        });
+
+        updateDirtyState();
+      }
+
+      function moveShotInEditor(fromIdx, direction) {
+        const toIdx = fromIdx + direction;
+        if (toIdx < 0 || toIdx >= editorShots.length) return;
+        const tmp = editorShots[fromIdx];
+        editorShots[fromIdx] = editorShots[toIdx];
+        editorShots[toIdx] = tmp;
+        renderShotEditor();
+      }
+
+      function deleteShotInEditor(idx) {
+        const shot = editorShots[idx];
+        editorShots.splice(idx, 1);
+        renderShotEditor();
+      }
+
+      function addNewShot() {
+        // Copy camera settings from the last shot if available
+        const lastShot =
+          editorShots.length > 0 ? editorShots[editorShots.length - 1] : null;
+
+        // Generate a temporary ID that will be finalized on save via the server
+        const existingNums = editorShots.map((s) => {
+          const m = s.shot_id.match(/(\d+)$/);
+          return m ? parseInt(m[1], 10) : 0;
+        });
+        const nextNum =
+          (existingNums.length > 0 ? Math.max(...existingNums) : 0) + 1;
+        const newShotId = `shot_${String(nextNum).padStart(2, "0")}`;
+
+        const newShot = {
+          shot_id: newShotId,
+          visual_details: "",
+          camera: lastShot
+            ? JSON.parse(JSON.stringify(lastShot.camera))
+            : {
+                shot_type: "MS",
+                focal_length_mm: 50,
+                aperture: "f/2.8",
+                camera_movement: "Static",
+                angle: "frontal",
+              },
+          blocking_anchor: lastShot?.blocking_anchor || "",
+          subject: "",
+          dialogue: null,
+          target_duration_seconds: 4,
+          director_priority: "should",
+          dramatic_intent: "",
+        };
+
+        editorShots.push(newShot);
+        renderShotEditor();
+
+        // Scroll to bottom of editor
+        const body = document.getElementById("shot-editor-body");
+        body.scrollTop = body.scrollHeight;
+      }
+
+      async function saveShotEdits() {
+        if (!selectedEditorSceneId || !activeMovieId) return;
+
+        const saveBtn = document.getElementById("shot-editor-save-btn");
+        saveBtn.disabled = true;
+        saveBtn.innerText = "Saving...";
+
+        try {
+          const res = await fetch("/api/shots", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              movieId: activeMovieId,
+              sceneId: selectedEditorSceneId,
+              shots: editorShots,
+            }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            editorShotsOriginal = JSON.parse(JSON.stringify(editorShots));
+            updateDirtyState();
+            saveBtn.innerText = "✓ Saved!";
+            setTimeout(() => {
+              saveBtn.innerText = "💾 Save Changes";
+            }, 1500);
+          } else {
+            saveBtn.innerText = "💾 Save Changes";
+            console.error("Save failed:", data.error);
+          }
+        } catch (e) {
+          saveBtn.innerText = "💾 Save Changes";
+          console.error("Save request failed:", e);
+        }
+      }
+
+      function discardShotEdits() {
+        editorShots = JSON.parse(JSON.stringify(editorShotsOriginal));
+        renderShotEditor();
+      }
+
+      // --- Shot Detail Edit Modal ---
+
+      function openShotEditModal(idx) {
+        editModalShotIndex = idx;
+        const shot = editorShots[idx];
+        if (!shot) return;
+
+        const modal = document.getElementById("shot-edit-modal");
+        const title = document.getElementById("shot-edit-modal-title");
+        const body = document.getElementById("shot-edit-modal-body");
+
+        title.innerText = `Edit ${shot.shot_id}`;
+
+        const characterIds = latestState?.characterIds || [];
+        const shotTypes = [
+          "WS",
+          "MS",
+          "MCU",
+          "CU",
+          "ECU",
+          "OTS",
+          "INSERT",
+          "FS",
+          "MLS",
+        ];
+        const movements = [
+          "Static",
+          "Dolly In",
+          "Dolly Out",
+          "Pan Left",
+          "Pan Right",
+          "Tilt Up",
+          "Tilt Down",
+          "Orbit",
+          "Crane Up",
+          "Crane Down",
+          "Tracking",
+        ];
+        const angles = [
+          "frontal",
+          "3q_frontal_left",
+          "3q_frontal_right",
+          "profile_left",
+          "profile_right",
+          "over_shoulder",
+          "high_angle",
+          "low_angle",
+          "dutch",
+          "birds_eye",
+          "worms_eye",
+        ];
+        const priorities = ["must", "should", "could"];
+
+        const cam = shot.camera || {};
+        const dia = shot.dialogue || {};
+
+        // Build optional start/end frame preview for the modal
+        let framePreviewHtml = "";
+        const modalShotData = latestState?.shots?.find(
+          (s) => s.shot_id === shot.shot_id,
+        );
+        if (modalShotData?.base_frame_path && modalShotData?.end_frame_path) {
+          const startUrl = `/api/media?path=${encodeURIComponent(modalShotData.base_frame_path)}&cb=${Date.now()}`;
+          const endUrl = `/api/media?path=${encodeURIComponent(modalShotData.end_frame_path)}&cb=${Date.now()}`;
+          framePreviewHtml = `
+          <div class="form-group full-width">
+            <label>Reference Frames</label>
+            <div class="frame-pair-container">
+              <div class="frame-slot">
+                <span class="frame-label frame-label-start">▶ Start Frame</span>
+                <img src="${startUrl}" alt="Start frame">
+              </div>
+              <div class="frame-slot">
+                <span class="frame-label frame-label-end">◼ End Frame</span>
+                <img src="${endUrl}" alt="End frame">
+              </div>
+            </div>
+          </div>
+        `;
+        } else if (modalShotData?.base_frame_path) {
+          const startUrl = `/api/media?path=${encodeURIComponent(modalShotData.base_frame_path)}&cb=${Date.now()}`;
+          framePreviewHtml = `
+          <div class="form-group full-width">
+            <label>Reference Frame</label>
+            <div style="max-width: 50%;">
+              <img src="${startUrl}" alt="Base frame" style="width: 100%; border-radius: 6px; border: 1px solid var(--border);">
+            </div>
+          </div>
+        `;
+        }
+
+        body.innerHTML = `
+        ${framePreviewHtml}
+        <div class="form-group full-width">
+          <label for="edit-visual">Visual Details</label>
+          <textarea id="edit-visual" rows="3">${shot.visual_details || ""}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-shot-type">Shot Type</label>
+          <select id="edit-shot-type">
+            ${shotTypes.map((t) => `<option value="${t}" ${t === (cam.shot_type || "MS") ? "selected" : ""}>${t}</option>`).join("")}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-focal">Focal Length (mm)</label>
+          <input type="number" id="edit-focal" value="${cam.focal_length_mm || 50}" min="8" max="300">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-aperture">Aperture</label>
+          <input type="text" id="edit-aperture" value="${cam.aperture || "f/2.8"}">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-movement">Camera Movement</label>
+          <select id="edit-movement">
+            ${movements.map((m) => `<option value="${m}" ${m === (cam.camera_movement || "Static") ? "selected" : ""}>${m}</option>`).join("")}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-angle">Camera Angle</label>
+          <select id="edit-angle">
+            ${angles.map((a) => `<option value="${a}" ${a === (cam.angle || "frontal") ? "selected" : ""}>${a}</option>`).join("")}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-subject">Subject</label>
+          <input type="text" id="edit-subject" value="${shot.subject || ""}" list="character-list">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-anchor">Blocking Anchor</label>
+          <input type="text" id="edit-anchor" value="${shot.blocking_anchor || ""}">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-duration">Duration (seconds)</label>
+          <input type="number" id="edit-duration" value="${shot.target_duration_seconds || 4}" min="0.5" max="30" step="0.5">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-priority">Director Priority</label>
+          <select id="edit-priority">
+            <option value="" ${!shot.director_priority ? "selected" : ""}>—</option>
+            ${priorities.map((p) => `<option value="${p}" ${p === shot.director_priority ? "selected" : ""}>${p}</option>`).join("")}
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="edit-intent">Dramatic Intent</label>
+          <textarea id="edit-intent" rows="2">${shot.dramatic_intent || ""}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-dia-speaker">Dialogue Speaker</label>
+          <select id="edit-dia-speaker">
+            <option value="" ${!dia.speaker_id ? "selected" : ""}>— No Dialogue —</option>
+            ${characterIds.map((c) => `<option value="${c}" ${c === dia.speaker_id ? "selected" : ""}>${c}</option>`).join("")}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-dia-emotion">Dialogue Emotion</label>
+          <input type="text" id="edit-dia-emotion" value="${dia.emotion || ""}">
+        </div>
+
+        <div class="form-group full-width">
+          <label for="edit-dia-text">Dialogue Text</label>
+          <textarea id="edit-dia-text" rows="2">${dia.text || ""}</textarea>
+        </div>
+      `;
+
+        modal.style.display = "flex";
+      }
+
+      function closeShotEditModal() {
+        document.getElementById("shot-edit-modal").style.display = "none";
+        editModalShotIndex = -1;
+      }
+
+      function applyShotEditModal() {
+        if (editModalShotIndex < 0 || editModalShotIndex >= editorShots.length)
+          return;
+
+        const shot = editorShots[editModalShotIndex];
+
+        shot.visual_details = document.getElementById("edit-visual").value;
+        if (!shot.camera) shot.camera = {};
+        shot.camera.shot_type = document.getElementById("edit-shot-type").value;
+        shot.camera.focal_length_mm =
+          parseInt(document.getElementById("edit-focal").value) || 50;
+        shot.camera.aperture = document.getElementById("edit-aperture").value;
+        shot.camera.camera_movement =
+          document.getElementById("edit-movement").value;
+        shot.camera.angle = document.getElementById("edit-angle").value;
+        shot.subject = document.getElementById("edit-subject").value;
+        shot.blocking_anchor = document.getElementById("edit-anchor").value;
+        shot.target_duration_seconds =
+          parseFloat(document.getElementById("edit-duration").value) || 4;
+        shot.director_priority =
+          document.getElementById("edit-priority").value || null;
+        shot.dramatic_intent = document.getElementById("edit-intent").value;
+
+        const speakerId = document.getElementById("edit-dia-speaker").value;
+        const diaText = document.getElementById("edit-dia-text").value;
+        const diaEmotion = document.getElementById("edit-dia-emotion").value;
+
+        if (speakerId && diaText) {
+          shot.dialogue = {
+            speaker_id: speakerId,
+            text: diaText,
+            emotion: diaEmotion || "neutral",
+          };
+        } else {
+          shot.dialogue = null;
+        }
+
+        closeShotEditModal();
+        renderShotEditor();
+      }
+
+      function renderShots() {
+        if (!latestState || !latestState.shots) return;
+        const state = latestState;
+        const grid = document.getElementById("storyboard-grid");
+        if (!grid) return;
+
+        if (state.shots && state.shots.length > 0) {
+          const noPreview = grid.querySelector(".no-preview");
+          if (noPreview) {
+            grid.removeChild(noPreview);
+          }
+
+          const activeIds = new Set(state.shots.map((s) => s.shot_id));
+          Array.from(grid.children).forEach((child) => {
+            if (child.id && child.id.startsWith("shot-card-")) {
+              const shotId = child.id.replace("shot-card-", "");
+              if (!activeIds.has(shotId)) {
+                grid.removeChild(child);
+              }
+            }
+          });
+
+          state.shots.forEach((shot) => {
+            const cardId = `shot-card-${shot.shot_id}`;
+            let card = document.getElementById(cardId);
+            let isNew = false;
+            if (!card) {
+              card = document.createElement("div");
+              card.id = cardId;
+              card.className = "shot-card";
+              isNew = true;
+            }
+
+            const path3d = shot.blocking_render_path || "";
+            const pathStyle = shot.base_frame_path || "";
+            const pathVideo = shot.final_video_path || "";
+
+            let currentStage = selectedShotStageMap[shot.shot_id];
+            if (
+              !currentStage ||
+              (currentStage === "video" && !pathVideo) ||
+              (currentStage === "style" && !pathStyle) ||
+              (currentStage === "3d" && !path3d)
+            ) {
+              if (pathVideo) currentStage = "video";
+              else if (pathStyle) currentStage = "style";
+              else if (path3d) currentStage = "3d";
+              else currentStage = "3d";
+            }
+
+            let activePath = "";
+            let isVideo = false;
+            let stageLabel = "3D";
+
+            if (currentStage === "video" && pathVideo) {
+              activePath = pathVideo;
+              isVideo = true;
+              stageLabel = "Video";
+            } else if (currentStage === "style" && pathStyle) {
+              activePath = pathStyle;
+              isVideo = false;
+              stageLabel = "Style";
+            } else if (path3d) {
+              activePath = path3d;
+              isVideo = false;
+              stageLabel = "3D";
+            }
+
+            let stageSwitcher = card.querySelector(".stage-switcher");
+            if (!stageSwitcher) {
+              stageSwitcher = document.createElement("div");
+              stageSwitcher.className = "stage-switcher";
+              if (isNew) {
+                card.appendChild(stageSwitcher);
+              } else {
+                card.insertBefore(stageSwitcher, card.firstChild);
+              }
+            }
+
+            stageSwitcher.innerHTML = `
+            <button class="stage-btn ${currentStage === "3d" ? "active" : ""}" ${!path3d ? 'disabled title="3D render not available"' : ""} data-stage="3d">🤖 3D</button>
+            <button class="stage-btn ${currentStage === "style" ? "active" : ""}" ${!pathStyle ? 'disabled title="Styled image not generated yet"' : ""} data-stage="style">🎨 Style</button>
+            <button class="stage-btn ${currentStage === "video" ? "active" : ""}" ${!pathVideo ? 'disabled title="Final video not generated yet"' : ""} data-stage="video">🎬 Motion</button>
+          `;
+
+            stageSwitcher.querySelectorAll(".stage-btn").forEach((btn) => {
+              btn.onclick = (e) => {
+                e.stopPropagation();
+                const stage = btn.getAttribute("data-stage");
+                if (stage) {
+                  selectedShotStageMap[shot.shot_id] = stage;
+                  renderShots();
+                }
+              };
+            });
+
+            const oldPath = card.getAttribute("data-media-path") || "";
+            const oldType = card.getAttribute("data-media-type") || "";
+            const oldStage = card.getAttribute("data-active-stage") || "";
+            const mtime = (shot.media_mtime || 0).toString();
+            const oldMtime = card.getAttribute("data-media-mtime") || "";
+
+            let mediaContainer;
+            if (isNew) {
+              mediaContainer = document.createElement("div");
+              mediaContainer.className = "shot-media";
+              card.appendChild(mediaContainer);
+            } else {
+              mediaContainer = card.querySelector(".shot-media");
+            }
+
+            if (
+              isNew ||
+              activePath !== oldPath ||
+              isVideo.toString() !== oldType ||
+              currentStage !== oldStage ||
+              mtime !== oldMtime
+            ) {
+              const existingMedia = mediaContainer.querySelector("img, video");
+              if (existingMedia) {
+                mediaContainer.removeChild(existingMedia);
+              }
+              const noPreviewDiv = mediaContainer.querySelector(".no-preview");
+              if (noPreviewDiv) {
+                mediaContainer.removeChild(noPreviewDiv);
+              }
+
+              card.setAttribute("data-media-path", activePath);
+              card.setAttribute("data-media-type", isVideo.toString());
+              card.setAttribute("data-active-stage", currentStage);
+              card.setAttribute("data-media-mtime", mtime);
+              // Reset end-frame toggle when stage changes to prevent stale state
+              card.setAttribute("data-showing-end", "false");
+
+              if (activePath) {
+                const mediaUrl = `/api/media?path=${encodeURIComponent(activePath)}&cb=${Date.now()}`;
+                if (isVideo) {
+                  const vid = document.createElement("video");
+                  vid.src = mediaUrl;
+                  vid.controls = true;
+                  vid.muted = true;
+                  vid.autoplay = false;
+                  mediaContainer.appendChild(vid);
+                } else {
+                  const img = document.createElement("img");
+                  img.src = mediaUrl;
+                  mediaContainer.appendChild(img);
+                }
+              } else {
+                const noPreview = document.createElement("div");
+                noPreview.className = "no-preview";
+                noPreview.style.display = "flex";
+                noPreview.style.alignItems = "center";
+                noPreview.style.justifyContent = "center";
+                noPreview.style.height = "100%";
+                noPreview.style.color = "var(--text-muted)";
+                noPreview.style.fontSize = "0.875rem";
+                noPreview.innerText = "No Preview";
+                mediaContainer.appendChild(noPreview);
+              }
+            }
+
+            let badge = mediaContainer.querySelector(".shot-badge");
+            if (!badge) {
+              badge = document.createElement("div");
+              badge.className = "shot-badge";
+              mediaContainer.appendChild(badge);
+            }
+            badge.innerText = `${shot.shot_id} • ${stageLabel}`;
+
+            let coverageBadge = mediaContainer.querySelector(".btn-coverage");
+            if (!coverageBadge) {
+              coverageBadge = document.createElement("button");
+              coverageBadge.className = "btn btn-secondary btn-coverage";
+              coverageBadge.style.position = "absolute";
+              coverageBadge.style.bottom = "0.5rem";
+              coverageBadge.style.right = "0.5rem";
+              coverageBadge.style.padding = "0.25rem 0.5rem";
+              coverageBadge.style.fontSize = "0.75rem";
+              coverageBadge.style.background = "rgba(0,0,0,0.85)";
+              coverageBadge.style.borderColor = "rgba(255,255,255,0.2)";
+              coverageBadge.style.color = "#06b6d4";
+              mediaContainer.appendChild(coverageBadge);
+            }
+            if (shot.coverage_cameras_count > 0) {
+              coverageBadge.innerText = `📷 ${shot.coverage_cameras_count} Angles`;
+              coverageBadge.onclick = () =>
+                openCoverageModal(shot.scene_id, shot.shot_id);
+              coverageBadge.disabled = false;
+            } else {
+              coverageBadge.innerText = `📷 No Coverage`;
+              coverageBadge.disabled = true;
+            }
+
+            let overrideBadge = mediaContainer.querySelector(".badge-override");
+            if (shot.has_camera_override) {
+              if (!overrideBadge) {
+                overrideBadge = document.createElement("div");
+                overrideBadge.className = "badge badge-override";
+                overrideBadge.style.background = "rgba(245, 158, 11, 0.25)";
+                overrideBadge.style.color = "#fbbf24";
+                overrideBadge.style.border =
+                  "1px solid rgba(245, 158, 11, 0.5)";
+                overrideBadge.style.position = "absolute";
+                overrideBadge.style.top = "0.5rem";
+                overrideBadge.style.right = "0.5rem";
+                overrideBadge.style.fontSize = "0.7rem";
+                overrideBadge.style.fontWeight = "700";
+                overrideBadge.innerText = "🧑 OVERRIDDEN";
+                mediaContainer.appendChild(overrideBadge);
+              }
+            } else {
+              if (overrideBadge) {
+                mediaContainer.removeChild(overrideBadge);
+              }
+            }
+
+            // Camera movement badge
+            let movementBadge = mediaContainer.querySelector(
+              ".badge-camera-movement",
+            );
+            const cameraMovement = shot.camera_movement || "Static";
+            const isStaticMovement = cameraMovement.toLowerCase() === "static";
+            if (!isStaticMovement) {
+              if (!movementBadge) {
+                movementBadge = document.createElement("div");
+                movementBadge.className = "badge-camera-movement";
+                mediaContainer.appendChild(movementBadge);
+              }
+              // Format as Title Case for display (e.g. "slow_pan" → "Slow Pan")
+              const displayLabel = cameraMovement
+                .replace(/_/g, " ")
+                .replace(/\b\w/g, (c) => c.toUpperCase());
+              movementBadge.innerText = displayLabel;
+            } else if (movementBadge) {
+              mediaContainer.removeChild(movementBadge);
+            }
+
+            // Start/End frame toggle button
+            let frameToggle = mediaContainer.querySelector(".btn-frame-toggle");
+            if (
+              shot.end_frame_path &&
+              (currentStage === "style" || currentStage === "3d")
+            ) {
+              if (!frameToggle) {
+                frameToggle = document.createElement("button");
+                frameToggle.className = "btn-frame-toggle";
+                mediaContainer.appendChild(frameToggle);
+              }
+              const showingEnd =
+                card.getAttribute("data-showing-end") === "true";
+              frameToggle.innerText = showingEnd
+                ? "◀ Start Frame"
+                : "End Frame ▶";
+              frameToggle.className =
+                "btn-frame-toggle" + (showingEnd ? " showing-end" : "");
+              frameToggle.onclick = (e) => {
+                e.stopPropagation();
+                const wasEnd = card.getAttribute("data-showing-end") === "true";
+                card.setAttribute(
+                  "data-showing-end",
+                  wasEnd ? "false" : "true",
+                );
+                const img = mediaContainer.querySelector("img");
+                if (img) {
+                  // Use stage-aware paths: 3D tab → beauty.png / beauty_end.png
+                  // Style tab → styled base_frame / styled end_frame
+                  let startPath, endPath;
+                  if (currentStage === "3d") {
+                    startPath = shot.blocking_render_path;
+                    endPath =
+                      shot.blocking_render_end_path || shot.end_frame_path;
+                  } else {
+                    startPath =
+                      shot.base_frame_path || shot.blocking_render_path;
+                    endPath = shot.end_frame_path;
+                  }
+                  const framePath = wasEnd ? startPath : endPath;
+                  img.src = `/api/media?path=${encodeURIComponent(framePath)}&cb=${Date.now()}`;
+                }
+                frameToggle.innerText = wasEnd
+                  ? "End Frame ▶"
+                  : "◀ Start Frame";
+                frameToggle.className =
+                  "btn-frame-toggle" + (wasEnd ? "" : " showing-end");
+              };
+            } else if (frameToggle) {
+              mediaContainer.removeChild(frameToggle);
+              card.removeAttribute("data-showing-end");
+            }
+
+            let info = card.querySelector(".shot-info");
+            if (!info) {
+              info = document.createElement("div");
+              info.className = "shot-info";
+              card.appendChild(info);
+            }
+
+            let det = info.querySelector(".shot-details");
+            if (!det) {
+              det = document.createElement("div");
+              det.className = "shot-details";
+              info.appendChild(det);
+            }
+            det.innerHTML = `<span>Lens: ${shot.lens || "35mm"}</span><span>Dur: ${shot.duration || 4}s</span>`;
+
+            let dia = info.querySelector(".shot-dialogue");
+            if (shot.dialogue_text) {
+              if (!dia) {
+                dia = document.createElement("div");
+                dia.className = "shot-dialogue";
+                info.appendChild(dia);
+              }
+              const speakerText = shot.dialogue_speaker || "SPEAKER";
+              const emotionText = shot.dialogue_emotion
+                ? ` <span style="font-weight:400; font-style:italic; color:#9ca3af;">(${shot.dialogue_emotion})</span>`
+                : "";
+              dia.innerHTML = `<div class="shot-speaker">🗣 ${speakerText}${emotionText}</div>"${shot.dialogue_text}"`;
+            } else {
+              if (dia) {
+                info.removeChild(dia);
+              }
+            }
+
+            let act = info.querySelector(".shot-action");
+            const actionText = shot.shot_delta || shot.visual_details;
+            if (actionText) {
+              if (!act) {
+                act = document.createElement("div");
+                act.className = "shot-action";
+                info.appendChild(act);
+              }
+              act.innerHTML = `<span style="font-weight:600; color:#06b6d4;">🎬 Action:</span> ${actionText}`;
+            } else {
+              if (act) {
+                info.removeChild(act);
+              }
+            }
+
+            let cameraInfo = info.querySelector(".camera-info");
+            if (!cameraInfo) {
+              cameraInfo = document.createElement("div");
+              cameraInfo.className = "camera-info";
+              cameraInfo.style.fontSize = "0.75rem";
+              cameraInfo.style.color = "var(--primary)";
+              cameraInfo.style.fontWeight = "500";
+              cameraInfo.style.marginTop = "0.25rem";
+              info.appendChild(cameraInfo);
+            }
+            cameraInfo.innerText = `Camera: ${shot.current_camera || "None"}`;
+
+            let actionRow = info.querySelector(".action-row");
+            if (!actionRow) {
+              actionRow = document.createElement("div");
+              actionRow.className = "action-row";
+              actionRow.style.display = "flex";
+              actionRow.style.gap = "0.5rem";
+              actionRow.style.marginTop = "0.5rem";
+
+              const regenStyleBtn = document.createElement("button");
+              regenStyleBtn.className = "btn btn-secondary";
+              regenStyleBtn.style.padding = "0.25rem 0.5rem";
+              regenStyleBtn.style.fontSize = "0.75rem";
+              regenStyleBtn.style.flex = "1";
+              regenStyleBtn.innerText = "🎨 Style";
+              regenStyleBtn.onclick = () =>
+                triggerRegeneration(shot.scene_id, shot.shot_id, "style");
+
+              const regenMotionBtn = document.createElement("button");
+              regenMotionBtn.className = "btn btn-secondary";
+              regenMotionBtn.style.padding = "0.25rem 0.5rem";
+              regenMotionBtn.style.fontSize = "0.75rem";
+              regenMotionBtn.style.flex = "1";
+              regenMotionBtn.style.color = "#fbbf24";
+              regenMotionBtn.innerText = "🎥 Motion";
+              regenMotionBtn.onclick = () =>
+                triggerRegeneration(shot.scene_id, shot.shot_id, "motion");
+
+              const regenAllBtn = document.createElement("button");
+              regenAllBtn.className = "btn btn-secondary";
+              regenAllBtn.style.padding = "0.25rem 0.5rem";
+              regenAllBtn.style.fontSize = "0.75rem";
+              regenAllBtn.style.flex = "1";
+              regenAllBtn.style.color = "#06b6d4";
+              regenAllBtn.innerText = "🔄 All";
+              regenAllBtn.onclick = () =>
+                triggerRegeneration(
+                  shot.scene_id,
+                  shot.shot_id,
+                  "style,motion",
+                );
+
+              actionRow.appendChild(regenStyleBtn);
+              actionRow.appendChild(regenMotionBtn);
+              actionRow.appendChild(regenAllBtn);
+              info.appendChild(actionRow);
+            }
+
+            if (isNew) {
+              grid.appendChild(card);
+            }
+          });
+        } else {
+          const msg = isGeneratingNewMovie
+            ? "Generating scene staging & 3D renders..."
+            : "No active storyboard shots found.";
+          grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 4rem 0;">${msg}</div>`;
+        }
+      }
+
+      async function updateUI(state) {
+        if (!state) return;
+        latestState = state;
+
+        const movieSelect = document.getElementById("movie-select");
+        const movieVal = movieSelect.value;
+
+        if (isGeneratingNewMovie) {
+          if (state.movieId && state.movieId !== activeMovieId) {
+            return;
+          }
+          await fetchMovies();
+
+          if (
+            state.movieId &&
+            Array.from(movieSelect.options).some(
+              (o) => o.value === state.movieId,
+            )
+          ) {
+            movieSelect.value = state.movieId;
+            document.getElementById("regen-scope-container").style.display =
+              "flex";
+            document.getElementById("launch-btn-text").innerText =
+              "Continue Pipeline / Regen";
+            document.getElementById("launch-btn-icon").innerText = "🔄";
+          }
+        } else if (movieVal === "new" && !activeMovieId) {
+          document.getElementById("regen-scope-container").style.display =
+            "none";
+          document.getElementById("launch-btn-text").innerText =
+            "Generate New Movie";
+          document.getElementById("launch-btn-icon").innerText = "🎬";
+          document.getElementById("active-scene-id").innerText =
+            "Scene ID: None";
+
+          const grid = document.getElementById("storyboard-grid");
+          grid.innerHTML =
+            '<div class="no-preview" style="grid-column: 1 / -1; padding: 4rem 2rem; text-align: center; color: var(--text-muted); font-size: 1rem;">No shots generated yet. Start the pipeline to view live storyboard.</div>';
+          return;
+        }
+
+        activeMovieId = state.movieId || activeMovieId;
+        activeSceneId = state.activeSceneId || "";
+
+        if (
+          state.movieId &&
+          Array.from(movieSelect.options).some((o) => o.value === state.movieId)
+        ) {
+          movieSelect.value = state.movieId;
+          document.getElementById("regen-scope-container").style.display =
+            "flex";
+          document.getElementById("launch-btn-text").innerText =
+            "Continue Pipeline / Regen";
+          document.getElementById("launch-btn-icon").innerText = "🔄";
+        }
+
+        if (state.scriptPath) {
+          const scriptSelect = document.getElementById("script-select");
+          const scriptOption = Array.from(scriptSelect.options).find((o) =>
+            o.value.includes(state.scriptPath),
+          );
+          if (scriptOption && !scriptSelect.value) {
+            scriptSelect.value = scriptOption.value;
+            onScriptChanged();
+          }
+        }
+
+        if (state.activeSceneId) {
+          const sceneNum = state.activeSceneId.replace(/[^0-9]/g, "");
+          const sceneInput = document.getElementById("regen-scene-input");
+          if (sceneInput && !sceneInput.value) {
+            sceneInput.value = sceneNum;
+          }
+        }
+
+        document.getElementById("active-scene-id").innerText =
+          `Scene ID: ${activeSceneId || "None"}`;
+        document.getElementById("budget-cap").innerText =
+          `$${(state.budgetCap || 0).toFixed(2)}`;
+        document.getElementById("budget-spent").innerText =
+          `$${(state.spent || 0).toFixed(3)}`;
+
+        const haltedBadge = document.getElementById("halted-badge");
+        if (state.halted) {
+          haltedBadge.innerText = "HALTED";
+          haltedBadge.className = "badge badge-fail";
+        } else {
+          haltedBadge.innerText = "RUNNING";
+          haltedBadge.className = "badge badge-pass";
+        }
+
+        const approvalCard = document.getElementById("approval-card");
+        const approvalInfo = document.getElementById("approval-scene-info");
+        if (state.approvalRequired && activeSceneId) {
+          approvalCard.style.display = "flex";
+          approvalInfo.innerText = `Scene "${activeSceneId}" is awaiting storyboard review. Approve to proceed to video/motion generation.`;
+        } else {
+          approvalCard.style.display = "none";
+        }
+
+        // Render Gates Table
+        const gatesBody = document.getElementById("gates-body");
+        if (state.gates && state.gates.length > 0) {
+          gatesBody.innerHTML = "";
+          state.gates.forEach((gate) => {
+            const tr = document.createElement("tr");
+            const statusClass = `badge badge-${gate.status.toLowerCase()}`;
+            const subject = gate.shot_id
+              ? `${gate.scene_id} / ${gate.shot_id}`
+              : gate.scene_id || "Global";
+
+            let valStr = JSON.stringify(gate.measured_value);
+            if (typeof gate.measured_value === "number") {
+              valStr = gate.measured_value.toString();
+            } else if (typeof gate.measured_value === "object") {
+              valStr = Object.entries(gate.measured_value)
+                .map(([k, v]) => `${k}:${v}`)
+                .join(", ");
+            }
+
+            tr.innerHTML = `
+            <td><strong>${gate.gate_id}</strong></td>
+            <td>${gate.phase.toUpperCase()}</td>
+            <td>${subject}</td>
+            <td><code>${valStr}</code></td>
+            <td><code>${gate.threshold}</code></td>
+            <td><span class="${statusClass}">${gate.status.toUpperCase()}</span></td>
+          `;
+            gatesBody.appendChild(tr);
+          });
+        } else {
+          gatesBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem 0;">No gate evaluations recorded.</td></tr>`;
+        }
+
+        // Render Decisions Logs
+        const logContainer = document.getElementById("decisions-log");
+        if (state.decisions && state.decisions.length > 0) {
+          logContainer.innerHTML = "";
+          state.decisions.forEach((rec) => {
+            const item = document.createElement("div");
+            item.className = "log-item";
+            const dtStr = rec.ts ? rec.ts.split("T")[1].substring(0, 8) : "";
+
+            item.innerHTML = `
+            <div class="log-ts">${dtStr} — ${rec.decision_type.toUpperCase()}</div>
+            <div class="log-body">
+              <strong>${rec.chosen}</strong><br/>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">${rec.rule || ""}</span>
+            </div>
+          `;
+            logContainer.appendChild(item);
+          });
+          logContainer.scrollTop = logContainer.scrollHeight;
+        } else {
+          logContainer.innerHTML = `<div style="text-align: center; color: var(--text-muted); padding: 2rem 0; font-size: 0.8125rem;">No decisions logged.</div>`;
+        }
+
+        renderShots();
+
+        // Render scene tabs and refresh editor if not dirty
+        renderSceneTabs();
+        if (selectedEditorSceneId && !isEditorDirty()) {
+          const scene = (state.scenes || []).find(
+            (s) => s.scene_id === selectedEditorSceneId,
+          );
+          if (scene) {
+            editorShots = JSON.parse(JSON.stringify(scene.shots));
+            editorShotsOriginal = JSON.parse(JSON.stringify(scene.shots));
+            renderShotEditor();
+          }
+        }
+      }
+
+      async function approveStoryboard() {
+        if (!activeSceneId) return;
+        try {
+          const res = await fetch("/api/approve", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              movieId: activeMovieId,
+              sceneId: activeSceneId,
+            }),
+          });
+          const d = await res.json();
+          if (d.success) {
+            alert("Storyboard approved! Motion phase triggered.");
+          } else {
+            alert("Approval failed: " + d.error);
+          }
+        } catch (e) {
+          alert("Request failed: " + e.message);
+        }
+      }
+
+      async function refineShots() {
+        if (!activeSceneId) return;
+        try {
+          const res = await fetch("/api/refine", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              movieId: activeMovieId,
+              sceneId: activeSceneId,
+              shots: [],
+            }),
+          });
+          const d = await res.json();
+          if (d.success) {
+            alert("Refinement requested.");
+          } else {
+            alert("Refinement request failed: " + d.error);
+          }
+        } catch (e) {
+          alert("Request failed: " + e.message);
+        }
+      }
+
+      let currentModalSceneId = "";
+      let currentModalShotId = "";
+      async function openCoverageModal(sceneId, shotId) {
+        currentModalSceneId = sceneId;
+        currentModalShotId = shotId;
+
+        const modal = document.getElementById("coverage-modal");
+        const title = document.getElementById("modal-title");
+        const grid = document.getElementById("modal-grid");
+
+        title.innerText = `Camera Coverage: ${sceneId} / ${shotId}`;
+        grid.innerHTML =
+          '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 4rem 0;">Loading coverage...</div>';
+
+        modal.style.display = "flex";
+
+        try {
+          const res = await fetch(
+            `/api/coverage?movieId=${activeMovieId}&sceneId=${sceneId}&shotId=${shotId}`,
+          );
+          const data = await res.json();
+
+          if (data.error) {
+            grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--error); padding: 4rem 0;">Error: ${data.error}</div>`;
+            return;
+          }
+
+          grid.innerHTML = "";
+          data.cameras.forEach((cam) => {
+            const item = document.createElement("div");
+            item.className = cam.is_selected
+              ? "coverage-card selected"
+              : "coverage-card";
+
+            const imgContainer = document.createElement("div");
+            imgContainer.className = "coverage-media";
+
+            const img = document.createElement("img");
+            img.src = `/api/media?path=${encodeURIComponent(cam.resolved_render_path)}&cb=${Date.now()}`;
+            imgContainer.appendChild(img);
+
+            if (cam.is_selected) {
+              const badge = document.createElement("div");
+              badge.style.cssText =
+                "position:absolute;top:0.5rem;left:0.5rem;background:var(--primary);color:#fff;font-size:0.7rem;font-weight:600;padding:0.15rem 0.4rem;border-radius:4px;";
+              badge.innerText = "SELECTED";
+              imgContainer.appendChild(badge);
+            }
+
+            item.appendChild(imgContainer);
+
+            const info = document.createElement("div");
+            info.className = "coverage-info";
+
+            const name = document.createElement("div");
+            name.style.cssText = "font-weight:600;font-size:0.875rem;";
+            name.innerText = cam.name;
+            info.appendChild(name);
+
+            const meta = document.createElement("div");
+            meta.style.cssText = "font-size:0.75rem;color:var(--text-muted);";
+            meta.innerText = `Type: ${cam.type} | Use: ${cam.use_for.join(", ") || "none"}`;
+            info.appendChild(meta);
+
+            const frameChars = document.createElement("div");
+            frameChars.style.cssText =
+              "font-size:0.75rem;color:var(--text-muted);";
+            const charNames =
+              cam.characters_in_frame.map((c) => c.character_id).join(", ") ||
+              "None";
+            frameChars.innerText = `In frame: ${charNames}`;
+            info.appendChild(frameChars);
+
+            const selectBtn = document.createElement("button");
+            selectBtn.className = `btn ${cam.is_selected ? "btn-primary" : "btn-secondary"}`;
+            selectBtn.style.cssText =
+              "padding:0.4rem;width:100%;margin-top:0.25rem;";
+            selectBtn.innerText = cam.is_selected
+              ? "Active Camera"
+              : "Select This Camera";
+            selectBtn.disabled = cam.is_selected;
+            selectBtn.onclick = () => selectCamera(cam.name);
+            info.appendChild(selectBtn);
+
+            item.appendChild(info);
+            grid.appendChild(item);
+          });
+        } catch (err) {
+          grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--error); padding: 4rem 0;">Request failed: ${err.message}</div>`;
+        }
+      }
+
+      function closeCoverageModal() {
+        document.getElementById("coverage-modal").style.display = "none";
+      }
+
+      async function selectCamera(cameraName) {
+        try {
+          const res = await fetch("/api/override-camera", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              movieId: activeMovieId,
+              sceneId: currentModalSceneId,
+              shotId: currentModalShotId,
+              newCamera: cameraName,
+            }),
+          });
+          const d = await res.json();
+          if (d.success) {
+            closeCoverageModal();
+
+            let hasDownstreamAssets = false;
+            const card = document.getElementById(
+              `shot-card-${currentModalShotId}`,
+            );
+            if (card) {
+              const mediaPath = card.getAttribute("data-media-path") || "";
+              const isVideo = card.getAttribute("data-media-type") === "true";
+              hasDownstreamAssets =
+                isVideo || (mediaPath && mediaPath.includes("/vault/"));
+            }
+
+            if (hasDownstreamAssets) {
+              triggerRegeneration(
+                currentModalSceneId,
+                currentModalShotId,
+                "style,motion",
+                true,
+              );
+            } else {
+              fetchState(activeMovieId);
+            }
+          } else {
+            alert("Failed to override camera: " + d.error);
+          }
+        } catch (e) {
+          alert("Request failed: " + e.message);
+        }
+      }
+
+      async function triggerRegeneration(
+        sceneId,
+        shotId,
+        phases,
+        skipConfirm = false,
+      ) {
+        const consolePre = document.getElementById("job-log-console");
+        const statusLine = document.getElementById("job-status-line");
+        const panel = document.getElementById("jobs-panel");
+
+        consolePre.innerText = "Initiating job...";
+        statusLine.innerText = "Job Status: Pending";
+        panel.style.display = "flex";
+
+        const imageModel = document.getElementById("image-model-select").value;
+        const imageRes = document.getElementById("image-res-select").value;
+        const videoModel = document.getElementById("video-model-select").value;
+        const videoRes = document.getElementById("video-res-select").value;
+        const renderEngine = document.getElementById(
+          "render-engine-select",
+        ).value;
+        const mannequinEdit = document.getElementById(
+          "mannequin-edit-check",
+        ).checked;
+        const skipAmbient =
+          document.getElementById("skip-ambient-check").checked;
+        const palette = document.getElementById("palette-input").value;
+
+        try {
+          const res = await fetch("/api/regenerate-shot", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              movieId: activeMovieId,
+              sceneId,
+              shotId,
+              phases,
+              imageModel,
+              videoModel,
+              resolution: imageRes,
+              videoResolution: videoRes,
+              renderEngine,
+              mannequinEdit,
+              skipAmbient,
+              palette,
+            }),
+          });
+          const d = await res.json();
+          if (d.success) {
+            statusLine.innerText = `Job Status: Running (${d.jobId})`;
+            fetchJobs();
+          } else {
+            statusLine.innerText = "Job Status: Initialization Failed";
+            consolePre.innerText = d.error;
+          }
+        } catch (e) {
+          statusLine.innerText = "Job Status: Error";
+          consolePre.innerText = e.message;
+        }
+      }
+
+      function closeJobPanel() {
+        document.getElementById("jobs-panel").style.display = "none";
+      }
+
+      // Main Init
+      (async function init() {
+        await fetchScripts();
+        await fetchMovies();
+        await fetchDefaults();
+        await fetchJobs();
+        connectSSE(null);
+
+        // Auto-refresh jobs and logs status
+        setInterval(fetchJobs, 3000);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,210 @@
+{
+    "genre_id": "open_line",
+    "display_name": "The Open Line",
+    "description": "A single-face phone-call thriller locked in one room: a negotiator/operator on a live call with an unseen caller. Tension is carried by one on-screen performance, the caller's disembodied voice, and audio-forensic props (waveforms, speakers, room tone). Designed for a 4-part short-form vertical drama that maximizes current AI strengths: one consistent identity, one set, zero on-screen lip-sync for the antagonist.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Open Line",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the on-screen protagonist's professional ritual and control, and the caller's demand/threat as pure voice. Introduce the audio-forensic props (waveform display, speaker, headset). End on an off-hand line from the caller that lands wrong — a detail the protagonist visibly files away."
+            },
+            {
+                "id": "part_2",
+                "name": "The Room Tone",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Protagonist works the room along the Z-axis while listening. A single audio anomaly surfaces and is made VISIBLE as a physical insert (waveform spike, meter, timestamp). The caller deflects smoothly. Protagonist quietly mutes her mic — the audience now knows something the caller doesn't."
+            },
+            {
+                "id": "part_3",
+                "name": "The False Calm",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Protagonist feigns concession to the caller's demand, collapsing emotional distance while physically moving toward the room's threshold. A casual 'just one small thing' request forces the caller into a verifiable action whose audio result contradicts his claimed location. End on the protagonist's mask-crack or the caller's first hesitation."
+            },
+            {
+                "id": "part_4",
+                "name": "The Same Storm",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Checkmate via undeniable audio-visual proof already shown to the audience (Fair Play). The two sound worlds — the room and the phone line — are revealed to be one. The caller's composure breaks in voice only; the protagonist's final physical action (opening the door, killing the lights, unplugging the speaker) is the resolution button."
+            }
+        ],
+        "rules": [
+            "Exactly ONE on-screen character; the antagonist is declared with presence: voice_only and MUST NEVER appear in frame",
+            "ALL evidence must be audio-forensic and must exist as declared props (waveform displays, speakers, recorders, meters) — the ear is the crime scene",
+            "The solving audio clue MUST be visualized as a physical insert shot (screen, meter, waveform) BEFORE the final reveal in Part 4 (Fair Play rule)",
+            "Single location only — exactly ONE set declared in the SETS block; the caller's claimed location exists only as sound design, never as picture",
+            "The caller's line audio carries a declared audio_bed that either corroborates or contradicts his claimed location — the contradiction is the plot",
+            "Each part MUST end on a qualitative dramatic turn, reversal, mistake, or costly choice (never repeat the same measurement beat four times)",
+            "Muting/unmuting the mic is a physical and tactical device: when muted, the protagonist may react physically, catch her breath, or communicate on a secondary off-caller channel, NEVER recite math equations or narrate plot exposition aloud to herself",
+            "If the chosen set does not exist in the standing set catalog, generate a detailed 3D set specification for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "cast.presence": "New optional field. presence: voice_only declares a character with voice, voice_profile, engine, and audio_bed but NO dna, wardrobe, gait, or blocking. The character may never be assigned to a zone and never appears in frame.",
+        "cast.audio_bed": "For voice_only characters: the ambient sound world transmitted with their voice, declared in two layers — claimed: (what the caller asserts/implies) and actual: (what careful listening reveals). The delta between the two layers is the mystery's physical evidence.",
+        "beat.axis": "When only one blockable character exists, the axis may anchor against a zone or prop instead of a second character, e.g. axis: DANA<->$SPEAKER or axis: DANA<->{door}. The prop/zone acts as the eyeline target standing in for the unseen party."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "any shot depicting the caller or the caller's claimed location"
+        ],
+        "required_per_part": [
+            "At least one explicit insert/ECU shot of an audio-forensic prop (waveform, meter, speaker cone, mute button)",
+            "At least one beat where the protagonist's eyeline targets the axis-anchor prop/zone as if it were the caller",
+            "Clear Z-axis spatial blocking and beat directives (>>)"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "fbi_wiretap_listening_post",
+        "supported": [
+            {
+                "trope_id": "fbi_wiretap_listening_post",
+                "display_name": "FBI Covert Wiretap / Surveillance Listening Post",
+                "description": "A cramped, claustrophobic sensory bunker converted from a dilapidated industrial loft or motel room. Slatted aluminum venetian blinds cast moody noir shadows across wall-to-wall folding tables groaning under reel-to-reel tape decks, 19\" rack servers, patch bays, and tangled nests of black coaxial cables. Low-key tungsten task lighting pools over mixing faders while rain streaks the window overlooking the city.",
+                "lighting_preset": "fbi_listening_post",
+                "dressing_kits": [
+                    "listening_post_suite",
+                    "venetian_blinds",
+                    "surveillance_corkboard",
+                    "cable_run_bundle"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            },
+            {
+                "trope_id": "emergency_911_dispatch_bunker",
+                "display_name": "911 / Emergency Operations Dispatch Bunker",
+                "description": "A high-stakes command bunker bathed in cool blue fluorescent lighting and the harsh cyan glow of multi-monitor workstations displaying GIS maps and audio waveforms. Overlooked by an elevated supervisor mezzanine with glass railing, with illuminated call status boards and cable trays.",
+                "lighting_preset": "emergency_dispatch",
+                "dressing_kits": [
+                    "dispatch_console_pod",
+                    "cable_tray_system",
+                    "mezzanine_supervisor_glass"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "C1",
+            "PL",
+            "VO"
+        ],
+        "secondary_axes": [
+            "CV",
+            "LT"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 1,
+            "max_on_camera": 1,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "posture_lock": "seated",
+            "min_zones": 1
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "PROTAGONIST",
+            "min_shots": 10,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "ECU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Solo On-Camera Operator (C1) + Seated Posture Lock (PL): Keep the single on-camera protagonist seated at their console/desk throughout the entire script; all callers are strictly off-screen `(O.S.)` / `(V.O.)` over a single-ear headset or speaker.",
+            "Console & Prop Continuity: Maintain strict acoustic and physical logic for the headset/switchboard and desk props across all 5 parts."
+        ],
+        "axis_variants": {
+            "CV_LT": {
+                "trigger_keywords": [
+                    "dusk",
+                    "sunset",
+                    "night",
+                    "dark",
+                    "bell",
+                    "hours",
+                    "window",
+                    "reflection",
+                    "coverage",
+                    "24 shots",
+                    "second bell"
+                ],
+                "active_axes": [
+                    "C1",
+                    "PL",
+                    "VO",
+                    "CV",
+                    "LT"
+                ],
+                "set_and_lighting_constraints": {
+                    "min_sets": 1,
+                    "max_sets": 1,
+                    "single_room_lock": true,
+                    "no_night_window_reflections": true,
+                    "require_lighting_evolution": true
+                },
+                "coverage_defaults": {
+                    "subject": "PROTAGONIST",
+                    "min_shots": 24,
+                    "shot_sizes": [
+                        "WS",
+                        "MS",
+                        "MCU",
+                        "CU",
+                        "ECU"
+                    ],
+                    "heights": [
+                        "eye_level",
+                        "low",
+                        "high"
+                    ],
+                    "orientations": [
+                        "frontal",
+                        "three_quarter_front",
+                        "profile",
+                        "three_quarter_back"
+                    ]
+                },
+                "constraint_directives": [
+                    "Full Camera Matrix Coverage (CV): Include at least 24 shots across the script spanning all 5 shot sizes (`WS, MS, MCU, CU, ECU`), all 3 camera heights (`eye_level, low, high`), and all 4 subject orientations (`frontal, three_quarter_front, profile, three_quarter_back`).",
+                    "Lighting Evolution Without Reflections (LT): Progress room lighting across 3 distinct states (e.g., warm dusk -> cool blue hour -> amber night lamp/streetlight) with ZERO exterior window reflections or mirror bounce."
+                ]
+            }
+        }
+    }
+}

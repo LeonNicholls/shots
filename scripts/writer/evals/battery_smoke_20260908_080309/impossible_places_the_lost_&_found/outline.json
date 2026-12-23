@@ -1,0 +1,174 @@
+{
+  "title": "The Municipal Archive of Misplaced Things",
+  "genre_id": "impossible_places",
+  "logline": "Guided by an omniscient audio tour through infinite municipal archives of their own discarded memories, a visitor reaches the terminal claim desk only to realize the catalogued items are the things that abandoned them.",
+  "setting": {
+    "set_id": "records_room",
+    "exists_in_catalog": true,
+    "slug": "INT. MUNICIPAL LOST PROPERTY ARCHIVE - NIGHT",
+    "desc": "An austere, cavernous institutional archive with floor-to-ceiling olive-drab steel shelf rows extending into infinite shadow, polished concrete floors with faded yellow aisle markers, and a single oak sorting counter illuminated by a warm pendant bulb.",
+    "zones": [
+      "central_aisle_zone",
+      "west_aisle_browsing_zone",
+      "east_aisle_browsing_zone",
+      "reading_desk_zone",
+      "door_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@GUIDE",
+      "sex": "female",
+      "age": "50s",
+      "role": "Municipal Audio Tour Guide",
+      "dna": "Disembodied institutional archivist speaking through visitor headset; impeccably composed, precise mid-Atlantic diction, bureaucratic rhythm masking uncanny omniscience.",
+      "voice": "Warm, sterile, mid-Atlantic bureaucratic alto with subtle room reverb and tape compression.",
+      "wardrobe_default": "None (Disembodied institutional audio tour voiceover).",
+      "engine": "Compel the claimant along strict accession aisles toward the terminal intake decision while maintaining administrative neutrality.",
+      "tics": [
+        "Subtle dry throat clearing before personal disclosures",
+        "Rhythmic inhalation clicks on tape cuts",
+        "Tonal flattening when reciting visitor biographical details"
+      ],
+      "mask_crack": "A sudden tonal drop from cheerful docent hospitality into a hushed, intimate, private whisper.",
+      "gait": "Stationary / Binaural audio spatialization panning from ear to ear across the stereo field.",
+      "business_default": "Tape reel whir, relay clicks, and vintage microphone proximity pop.",
+      "softening_target": "A momentary nostalgic pause when cataloging the October 2011 Tuesday.",
+      "voice_profile": "Velveteen institutional alto, mid-Atlantic cadence, crystalline diction with vintage headset microphone compression.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Degrading 1/4-inch magnetic tape flutter with faint phantom footsteps echoing two paces behind the visitor.",
+        "claimed": "Sterile institutional gallery room tone with low 60Hz fluorescent transformer hum and ventilation drone."
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$CLAIM_VOUCHER_104",
+      "prompt": "A pale manila municipal intake ticket printed on heavy cardstock, stamped with red ink reading 'FORM 104-B: ONE ITEM RECOVERY AUTHORIZATION' and a perforated signature tab.",
+      "narrative_role": "The single retrieval token permitting the visitor to claim exactly one item from the archive before exit.",
+      "initial_placement": "surface({reading_desk_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$BRASS_COUNTER_STAMP",
+      "prompt": "A heavy antique solid brass spring-loaded municipal date stamp with rotating rubber bands, inked in permanent crimson archival dye.",
+      "narrative_role": "The official validation tool required to authorize the claim voucher.",
+      "initial_placement": "surface({reading_desk_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$PERFORATED_VOUCHER_PEN",
+      "prompt": "A tethered ballpoint counter pen secured to the oak desk by a beaded steel chain, its black plastic barrel worn dull by thousands of prior claimants.",
+      "narrative_role": "Paired writing instrument for signing the claim voucher.",
+      "initial_placement": "surface({reading_desk_zone}, pen_caddy)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$SHELF_BOX_1994_KEYS",
+      "prompt": "A weathered grey pressed-cardboard archival storage bin labeled 'ACQUISITION 1994-08: MISCELLANEOUS TANGIBLES', containing orphaned wool mittens and a brass latchkey on yellow string.",
+      "narrative_role": "The entry-level tangible inventory bin establishing chronological accession.",
+      "initial_placement": "surface({west_aisle_browsing_zone}, shelf_tier_2)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$ARCHIVE_DRAWER_2011_TUESDAY",
+      "prompt": "A cold rolled-steel file drawer pulled out three inches, labeled 'OCTOBER 11, 2011: UNREMARKABLE TUESDAY (MISPLACED)', emitting a faint warm glow and the scent of rain.",
+      "narrative_role": "The first intangible exhibit demonstrating chronological progression into harder inventory.",
+      "initial_placement": "surface({east_aisle_browsing_zone}, mid_shelf)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$DOSSIER_FRIENDSHIP",
+      "prompt": "A thick manila folder bound with twine, embossed with bold institutional text: 'FILE #7702: FRIENDSHIP — MISPLACED, NOT SURRENDERED', containing unread letters and coffee receipts.",
+      "narrative_role": "The critical intermediate exhibit illustrating relationship accession.",
+      "initial_placement": "surface({central_aisle_zone}, inspection_cart)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "A claimant undergoes a strict second-person municipal audio tour through infinite archive aisles cataloging every physical and emotional possession they have ever lost in chronological order, terminating in a singular, binding recovery choice.",
+  "status_quo_baseline": "Standard administrative lost-property intake tour operating under routine municipal regulations where visitors browse chronological accession bins and recover one physical item.",
+  "anomaly_or_flaw": "The archive inventory transitions seamlessly from physical goods to immaterial autobiographical absences (abandoned names, lost Tuesdays, drifted friendships), before inverting into catalogued entities that deliberately discarded the visitor, while aisle geometry non-Euclideanly loops back on itself.",
+  "dramatic_reversal": "At the terminal Claim Desk, the visitor discovers that recovering any lost possession requires filing themselves as the replacement inventory item on municipal Form 104-B.",
+  "crime": "A claimant undergoes a strict second-person municipal audio tour through infinite archive aisles cataloging every physical and emotional possession they have ever lost in chronological order, terminating in a singular, binding recovery choice.",
+  "alibi": "Standard administrative lost-property intake tour operating under routine municipal regulations where visitors browse chronological accession bins and recover one physical item.",
+  "flaw": "The archive inventory transitions seamlessly from physical goods to immaterial autobiographical absences (abandoned names, lost Tuesdays, drifted friendships), before inverting into catalogued entities that deliberately discarded the visitor, while aisle geometry non-Euclideanly loops back on itself.",
+  "columbo_turn": "At the terminal Claim Desk, the visitor discovers that recovering any lost possession requires filing themselves as the replacement inventory item on municipal Form 104-B.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": [
+    {
+      "name": "&BRASS_LATCHKEY",
+      "dna": "A worn brass Yale latchkey looped through a frayed yellow synthetic lanyard, marked with hand-scratched notch #4 on the blade."
+    }
+  ],
+  "causal_ledger": {
+    "incident_time": "08:00:00 PM",
+    "discovery_time": "08:03:45 PM",
+    "claimed_timeline": "08:00 PM: Visitor enters foyer, dons headset, and receives Form 104-B. 08:01 PM: Standard 3-minute linear walkthrough through catalogued physical bins (Aisles 1–3). 08:02 PM: Inspection of intermediate storage (Aisles 4–7). 08:03 PM: Standard exit through the Claim Window.",
+    "actual_timeline": "08:00 PM: Visitor crosses the entrance threshold; hallway geometry expands from 10 meters into non-Euclidean linear depth. 08:01 PM: Shelving transitions from physical artifacts (1994 latchkey) to biological and emotional losses (2011 Tuesday, abandoned birth name). 08:02 PM: Aisle 9 loops seamlessly into the Aisle 1 threshold; guide drops bureaucratic neutrality to speak intimately. 08:03:45 PM: Visitor arrives at the terminal sorting desk to find the collection is inverted: catalogued items are those that surrendered the visitor.",
+    "physical_rate_or_duration": "Walking speed strictly calibrated at 1.1 m/s (66 m/min). Archival shelf accession rate corresponds to 1.2 linear meters per year of claimant lifespan. Heavy cardstock and acoustic tile insulation dampen ambient audio by 12 dB per shelf tier.",
+    "causal_exclusivity": "Every accession tag, serial barcode, and ledger entry corresponds exclusively to the visitor's individual autobiographical record, childhood residence, and chronological loss index (e.g., latchkey notch #4, October 11 2011 rainfall timestamp). No third-party artifacts exist within this sector, proving the municipal vault is an exclusive personal intake continuum."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Foyer of Lost Tangibles",
+      "dramatic_goal": "The guide welcomes the visitor in cheerful institutional audio-tour register: museum rules, sorting hours, and municipal boilerplate ('claimants may recover one (1) item; please keep hands inside the aisle markers'). The POV camera advances down the central aisle, establishing the spatial logic. Establish &BRASS_LATCHKEY in bin #001 (the 1994 lost apartment key). The guide concludes with a disquieting instruction assuming private knowledge: 'Please unbutton your coat; we know the brass zipper sticks.'",
+      "key_props_used": [
+        "$CLAIM_VOUCHER_104",
+        "$SHELF_BOX_1994_KEYS",
+        "$PERFORATED_VOUCHER_PEN"
+      ],
+      "part_cliffhanger": "The guide casually remarks on the exact temperature of the visitor's childhood kitchen before instructing them to step past the 2000 accession divider."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Harder Inventory",
+      "dramatic_goal": "The curatorial voice catalogs deeper, increasingly abstract losses with smooth bureaucratic confidence: a name discarded in adolescence, an unremarkable Tuesday in October 2011 ($ARCHIVE_DRAWER_2011_TUESDAY), and a friendship filed under 'misplaced, not surrendered' ($DOSSIER_FRIENDSHIP). &BRASS_LATCHKEY recurs inside the friendship dossier as the spare key never returned. The guide deviates from script with an unprompted sigh: 'You never did reply to that postcard, did you?'",
+      "key_props_used": [
+        "$ARCHIVE_DRAWER_2011_TUESDAY",
+        "$DOSSIER_FRIENDSHIP"
+      ],
+      "part_cliffhanger": "Aisle 7's steel shelving silently expands into an impossible, horizon-less corridor as the guide's voice drops to an intimate whisper."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Unmapped Wing",
+      "dramatic_goal": "Architectural continuity fractures: walking straight down Aisle 9 brings the visitor directly back to the doorframe of Aisle 1 (RECALL beat), where &BRASS_LATCHKEY now sits inserted into an unattached doorway lock. The guide's register frays into urgent, breathless, present-tense directives: 'Do not look up at the catwalks. Keep walking at exactly one point one meters per second.' The guide addresses the visitor by their discarded childhood nickname.",
+      "key_props_used": [
+        "$SHELF_BOX_1994_KEYS",
+        "$DOSSIER_FRIENDSHIP"
+      ],
+      "part_cliffhanger": "The guide announces that the next aisle holds items no claimant is permitted to touch: the inventory of things that lost you."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Claim Window",
+      "dramatic_goal": "The turn completes: the visitor reaches the terminal oak Claim Desk ($READING_DESK_ZONE). &BRASS_LATCHKEY rests on the blotter, its accession tag rewritten: 'Left behind by claimant on August 14, 2011 — Deceased from neglect.' The guide's tone returns to soothing, terrifying institutional calm: 'To recover what you lost, you must leave yourself in its place. One item only. Please stamp your voucher.' The camera hovers over the blank line on Form 104-B beside the heavy brass stamp.",
+      "key_props_used": [
+        "$CLAIM_VOUCHER_104",
+        "$BRASS_COUNTER_STAMP",
+        "$PERFORATED_VOUCHER_PEN"
+      ],
+      "part_cliffhanger": "The brass date stamp clicks down onto the voucher, freezing on the visitor's intake line as the exit door locks shut from the inside."
+    }
+  ]
+}

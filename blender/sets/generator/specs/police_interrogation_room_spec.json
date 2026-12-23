@@ -1,0 +1,108 @@
+{
+  "set_id": "police_interrogation_room",
+  "slug": "INT. POLICE PRECINCT INTERROGATION ROOM - DAY",
+  "description": "Police interrogation room \u2014 3.0m \u00d7 3.5m \u00d7 2.7m. Intentionally\nsmall and oppressive. The signature one-way mirror covers most\nof the north wall; suspect sits facing it (so viewing-room\nobservers see suspect's face), detective sits with their back\nto the mirror across the table. Single overhead fluorescent\nfixture provides harsh institutional lighting.\n\nLayout (origin at floor center, looking north toward mirror):\n  - Table: 0.7m \u00d7 1.2m \u00d7 0.75m, centered, long axis N-S\n  - Suspect chair: south end of table, FACING NORTH (toward mirror)\n  - Detective chair: north end of table, FACING SOUTH (back to\n    mirror, eyes on suspect)\n  - One-way mirror: north wall, 2.0m \u00d7 1.4m, METAL_BRUSHED_STEEL\n    panel + STEEL_GREY_DARK frame, mounted at sill z=0.85, head\n    z=2.25; centered horizontally\n  - Door: east wall, north portion (y=+1.0) \u2014 near the detective\n    end. Detective enters dramatically; suspect is already\n    seated and cuffed (suspect doesn't see who comes in)\n  - Single ceiling fluorescent panel directly above table\n  - Walls: institutional green; floor: pale linoleum\n\nMirror finding (carried from house_bathroom validation): NB2\npaints mirror SURFACES correctly (treating the brushed metal\npanel as glass) but does NOT raytrace reflections \u2014 reflection\ncontent is hallucinated. For the iconic \"view through the\nmirror from the viewing room\" shot, the camera must be POSITIONED\nin the adjacent viewing room set (Wave 2 next-up); cameras inside\nthe interrogation room framing the mirror straight-on will\nproduce unreliable mirror content. Actor-at-mirror beats (suspect\nexamining their own reflection) work because the actor dominates\nthe frame and prompted reflection content is plausible.\n\nAction zones (5):\n  suspect_seat_zone        \u2014 at suspect chair, facing mirror\n  detective_seat_zone      \u2014 at detective chair, facing suspect\n  standing_over_table_zone \u2014 east of table, leaning over (the\n                             \"intimidation\" stance from the side)\n  door_zone                \u2014 at the door (entering/leaving)\n  back_corner_zone         \u2014 SW corner, silent-observer position\n                             for good cop / bad cop beats\n\nThe standing_over_table_zone is positioned EAST of the table\n(not at the detective chair) so it represents a distinct pose\nfrom \"stood up from chair\". A detective there is invading the\nsuspect's space from the side rather than across the table \u2014\ndifferent blocking from the detective_seat_zone.",
+  "dimensions_m": [
+    3.5,
+    4.0,
+    2.7
+  ],
+  "walls": {
+    "north": "Solid; mirror mounted on interior face with one way observation mirror",
+    "south": "Solid with solid wall",
+    "east": "Solid, soundproofed painted concrete wall with entrance door",
+    "west": "Solid with solid wall"
+  },
+  "zones": [
+    {
+      "id": "suspect_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "suspect",
+      "description": "Seated at the table facing the one-way observation mirror."
+    },
+    {
+      "id": "interrogator_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "interrogator",
+      "description": "Seated with back to the mirror facing the suspect across the table."
+    },
+    {
+      "id": "standing_over_table_zone",
+      "posture": "standing",
+      "furniture": "table",
+      "facing": "south",
+      "wall": "north",
+      "role": "interrogator",
+      "description": "Standing beside the table, leaning over the evidence bag to intimidate."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the heavy metal door, entering with files or leaving the suspect in isolation."
+    },
+    {
+      "id": "detective_seat_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "back_corner_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$EVIDENCE_BAG",
+      "placement_type": "surface",
+      "zone": "interrogator_table_zone",
+      "surface": "interrogation_table",
+      "character": null,
+      "prompt": "Sealed plastic evidence bag containing forensic audio cassette",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$WATER_CUP",
+      "placement_type": "surface",
+      "zone": "suspect_chair_zone",
+      "surface": "interrogation_table",
+      "character": null,
+      "prompt": "Crinkled paper water cup with trembling water surface",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "interrogation_room_2p",
+    "interview_table_2p",
+    "office_desk_2p",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "interrogation_room",
+  "lighting_preset": "police_interrogation_room",
+  "dressing_kits": [
+    "police_interrogation_room_kit",
+    "architectural_trim"
+  ]
+}

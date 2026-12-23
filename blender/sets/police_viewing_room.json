@@ -1,0 +1,92 @@
+{
+  "set_id": "police_viewing_room",
+  "summary": "Police viewing room (observation room) \u2014 3.0m \u00d7 2.5m \u00d7 2.7m. The dim closet-sized space adjacent to an interrogation room where other detectives, attorneys, parents, etc. observe through the one-way mirror. Pairs cinematically with police_interrogation_room as a SEPARATE self-contained set (scripts pick one per shot; cross-room sequences cut between the two at edit time).",
+  "description": "Police viewing room (observation room) \u2014 3.0m \u00d7 2.5m \u00d7 2.7m.\nThe dim closet-sized space adjacent to an interrogation room\nwhere other detectives, attorneys, parents, etc. observe through\nthe one-way mirror. Pairs cinematically with police_interrogation_room\nas a SEPARATE self-contained set (scripts pick one per shot;\ncross-room sequences cut between the two at edit time).\n\nLayout (origin at floor center, looking south toward mirror):\n  - Mirror window: south wall, 2.0m \u00d7 1.4m (matches interrogation\n    mirror geometry exactly so the two sets read as the same\n    physical mirror). Sill 0.85, head 2.25, centered.\n  - 2 observer chairs side-by-side facing south at y=+0.5,\n    x=\u00b10.5. The canonical \"two observers watching\" composition.\n  - Door: north wall, centered. Observers enter with their back\n    to the mirror, walk south to chairs.\n  - Single dim ceiling can (energy 50) \u2014 viewing rooms are kept\n    DARK to minimize reflections in the glass that could alert\n    the suspect on the other side.\n  - Carpeted floor (sound-dampening, light-absorbing).\n\nMirror handling \u2014 INVERTED from interrogation_room:\n  The interrogation room uses a METAL_BRUSHED_STEEL panel which\n  NB2 paints as a mirror surface. Here the SAME wall is a\n  TRANSPARENT WINDOW from the observer side, so the model is:\n    - Wall opening (no panel) at the same x/z extent as the\n      interrogation room mirror\n    - STEEL_GREY_DARK frame around the opening\n    - EMISSIVE_FLUORESCENT backdrop south of the wall, providing\n      the \"bright interrogation room beyond\" glow\n  NB2 paints the actual transparent glass + suspect/table scene\n  visible through the window from prompt context. The structural\n  cue is \"glass window into a bright lit room\" \u2014 different from\n  the \"metal panel\" cue on the interrogation side.\n\nAction zones (4):\n  observer_seat_W_zone \u2014 west chair, watching through glass\n  observer_seat_E_zone \u2014 east chair, watching through glass\n  at_mirror_zone       \u2014 standing close to glass, hand-on-glass,\n                         intent gaze; the \"studying the suspect\"\n                         pose\n  door_zone            \u2014 entering/leaving the observation room",
+  "dimensions_m": [
+    3.0,
+    2.5,
+    2.7
+  ],
+  "lighting_style": "warm fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "police",
+    "viewing",
+    "room",
+    "observation",
+    "dim",
+    "closet",
+    "sized",
+    "space",
+    "adjacent",
+    "interrogation",
+    "other",
+    "detectives",
+    "attorneys",
+    "parents",
+    "etc",
+    "observe",
+    "through",
+    "way",
+    "mirror",
+    "pairs"
+  ],
+  "compatible_archetypes": [
+    "monologue_solo",
+    "group_around_object"
+  ],
+  "action_zones": [
+    {
+      "name": "observer_seat_W_zone",
+      "archetype_tags": [
+        "single_seated",
+        "watching_through_glass",
+        "observer_position",
+        "captain_observing",
+        "DA_observing",
+        "parent_watching_child",
+        "two_shot_seated_observers"
+      ]
+    },
+    {
+      "name": "observer_seat_E_zone",
+      "archetype_tags": [
+        "single_seated",
+        "watching_through_glass",
+        "observer_position",
+        "second_observer",
+        "two_shot_seated_observers"
+      ]
+    },
+    {
+      "name": "at_mirror_zone",
+      "archetype_tags": [
+        "single_close",
+        "intently_watching",
+        "hand_on_glass",
+        "leaning_into_mirror",
+        "studying_suspect",
+        "back_to_observers",
+        "between_observer_chairs"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_observation",
+        "leaving_observation",
+        "summoned_to_viewing",
+        "interrupting_meeting",
+        "behind_observers"
+      ]
+    }
+  ],
+  "wall_features": {
+    "south": "with mirror window opening",
+    "north": "door at center",
+    "east": "solid",
+    "west": "solid"
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "harness": "scripts/writer",
+  "harness_files": [
+    "scripts/writer/system_prompts.py",
+    "scripts/writer/genre_prompts.py",
+    "scripts/writer/nss_compiler.py"
+  ],
+  "problems": [
+    {
+      "problem_id": "DIALOGUE_THESIS_LEAK",
+      "diagnostic_codes": [
+        "[DIALOGUE_THESIS_LEAK]",
+        "[DIALOGUE_INSIDER_EXPOSITION]",
+        "[DIALOGUE_MONOLOGUE_BLOAT]"
+      ],
+      "symptom": "Characters state thematic morals aloud, dump shared insider backstory, or deliver bloated expository monologues with em-dash splices.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_01",
+          "status": "active",
+          "target_files": [
+            "scripts/writer/system_prompts.py:DIALOGUE_POLISH_SYSTEM_PROMPT",
+            "scripts/writer/main.py"
+          ],
+          "git_commit": "0849e1f",
+          "modification": "Added Stage 2A.5 Dialogue & Subtext Polish Pass enforcing 3-axis DialogueVoiceConstraints, Spoken Prop Vocabulary, and comma/period punctuation while splicing only dialogue/parentheticals via merge_dialogue_polish().",
+          "rationale": "Stage 2A Writer conflated plot clarity with on-the-nose speech; isolating a table-read dialogue pass preserves 3D blocking, #SET headers, and sigils.",
+          "predicted_outcome": "Reduce [DIALOGUE_THESIS_LEAK], [DIALOGUE_INSIDER_EXPOSITION], and [DIALOGUE_MONOLOGUE_BLOAT] without causing NSS linter or continuity regressions.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Baseline historical mechanism documented in scripts/writer/README.md; candidate for pruning if newer thinking models write subtextual dialogue natively in Stage 2A."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "thinking": "gemini-4-argon",
+              "workhorse": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "writer": "medium",
+              "polish": "medium"
+            },
+            "benchmark": "test_battery:core",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "RUNTIME_BUDGET_OVERRUN",
+      "diagnostic_codes": [
+        "[RUNTIME_BUDGET_OVERRUN]",
+        "[DIEGETIC_CLOCK_MISMATCH]"
+      ],
+      "symptom": "Dialogue word count or staged action exceeds target micro-drama runtime budget, or spoken timestamps diverge from diegetic clocks/OSDs.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_02",
+          "status": "active",
+          "target_files": [
+            "scripts/writer/system_prompts.py:WRITER_SYSTEM_PROMPT",
+            "scripts/writer/verify_script.py"
+          ],
+          "git_commit": "071abfc",
+          "modification": "Mandated breathable 4-6 conversational turns per 60s part in WRITER_SYSTEM_PROMPT and enforced deterministic 140 WPM runtime + diegetic clock checks in verify_script.py.",
+          "rationale": "Unconstrained drafts either padded speeches past target_seconds or drifted between spoken dialogue times and beat timestamp directives.",
+          "predicted_outcome": "Keep generated drafts within genre runtime limits and prevent silent clock contradictions.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Active guardrail across all 27 genres."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "thinking": "gemini-4-argon",
+              "workhorse": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "writer": "medium"
+            },
+            "benchmark": "test_battery:core",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "COVERAGE_COMPLIANCE",
+      "diagnostic_codes": [
+        "[COVERAGE_MIN_SHOTS]",
+        "[COVERAGE_SHOT_SIZES]",
+        "[COVERAGE_HEIGHTS]",
+        "[COVERAGE_ORIENTATIONS]",
+        "[COVERAGE_HANDS_ONLY]"
+      ],
+      "symptom": "Scripts with explicit == COVERAGE == requirements miss requested shot sizes/angles on @CHAR or wrongly credit prop inserts toward character ECU counts.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_03",
+          "status": "active",
+          "target_files": [
+            "scripts/writer/system_prompts.py:COVERAGE_DIRECTOR_SYSTEM_PROMPT",
+            "scripts/writer/main.py"
+          ],
+          "git_commit": "64aa356",
+          "modification": "Split Stage 2 into Stage 2A (Dramatic Scene) and Stage 2B (Coverage Director) whenever outline.coverage is set, weaving shot: directives onto dramatic beats.",
+          "rationale": "Asking the Stage 2A writer to simultaneously invent dramatic subtext and hit exact shot_size/height/orientation quotas degraded both drama and coverage accuracy.",
+          "predicted_outcome": "Satisfy == COVERAGE == subject shot counts and angles without turning dramatic prose into a mechanical shot checklist.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Stage 2B triggers only when outline.coverage is populated."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "thinking": "gemini-4-argon",
+              "workhorse": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "writer": "medium"
+            },
+            "benchmark": "test_battery:core",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "PROSE_META_JARGON",
+      "diagnostic_codes": [
+        "[PROSE_META_JARGON]",
+        "[EXPOSITION_MUTED_NARRATION]",
+        "[EXPOSITION_NUMBER_RECAP]",
+        "[PROSE_MIXED_UNITS]"
+      ],
+      "symptom": "Action prose leaks Blender/3D pipeline jargon (Z-axis, raw Kelvin values), characters mutter math aloud, or climaxes re-recite numerical logs.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_04",
+          "status": "active",
+          "target_files": [
+            "scripts/writer/system_prompts.py:WRITER_SYSTEM_PROMPT",
+            "scripts/writer/nss_compiler.py"
+          ],
+          "git_commit": "64aa356",
+          "modification": "Added PropSpec.spoken_referent decoupling plus explicit negative constraints forbidding Z-axis/Kelvin jargon, muted equation narration, mixed units, and climax number recaps.",
+          "rationale": "Workhorse drafting models copied technical SetSpec/PropSpec metadata verbatim into character dialogue and action descriptions.",
+          "predicted_outcome": "Eliminate pipeline meta-jargon and redundant numerical exposition in Stage 3 lint_exposition_and_prose.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Reinforced in both WRITER_SYSTEM_PROMPT and run_pipeline writer_prompt."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "thinking": "gemini-4-argon",
+              "workhorse": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "writer": "medium"
+            },
+            "benchmark": "test_battery:core",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "PRODUCTION_STORY_CONFLICT",
+      "diagnostic_codes": [
+        "[PRODUCTION_STORY_CONFLICT]",
+        "[WINDOW_LIGHT_MISMATCH]"
+      ],
+      "symptom": "Story mechanics depend on a windowed wall that has no window in the chosen set, or production constraints contradict plot assumptions (e.g., over-ear headphones vs. room acoustics).",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_05",
+          "status": "active",
+          "target_files": [
+            "scripts/writer/system_prompts.py:CAUSAL_GATE_SYSTEM_PROMPT",
+            "scripts/writer/main.py"
+          ],
+          "git_commit": "1bb0278",
+          "modification": "Added deterministic Stage 1.6 window-wall check, Stage 1.7 archetype/room-size alignment, and find_production_story_conflicts injection into Stage 1.5 Causal Gate.",
+          "rationale": "LLM outlines repeatedly failed downstream Blender staging when window lighting or room geometry contradicted story clues.",
+          "predicted_outcome": "Catch and repair physical/set contradictions before Stage 2 drafting begins.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Deterministic pre-draft checks remain valuable regardless of model upgrades."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "thinking": "gemini-4-argon",
+              "workhorse": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "architect": "high",
+              "causal_gate": "low"
+            },
+            "benchmark": "test_battery:core",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "CAUSAL_CONTINUITY_DRIFT",
+      "diagnostic_codes": [
+        "LOGIC_CRITIC_FAIL",
+        "CONTINUITY_CRITIC_FAIL",
+        "[PROP_AMBIGUOUS_DUPLICATE]"
+      ],
+      "symptom": "Drafts introduce prop teleportation, ungrounded forensic deductions, zone posture mismatches, or duplicate prop naming.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_06",
+          "status": "active",
+          "target_files": [
+            "scripts/writer/system_prompts.py:ARCHITECT_SYSTEM_PROMPT",
+            "scripts/writer/system_prompts.py:CONTINUITY_CRITIC_PROMPT"
+          ],
+          "git_commit": "4a7749a",
+          "modification": "Enforced CausalLedger, Universal Continuity Invariants, and engine-aware Logic/Continuity Critic prompts (major contradictions fail, minor nits warn only).",
+          "rationale": "Treating minor nits as hard failures triggered patch-speak rewrites that broke spatial blocking; separating major vs minor preserves continuity.",
+          "predicted_outcome": "Reduce unnecessary Stage 3 retry loops while blocking genuine teleportation or logic holes.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Engine-aware rules prevent mystery-style coroner mandates on general human drama engines."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "thinking": "gemini-4-argon",
+              "workhorse": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "architect": "high",
+              "critic": "low"
+            },
+            "benchmark": "test_battery:core",
+            "paired_runs": 1
+          }
+        }
+      ]
+    }
+  ]
+}

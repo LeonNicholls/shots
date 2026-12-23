@@ -1,0 +1,233 @@
+{
+  "title": "EXAMINED BY CENSOR 44",
+  "genre_id": "epistolary_drama",
+  "logline": "In 1917, a soldier's wife learns to communicate with her husband on the Western Front through the protective black bars of postal censorship, only to discover after his casualty telegram that the letters were sustained by the censor who fell in love with their dialogue.",
+  "setting": {
+    "set_id": "records_room",
+    "exists_in_catalog": true,
+    "slug": "INT. POSTAL CENSOR ARCHIVE - NIGHT",
+    "desc": "A cavernous, shadow-draped London War Office archive lined with towering iron shelving, green glass banker lamps, and long mahogany sorting tables crowded with postbags, steel drafting rulers, and ebony inkwells.",
+    "zones": [
+      "reading_desk_zone",
+      "central_aisle_zone",
+      "west_aisle_browsing_zone",
+      "east_aisle_browsing_zone",
+      "door_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@CLARA",
+      "sex": "female",
+      "age": "20s",
+      "role": "Soldier's Wife / Correspondent",
+      "dna": "Pale, determined Englishwoman with ink-stained fingertips, dark hair loosely pinned back with tortoiseshell combs, tired dark circles under analytical eyes, sitting upright with rigid, defensive posture.",
+      "voice": "voices/clara_warm_sussex.wav",
+      "wardrobe_default": "Muted dove-grey wool day dress with black lace cuffs pinned back to avoid wet ink, charcoal knit shawl.",
+      "engine": "Fierce determination to decode her husband's survival through forensic analysis of censored letters.",
+      "tics": [
+        "Tapping brass pen nib against thumbnail while reading",
+        "Tracing index finger over black censor bars to feel ink indentation"
+      ],
+      "mask_crack": "Sudden, silent hitch in breath when measuring the geometric alignment of an ink bar.",
+      "gait": "Tense, contained, sitting rigidly upright at her cottage writing table.",
+      "business_default": "Dipping steel nib into sepia ink pot and ruling neat margins on writing paper",
+      "softening_target": "A dried sprig of lavender pressed inside the fold of Julian's first letter.",
+      "voice_profile": "Intimate, warm Sussex cadence laced with quiet urgency and breathless analytical focus.",
+      "presence": "voiceover",
+      "audio_bed": {
+        "actual": "Quiet Sussex parlor with crackling fireplace and ticking grandfather clock",
+        "claimed": "Quiet Sussex parlor with crackling fireplace and distant rain"
+      },
+      "render_fidelity": null
+    },
+    {
+      "name": "@JULIAN",
+      "sex": "male",
+      "age": "20s",
+      "role": "Frontline Soldier / Husband",
+      "dna": "Gaunt, hollow-cheeked young infantry lieutenant with mud-caked temples, bloodshot eyes, stubbled jaw, and trembling dirt-stained hands clutching field stationery.",
+      "voice": "voices/julian_trench_exhausted.wav",
+      "wardrobe_default": "Weathered British Army khaki officer's tunic, dulled brass buttons, woolen fingerless gloves.",
+      "engine": "Struggle to convey emotional warmth and domestic longing across the censorship barrier before going over the top.",
+      "tics": [
+        "Pausing mid-phrase with ragged, shallow breaths",
+        "Rubbing thumb across paper watermark to steady tremor"
+      ],
+      "mask_crack": "Abrupt voice drop when mentioning the sound of rain on canvas.",
+      "gait": "Slumped trench posture, writing hunched over knees in a dugout.",
+      "business_default": "Scribbling on flimsy YMCA paper with a dull lead pencil.",
+      "softening_target": "Memory of the sound of Sussex church bells echoing across the meadow.",
+      "voice_profile": "Husky, exhausted baritone weathered by trench damp, spoken in a soft, weary cadence.",
+      "presence": "voiceover",
+      "audio_bed": {
+        "actual": "Dugout acoustic with intermittent shell whistles and dripping water",
+        "claimed": "Dugout acoustic with low rumble of distant artillery and rain"
+      },
+      "render_fidelity": null
+    },
+    {
+      "name": "@CENSOR_44",
+      "sex": "male",
+      "age": "40s",
+      "role": "War Office Postal Examiner / Confidential Correspondent",
+      "dna": "Stoic Great War veteran with silvering temples, thin wire-rimmed spectacles, sharp aquiline nose, stiff posture from shrapnel wound, and hands steady as a master engraver.",
+      "voice": "voices/censor_arthur_stoic.wav",
+      "wardrobe_default": "Charcoal three-piece tweed suit, black sateen sleeve protectors stained with India ink, brass War Office badge.",
+      "engine": "Desperate need to preserve a beacon of human warmth and hope amidst the industrial butcher's bill of the war.",
+      "tics": [
+        "Testing ruler edge against thumbnail before ruling an ink bar",
+        "Blotting excess black ink in rhythmic three-beat taps"
+      ],
+      "mask_crack": "Involuntary tremor in right wrist when raising the brass 'PASSED CENSOR' stamp.",
+      "gait": "Measured, slow institutional stride with slight left leg stiffness.",
+      "business_default": "Drawing precise, velvet-black gouache bars using a steel ruler and fine sable brush.",
+      "softening_target": "He has memorized every word of Clara's letters, treating her questions as personal confidences.",
+      "voice_profile": "Cultivated, melancholic London baritone with quiet reverence and deep, resonant timbre.",
+      "presence": "voiceover",
+      "audio_bed": {
+        "actual": "Solitary quiet archive desk under green lamp with rain beating against skylight",
+        "claimed": "War Office censorship room with scratching pens, ticking clock, and stamping"
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$FIELD_LETTERS",
+      "prompt": "A bundle of yellowed YMCA wartime stationery sheets covered in cursive handwriting and crossed by dense, velvet-black India ink redaction bars.",
+      "narrative_role": "The primary correspondence medium carrying the coded messages and physical redactions between the correspondents.",
+      "initial_placement": "surface({reading_desk_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CENSOR_RULER",
+      "prompt": "A 12-inch heavy bevelled brass drafting ruler with ink-stained straight edge and fine millimeter markings.",
+      "narrative_role": "The instrument of precision used to draw the unusually clean, protective censor bars that serve as the Fair Play clue.",
+      "initial_placement": "surface({reading_desk_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$BLACK_INK_BOTTLE",
+      "prompt": "An octagonal glass inkwell filled with dense, opaque Higgins waterproof black India ink with an ink-crusted cork stopper.",
+      "narrative_role": "The distinct black ink used for the censorship bars, contrasting with Julian's pencil and Clara's sepia ink.",
+      "initial_placement": "surface({reading_desk_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CENSOR_STAMP",
+      "prompt": "A wooden-handled circular brass hand stamp bearing the engraved insignia 'PASSED BY CENSOR NO. 44 - WAR OFFICE'.",
+      "narrative_role": "The official bureaucratic marker identifying the specific examiner across all four parts.",
+      "initial_placement": "surface({reading_desk_zone}, left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$WAR_OFFICE_TELEGRAM",
+      "prompt": "An official cream post-office telegraph slip with pasted typed strips stating Lieutenant Julian Vance was killed in action on October 12.",
+      "narrative_role": "The official death notification that shatters the timeline and exposes the ongoing correspondence as impossible.",
+      "initial_placement": "surface({reading_desk_zone}, left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$FOUNTAIN_PEN",
+      "prompt": "A black hard-rubber Swan fountain pen with a 14k gold nib and brass clip, dipped in sepia ink.",
+      "narrative_role": "Clara's pen used to write her questions in exact spatial alignment around the expected censor bars.",
+      "initial_placement": "surface({reading_desk_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "In late 1917, Clara Vance exchanges letters with her husband Julian on the Western Front, deciphering a clandestine dialogue structured around the protective black ink bars applied by London War Office censorship. When an official telegram reports Julian was killed weeks earlier in Flanders, the letters continue arriving in the exact same rhythm—revealing that the censor himself has been sustaining the correspondence.",
+  "status_quo_baseline": "Clara believes she and Julian are maintaining an unbroken, coded dialogue across the Channel to bypass military censors, reading around the black ink bars while awaiting his winter furlough.",
+  "anomaly_or_flaw": "The black ink redactions on Julian's letters are executed with flawless drafting-ruler straightness, uniform Higgins India ink density, and protective margin-alignment rather than standard rapid field grease-pencil scratching; furthermore, fresh letters bearing identical ink bars continue arriving dated weeks after Julian's confirmed battlefield death.",
+  "dramatic_reversal": "Julian was killed during the opening assault on October 12; Censor 44, emotionally overwhelmed by Clara's prose and desperate to preserve human tenderness amidst senseless slaughter, forged Julian's replies while secretly communicating with Clara through the precise architecture of the black redaction bars.",
+  "crime": "In late 1917, Clara Vance exchanges letters with her husband Julian on the Western Front, deciphering a clandestine dialogue structured around the protective black ink bars applied by London War Office censorship. When an official telegram reports Julian was killed weeks earlier in Flanders, the letters continue arriving in the exact same rhythm—revealing that the censor himself has been sustaining the correspondence.",
+  "alibi": "Clara believes she and Julian are maintaining an unbroken, coded dialogue across the Channel to bypass military censors, reading around the black ink bars while awaiting his winter furlough.",
+  "flaw": "The black ink redactions on Julian's letters are executed with flawless drafting-ruler straightness, uniform Higgins India ink density, and protective margin-alignment rather than standard rapid field grease-pencil scratching; furthermore, fresh letters bearing identical ink bars continue arriving dated weeks after Julian's confirmed battlefield death.",
+  "columbo_turn": "Julian was killed during the opening assault on October 12; Censor 44, emotionally overwhelmed by Clara's prose and desperate to preserve human tenderness amidst senseless slaughter, forged Julian's replies while secretly communicating with Clara through the precise architecture of the black redaction bars.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": [
+    {
+      "name": "&BLACK_BAR_GEOMETRY",
+      "dna": "Dense, razor-straight velvet-black India ink rectangles ruled across cream stationery, framing rather than destroying the surviving text."
+    },
+    {
+      "name": "&LAVENDER_SPRIG",
+      "dna": "A pressed, dried purple lavender blossom whose delicate silhouette appears between envelope folds and beside inkwells."
+    }
+  ],
+  "causal_ledger": {
+    "incident_time": "October 12, 1917, 06:15 AM",
+    "discovery_time": "November 08, 1917, 04:30 PM",
+    "claimed_timeline": "September 14, 1917: Julian writes letter #1 describing trench billets.\nSeptember 28, 1917: Clara replies with coded garden references.\nOctober 15, 1917: Letter from Julian discussing village church bells.\nOctober 29, 1917: Letter from Julian asking for wool socks.\nNovember 08, 1917: War Office telegram delivered reporting Julian KIA on October 12.\nNovember 14, 1917: Fresh letter arrives dated November 02 stamped Censor 44.",
+    "actual_timeline": "September 14, 1917: Julian writes genuine letter #1; Censor 44 in London redacts operational details with uncharacteristic aesthetic care.\nOctober 12, 1917: Julian is killed at dawn at Poelcappelle; field postal bag rerouted to London.\nOctober 16, 1917: Censor 44 reads Clara's letter knowing Julian is already on the casualty roll.\nOctober 20 - November 02, 1917: Censor 44 composes replies on blank YMCA sheets using Julian's cadence, redacting his own slips with India ink.\nNovember 08, 1917: War Office casualty notice officially delivered to Clara in Sussex.\nNovember 14, 1917: Final letter arrives with Censor 44's unredacted confession.",
+    "physical_rate_or_duration": "Cross-Channel Royal Engineers post transit: 4-6 days. Higgins waterproof India ink dry time: 180 seconds. Official War Office casualty telegraph latency: 26 days between battlefield confirmation and domestic telegram delivery. London Postal Censor processing quota: 120 letters/hour.",
+    "causal_exclusivity": "Higgins waterproof black India ink and bevelled brass drafting rulers were strictly restricted to War Office Home Postal Censorship desks in London, completely absent from Western Front trenches where indelible aniline purple pencils were standard. Hand-stamp #44 was uniquely assigned to Examiner Arthur Pendelton, physically linking the bars and letters exclusively to a single desk."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The First Letters",
+      "dramatic_goal": "Establish Clara and Julian's correspondence via CARD headers across the Channel in autumn 1917. Julian's letters arrive crossed with thick black ink bars. Clara notices the redactions are drawn with uncanny architectural neatness rather than hasty field scribbles (Fair Play seed). Julian's reply dodges Clara's question about the heavy guns.",
+      "key_props_used": [
+        "$FIELD_LETTERS",
+        "$FOUNTAIN_PEN",
+        "$CENSOR_RULER",
+        "$BLACK_INK_BOTTLE"
+      ],
+      "part_cliffhanger": "Julian's reply describes quiet evenings listening to meadow birds, but an immaculate black bar obliterates the middle line—sparing only the single word 'Listen'."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Exchange",
+      "dramatic_goal": "The correspondence deepens as Clara writes around the redaction patterns, asking questions designed so the black bars themselves form binary answers. Montages show &BLACK_BAR_GEOMETRY and &LAVENDER_SPRIG on both Clara's desk and the censor's sorting table. The imagery under Julian's voice diverges into empty trenches. Clara's urgent inquiry about winter supplies goes unanswered.",
+      "key_props_used": [
+        "$FIELD_LETTERS",
+        "$FOUNTAIN_PEN",
+        "$BLACK_INK_BOTTLE",
+        "$CENSOR_STAMP"
+      ],
+      "part_cliffhanger": "A three-week silence descends on the Sussex cottage mailbox until an envelope arrives bearing smeared raindrops and stamp #44."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Silence",
+      "dramatic_goal": "On November 8, an official War Office telegram arrives stating Julian was killed in action at Passchendaele on October 12. Yet six days later, a fresh letter arrives dated November 2 with the identical hand-ruled black bars. A RECALL re-examines the Part 1 letter, highlighting that the cursive hand had subtly shifted to Censor 44's script weeks ago. End on the arrival notification of a final unsealed envelope.",
+      "key_props_used": [
+        "$WAR_OFFICE_TELEGRAM",
+        "$FIELD_LETTERS",
+        "$CENSOR_STAMP",
+        "$CENSOR_RULER"
+      ],
+      "part_cliffhanger": "Clara unfolds the post-casualty letter to find the signature unredacted: not Julian's name, but Examiner Arthur Pendelton, Censor 44."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Last Message",
+      "dramatic_goal": "Censor 44's voice takes over narration to deliver the final message: Julian died instantly on October 12, but when Clara's letters reached London, Arthur could not bear to extinguish the only voice of grace in his war. He sustained the dialogue by forging Julian's replies and speaking through the geometry of his black bars. Close on the physical channel: the empty inkwell, the ruler, and the opened envelope.",
+      "key_props_used": [
+        "$BLACK_INK_BOTTLE",
+        "$CENSOR_RULER",
+        "$CENSOR_STAMP",
+        "$FIELD_LETTERS"
+      ],
+      "part_cliffhanger": "The camera lingers on the final unredacted postscript: 'He was gone before the first letter arrived, but you kept two men alive.'"
+    }
+  ]
+}

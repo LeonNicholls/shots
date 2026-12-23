@@ -1,0 +1,138 @@
+{
+    "genre_id": "oral_history",
+    "display_name": "The Oral History",
+    "description": "A Rashomon mockumentary: multiple interviewees recount the same past event in fixed talking-head setups, their accounts contradicting, while b-roll montage shows fragments of what happened. The genre that tests the ensemble problem in its most tractable form — many faces, but each locked in one static framing, one at a time, never sharing a frame. A physical artifact shown early settles whose version is true. Designed as a 4-part short-form vertical drama. SPEC-ONLY: no golden example; generate from this specification and the shared NSS conventions.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Event, Agreed",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Introduce the event through the facts nobody disputes, intercut across 2–3 interviewees (each with a GRAPHICS lower third naming them and their relation to it). B-roll shows the shared, undisputed fragments. The settling artifact appears in b-roll or on an interviewee's table, unremarked (Fair Play). End on the first sentence two interviewees say differently."
+            },
+            {
+                "id": "part_2",
+                "name": "The Versions",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The accounts fork: the same moment retold two or three ways, each teller's b-roll montage rendered in their version (veracity: embellished, per teller). Cutting rhythm does the arguing — answers interrupting answers. One interviewee's body language contradicts their words. End on a direct accusation delivered to the interviewer, not to camera."
+            },
+            {
+                "id": "part_3",
+                "name": "The Thing Nobody Mentions",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The interviewer's off-screen voice (heard for the first time) asks each teller about the same omitted detail; each deflects differently — the deflections agree even though the stories don't. A RECALL replays a Part 1 or 2 b-roll shot with its truth delta. The artifact is now produced on camera and handled. End on the one interviewee who goes silent instead of deflecting."
+            },
+            {
+                "id": "part_4",
+                "name": "For the Record",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "The artifact settles it: a final insert makes one version undeniable (veracity: true b-roll, brief). The interviewees respond to being shown it — one recants, one doubles down, one asks for the camera to be turned off (it isn't, immediately). Closing lower third or CARD states the aftermath in flat documentary language."
+            }
+        ],
+        "rules": [
+            "Interviewees are on-camera but appear ONE AT A TIME, each locked to their own declared interview setup: one zone, one seated position, one static framing for the entire piece — interviewees NEVER share a frame or a set",
+            "Each interviewee's setup is a distinct declared SET (or distinct zone with distinct backdrop) with its own palette — the backdrop is the character's second costume; 2–4 interviewees maximum",
+            "Interview eyeline uses blocking action addressing_interviewer: gaze fixed just off-lens toward the unseen interviewer — NEVER into the lens (the inverse of emergency_broadcast's contract)",
+            "The interviewer is presence: voice_only and speaks for the first time no earlier than Part 3",
+            "Every interviewee beat carries a GRAPHICS lower third on first appearance per part (name + relation); lower-third text is authored data and may itself evolve as narrative ('Former partner' → 'Sole beneficiary')",
+            "B-roll is mode: montage with per-teller veracity (embellished for versions, true only for the settling footage); MOTIFS bind recurring b-roll imagery across tellers' versions",
+            "The settling artifact is a declared $PROP with role: solving_clue, visible by Part 1 and produced physically in Part 3 (Fair Play rule)",
+            "Contradiction is constructed in the edit: beats alternate tellers mid-topic; a beat's dialogue may complete or contradict the previous beat's sentence",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If interview sets do not exist in the standing set catalog, generate detailed 3D set specifications for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "blocking.addressing_interviewer": "New blocking action: eyeline fixed just off-lens toward the unseen interviewer's position — the documentary-interview gaze. Complements addressing_lens (emergency_broadcast), which remains forbidden here until/unless a final-beat rupture deliberately breaks the convention.",
+        "reuses": "GRAPHICS lower thirds from emergency_broadcast (composited typeset, authored text, zero generation cost); presence: voice_only for the interviewer; mode: montage + veracity + MOTIFS + >RECALL: from noir_confession; role: solving_clue + part: for the W008 audit; per-character static framing is the identity-load mitigation — each face must stay consistent only within one unchanging setup."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": false,
+        "forbidden_shots": [
+            "two interviewees in one frame",
+            "the interviewer",
+            "addressing_lens (except an optional single deliberate rupture in Part 4)"
+        ],
+        "required_per_part": [
+            "At least two different interviewees appear",
+            "At least one b-roll montage beat",
+            "Lower third legible on each interviewee's first appearance in the part"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "documentary_interview_studio",
+        "supported": [
+            {
+                "trope_id": "documentary_interview_studio",
+                "display_name": "Intimate Documentary Interview Studio",
+                "description": "Moody, intimate studio with exposed dark brick or textured plaster wall, single mid-century wooden chair or armchair, floor-standing key light with large softbox casting soft Rembrandt portrait lighting, sound baffle in corner, and vintage boom mic overhead.",
+                "lighting_preset": "portrait_rembrandt",
+                "dressing_kits": [
+                    "interview_armchair",
+                    "studio_softbox_light",
+                    "sound_baffle",
+                    "boom_mic_stand"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "interview_seated_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "C3",
+            "MS",
+            "PL"
+        ],
+        "secondary_axes": [
+            "LA",
+            "PR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 3,
+            "max_on_camera": 3,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "posture_lock": "seated",
+            "min_zones": 1
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 3,
+            "max_sets": 3,
+            "min_sets_per_part": 2
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 9,
+            "shot_sizes": [
+                "MS",
+                "MCU",
+                "CU",
+                "ECU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front"
+            ]
+        },
+        "constraint_directives": [
+            "Three-Subject Rotating Cast (C3) Across 3 Distinct Sets (MS): Define 3 distinct interview locations (one per subject), ensure EVERY on-camera character speaks in EVERY part, and intercut so every part visits at least 2 of the 3 sets.",
+            "Seated Interview Posture Lock (PL): Keep all three interview subjects seated in their respective interview chairs with locked off-axis/frontal documentary eyelines."
+        ]
+    }
+}

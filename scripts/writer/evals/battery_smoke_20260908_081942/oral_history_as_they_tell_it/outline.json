@@ -1,0 +1,280 @@
+{
+  "title": "Self-Described",
+  "genre_id": "oral_history",
+  "logline": "Three executive partners dispute the sudden midnight collapse of their biotech empire under self-glorifying chyrons—until a second pass with verified court titles turns their identical words into an open confession.",
+  "setting": {
+    "set_id": "executive_office",
+    "exists_in_catalog": true,
+    "slug": "INT. EXECUTIVE SUITE INTERVIEW STAGES - DAY",
+    "desc": "A sprawling mid-century mahogany executive penthouse suite converted into three distinct documentary interview zones with controlled cinematic key lighting and muted backdrops.",
+    "zones": [
+      "exec_at_desk_zone",
+      "visitor_chair_W_zone",
+      "visitor_chair_E_zone",
+      "sofa_zone",
+      "armchair_W_zone",
+      "door_zone",
+      "window_zone",
+      "drinks_cabinet_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@JULIAN_VANE",
+      "sex": "male",
+      "age": "40s",
+      "role": "Founder / Interviewee",
+      "dna": "Sharp predatory features, slicked-back salt-and-pepper hair, manicured stubble, hyper-intense off-lens eye contact, tailored charcoal three-piece suit without a tie.",
+      "voice": "voice_julian",
+      "wardrobe_default": "Charcoal bespoke wool suit, unbuttoned crisp white Egyptian cotton collar, platinum skeleton watch.",
+      "engine": "Desperation to preserve his self-image as a visionary martyr betrayed by incompetent subordinates.",
+      "tics": [
+        "Repeatedly taps platinum signet ring against tabletop",
+        "Swallows hard when pressed on wire timestamps"
+      ],
+      "mask_crack": "Micro-twitch at the corner of his left eye followed by sudden defensive backward recoil into the chair.",
+      "gait": "Dominant forward-leaning posture, arms wide on armrests to physically claim the frame.",
+      "business_default": "Rotating an unlit Churchill cigar slowly between his knuckles",
+      "softening_target": "Desperate craving to be remembered as a tech pioneer rather than a bankrupt con artist.",
+      "voice_profile": "Silky, rehearsed baritone with theatrical cadence and sudden sharp plosives when challenged.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@HELENA_CROSS",
+      "sex": "female",
+      "age": "30s",
+      "role": "COO / Interviewee",
+      "dna": "Severe cheekbones, tightly pinned blonde chignon, guarded posture, dark circles concealed under heavy foundation, cobalt blue tailored blazer with silver lapel pin.",
+      "voice": "voice_helena",
+      "wardrobe_default": "Cobalt blue tailored blazer, cream silk blouse buttoned to collarbone, discreet silver earrings.",
+      "engine": "To project the image of an exploited, hyper-loyal corporate workhorse while concealing her role as the financial architect.",
+      "tics": [
+        "Constantly adjusts silver lapel pin",
+        "Rapid shallow inhalations before delivering rehearsed denials"
+      ],
+      "mask_crack": "Fingers freeze mid-motion on the stem of her water glass when the Cayman routing code is read aloud.",
+      "gait": "Rigid upright spine, shoulders locked against the chair back, hands clenched defensively in her lap.",
+      "business_default": "Dabbing lipstick traces from the rim of a crystal water glass with a linen napkin",
+      "softening_target": "Exhaustion and deep bitterness at bearing the public humiliation of regulatory depositions.",
+      "voice_profile": "Crisp, clipped mid-Atlantic diction, measured and icy, escalating into sharp defensiveness.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@MARCUS_THORNE",
+      "sex": "male",
+      "age": "60s",
+      "role": "General Counsel / Interviewee",
+      "dna": "Silver receding hair, tortoise-shell reading glasses perched on nose bridge, heavy jowls, rumpled tweed jacket with leather elbow patches, deceptive grandfatherly demeanor.",
+      "voice": "voice_marcus",
+      "wardrobe_default": "Brown herringbone tweed sport coat, light blue oxford shirt, gold collar bar, amber-tinted glasses.",
+      "engine": "To maintain the illusion of an elder statesman above the fray while hiding behind attorney-client privilege.",
+      "tics": [
+        "Polishes glasses with a microfiber cloth when evading questions",
+        "Smiles patronizingly before delivering evasive answers"
+      ],
+      "mask_crack": "Abrupt freeze in his polite smile, followed by looking off-camera to an unseen legal aide.",
+      "gait": "Relaxed, sink-in slouch that masks hyper-vigilant observation of the interviewer.",
+      "business_default": "Flipping through a leather-bound legal pad with an antique fountain pen",
+      "softening_target": "Pride in his unblemished 35-year legal career, shattering under public disbarment.",
+      "voice_profile": "Paternal, gravelly timbre with deliberate pauses and smooth rhetorical deflections.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@INTERVIEWER",
+      "sex": "female",
+      "age": "30s",
+      "role": "Documentary Investigator",
+      "dna": "Unseen off-camera investigative documentarian whose authority is projected entirely through calm vocal precision.",
+      "voice": "voice_interviewer",
+      "wardrobe_default": "N/A (Off-camera presence)",
+      "engine": "To systematically dismantle self-aggrandizing mythologies through hard documentary physical evidence.",
+      "tics": null,
+      "mask_crack": null,
+      "gait": null,
+      "business_default": null,
+      "softening_target": null,
+      "voice_profile": "Neutral, precise, low-resonance investigative voice delivered with flat forensic clarity.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "clinical broadcast studio silence",
+        "claimed": "dead room tone with directional studio mic focus"
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$MONTECRISTO_CIGAR",
+      "prompt": "Unlit Churchill-size dark Maduro cigar with a gold paper embossed band.",
+      "narrative_role": "Dominance prop for Julian, rolled incessantly between his knuckles.",
+      "initial_placement": "held(@JULIAN_VANE)",
+      "held_by": "@JULIAN_VANE",
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$WATER_GLASS",
+      "prompt": "Heavy-bottomed crystal tumbler filled with iced water and a lemon slice, sweating condensation.",
+      "narrative_role": "Business prop for Helena, revealing finger tremors when pressed on the wire transfer.",
+      "initial_placement": "held(@HELENA_CROSS)",
+      "held_by": "@HELENA_CROSS",
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$FOUNTAIN_PEN",
+      "prompt": "Vintage tortoiseshell resin fountain pen with an 18k gold nib.",
+      "narrative_role": "Paired writing instrument for Marcus's legal pad, tapped rhythmically to dismiss questions.",
+      "initial_placement": "held(@MARCUS_THORNE)",
+      "held_by": "@MARCUS_THORNE",
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$LEGAL_PAD",
+      "prompt": "Yellow legal rule notepad in a brown distressed leather desk folio.",
+      "narrative_role": "Marcus's staging prop used to feign note-taking during the interview.",
+      "initial_placement": "surface({exec_at_desk_zone}, center)",
+      "held_by": "@MARCUS_THORNE",
+      "persists": true,
+      "cycle_states": null
+    },
+    {
+      "name": "$ESCROW_RELEASE_BINDER",
+      "prompt": "Black leather folio binder containing the original October 14, 2023 Escrow Release Authorization, stamped with purple ink Cayman Overseas Trust seal and bearing three distinct physical signatures.",
+      "narrative_role": "The definitive physical solving clue that proves all three subjects co-signed the $14.2M midnight wire transfer in the same room.",
+      "initial_placement": "surface({drinks_cabinet_zone}, center)",
+      "held_by": null,
+      "persists": true,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "The sudden midnight liquidation of AuraCore BioTech on October 14, 2023, draining $14.2M in venture capital offshore while leaving 180 employees locked out the following morning.",
+  "status_quo_baseline": "The three former leaders of AuraCore BioTech maintain dignified, rehearsed public personas as innocent victims of an unavoidable market collapse or rogue co-founder.",
+  "anomaly_or_flaw": "The physical Escrow Release Authorization Slip bears an immutable Cayman bank purple timestamp at 11:42 PM on October 14, 2023, along with three concurrent cryptographic key approvals and three physical ink signatures—contradicting all three subjects' claimed alibis of being in separate locations.",
+  "dramatic_reversal": "In Part 4, the exact same testimonies from Parts 1-3 are replayed word-for-word, but the self-described lower thirds are replaced with verified judicial titles, exposing their coordinated $14.2M embezzlement in plain view.",
+  "crime": "The sudden midnight liquidation of AuraCore BioTech on October 14, 2023, draining $14.2M in venture capital offshore while leaving 180 employees locked out the following morning.",
+  "alibi": "The three former leaders of AuraCore BioTech maintain dignified, rehearsed public personas as innocent victims of an unavoidable market collapse or rogue co-founder.",
+  "flaw": "The physical Escrow Release Authorization Slip bears an immutable Cayman bank purple timestamp at 11:42 PM on October 14, 2023, along with three concurrent cryptographic key approvals and three physical ink signatures—contradicting all three subjects' claimed alibis of being in separate locations.",
+  "columbo_turn": "In Part 4, the exact same testimonies from Parts 1-3 are replayed word-for-word, but the self-described lower thirds are replaced with verified judicial titles, exposing their coordinated $14.2M embezzlement in plain view.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": [
+    {
+      "id": "^TITLE_CARD",
+      "kind": "bug",
+      "position": "top_left",
+      "style": "Documentary Title Banner / Format Disclaimer: \"ALL INTERVIEWEE TITLES SELF-DESCRIBED\""
+    },
+    {
+      "id": "^CHYRON_JULIAN_SELF",
+      "kind": "lower_third",
+      "position": "lower_third",
+      "style": "White Helvetica Bold: \"JULIAN VANE — Founder & Visionary Entrepreneur\""
+    },
+    {
+      "id": "^CHYRON_HELENA_SELF",
+      "kind": "lower_third",
+      "position": "lower_third",
+      "style": "White Helvetica Bold: \"HELENA CROSS — The Only One Who Stayed Loyal\""
+    },
+    {
+      "id": "^CHYRON_MARCUS_SELF",
+      "kind": "lower_third",
+      "position": "lower_third",
+      "style": "White Helvetica Bold: \"MARCUS THORNE — General Counsel (Retired, Happily)\""
+    },
+    {
+      "id": "^CHYRON_JULIAN_VERIFIED",
+      "kind": "lower_third",
+      "position": "lower_third",
+      "style": "Red Accent on Slate: \"JULIAN VANE — Undischarged Bankrupt (SEC Barred, Case #23-8819)\""
+    },
+    {
+      "id": "^CHYRON_HELENA_VERIFIED",
+      "kind": "lower_third",
+      "position": "lower_third",
+      "style": "Red Accent on Slate: \"HELENA CROSS — Lead Plaintiff, Cross v. Vane ($0 Recovery Settlement, 2019-2024)\""
+    },
+    {
+      "id": "^CHYRON_MARCUS_VERIFIED",
+      "kind": "lower_third",
+      "position": "lower_third",
+      "style": "Red Accent on Slate: \"MARCUS THORNE — Disbarred & Injunction Bound (Sanction #409-B)\""
+    }
+  ],
+  "series_spec": null,
+  "motifs": [
+    {
+      "name": "&PURPLE_ESCROW_STAMP",
+      "dna": "Bold ultraviolet-ink circular bank endorsement stamp reading 'FUNDS CLEARED - CAYMAN OVERSEAS TRUST - 11:42 PM'"
+    },
+    {
+      "name": "&SHREDDER_RIBBONS",
+      "dna": "Fine vertical ribbons of 24lb watermarked executive letterhead spilling from an industrial cross-cut shredder bin"
+    }
+  ],
+  "causal_ledger": {
+    "incident_time": "October 14, 2023, 11:42 PM",
+    "discovery_time": "October 15, 2023, 08:00 AM",
+    "claimed_timeline": "Julian claims he was locked out of company servers while at an investor dinner in Midtown from 9:30 PM to midnight; Helena claims she was isolated at her desk printing compliance backups until 11:30 PM; Marcus claims he left the building at 6:00 PM and retired to his country estate without checking email.",
+    "actual_timeline": "10:15 PM: Julian Vane arrives at the executive suite with his primary cryptographic YubiKey; 11:00 PM: Helena Cross enters bringing the Cayman routing manifests and co-signs the wire authorization; 11:42 PM: Marcus Thorne stamps the compliance waiver and executes the $14.2M wire transfer; 11:55 PM: All three subjects depart together via the basement garage elevator.",
+    "physical_rate_or_duration": "SWIFT MT103 international wire protocol latency (6 minutes 12 seconds from cryptographic dual-key confirmation to irreversible offshore settlement); 3.5 minutes per 50-page document batch via cross-cut paper shredder.",
+    "causal_exclusivity": "The AuraCore dual-key escrow protocol required three simultaneous physical authentication factors: Julian's biometric hardware token, Helena's secondary security key, and Marcus's bar-registered legal certificate. Solo execution or ambient cyber-intrusion is mathematically impossible, as all three keys were physically seated in the terminal slot at 11:42 PM, confirmed by the tri-signed purple-stamped hardcopy document."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Event, Agreed",
+      "dramatic_goal": "Establish the agreed facts of the October 14 collapse across three interviewees under self-described lower thirds, while the purple-stamped Escrow Release Binder is visible on the sideboard in b-roll. End on the first direct contradiction regarding who called the emergency meeting.",
+      "key_props_used": [
+        "$ESCROW_RELEASE_BINDER",
+        "$MONTECRISTO_CIGAR",
+        "$WATER_GLASS"
+      ],
+      "part_cliffhanger": "Helena smirks cold and sharp off-lens: 'Julian didn't get locked out at dinner. He ordered the purge from his private suite.'"
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Forked Accounts",
+      "dramatic_goal": "Accounts violently fork through rapid intercut talking heads and embellished b-roll: Julian blames Helena for embezzlement, Helena accuses Marcus of falsifying waivers, and Marcus claims he was already retired in Vermont. End on Julian making a direct accusation against both partners to the interviewer.",
+      "key_props_used": [
+        "$FOUNTAIN_PEN",
+        "$LEGAL_PAD",
+        "$MONTECRISTO_CIGAR"
+      ],
+      "part_cliffhanger": "Julian leans forward aggressively: 'If you want to know where the fourteen million went, check the lawyer's Cayman trust accounts.'"
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Omitted Signature",
+      "dramatic_goal": "The unseen Interviewer speaks for the first time, confronting each teller with the physical $ESCROW_RELEASE_BINDER and the 11:42 PM timestamp. B-roll recall reveals all three keys inserted simultaneously. Julian deflects, Helena stammers and freezes, and Marcus goes completely silent.",
+      "key_props_used": [
+        "$ESCROW_RELEASE_BINDER",
+        "$WATER_GLASS",
+        "$FOUNTAIN_PEN"
+      ],
+      "part_cliffhanger": "Marcus refuses to speak, holding an unblinking, frozen smile as his left eyelid twitches in total silence."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: For the Record",
+      "dramatic_goal": "The definitive resolution: key statements from Parts 1-3 replay verbatim, but the self-described titles are replaced with verified court records. The delta between the titles exposes their coordinated conspiracy. Marcus demands the camera be turned off as the final card drops.",
+      "key_props_used": [
+        "$ESCROW_RELEASE_BINDER",
+        "$WATER_GLASS",
+        "$MONTECRISTO_CIGAR",
+        "$FOUNTAIN_PEN"
+      ],
+      "part_cliffhanger": "Closing flat documentary title card: 'All three subjects were convicted of conspiracy to commit wire fraud on November 12, 2024.'"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "set_id": "restaurant_booth",
+  "slug": "INT. RESTAURANT BOOTH - DAY",
+  "description": "Restaurant booth \u2014 4m \u00d7 4m \u00d7 2.7m. A single high-back upholstered\nbooth against the east wall, two parallel benches separated by a\nrectangular table. The west wall has a wide arched opening leading\nto \"the rest of the restaurant\" (a warm interior backdrop beyond).\n\nThe booth is the focused two-shot location \u2014 designed for date\nconversations, family meals, business meetings, and the iconic\nmicro-drama beat of one character arriving at a booth where another\nis already seated.\n\nLayout (origin at floor center):\n  - Booth occupies x=0.5 to x=2.0 (east wall), y=-0.85 to y=+0.85.\n  - North bench: pivot at (1.25, +0.85), facing south (180\u00b0).\n  - South bench: pivot at (1.25, -0.85), facing north (0\u00b0).\n  - Table: centered at (1.25, 0, 0) on the floor, 1.0m \u00d7 0.6m \u00d7 0.75m.\n  - East wall solid (booth's far end); west wall has arched opening.\n  - Pendant directly over table for warm key light.\n  - Two wall sconces on east wall above table for atmospheric uplight.\n  - Two recessed cans in aisle area for warm ambient.\n\nAction zones:\n  booth_seat_N    \u2014 sitting on north bench (faces south)\n  booth_seat_S    \u2014 sitting on south bench (faces north)\n  booth_arrival   \u2014 at the booth's open (west) end (arrival/exit)\n\nProp attachment snaps:\n  table_top_N     \u2014 north side of table (north-bench-sitter's place)\n  table_top_S     \u2014 south side of table\n  table_top_C     \u2014 center of table (shared: candle, breadbasket)\n  booth_seat_N_lap \u2014 pillow/coat draped over north bench\n  booth_seat_S_lap \u2014 same on south",
+  "dimensions_m": [
+    4.5,
+    5.5,
+    2.8
+  ],
+  "walls": {
+    "north": "Cozy wood paneling with booth seating trim with window daylight",
+    "south": "Cozy wood paneling with booth seating trim with entrance door",
+    "east": "Booth_seat_n    \u2014 sitting on north bench (faces south) with kitchen archway",
+    "west": "With wide arched opening to rest of restaurant with sideboard wall"
+  },
+  "zones": [
+    {
+      "id": "head_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Seated at head of table (north end), presiding over dinner."
+    },
+    {
+      "id": "foot_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "guest",
+      "description": "Seated at foot of table (south end), facing the host."
+    },
+    {
+      "id": "table_seat_w_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "east",
+      "wall": "west",
+      "role": "diner",
+      "description": "Seated on west side of table, facing east across the table."
+    },
+    {
+      "id": "table_seat_e_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "west",
+      "wall": "east",
+      "role": "diner",
+      "description": "Seated on east side of table, facing west across the table."
+    },
+    {
+      "id": "sideboard_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "service",
+      "description": "At the sideboard fetching wine or dishes."
+    },
+    {
+      "id": "archway_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "entrance",
+      "description": "At the kitchen archway, entering or serving."
+    },
+    {
+      "id": "booth_seat_N",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "booth_seat_S",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$TABLE_CANDLE",
+      "placement_type": "surface",
+      "zone": "host_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "Glass votive candle casting flickering golden reflection on polished table",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$CERAMIC_MUG",
+      "placement_type": "surface",
+      "zone": "guest_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "White ceramic diner coffee mug with rising steam",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching pendant warm practical"
+  },
+  "compatible_archetypes": [
+    "restaurant_2p_table",
+    "living_room_couch_2p_adjacent",
+    "table_seated_3_to_6p"
+  ],
+  "cinematic_trope": "dining_room",
+  "lighting_preset": "restaurant_booth",
+  "dressing_kits": [
+    "restaurant_booth_kit",
+    "architectural_trim"
+  ]
+}

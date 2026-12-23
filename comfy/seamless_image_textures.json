@@ -1,0 +1,99 @@
+{
+  "1": {
+    "inputs": {
+      "image": "rough_stone_wall_diffuse.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "3": {
+    "inputs": {
+      "inner_radius": 0.85,
+      "outer_radius": 0.9,
+      "scatter_strength": 1,
+      "blend_curve": "cubic",
+      "image": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "SeamlessTextureRadialMask",
+    "_meta": {
+      "title": "Seamless Texture Radial Mask"
+    }
+  },
+  "4": {
+    "inputs": {
+      "tile_preview_width": 3,
+      "tile_preview_height": 3,
+      "seam_marker_color": "",
+      "image": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "SeamlessTextureTiledPreview",
+    "_meta": {
+      "title": "Seamless Texture Tiled Preview"
+    }
+  },
+  "6": {
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image - Made Seamless"
+    }
+  },
+  "7": {
+    "inputs": {
+      "pre_crop_left": 0,
+      "pre_crop_top": 0,
+      "pre_crop_bottom": 0,
+      "pre_crop_right": 0,
+      "lighting_correction_intensity": 65,
+      "lighting_correction_radius": 5,
+      "image": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "SeamlessTexturePreProcessor",
+    "_meta": {
+      "title": "Seamless Texture Pre-Processor"
+    }
+  },
+  "8": {
+    "inputs": {
+      "tile_preview_width": 3,
+      "tile_preview_height": 3,
+      "seam_marker_color": "",
+      "image": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "SeamlessTextureTiledPreview",
+    "_meta": {
+      "title": "Seamless Texture Tiled Preview"
+    }
+  },
+  "10": {
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image - Original"
+    }
+  }
+}

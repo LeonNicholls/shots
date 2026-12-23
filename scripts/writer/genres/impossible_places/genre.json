@@ -1,0 +1,149 @@
+{
+    "genre_id": "impossible_places",
+    "display_name": "The Guided Tour",
+    "description": "A second-person walkthrough of a place that cannot exist — an infinite museum, a hotel with one guest, a gallery of unbuilt buildings — narrated as an audio guide addressing YOU. Zero on-camera characters; the camera is the visitor, moving room to room in first-person POV. Pure architecture and object imagery, the mode generation is objectively best at, with a turn: somewhere past the midpoint, the guide reveals it knows you are there. Designed as a 4-part short-form vertical drama. SPEC-ONLY: no golden example; generate from this specification and the shared NSS conventions.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Foyer",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The guide welcomes you in institutional audio-tour register: rules of the visit, hours, a polite oddity buried in the boilerplate ('flash photography disturbs the residents'). Establish the first room and the tour's spatial logic. Plant the recurring exhibit/motif that the turn will hinge on (Fair Play). End on an instruction that assumes knowledge of you it should not have."
+            },
+            {
+                "id": "part_2",
+                "name": "The Collection",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Two or three exhibits described with curatorial confidence, each slightly wrong in a way the register refuses to acknowledge (a portrait dated next year, a scale model of the room you are standing in, an exhibit labeled with a personal detail). The motif recurs, changed. End on the guide's first deviation from script — a pause, an aside, a correction."
+            },
+            {
+                "id": "part_3",
+                "name": "The Wing That Isn't on the Map",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The architecture stops obeying: a corridor longer than the building, a door back into the first room, stairs that descend to the floor you left. The guide's register frays — instructions become urgent, personal, present-tense ('please do not stop walking'). A RECALL revisits a Part 1 shot, altered. End on the guide addressing you by something only you would know."
+            },
+            {
+                "id": "part_4",
+                "name": "The Gift Shop",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "The turn completes: the tour was an intake, a memorial, a loop, or an invitation — the motif's final appearance says which. The guide's closing is calm again, and worse for it ('we do hope you'll stay'). Final shot: the exit that is also the entrance, or the new exhibit with a familiar label. The tour restarts for the next visitor — or doesn't need to."
+            }
+        ],
+        "rules": [
+            "The guide is presence: voiceover, addressing the visitor exclusively in second person ('you', 'your left'); ZERO on-camera characters ever — figures, if glimpsed, are render_fidelity: below_noise_floor and never foregrounded",
+            "All imagery beats declare pov: true — first-person visitor perspective, eye height, walking pace; the camera IS the addressed 'you'",
+            "Rooms of the tour are declared as SETS (2–4), each with palette and lighting; traversal order is the tour and must follow the parts",
+            "The recurring exhibit is a declared &MOTIF appearing in at least three parts, altered each time; its final state delivers the turn (Fair Play: planted in Part 1)",
+            "Spatial impossibility is licensed ONLY from Part 3 onward; Parts 1–2 obey strict architectural continuity so the break is felt",
+            "The guide's register arc is the performance: institutional → curatorial → frayed → calm; narration present in every beat",
+            "veracity on montage beats defaults to true; RECALL is used for the revisited-room-altered beat in Part 3",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If the rooms do not exist in the standing set catalog, generate detailed 3D set specifications for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "beat.pov": "New beat parameter: pov: true renders the beat as first-person visitor perspective (eye-height camera, walking motion, no reverse shots — there is no one to cut back to). The second-person narration and the POV camera together constitute the genre's version of direct address: the lens is the addressee.",
+        "reuses": "presence: voiceover; mode: montage-style set-bound imagery with no character blocking; MOTIFS + >RECALL: from noir_confession; render_fidelity: below_noise_floor from security_cam for glimpsed figures; multi-set traversal shared with faux_nature_doc biomes."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "any reverse shot or view of the visitor",
+            "on-camera characters above noise floor",
+            "horizontal camera pan (movement is forward walking, turns are cuts)"
+        ],
+        "required_per_part": [
+            "At least one insert/ECU of an exhibit label, plaque, or signage with legible authored text",
+            "At least one motif appearance",
+            "Forward Z-axis movement in at least one beat — corridors and doorways are the genre's native compositions"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "liminal_threshold_anomaly",
+        "supported": [
+            {
+                "trope_id": "liminal_threshold_anomaly",
+                "display_name": "Liminal Institutional Threshold Anomaly",
+                "description": "Uncanny, endless institutional corridor or transition chamber: monochromatic yellowed wallpaper or institutional green paint, buzzing fluorescent tube fixtures, non-Euclidean doorways, and sterile carpet.",
+                "lighting_preset": "liminal_fluorescent",
+                "dressing_kits": [
+                    "endless_hallway_doors",
+                    "buzzing_fluorescent_troffer",
+                    "water_stained_acoustic_tile"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            },
+            {
+                "trope_id": "infinite_curator_gallery",
+                "display_name": "Infinite Surrealist Museum / Art Gallery",
+                "description": "An echoing, vast museum gallery with parquet floors, stark white plaster walls, ceiling skylights or museum spot tracks, classical marble plinths, brass exhibit stanchions, and framed surrealist architectural blueprints.",
+                "lighting_preset": "museum_gallery_track",
+                "dressing_kits": [
+                    "museum_stanchions_suite",
+                    "marble_plinth_exhibits",
+                    "gallery_track_lighting"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "threshold_2p",
+                    "face_to_face_standing"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "FR",
+            "PS"
+        ],
+        "secondary_axes": [
+            "SR",
+            "MV"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 0,
+            "max_on_camera": 0,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "min_zones": 3
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 2,
+            "max_sets": 4
+        },
+        "coverage_defaults": {
+            "subject": "ENVIRONMENT",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "First-Person POV Tour Traversal (Zero On-Camera Cast) & Anomalous Prop State Shifts (PS): Traverse 2–4 declared tour rooms via eye-height POV movement (`pov: true`, zero on-camera actors) while locked architectural anchors frame mutating exhibits verified by `INSERT` shots."
+        ]
+    }
+}

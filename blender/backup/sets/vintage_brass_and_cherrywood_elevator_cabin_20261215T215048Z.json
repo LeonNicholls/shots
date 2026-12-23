@@ -1,0 +1,717 @@
+{
+  "set_id": "vintage_brass_and_cherrywood_elevator_cabin",
+  "blend_path": "blender/sets/vintage_brass_and_cherrywood_elevator_cabin.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    3.55,
+    2.33,
+    2.61
+  ],
+  "lighting_style": "interior warm noir with motivated practicals",
+  "lighting_preset": "warm_indoors",
+  "summary": "A compact vintage elevator cabin in warm cherrywood and aged brass, lit in moody noir style.",
+  "description": "This standing set recreates a small, atmospheric vintage elevator cabin finished in cherry-brown wood paneling with aged brass trim, a framed beveled mirror, and a brass handrail. Warm motivated practicals and angled zone fills keep the three standing action zones readable at face height against a dark noir palette. A south service ledge dressed with a tray, ledger, decanter, and inspection placard, plus a rear service alcove with briefcase, waste basket, and corner lantern, add lived-in detail and depth.",
+  "keywords": [
+    "elevator",
+    "vintage",
+    "cherrywood",
+    "brass",
+    "noir",
+    "compact",
+    "hotel",
+    "standing set",
+    "warm practicals",
+    "mirror",
+    "service alcove",
+    "moody"
+  ],
+  "compatible_archetypes": [
+    "interior_standing_3p"
+  ],
+  "action_zones": [
+    {
+      "name": "cabin_center_zone",
+      "blender_name": "cabin_center_zone",
+      "aliases": [
+        "cabin_center_zone",
+        "center",
+        "elevator",
+        "cabin"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.02,
+        0.03,
+        0.0
+      ]
+    },
+    {
+      "name": "control_panel_zone",
+      "blender_name": "control_panel_zone",
+      "aliases": [
+        "control_panel_zone",
+        "control panel",
+        "concierge controls",
+        "service ledge"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.63,
+        -0.25,
+        0.0
+      ]
+    },
+    {
+      "name": "mirror_rail_zone",
+      "blender_name": "mirror_rail_zone",
+      "aliases": [
+        "mirror_rail_zone",
+        "mirror",
+        "brass rail",
+        "rear service threshold"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.38,
+        0.65,
+        0.0
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "briefcase",
+      "blender_name": "BRIEFCASE",
+      "aliases": [
+        "briefcase"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.38,
+        0.92,
+        0.01
+      ]
+    },
+    {
+      "name": "decanter",
+      "blender_name": "DECANTER",
+      "aliases": [
+        "decanter"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.629,
+        -0.746,
+        1.08
+      ]
+    },
+    {
+      "name": "escrow_deed",
+      "blender_name": "ESCROW_DEED",
+      "aliases": [
+        "escrow_deed"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.439,
+        -0.745,
+        1.05
+      ]
+    },
+    {
+      "name": "key_10",
+      "blender_name": "KEY_10",
+      "aliases": [
+        "key_10"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.909,
+        -0.72,
+        1.05
+      ]
+    },
+    {
+      "name": "linen_collar",
+      "blender_name": "LINEN_COLLAR",
+      "aliases": [
+        "linen_collar"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.62,
+        -0.74,
+        1.08
+      ]
+    },
+    {
+      "name": "tray",
+      "blender_name": "TRAY",
+      "aliases": [
+        "tray"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.64,
+        -0.745,
+        1.05
+      ]
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "BRIEFCASE",
+      "blender_name": "Prop_BRIEFCASE",
+      "location": [
+        1.38,
+        0.92,
+        0.0
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "DECANTER",
+      "blender_name": "Prop_DECANTER",
+      "location": [
+        0.685,
+        -0.8,
+        1.069
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "ESCROW_DEED",
+      "blender_name": "Prop_ESCROW_DEED",
+      "location": [
+        0.8,
+        -0.8,
+        1.047
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "KEY_10",
+      "blender_name": "Prop_KEY_10",
+      "location": [
+        0.92,
+        -0.75,
+        1.047
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "LINEN_COLLAR",
+      "blender_name": "Prop_LINEN_COLLAR",
+      "location": [
+        0.44,
+        -0.83,
+        1.047
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Polished cherrywood paneling with a framed beveled mirror and a brass handrail at waist height.",
+    "south": "Brushed-brass sliding cabin doors flanked by an illuminated floor dial and the concierge's key-override control panel.",
+    "east": "Cherrywood wainscot paneling topped by a warm frosted-glass ceiling cove and a small framed hotel inspection placard.",
+    "west": "Matching cherrywood paneling with a fold-down velvet attendant stool and a recessed brass emergency house intercom."
+  },
+  "cameras": [
+    {
+      "name": "CAM_cabin_center_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cabin_center",
+      "location": [
+        -0.17,
+        -0.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.217
+      ]
+    },
+    {
+      "name": "CAM_cabin_center_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cabin_center",
+      "location": [
+        -0.27,
+        -0.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.352
+      ]
+    },
+    {
+      "name": "CAM_cabin_center_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cabin_center",
+      "location": [
+        -0.75,
+        0.03,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_control_panel_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "control_panel",
+      "location": [
+        0.48,
+        -0.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.359
+      ]
+    },
+    {
+      "name": "CAM_control_panel_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "control_panel",
+      "location": [
+        0.38,
+        -0.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.559
+      ]
+    },
+    {
+      "name": "CAM_control_panel_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "control_panel",
+      "location": [
+        -0.75,
+        -0.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 18.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.76,
+        0.67,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.298,
+        0.0,
+        2.39
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 18.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -0.72,
+        0.64,
+        1.5
+      ],
+      "rotation_euler_rad": [
+        1.335,
+        0.0,
+        -2.465
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 20.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -0.72,
+        -0.72,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.298,
+        -0.0,
+        -0.77
+      ]
+    },
+    {
+      "name": "CAM_mirror_rail_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "mirror_rail",
+      "location": [
+        -0.23,
+        0.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_mirror_rail_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "mirror_rail",
+      "location": [
+        -0.13,
+        0.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_mirror_rail_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "mirror_rail",
+      "location": [
+        0.75,
+        0.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_service_ledge_detail",
+      "type": "MS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -0.56,
+        0.42,
+        1.52
+      ],
+      "rotation_euler_rad": [
+        1.107,
+        0.0,
+        -2.327
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_cabin_center_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_beveled_mirror",
+        "upper_wall_panel_bead"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_cabin_center_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "cove_niche_recess",
+        "cove_pilaster_shaft",
+        "frame_notice_n",
+        "north_beveled_mirror"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_cabin_center_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "stile_ew"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_control_panel_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "cove_pilaster_shaft",
+        "frame_notice_n",
+        "sconce_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_control_panel_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "frame_notice_n",
+        "sconce_east",
+        "stile_ew"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_control_panel_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "sconce_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "South",
+      "visible_features": [
+        "cabin_door_r",
+        "entrance_reveal_bead_w",
+        "moulding_ns",
+        "sconce_west",
+        "wainscot_panel_ew"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "cabin_door_l",
+        "cabin_door_r",
+        "door_architrave_w",
+        "linen_collar",
+        "stile_ew",
+        "stile_ns"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "cove_niche_recess",
+        "frame_notice_n",
+        "moulding_ns",
+        "north_beveled_mirror",
+        "wainscot_panel_ew",
+        "wainscot_panel_ns"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_mirror_rail_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "frame_art_w",
+        "stile_ew"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_mirror_rail_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "frame_art_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_mirror_rail_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "frame_art_w",
+        "sconce_west",
+        "upper_wall_panel_bead",
+        "upper_wall_panel_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_service_ledge_detail": {
+      "background_wall": "South",
+      "visible_features": [
+        "cabin_door_l",
+        "decanter",
+        "hotel_service_ledge",
+        "wainscot_panel_ew",
+        "wainscot_panel_ns"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true,
+  "layout_blueprint": "elevator"
+}

@@ -1,0 +1,1192 @@
+{
+  "set_id": "house_kitchen",
+  "blend_path": "blender/sets/house_kitchen.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    8.41,
+    8.41,
+    3.37
+  ],
+  "lighting_style": "neo-noir evening contrast",
+  "lighting_preset": "moody_night_interior",
+  "summary": "A traditional suburban residential kitchen staged at night for a neo-noir murder-mystery investigation.",
+  "description": "This 8.0m x 8.0m suburban kitchen features dark walnut shaker cabinetry, veined marble countertops, and a central island with three wooden stools. The mood is tense and atmospheric, contrasting warm 2700K pendant and under-cabinet lighting against cool 4000K moonlight filtering through dark Venetian blinds. The set is actively staged as a crime scene, populated with forensic clues like a leather trust portfolio, a medical wrist brace, and an evidence box.",
+  "keywords": [
+    "kitchen",
+    "suburban",
+    "residential",
+    "neo-noir",
+    "murder mystery",
+    "crime scene",
+    "investigation",
+    "night",
+    "walnut cabinetry",
+    "marble island",
+    "forensic clues",
+    "thriller"
+  ],
+  "compatible_archetypes": [
+    "restaurant_2p_table",
+    "table_seated_3_to_6p",
+    "interior_standing_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "Backdrop_North_Win_Anchor_zone",
+      "blender_name": "Backdrop_North_Win_Anchor",
+      "aliases": [
+        "Backdrop_North_Win_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Backdrop_West_Win_Anchor_zone",
+      "blender_name": "Backdrop_West_Win_Anchor",
+      "aliases": [
+        "Backdrop_West_Win_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Blinds_North_Win_Anchor_zone",
+      "blender_name": "Blinds_North_Win_Anchor",
+      "aliases": [
+        "Blinds_North_Win_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Blinds_West_Win_Anchor_zone",
+      "blender_name": "Blinds_West_Win_Anchor",
+      "aliases": [
+        "Blinds_West_Win_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "doorway_zone",
+      "blender_name": "doorway_zone",
+      "aliases": [
+        "doorway_zone",
+        "doorway",
+        "entrance",
+        "threshold"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "fridge_zone",
+      "blender_name": "fridge_zone",
+      "aliases": [
+        "fridge_zone",
+        "fridge",
+        "refrigerator",
+        "freezer"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "island_prep_side_zone",
+      "blender_name": "island_prep_side",
+      "aliases": [
+        "island_prep_side",
+        "island prep",
+        "prep side"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P"
+      ]
+    },
+    {
+      "name": "island_seating_side_zone",
+      "blender_name": "island_seating_side",
+      "aliases": [
+        "island_seating_side",
+        "island seating",
+        "bar stools",
+        "counter stools"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "island_stool_east_zone",
+      "blender_name": "island_stool_east_zone",
+      "aliases": [
+        "island_stool_east_zone",
+        "east stool",
+        "counter stool 3"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "island_stool_west_zone",
+      "blender_name": "island_stool_west_zone",
+      "aliases": [
+        "island_stool_west_zone",
+        "west stool",
+        "counter stool 1"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "dining_conversation",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "sink_zone",
+      "blender_name": "sink_zone",
+      "aliases": [
+        "sink_zone",
+        "sink",
+        "kitchen sink",
+        "window sink"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "counter_surface_east_zone",
+      "blender_name": "snap_east_counter_surface",
+      "aliases": [
+        "counter_surface_east"
+      ],
+      "archetype_tags": [
+        "table_surface"
+      ]
+    },
+    {
+      "name": "table_surface_zone",
+      "blender_name": "snap_island_table_surface",
+      "aliases": [
+        "table_surface"
+      ],
+      "archetype_tags": [
+        "table_surface"
+      ]
+    },
+    {
+      "name": "counter_surface_north_zone",
+      "blender_name": "snap_north_counter_surface",
+      "aliases": [
+        "counter_surface_north"
+      ],
+      "archetype_tags": [
+        "table_surface"
+      ]
+    },
+    {
+      "name": "stove_zone",
+      "blender_name": "stove_zone",
+      "aliases": [
+        "stove_zone",
+        "stove",
+        "range",
+        "oven",
+        "kettle station"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "calligraphy_pen",
+      "blender_name": "CALLIGRAPHY_PEN",
+      "aliases": [
+        "calligraphy_pen",
+        "calligraphy pen",
+        "fountain pen",
+        "sketch pen"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.82,
+        -0.2,
+        0.92
+      ]
+    },
+    {
+      "name": "clara_mug",
+      "blender_name": "CLARA_MUG",
+      "aliases": [
+        "clara_mug",
+        "clara mug",
+        "lipstick mug",
+        "teacup"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -0.22,
+        0.92
+      ]
+    },
+    {
+      "name": "evidence_box",
+      "blender_name": "EVIDENCE_BOX",
+      "aliases": [
+        "evidence_box",
+        "evidence box",
+        "case 409",
+        "forensic box"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.92,
+        -0.52,
+        0.0
+      ]
+    },
+    {
+      "name": "honey_jar",
+      "blender_name": "HONEY_JAR",
+      "aliases": [
+        "honey_jar",
+        "honey jar",
+        "raw honey",
+        "honey spoon"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        3.54,
+        0.52,
+        0.91
+      ]
+    },
+    {
+      "name": "julian_mug",
+      "blender_name": "JULIAN_MUG",
+      "aliases": [
+        "julian_mug",
+        "julian mug",
+        "untouched tea mug"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.34,
+        0.36,
+        0.92
+      ]
+    },
+    {
+      "name": "smart_kettle",
+      "blender_name": "SMART_KETTLE",
+      "aliases": [
+        "smart_kettle",
+        "smart kettle",
+        "gooseneck kettle",
+        "electric kettle"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        3.62,
+        0.98,
+        0.91
+      ]
+    },
+    {
+      "name": "trust_folder",
+      "blender_name": "TRUST_FOLDER",
+      "aliases": [
+        "trust_folder",
+        "trust folder",
+        "codicil",
+        "legal portfolio"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.82,
+        0.34,
+        0.92
+      ]
+    },
+    {
+      "name": "wrist_brace",
+      "blender_name": "WRIST_BRACE",
+      "aliases": [
+        "wrist_brace",
+        "wrist brace",
+        "medical splint",
+        "velcro brace"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.68,
+        -0.16,
+        0.92
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "L-shaped cabinetry perimeter with double-door stainless-steel refrigerator, double sink, subway tile backsplash, and window with dark Venetian blinds",
+    "south": "South-East doorway with corrugated evidence box nearby",
+    "east": "L-shaped cabinetry perimeter with gas range, subway tile backsplash, and South-East doorway",
+    "west": "none"
+  },
+  "cameras": [
+    {
+      "name": "CAM_doorway_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        1.732,
+        -1.95,
+        1.409
+      ],
+      "rotation_euler_rad": [
+        1.696,
+        0.0,
+        -2.399
+      ]
+    },
+    {
+      "name": "CAM_doorway_island_stool_east_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway+island_stool_east",
+      "location": [
+        -0.508,
+        -3.239,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        -0.991
+      ]
+    },
+    {
+      "name": "CAM_doorway_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        2.9,
+        -1.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_doorway_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        3.95,
+        -2.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_doorway_to_island_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east",
+      "location": [
+        2.56,
+        -3.543,
+        1.687
+      ],
+      "rotation_euler_rad": [
+        1.402,
+        -0.0,
+        0.463
+      ]
+    },
+    {
+      "name": "CAM_fridge_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge",
+      "location": [
+        -1.977,
+        2.237,
+        1.434
+      ],
+      "rotation_euler_rad": [
+        1.678,
+        -0.0,
+        1.413
+      ]
+    },
+    {
+      "name": "CAM_fridge_island_prep_side_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge+island_prep_side",
+      "location": [
+        -0.779,
+        3.95,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.42,
+        0.0,
+        2.736
+      ]
+    },
+    {
+      "name": "CAM_fridge_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge",
+      "location": [
+        -3.57,
+        0.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_fridge_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge",
+      "location": [
+        -3.95,
+        2.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_fridge_to_island_prep_side_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side",
+      "location": [
+        -3.619,
+        2.97,
+        1.679
+      ],
+      "rotation_euler_rad": [
+        1.426,
+        0.0,
+        -1.992
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side",
+      "location": [
+        -1.205,
+        1.981,
+        1.346
+      ],
+      "rotation_euler_rad": [
+        1.464,
+        -0.0,
+        -2.053
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side",
+      "location": [
+        -0.25,
+        -0.4,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side",
+      "location": [
+        -1.65,
+        1.35,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_to_fridge_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge",
+      "location": [
+        0.55,
+        1.589,
+        1.201
+      ],
+      "rotation_euler_rad": [
+        1.641,
+        -0.0,
+        1.352
+      ]
+    },
+    {
+      "name": "CAM_island_seating_side_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side",
+      "location": [
+        -0.93,
+        -0.754,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.265
+      ]
+    },
+    {
+      "name": "CAM_island_seating_side_island_stool_west_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side+island_stool_west",
+      "location": [
+        -0.369,
+        -2.294,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        0.0,
+        0.078
+      ]
+    },
+    {
+      "name": "CAM_island_seating_side_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side",
+      "location": [
+        0.25,
+        1.29,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_island_seating_side_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side",
+      "location": [
+        1.65,
+        -0.46,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_island_seating_side_to_island_stool_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_west",
+      "location": [
+        0.48,
+        -0.824,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.473,
+        -0.0,
+        1.384
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east",
+      "location": [
+        1.569,
+        -1.701,
+        1.371
+      ],
+      "rotation_euler_rad": [
+        1.445,
+        -0.0,
+        0.417
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east",
+      "location": [
+        1.27,
+        1.29,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east",
+      "location": [
+        2.67,
+        -0.46,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_to_doorway_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        0.441,
+        -0.306,
+        1.193
+      ],
+      "rotation_euler_rad": [
+        1.654,
+        -0.0,
+        -2.446
+      ]
+    },
+    {
+      "name": "CAM_island_stool_west_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_west",
+      "location": [
+        -0.056,
+        -0.685,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.422
+      ]
+    },
+    {
+      "name": "CAM_island_stool_west_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_west",
+      "location": [
+        -0.77,
+        1.21,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_island_stool_west_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_west",
+      "location": [
+        0.63,
+        -0.54,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_island_stool_west_to_island_seating_side_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side",
+      "location": [
+        -1.437,
+        -0.974,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.473,
+        -0.0,
+        -1.227
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -3.15,
+        -2.65,
+        1.65
+      ],
+      "rotation_euler_rad": [
+        1.46,
+        0.0,
+        -0.785
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.65,
+        2.65,
+        1.68
+      ],
+      "rotation_euler_rad": [
+        1.411,
+        0.0,
+        -2.356
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 21.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.18,
+        -3.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.441,
+        0.0,
+        -0.009
+      ]
+    },
+    {
+      "name": "CAM_sink_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink",
+      "location": [
+        1.339,
+        2.471,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.365
+      ]
+    },
+    {
+      "name": "CAM_sink_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink",
+      "location": [
+        -0.25,
+        1.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_sink_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink",
+      "location": [
+        -1.65,
+        2.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_sink_stove_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink+stove",
+      "location": [
+        2.305,
+        3.95,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.495,
+        0.0,
+        2.608
+      ]
+    },
+    {
+      "name": "CAM_sink_to_stove_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stove",
+      "location": [
+        -0.276,
+        3.285,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        0.0,
+        -2.061
+      ]
+    },
+    {
+      "name": "CAM_stove_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stove",
+      "location": [
+        1.419,
+        2.44,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.1
+      ]
+    },
+    {
+      "name": "CAM_stove_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stove",
+      "location": [
+        2.35,
+        -0.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_stove_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stove",
+      "location": [
+        0.95,
+        1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_stove_to_sink_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink",
+      "location": [
+        3.164,
+        1.962,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        -0.0,
+        1.327
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

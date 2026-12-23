@@ -1,0 +1,28 @@
+{
+  "run_id": "battery_smoke_20260907_163557",
+  "timestamp": "2026-09-07T16:35:58.076774",
+  "total_evaluated": 1,
+  "passed_count": 1,
+  "failed_count": 0,
+  "evaluations": [
+    {
+      "genre_id": "emergency_broadcast",
+      "story_title": "Chyron",
+      "prompt": "Mid-bulletin, the lower thirds start editorializing: \"MAYOR DENIES ALLEGATIONS\" becomes \"MAYOR LIES.\" The anchor reads clean copy while the graphics under her chin contradict her, and the control room swears nobody's typing. The turn: the rogue chyrons are *accurate* \u2014 someone upstream with access and proof has chosen the only pipeline the lawyers can't pre-clear. The finale is the anchor deciding whether to read her prompter or her own chest.",
+      "linter_passed": true,
+      "logic_passed": true,
+      "continuity_passed": true,
+      "format_passed": true,
+      "invariants_passed": true,
+      "overall_passed": true,
+      "warnings_count": 0,
+      "runtime_est": null,
+      "elapsed_seconds": 187.76,
+      "error": null,
+      "script_path": "/media/leon/oldlarge1/Downloads/shots/scripts/writer/evals/battery_smoke_20260907_163557/emergency_broadcast_chyron/the_rogue_lower_third.nss.md",
+      "linter_output": "\u2713 render-ready (0 warning(s))",
+      "invariant_issues": [],
+      "verification_summary": "Linter: PASS | Logic: PASS | Continuity: PASS | Format: PASS | Est Runtime: ~4m 29s"
+    }
+  ]
+}

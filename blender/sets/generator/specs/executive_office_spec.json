@@ -1,0 +1,126 @@
+{
+  "set_id": "executive_office",
+  "slug": "INT. EXECUTIVE OFFICE - DAY",
+  "description": "Executive Office \u2014 7.0m \u00d7 8.0m \u00d7 3.0m. The corporate\ncounterpart to the Judge's Chambers, completing the public/\nprivate set pair from the corporate side. Where the boss\nsummons employees, deals are closed, the firing happens, the\ndeal is signed, the late-night phone call is taken.\n\nThe cinematic complement to office_open_floor:\n  - Open floor is the COLLECTIVE working space, executive\n    office is the SINGLE-OCCUPANT authority space\n  - Open floor is harsh fluorescents and beige fabric, exec\n    office is wood floors and city light\n  - Open floor is \"the team\", exec office is \"the boss\"\n\nDistinguished from Judge's Chambers (the other private-office\nset):\n  - More OPULENT/MODERN feel \u2014 executives have private wealth,\n    chambers represent state authority\n  - WOOD_DARK floor (modern luxury) vs chambers' CARPET_DARK\n    (traditional institutional)\n  - Floor-to-ceiling window with city skyline view (vs\n    chambers' regular window)\n  - Sitting area (sofa + armchairs + coffee table) for\n    informal meetings \u2014 common in exec offices, less so in\n    judicial chambers\n  - Drinks cabinet \u2014 the iconic \"let's have a drink\"\n    executive prop; chambers wouldn't have one\n  - Credenza behind desk (display surface) vs chambers'\n    bookshelves (legal volumes)\n  - No robe \u2014 executives don't wear formal authority\n    symbols; their authority is wealth and position\n\nLayout (origin at floor center, long axis north-south, desk at\nNORTH end facing south):\n  - Executive desk centered N at (0, +2.5), 2.0\u00d70.90\u00d70.75m\n    with slim slab + 2 end panels (matching new desk\n    convention from cubicle desks)\n  - High-back executive chair behind desk at (0, +3.20)\n  - 2 visitor chairs at desk (the formal-meeting position)\n    at (\u00b10.7, +1.4), facing north\n  - Credenza on north wall behind chair at (0, +3.78), low\n    cabinet for displays (awards, family photos, decanters)\n  - Floor-to-ceiling glass window on east wall: y=-2 to +2,\n    z=0.30 to 2.80, with daylight backdrop beyond for the\n    city skyline\n  - Drinks cabinet on west wall at (-3.275, -1.5), the\n    iconic exec prop with bottles on top\n  - Sitting area in south: sofa at (0, -3.50) facing N,\n    coffee table at (0, -1.5), 2 armchairs at (\u00b10.7, -0.5)\n    facing S \u2014 the L-shape with all pieces facing the\n    coffee table, armchairs close together (0.55m gap\n    between armrests) directly across the table from sofa\n  - Door on east wall south of the window at y=-3.0,\n    width 1.0m. (Door on east rather than south wall keeps\n    the visitor entry path from cutting through the now-\n    tighter armchair group; visitor enters from east and\n    walks NW to the desk, naturally clearing the sitting\n    area.)\n\nMaterials \u2014 modern executive vocabulary:\n  - Floor: WOOD_DARK (dark parquet \u2014 luxury modern)\n  - Walls + ceiling: WALL_PAINT_OFF_WHITE\n  - Desk: WOOD_DARK with slim slab top + 2 end panels\n  - Executive chair: WOOD_DARK + FABRIC_NEUTRAL (NB2 paints\n    as black executive leather)\n  - Visitor chairs: WOOD_DARK + FABRIC_NEUTRAL (matching\n    formal-meeting tone)\n  - Sofa + armchairs: WOOD_DARK + FABRIC_NEUTRAL\n  - Coffee table: WOOD_DARK\n  - Credenza + drinks cabinet: WOOD_DARK\n  - Window glass: GLASS_CLEAR (Transparent BSDF \u2014 wall\n    behind shows through, city visible)\n  - Daylight backdrop: EMISSIVE_DAYLIGHT_SKY\n  - Lighting: 2 ceiling fluorescents (energy 250 \u2014 soft\n    institutional) + city daylight from large window\n\nAction zones (9) \u2014 exec office vocabulary:\n  exec_at_desk_zone        \u2014 executive in chair behind desk,\n                             closing deals, taking phone\n                             calls, signing documents\n  visitor_chair_W_zone     \u2014 west visitor chair (summoned\n                             employee, business partner)\n  visitor_chair_E_zone     \u2014 east visitor chair (paired)\n  sofa_zone                \u2014 on the sofa, the informal\n                             meeting position, \"the deal\n                             talk over drinks\"\n  armchair_W_zone          \u2014 west armchair, the \"casual\n                             conversation\" position\n  door_zone                \u2014 at south door, \"Come in\"\n  window_zone              \u2014 at east window looking out at\n                             city, the contemplation/decision\n                             moment, \"looking down on it all\"\n  drinks_cabinet_zone      \u2014 at drinks cabinet, the \"let me\n                             pour you a drink\" beat, the\n                             \"let's celebrate this deal\"\n                             moment, the late-night drink\n  standing_at_desk_zone    \u2014 visitor standing in front of\n                             desk, the confrontational beat,\n                             \"I'm not standing for this\"\n\nIconic shots this set is built for:\n  - The summons: medium of employee entering through SE door,\n    executive at desk in deep background, the long approach\n  - Across the desk: shot/reverse-shot, executive's POV\n    looking down at visitor, visitor's POV looking up\n  - Wall-of-glass establishing: low angle from sitting area\n    looking northeast, exec at desk silhouetted against\n    city skyline, the \"master of the universe\" composition\n  - The drink offer: medium of executive at drinks cabinet,\n    pouring two glasses, visitor on sofa in background\n  - Window contemplation: profile of exec at window, city\n    below, decision weighing\n  - Sitting-area negotiation: two-shot of executive and\n    visitor on sofa/armchair, leaning toward coffee table,\n    the deal-making beat\n  - The corner office reveal: from doorway looking diagonally\n    across the entire room, sitting area in foreground,\n    desk in middle, window beyond, the scale of the space\n    alone signaling rank",
+  "dimensions_m": [
+    7.0,
+    8.0,
+    3.0
+  ],
+  "walls": {
+    "north": "Solid; credenza against with window or credenza backdrop",
+    "south": "Solid with entrance door",
+    "east": "With floor-to-ceiling window and door with side wall storage",
+    "west": "Solid; drinks cabinet against with side wall storage"
+  },
+  "zones": [
+    {
+      "id": "captain_at_desk_zone",
+      "posture": "seated",
+      "furniture": "desk",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Seated behind the desk in the authority command position facing visitors and the entrance door."
+    },
+    {
+      "id": "captain_standing_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Standing behind the desk leaning over or rising, facing the visitor across the desk."
+    },
+    {
+      "id": "visitor_chair_w_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the west visitor chair in front of the desk, facing the host."
+    },
+    {
+      "id": "visitor_chair_e_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the east visitor chair in front of the desk, facing the host."
+    },
+    {
+      "id": "before_desk_standing_zone",
+      "posture": "standing",
+      "furniture": "desk",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Standing defiantly in front of the desk, eye-level with the seated host."
+    },
+    {
+      "id": "door_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the entrance door, entering or dramatically exiting the room."
+    },
+    {
+      "id": "at_window_zone",
+      "posture": "standing",
+      "furniture": "window sill area",
+      "facing": "south",
+      "wall": "north",
+      "role": "observer",
+      "description": "At the window behind the desk, looking out over the city or turning toward the room."
+    },
+    {
+      "id": "exec_at_desk_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$CASE_DOSSIER",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$DESK_LAMP",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "office_executive_desk",
+    "office_desk_2p",
+    "monologue_solo"
+  ],
+  "cinematic_trope": "executive_office",
+  "lighting_preset": "executive_office",
+  "dressing_kits": [
+    "executive_office_kit",
+    "cable_run_bundle"
+  ]
+}

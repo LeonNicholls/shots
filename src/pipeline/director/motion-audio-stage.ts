@@ -1,0 +1,2358 @@
+import { exec } from "node:child_process";
+import fsSync from "node:fs";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { promisify } from "node:util";
+import { execa } from "execa";
+import {
+  DirectorScene,
+  DirectorSequence,
+  DirectorShot,
+} from "../../schemas/director-sequence";
+import {
+  RenderManifest,
+  RenderManifestShot,
+} from "../../schemas/render-manifest";
+import {
+  VideoModel,
+  isGeminiOmniModel,
+  supportsThreeFrameVideo,
+} from "../../types/video-model";
+import { withFileLock, writeJsonAtomic } from "../../utils/atomic-json";
+import { buildEDL, exportFCPXML, exportOTIO } from "../../utils/edl-builder";
+import {
+  cameraMovementToPhysicalSpeed,
+  resolveShotFovDeg,
+} from "../../utils/optics";
+import {
+  LensPassPreset,
+  ShotAssembler,
+  buildLensPassFilterChain,
+  trimRepeatedSpeechTail,
+} from "../../utils/shot-assembler";
+import { ComfyVideoProvider } from "../providers/comfy-video-provider";
+import { Motion } from "../../pipelines/blender3d/motion";
+import { pruneSequence } from "./blender-stage";
+import {
+  buildDirectorVideoPrompt,
+  buildVocalPerformanceVideoPrompt,
+  computeDialogueAutoTrimWindow,
+  computeMinimumDialogueShotDurationSeconds,
+  filterVisibleCharactersInFrame,
+  findBeatBlockingActor,
+  findWorldStateActor,
+  hasDirectorSpeakableDialogue,
+  hasSignificantShotTransition,
+  isDialogueSpeakerVisibleInShot,
+  matchShotId,
+  normalizeMultiCharDialogueText,
+  shouldApplySpeakerphoneFilter,
+} from "./prompts";
+import { DirectorStageContext } from "./types";
+import { getOrCreateVoSpeakerPortrait } from "./vault-assets";
+import { resolveVoiceRef } from "./voice-utils";
+import { RoughCutEditor, RoughCutOptions, RoughCutResult } from "../rough-cut-editor";
+import { filterActiveLimbInteractingCharacters } from "../shot-validator";
+import { VisualQAGate } from "../visual-qa-gate";
+
+const execAsync = promisify(exec);
+
+export interface GenerateMotionOptions {
+  shotId?: string;
+  videoUpscale?: number;
+  upscale?: number;
+  upscaleStage?: "shot" | "final";
+  lensPass?: LensPassPreset;
+  previzVideo?: boolean;
+  assembleMovie?: boolean;
+}
+
+export interface MotionStageResult {
+finalMoviePath: string;
+assembledShots: string[];
+failedShots: Array<{ shot_id: string; error: string }>;
+}
+
+export async function generateMotion(
+ctx: DirectorStageContext,
+sequence: DirectorSequence,
+manifest: RenderManifest,
+options?: GenerateMotionOptions,
+): Promise<string> {
+const res = await generateMotionDetailed(ctx, sequence, manifest, options);
+return res.finalMoviePath;
+}
+
+export async function generateMotionDetailed(
+ctx: DirectorStageContext,
+sequence: DirectorSequence,
+manifest: RenderManifest,
+options?: GenerateMotionOptions,
+): Promise<MotionStageResult> {
+  if (
+    !options?.shotId &&
+    ctx.options.minPriority &&
+    ctx.options.minPriority !== "all"
+  ) {
+    const pruned = pruneSequence(ctx, sequence, manifest, {
+      minPriority: ctx.options.minPriority,
+    });
+    if (pruned.removedShotIds.length > 0) {
+      console.log(
+        `  ✂️ Pruned ${pruned.removedShotIds.length} shot(s) via --priority ${ctx.options.minPriority}: ${pruned.removedShotIds.join(", ")}`,
+      );
+    }
+  }
+  const outDir = ctx.getOutputDir(sequence.movie_id);
+  if (!sequence.scenes || sequence.scenes.length === 0)
+    throw new Error("No scenes found in sequence.");
+  const allSceneShots = sequence.scenes.flatMap((sc) =>
+    (sc.shots || []).map((shot) => ({ scene: sc, shot })),
+  );
+
+  const apiKey = ctx.llmProvider?.apiKey || process.env.GEMINI_API_KEY || "";
+
+  const videoUpscaleFactor =
+    options?.videoUpscale ??
+    options?.upscale ??
+    ctx.options.videoUpscale ??
+    ctx.options.upscale;
+  const upscaleStage = options?.upscaleStage ?? ctx.options.upscaleStage ?? "shot";
+  const lensPass: LensPassPreset =
+    options?.lensPass ?? ctx.options.lensPass ?? "none";
+  const videoUpscaler =
+    videoUpscaleFactor && videoUpscaleFactor > 1
+      ? ctx.createVideoUpscaler()
+      : undefined;
+  const cinematographyLock =
+    sequence.metadata?.cinematography_lock?.trim() || undefined;
+  if (videoUpscaler && videoUpscaleFactor) {
+    console.log(
+      `  🔍 RTX Video Upscaling: ENABLED (${videoUpscaleFactor}x via ComfyUI, stage=${upscaleStage})`,
+    );
+  }
+
+  console.log(`🎬 Generating motion clips for movie ${sequence.movie_id}...`);
+
+  const assembledShotPaths: string[] = [];
+  const assembledShotIds: string[] = [];
+  const failedShots: Array<{ shot_id: string; error: string }> = [];
+  let lastTargetAssembledPath: string | undefined;
+
+  if (options?.shotId) {
+    const matchingShots = allSceneShots.filter(({ shot: s }) =>
+      matchShotId(options.shotId, s.shot_id),
+    );
+    if (matchingShots.length === 0) {
+      console.warn(
+        `  ⚠️ Requested shot "${options.shotId}" was not found in director sequence (${allSceneShots.map(({ shot: s }) => s.shot_id).join(", ")}).`,
+      );
+    }
+  }
+
+  for (const { scene, shot } of allSceneShots) {
+    const manifestShot = manifest.shots.find(
+      (s) => s.shot_id === shot.shot_id,
+    );
+
+    if (manifestShot) {
+      const beautyFullForFresh = manifestShot.beauty_path
+        ? path.join(outDir, manifestShot.beauty_path)
+        : path.join(outDir, "shots", shot.shot_id, "beauty.png");
+      const beautyMtimeMs = fsSync.existsSync(beautyFullForFresh)
+        ? fsSync.statSync(beautyFullForFresh).mtimeMs
+        : 0;
+      const isFreshAfterBeauty = (candFull: string) =>
+        fsSync.existsSync(candFull) &&
+        (beautyMtimeMs === 0 ||
+          fsSync.statSync(candFull).mtimeMs + 1000 >= beautyMtimeMs);
+
+      if (!manifestShot.styled_path) {
+        const defaultStyled = path.join(
+          "shots",
+          shot.shot_id,
+          "styled_base.png",
+        );
+        if (isFreshAfterBeauty(path.join(outDir, defaultStyled))) {
+          manifestShot.styled_path = defaultStyled;
+        }
+      } else if (
+        beautyMtimeMs > 0 &&
+        !isFreshAfterBeauty(path.join(outDir, manifestShot.styled_path))
+      ) {
+        manifestShot.styled_path = undefined;
+      }
+      if (
+        !manifestShot.styled_mid_path &&
+        (manifestShot.mid_frame != null ||
+          manifestShot.beauty_mid_path != null)
+      ) {
+        const defaultStyledMid = path.join(
+          "shots",
+          shot.shot_id,
+          "styled_mid.png",
+        );
+        if (isFreshAfterBeauty(path.join(outDir, defaultStyledMid))) {
+          manifestShot.styled_mid_path = defaultStyledMid;
+        }
+      }
+      if (
+        !manifestShot.styled_end_path &&
+        (manifestShot.end_frame != null ||
+          manifestShot.beauty_end_path != null)
+      ) {
+        const defaultStyledEnd = path.join(
+          "shots",
+          shot.shot_id,
+          "styled_end.png",
+        );
+        if (isFreshAfterBeauty(path.join(outDir, defaultStyledEnd))) {
+          manifestShot.styled_end_path = defaultStyledEnd;
+        }
+      }
+    }
+
+    if (options?.shotId && !matchShotId(options.shotId, shot.shot_id)) {
+      const beautyCheckPath = manifestShot?.beauty_path
+        ? path.join(outDir, manifestShot.beauty_path)
+        : path.join(outDir, "shots", shot.shot_id, "beauty.png");
+      const beautyCheckMtime = fsSync.existsSync(beautyCheckPath)
+        ? fsSync.statSync(beautyCheckPath).mtimeMs
+        : 0;
+      const candVideoPath = manifestShot?.assembled_path
+        ? path.join(outDir, manifestShot.assembled_path)
+        : path.join(outDir, "shots", shot.shot_id, "final_shot.mp4");
+      if (fsSync.existsSync(candVideoPath)) {
+        if (
+          beautyCheckMtime > 0 &&
+          fsSync.statSync(candVideoPath).mtimeMs + 1000 < beautyCheckMtime
+        ) {
+          console.warn(
+            `  ⚠️ Shot ${shot.shot_id} has a newer 3D render than final_shot.mp4 — re-run "director style" and "director motion" for ${shot.shot_id} to update it.`,
+          );
+        }
+        if (manifestShot && !manifestShot.assembled_path) {
+          manifestShot.assembled_path = path.relative(outDir, candVideoPath);
+        }
+        assembledShotPaths.push(candVideoPath);
+      }
+      continue;
+    }
+
+    if (!manifestShot || !manifestShot.styled_path) {
+      const staleCandidate = path.join(
+        outDir,
+        "shots",
+        shot.shot_id,
+        "styled_base.png",
+      );
+      if (fsSync.existsSync(staleCandidate)) {
+        console.warn(
+          `  ⚠️ Shot ${shot.shot_id} has a newer 3D beauty.png render than styled_base.png — run "director style --shots ${shot.shot_id}" first so motion does not use a stale frame.`,
+        );
+      } else {
+        console.warn(
+          `  ⚠️ Shot ${shot.shot_id} missing styled base image, skipping motion.`,
+        );
+      }
+      continue;
+    }
+
+    const styledFullPath = path.join(outDir, manifestShot.styled_path);
+    const styledBuf = await fs.readFile(styledFullPath);
+
+    let isStatic =
+      (shot.camera_movement || "").trim().toLowerCase() === "static";
+    let styledMidBuf: Buffer | undefined;
+    if (!isStatic && manifestShot.styled_mid_path) {
+      try {
+        styledMidBuf = await fs.readFile(
+          path.join(outDir, manifestShot.styled_mid_path),
+        );
+      } catch (e) {
+        // mid frame not available
+      }
+    }
+    let styledEndBuf: Buffer | undefined;
+    if (!isStatic && manifestShot.styled_end_path) {
+      try {
+        styledEndBuf = await fs.readFile(
+          path.join(outDir, manifestShot.styled_end_path),
+        );
+      } catch (e) {
+        // end frame not available
+      }
+    }
+
+    // Load Blender metadata to get characters_in_frame
+    let blenderMeta: any;
+    if (manifestShot.metadata_path) {
+      try {
+        const metaPath = path.join(outDir, manifestShot.metadata_path);
+        blenderMeta = JSON.parse(await fs.readFile(metaPath, "utf8"));
+      } catch {
+        // metadata not found
+      }
+    }
+    let blenderMidMeta: any;
+    const metaMidRelPath =
+      manifestShot.metadata_mid_path ||
+      (!isStatic &&
+      (manifestShot.mid_frame != null || manifestShot.beauty_mid_path != null)
+        ? path.join("shots", shot.shot_id, "metadata_mid.json")
+        : undefined);
+    if (metaMidRelPath) {
+      try {
+        const metaMidPath = path.join(outDir, metaMidRelPath);
+        blenderMidMeta = JSON.parse(await fs.readFile(metaMidPath, "utf8"));
+      } catch {
+        // mid metadata not found
+      }
+    }
+    let blenderEndMeta: any;
+    if (manifestShot.metadata_end_path) {
+      try {
+        const metaEndPath = path.join(outDir, manifestShot.metadata_end_path);
+        blenderEndMeta = JSON.parse(await fs.readFile(metaEndPath, "utf8"));
+      } catch {
+        // end metadata not found
+      }
+    }
+
+    const hasMultiFrameRender = Boolean(
+      manifestShot.end_frame != null ||
+      manifestShot.beauty_end_path != null ||
+      manifestShot.styled_end_path != null ||
+      manifestShot.mid_frame != null ||
+      manifestShot.beauty_mid_path != null ||
+      manifestShot.styled_mid_path != null,
+    );
+    if (
+      !isStatic &&
+      (!hasMultiFrameRender ||
+        !hasSignificantShotTransition(
+          shot,
+          scene,
+          blenderMeta,
+          blenderMidMeta,
+          blenderEndMeta,
+        ))
+    ) {
+      console.log(
+        `  🔒 Normalizing stationary-actor shot ${shot.shot_id} (${shot.camera_movement} -> static) to single-frame video conditioning to prevent cross-frame edge-prop drift.`,
+      );
+      shot.camera_movement = "static";
+      if ((shot as any).camera && typeof (shot as any).camera === "object") {
+        (shot as any).camera.camera_movement = "static";
+      }
+      isStatic = true;
+      styledMidBuf = undefined;
+      styledEndBuf = undefined;
+      manifestShot.mid_frame = null;
+      manifestShot.end_frame = null;
+      manifestShot.beauty_mid_path = null;
+      manifestShot.beauty_end_path = null;
+      manifestShot.styled_mid_path = undefined;
+      manifestShot.styled_end_path = undefined;
+      const shotDir = path.join(outDir, "shots", shot.shot_id);
+      for (const staleName of ["styled_mid.png", "styled_end.png"]) {
+        try {
+          await fs.unlink(path.join(shotDir, staleName));
+        } catch {
+          // ignore if not present
+        }
+      }
+    }
+
+    const charactersInFrame = filterVisibleCharactersInFrame(
+      blenderMeta?.characters_in_frame,
+      shot.shot_type,
+    );
+    const midCharactersInFrame = Array.isArray(
+      blenderMidMeta?.characters_in_frame,
+    )
+      ? filterVisibleCharactersInFrame(
+          blenderMidMeta.characters_in_frame,
+          shot.shot_type,
+        )
+      : undefined;
+    const endCharactersInFrame = Array.isArray(
+      blenderEndMeta?.characters_in_frame,
+    )
+      ? filterVisibleCharactersInFrame(
+          blenderEndMeta.characters_in_frame,
+          shot.shot_type,
+        )
+      : undefined;
+    const endCharIdSet = endCharactersInFrame
+      ? new Set(endCharactersInFrame.map((c: any) => c.character_id))
+      : undefined;
+    let filteredPostures: Record<string, string> | undefined =
+      shot.character_postures ? { ...shot.character_postures } : undefined;
+    if (Array.isArray(charactersInFrame)) {
+      const visibleIds = new Set(
+        charactersInFrame.map((c: any) => c.character_id),
+      );
+      filteredPostures = {};
+      if (shot.character_postures) {
+        for (const [charId, pos] of Object.entries(shot.character_postures)) {
+          if (visibleIds.has(charId)) {
+            filteredPostures[charId] = pos;
+          }
+        }
+      }
+    }
+    if (filteredPostures) {
+      const startWs = scene.world_states?.find(
+        (ws) => ws.beat_id === shot.beat,
+      );
+      const hasEndBeat = Boolean(
+        shot.end_beat && shot.end_beat !== shot.beat,
+      );
+      const endWs = hasEndBeat
+        ? scene.world_states?.find((ws) => ws.beat_id === shot.end_beat)
+        : undefined;
+      const endBeatObj = hasEndBeat
+        ? scene.relational_blocking?.beats?.find(
+            (b) => b.beat_id === shot.end_beat,
+          )
+        : undefined;
+      const shotIdx = (scene.shots || []).findIndex(
+        (s) => s.shot_id === shot.shot_id,
+      );
+      const nextShotOpensEndBeat =
+        hasEndBeat &&
+        shotIdx >= 0 &&
+        shotIdx + 1 < (scene.shots || []).length &&
+        scene.shots[shotIdx + 1].beat === shot.end_beat;
+      const firstBeatIdx = shot.beat
+        ? (scene.shots || []).findIndex(
+            (s) => s.beat === shot.beat || s.end_beat === shot.beat,
+          )
+        : -1;
+      const firstPrimaryBeatIdx = shot.beat
+        ? (scene.shots || []).findIndex((s) => s.beat === shot.beat)
+        : -1;
+      const isOpeningWalkShotOfBeat =
+        !hasEndBeat &&
+        !isStatic &&
+        (shotIdx <= 0 ||
+          firstBeatIdx === shotIdx ||
+          firstPrimaryBeatIdx === shotIdx);
+
+      if (hasEndBeat || isOpeningWalkShotOfBeat) {
+        for (const [charId, startPos] of Object.entries(filteredPostures)) {
+          const startActor = findWorldStateActor(startWs, charId);
+          const endActor = hasEndBeat
+            ? findWorldStateActor(endWs, charId) ||
+              findBeatBlockingActor(endBeatObj, charId)
+            : undefined;
+          const metaEntry = Array.isArray(charactersInFrame)
+            ? charactersInFrame.find((c: any) => c.character_id === charId)
+            : undefined;
+          const midMetaEntry = Array.isArray(midCharactersInFrame)
+            ? midCharactersInFrame.find((c: any) => c.character_id === charId)
+            : undefined;
+          const endMetaEntry = Array.isArray(endCharactersInFrame)
+            ? endCharactersInFrame.find((c: any) => c.character_id === charId)
+            : undefined;
+          const effectiveStartPos = String(
+            metaEntry?.posture || startPos || "standing",
+          );
+          const endPos = String(
+            endMetaEntry?.posture ||
+              endActor?.posture ||
+              startActor?.posture ||
+              effectiveStartPos,
+          );
+          const startZone = hasEndBeat
+            ? startActor?.zone || endActor?.start_zone
+            : startActor?.start_zone;
+          const endZone = hasEndBeat ? endActor?.zone : startActor?.zone;
+          const startIsSeated = /\b(sit|seat)/i.test(effectiveStartPos);
+          const startIsStanding = /\bstand/i.test(effectiveStartPos);
+          const endIsSeated = /\b(sit|seat)/i.test(endPos);
+          const endIsStanding = /\bstand/i.test(endPos);
+          if (startIsSeated && endIsStanding) {
+            if (
+              nextShotOpensEndBeat &&
+              startZone &&
+              endZone &&
+              startZone.toLowerCase() !== endZone.toLowerCase()
+            ) {
+              filteredPostures[charId] =
+                `${effectiveStartPos} -> rises through a half-standing midpoint pose -> ${endPos} upright in place beside chair at ${startZone.replace(/_/g, " ")} (stands up beside chair without walking across the room in this shot)`;
+            } else {
+              const fromZ = startZone
+                ? ` at ${startZone.replace(/_/g, " ")}`
+                : "";
+              const toZ = endZone ? ` at ${endZone.replace(/_/g, " ")}` : "";
+              filteredPostures[charId] =
+                `${effectiveStartPos}${fromZ} -> rises smoothly from chair and steps out at midpoint -> ${endPos} upright${toZ}`;
+            }
+          } else if (startIsStanding && endIsSeated) {
+            const fromZ = startZone
+              ? ` at ${startZone.replace(/_/g, " ")}`
+              : "";
+            const toZ = endZone
+              ? ` in chair at ${endZone.replace(/_/g, " ")}`
+              : "";
+            filteredPostures[charId] =
+              `${effectiveStartPos}${fromZ} -> walks to side of chair and bends knees at midpoint -> lowers smoothly into ${endPos} posture${toZ}`;
+          } else if (
+            hasEndBeat &&
+            endPos &&
+            endPos.toLowerCase() !== effectiveStartPos.toLowerCase()
+          ) {
+            if (
+              nextShotOpensEndBeat &&
+              startZone &&
+              endZone &&
+              startZone.toLowerCase() !== endZone.toLowerCase()
+            ) {
+              filteredPostures[charId] =
+                `${effectiveStartPos} -> ${endPos} in place at ${startZone.replace(/_/g, " ")} (stands up beside chair without walking across the room in this shot)`;
+            } else {
+              filteredPostures[charId] = `${effectiveStartPos} -> ${endPos}`;
+            }
+          } else if (
+            startZone &&
+            endZone &&
+            startZone.toLowerCase() !== endZone.toLowerCase()
+          ) {
+            const startSide = metaEntry?.screen_side;
+            const facingDir = String(
+              metaEntry?.facing_direction || "",
+            ).toLowerCase();
+            const exitsFrame = endCharIdSet
+              ? !endCharIdSet.has(charId)
+              : false;
+            if (
+              exitsFrame ||
+              (!endMetaEntry &&
+                (startSide === "left" || startSide === "right") &&
+                facingDir.includes(startSide))
+            ) {
+              const exitSide: "left" | "right" =
+                startSide === "right" ||
+                (!startSide && facingDir.includes("right"))
+                  ? "right"
+                  : "left";
+              const oppSide = exitSide === "left" ? "right" : "left";
+              filteredPostures[charId] =
+                `${effectiveStartPos} on screen ${exitSide} -> walks to the ${exitSide} and exits off the ${exitSide} edge of the frame toward ${endZone.replace(/_/g, " ")} (do NOT walk ${oppSide})`;
+            } else {
+              const sSideStr = startSide ? ` on screen ${startSide}` : "";
+              const mSideStr = midMetaEntry?.screen_side
+                ? `screen ${midMetaEntry.screen_side}`
+                : "center";
+              const eSideStr = endMetaEntry?.screen_side
+                ? ` on screen ${endMetaEntry.screen_side}`
+                : "";
+              filteredPostures[charId] =
+                `${effectiveStartPos}${sSideStr} at ${startZone.replace(/_/g, " ")} -> walks continuously at an unhurried indoor pace (2.5 km/h) in active mid-stride through ${mSideStr} at midpoint -> arrives ${endPos || effectiveStartPos}${eSideStr} at ${endZone.replace(/_/g, " ")} and smoothly turns toward the camera (never turning back to camera) to face the other character`;
+            }
+          }
+        }
+      }
+    }
+
+    const effectiveLensMm =
+      blenderMeta?.camera?.focal_length_mm || shot.lens_mm;
+    const fovDeg = resolveShotFovDeg(effectiveLensMm, shot.shot_type);
+    const speedInfo = cameraMovementToPhysicalSpeed(shot.camera_movement);
+    const rawInteractingForShot = Array.isArray(
+      (shot as any).interacting_characters,
+    )
+      ? ((shot as any).interacting_characters as string[])
+          .map((c) => String(c || "").trim().toUpperCase())
+          .filter(Boolean)
+      : [];
+    const activeInteractingIdsForShot =
+      rawInteractingForShot.length > 0
+        ? filterActiveLimbInteractingCharacters(
+            rawInteractingForShot,
+            String(shot.visual_details || ""),
+            (sequence.characters || []).map((c) => c.id),
+          )
+        : [];
+    const qaInteractingChars =
+      activeInteractingIdsForShot.length > 0
+        ? activeInteractingIdsForShot
+        : undefined;
+    const isMultiCharFrame =
+      Array.isArray(charactersInFrame) && charactersInFrame.length > 1;
+    const effectiveDialogueText = shot.dialogue?.text
+      ? normalizeMultiCharDialogueText(shot.dialogue.text, isMultiCharFrame)
+      : undefined;
+
+    const hasSpeakableDialogue = hasDirectorSpeakableDialogue(shot.dialogue);
+    const hasMetadataChars = Array.isArray(blenderMeta?.characters_in_frame);
+    const isSpeakerInFrame =
+      hasSpeakableDialogue &&
+      isDialogueSpeakerVisibleInShot(
+        shot,
+        sequence,
+        hasMetadataChars ? charactersInFrame : undefined,
+      );
+    const hasOnScreenDialogue = hasSpeakableDialogue && isSpeakerInFrame;
+    const hasOffScreenDialogue = hasSpeakableDialogue && !isSpeakerInFrame;
+    const shotOutDir = path.join(outDir, "shots", shot.shot_id);
+
+    let preGeneratedVoiceAudioPath: string | undefined;
+    let preGeneratedFromVocalBooth = false;
+    if (hasOffScreenDialogue && ctx.audioProvider && shot.dialogue) {
+      await fs.mkdir(shotOutDir, { recursive: true });
+      const speakerChar = sequence.characters.find(
+        (c) => c.id === shot.dialogue!.speaker_id,
+      );
+      const voiceRef = await resolveVoiceRef(
+        speakerChar?.voice_ref_wav,
+        speakerChar,
+        sequence,
+        ctx.getVaultDir(sequence.movie_id, sequence),
+      );
+      const finalSpeechPath = path.join(shotOutDir, "speech.mp3");
+
+      const voTargetDuration = Math.max(
+        shot.target_duration_seconds || 4.0,
+        computeMinimumDialogueShotDurationSeconds(
+          effectiveDialogueText || shot.dialogue.text,
+          {
+            handlePreSec: shot.handle_pre_seconds,
+            handlePostSec: shot.handle_post_seconds,
+            maxDurationSec: 12.0,
+          },
+        ),
+      );
+
+      const voVideoProvider = !ctx.options.useTts
+        ? ctx.videoProvider
+        : undefined;
+      if (voVideoProvider) {
+        try {
+          console.log(
+            `🎙  [Off-Screen VO] Speaker ${shot.dialogue.speaker_id} in ${shot.shot_id} is off-screen. Generating expressive vocal-booth performance via video model (${voTargetDuration.toFixed(1)}s @ 360p)...`,
+          );
+          const voPortraitBuf = await getOrCreateVoSpeakerPortrait(ctx, 
+            speakerChar,
+            sequence,
+            styledBuf,
+          );
+          let voPrompt = buildVocalPerformanceVideoPrompt(
+            shot,
+            speakerChar,
+            voTargetDuration,
+          );
+          voPrompt = await ctx.promptOptimizer.optimizeVideoPrompt(
+            voPrompt,
+            ctx.options.videoModel || VideoModel.LTX_2_5,
+            {
+              aspectRatio: "16:9",
+              durationSeconds: voTargetDuration,
+              hasStartFrame: true,
+              hasMidFrame: false,
+              hasEndFrame: false,
+              hasDialogue: true,
+              isSpeakerInFrame: true,
+              speakerId: shot.dialogue.speaker_id,
+              dialogueText: effectiveDialogueText || shot.dialogue.text,
+              dialogueEmotion: shot.dialogue.emotion,
+              cameraMovement: "static",
+              shotType: "MCU",
+              fovDegrees: 27,
+              cameraSpeedKmh: 0,
+            },
+          );
+          const voFrames = Math.min(Math.round(voTargetDuration * 24), 480);
+          const voBoothVideoUrlOrPath = await voVideoProvider.generateVideo(
+            voPortraitBuf,
+            voPrompt,
+            {
+              frames: voFrames,
+              lockToStartFrame: true,
+              hasDialogue: true,
+              durationSeconds: voTargetDuration,
+              resolution: "360p",
+              outputDir: shotOutDir,
+            },
+          );
+          const cwdResolvedVoPath = path.resolve(voBoothVideoUrlOrPath);
+          const voBoothVideoFullPath = path.isAbsolute(voBoothVideoUrlOrPath)
+            ? voBoothVideoUrlOrPath
+            : fsSync.existsSync(cwdResolvedVoPath) ||
+                voBoothVideoUrlOrPath.startsWith("output/")
+              ? cwdResolvedVoPath
+              : path.resolve(outDir, voBoothVideoUrlOrPath);
+          const voHasAudio = await ctx.hasAudioStream(voBoothVideoFullPath);
+          if (voHasAudio) {
+            console.log(
+              `🎙  [Off-Screen VO] Running Chatterbox voice conversion on vocal-booth performance for ${shot.dialogue.speaker_id}...`,
+            );
+            const convertedVoPath = await ctx.audioProvider.convertVoice(
+              voBoothVideoFullPath,
+              voiceRef,
+            );
+            await fs.copyFile(convertedVoPath, finalSpeechPath);
+            preGeneratedVoiceAudioPath = finalSpeechPath;
+            preGeneratedFromVocalBooth = true;
+          } else {
+            console.warn(
+              `⚠️ [Off-Screen VO] Vocal-booth video (${voBoothVideoFullPath}) had no audio stream. Falling back to TTS + audio VC...`,
+            );
+          }
+          // Discard the temporary vocal-booth video after extracting its audio
+          try {
+            await fs.unlink(voBoothVideoFullPath);
+          } catch {
+            // ignore cleanup errors
+          }
+        } catch (voErr) {
+          console.warn(
+            `⚠️ [Off-Screen VO] Vocal-booth video pass failed (${(voErr as Error).message}). Falling back to TTS + audio VC...`,
+          );
+        }
+      }
+
+      if (!preGeneratedVoiceAudioPath) {
+        console.log(
+          `🎙  [Off-Screen VO] Synthesizing fallback TTS voice-over audio for ${shot.dialogue.speaker_id} in ${shot.shot_id}...`,
+        );
+        const rawTtsPath = path.join(shotOutDir, "speech_tts_raw.mp3");
+        try {
+          if (ctx.audioProvider.generateTTS) {
+            const ttsBuf = await ctx.audioProvider.generateTTS(
+              shot.dialogue.text,
+              voiceRef,
+            );
+            await fs.writeFile(rawTtsPath, ttsBuf);
+          } else {
+            const generatedSpeechPath =
+              await ctx.audioProvider.generateSpeech(
+                shot.dialogue.text,
+                voiceRef,
+              );
+            await fs.copyFile(generatedSpeechPath, rawTtsPath);
+          }
+        } catch {
+          const generatedSpeechPath = await ctx.audioProvider.generateSpeech(
+            shot.dialogue.text,
+            voiceRef,
+          );
+          await fs.copyFile(generatedSpeechPath, rawTtsPath);
+        }
+
+        if (
+          !ctx.options.useTts &&
+          ctx.audioProvider.convertAudioVoice &&
+          voiceRef
+        ) {
+          try {
+            const vcPath = await ctx.audioProvider.convertAudioVoice(
+              rawTtsPath,
+              voiceRef,
+            );
+            await fs.copyFile(vcPath, finalSpeechPath);
+          } catch (vcErr) {
+            console.warn(
+              `⚠️ [Off-Screen VO] Audio voice conversion failed (${(vcErr as Error).message}). Using raw TTS track.`,
+            );
+            await fs.copyFile(rawTtsPath, finalSpeechPath);
+          }
+        } else {
+          await fs.copyFile(rawTtsPath, finalSpeechPath);
+        }
+        preGeneratedVoiceAudioPath = finalSpeechPath;
+      }
+
+      const ttsDurSec = await ctx.shotAssembler.getAudioDurationSeconds(
+        preGeneratedVoiceAudioPath,
+      );
+      if (ttsDurSec > 0) {
+        const minOffScreenDur = preGeneratedFromVocalBooth
+          ? Math.min(12.0, Math.max(4.0, Math.ceil(ttsDurSec * 2) / 2))
+          : (() => {
+              const preHandle =
+                typeof shot.audio?.dialogue_timing?.start_offset_s ===
+                "number"
+                  ? shot.audio.dialogue_timing.start_offset_s
+                  : typeof shot.handle_pre_seconds === "number"
+                    ? shot.handle_pre_seconds
+                    : 0.25;
+              const postHandle =
+                typeof shot.handle_post_seconds === "number"
+                  ? shot.handle_post_seconds
+                  : 0.35;
+              return Math.min(
+                12.0,
+                Math.max(
+                  4.0,
+                  Math.ceil((ttsDurSec + preHandle + postHandle) * 2) / 2,
+                ),
+              );
+            })();
+        if (
+          !shot.target_duration_seconds ||
+          shot.target_duration_seconds < minOffScreenDur
+        ) {
+          console.log(
+            `  ⏱️ [Off-Screen DurationGuard] Shot ${shot.shot_id}: matching target_duration_seconds (${shot.target_duration_seconds ?? 3.0}s -> ${minOffScreenDur.toFixed(1)}s) to pre-generated VO audio (${ttsDurSec.toFixed(2)}s).`,
+          );
+          shot.target_duration_seconds = minOffScreenDur;
+        }
+      }
+    }
+
+    const hasCharacterMovement =
+      !isStatic ||
+      Boolean(styledMidBuf || styledEndBuf) ||
+      Boolean(shot.end_beat && shot.end_beat !== shot.beat) ||
+      Object.values(filteredPostures || {}).some((p) =>
+        /\b(->|transitions?\s+to|walks?|walking|paces?|pacing|rises?|rising|steps?\s+forward|approaches?|exits?)\b/i.test(
+          String(p),
+        ),
+      );
+    const useSilentModel =
+      !hasOnScreenDialogue &&
+      !hasCharacterMovement &&
+      Boolean(ctx.options.silentVideoModel || ctx.silentVideoProvider);
+    const activeVideoModel = useSilentModel
+      ? ctx.options.silentVideoModel || VideoModel.LTX_2_5
+      : ctx.options.videoModel;
+    const activeVideoProvider = useSilentModel
+      ? ctx.getOrCreateSilentVideoProvider(activeVideoModel!)
+      : ctx.videoProvider;
+
+    const useMidFrame =
+      !isStatic &&
+      Boolean(styledMidBuf && styledEndBuf) &&
+      supportsThreeFrameVideo(activeVideoModel);
+    if (
+      useMidFrame &&
+      (!shot.target_duration_seconds || shot.target_duration_seconds < 6.0)
+    ) {
+      shot.target_duration_seconds = 6.0;
+    }
+    if (
+      (hasOnScreenDialogue ||
+        (hasOffScreenDialogue && !preGeneratedVoiceAudioPath)) &&
+      effectiveDialogueText
+    ) {
+      const minDialogueDur = computeMinimumDialogueShotDurationSeconds(
+        effectiveDialogueText,
+        {
+          handlePreSec: shot.handle_pre_seconds,
+          handlePostSec: shot.handle_post_seconds,
+          maxDurationSec: 10.0,
+        },
+      );
+      if (
+        !shot.target_duration_seconds ||
+        shot.target_duration_seconds < minDialogueDur
+      ) {
+        console.log(
+          `  ⏱️ [DurationGuard] Shot ${shot.shot_id}: expanding target_duration_seconds from ${shot.target_duration_seconds ?? 3.0}s to ${minDialogueDur.toFixed(1)}s to prevent dialogue cutoff.`,
+        );
+        shot.target_duration_seconds = minDialogueDur;
+      }
+    }
+
+    let motionPrompt = buildDirectorVideoPrompt(shot, scene, sequence, {
+      videoModel: activeVideoModel,
+      hasMidFrame: useMidFrame,
+      hasEndFrame: !!styledEndBuf,
+      charactersInFrame,
+      midCharactersInFrame: useMidFrame ? midCharactersInFrame : undefined,
+      endCharactersInFrame,
+      lensMm: effectiveLensMm,
+      propsInFrame: blenderMeta?.props_in_frame,
+      cameraBackdrop: blenderMeta?.camera_backdrop,
+      offscreenCharacterDirections: blenderMeta?.offscreen_character_directions,
+    });
+    motionPrompt = await ctx.promptOptimizer.optimizeVideoPrompt(
+      motionPrompt,
+      activeVideoModel || VideoModel.LTX_2_3,
+      {
+        aspectRatio: "16:9",
+        durationSeconds: shot.target_duration_seconds,
+        hasStartFrame: true,
+        hasMidFrame: useMidFrame,
+        hasEndFrame: !!styledEndBuf,
+        hasDialogue: hasOnScreenDialogue,
+        isSpeakerInFrame,
+        speakerId: hasOnScreenDialogue
+          ? shot.dialogue?.speaker_id
+          : undefined,
+        dialogueText: hasOnScreenDialogue ? effectiveDialogueText : undefined,
+        dialogueEmotion: hasOnScreenDialogue
+          ? shot.dialogue?.emotion
+          : undefined,
+        cameraMovement: shot.camera_movement,
+        shotType: shot.shot_type,
+        fovDegrees: fovDeg,
+        cameraSpeedKmh: speedInfo.speedKmh,
+        characterPostures: filteredPostures,
+        cameraBackdrop: blenderMeta?.camera_backdrop,
+        propsInFrame: blenderMeta?.props_in_frame,
+        lookDirection: shot.look_direction,
+        ...(cinematographyLock ? { cinematographyLock } : {}),
+        charactersInFrame,
+        midCharactersInFrame: useMidFrame ? midCharactersInFrame : undefined,
+        endCharactersInFrame,
+        interactingCharacters: qaInteractingChars,
+      },
+    );
+
+    const modelTag = useSilentModel
+      ? ` [${activeVideoModel} (silent/cutaway)]`
+      : activeVideoModel
+        ? ` [${activeVideoModel}]`
+        : "";
+    console.log(
+      `\n🎬 Generating motion for shot ${shot.shot_id}${modelTag}...`,
+    );
+    console.log(`📜 Motion Prompt:\n${motionPrompt}`);
+
+    const useOmniPreviz =
+      Boolean(activeVideoModel && isGeminiOmniModel(activeVideoModel)) &&
+      Boolean(
+        options?.previzVideo ||
+          ctx.options.exportPrevizVideo ||
+          manifestShot.previz_video_path,
+      );
+    const resolvedPrevizPath =
+      useOmniPreviz && manifestShot.previz_video_path
+        ? path.isAbsolute(manifestShot.previz_video_path)
+          ? manifestShot.previz_video_path
+          : path.resolve(outDir, manifestShot.previz_video_path)
+        : undefined;
+    const previzVideoPath =
+      resolvedPrevizPath && fsSync.existsSync(resolvedPrevizPath)
+        ? resolvedPrevizPath
+        : undefined;
+
+    try {
+      let rawVideoUrlOrPath: string;
+      if (activeVideoProvider) {
+        const frames = Math.min(
+          Math.round(shot.target_duration_seconds * 24),
+          480,
+        );
+        rawVideoUrlOrPath = await activeVideoProvider.generateVideo(
+          styledBuf,
+          motionPrompt,
+          {
+            frames,
+            middleFrame: useMidFrame ? styledMidBuf : undefined,
+            lastFrame: styledEndBuf,
+            lockToStartFrame: isStatic && !styledEndBuf,
+            hasDialogue: hasOnScreenDialogue,
+            durationSeconds: shot.target_duration_seconds,
+            outputDir: shotOutDir,
+            ...(previzVideoPath ? { previzVideoPath } : {}),
+          },
+        );
+
+        if (ctx.options.qaEnabled !== false) {
+          const qaFrames = await ctx.extractVideoMidFrames(
+            rawVideoUrlOrPath,
+            shot.target_duration_seconds || 3.0,
+            shotOutDir,
+          );
+          if (qaFrames.length > 0) {
+            const resolvedQaProvider =
+              ctx.options.qaProvider ||
+              (process.env.QA_PROVIDER as "gemini" | "ollama" | undefined) ||
+              (apiKey ? "gemini" : "ollama");
+            const qaGate = new VisualQAGate({
+              provider: resolvedQaProvider,
+              apiKey,
+              model:
+                ctx.options.qaModel ||
+                (resolvedQaProvider === "ollama"
+                  ? process.env.OLLAMA_VISION_MODEL || "gemma4:26b"
+                  : process.env.GEMINI_MODEL || "gemini-helium"),
+              useDecisionGate: ctx.options.qaDecisionGate,
+              decisionProvider: ctx.options.decisionProvider,
+              decisionProviderType: ctx.options.decisionProviderType,
+              decisionModel: ctx.options.decisionModel,
+            });
+            const expectedQaChars = charactersInFrame.map((c: any) => ({
+              id: String(c.character_id || ""),
+              screenSide: c.screen_side,
+              posture: c.posture,
+            }));
+            const movingCharacterIds = expectedQaChars
+              .filter((c: { id: string; posture?: string }) => {
+                const p = String(
+                  filteredPostures?.[c.id] || c.posture || "",
+                ).toLowerCase();
+                return /\b(->|transitions?\s+to|walks?|walking|paces?|pacing|rises?|rising)\b/.test(
+                  p,
+                );
+              })
+              .map((c: { id: string }) => c.id)
+              .filter(Boolean);
+            const stationaryCharacterIds = expectedQaChars
+              .filter((c: { id: string; posture?: string }) => {
+                const p = String(
+                  filteredPostures?.[c.id] || c.posture || "",
+                ).toLowerCase();
+                if (
+                  /\b(->|transitions?\s+to|walks?|walking|paces?|pacing|rises?|rising)\b/.test(
+                    p,
+                  )
+                ) {
+                  return false;
+                }
+                if (!styledEndBuf || movingCharacterIds.length > 0)
+                  return true;
+                return /\b(sit|seated|sitting)\b/.test(p);
+              })
+              .map((c: { id: string }) => c.id)
+              .filter(Boolean);
+            const attempt1VideoUrlOrPath = rawVideoUrlOrPath;
+            let videoQaReport = await qaGate.inspectVideoClipFrames(
+              qaFrames,
+              {
+                shotId: shot.shot_id,
+                shotType: shot.shot_type,
+                expectedLookDirection: shot.look_direction,
+                speakerId: hasOnScreenDialogue
+                  ? shot.dialogue?.speaker_id
+                  : undefined,
+                hasDialogue: hasOnScreenDialogue,
+                expectedCharacters: expectedQaChars,
+                startFrameImage: styledBuf,
+                endFrameImage: styledEndBuf,
+                stationaryCharacterIds,
+                movingCharacterIds,
+                interactingCharacters: qaInteractingChars,
+              },
+            );
+            const attempt1QaReport = videoQaReport;
+
+            if (!videoQaReport.passed) {
+              const isSingleCharCloseCoverage =
+                expectedQaChars.length === 1 &&
+                ["CU", "MCU", "MS", "ECU"].includes(
+                  String(shot.shot_type || "").toUpperCase(),
+                );
+              const maxQaRetries =
+                !videoQaReport.noFourthWallBreak && isSingleCharCloseCoverage
+                  ? 2
+                  : 1;
+
+              let bestVideoUrlOrPath = attempt1VideoUrlOrPath;
+              let bestQaReport = attempt1QaReport;
+              const overlayDefectRe =
+                /\b(superimposed|overlay|split[- ]screen|cross[- ]dissolve|picture[- ]in[- ]picture|interrupting\s+unified\s+shot\s+scale)\b/i;
+              const isStructuralClean = (report: typeof videoQaReport) =>
+                report.stationaryPostureAndPositionPreserved !== false &&
+                report.noDuplicateHumans &&
+                report.noSubtitlesOrTextOverlays !== false &&
+                !report.defects.some((d) => overlayDefectRe.test(d));
+
+              for (let retryIdx = 1; retryIdx <= maxQaRetries; retryIdx++) {
+                const currentFailed = videoQaReport;
+                let rawRepairNote =
+                  currentFailed.repairPromptDelta ||
+                  currentFailed.defects.join(" ") ||
+                  "Maintain strict off-axis eyeline toward conversation partner and keep silent listener mouths closed.";
+                if (
+                  !currentFailed.noFourthWallBreak &&
+                  expectedQaChars.length === 1
+                ) {
+                  const gazeDir =
+                    shot.look_direction === "frame_left" ||
+                    shot.look_direction === "frame_right"
+                      ? shot.look_direction.replace(/_/g, " ")
+                      : "their off-camera conversation partner";
+                  rawRepairNote = `${rawRepairNote.trim()} Keep ${expectedQaChars[0].id}'s head, nose, and eye gaze angled ~25 degrees off-axis toward ${gazeDir} throughout every frame.`;
+                }
+                // Strip negative-keyword phrasing ("subtitles", "captions", "text overlays", or human/limb words on 0-char shots)
+                // that triggers positive-prompt contamination on CFG=1 distilled video models (such as LTX 2.5).
+                const repairNote =
+                  expectedQaChars.length === 0 && !qaInteractingChars
+                    ? "Maintain an unoccupied, stationary tabletop still-life composition matching Frame 1 across the entire 16:9 frame with all surfaces and equipment completely undisturbed."
+                    : /\b(subtitles?|captions?|text\s+overlays?|burned-in\s+text|typography)\b/i.test(
+                          rawRepairNote,
+                        )
+                      ? "Maintain an unobstructed, clean 35mm theatrical film frame across the entire lower third of the image."
+                      : rawRepairNote;
+                console.warn(
+                  `  ⚠️ [VideoQAGate] Shot ${shot.shot_id} failed video mid-frame QA (score=${currentFailed.score}): ${currentFailed.defects.join("; ")}. Retrying (${retryIdx}/${maxQaRetries}) with repair delta...`,
+                );
+                const repairedMotionPrompt = `${motionPrompt}\n\n[VIDEO QA REPAIR LOCK]\n${repairNote}`;
+                const retryVideoUrlOrPath =
+                  await activeVideoProvider.generateVideo(
+                    styledBuf,
+                    repairedMotionPrompt,
+                    {
+                      frames,
+                      middleFrame: useMidFrame ? styledMidBuf : undefined,
+                      lastFrame: styledEndBuf,
+                      lockToStartFrame: isStatic && !styledEndBuf,
+                      hasDialogue: hasOnScreenDialogue,
+                      durationSeconds: shot.target_duration_seconds,
+                      outputDir: shotOutDir,
+                    },
+                  );
+                const retryFrames = await ctx.extractVideoMidFrames(
+                  retryVideoUrlOrPath,
+                  shot.target_duration_seconds || 3.0,
+                  shotOutDir,
+                );
+                if (retryFrames.length === 0) {
+                  rawVideoUrlOrPath = retryVideoUrlOrPath;
+                  bestVideoUrlOrPath = retryVideoUrlOrPath;
+                  break;
+                }
+                const retryQaReport = await qaGate.inspectVideoClipFrames(
+                  retryFrames,
+                  {
+                    shotId: shot.shot_id,
+                    shotType: shot.shot_type,
+                    expectedLookDirection: shot.look_direction,
+                    speakerId: hasOnScreenDialogue
+                      ? shot.dialogue?.speaker_id
+                      : undefined,
+                    hasDialogue: hasOnScreenDialogue,
+                    expectedCharacters: expectedQaChars,
+                    startFrameImage: styledBuf,
+                    endFrameImage: styledEndBuf,
+                    stationaryCharacterIds,
+                    movingCharacterIds,
+                    interactingCharacters: qaInteractingChars,
+                  },
+                );
+
+                if (retryQaReport.passed) {
+                  rawVideoUrlOrPath = retryVideoUrlOrPath;
+                  videoQaReport = retryQaReport;
+                  bestVideoUrlOrPath = retryVideoUrlOrPath;
+                  bestQaReport = retryQaReport;
+                  break;
+                }
+
+                if (
+                  isStructuralClean(bestQaReport) &&
+                  !isStructuralClean(retryQaReport)
+                ) {
+                  console.warn(
+                    `  ⚠️ [VideoQAGate] Shot ${shot.shot_id} retry introduced a structural regression (${retryQaReport.defects.join("; ")}). Reverting to best prior video.`,
+                  );
+                  rawVideoUrlOrPath = bestVideoUrlOrPath;
+                  videoQaReport = bestQaReport;
+                } else {
+                  const bestScore = bestQaReport.score ?? 0;
+                  const retryScore = retryQaReport.score ?? 0;
+                  const shouldAdoptRetry =
+                    (!isStructuralClean(bestQaReport) &&
+                      isStructuralClean(retryQaReport)) ||
+                    retryQaReport.defects.length <
+                      bestQaReport.defects.length ||
+                    retryScore >= bestScore ||
+                    bestQaReport === attempt1QaReport;
+                  if (shouldAdoptRetry) {
+                    bestVideoUrlOrPath = retryVideoUrlOrPath;
+                    bestQaReport = retryQaReport;
+                  }
+                  rawVideoUrlOrPath = bestVideoUrlOrPath;
+                  videoQaReport = bestQaReport;
+                }
+              }
+            }
+
+            try {
+              await fs.mkdir(shotOutDir, { recursive: true });
+              await fs.writeFile(
+                path.join(shotOutDir, "video_qa_report.json"),
+                JSON.stringify(videoQaReport, null, 2),
+              );
+            } catch {
+              // ignore QA report write error
+            }
+          }
+        }
+      } else {
+        const motion = new Motion(apiKey, ctx.promptOptimizer);
+        rawVideoUrlOrPath = await motion.generateMotion(
+          styledBuf,
+          shot,
+          scene,
+          sequence,
+        );
+      }
+
+      // Apply Video Upscaling if configured for per-shot stage
+      if (
+        upscaleStage !== "final" &&
+        videoUpscaler &&
+        videoUpscaleFactor &&
+        videoUpscaleFactor > 1
+      ) {
+        console.log(
+          `\n🔍 Upscaling video for shot ${shot.shot_id} (${videoUpscaleFactor}x via ComfyUI RTX Video Super Resolution)...`,
+        );
+        try {
+          rawVideoUrlOrPath = await videoUpscaler.upscaleVideo(
+            rawVideoUrlOrPath,
+            videoUpscaleFactor,
+          );
+        } catch (upscaleErr) {
+          console.error(
+            `⚠️ Video upscaling failed for shot ${shot.shot_id}: ${(upscaleErr as Error).message}. Proceeding with base resolution video.`,
+          );
+        }
+      }
+
+      manifestShot.video_path = path.relative(outDir, rawVideoUrlOrPath);
+
+      const videoFullPath = path.isAbsolute(rawVideoUrlOrPath)
+        ? rawVideoUrlOrPath
+        : path.resolve(outDir, manifestShot.video_path);
+
+      // Dialogue audio handling (pre-generated TTS+VC for off-screen VO; Voice Conversion if on-screen audio stream is in video, else TTS)
+      let voiceAudioPath: string | undefined = undefined;
+      let usedVoiceConversion = false;
+      let whisperWords: Awaited<
+        ReturnType<ShotAssembler["detectWhisperWordTimestamps"]>
+      > = null;
+      if (hasOffScreenDialogue && preGeneratedVoiceAudioPath) {
+        voiceAudioPath = preGeneratedVoiceAudioPath;
+        usedVoiceConversion = preGeneratedFromVocalBooth;
+      } else if (hasOnScreenDialogue && ctx.audioProvider && shot.dialogue) {
+        const char = sequence.characters.find(
+          (c) => c.id === shot.dialogue!.speaker_id,
+        );
+        const voiceRef = await resolveVoiceRef(
+          char?.voice_ref_wav,
+          char,
+          sequence,
+          ctx.getVaultDir(sequence.movie_id, sequence),
+        );
+        const videoHasAudio = await ctx.hasAudioStream(videoFullPath);
+
+        if (videoHasAudio && !ctx.options.useTts) {
+          if (ctx.options.autoTrim !== false) {
+            whisperWords =
+              await ctx.shotAssembler.detectWhisperWordTimestamps(
+                videoFullPath,
+                shotOutDir,
+              );
+          }
+          console.log(
+            `🎙  Found audio stream in video. Running voice conversion (Chatterbox)...`,
+          );
+          try {
+            const convertedAudioPath = await ctx.audioProvider.convertVoice(
+              videoFullPath,
+              voiceRef,
+            );
+            voiceAudioPath = path.join(shotOutDir, "speech.mp3");
+            await fs.copyFile(convertedAudioPath, voiceAudioPath);
+            usedVoiceConversion = true;
+          } catch (e) {
+            console.warn(
+              `⚠️ Voice conversion failed (${(e as Error).message}). Falling back to TTS...`,
+            );
+            try {
+              const ttsBuf = await ctx.audioProvider.generateTTS(
+                shot.dialogue.text,
+                voiceRef,
+              );
+              voiceAudioPath = path.join(shotOutDir, "speech.mp3");
+              await fs.writeFile(voiceAudioPath, ttsBuf);
+            } catch {
+              const generatedSpeechPath =
+                await ctx.audioProvider.generateSpeech(
+                  shot.dialogue.text,
+                  voiceRef,
+                );
+              voiceAudioPath = path.join(shotOutDir, "speech.mp3");
+              await fs.copyFile(generatedSpeechPath, voiceAudioPath);
+            }
+          }
+        } else {
+          console.log(`🎙  Generating speech via TTS...`);
+          try {
+            const ttsBuf = await ctx.audioProvider.generateTTS(
+              shot.dialogue.text,
+              voiceRef,
+            );
+            voiceAudioPath = path.join(shotOutDir, "speech.mp3");
+            await fs.writeFile(voiceAudioPath, ttsBuf);
+          } catch {
+            const generatedSpeechPath =
+              await ctx.audioProvider.generateSpeech(
+                shot.dialogue.text,
+                voiceRef,
+              );
+            voiceAudioPath = path.join(shotOutDir, "speech.mp3");
+            await fs.copyFile(generatedSpeechPath, voiceAudioPath);
+          }
+        }
+      }
+
+      // Audio-driven auto-trimming on on-screen voice-converted takes (trims silent leading/trailing dead air & repeated tails)
+      // Skip video trimming on off-screen VO shots so the silent visual reaction/prop clip is never cut short.
+      let trimStartSec: number | undefined;
+      let trimEndSec: number | undefined;
+      if (
+        usedVoiceConversion &&
+        !hasOffScreenDialogue &&
+        voiceAudioPath &&
+        ctx.options.autoTrim !== false
+      ) {
+        const rawBounds =
+          await ctx.shotAssembler.detectSpeechBounds(voiceAudioPath);
+        const bounds = rawBounds
+          ? trimRepeatedSpeechTail(
+              rawBounds,
+              shot.dialogue?.text,
+              whisperWords,
+            )
+          : null;
+        if (bounds) {
+          const autoTrim = computeDialogueAutoTrimWindow(bounds);
+          trimStartSec = autoTrim.trimStartSec;
+          trimEndSec = autoTrim.trimEndSec;
+          if (trimStartSec !== undefined || trimEndSec !== undefined) {
+            console.log(
+              `  ✂️ Auto-trimming dialogue take ${shot.shot_id}: speech=[${bounds.speechStartSec.toFixed(2)}s..${bounds.speechEndSec.toFixed(2)}s] of ${bounds.totalDurationSec.toFixed(2)}s -> trim=[${(trimStartSec ?? 0).toFixed(2)}s..${(trimEndSec ?? bounds.totalDurationSec).toFixed(2)}s]`,
+            );
+          }
+        }
+      }
+
+      // Final shot assembly (video + audio)
+      // Do not pass durationSeconds for generated video clips to avoid truncating full take.
+      // Do not apply dialogueOffsetSec when voiceAudioPath was produced by Voice Conversion,
+      // because convertVoice extracts the full video audio stream starting at t=0.0s (already aligned with lip movement).
+      const finalShotVideoPath = path.join(shotOutDir, "final_shot.mp4");
+      const dialogueOffset = usedVoiceConversion
+        ? 0
+        : (shot.audio?.dialogue_timing?.start_offset_s ??
+          shot.handle_pre_seconds ??
+          0);
+      const speakerCharForFilter = shot.dialogue?.speaker_id
+        ? sequence.characters.find((c) => c.id === shot.dialogue!.speaker_id)
+        : undefined;
+      const voiceFilter =
+        hasOffScreenDialogue &&
+        shouldApplySpeakerphoneFilter(
+          shot,
+          scene,
+          sequence,
+          speakerCharForFilter,
+        )
+          ? "speakerphone"
+          : undefined;
+      const ambientAudioPath = manifestShot.ambient_audio_path
+        ? path.join(outDir, manifestShot.ambient_audio_path)
+        : undefined;
+      await ctx.shotAssembler.assembleShot(rawVideoUrlOrPath, {
+        outputPath: finalShotVideoPath,
+        voiceAudioPath,
+        voiceFilter,
+        dialogueOffsetSec: dialogueOffset,
+        ambientAudioPath,
+        skipAmbient: ctx.options.skipAmbient,
+        trimStartSec,
+        trimEndSec,
+      });
+
+      manifestShot.assembled_path = path.relative(outDir, finalShotVideoPath);
+      assembledShotPaths.push(finalShotVideoPath);
+      assembledShotIds.push(shot.shot_id);
+      lastTargetAssembledPath = finalShotVideoPath;
+
+      // Record telemetry in governance ledger if active
+      if (ctx.runContext) {
+        ctx.runContext.ledger.reconcile({
+          run_id: ctx.runContext.runId,
+          phase: "motion",
+          provider: "video-generator",
+          model: (activeVideoModel as string) || "default-video",
+          purpose: `motion_${shot.shot_id}`,
+          duration_ms: Math.round(
+            (shot.target_duration_seconds || 3.0) * 1000,
+          ),
+        });
+      }
+    } catch (e) {
+      const msg = (e as Error)?.message || String(e);
+      failedShots.push({ shot_id: shot.shot_id, error: msg });
+      console.error(
+        `❌ Failed motion generation for shot ${shot.shot_id}:`,
+        e,
+      );
+    }
+  }
+
+  // Save updated manifest & sequence (with expanded TTS durations)
+  await persistMotionManifestAndSequence(outDir, manifest, sequence);
+
+  const finalMoviePath = path.join(outDir, "final_movie.mp4");
+  if (options?.shotId && options?.assembleMovie === false) {
+    const singleShotPath =
+      lastTargetAssembledPath || assembledShotPaths[0] || finalMoviePath;
+    console.log(
+      `✅ Single-shot motion complete for ${options.shotId}: ${singleShotPath} (skipping full-movie assembly because --no-assemble-movie was set)`,
+    );
+    return { finalMoviePath: singleShotPath, assembledShots: assembledShotIds, failedShots };
+  }
+
+  await concatenateDirectorMovie(
+    outDir,
+    assembledShotPaths,
+    sequence,
+    manifest,
+    finalMoviePath,
+    {
+      lensPass,
+      finalUpscale: upscaleStage === "final" ? videoUpscaleFactor : undefined,
+      videoUpscaler: upscaleStage === "final" ? videoUpscaler : undefined,
+    },
+  );
+
+  return { finalMoviePath, assembledShots: assembledShotIds, failedShots };
+}
+
+async function persistMotionManifestAndSequence(
+  outDir: string,
+  manifest: RenderManifest,
+  sequence: DirectorSequence,
+): Promise<void> {
+  const manifestSavePath = path.join(outDir, "render_manifest.json");
+  const seqSavePath = path.join(outDir, "director_sequence.json");
+  await withFileLock(manifestSavePath, async () => {
+    await writeJsonAtomic(manifestSavePath, manifest);
+  });
+  await withFileLock(seqSavePath, async () => {
+    await writeJsonAtomic(seqSavePath, sequence);
+  });
+}
+
+async function concatenateDirectorMovie(
+  outDir: string,
+  assembledShotPaths: string[],
+  sequence: DirectorSequence,
+  manifest: RenderManifest,
+  finalMoviePath: string,
+  finishingOptions?: {
+    lensPass?: LensPassPreset;
+    finalUpscale?: number;
+    videoUpscaler?: ComfyVideoProvider;
+  },
+): Promise<void> {
+  if (assembledShotPaths.length > 0) {
+    const concatListPath = path.join(outDir, "concat_list_final.txt");
+    const concatContent = assembledShotPaths
+      .map((p) => `file '${path.resolve(p).replace(/'/g, "'\\''")}'`)
+      .join("\n");
+    await fs.writeFile(concatListPath, concatContent);
+
+    const lensPass = finishingOptions?.lensPass ?? "none";
+    const needsFinalUpscale = Boolean(
+      finishingOptions?.videoUpscaler &&
+        finishingOptions.finalUpscale &&
+        finishingOptions.finalUpscale > 1,
+    );
+    const baseConcatPath = needsFinalUpscale
+      ? path.join(outDir, "final_movie_pre_finish.mp4")
+      : finalMoviePath;
+
+    const lensFilter =
+      !needsFinalUpscale && lensPass !== "none"
+        ? buildLensPassFilterChain(lensPass)
+        : null;
+
+    const concatArgs: string[] = [
+      "-y",
+      "-f",
+      "concat",
+      "-safe",
+      "0",
+      "-i",
+      concatListPath,
+    ];
+    if (lensFilter) {
+      concatArgs.push("-filter_complex", lensFilter, "-map", "[vout]", "-map", "0:a?");
+    }
+    concatArgs.push(
+      "-c:v",
+      "libx264",
+      "-pix_fmt",
+      "yuv420p",
+      "-r",
+      "24",
+      "-c:a",
+      "aac",
+      "-ar",
+      "48000",
+      "-ac",
+      "2",
+      "-b:a",
+      "192k",
+      baseConcatPath,
+    );
+    await execa("ffmpeg", concatArgs);
+
+    if (needsFinalUpscale && finishingOptions?.videoUpscaler && finishingOptions.finalUpscale) {
+      console.log(
+        `  🔍 Upscaling final cut (${finishingOptions.finalUpscale}x via ComfyUI RTX VSR)...`,
+      );
+      let upscaledCutPath = baseConcatPath;
+      try {
+        upscaledCutPath = await finishingOptions.videoUpscaler.upscaleVideo(
+          baseConcatPath,
+          finishingOptions.finalUpscale,
+        );
+      } catch (upscaleErr) {
+        console.warn(
+          `  ⚠️ Final-cut upscaling failed: ${(upscaleErr as Error).message}. Proceeding with base resolution cut.`,
+        );
+      }
+
+      const postUpscaleLensFilter =
+        lensPass !== "none" ? buildLensPassFilterChain(lensPass) : null;
+      if (postUpscaleLensFilter) {
+        await execa("ffmpeg", [
+          "-y",
+          "-i",
+          upscaledCutPath,
+          "-filter_complex",
+          postUpscaleLensFilter,
+          "-map",
+          "[vout]",
+          "-map",
+          "0:a?",
+          "-c:v",
+          "libx264",
+          "-pix_fmt",
+          "yuv420p",
+          "-r",
+          "24",
+          "-c:a",
+          "copy",
+          finalMoviePath,
+        ]);
+      } else if (path.resolve(upscaledCutPath) !== path.resolve(finalMoviePath)) {
+        await fs.copyFile(upscaledCutPath, finalMoviePath);
+      }
+    }
+
+    console.log(
+      `✅ Final movie assembly complete: ${finalMoviePath}${lensPass !== "none" ? ` (lens-pass=${lensPass})` : ""}`,
+    );
+
+    try {
+      const edl = buildEDL(sequence, [manifest]);
+      await fs.writeFile(
+        path.join(outDir, "edl.json"),
+        JSON.stringify(edl, null, 2),
+      );
+      await fs.writeFile(path.join(outDir, "timeline.otio"), exportOTIO(edl));
+      await fs.writeFile(
+        path.join(outDir, "timeline.fcpxml"),
+        exportFCPXML(edl),
+      );
+      console.log(
+        `  🎬 Timeline exported: ${path.join(outDir, "timeline.otio")} & timeline.fcpxml`,
+      );
+    } catch (e) {
+      console.warn(`  ⚠️ Movie timeline export failed:`, e);
+    }
+  } else {
+    console.warn(
+      `  ⚠️ No assembled shots available for final movie concatenation.`,
+    );
+  }
+}
+
+export interface AtomicVideoResult {
+  generated_shots: string[];
+  failed_shots: Array<{ shot_id: string; error: string }>;
+}
+
+export interface AtomicAudioResult {
+  generated_shots: string[];
+  failed_shots: Array<{ shot_id: string; error: string }>;
+}
+
+export interface AtomicAssembleResult {
+  assembled_shots: string[];
+  final_movie_path: string | null;
+  failed_shots: Array<{ shot_id: string; error: string }>;
+}
+
+function refreshManifestStyledPointersForShot(
+  outDir: string,
+  shotId: string,
+  manifestShot: RenderManifestShot,
+): void {
+  const beautyFullForFresh = manifestShot.beauty_path
+    ? path.join(outDir, manifestShot.beauty_path)
+    : path.join(outDir, "shots", shotId, "beauty.png");
+  const beautyMtimeMs = fsSync.existsSync(beautyFullForFresh)
+    ? fsSync.statSync(beautyFullForFresh).mtimeMs
+    : 0;
+  const isFreshAfterBeauty = (candFull: string) =>
+    fsSync.existsSync(candFull) &&
+    (beautyMtimeMs === 0 ||
+      fsSync.statSync(candFull).mtimeMs + 1000 >= beautyMtimeMs);
+
+  if (!manifestShot.styled_path) {
+    const defaultStyled = path.join("shots", shotId, "styled_base.png");
+    if (isFreshAfterBeauty(path.join(outDir, defaultStyled))) {
+      manifestShot.styled_path = defaultStyled;
+    }
+  } else if (
+    beautyMtimeMs > 0 &&
+    !isFreshAfterBeauty(path.join(outDir, manifestShot.styled_path))
+  ) {
+    manifestShot.styled_path = undefined;
+  }
+  if (
+    !manifestShot.styled_mid_path &&
+    (manifestShot.mid_frame != null || manifestShot.beauty_mid_path != null)
+  ) {
+    const defaultStyledMid = path.join("shots", shotId, "styled_mid.png");
+    if (isFreshAfterBeauty(path.join(outDir, defaultStyledMid))) {
+      manifestShot.styled_mid_path = defaultStyledMid;
+    }
+  }
+  if (
+    !manifestShot.styled_end_path &&
+    (manifestShot.end_frame != null || manifestShot.beauty_end_path != null)
+  ) {
+    const defaultStyledEnd = path.join("shots", shotId, "styled_end.png");
+    if (isFreshAfterBeauty(path.join(outDir, defaultStyledEnd))) {
+      manifestShot.styled_end_path = defaultStyledEnd;
+    }
+  }
+}
+
+export async function generateShotVideos(
+  ctx: DirectorStageContext,
+  sequence: DirectorSequence,
+  manifest: RenderManifest,
+  options?: {
+    shotId?: string;
+    videoUpscale?: number;
+    upscale?: number;
+    upscaleStage?: "shot" | "final";
+    previzVideo?: boolean;
+  },
+): Promise<AtomicVideoResult> {
+  const outDir = ctx.getOutputDir(sequence.movie_id);
+  const apiKey = ctx.llmProvider?.apiKey || process.env.GEMINI_API_KEY || "";
+  const allSceneShots = (sequence.scenes || []).flatMap((sc) =>
+    (sc.shots || []).map((shot) => ({ scene: sc, shot })),
+  );
+  const videoUpscaleFactor =
+    options?.videoUpscale ??
+    options?.upscale ??
+    ctx.options.videoUpscale ??
+    ctx.options.upscale;
+  const upscaleStage = options?.upscaleStage ?? ctx.options.upscaleStage ?? "shot";
+  const videoUpscaler =
+    videoUpscaleFactor && videoUpscaleFactor > 1
+      ? ctx.createVideoUpscaler()
+      : undefined;
+  const cinematographyLock =
+    sequence.metadata?.cinematography_lock?.trim() || undefined;
+
+  const generatedShots: string[] = [];
+  const failedShots: Array<{ shot_id: string; error: string }> = [];
+
+  for (const { scene, shot } of allSceneShots) {
+    if (options?.shotId && !matchShotId(options.shotId, shot.shot_id)) {
+      continue;
+    }
+    const manifestShot = manifest.shots.find((s) => s.shot_id === shot.shot_id);
+    if (manifestShot) {
+      refreshManifestStyledPointersForShot(outDir, shot.shot_id, manifestShot);
+    }
+    if (!manifestShot || !manifestShot.styled_path) {
+      failedShots.push({
+        shot_id: shot.shot_id,
+        error: "Missing fresh styled_base.png",
+      });
+      continue;
+    }
+
+    try {
+      const styledFullPath = path.join(outDir, manifestShot.styled_path);
+      const styledBuf = await fs.readFile(styledFullPath);
+      let isStatic =
+        (shot.camera_movement || "").trim().toLowerCase() === "static";
+      let styledMidBuf: Buffer | undefined;
+      if (!isStatic && manifestShot.styled_mid_path) {
+        styledMidBuf = await fs
+          .readFile(path.join(outDir, manifestShot.styled_mid_path))
+          .catch(() => undefined);
+      }
+      let styledEndBuf: Buffer | undefined;
+      if (!isStatic && manifestShot.styled_end_path) {
+        styledEndBuf = await fs
+          .readFile(path.join(outDir, manifestShot.styled_end_path))
+          .catch(() => undefined);
+      }
+      let blenderMeta: any;
+      if (manifestShot.metadata_path) {
+        blenderMeta = await fs
+          .readFile(path.join(outDir, manifestShot.metadata_path), "utf8")
+          .then(JSON.parse)
+          .catch(() => undefined);
+      }
+      let blenderMidMeta: any;
+      if (!isStatic && manifestShot.metadata_mid_path) {
+        blenderMidMeta = await fs
+          .readFile(path.join(outDir, manifestShot.metadata_mid_path), "utf8")
+          .then(JSON.parse)
+          .catch(() => undefined);
+      }
+      let blenderEndMeta: any;
+      if (!isStatic && manifestShot.metadata_end_path) {
+        blenderEndMeta = await fs
+          .readFile(path.join(outDir, manifestShot.metadata_end_path), "utf8")
+          .then(JSON.parse)
+          .catch(() => undefined);
+      }
+
+      const charactersInFrame = filterVisibleCharactersInFrame(
+        blenderMeta?.characters_in_frame,
+        shot.shot_type,
+      );
+      const midCharactersInFrame = Array.isArray(
+        blenderMidMeta?.characters_in_frame,
+      )
+        ? filterVisibleCharactersInFrame(
+            blenderMidMeta.characters_in_frame,
+            shot.shot_type,
+          )
+        : undefined;
+      const endCharactersInFrame = Array.isArray(
+        blenderEndMeta?.characters_in_frame,
+      )
+        ? filterVisibleCharactersInFrame(
+            blenderEndMeta.characters_in_frame,
+            shot.shot_type,
+          )
+        : undefined;
+
+      const hasSpeakableDialogue = hasDirectorSpeakableDialogue(shot.dialogue);
+      const hasMetadataChars = Array.isArray(blenderMeta?.characters_in_frame);
+      const isSpeakerInFrame =
+        hasSpeakableDialogue &&
+        isDialogueSpeakerVisibleInShot(
+          shot,
+          sequence,
+          hasMetadataChars ? charactersInFrame : undefined,
+        );
+      const hasOnScreenDialogue = hasSpeakableDialogue && isSpeakerInFrame;
+      const isMultiCharFrame =
+        Array.isArray(charactersInFrame) && charactersInFrame.length > 1;
+      const effectiveDialogueText = shot.dialogue?.text
+        ? normalizeMultiCharDialogueText(shot.dialogue.text, isMultiCharFrame)
+        : undefined;
+
+      if (hasSpeakableDialogue && effectiveDialogueText) {
+        const minDur = computeMinimumDialogueShotDurationSeconds(
+          effectiveDialogueText,
+          {
+            handlePreSec: shot.handle_pre_seconds,
+            handlePostSec: shot.handle_post_seconds,
+            maxDurationSec: 10.0,
+          },
+        );
+        if (
+          !shot.target_duration_seconds ||
+          shot.target_duration_seconds < minDur
+        ) {
+          shot.target_duration_seconds = minDur;
+        }
+      }
+
+      const hasCharacterMovement =
+        !isStatic ||
+        Boolean(styledMidBuf || styledEndBuf) ||
+        Boolean(shot.end_beat && shot.end_beat !== shot.beat);
+      const useSilentModel =
+        !hasOnScreenDialogue &&
+        !hasCharacterMovement &&
+        Boolean(ctx.options.silentVideoModel || ctx.silentVideoProvider);
+      const activeVideoModel = useSilentModel
+        ? ctx.options.silentVideoModel || VideoModel.LTX_2_5
+        : ctx.options.videoModel;
+      const activeVideoProvider = useSilentModel
+        ? ctx.getOrCreateSilentVideoProvider(activeVideoModel!)
+        : ctx.videoProvider;
+
+      const useMidFrame =
+        !isStatic &&
+        Boolean(styledMidBuf && styledEndBuf) &&
+        supportsThreeFrameVideo(activeVideoModel);
+
+      const effectiveLensMm =
+        blenderMeta?.camera?.focal_length_mm || shot.lens_mm;
+      const fovDeg = resolveShotFovDeg(effectiveLensMm, shot.shot_type);
+      const speedInfo = cameraMovementToPhysicalSpeed(shot.camera_movement);
+      let motionPrompt = buildDirectorVideoPrompt(shot, scene, sequence, {
+        videoModel: activeVideoModel,
+        hasMidFrame: useMidFrame,
+        hasEndFrame: !!styledEndBuf,
+        charactersInFrame,
+        midCharactersInFrame: useMidFrame ? midCharactersInFrame : undefined,
+        endCharactersInFrame,
+        lensMm: effectiveLensMm,
+        propsInFrame: blenderMeta?.props_in_frame,
+        cameraBackdrop: blenderMeta?.camera_backdrop,
+        offscreenCharacterDirections:
+          blenderMeta?.offscreen_character_directions,
+      });
+      motionPrompt = await ctx.promptOptimizer.optimizeVideoPrompt(
+        motionPrompt,
+        activeVideoModel || VideoModel.LTX_2_3,
+        {
+          aspectRatio: "16:9",
+          durationSeconds: shot.target_duration_seconds,
+          hasStartFrame: true,
+          hasMidFrame: useMidFrame,
+          hasEndFrame: !!styledEndBuf,
+          hasDialogue: hasOnScreenDialogue,
+          isSpeakerInFrame,
+          speakerId: hasOnScreenDialogue ? shot.dialogue?.speaker_id : undefined,
+          dialogueText: hasOnScreenDialogue ? effectiveDialogueText : undefined,
+          dialogueEmotion: hasOnScreenDialogue
+            ? shot.dialogue?.emotion
+            : undefined,
+          cameraMovement: shot.camera_movement,
+          shotType: shot.shot_type,
+          fovDegrees: fovDeg,
+          cameraSpeedKmh: speedInfo.speedKmh,
+          characterPostures: shot.character_postures,
+          cameraBackdrop: blenderMeta?.camera_backdrop,
+          propsInFrame: blenderMeta?.props_in_frame,
+          lookDirection: shot.look_direction,
+          ...(cinematographyLock ? { cinematographyLock } : {}),
+          charactersInFrame,
+          midCharactersInFrame: useMidFrame ? midCharactersInFrame : undefined,
+          endCharactersInFrame,
+        },
+      );
+
+      const shotOutDir = path.join(outDir, "shots", shot.shot_id);
+      await fs.mkdir(shotOutDir, { recursive: true });
+      const useOmniPreviz =
+        Boolean(activeVideoModel && isGeminiOmniModel(activeVideoModel)) &&
+        Boolean(
+          options?.previzVideo ||
+            ctx.options.exportPrevizVideo ||
+            manifestShot.previz_video_path,
+        );
+      const resolvedPrevizPath =
+        useOmniPreviz && manifestShot.previz_video_path
+          ? path.isAbsolute(manifestShot.previz_video_path)
+            ? manifestShot.previz_video_path
+            : path.resolve(outDir, manifestShot.previz_video_path)
+          : undefined;
+      const previzVideoPath =
+        resolvedPrevizPath && fsSync.existsSync(resolvedPrevizPath)
+          ? resolvedPrevizPath
+          : undefined;
+      let rawVideoPath: string;
+      if (activeVideoProvider) {
+        const frames = Math.min(
+          Math.round((shot.target_duration_seconds || 3.0) * 24),
+          480,
+        );
+        rawVideoPath = await activeVideoProvider.generateVideo(
+          styledBuf,
+          motionPrompt,
+          {
+            frames,
+            middleFrame: useMidFrame ? styledMidBuf : undefined,
+            lastFrame: styledEndBuf,
+            lockToStartFrame: isStatic && !styledEndBuf,
+            hasDialogue: hasOnScreenDialogue,
+            durationSeconds: shot.target_duration_seconds,
+            outputDir: shotOutDir,
+            ...(previzVideoPath ? { previzVideoPath } : {}),
+          },
+        );
+      } else {
+        const motion = new Motion(apiKey, ctx.promptOptimizer);
+        rawVideoPath = await motion.generateMotion(
+          styledBuf,
+          shot,
+          scene,
+          sequence,
+        );
+      }
+
+      if (
+        upscaleStage !== "final" &&
+        videoUpscaler &&
+        videoUpscaleFactor &&
+        videoUpscaleFactor > 1
+      ) {
+        try {
+          rawVideoPath = await videoUpscaler.upscaleVideo(
+            rawVideoPath,
+            videoUpscaleFactor,
+          );
+        } catch (err) {
+          console.warn(
+            `⚠️ Video upscaling failed for ${shot.shot_id}: ${(err as Error).message}`,
+          );
+        }
+      }
+
+      manifestShot.video_path = path.relative(outDir, rawVideoPath);
+      generatedShots.push(shot.shot_id);
+    } catch (e) {
+      failedShots.push({
+        shot_id: shot.shot_id,
+        error: (e as Error)?.message || String(e),
+      });
+    }
+  }
+
+  await persistMotionManifestAndSequence(outDir, manifest, sequence);
+  return { generated_shots: generatedShots, failed_shots: failedShots };
+}
+
+export async function generateShotAudios(
+  ctx: DirectorStageContext,
+  sequence: DirectorSequence,
+  manifest: RenderManifest,
+  options?: { shotId?: string },
+): Promise<AtomicAudioResult> {
+  const outDir = ctx.getOutputDir(sequence.movie_id);
+  const allSceneShots = (sequence.scenes || []).flatMap((sc) =>
+    (sc.shots || []).map((shot) => ({ scene: sc, shot })),
+  );
+  const generatedShots: string[] = [];
+  const failedShots: Array<{ shot_id: string; error: string }> = [];
+
+  for (const { scene, shot } of allSceneShots) {
+    if (options?.shotId && !matchShotId(options.shotId, shot.shot_id)) {
+      continue;
+    }
+    const manifestShot = manifest.shots.find((s) => s.shot_id === shot.shot_id);
+    if (!manifestShot) {
+      failedShots.push({
+        shot_id: shot.shot_id,
+        error: "Shot missing from render_manifest.json",
+      });
+      continue;
+    }
+
+    try {
+      const shotOutDir = path.join(outDir, "shots", shot.shot_id);
+      await fs.mkdir(shotOutDir, { recursive: true });
+
+      let blenderMeta: any;
+      if (manifestShot.metadata_path) {
+        blenderMeta = await fs
+          .readFile(path.join(outDir, manifestShot.metadata_path), "utf8")
+          .then(JSON.parse)
+          .catch(() => undefined);
+      }
+      const charactersInFrame = filterVisibleCharactersInFrame(
+        blenderMeta?.characters_in_frame,
+        shot.shot_type,
+      );
+      const hasSpeakableDialogue = hasDirectorSpeakableDialogue(shot.dialogue);
+      const hasMetadataChars = Array.isArray(blenderMeta?.characters_in_frame);
+      const isSpeakerInFrame =
+        hasSpeakableDialogue &&
+        isDialogueSpeakerVisibleInShot(
+          shot,
+          sequence,
+          hasMetadataChars ? charactersInFrame : undefined,
+        );
+      const hasOnScreenDialogue = hasSpeakableDialogue && isSpeakerInFrame;
+      const hasOffScreenDialogue = hasSpeakableDialogue && !isSpeakerInFrame;
+
+      let voiceAudioPath: string | undefined;
+      let usedVoiceConversion = false;
+      let whisperWords: Awaited<
+        ReturnType<ShotAssembler["detectWhisperWordTimestamps"]>
+      > = null;
+
+      if (hasSpeakableDialogue && ctx.audioProvider && shot.dialogue) {
+        const char = sequence.characters.find(
+          (c) => c.id === shot.dialogue!.speaker_id,
+        );
+        const voiceRef = await resolveVoiceRef(
+          char?.voice_ref_wav,
+          char,
+          sequence,
+          ctx.getVaultDir(sequence.movie_id, sequence),
+        );
+        const rawVideoPath = manifestShot.video_path
+          ? path.isAbsolute(manifestShot.video_path)
+            ? manifestShot.video_path
+            : path.resolve(outDir, manifestShot.video_path)
+          : path.join(shotOutDir, "motion.mp4");
+        const videoHasAudio =
+          hasOnScreenDialogue &&
+          fsSync.existsSync(rawVideoPath) &&
+          (await ctx.hasAudioStream(rawVideoPath));
+
+        const targetSpeechPath = path.join(shotOutDir, "speech.mp3");
+        if (videoHasAudio && !ctx.options.useTts) {
+          if (ctx.options.autoTrim !== false) {
+            whisperWords = await ctx.shotAssembler.detectWhisperWordTimestamps(
+              rawVideoPath,
+              shotOutDir,
+            );
+          }
+          try {
+            const convertedPath = await ctx.audioProvider.convertVoice(
+              rawVideoPath,
+              voiceRef,
+            );
+            await fs.copyFile(convertedPath, targetSpeechPath);
+            voiceAudioPath = targetSpeechPath;
+            usedVoiceConversion = true;
+          } catch {
+            // Fall through to TTS below
+          }
+        }
+
+        if (!voiceAudioPath) {
+          const rawTtsPath = path.join(shotOutDir, "speech_tts_raw.mp3");
+          try {
+            if (ctx.audioProvider.generateTTS) {
+              const ttsBuf = await ctx.audioProvider.generateTTS(
+                shot.dialogue.text,
+                voiceRef,
+              );
+              await fs.writeFile(rawTtsPath, ttsBuf);
+            } else {
+              const genPath = await ctx.audioProvider.generateSpeech(
+                shot.dialogue.text,
+                voiceRef,
+              );
+              await fs.copyFile(genPath, rawTtsPath);
+            }
+          } catch {
+            const genPath = await ctx.audioProvider.generateSpeech(
+              shot.dialogue.text,
+              voiceRef,
+            );
+            await fs.copyFile(genPath, rawTtsPath);
+          }
+          if (
+            hasOffScreenDialogue &&
+            !ctx.options.useTts &&
+            ctx.audioProvider.convertAudioVoice &&
+            voiceRef
+          ) {
+            try {
+              const vcPath = await ctx.audioProvider.convertAudioVoice(
+                rawTtsPath,
+                voiceRef,
+              );
+              await fs.copyFile(vcPath, targetSpeechPath);
+            } catch {
+              await fs.copyFile(rawTtsPath, targetSpeechPath);
+            }
+          } else {
+            await fs.copyFile(rawTtsPath, targetSpeechPath);
+          }
+          voiceAudioPath = targetSpeechPath;
+        }
+        manifestShot.voice_audio_path = path.relative(outDir, voiceAudioPath);
+      }
+
+      let trimStartSec: number | undefined;
+      let trimEndSec: number | undefined;
+      if (
+        usedVoiceConversion &&
+        !hasOffScreenDialogue &&
+        voiceAudioPath &&
+        ctx.options.autoTrim !== false
+      ) {
+        const rawBounds =
+          await ctx.shotAssembler.detectSpeechBounds(voiceAudioPath);
+        const bounds = rawBounds
+          ? trimRepeatedSpeechTail(
+              rawBounds,
+              shot.dialogue?.text,
+              whisperWords,
+            )
+          : null;
+        if (bounds) {
+          const autoTrim = computeDialogueAutoTrimWindow(bounds);
+          trimStartSec = autoTrim.trimStartSec;
+          trimEndSec = autoTrim.trimEndSec;
+        }
+      }
+
+      const dialogueOffset = usedVoiceConversion
+        ? 0
+        : (shot.audio?.dialogue_timing?.start_offset_s ??
+          shot.handle_pre_seconds ??
+          0);
+      const speakerChar = shot.dialogue?.speaker_id
+        ? sequence.characters.find((c) => c.id === shot.dialogue!.speaker_id)
+        : undefined;
+      const voiceFilter =
+        hasOffScreenDialogue &&
+        shouldApplySpeakerphoneFilter(shot, scene, sequence, speakerChar)
+          ? "speakerphone"
+          : undefined;
+
+      await writeJsonAtomic(path.join(shotOutDir, "audio_meta.json"), {
+        voiceAudioPath: voiceAudioPath
+          ? path.relative(outDir, voiceAudioPath)
+          : null,
+        usedVoiceConversion,
+        dialogueOffset,
+        voiceFilter: voiceFilter || null,
+        trimStartSec: trimStartSec ?? null,
+        trimEndSec: trimEndSec ?? null,
+      });
+
+      generatedShots.push(shot.shot_id);
+    } catch (e) {
+      failedShots.push({
+        shot_id: shot.shot_id,
+        error: (e as Error)?.message || String(e),
+      });
+    }
+  }
+
+  await persistMotionManifestAndSequence(outDir, manifest, sequence);
+  return { generated_shots: generatedShots, failed_shots: failedShots };
+}
+
+export async function assembleDirectorOutputs(
+  ctx: DirectorStageContext,
+  sequence: DirectorSequence,
+  manifest: RenderManifest,
+  options?: {
+    shotId?: string;
+    assembleMovie?: boolean;
+    skipAmbient?: boolean;
+    lensPass?: LensPassPreset;
+    finalUpscale?: number;
+    upscaleStage?: "shot" | "final";
+  },
+): Promise<AtomicAssembleResult> {
+  const outDir = ctx.getOutputDir(sequence.movie_id);
+  const allSceneShots = (sequence.scenes || []).flatMap((sc) =>
+    (sc.shots || []).map((shot) => ({ scene: sc, shot })),
+  );
+
+  const assembledShotPaths: string[] = [];
+  const assembledShotIds: string[] = [];
+  const failedShots: Array<{ shot_id: string; error: string }> = [];
+
+  for (const { scene, shot } of allSceneShots) {
+    const manifestShot = manifest.shots.find((s) => s.shot_id === shot.shot_id);
+    const shotOutDir = path.join(outDir, "shots", shot.shot_id);
+    const finalShotVideoPath = path.join(shotOutDir, "final_shot.mp4");
+
+    if (options?.shotId && !matchShotId(options.shotId, shot.shot_id)) {
+      const existingPath = manifestShot?.assembled_path
+        ? path.join(outDir, manifestShot.assembled_path)
+        : finalShotVideoPath;
+      if (fsSync.existsSync(existingPath)) {
+        assembledShotPaths.push(existingPath);
+      }
+      continue;
+    }
+
+    const rawVideoPath = manifestShot?.video_path
+      ? path.isAbsolute(manifestShot.video_path)
+        ? manifestShot.video_path
+        : path.resolve(outDir, manifestShot.video_path)
+      : path.join(shotOutDir, "motion.mp4");
+
+    if (!fsSync.existsSync(rawVideoPath)) {
+      failedShots.push({
+        shot_id: shot.shot_id,
+        error: `Missing video file at ${rawVideoPath}`,
+      });
+      continue;
+    }
+
+    try {
+      await fs.mkdir(shotOutDir, { recursive: true });
+      let audioMeta: any = null;
+      const audioMetaPath = path.join(shotOutDir, "audio_meta.json");
+      if (fsSync.existsSync(audioMetaPath)) {
+        audioMeta = JSON.parse(await fs.readFile(audioMetaPath, "utf-8"));
+      }
+
+      let voiceAudioPath: string | undefined;
+      if (audioMeta?.voiceAudioPath) {
+        const cand = path.isAbsolute(audioMeta.voiceAudioPath)
+          ? audioMeta.voiceAudioPath
+          : path.join(outDir, audioMeta.voiceAudioPath);
+        if (fsSync.existsSync(cand)) voiceAudioPath = cand;
+      } else if (manifestShot?.voice_audio_path) {
+        const cand = path.isAbsolute(manifestShot.voice_audio_path)
+          ? manifestShot.voice_audio_path
+          : path.join(outDir, manifestShot.voice_audio_path);
+        if (fsSync.existsSync(cand)) voiceAudioPath = cand;
+      } else {
+        const defaultSpeech = path.join(shotOutDir, "speech.mp3");
+        if (fsSync.existsSync(defaultSpeech)) voiceAudioPath = defaultSpeech;
+      }
+
+      const ambientAudioPath = manifestShot?.ambient_audio_path
+        ? path.join(outDir, manifestShot.ambient_audio_path)
+        : undefined;
+      const speakerChar = shot.dialogue?.speaker_id
+        ? sequence.characters.find((c) => c.id === shot.dialogue!.speaker_id)
+        : undefined;
+      const defaultVoiceFilter =
+        shot.dialogue?.off_screen &&
+        shouldApplySpeakerphoneFilter(shot, scene, sequence, speakerChar)
+          ? "speakerphone"
+          : undefined;
+
+      await ctx.shotAssembler.assembleShot(rawVideoPath, {
+        outputPath: finalShotVideoPath,
+        voiceAudioPath,
+        voiceFilter: audioMeta?.voiceFilter ?? defaultVoiceFilter,
+        dialogueOffsetSec:
+          audioMeta?.dialogueOffset ??
+          shot.audio?.dialogue_timing?.start_offset_s ??
+          shot.handle_pre_seconds ??
+          0,
+        ambientAudioPath,
+        skipAmbient: options?.skipAmbient ?? ctx.options.skipAmbient,
+        trimStartSec: audioMeta?.trimStartSec ?? undefined,
+        trimEndSec: audioMeta?.trimEndSec ?? undefined,
+      });
+
+      if (manifestShot) {
+        manifestShot.assembled_path = path.relative(outDir, finalShotVideoPath);
+      }
+      assembledShotPaths.push(finalShotVideoPath);
+      assembledShotIds.push(shot.shot_id);
+    } catch (e) {
+      failedShots.push({
+        shot_id: shot.shot_id,
+        error: (e as Error)?.message || String(e),
+      });
+    }
+  }
+
+  await persistMotionManifestAndSequence(outDir, manifest, sequence);
+
+  const finalMoviePath = path.join(outDir, "final_movie.mp4");
+  const shouldConcatMovie = !(options?.shotId && options?.assembleMovie === false);
+  if (shouldConcatMovie && assembledShotPaths.length > 0) {
+    const lensPass: LensPassPreset =
+      options?.lensPass ?? ctx.options.lensPass ?? "none";
+    const upscaleStage =
+      options?.upscaleStage ?? ctx.options.upscaleStage ?? "shot";
+    const finalUpscaleFactor =
+      options?.finalUpscale ??
+      (upscaleStage === "final"
+        ? ctx.options.videoUpscale ?? ctx.options.upscale
+        : undefined);
+    const finalVideoUpscaler =
+      finalUpscaleFactor && finalUpscaleFactor > 1
+        ? ctx.createVideoUpscaler()
+        : undefined;
+    await concatenateDirectorMovie(
+      outDir,
+      assembledShotPaths,
+      sequence,
+      manifest,
+      finalMoviePath,
+      {
+        lensPass,
+        finalUpscale: finalUpscaleFactor,
+        videoUpscaler: finalVideoUpscaler,
+      },
+    );
+  }
+
+  return {
+    assembled_shots: assembledShotIds,
+    final_movie_path:
+      shouldConcatMovie && fsSync.existsSync(finalMoviePath)
+        ? finalMoviePath
+        : null,
+    failed_shots: failedShots,
+  };
+}
+
+/**
+ * Automated Rough-Cut Editor (`director edit`):
+ * 1. Locks the dialogue spine on V1/A1 so zero dialogue is ever lost.
+ * 2. Converts silent reaction & prop insert shots into V2 B-roll cutaways (L/J-cuts) over continuous V1 audio.
+ * 3. Auto-trims silence handles outside [t_start - 0.25s, t_end + 0.35s] on every dialogue clip.
+ * 4. Exports `edited_movie.mp4` along with multi-track `edl.json`, `timeline.otio`, and `timeline.fcpxml`.
+ */
+export async function editMovie(
+ctx: DirectorStageContext,
+sequence: DirectorSequence,
+manifest?: RenderManifest,
+options: RoughCutOptions = {},
+): Promise<RoughCutResult> {
+  const outDir = path.join(
+    ctx.options.outputDir || "./output",
+    ctx.options.movieId || sequence.movie_id,
+    "director",
+  );
+  const editor = new RoughCutEditor(ctx.shotAssembler);
+  const result = await editor.editMovie(sequence, manifest, outDir, options);
+
+  const edlPath = path.join(outDir, "edl.json");
+  const otioPath = path.join(outDir, "timeline.otio");
+  const fcpxmlPath = path.join(outDir, "timeline.fcpxml");
+
+  await fs.writeFile(edlPath, JSON.stringify(result.edl, null, 2));
+  await fs.writeFile(otioPath, exportOTIO(result.edl));
+  await fs.writeFile(fcpxmlPath, exportFCPXML(result.edl));
+
+  return result;
+}
+
+export async function extractVideoMidFrames(
+  videoFilePath: string,
+  durationSec: number,
+  shotOutDir: string,
+): Promise<Buffer[]> {
+  try {
+    if (!fsSync.existsSync(videoFilePath)) {
+      return [];
+    }
+    const qaFramesDir = path.join(shotOutDir, "qa_frames");
+    await fs.mkdir(qaFramesDir, { recursive: true });
+    const safeDur = Math.max(1.0, durationSec || 3.0);
+    const timestamps = [safeDur * 0.25, safeDur * 0.5, safeDur * 0.75];
+    const frames: Buffer[] = [];
+    for (let i = 0; i < timestamps.length; i++) {
+      const ts = timestamps[i].toFixed(2);
+      const framePath = path.join(qaFramesDir, `qa_frame_${i + 1}.png`);
+      await execAsync(
+        `ffmpeg -y -ss ${ts} -i "${videoFilePath}" -frames:v 1 -q:v 2 "${framePath}"`,
+      );
+      if (fsSync.existsSync(framePath)) {
+        const buf = await fs.readFile(framePath);
+        if (buf && buf.length > 0) {
+          frames.push(buf);
+        }
+      }
+    }
+    return frames;
+  } catch {
+    return [];
+  }
+}
+

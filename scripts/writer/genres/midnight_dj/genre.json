@@ -1,0 +1,137 @@
+{
+    "genre_id": "midnight_dj",
+    "display_name": "The Midnight Radio DJ",
+    "description": "A graveyard-shift FM radio host in a dim soundproof broadcast booth fielding live calls from stranded drivers and insomnia witnesses across a stormy highway network. Audio-driven suspense, illuminated ON AIR signage, and neon rain b-roll montage cutaways.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Graveyard Shift",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the late-night booth: rain against acoustic glass, glowing ON AIR sign, host cueing up the call-in line. First caller dials in from a stormy highway with an unusual roadside observation (Fair Play: the radio station frequency/tower location is established early)."
+            },
+            {
+                "id": "part_2",
+                "name": "The Roadside Anomaly",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Caller describes an abandoned vehicle or strange occurrence on Route 9. Atmospheric b-roll montage of rain-soaked highway. The caller's background audio bed reveals an acoustic detail that alarms the host."
+            },
+            {
+                "id": "part_3",
+                "name": "The Studio Proximity",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Host mutes the on-air feed to confer with the station producer or check weather radar. The storm noise outside the studio matches the caller's live audio with zero delay."
+            },
+            {
+                "id": "part_4",
+                "name": "The Final Transmission",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Checkmate: The caller reveals they are parked directly outside the studio's transmission tower. Final mic cut or chilling sign-off as the broadcast tower light flashes through the blinds."
+            }
+        ],
+        "rules": [
+            "Single on-camera host inside the broadcast studio booth",
+            "Callers and station producer are declared with presence: voice_only with rain/highway audio_beds",
+            "Broadcast graphics declared in == GRAPHICS == (^ON_AIR_BANNER, ^STATION_BUG, ^CALLER_ID)",
+            "Every beat declares on_air: true | false states",
+            "Montage beats of rain-slicked highway declared with mode: montage",
+            "The solving acoustic clue must be shown in Part 1 before the reveal in Part 4 (Fair Play rule)",
+            "Dialogue must remain under micro-video limits (<140 words in parts 1-3, <100 words in part 4)"
+        ]
+    },
+    "schema_extensions": {
+        "graphics": "^ON_AIR_BANNER, ^STATION_BUG, ^CALLER_ID for radio broadcast overlays",
+        "beat.on_air": "on_air: true for live broadcast, on_air: false for off-mic studio beats",
+        "beat.mode": "mode: montage for highway cutaways",
+        "motifs": "&HIGHWAY_RAIN for rain-slicked asphalt atmosphere"
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "daylight exterior shots",
+            "large crowded studio audience",
+            "fast kinetic action chases"
+        ],
+        "required_per_part": [
+            "1 ECU insert of audio mixer fader, broadcast mic, or glowing ON AIR sign",
+            "1 atmospheric b-roll cutaway of rainy highway headlights"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "late_night_radio_station",
+        "supported": [
+            {
+                "trope_id": "late_night_radio_station",
+                "display_name": "Late-Night Independent Radio Broadcast Booth",
+                "description": "Sound-damped acoustic studio with sound isolation wedge panels on dark walls, a heavy curved broadcast console with illuminated ON AIR sign, dynamic microphone on articulated boom arm, turntable and audio cartridge units, cue headphones, and venetian-blinded window overlooking city nightscape.",
+                "lighting_preset": "radio_broadcast_booth",
+                "dressing_kits": [
+                    "radio_console_suite",
+                    "on_air_light",
+                    "mic_boom_arm",
+                    "venetian_blinds"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "C1",
+            "PL",
+            "VO"
+        ],
+        "secondary_axes": [
+            "DK",
+            "PR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 1,
+            "max_on_camera": 1,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "posture_lock": "seated",
+            "min_zones": 1
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true,
+            "motivated_lighting_only": true
+        },
+        "coverage_defaults": {
+            "subject": "HOST",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "ECU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Solo Booth Host (C1) + Seated Posture Lock (PL): Keep the DJ seated at the mixing console under warm practical booth lighting (`ON AIR` lamp, VU meters) while callers speak strictly off-screen `(O.S.)` / `(V.O.)`."
+        ]
+    }
+}

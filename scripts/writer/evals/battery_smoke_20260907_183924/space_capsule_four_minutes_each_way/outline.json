@@ -1,0 +1,331 @@
+{
+  "title": "LIGHT-MINUTES",
+  "genre_id": "space_capsule",
+  "logline": "During a solo Mars-return burn, an astronaut trapped by an 8-minute radio delay realizes Mission Control's automated commands will strand her in deep space, forcing her to stop asking questions and start predicting the past to execute a manual dead-reckoning burn.",
+  "setting": {
+    "set_id": "deep_space_capsule",
+    "exists_in_catalog": false,
+    "slug": "INT. DEEP SPACE COMMAND CAPSULE - NIGHT",
+    "desc": "A claustrophobic, conical deep-space return capsule cockpit (2.4m wide x 2.8m deep x 2.2m high). Packed with instrument racks, avionics consoles, amber warning annunciators, overhead circuit breakers, and a central quartz viewport facing the starfield. At the center is an inclined carbon-composite acceleration couch locking the pilot in place.",
+    "zones": [
+      "couch_pilot_zone",
+      "main_console_zone",
+      "viewport_zone",
+      "breaker_overhead_zone"
+    ],
+    "missing_set_description": "A hyper-detailed, pressurized solo deep space command capsule interior (2.4m x 2.8m x 2.2m). North wall contains the primary avionics flight console ($PRIMARY_TELEMETRY_DISPLAY, $ANALOG_CHRONOMETER) and the 0.6m quartz viewport with optical reticle grid ($VIEWPORT_RETICLE). Center contains the pilot acceleration couch reclined at 35 degrees with 5-point safety harness. Ceiling/overhead features a bank of high-voltage circuit breakers and the guarded red manual override switch ($MANUAL_OVERRIDE_SWITCH). East and West walls feature modular avionics racks, thermal insulation blanket quilting, exposed conduit bundles, and emergency survival kits. Lighting consists of tactical cockpit backlights shifting from cool lunar cyan to high-contrast emergency amber strobe.",
+    "missing_set_spec": {
+      "set_id": "deep_space_capsule",
+      "slug": null,
+      "description": "Claustrophobic solo command capsule cockpit for deep space trajectory burns.",
+      "dimensions_m": [
+        2.4,
+        2.8,
+        2.2
+      ],
+      "walls": {
+        "east": "Modular electronics racks, quilted thermal insulation blankets, Velcro equipment patches, and emergency oxygen reserve regulators.",
+        "north": "Primary avionics instrument dash with CRT vector telemetry displays, analog gauges, master alarm panel, and a 60cm circular quartz viewport facing deep space.",
+        "south": "Pressure bulkhead hatch with docking ring mechanical locks, umbilical cable conduits, and stowed atmospheric scrubbers.",
+        "west": "Auxiliary circuit breaker panel, communications transponder unit, storage lockers, and cabin pressure equalization manifold."
+      },
+      "zones": [
+        {
+          "id": "couch_pilot_zone",
+          "posture": "seated",
+          "furniture": "Carbon-composite acceleration pilot couch reclined at 35 degrees with 5-point harness",
+          "facing": "north",
+          "wall": "south",
+          "role": "primary_seating"
+        },
+        {
+          "id": "main_console_zone",
+          "posture": "seated",
+          "furniture": "Avionics instrument console with CRT monitors and flight throttle interface",
+          "facing": "south",
+          "wall": "north",
+          "role": "flight_controls"
+        },
+        {
+          "id": "viewport_zone",
+          "posture": "seated",
+          "furniture": "Optical quartz reticle viewport looking out to Mars and starfield",
+          "facing": "north",
+          "wall": "north",
+          "role": "celestial_navigation"
+        },
+        {
+          "id": "breaker_overhead_zone",
+          "posture": "seated",
+          "furniture": "Overhead electrical breaker rack and emergency toggle bus",
+          "facing": "north",
+          "wall": "north",
+          "role": "manual_override"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$PRIMARY_TELEMETRY_DISPLAY",
+          "placement_type": "surface",
+          "zone": "main_console_zone",
+          "surface": "main_console",
+          "character": null,
+          "prompt": "Glow-etched flat CRT telemetry screen showing oxidizer pressure and delta-V decay.",
+          "role": "solving_clue"
+        },
+        {
+          "id": "$ANALOG_CHRONOMETER",
+          "placement_type": "surface",
+          "zone": "main_console_zone",
+          "surface": "main_console",
+          "character": null,
+          "prompt": "Mechanical spring-wound clock with sweep seconds hand.",
+          "role": "hero"
+        },
+        {
+          "id": "$MANUAL_OVERRIDE_SWITCH",
+          "placement_type": "surface",
+          "zone": "breaker_overhead_zone",
+          "surface": "breaker_overhead",
+          "character": null,
+          "prompt": "Guarded red manual emergency override toggle.",
+          "role": "hero"
+        },
+        {
+          "id": "$VIEWPORT_RETICLE",
+          "placement_type": "surface",
+          "zone": "viewport_zone",
+          "surface": "viewport_frame",
+          "character": null,
+          "prompt": "Etched quartz reticle with alignment crosshairs.",
+          "role": "hero"
+        },
+        {
+          "id": "$FLIGHT_KNEEBOARD",
+          "placement_type": "held",
+          "zone": null,
+          "surface": null,
+          "character": "@VALERIE",
+          "prompt": "Aluminum flight kneeboard with orbital burn scratch notes.",
+          "role": "hero"
+        },
+        {
+          "id": "$GREASE_PENCIL",
+          "placement_type": "held",
+          "zone": null,
+          "surface": null,
+          "character": "@VALERIE",
+          "prompt": "Tethered grease pencil for flight calculations.",
+          "role": "hero"
+        },
+        {
+          "id": "$THROTTLE_YOKE",
+          "placement_type": "held",
+          "zone": null,
+          "surface": null,
+          "character": "@VALERIE",
+          "prompt": "Molded twin-grip manual flight controller.",
+          "role": "hero"
+        }
+      ],
+      "lighting": {
+        "contrast": "High-contrast dramatic chiaroscuro with deep cockpit shadows and bright gauge reflections",
+        "fill": "Faint amber ambient bounce from overhead emergency annunciator panel",
+        "key": "Cool cyan instrument console uplight across pilot visor and face",
+        "palette": "Cyan CRT glow, hazardous amber, brushed titanium gray, vacuum black with starlight"
+      },
+      "compatible_archetypes": [
+        "interior_standing_1p",
+        "spacecraft_cockpit"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@VALERIE",
+      "sex": "female",
+      "age": "30s",
+      "role": "Solo Return Pilot & Flight Engineer",
+      "dna": "Lean, focused solo astronaut in her late 30s with sweat-beaded temples, determined hazel eyes behind a gold-tinted polycarbonate visor, tight jaw, hair pulled into a severe dark flight cap beneath an IVA pressurized helmet. Restrained, hyper-disciplined posture locked into an angled carbon-composite acceleration couch.",
+      "voice": "Low-register, crisp cadence with clipped radio terminology and steady breathing that sharpens under pressure.",
+      "wardrobe_default": "Pressurized white-and-charcoal IVA flight suit with locking ring neck collar, reflective gold visor, blue shoulder mission patches, 5-point harness webbing, and wrist telemetry cuffs.",
+      "engine": "To survive and reach Earth through hyper-rational deduction and absolute trust in physical mechanics over bureaucratic ground consensus.",
+      "tics": [
+        "Rhythmic tapping of gloved index finger on the throttle yoke casing",
+        "Quick, involuntary micro-glances up at the analog chronometer sweep hand every 15 seconds",
+        "Brief breath-holding when throwing high-resistance toggles"
+      ],
+      "mask_crack": "A sharp, ragged exhalation that fogs the lower inside lip of her gold helmet visor when Houston's voice cheerfully confirms the exact obsolete advice she already predicted.",
+      "gait": "Stationary — zero locomotion. Torso and limbs rigidly strapped into the 35-degree acceleration couch; movements confined to precise, heavy-glove arm extensions to console panels and deliberate head tilts toward the viewport.",
+      "business_default": "Resting right gloved hand on the twin-grip throttle yoke while gripping a china marker grease pencil against the flight kneeboard",
+      "softening_target": "A small silver wedding band taped securely to the exterior wrist seam of her flight glove, gleaming under the cockpit's amber warning LED.",
+      "voice_profile": "Crisp, low-register, steady cadence with clipped radio terminology that grows increasingly sharp and prophetically calm as she stops asking questions.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@HOUSTON",
+      "sex": "male",
+      "age": "40s",
+      "role": "CapCom / Mission Flight Director",
+      "dna": "Unseen ground controller; mid-40s veteran flight director speaking through a high-gain deep space audio link with procedural warmth that gradually frays into institutional paralysis.",
+      "voice": "Baritone flight controller processed through narrowband military UHF bandpass filter, subtle 60Hz hum, and squelch chirps.",
+      "wardrobe_default": "Mission Control headset and short-sleeve flight operations polo (voice-only presence).",
+      "engine": "To enforce flight manual safety checklists and prevent unauthorized pilot intervention from 72 million kilometers away.",
+      "tics": [
+        "Procedural pause before relaying telemetry confirmations",
+        "Audible background shuffle of paper flight binders and mission control console chatter over open mic"
+      ],
+      "mask_crack": "A sudden half-second stutter in vocal cadence when the ground telemetry finally catches up to Valerie's 8-minute-old prediction.",
+      "gait": "N/A (voice-only audio feed from Earth)",
+      "business_default": "N/A (voice-only presence)",
+      "softening_target": "Addressing Valerie by her callsign 'Val' with genuine parental warmth right before delivering obsolete, fatal instructions.",
+      "voice_profile": "Baritone, processed through narrowband military UHF bandpass filter, subtle 60Hz hum, rhythmic transmission chirps, and speed-of-light audio buffer noise.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Deep space RF hiss, carrier frequency hum, 8-minute speed-of-light delay buffer, and intermittent ground-station squelch chirps",
+        "claimed": "Real-time orbital tracking and mission control flight guidance from Houston CapCom"
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$PRIMARY_TELEMETRY_DISPLAY",
+      "prompt": "Glow-etched flat CRT avionics screen displaying green vector graphics of capsule trajectory, oxidizer manifold B pressure (declining from 35.0 to 31.8 bar), and delta-V budget.",
+      "narrative_role": "solving_clue",
+      "initial_placement": "surface({main_console_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$ANALOG_CHRONOMETER",
+      "prompt": "Heavy-duty mechanical spring-wound aircraft clock with luminous green sweep hand, countdown bezel, and matte-black knurled crown.",
+      "narrative_role": "Mechanical timing anchor used for dead-reckoning burn calculations independent of the delayed ground sync clock.",
+      "initial_placement": "surface({main_console_zone}, top_right)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$MANUAL_OVERRIDE_SWITCH",
+      "prompt": "High-torque anodized red mechanical toggle switch protected by a spring-loaded striped yellow safety guard.",
+      "narrative_role": "Bypasses the automated flight computer sequencer and locks thruster control directly to the pilot yoke.",
+      "initial_placement": "surface({breaker_overhead_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$FLIGHT_KNEEBOARD",
+      "prompt": "Curved aluminum kneeboard strapped to Valerie's right thigh containing laminated burn trajectory charts and orbital burn scratch paper.",
+      "narrative_role": "Physical surface where Valerie drafts her predicted Houston dialogue and calculates manual burn vector.",
+      "initial_placement": "held(@VALERIE)",
+      "held_by": "@VALERIE",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$GREASE_PENCIL",
+      "prompt": "Thick black china marker grease pencil with peeling paper wrap, tethered by an elastic lanyard to the pilot kneeboard.",
+      "narrative_role": "Writing instrument paired with the flight kneeboard used to mark trajectory angles and transmission timestamps.",
+      "initial_placement": "held(@VALERIE)",
+      "held_by": "@VALERIE",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$VIEWPORT_RETICLE",
+      "prompt": "Circular double-pane quartz observation viewport etched with concentric optical reticle grid markings framing distant star fields and the Martian crescent.",
+      "narrative_role": "Visual reference point for manual celestial attitude alignment during the dead-reckoning burn.",
+      "initial_placement": "surface({viewport_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$THROTTLE_YOKE",
+      "prompt": "Twin-grip molded carbon manual flight controller with push-to-talk thumb trigger and tactile detent throttle lever.",
+      "narrative_role": "Primary manual flight controller used by Valerie to execute the Trans-Earth Injection burn.",
+      "initial_placement": "held(@VALERIE)",
+      "held_by": "@VALERIE",
+      "persists": false,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "Commander Valerie Vance discovers a critical oxidizer manifold pressure bleed 16 minutes prior to the irreversible Trans-Earth Injection burn, operating under an insurmountable 8-minute round-trip communication latency with Mission Control.",
+  "status_quo_baseline": "Standard mission protocol dictates that solo pilots must defer to Houston's automated flight computer telemetry and automated purge sequences during high-velocity transfer burns.",
+  "anomaly_or_flaw": "The automated flight diagnostic interprets the oxidizer manifold pressure decay as a transient transducer glitch and queues an automated system purge that will vent all remaining reaction mass into vacuum. Houston's 8-minute round-trip speed-of-light delay guarantees that ground control's diagnostic command will arrive only after the burn window has closed and the propellant is vented.",
+  "dramatic_reversal": "Valerie severs the automated telemetry umbilical, predicts Houston's fatal diagnostic order minutes before it arrives, and executes a manual dead-reckoning burn using star-alignment reticles and a mechanical chronometer.",
+  "crime": "Commander Valerie Vance discovers a critical oxidizer manifold pressure bleed 16 minutes prior to the irreversible Trans-Earth Injection burn, operating under an insurmountable 8-minute round-trip communication latency with Mission Control.",
+  "alibi": "Standard mission protocol dictates that solo pilots must defer to Houston's automated flight computer telemetry and automated purge sequences during high-velocity transfer burns.",
+  "flaw": "The automated flight diagnostic interprets the oxidizer manifold pressure decay as a transient transducer glitch and queues an automated system purge that will vent all remaining reaction mass into vacuum. Houston's 8-minute round-trip speed-of-light delay guarantees that ground control's diagnostic command will arrive only after the burn window has closed and the propellant is vented.",
+  "columbo_turn": "Valerie severs the automated telemetry umbilical, predicts Houston's fatal diagnostic order minutes before it arrives, and executes a manual dead-reckoning burn using star-alignment reticles and a mechanical chronometer.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "T-16:00 to Trans-Earth Injection (TEI) Burn Window (14:00:00 UTC)",
+    "discovery_time": "T-15:45 to TEI Burn Window (14:00:15 UTC)",
+    "claimed_timeline": "14:00:00 (T-16:00) - Pre-burn automated check begins; Houston assumes telemetry is nominal and automated sequencer will fire at 14:16:00; 14:08:00 (T-08:00) - Houston receives Valerie's initial T-16m check-in, diagnoses the pressure drop as a sensor calibration bias, and transmits an order to run a 5-minute diagnostic; 14:16:00 (T-00:00) - Houston's diagnostic order arrives at capsule after the orbital window has shut.",
+    "actual_timeline": "14:00:15 (T-15:45) - Valerie detects 0.42 bar/min oxidizer seal pressure bleed on $PRIMARY_TELEMETRY_DISPLAY; 14:04:00 (T-12:00) - Manifold B pressure drops below critical 32 bar threshold and automated flight computer arms destructive purge; 14:08:00 (T-08:00) - Houston's obsolete 14:00:00 'All systems nominal' transmission arrives; Valerie stops reacting and records a predictive transmission refuting Houston's upcoming diagnostic orders; 14:12:00 (T-04:00) - Valerie isolates the comm umbilical, manually aligns constellation Cygnus on $VIEWPORT_RETICLE, and prepares manual override; 14:16:00 (T-00:00) - Houston's delayed diagnostic order arrives simultaneously with Valerie throwing $MANUAL_OVERRIDE_SWITCH and firing $THROTTLE_YOKE; 14:24:00 (T+08:00) - Houston receives Valerie's Part 3 prediction and confirmation of successful Trans-Earth Injection.",
+    "physical_rate_or_duration": "Electromagnetic signal propagation speed c = 299,792 km/s across 71.95 million km yields 240 seconds (4.0 minutes) one-way light delay, creating an exact 480-second (8.0-minute) round-trip transmission latency. Physical oxidizer seal cryogenic leakage rate = 0.42 bar/min under 35 bar head pressure, depleting the 12 bar safety margin in exactly 28.5 minutes (rendering automated delayed intervention fatal at T-00:00).",
+    "causal_exclusivity": "The pressure drop is uniquely isolated to OMS Manifold B mechanical seat valve seal shrinkage caused by the Mars shadow eclipse transition at 13:58 UTC. No digital bus glitch or transducer error could account for the concurrent physical pressure bleed rate and delta-V decay. Relying on round-trip consensus with Earth guarantees reserve oxidizer depletion beyond the non-recoverable Trans-Earth Injection window, proving that manual pilot intervention is causally exclusive and mandatory."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Burn Check",
+      "dramatic_goal": "Establish the routine isolation of deep-space flight: Valerie Vance is strapped into the acceleration couch, helmet visor down, verifying telemetry gauges before the Trans-Earth Injection burn. Mission Control transmits on an 8-minute round-trip delay. Valerie discovers a 0.42 bar/min oxidizer seal pressure bleed on $PRIMARY_TELEMETRY_DISPLAY and transmits her initial anomaly report to Houston, noting the 4-minute one-way light lag.",
+      "key_props_used": [
+        "$PRIMARY_TELEMETRY_DISPLAY",
+        "$ANALOG_CHRONOMETER",
+        "$FLIGHT_KNEEBOARD",
+        "$GREASE_PENCIL",
+        "$THROTTLE_YOKE"
+      ],
+      "part_cliffhanger": "Valerie logs the telemetry pressure decay and transmits to Earth, realizing her question will take four minutes to reach Houston—and Houston's reply won't reach her until the burn window is half gone."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Telemetry Drift",
+      "dramatic_goal": "The anomaly compounds: cabin warning lights flip to amber as the oxidizer pressure drops below 32 bar. Houston's first delayed response finally arrives—answering her initial check-in from 8 minutes ago with obsolete reassurance. Valerie realizes the automated purge sequence programmed by Houston will vent all remaining oxidizer. She begins drafting calculations on $FLIGHT_KNEEBOARD with $GREASE_PENCIL while strapped into the couch.",
+      "key_props_used": [
+        "$PRIMARY_TELEMETRY_DISPLAY",
+        "$FLIGHT_KNEEBOARD",
+        "$GREASE_PENCIL",
+        "$ANALOG_CHRONOMETER"
+      ],
+      "part_cliffhanger": "Valerie watches the automated flight computer arm the destructive oxidizer purge, knowing Houston is currently looking at eight-minute-old data and preparing to order the exact command that will strand her."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Radio Delay",
+      "dramatic_goal": "The structural turn: Houston's voice crackles over the radio ordering the standard 5-minute automated sensor diagnostic. Valerie stops asking questions and starts predicting. Speaking into the comms buffer, she delivers a transmission addressing Houston in their future, systematically refuting their checklist before they even transmit it, and announces she is switching to full manual control.",
+      "key_props_used": [
+        "$PRIMARY_TELEMETRY_DISPLAY",
+        "$MANUAL_OVERRIDE_SWITCH",
+        "$FLIGHT_KNEEBOARD",
+        "$VIEWPORT_RETICLE"
+      ],
+      "part_cliffhanger": "Valerie flips open the yellow safety guard of $MANUAL_OVERRIDE_SWITCH and begins the manual ignition countdown, having transmitted her final message to a Houston that won't hear it until her fate is sealed."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Manual Insertion",
+      "dramatic_goal": "Climax & Resolution: Valerie severs the automated umbilical, aligns the capsule manually against the starfield on $VIEWPORT_RETICLE, and throws $MANUAL_OVERRIDE_SWITCH. She executes the burn on manual throttle ($THROTTLE_YOKE) timed by $ANALOG_CHRONOMETER under crushing 3.2G acceleration. Her final transmission arrives in Houston eight minutes later, announcing successful Earth intercept as the blue marble reflects in her visor.",
+      "key_props_used": [
+        "$MANUAL_OVERRIDE_SWITCH",
+        "$THROTTLE_YOKE",
+        "$ANALOG_CHRONOMETER",
+        "$VIEWPORT_RETICLE",
+        "$PRIMARY_TELEMETRY_DISPLAY"
+      ],
+      "part_cliffhanger": "Visor reflection of the glowing blue curve of Earth as Valerie settles into cruising velocity, her voice echoing in Mission Control eight minutes in the past: 'Burn complete. Trajectory locked. See you in five months.'"
+    }
+  ]
+}

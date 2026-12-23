@@ -1,0 +1,133 @@
+{
+    "genre_id": "turing_session",
+    "display_name": "The Turing Session",
+    "description": "A sterile psychological two-hander between an interrogator and a synthetic or borderline subject across a stainless steel examination table. Focuses on subtle micro-acting, pupil dilation telemetry, vocal cadence slips, and intense close-up philosophical confrontation.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Baseline Calibration",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the clinical baseline test: examiner asks rapid-fire emotional associative questions while monitoring biometric telemetry. The subject responds with polished precision. A single micro-delay or pupil dilation anomaly is logged (Fair Play: the biometric sensor anomaly is shown in Part 1)."
+            },
+            {
+                "id": "part_2",
+                "name": "The Empathy Paradox",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The examiner escalates with paradox queries (morality, memory, grief). The subject flips the interrogation, pointing out the examiner's own physiological stress cues. Biometric readings oscillate."
+            },
+            {
+                "id": "part_3",
+                "name": "The Fabricated Memory",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The examiner introduces a physical artifact (photograph, childhood object) claiming it belongs to the subject. The subject's emotional composure falters, exposing a contradiction between reported memory and manufacturing dates."
+            },
+            {
+                "id": "part_4",
+                "name": "The Final Verdict",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Checkmate: The final question reveals the trap — the test wasn't evaluating the subject; it was evaluating the examiner. Final biometric signature lock and termination/certification signature."
+            }
+        ],
+        "rules": [
+            "Exactly TWO on-camera characters across a minimalist examination table (evaluator and synthetic subject)",
+            "A chief observer or supervisor behind the two-way mirror is declared with presence: voice_only",
+            "Biometric telemetry display, evaluation stylus, and dossier are declared $PROPS with placement",
+            "The solving biometric/memory anomaly must be shown via insert in Part 1 before the final reveal (Fair Play rule)",
+            "Dialogue must remain under micro-video limits (<140 words in parts 1-3, <100 words in part 4)"
+        ]
+    },
+    "schema_extensions": {
+        "beat.axis": "axis: DR_VOSS<->SYNTH_ARIA across the interrogation table",
+        "props.role": "role: solving_clue for the biometric monitor or memory artifact"
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "wide establishing room walk-around",
+            "action fight sequences",
+            "overly busy background clutter"
+        ],
+        "required_per_part": [
+            "1 ECU insert of pupil dilation, biometric graph, or twitching fingers",
+            "1 intense close-up on subject's impassive facial micro-expression"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "sci_fi_turing_cleanroom",
+        "supported": [
+            {
+                "trope_id": "sci_fi_turing_cleanroom",
+                "display_name": "Sci-Fi Turing Test Observation Cleanroom",
+                "description": "Sterile, minimalist containment chamber divided by reinforced floor-to-ceiling acoustic glass partition: polished epoxy floor, clean recessed LED ceiling grid emitting surgical diffuse daylight, minimalist white interrogation desk, and wall-mounted diagnostic telemetry screen.",
+                "lighting_preset": "turing_cleanroom",
+                "dressing_kits": [
+                    "cleanroom_glass_partition",
+                    "telemetry_wall_panel",
+                    "minimalist_interview_desk"
+                ],
+                "compatible_archetypes": [
+                    "office_desk_2p",
+                    "threshold_2p",
+                    "interview_seated_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "C2",
+            "LA"
+        ],
+        "secondary_axes": [
+            "PL",
+            "PR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 2,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "posture_lock": "seated",
+            "min_zones": 2
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "ECU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ],
+            "min_two_shots": 4
+        },
+        "constraint_directives": [
+            "Symmetrical Across-Table Evaluation (C2) & Unblinking Eyeline Lock (LA): Both evaluator and subject speak in every part across the partition/desk, contrasting micro-expressions and unblinking `ECU` eye-contact shots."
+        ]
+    }
+}

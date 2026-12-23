@@ -1,0 +1,118 @@
+{
+  "set_id": "police_morgue",
+  "summary": "Police morgue / medical examiner's autopsy room \u2014 7.0 \u00d7 8.0 \u00d7 3.0m. Long axis N-S. The defining feature is the WALL OF BODY DRAWERS along the east wall (12 refrigerated drawers in a 6\u00d72 grid) opposite a UTILITY COUNTER + SINK along the west wall, with a STAINLESS STEEL AUTOPSY TABLE in the dead center bearing a draped sheet over a body, an OVERHEAD EXAMINATION LAMP suspended above, and an instrument cart nearby.",
+  "description": "Police morgue / medical examiner's autopsy room \u2014 7.0 \u00d7 8.0 \u00d7\n3.0m. Long axis N-S. The defining feature is the WALL OF BODY\nDRAWERS along the east wall (12 refrigerated drawers in a 6\u00d72\ngrid) opposite a UTILITY COUNTER + SINK along the west wall,\nwith a STAINLESS STEEL AUTOPSY TABLE in the dead center bearing\na draped sheet over a body, an OVERHEAD EXAMINATION LAMP\nsuspended above, and an instrument cart nearby.\n\nCinematic vocabulary:\n  - The body reveal \u2014 sheet pulled back to expose face, the\n    loved-one identifies (or fails to)\n  - The autopsy in progress \u2014 Y-incision, ME at work over\n    the body, the visceral procedural beat\n  - The \"what killed her\" beat \u2014 ME explains cause of death\n    across the body to the detective\n  - The body wheel-in \u2014 gurney through doors with sheeted\n    body, the fresh case arriving\n  - The drawer reveal \u2014 ME pulls a drawer out (the iconic\n    body slides out on tray shot)\n  - The toe-tag close-up \u2014 tight on the tag with name + case #\n  - The shock at recognition \u2014 lover, sibling, child on the\n    slab, the moment realization hits\n  - The ME working alone late at night \u2014 listening to music\n    or talking to the corpse\n  - The detective + ME conversation across the table \u2014 the\n    exposition scene over the body\n  - The \"it's not who we thought\" reveal \u2014 the body isn't\n    the expected victim\n  - The fluorescent flicker \u2014 institutional cold-clinical\n    dread, the moment power shifts\n  - The wide shot of multiple bodies \u2014 mass casualty event,\n    every drawer occupied, the scope of the tragedy\n\nDistinguished from existing sets:\n  - vs hospital_or: NOT for living patients \u2014 dead body,\n    autopsy slab (not surgical table), no anesthesia or\n    IV equipment, no surgical lights (instead: a single\n    examination lamp), drawers along wall instead of\n    equipment cabinets.\n  - vs hospital_patient_room: bodies are dead, no medical\n    intervention, no patient care equipment.\n  - vs police_interrogation_room: medical/forensic context,\n    completely different visual vocabulary (stainless\n    steel + body drawers vs concrete + table+chairs).\n  - First set with: WALL OF 12 REFRIGERATED BODY DRAWERS in\n    a 6-column \u00d7 2-row grid; STAINLESS AUTOPSY TABLE (E-W\n    long-axis pedestal table with dark slab) in center with\n    DRAPED SHEET over body; UTILITY COUNTER+SINK using\n    segmented technique for visible recessed sink; OVERHEAD\n    EXAM LAMP suspended above table; INSTRUMENT CART south\n    of table.\n\nLayout (origin at floor center; door on SOUTH wall centered):\n  - Floor: LINOLEUM_PALE\n  - Walls: WALL_PAINT_OFF_WHITE (NB2 paints subway tile or\n    cooler clinical surface)\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - 12 BODY DRAWERS along EAST wall (x=WALL_E - 0.05):\n    * 6 columns \u00d7 2 rows = 12 drawers\n    * Each drawer face: 0.10 \u00d7 0.65 \u00d7 0.65m\n      (depth \u00d7 width \u00d7 height)\n    * y centers: -2.5, -1.5, -0.5, +0.5, +1.5, +2.5\n      (1.0m spacing \u2014 0.65 wide drawer with 0.35 gap\n      between adjacent drawers, visible seam pattern)\n    * z centers: 0.65 (lower row), 1.45 (upper row)\n    * Material: METAL_BRUSHED_STEEL (gleaming stainless)\n    * Each drawer has a PLASTIC_BLACK handle (small\n      horizontal box centered on face at z=center)\n    * NB2 paints: drawer numbers, lock keyways, name\n      card slots, ventilation slats\n  - AUTOPSY TABLE in CENTER (E-W long axis):\n    * Pedestal: 0.30 \u00d7 0.30 \u00d7 0.92m at (0, 0, 0.46),\n      METAL_BRUSHED_STEEL (lighter base)\n    * Slab: 0.70 \u00d7 2.10 \u00d7 0.08m at (0, 0, 0.96),\n      STEEL_GREY_DARK (DARK ANCHOR \u2014 central focal point)\n    * Top of slab at z=1.00m (working height)\n    * Body axis: head at WEST end (x=-1.0), feet at\n      EAST end (x=+1.0)\n  - DRAPED SHEET over body on slab:\n    * Mound box: 1.80 \u00d7 0.50 \u00d7 0.15m at (0, 0, 1.075)\n    * x range -0.90 to +0.90 (head and feet stick out\n      slightly from sheet)\n    * Material: FABRIC_NEUTRAL\n    * NB2 paints: drape folds, body shape underneath,\n      toe tag visible at foot, hands beneath sheet\n  - UTILITY COUNTER + SINK along WEST wall:\n    * Counter at x range -3.5 to -3.0 (depth 0.50m\n      from wall), y range -2.0 to +2.0 (length 4.0m)\n    * Counter height 0.85m + 0.04 top = 0.89m\n    * SEGMENTED structure (matches locker_room\n      technique): solid lower body z=0\u20130.74,\n      upper body in 2 segments around sink, top in\n      2 strips around sink\n    * 1 large utility sink at center: location\n      (-3.25, 0), size_xy=(0.40, 0.60), depth 0.20m\n      (deeper than locker_room sinks \u2014 for ME hand\n      + arm washing)\n    * Counter front: STEEL_GREY_DARK\n    * Counter top: STONE_COUNTER_LIGHT\n    * Sink basin: METAL_BRUSHED_STEEL\n  - INSTRUMENT CART south of autopsy table:\n    * 0.40 \u00d7 0.60 \u00d7 0.85m at (0, -1.5, 0.425)\n    * Built with _rect_table \u2014 STEEL_GREY_DARK top\n      and legs\n    * NB2 paints: scalpels, scissors, forceps, bone\n      saw, magnifier on tray\n  - OVERHEAD EXAMINATION LAMP above autopsy table:\n    * Suspension rod: 0.04 \u00d7 0.04 \u00d7 0.80m at\n      (0, 0, 2.60), STEEL_GREY_DARK\n    * Lamp head: 0.50 \u00d7 0.30 \u00d7 0.08m at (0, 0, 2.24),\n      EMISSIVE_DAYLIGHT_SKY (cool white emissive,\n      casts illumination on the autopsy slab)\n  - DOOR centered on SOUTH wall at x=0:\n    * Single 1.0m heavy security door\n    * Walker enters and sees autopsy table dead\n      ahead, drawer wall east, counter west\n  - 6 ceiling fluorescents (2 cols \u00d7 3 rows) at\n    x \u2208 {-2.0, +2.0}, y \u2208 {-2.5, 0, +2.5},\n    energy 180 (calibrated)\n\nMaterials \u2014 institutional-medical / forensic palette:\n  - Floor: LINOLEUM_PALE (light)\n  - Walls: WALL_PAINT_OFF_WHITE (light)\n  - Ceiling: WALL_PAINT_OFF_WHITE (light)\n  - Drawer fronts: METAL_BRUSHED_STEEL (mid-light, the\n    \"gleaming stainless wall\" \u2014 12 drawer faces in a grid)\n  - Drawer handles: PLASTIC_BLACK (small dark accents)\n  - Autopsy slab top: STEEL_GREY_DARK (the central DARK\n    ANCHOR \u2014 the slab is the visual focus of the room)\n  - Pedestal: METAL_BRUSHED_STEEL (lighter column under\n    dark slab, mirrors the OR convention)\n  - Sheet: FABRIC_NEUTRAL (mid-light)\n  - Counter front: STEEL_GREY_DARK (DARK ANCHOR on west)\n  - Counter top: STONE_COUNTER_LIGHT (light highlight)\n  - Sink: METAL_BRUSHED_STEEL\n  - Instrument cart: STEEL_GREY_DARK (DARK ANCHOR\n    adjacent to table)\n  - Exam lamp head: EMISSIVE_DAYLIGHT_SKY\n  - Exam lamp rod: STEEL_GREY_DARK\n  - Door: STEEL_GREY_DARK + WALL_PAINT_OFF_WHITE trim\n\nAction zones (6):\n  ME_at_table_zone        \u2014 ME on NORTH side of table\n                            (0, +0.85, 0) facing S \u2014 doing\n                            autopsy, examining body, the\n                            \"primary work\" pose\n  detective_at_table_zone \u2014 detective on SOUTH side of table\n                            (0, -0.85, 0) facing N \u2014 across\n                            from ME, the \"what did you find\"\n                            conversation, the \"ID-ing the\n                            body\" reaction beat\n  ID_view_zone            \u2014 at HEAD END (west end) of table\n                            (-1.8, 0, 0) facing E \u2014 the\n                            \"yes that's her\" pose, looking\n                            down body length, sheet just\n                            pulled back\n  at_drawer_wall_zone     \u2014 at drawer wall (+2.7, 0, 0)\n                            facing E \u2014 accessing/opening a\n                            body drawer, the \"let me show\n                            you\" pose\n  at_counter_zone         \u2014 at counter/sink (-2.4, 0, 0)\n                            facing W \u2014 washing hands,\n                            cleaning instruments, the post-\n                            autopsy ritual\n  door_zone               \u2014 at south door (0, -3.5, 0)\n                            facing N \u2014 entering morgue,\n                            the detective arrival, the body\n                            wheel-in beat (gurney rolls past)\n\nIconic shots:\n  - Master wide \u2014 camera at SE corner (+3.2, -3.5, 1.7),\n    look NW: foreground autopsy table broadside, drawer\n    wall east, counter west, full room revealed\n  - The slab close-up \u2014 camera at (-2.0, +1.5, 1.40),\n    look at (0, 0, 1.10): three-quarter overhead of\n    sheeted body on slab, exam lamp casting light\n  - The reveal \u2014 camera at (-1.8, 0, 1.50) at ID\n    viewer eye level, look at (+1.0, 0, 1.05): down\n    the body, sheet partially drawn back, face emerging\n  - Across-the-table two-shot \u2014 camera at (-1.5, -0.85,\n    1.50) at detective shoulder, look at (0, +0.85,\n    1.50): detective foreground, ME across table,\n    body between them in the medium ground\n  - Drawer-pull dramatic \u2014 camera at (+0.5, +0.5, 1.20),\n    look at (+3.4, +0.5, 0.65): tight on a drawer at\n    the moment ME pulls handle, drawer slides out\n  - The wall of drawers wide \u2014 camera at (-3.0, 0,\n    1.60), look at (+3.4, 0, 1.00): full east wall in\n    frame, all 12 drawers visible, table in foreground\n  - The hand-washing ritual \u2014 camera at (-1.5, +1.5,\n    1.40), look at (-3.0, 0, 0.95): ME at sink in mid-\n    ground, autopsy table in foreground, sheet visible\n  - Overhead lamp tight \u2014 camera at (0, +0.5, 0.50),\n    look up at (0, 0, 2.20): looking up from the\n    slab's perspective, exam lamp filling frame\n  - The detective entrance \u2014 camera at door (0,\n    -3.7, 1.65), look N at (0, 0, 1.10): walking-in\n    POV, autopsy table revealed at room center,\n    ME at work",
+  "dimensions_m": [
+    7.0,
+    8.0,
+    3.0
+  ],
+  "lighting_style": "cool fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "police",
+    "morgue",
+    "medical",
+    "examiner",
+    "autopsy",
+    "room",
+    "long",
+    "axis",
+    "defining",
+    "feature",
+    "body",
+    "drawers",
+    "along",
+    "refrigerated",
+    "grid",
+    "opposite",
+    "utility",
+    "counter",
+    "sink",
+    "stainless"
+  ],
+  "compatible_archetypes": [
+    "group_around_object",
+    "monologue_solo"
+  ],
+  "action_zones": [
+    {
+      "name": "ME_at_table_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_autopsy_table_north",
+        "doing_autopsy",
+        "the_ME_primary_work_pose",
+        "examining_body",
+        "the_explaining_cause_of_death_pose",
+        "the_pulling_back_sheet_gesture"
+      ]
+    },
+    {
+      "name": "detective_at_table_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_autopsy_table_south",
+        "across_from_ME",
+        "the_what_did_you_find_pose",
+        "the_ID_ing_the_body_reaction",
+        "the_detective_listening_to_ME",
+        "facing_ME_across_body"
+      ]
+    },
+    {
+      "name": "ID_view_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_head_end_of_table",
+        "the_yes_thats_her_pose",
+        "the_loved_one_ID_ing_pose",
+        "looking_down_body_length",
+        "the_grief_at_recognition",
+        "the_first_face_reveal_reaction"
+      ]
+    },
+    {
+      "name": "at_drawer_wall_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_body_drawer_wall",
+        "the_drawer_pull_pose",
+        "let_me_show_you_pose",
+        "opening_a_drawer",
+        "checking_drawer_contents",
+        "the_walking_along_drawer_wall_pose"
+      ]
+    },
+    {
+      "name": "at_counter_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_utility_counter",
+        "washing_hands_at_sink",
+        "post_autopsy_cleanup",
+        "the_ME_ritual_handwash",
+        "cleaning_instruments",
+        "the_quiet_moment_at_sink"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_morgue",
+        "the_detective_arrival",
+        "the_body_wheel_in_beat",
+        "the_late_night_drop_off",
+        "the_first_visit_to_ME"
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "sterile, cold tile wall with stainless drawer fronts",
+    "south": "sterile, cold tile wall with stainless drawer fronts",
+    "east": "sterile, cold tile wall with stainless drawer fronts",
+    "west": "sterile, cold tile wall with stainless drawer fronts"
+  }
+}

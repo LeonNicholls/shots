@@ -1,0 +1,1404 @@
+{
+  "set_id": "municipal_records_archive",
+  "blend_path": "blender/sets/municipal_records_archive.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    8.4,
+    10.4,
+    3.18
+  ],
+  "lighting_style": "subterranean moody fluorescent",
+  "lighting_preset": "fluorescent_archive",
+  "summary": "A subterranean municipal records archive featuring dense rows of steel shelving and a mahogany executive desk at the north end.",
+  "description": "This utilitarian concrete and drop-tile chamber is organized into symmetrical rows of steel shelving packed with banker's boxes. At the north end, a mahogany executive desk with a task lamp and hero archive Box 414 sits beneath moody recessed fluorescent troffers and exposed ceiling conduits, creating a tense bureaucratic atmosphere.",
+  "keywords": [
+    "archive",
+    "subterranean",
+    "municipal",
+    "records",
+    "shelving",
+    "boxes",
+    "desk",
+    "concrete",
+    "bureaucracy",
+    "basement"
+  ],
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "interior_standing_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "central_aisle_zone",
+      "blender_name": "central_aisle_zone",
+      "aliases": [
+        "central_aisle_zone",
+        "central aisle",
+        "center aisle",
+        "main aisle"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        -0.9,
+        0.0
+      ]
+    },
+    {
+      "name": "door_zone",
+      "blender_name": "door_zone",
+      "aliases": [
+        "door_zone",
+        "door",
+        "entry",
+        "entrance"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -4.15,
+        0.0
+      ]
+    },
+    {
+      "name": "east_aisle_browsing_zone",
+      "blender_name": "east_aisle_browsing_zone",
+      "aliases": [
+        "east_aisle_browsing_zone",
+        "east aisle",
+        "right aisle",
+        "east shelves"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        2.635,
+        -0.9,
+        0.0
+      ]
+    },
+    {
+      "name": "reading_desk_visitor_zone",
+      "blender_name": "reading_desk_visitor_zone",
+      "aliases": [
+        "reading_desk_visitor_zone",
+        "visitor chair",
+        "guest chair",
+        "across desk"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        1.92,
+        0.0
+      ],
+      "chair_object": "Visitor_Chair",
+      "surface_object": "Archive_Control_Desk",
+      "seat_pan_z": 0.449
+    },
+    {
+      "name": "reading_desk_zone",
+      "blender_name": "reading_desk_zone",
+      "aliases": [
+        "reading_desk_zone",
+        "reading desk",
+        "archive desk",
+        "desk"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        3.67,
+        0.0
+      ],
+      "chair_object": "Reading_Chair",
+      "surface_object": "Archive_Control_Desk",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "west_aisle_browsing_zone",
+      "blender_name": "west_aisle_browsing_zone",
+      "aliases": [
+        "west_aisle_browsing_zone",
+        "west aisle",
+        "left aisle",
+        "west shelves"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -2.635,
+        -0.9,
+        0.0
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "archive_box",
+      "blender_name": "ARCHIVE_BOX",
+      "aliases": [
+        "archive_box",
+        "archive box",
+        "box 414",
+        "evidence box",
+        "bankers box"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        3.14,
+        0.762
+      ]
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "ARCHIVE_BOX",
+      "blender_name": "Prop_ARCHIVE_BOX",
+      "location": [
+        0.0,
+        3.14,
+        0.752
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "solid painted wall with metal records shelving",
+    "south": "with door",
+    "east": "solid painted wall with metal records shelving",
+    "west": "solid painted wall with metal records shelving"
+  },
+  "cameras": [
+    {
+      "name": "CAM_central_aisle_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "central_aisle",
+      "location": [
+        0.22,
+        -2.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.162
+      ]
+    },
+    {
+      "name": "CAM_central_aisle_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "central_aisle+door",
+      "location": [
+        2.8,
+        -2.525,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_central_aisle_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "central_aisle",
+      "location": [
+        -0.25,
+        -2.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_central_aisle_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "central_aisle",
+      "location": [
+        -1.65,
+        -0.9,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_central_aisle_to_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        0.4,
+        -0.45,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        -0.0,
+        3.034
+      ]
+    },
+    {
+      "name": "CAM_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -1.021,
+        -3.24,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.299
+      ]
+    },
+    {
+      "name": "CAM_door_east_aisle_browsing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door+east_aisle_browsing",
+      "location": [
+        -0.857,
+        -0.762,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -2.252
+      ]
+    },
+    {
+      "name": "CAM_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        0.25,
+        -2.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        1.65,
+        -4.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_door_to_central_aisle_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "central_aisle",
+      "location": [
+        0.4,
+        -4.6,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        0.0,
+        0.108
+      ]
+    },
+    {
+      "name": "CAM_door_to_east_aisle_browsing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "east_aisle_browsing",
+      "location": [
+        -0.594,
+        -4.248,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.539,
+        0.0,
+        -0.767
+      ]
+    },
+    {
+      "name": "CAM_door_to_west_aisle_browsing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "west_aisle_browsing",
+      "location": [
+        -0.027,
+        -4.65,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.538,
+        -0.0,
+        0.608
+      ]
+    },
+    {
+      "name": "CAM_door_west_aisle_browsing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door+west_aisle_browsing",
+      "location": [
+        -3.492,
+        -4.288,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -0.89
+      ]
+    },
+    {
+      "name": "CAM_east_aisle_browsing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "east_aisle_browsing",
+      "location": [
+        1.614,
+        -1.81,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.843
+      ]
+    },
+    {
+      "name": "CAM_east_aisle_browsing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "east_aisle_browsing",
+      "location": [
+        2.385,
+        -2.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_east_aisle_browsing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "east_aisle_browsing",
+      "location": [
+        0.985,
+        -0.9,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_east_aisle_browsing_to_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        2.608,
+        -0.299,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.539,
+        -0.0,
+        2.546
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 25.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.65,
+        -4.15,
+        1.75
+      ],
+      "rotation_euler_rad": [
+        1.476,
+        -0.0,
+        -0.418
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 25.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        2.7,
+        4.1,
+        1.75
+      ],
+      "rotation_euler_rad": [
+        1.462,
+        0.0,
+        2.671
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -4.35,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.504,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_reading_desk_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "reading_desk",
+      "location": [
+        -0.22,
+        3.175,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.207
+      ]
+    },
+    {
+      "name": "CAM_reading_desk_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "reading_desk",
+      "location": [
+        -0.25,
+        2.47,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_reading_desk_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "reading_desk",
+      "location": [
+        -1.65,
+        4.22,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_reading_desk_to_reading_desk_visitor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "reading_desk_visitor",
+      "location": [
+        -0.4,
+        4.65,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.507,
+        0.0,
+        -2.972
+      ]
+    },
+    {
+      "name": "CAM_reading_desk_visitor_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "reading_desk_visitor",
+      "location": [
+        -0.22,
+        3.365,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.934
+      ]
+    },
+    {
+      "name": "CAM_reading_desk_visitor_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "reading_desk_visitor",
+      "location": [
+        0.25,
+        4.07,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_reading_desk_visitor_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "reading_desk_visitor",
+      "location": [
+        1.65,
+        2.32,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_reading_desk_visitor_reading_desk_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "reading_desk_visitor+reading_desk",
+      "location": [
+        -2.8,
+        3.27,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_reading_desk_visitor_to_reading_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "reading_desk",
+      "location": [
+        -0.4,
+        1.87,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.508,
+        -0.0,
+        -0.169
+      ]
+    },
+    {
+      "name": "CAM_west_aisle_browsing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "west_aisle_browsing",
+      "location": [
+        -1.956,
+        -2.087,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.52
+      ]
+    },
+    {
+      "name": "CAM_west_aisle_browsing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "west_aisle_browsing",
+      "location": [
+        -2.885,
+        -2.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_west_aisle_browsing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "west_aisle_browsing",
+      "location": [
+        -3.65,
+        -0.9,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_west_aisle_browsing_to_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -3.229,
+        -0.802,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.539,
+        0.0,
+        -2.374
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_central_aisle_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "shelving_northwall",
+        "shelving_row2_westcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_central_aisle_door_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "shelving_row1_westwall",
+        "shelving_row2_westcenter",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_central_aisle_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "shelving_northwall",
+        "shelving_row3_eastcenter",
+        "tabletop_folder_stack_b"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_central_aisle_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "shelving_row2_westcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_central_aisle_to_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "archive_entrance_door",
+        "south_regulations_notice"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_door_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "archive_entrance_door",
+        "shelving_row2_westcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_door_east_aisle_browsing_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "pilaster_s_right",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "archive_entrance_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilaster_s_left",
+        "shelving_row1_westwall",
+        "shelving_row2_westcenter",
+        "south_regulations_notice",
+        "west_landing_print"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_door_to_central_aisle_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "archive_control_desk",
+        "shelving_northwall",
+        "shelving_row2_westcenter",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_door_to_east_aisle_browsing_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_to_west_aisle_browsing_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "shelving_row1_westwall",
+        "shelving_row2_westcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_west_aisle_browsing_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "shelving_row2_westcenter",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_east_aisle_browsing_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_east_aisle_browsing_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "filing_cabinet_ne",
+        "shelving_northwall",
+        "shelving_row4_eastwall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_east_aisle_browsing_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_east_aisle_browsing_to_door_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "West",
+      "visible_features": [
+        "shelving_row2_westcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "East",
+      "visible_features": [
+        "shelving_row2_westcenter",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "East",
+      "visible_features": [
+        "archive_box",
+        "fluorescent_central_+2",
+        "shelving_row2_westcenter",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_reading_desk_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "shelving_northwall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_reading_desk_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "archive_box",
+        "shelving_northwall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_reading_desk_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "pilaster_e_north",
+        "shelving_northwall",
+        "shelving_row4_eastwall",
+        "tabletop_ring_binder"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_reading_desk_to_reading_desk_visitor_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "shelving_northwall",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_reading_desk_visitor_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "archive_entrance_door",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_reading_desk_visitor_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "shelving_row2_westcenter",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_reading_desk_visitor_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "shelving_row1_westwall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_reading_desk_visitor_reading_desk_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "shelving_northwall",
+        "shelving_row4_eastwall",
+        "tabletop_tactical_pen"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_reading_desk_visitor_to_reading_desk_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "archive_box",
+        "shelving_northwall",
+        "tabletop_book_row"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_west_aisle_browsing_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "shelving_row1_westwall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_west_aisle_browsing_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "filing_cabinet_nw",
+        "shelving_northwall",
+        "shelving_row1_westwall",
+        "shelving_row2_westcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_west_aisle_browsing_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "shelving_row1_westwall",
+        "shelving_row2_westcenter",
+        "shelving_row3_eastcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_west_aisle_browsing_to_door_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "shelving_row2_westcenter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true,
+  "layout_blueprint": "records_room"
+}

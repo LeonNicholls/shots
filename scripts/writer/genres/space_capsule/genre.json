@@ -1,0 +1,138 @@
+{
+    "genre_id": "space_capsule",
+    "display_name": "The Deep Space Capsule",
+    "description": "A single-occupant sci-fi suspense bottle drama inside a cramped orbital or deep-space command capsule. The protagonist is strapped into an acceleration couch throughout the film, facing a life-or-death telemetry crisis while in communication with distant Mission Control or an onboard synthetic assistant. Zero locomotion drift, heavy audio-tactile instrument detail, and visor reflections.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Burn Check",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the routine isolation of deep-space flight: the astronaut strapped into the pilot couch, helmet visor down, checking telemetry gauges before an orbital burn. Mission Control is voice-only over radio delay. A minor thruster delta or oxygen line reading is logged as an anomaly (Fair Play: the fatal discrepancy is shown on the telemetry display here)."
+            },
+            {
+                "id": "part_2",
+                "name": "The Telemetry Drift",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The anomaly compounds: warning strobes activate, cabin illumination shifts to emergency amber, and telemetry confirms trajectory drift. Mission Control's instructions contradict physical cabin indications. The astronaut switches to manual circuit overrides while strapped into the couch."
+            },
+            {
+                "id": "part_3",
+                "name": "The Radio Delay",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "High psychological stakes: Mission Control's voice audio bed reveals a transmission timing discrepancy (or synthetic generation artifact). The astronaut realizes they are either talking to a simulation, or Mission Control has already abandoned the return burn. End on manual ignition countdown."
+            },
+            {
+                "id": "part_4",
+                "name": "The Manual Insertion",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Checkmate/Climax: The astronaut cuts the comm umbilical, commits to manual dead-reckoning using the mechanical chronometer and star alignment through the viewport. Final physical switch throw; thruster g-force lock; visor reflection of Earth or the void."
+            }
+        ],
+        "rules": [
+            "Exactly ONE on-camera character: the astronaut, strapped into the pilot seat throughout the entire film (zero standing/walking locomotion)",
+            "Mission Control (or onboard AI) is declared with presence: voice_only and carries a declared radio/comms audio_bed",
+            "Single set — a claustrophobic command capsule cockpit with instrument racks, throttle levers, and viewport",
+            "Telemetry readings, warning LEDs, and mechanical switches must be declared $PROPS with explicit placements",
+            "The solving mechanical/telemetry clue MUST be shown via physical insert in Part 1 before its significance is revealed (Fair Play rule)",
+            "Each part MUST end on a dramatic tension hook/cliffhanger",
+            "Dialogue must respect strict micro-video pacing budgets (<140 words in parts 1-3, <100 words in part 4)"
+        ]
+    },
+    "schema_extensions": {
+        "cast.presence": "presence: voice_only for Mission Control with radio filter and signal delay audio_bed",
+        "beat.axis": "axis: ASTRONAUT<->$INSTRUMENT_CONSOLE or axis: ASTRONAUT<->$VIEWPORT with consistent camera side coverage",
+        "props.role": "role: solving_clue for the critical telemetry display or manual circuit breaker"
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "wide exterior space station flyby",
+            "character standing up or walking around"
+        ],
+        "required_per_part": [
+            "1 ECU insert of telemetry gauge, switch toggle, or helmet visor reflection",
+            "1 MCU tight push on astronaut's eyes behind visor",
+            "Z-axis eyeline lock between astronaut and instrument panel"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "orbital_space_capsule",
+        "supported": [
+            {
+                "trope_id": "orbital_space_capsule",
+                "display_name": "Cramped Hard-Sci-Fi Orbital Command Capsule",
+                "description": "Hermetic, curved spacecraft command capsule: padded thermal insulation blankets on bulkheads, glowing telemetry instrumentation arrays with physical toggle switch guards, dual contoured astronaut flight couches, small reinforced quartz observation porthole viewing the curvature of Earth and starry void, and emergency amber interior cabin status lights.",
+                "lighting_preset": "orbital_capsule_interior",
+                "dressing_kits": [
+                    "cockpit_instrument_consoles",
+                    "flight_couches",
+                    "earth_porthole_view",
+                    "cabin_emergency_lighting"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "DK",
+            "C1",
+            "PL"
+        ],
+        "secondary_axes": [
+            "VO",
+            "GR",
+            "PR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 1,
+            "max_on_camera": 1,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "posture_lock": "seated",
+            "min_zones": 1
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true,
+            "motivated_lighting_only": true
+        },
+        "coverage_defaults": {
+            "subject": "ASTRONAUT",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "ECU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Zero-Daylight Telemetry Lighting (DK) & Strapped-In Console Lock (PL): Light the cramped capsule exclusively via instrument panel LEDs, warning strobes, and viewport earthglow while the strapped-in operator interacts with switches and off-screen comms."
+        ]
+    }
+}

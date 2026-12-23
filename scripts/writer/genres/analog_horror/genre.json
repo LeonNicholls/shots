@@ -1,0 +1,131 @@
+{
+    "genre_id": "analog_horror",
+    "display_name": "The Training Tape",
+    "description": "A recovered instructional artifact — safety film, orientation video, PSA, test broadcast — that decays into wrongness as it plays. Text cards carry most of the narrative; imagery is degraded, mundane, and increasingly incorrect; the horror is procedural language applied to something no procedure should exist for. Zero to near-zero cast, heavy typeset content, maximal degradation: the cheapest genre in the battery per finished second. Designed as a 4-part short-form vertical drama. SPEC-ONLY: no golden example; generate from this specification and the shared NSS conventions.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Orientation",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The artifact opens in perfect period register: production card, title card, cheerful institutional narrator, mundane imagery (hallways, equipment, hands demonstrating). One instruction in the otherwise-normal list is wrong in a way the register does not flag ('Step 4: do not acknowledge the third knock'). Fair Play: the wrong instruction is the load-bearing one. End on the first frame error — a card held slightly too long."
+            },
+            {
+                "id": "part_2",
+                "name": "The Procedure",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The instructions continue and the wrongness compounds: steps reference earlier steps that were never shown, imagery lags or contradicts the narration, a demonstrator's actions don't match the described procedure. A CARD from Part 1 recurs via RECALL with altered text — same layout, changed words. End on an instruction addressed to the viewer specifically."
+            },
+            {
+                "id": "part_3",
+                "name": "The Correction",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The tape visibly fights itself: SIGNAL LOST interruptions, splices into unrelated footage, cards typed over cards, the narrator's takes doubling. A second voice or text register intrudes — corrections, warnings, or pleas inserted into the official material. The Part 1 wrong instruction is revealed as the only true one. End cut off mid-correction."
+            },
+            {
+                "id": "part_4",
+                "name": "The Compliance Check",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "The artifact drops pretense: the instructional register addresses the viewer's present situation directly ('You have now watched this tape N times'). Final card sequence executes the Part 1 instruction's logic on the audience. End on the most mundane possible closing card — copyright line, catalog number — rendered horrifying by everything before it. No resolution; the tape ends because tapes end."
+            }
+        ],
+        "rules": [
+            "Narrator is presence: voiceover in period-institutional register; on-camera humans, if any, are demonstrators — framed to exclude faces (hands, backs, distance) or render_fidelity: below_noise_floor; no character carries identity across the piece",
+            "Text cards do the narrative heavy lifting: minimum THREE >CARD: directives per part; card text is authored, exact, and its evolution across recurrences is the plot",
+            "Card corruption uses >RECALL: on a prior CARD with a text delta — same typeset layout, altered words; deltas are authored, never random",
+            "All footage declares a single tape-wide degradation profile (period stock or VHS generation loss) via a %TAPE camera entry in the CAMERAS block; degradation may deepen per part but never lighten",
+            "The wrong instruction carries the Fair Play burden: stated plainly in Part 1, executed in Part 4; the tape never explains it",
+            "Register discipline is absolute: narration and cards NEVER acknowledge the horror as horror — everything is procedure, safety, and compliance language",
+            "SIGNAL LOST and splice interruptions are licensed from Part 3 onward only; Parts 1–2 must play as an authentic mundane artifact so the decay is felt",
+            "Audio is period-appropriate mono: narration, tape hiss, projector/VCR mechanics; no score",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "Sets are optional; mundane institutional imagery may be montage-anchored — declare one minimal set for catalog compliance if no location recurs"
+        ]
+    },
+    "schema_extensions": {
+        "reuses": "Pure composition — no new grammar, and the heaviest typeset ratio in the battery. >CARD: from security_cam as the primary narrative channel; >RECALL: extended to CARD targets (typeset diff — near-zero cost); >SIGNAL LOST.; %CAM degradation profiles applied tape-wide; presence: voiceover; render_fidelity: below_noise_floor. Note for the toolchain: this genre is the natural stress test for RECALL-on-CARD and for per-part degradation deepening."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": false,
+        "forbidden_shots": [
+            "clean modern footage",
+            "identifiable faces",
+            "any acknowledgment of the camera by demonstrators before Part 4"
+        ],
+        "required_per_part": [
+            "Minimum three >CARD: directives with authored text",
+            "At least one imagery beat of mundane institutional procedure",
+            "Degradation consistent with or deeper than the previous part"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "vhs_media_archival_lab",
+        "supported": [
+            {
+                "trope_id": "vhs_media_archival_lab",
+                "display_name": "Subterranean Analog Media Archival Lab",
+                "description": "Dank basement research lab lined with metal utility shelving stacked with labeled VHS/Betamax cassettes, heavy CRT broadcast monitor displaying rolling tracking lines and scanlines, industrial tape deck rack with glowing analog VU meters, and amber overhead task lighting.",
+                "lighting_preset": "analog_media_lab",
+                "dressing_kits": [
+                    "crt_stack_suite",
+                    "vhs_storage_racks",
+                    "reel_to_reel_deck",
+                    "magnetic_tape_clutter"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "GR",
+            "CAM"
+        ],
+        "secondary_axes": [
+            "VO",
+            "PS"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 0,
+            "max_on_camera": 1,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "min_zones": 1
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "SCREEN",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "CU",
+                "ECU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level"
+            ],
+            "orientations": [
+                "frontal"
+            ]
+        },
+        "constraint_directives": [
+            "On-Screen Text / VHS Graphic Overlays (GR) & Locked Instructional Framing (CAM): Structure each part around explicit on-screen instructional title cards, warning chyrons, or VHS tracking overlays paired with uncanny static room/object frames."
+        ]
+    }
+}

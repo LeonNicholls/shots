@@ -1,0 +1,134 @@
+{
+    "genre_id": "bodycam_dispatch",
+    "display_name": "The Bodycam Dispatch",
+    "description": "A first-person tactical bodycam suspense thriller following a solo patrol officer responding to a high-priority anomalous call in an industrial facility. High optical distortion, flashlight cone lighting, OSD timestamps, and radio dispatch audio beds turn video diffusion noise into hyper-realistic period capture.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Arrival & Breach",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Officer arrives solo at the facility threshold, checking dispatch notes over crackling radio. Flashlight cuts through dark doorway. Initial physical clue logged (Fair Play: altered gate lock or broken seal shown in flashlight beam). OSD timestamp established."
+            },
+            {
+                "id": "part_2",
+                "name": "The Interior Sweep",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Officer advances down a tight corridor. Flashlight illuminates strange interior anomalies. Dispatch updates with contradictory caller information. Officer unholsters tool or checks anomalous equipment."
+            },
+            {
+                "id": "part_3",
+                "name": "The Radio Contradiction",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Dispatch issues an immediate recall order, but the officer discovers physical proof on-site that the caller is broadcasting from inside the secure zone. Audio bed distortion escalates."
+            },
+            {
+                "id": "part_4",
+                "name": "The Breach Climax",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Final confrontation or chilling reveal: the officer throws the security deadbolt or uncovers the abandoned device. Bodycam feed glitters with sensor noise and lens flare before fading to black."
+            }
+        ],
+        "rules": [
+            "First-person perspective or chest-mounted camera view declared via %BODYCAM_01 in == CAMERAS ==",
+            "Every beat must declare timestamp: HH:MM:SS maintaining chronological monotonicity (E014)",
+            "Dispatch controller is declared with presence: voice_only and a crackling police-band radio audio_bed",
+            "Flashlight illumination, doors, and critical evidence items are declared $PROPS with placement",
+            "Solving evidence must be shown via physical beam insert in Part 1 (Fair Play rule)",
+            "Dialogue must remain under micro-video limits (<140 words in parts 1-3, <100 words in part 4)"
+        ]
+    },
+    "schema_extensions": {
+        "cameras.degradation": "Camera profile declaring fisheye lens, 480p/720p sensor noise, high-contrast flashlight bloom",
+        "beat.timestamp": "Mandatory chronological time code per beat",
+        "beat.pov": "pov: true indicating bodycam/first-person perspective"
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "wide establishing drone shot",
+            "traditional cinematic third-person coverage",
+            "glamorous studio lighting"
+        ],
+        "required_per_part": [
+            "1 tight flashlight beam insert on physical evidence",
+            "1 rapid camera reframing with motion blur",
+            "Continuous OSD timestamp overlay"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "police_patrol_briefing_room",
+        "supported": [
+            {
+                "trope_id": "police_patrol_briefing_room",
+                "display_name": "Police Precinct Patrol Briefing & Processing Room",
+                "description": "High-friction police processing bullpen: scuffed institutional tile floor, battered metal desks with dispatch computer terminals and clipboards, charging dock for body-worn cameras with blinking LED status lights, cork bulletin board covered with BOLO notices, and cold industrial fluorescent lighting.",
+                "lighting_preset": "precinct_briefing",
+                "dressing_kits": [
+                    "patrol_desk_station",
+                    "bodycam_dock_rack",
+                    "precinct_bulletin_board",
+                    "handcuff_bench"
+                ],
+                "compatible_archetypes": [
+                    "office_desk_2p",
+                    "threshold_2p",
+                    "interview_seated_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "POV",
+            "C1"
+        ],
+        "secondary_axes": [
+            "MV",
+            "GR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 1,
+            "max_on_camera": 2,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "min_zones": 3,
+            "require_zone_shift_per_beat": true
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 2,
+            "motivated_lighting_only": true
+        },
+        "coverage_defaults": {
+            "subject": "SUBJECT",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Chest-Mounted First-Person Perspective (POV): The camera IS the responder's chest-mounted bodycam — the wearer is never seen in third-person (only their reaching hands/flashlight beam entering the bottom edge of frame).",
+            "Motivated Flashlight & Practical Lighting: Light subjects via the wearer's flashlight beam and practical room fixtures as the wearer moves across zones."
+        ]
+    }
+}

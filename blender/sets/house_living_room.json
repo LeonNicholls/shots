@@ -1,0 +1,88 @@
+{
+  "set_id": "house_living_room",
+  "summary": "Suburban middle-class living room \u2014 5.5m \u00d7 5.0m \u00d7 2.7m.",
+  "description": "Suburban middle-class living room \u2014 5.5m \u00d7 5.0m \u00d7 2.7m.\n\nLayout (origin at floor center):\n  - Sofa centered on the SOUTH wall, facing north (+Y).\n  - Coffee table directly in front of the sofa.\n  - Armchairs flanking east and west, angled inward toward center.\n  - TV stand against the NORTH wall, TV mounted above; screen faces\n    south toward the seating.\n  - Two windows on the EAST wall (afternoon sun source).\n  - Doorway entry on the WEST wall, near the south corner so an\n    entrant naturally faces the seating area.\n\nAction zones:\n  sofa_main          \u2014 primary 1-2 person seated zone on the sofa\n  armchair_E         \u2014 east armchair (angled toward center)\n  armchair_W         \u2014 west armchair\n  standing_center    \u2014 between coffee table and TV (pacing zone)\n  doorway_zone       \u2014 at the west doorway (entry/exit beats)\n  window_zone        \u2014 at the east windows (looking out)\n\nProp attachment snaps (small dressing items at runtime):\n  coffee_table_top   \u2014 surface for mugs, books, phone, paperwork\n  side_table_E_top   \u2014 east side-table surface\n  side_table_W_top   \u2014 west side-table surface\n  sofa_seat_L/C/R    \u2014 for throw pillows, blankets, props\n  armchair_E_seat / armchair_W_seat \u2014 for items on chairs\n  tv_screen_anchor   \u2014 for swapping screen content",
+  "dimensions_m": [
+    5.5,
+    5.0,
+    2.7
+  ],
+  "lighting_style": "warm practical",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "house",
+    "living",
+    "room",
+    "suburban",
+    "middle",
+    "class"
+  ],
+  "compatible_archetypes": [
+    "living_room_2p_seated_facing",
+    "living_room_couch_2p_adjacent",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "sofa_main",
+      "archetype_tags": [
+        "face_to_face_OTS_2P",
+        "single_close",
+        "listening_seated",
+        "two_shot_seated"
+      ]
+    },
+    {
+      "name": "armchair_E",
+      "archetype_tags": [
+        "face_to_face_OTS_2P",
+        "standing_over_seated",
+        "single_close",
+        "listening_seated"
+      ]
+    },
+    {
+      "name": "armchair_W",
+      "archetype_tags": [
+        "face_to_face_OTS_2P",
+        "standing_over_seated",
+        "single_close",
+        "listening_seated"
+      ]
+    },
+    {
+      "name": "standing_center",
+      "archetype_tags": [
+        "standing_over_seated",
+        "single_dramatic",
+        "pacing",
+        "confrontation_standing"
+      ]
+    },
+    {
+      "name": "doorway_zone",
+      "archetype_tags": [
+        "arrival_close",
+        "entrance_reveal",
+        "single_entry",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "window_zone",
+      "archetype_tags": [
+        "backlit_silhouette",
+        "single_dramatic",
+        "looking_out",
+        "contemplative"
+      ]
+    }
+  ],
+  "wall_features": {
+    "south": "full, no openings",
+    "north": "full, no openings",
+    "east": "with two windows",
+    "west": "with one doorway"
+  }
+}

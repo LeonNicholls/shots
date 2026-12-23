@@ -1,0 +1,125 @@
+{
+  "set_id": "restaurant_main",
+  "slug": "INT. RESTAURANT MAIN - DAY",
+  "description": "Restaurant Main \u2014 10.0m \u00d7 8.0m \u00d7 3.5m. A spacious dining room with a\nmahogany bar on the right, floor-to-ceiling windows at the back, kitchen\naccess and framed paintings on the left, and entrance/maitre'd at the front.\nThe center contains rows of square tables and chairs.\n\nLayout (origin at floor center):\n  - North wall (back): floor-to-ceiling windows.\n  - East wall (right): mahogany bar, with a bartender alley and back-bar wine shelves.\n  - West wall (left): framed oil paintings and door to kitchen.\n  - South wall (front): entrance door and maitre'd stand.\n  - Center: 2 rows of 3 square tables with chairs.\n\nAction zones:\n  maitred_zone          - at the entrance stand\n  kitchen_door_zone     - near the kitchen door on the west wall\n  bartender_zone        - behind the bar\n  bar_stool_1_zone      - at the bar\n  table_seat_N_zone     - sitting at a center table facing south\n  table_seat_S_zone     - sitting at a center table facing north",
+  "dimensions_m": [
+    10.0,
+    8.0,
+    3.5
+  ],
+  "walls": {
+    "north": "Floor-to-ceiling windows with window daylight",
+    "south": "Entrance door and maitre'd stand with entrance door",
+    "east": "Mahogany bar, with a bartender alley and back-bar wine shelves with kitchen archway",
+    "west": "Framed oil paintings and door to kitchen with sideboard wall"
+  },
+  "zones": [
+    {
+      "id": "head_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "host",
+      "description": "Seated at head of table (north end), presiding over dinner."
+    },
+    {
+      "id": "foot_seat_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "guest",
+      "description": "Seated at foot of table (south end), facing the host."
+    },
+    {
+      "id": "table_seat_w_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "east",
+      "wall": "west",
+      "role": "diner",
+      "description": "Seated on west side of table, facing east across the table."
+    },
+    {
+      "id": "table_seat_e_zone",
+      "posture": "seated",
+      "furniture": "table chair",
+      "facing": "west",
+      "wall": "east",
+      "role": "diner",
+      "description": "Seated on east side of table, facing west across the table."
+    },
+    {
+      "id": "sideboard_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "service",
+      "description": "At the sideboard fetching wine or dishes."
+    },
+    {
+      "id": "archway_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "west",
+      "wall": "east",
+      "role": "entrance",
+      "description": "At the kitchen archway, entering or serving."
+    },
+    {
+      "id": "maitred_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "kitchen_door_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "west",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$TABLE_CANDLE",
+      "placement_type": "surface",
+      "zone": "host_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "Glass votive candle casting flickering golden reflection on polished table",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$CERAMIC_MUG",
+      "placement_type": "surface",
+      "zone": "guest_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "White ceramic diner coffee mug with rising steam",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "restaurant_2p_table",
+    "table_seated_3_to_6p",
+    "bar_counter_2p"
+  ],
+  "cinematic_trope": "dining_room",
+  "lighting_preset": "restaurant_main",
+  "dressing_kits": [
+    "restaurant_main_kit",
+    "architectural_trim"
+  ]
+}

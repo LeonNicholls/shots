@@ -1,0 +1,140 @@
+{
+    "genre_id": "security_cam",
+    "display_name": "Security-Cam Found Footage",
+    "description": "A horror/thriller told entirely through fixed surveillance cameras in one facility over one night. Every shot is a declared, immovable camera; timestamps are first-class narrative data; degradation is specified, not improvised. The genre that tests the camera-directive system in its most favorable conditions — zero camera motion, hard cuts excused by feed-switching, and an aesthetic where compression hides what models render worst. Designed as a 4-part short-form vertical drama framed as recovered footage.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Quiet Feed",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Recovered-footage framing card, then a camera tour establishing facility geography, the night worker's routine, and the timestamp system as trustworthy. One detail is planted that will later break (a clean doorway feed, a synced clock, an empty corridor). End on the first sub-second glitch — easy to dismiss, impossible to unsee."
+            },
+            {
+                "id": "part_2",
+                "name": "The Discrepancy",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The anomaly arrives as DATA before it arrives as image: cross-cut between cameras whose timestamps cannot both be true — a figure present on one feed with no corresponding entry on the doorway feed, or in two places inside one second. Fair Play: the timestamps proving the impossibility must be legible on screen. The worker notices nothing. End on the figure holding perfectly still while the worker passes."
+            },
+            {
+                "id": "part_3",
+                "name": "The Blind Spot",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Escalation and the rule reveal: the figure exists only on the feeds — whenever the worker looks directly, live space is empty while the monitor shows otherwise. Cameras begin failing in sequence toward the worker's position, each loss marked by a SIGNAL LOST directive. End on the worker finally checking the monitor bank and seeing what the audience has seen for a full part."
+            },
+            {
+                "id": "part_4",
+                "name": "The Last Camera",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Checkmate on the final surviving feed: the established rule executes at maximum proximity (the figure on the live feed of the room the worker occupies, absent when they turn). Feed cuts to static mid-frame. Closing recovered-footage card states the aftermath in flat administrative language. No resolution beyond the record itself."
+            }
+        ],
+        "rules": [
+            "Every shot MUST originate from a camera declared in the CAMERAS block — there is no neutral or objective coverage, and cameras never move unless declared ptz: true",
+            "Single location only — exactly ONE set declared in the SETS block; each camera is mounted on a declared wall/zone within it",
+            "Timestamps are first-class: every beat declares timestamp:, the OSD is always legible, per-camera time is monotonic, and any cross-camera discrepancy MUST be authored — the timeline is the crime scene",
+            "The central anomaly MUST be provable from on-screen timestamps and feed geography alone before Part 4 (Fair Play rule)",
+            "Degradation is specification, not style: each camera declares resolution, framerate, mode, and artifact profile, and all footage from that camera must conform to it",
+            "The entity is declared with render_fidelity: below_noise_floor — it must never resolve beyond what its camera's degradation profile permits; inconsistency between appearances is diegetic",
+            "Audio is diegetic camera-mic mono only, per-camera; no score — silence and room tone are the instrument",
+            "Found-footage framing via CARD directives opens Part 1 and closes Part 4; cards use flat administrative language",
+            "At most ONE identity-bearing on-screen character; all other figures carry minimal identity load",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If the chosen set does not exist in the standing set catalog, generate a detailed 3D set specification for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "header.CAMERAS_block": "New top-level header block '== CAMERAS =='. Declares fixed viewpoints as %NAME entries with mount: wall(direction, {zone}) and height_m, lens (focal/FOV) and tilt, mode (color_lowlight | ir_nightvision | bw), degradation: (resolution, fps, codec artifacts, interlace/rolling effects), and osd: (timestamp + label format string). Cameras are the genre's replacement for the axis system: the viewpoint is data, not direction.",
+        "beat.cam": "New beat parameter replacing axis/a_side, e.g. '>> beat | cam: %CORRIDOR_A | timestamp: 03:07:42'. Binds the beat to one declared camera; blocking still declares character positions within zones, and the renderer derives framing from the camera's declared mount, lens, and tilt.",
+        "beat.timestamp": "Diegetic clock value burned into the OSD for the beat. Monotonic per camera; authored cross-camera deltas are narrative content.",
+        "cast.render_fidelity": "New optional cast field. below_noise_floor instructs the pipeline that this character must never be rendered above the resolving power of the viewing camera's degradation profile — identity is deliberately unrecoverable, converting model identity-drift into a diegetic property.",
+        "directive.SIGNAL_LOST": "New transition directive '>SIGNAL LOST.' — the current feed cuts to static/black with OSD error text; compiles to a stock degradation asset, not a generation.",
+        "directive.CARD": "New directive '>CARD: text' — full-frame found-footage text card (recovered-footage framing, aftermath statements). Compiles to typeset text, not a generation."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "any camera movement (pan, tilt, zoom, handheld) unless the camera declares ptz: true",
+            "any viewpoint not bound to a declared camera"
+        ],
+        "required_per_part": [
+            "At least one insert/ECU where a timestamp or OSD element is fully legible and narratively load-bearing",
+            "At least one cut between two declared cameras whose timestamps are meant to be compared",
+            "Clear Z-axis spatial blocking within camera depth (figures approach or recede along the lens axis, never traverse laterally)"
+        ],
+        "notes": "Cameras are declared portrait-mounted (diegetic: budget vertical-mount units) so native 9:16 feeds require no crop; corridor and doorway mounts favor deep Z-axis compositions."
+    },
+    "cinematic_tropes": {
+        "default": "cctv_security_guard_post",
+        "supported": [
+            {
+                "trope_id": "cctv_security_guard_post",
+                "display_name": "Subterranean CCTV Security Guard Post",
+                "description": "Dismal subterranean security office with bank of flickering CRT surveillance monitors showing hallway feeds, commercial linoleum floor, industrial gray metal desk with coffee stains, key rack, log book, telephone, and humming green emergency exit sign over heavy steel door.",
+                "lighting_preset": "cctv_guard_bunker",
+                "dressing_kits": [
+                    "cctv_monitor_bank",
+                    "metal_guard_desk",
+                    "key_board_rack",
+                    "exit_sign_practical"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "CAM",
+            "C1"
+        ],
+        "secondary_axes": [
+            "GR",
+            "MV"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 1,
+            "max_on_camera": 2
+        },
+        "blocking_constraints": {
+            "min_zones": 2
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "PROTAGONIST",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "INSERT"
+            ],
+            "heights": [
+                "high",
+                "eye_level"
+            ],
+            "orientations": [
+                "three_quarter_front",
+                "frontal",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Fixed High-Angle Surveillance Perspective (CAM): Anchor coverage in a mounted high-angle CCTV / security camera vantage (`high` camera height for master/medium room views) with digital crop/zoom cut-ins (`MCU`/`CU`/`INSERT`).",
+            "HUD Timestamp & Intercom Logic (GR): Incorporate CCTV timestamp/overlay cues and intercom/room-mic acoustic motivation naturally into the scene action."
+        ]
+    }
+}

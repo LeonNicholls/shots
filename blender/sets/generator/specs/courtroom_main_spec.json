@@ -1,0 +1,114 @@
+{
+  "set_id": "courtroom_main",
+  "slug": "INT. COURTROOM MAIN - DAY",
+  "description": "Main courtroom \u2014 9.0m \u00d7 12.0m \u00d7 3.6m. The legal-drama anchor:\nthe judge's bench, the witness stand, the jury box, the counsel\ntables, the lectern, the bar, the gallery. One of the most\ncinematically iconic interior spaces in film and television.\n\nDistinguished from every other set in the corpus by:\n  - Substantially TALLER ceiling (3.6m vs typical 2.7m) \u2014 the\n    institutional gravitas of a hall of justice\n  - Hierarchical staging: judge elevated on a 0.30m platform,\n    bench front 1.40m tall \u2014 judge looks DOWN on the proceedings\n  - Bilateral symmetry: defense and prosecution mirror each\n    other across the center aisle\n  - The bar itself: the low railing at y=-1.0 dividing the\n    well of the court from the public gallery, with a gate gap\n    in the center \u2014 a literal architectural feature with deep\n    narrative weight (\"approach the bench\", \"members of the\n    bar\")\n  - Wood-paneled formality: WOOD_DARK throughout the formal\n    furniture vs WOOD_MEDIUM floor and pews \u2014 a more\n    tonally-rich material palette than the institutional\n    white-and-steel of hospital sets\n\nLayout (origin at floor center, long axis north-south, judge at\nNORTH, gallery at SOUTH):\n  - JUDGE'S BENCH at north end: 3m wide \u00d7 1m deep raised\n    platform (z=0 to 0.30); bench front (paneled wall, 1.40m\n    tall) faces south into the courtroom; bench top (slim slab\n    with slight south overhang) at z=1.42; judge's high-back\n    executive chair on platform behind, head visible above\n    bench front when seated\n  - PLATFORM extends from bench to north wall, providing\n    judge's walking area\n  - WITNESS STAND immediately east of bench (NE area):\n    chair facing south with a 0.80m partition in front and\n    small writing surface, the half-hidden witness look\n  - JURY BOX along east wall: 8 chairs in 2 rows of 4\n    (front row at x=+3.5, back row at x=+4.0), all facing\n    WEST into the well; low partition wall at x=+3.0\n    between jury and well\n  - COUNSEL TABLES symmetric in the well: defense at\n    x=-1.5, prosecution at x=+1.5; each 1.5m \u00d7 0.8m with\n    2 chairs facing north\n  - LECTERN centered between counsel tables and bench,\n    where attorneys argue from\n  - BAR at y=-1.0 (E-W railing), 0.90m tall, with a 1m\n    gate gap in the center\n  - GALLERY: 4 rows of pews \u00d7 2 sides flanking a 1.5m\n    central aisle; pews face north toward bench\n  - PUBLIC ENTRY: south wall centered, 1.50m wide \u00d7 2.20m\n    tall (the wide doors of a courthouse)\n  - CHAMBERS DOOR: north wall offset west (x=-3.5), where\n    judge enters from chambers\n\nMaterials \u2014 wood-paneled formality:\n  - Floor: WOOD_MEDIUM (parquet)\n  - Walls + ceiling: WALL_PAINT_OFF_WHITE\n  - Bench, witness stand, counsel tables, lectern, bar,\n    doors: WOOD_DARK (the gravitas)\n  - Pews: WOOD_MEDIUM (matches floor, distinguishes from\n    the formal furniture)\n  - Jury chairs: STEEL_GREY_DARK frame + FABRIC_NEUTRAL\n    seat (functional courthouse seating)\n  - Counsel chairs + judge's chair + witness chair:\n    WOOD_DARK frame + FABRIC_NEUTRAL seat (formal\n    upholstered chairs)\n  - Lighting: 6 ceiling fluorescents in 3x2 grid, energy\n    400 (compensating for the taller ceiling)\n\nAction zones (11) \u2014 the full courtroom cinematic vocabulary:\n  judge_bench_zone           \u2014 judge in chair, banging gavel,\n                               ruling, observing proceedings\n  witness_stand_zone         \u2014 witness in chair, testifying,\n                               under cross-examination\n  lectern_zone               \u2014 attorney at lectern, opening\n                               statement, closing argument,\n                               examining witness\n  defense_table_zone         \u2014 defense attorney/defendant at\n                               west table\n  prosecution_table_zone     \u2014 prosecutor at east table\n  jury_front_zone            \u2014 front-row juror (foreperson\n                               reading verdict, jurors react)\n  jury_back_zone             \u2014 back-row juror (group reaction\n                               shots from jury)\n  gallery_front_zone         \u2014 west front pew (the family,\n                               the press, the witnesses)\n  well_pacing_zone           \u2014 attorney pacing east of center,\n                               facing the jury \u2014 the iconic\n                               cross-examination position\n  public_entry_zone          \u2014 at south entry, the audience\n                               arrives, defendant brought in\n  chambers_door_zone         \u2014 at chambers door, judge enters\n                               \"ALL RISE!\"\n\nIconic shots this set is built for:\n  - Wide establishing: low angle from public_entry looking\n    north up the aisle, bench rising imposingly at the back,\n    counsel tables flanking, bar in mid-frame\n  - The objection volley: attorney at lectern in foreground,\n    bench in background, judge framed between attorney's\n    head and the bench front\n  - Witness POV: looking south from witness stand, the entire\n    courtroom in front, defendant at table in mid-ground,\n    gallery beyond\n  - Cross-examination pacing: medium following attorney as\n    they pace, jury box visible to the east, counsel table\n    and lectern flowing past\n  - Verdict moment: tight on jury foreperson standing at\n    front-row chair, OS over judge's shoulder\n  - The gallery reaction: low angle from the well looking\n    south at the front row of pews, the family's faces in\n    rows\n  - \"All rise!\": camera at chambers door looking south as\n    judge emerges, the courtroom rising in the background\n  - The defendant's moment: 90-degree from defense table,\n    defendant's face and body language as verdict comes",
+  "dimensions_m": [
+    9.0,
+    12.0,
+    4.0
+  ],
+  "walls": {
+    "north": "With chambers door, offset west with judge bench wall",
+    "south": "With public entry door with gallery double doors",
+    "east": "Solid; jury box along with jury box wall",
+    "west": "Solid with witness stand wall"
+  },
+  "zones": [
+    {
+      "id": "judge_bench_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "judge",
+      "description": "Seated at the elevated bench facing the courtroom."
+    },
+    {
+      "id": "witness_stand_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "witness",
+      "description": "Seated in the witness stand facing counsel."
+    },
+    {
+      "id": "prosecution_table_zone",
+      "posture": "seated",
+      "furniture": "bench",
+      "facing": "north",
+      "wall": "south",
+      "role": "counsel",
+      "description": "Seated at counsel table facing the judge."
+    },
+    {
+      "id": "defense_table_zone",
+      "posture": "seated",
+      "furniture": "bench",
+      "facing": "north",
+      "wall": "south",
+      "role": "counsel",
+      "description": "Seated at counsel table facing the judge."
+    },
+    {
+      "id": "lectern_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "defense_lawyer_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "defense_defendant_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "jury_front_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "courtroom_witness_stand",
+    "lecture_hall_speaker",
+    "interview_table_2p"
+  ],
+  "cinematic_trope": "courtroom",
+  "lighting_preset": "courtroom_main",
+  "dressing_kits": [
+    "courtroom_main_kit",
+    "architectural_trim"
+  ]
+}

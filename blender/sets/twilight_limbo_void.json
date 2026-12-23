@@ -1,0 +1,520 @@
+{
+  "set_id": "twilight_limbo_void",
+  "blend_path": "blender/sets/twilight_limbo_void.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    6.4,
+    6.4,
+    3.8
+  ],
+  "lighting_style": "high-contrast cool theatrical spotlight",
+  "lighting_preset": "cool_overhead_spotlight",
+  "summary": "A stark theatrical black-box void featuring a single cool overhead spotlight illuminating a leather armchair, mahogany side table, and floor mark.",
+  "description": "The twilight_limbo_void set is a minimalist theatrical black-box stage enclosed by seamless matte-black plaster cyclorama coves and a scuffed dark charcoal Marley vinyl floor. A single 4800K cool Fresnel spotlight cuts through wispy volumetric haze from an exposed black steel overhead pipe grid, isolating a dark charcoal tufted leather armchair, a bare antique mahogany side table, and a matte gaffer-tape standing mark. The stark, high-contrast environment evokes an intimate, surreal, and dramatic mood suited for psychological scenes or stylized performances.",
+  "keywords": [
+    "black-box",
+    "theatrical",
+    "void",
+    "limbo",
+    "cyclorama",
+    "spotlight",
+    "fresnel",
+    "haze",
+    "minimalist",
+    "dramatic",
+    "armchair",
+    "stage"
+  ],
+  "compatible_archetypes": [
+    "monologue_solo"
+  ],
+  "action_zones": [
+    {
+      "name": "host_spot_zone",
+      "blender_name": "host_spot_zone",
+      "aliases": [
+        "host_spot_zone",
+        "center mark",
+        "floor mark",
+        "spotlight",
+        "monologue spot",
+        "stage center"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "single_dramatic",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        -0.56,
+        0.0
+      ]
+    },
+    {
+      "name": "side_table_zone",
+      "blender_name": "side_table_zone",
+      "aliases": [
+        "side_table_zone",
+        "side table",
+        "mahogany table",
+        "round table",
+        "table"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.64,
+        -0.13,
+        0.0
+      ],
+      "surface_object": "Side_Table"
+    },
+    {
+      "name": "wingback_chair_zone",
+      "blender_name": "wingback_chair_zone",
+      "aliases": [
+        "wingback_chair_zone",
+        "armchair",
+        "wingback chair",
+        "leather chair",
+        "chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 168.0,
+      "location": [
+        -0.46,
+        0.42,
+        0.0
+      ],
+      "chair_object": "Wingback_Armchair",
+      "seat_pan_z": 0.457
+    }
+  ],
+  "hero_props": [],
+  "wall_features": {
+    "north": "Seamless matte black theatrical cyclorama void fading into total darkness",
+    "south": "Seamless matte black theatrical cyclorama void with zero reflections",
+    "east": "Seamless matte black theatrical cyclorama void with zero architectural edges",
+    "west": "Seamless matte black theatrical cyclorama void fading into total darkness"
+  },
+  "cameras": [
+    {
+      "name": "CAM_host_spot_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "host_spot",
+      "location": [
+        -0.15,
+        -1.71,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_host_spot_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "host_spot",
+      "location": [
+        -0.25,
+        -2.31,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_host_spot_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "host_spot",
+      "location": [
+        -1.65,
+        -0.56,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 22.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.3,
+        -2.3,
+        1.62
+      ],
+      "rotation_euler_rad": [
+        1.364,
+        -0.0,
+        -0.754
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 22.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.95,
+        2.3,
+        1.72
+      ],
+      "rotation_euler_rad": [
+        1.284,
+        -0.0,
+        2.447
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 15.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -2.88,
+        1.48
+      ],
+      "rotation_euler_rad": [
+        1.515,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_side_table_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "side_table",
+      "location": [
+        0.49,
+        -1.28,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_side_table_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "side_table",
+      "location": [
+        0.39,
+        -1.88,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_side_table_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "side_table",
+      "location": [
+        -1.01,
+        -0.13,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_wingback_chair_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "wingback_chair",
+      "location": [
+        -0.368,
+        -0.736,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.08
+      ]
+    },
+    {
+      "name": "CAM_wingback_chair_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "wingback_chair",
+      "location": [
+        -0.341,
+        -1.344,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.068
+      ]
+    },
+    {
+      "name": "CAM_wingback_chair_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "wingback_chair",
+      "location": [
+        -2.074,
+        0.077,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.361
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_host_spot_CU": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_host_spot_MCU": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_host_spot_profile": {
+      "background_wall": "East",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "North",
+      "visible_features": [
+        "cyclorama_cornercove_ne",
+        "cyclorama_floorcove_continuous"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "cyclorama_cornercove_sw",
+        "side_table"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "West",
+      "visible_features": [
+        "cyclorama_floorcove_continuous"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_side_table_CU": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_side_table_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "cyclorama_cornercove_ne"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_side_table_profile": {
+      "background_wall": "East",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_wingback_chair_CU": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_wingback_chair_MCU": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_wingback_chair_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "cyclorama_cornercove_ne"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true
+}

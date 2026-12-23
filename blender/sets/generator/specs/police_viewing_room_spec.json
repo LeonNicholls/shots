@@ -1,0 +1,105 @@
+{
+  "set_id": "police_viewing_room",
+  "slug": "INT. POLICE PRECINCT VIEWING ROOM - DAY",
+  "description": "Police viewing room (observation room) \u2014 3.0m \u00d7 2.5m \u00d7 2.7m.\nThe dim closet-sized space adjacent to an interrogation room\nwhere other detectives, attorneys, parents, etc. observe through\nthe one-way mirror. Pairs cinematically with police_interrogation_room\nas a SEPARATE self-contained set (scripts pick one per shot;\ncross-room sequences cut between the two at edit time).\n\nLayout (origin at floor center, looking south toward mirror):\n  - Mirror window: south wall, 2.0m \u00d7 1.4m (matches interrogation\n    mirror geometry exactly so the two sets read as the same\n    physical mirror). Sill 0.85, head 2.25, centered.\n  - 2 observer chairs side-by-side facing south at y=+0.5,\n    x=\u00b10.5. The canonical \"two observers watching\" composition.\n  - Door: north wall, centered. Observers enter with their back\n    to the mirror, walk south to chairs.\n  - Single dim ceiling can (energy 50) \u2014 viewing rooms are kept\n    DARK to minimize reflections in the glass that could alert\n    the suspect on the other side.\n  - Carpeted floor (sound-dampening, light-absorbing).\n\nMirror handling \u2014 INVERTED from interrogation_room:\n  The interrogation room uses a METAL_BRUSHED_STEEL panel which\n  NB2 paints as a mirror surface. Here the SAME wall is a\n  TRANSPARENT WINDOW from the observer side, so the model is:\n    - Wall opening (no panel) at the same x/z extent as the\n      interrogation room mirror\n    - STEEL_GREY_DARK frame around the opening\n    - EMISSIVE_FLUORESCENT backdrop south of the wall, providing\n      the \"bright interrogation room beyond\" glow\n  NB2 paints the actual transparent glass + suspect/table scene\n  visible through the window from prompt context. The structural\n  cue is \"glass window into a bright lit room\" \u2014 different from\n  the \"metal panel\" cue on the interrogation side.\n\nAction zones (4):\n  observer_seat_W_zone \u2014 west chair, watching through glass\n  observer_seat_E_zone \u2014 east chair, watching through glass\n  at_mirror_zone       \u2014 standing close to glass, hand-on-glass,\n                         intent gaze; the \"studying the suspect\"\n                         pose\n  door_zone            \u2014 entering/leaving the observation room",
+  "dimensions_m": [
+    3.5,
+    4.5,
+    2.7
+  ],
+  "walls": {
+    "north": "Door at center with one way mirror pane",
+    "south": "With mirror window opening with entrance door",
+    "east": "Solid with recording equipment rack",
+    "west": "Solid with solid wall"
+  },
+  "zones": [
+    {
+      "id": "observer_at_mirror_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "observer",
+      "description": "Standing at the one-way mirror peering into the adjacent room."
+    },
+    {
+      "id": "recording_tech_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "operator",
+      "description": "Seated at the observation console monitoring audio/video."
+    },
+    {
+      "id": "door_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the dark observation room door."
+    },
+    {
+      "id": "observer_seat_W_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "observer_seat_E_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_mirror_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "monologue_solo",
+    "group_around_object",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "observation_room",
+  "lighting_preset": "police_viewing_room",
+  "dressing_kits": [
+    "police_viewing_room_kit",
+    "architectural_trim"
+  ]
+}

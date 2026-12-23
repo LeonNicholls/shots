@@ -1,0 +1,150 @@
+{
+  "set_id": "police_waiting_room",
+  "summary": "Police waiting room \u2014 5.5m \u00d7 5.0m \u00d7 2.7m. The public-facing reception of a police station: civilians come here to file reports, wait for news, witnesses get summoned, lawyers arrive, families confront, reporters camp out. Distinct from hospital waiting rooms by the bulletproof glass partition between public and officer \u2014 the structural feature that visually defines this set as \"police\" rather than generic public reception.",
+  "description": "Police waiting room \u2014 5.5m \u00d7 5.0m \u00d7 2.7m. The public-facing\nreception of a police station: civilians come here to file\nreports, wait for news, witnesses get summoned, lawyers arrive,\nfamilies confront, reporters camp out. Distinct from hospital\nwaiting rooms by the bulletproof glass partition between public\nand officer \u2014 the structural feature that visually defines this\nset as \"police\" rather than generic public reception.\n\nLayout (origin at floor center, long axis east-west):\n  - WAITING AREA on south half (y < 0): 6 chairs along east and\n    west walls (3 per side, facing inward), bulletin board on\n    south wall, public entry door on south wall\n  - RECEPTION AREA on north half (y > +0.50): officer's desk\n    and chair, computer monitor, filing cabinets along east wall,\n    staff door on north wall leading deeper into station\n  - COUNTER at the boundary (y=0 to +0.50):\n      * Counter front (public-facing, WOOD_DARK, z=0..1.10)\n      * Bulletproof GLASS partition (z=1.10..2.20) \u2014 the\n        iconic \"talk to the cop through the glass\" feature\n      * Solid wall header above glass (z=2.20..H)\n      * Lower work surface behind for the officer (z=0..0.75)\n  - Side partitions east and west of counter (full height,\n    WALL_PAINT_OFF_WHITE) close off the waiting area from the\n    reception area\n\nMaterials \u2014 institutional but less harsh than holding cell:\n  - Floor: LINOLEUM_PALE (waxed institutional flooring)\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Counter front: WOOD_DARK (laminated wood, common in older\n    precincts)\n  - Counter top: STONE_COUNTER_LIGHT\n  - Glass partition: GLASS_CLEAR (NB2 paints tinting, scratches,\n    fingerprints, the speak-through grille and paper slot)\n  - Bulletin board: FABRIC_NEUTRAL surface (cork-like) +\n    WOOD_DARK frame\n  - Chairs: STEEL_GREY_DARK frame + FABRIC_NEUTRAL seat\n  - Lighting: 4 ceiling fluorescents in 2x2 grid, energy 350\n\nAction zones (8) \u2014 the cinematic vocabulary of police-waiting-\nroom scenes:\n  officer_at_desk_zone        \u2014 behind counter, working at monitor\n  public_at_counter_zone      \u2014 civilian at counter front, talking\n                                through glass (filing report,\n                                asking for someone, demanding\n                                answers)\n  waiting_chair_W_zone        \u2014 sitting in west row, facing east\n  waiting_chair_E_zone        \u2014 sitting in east row, facing west\n  anxious_pacing_zone         \u2014 middle of waiting area, the nervous\n                                family-member-pacing beat\n  bulletin_board_zone         \u2014 at south wall, reading WANTED\n                                posters / missing persons / public\n                                notices\n  entry_door_zone             \u2014 at public entry door, just walked in\n  staff_door_zone             \u2014 at staff door, officer arriving\n                                or departing\n\nIconic shots this set is built for:\n  - The arrival: camera at low angle from waiting area looking\n    north toward the counter, civilian walking up to the glass,\n    officer behind glass dimly visible, bulletproof glass with\n    slight tint cutting the frame horizontally\n  - Through-glass two-shot: camera at the counter, civilian on\n    one side, officer on other, glass between them \u2014 the police-\n    procedural staple\n  - Wide establishing: from entry door looking in, full waiting\n    area visible, chairs along walls, counter ahead, bulletin\n    board peripheral\n  - Anxious-family beat: tight on character pacing in waiting\n    area, glance at counter, glance at clock, glance at door\n  - WANTED poster moment: camera near south wall, character\n    recognizing someone on the bulletin board (the \"wait, that's\n    him...\" reveal)",
+  "dimensions_m": [
+    5.5,
+    5.0,
+    2.7
+  ],
+  "lighting_style": "cool fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "police",
+    "waiting",
+    "room",
+    "public",
+    "reception",
+    "station",
+    "civilians",
+    "come",
+    "here",
+    "file",
+    "reports",
+    "wait",
+    "news",
+    "witnesses",
+    "get",
+    "summoned",
+    "lawyers",
+    "arrive",
+    "families",
+    "confront"
+  ],
+  "compatible_archetypes": [
+    "waiting_room_2p",
+    "bench_park_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "officer_at_desk_zone",
+      "archetype_tags": [
+        "single_seated",
+        "at_desk",
+        "officer_position",
+        "behind_glass",
+        "looking_at_monitor",
+        "filing_paperwork",
+        "phone_call_seated",
+        "stamping_documents"
+      ]
+    },
+    {
+      "name": "public_at_counter_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_counter",
+        "public_position",
+        "talking_through_glass",
+        "filing_report",
+        "asking_for_someone",
+        "demanding_answers",
+        "leaning_on_counter",
+        "showing_id",
+        "handing_paperwork_through_slot"
+      ]
+    },
+    {
+      "name": "waiting_chair_W_zone",
+      "archetype_tags": [
+        "single_seated",
+        "in_waiting_chair",
+        "public_position",
+        "anxious_waiting",
+        "head_in_hands",
+        "checking_phone",
+        "head_against_wall",
+        "talking_to_other_person_seated"
+      ]
+    },
+    {
+      "name": "waiting_chair_E_zone",
+      "archetype_tags": [
+        "single_seated",
+        "in_waiting_chair",
+        "public_position",
+        "anxious_waiting",
+        "head_in_hands",
+        "checking_phone",
+        "talking_to_other_person_seated"
+      ]
+    },
+    {
+      "name": "anxious_pacing_zone",
+      "archetype_tags": [
+        "single_standing",
+        "pacing",
+        "public_position",
+        "anxious_family_member",
+        "checking_door",
+        "checking_clock",
+        "looking_at_counter",
+        "frustrated_waiting",
+        "phone_call_standing"
+      ]
+    },
+    {
+      "name": "bulletin_board_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_bulletin_board",
+        "public_position",
+        "reading_wanted_posters",
+        "scanning_missing_persons",
+        "recognition_moment",
+        "thats_him_realization"
+      ]
+    },
+    {
+      "name": "entry_door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "public_position",
+        "entering_station",
+        "leaving_station",
+        "first_arrival",
+        "uncertain_walking_in",
+        "dramatic_exit"
+      ]
+    },
+    {
+      "name": "staff_door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "officer_position",
+        "officer_arriving",
+        "officer_departing",
+        "summoning_witness",
+        "calling_next_person"
+      ]
+    }
+  ],
+  "wall_features": {
+    "south": "officer's desk",
+    "north": "with staff door",
+    "east": "solid",
+    "west": "solid"
+  }
+}

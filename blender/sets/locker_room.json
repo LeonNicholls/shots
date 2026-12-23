@@ -1,0 +1,131 @@
+{
+  "set_id": "locker_room",
+  "summary": "Locker room \u2014 8.0m \u00d7 6.0m \u00d7 2.7m. Informal communal prep space. Rows of vertical metal lockers along east and west walls (8 lockers per wall, 16 total). Two long changing benches running north-south parallel to the lockers. 3-sink vanity counter with mirror at the north wall (the shaving/grooming cinematic). Single door on south wall opens onto the central aisle. Generic enough to read as sports, police, or military locker room \u2014 NB2 paints uniform / equipment context from prompt.",
+  "description": "Locker room \u2014 8.0m \u00d7 6.0m \u00d7 2.7m. Informal communal prep\nspace. Rows of vertical metal lockers along east and west\nwalls (8 lockers per wall, 16 total). Two long changing benches\nrunning north-south parallel to the lockers. 3-sink vanity\ncounter with mirror at the north wall (the shaving/grooming\ncinematic). Single door on south wall opens onto the central\naisle. Generic enough to read as sports, police, or military\nlocker room \u2014 NB2 paints uniform / equipment context from\nprompt.\n\nCinematic vocabulary:\n  - The pre-game pep talk \u2014 coach addresses team in middle of\n    room, players seated on benches looking up, full uniforms\n  - The post-loss silence \u2014 heads hung on the bench, gear\n    scattered on the floor, the camera holds in stillness\n  - The cop suiting up at start of shift \u2014 vest, badge,\n    sidearm into duty belt, last look in the mirror before\n    going out\n  - The cop unloading after a long shift \u2014 badge tossed in\n    locker, gear stripped off, exhausted slump on bench\n  - The military squad gearing up \u2014 helmets clipped, vests\n    zipped, weapons checked, the team moves as one\n  - The hidden contraband / evidence in a locker \u2014 someone\n    pulls something out from behind the gear, the reveal beat\n  - The locker-room confrontation \u2014 argument escalating\n    between team members, often physical\n  - The rookie hazing \u2014 older players cornering the new guy\n  - The mirror moment \u2014 character at sink, shaving, looking\n    at themselves, the introspective beat\n  - The \"I'm hanging it up\" beat \u2014 final cleanout of the\n    locker, packing gear into a duffel, the retirement scene\n  - The phone-call-in-the-locker-room \u2014 quick private call\n    away from the field/shift\n  - The team huddle break \u2014 players bursting out of the room\n    toward the door to take the field\n\nDistinguished from existing sets:\n  - vs office_break_room: PHYSICAL-ACTIVITY prep space, rows\n    of vertical lockers (not cabinets), bench seating (not\n    round dining table), no kitchen / coffee station, mirror\n    + vanity for grooming.\n  - vs prison_cell: free people in COMMUNAL informal space,\n    no bars, more open, has benches and grooming station,\n    decentralized identity (no one's \"cell\").\n  - vs tavern: not social drinking \u2014 institutional gear/\n    changing space.\n  - First set with: ROWS OF VERTICAL FULL-HEIGHT METAL\n    LOCKERS as defining wall feature (16 lockers, 8 per\n    wall), CHANGING BENCHES parallel to lockers,\n    VANITY+MIRROR grooming station.\n\nLayout (origin at floor center, door on SOUTH wall centered):\n  - Floor: LINOLEUM_PALE (institutional easy-clean tile \u2014\n    NB2 paints subtle wet patches near showers)\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - 16 LOCKERS (vertical full-height metal):\n    * 8 along W wall (x range -4.00 to -3.55), 8 along E\n      wall (x range +3.55 to +4.00)\n    * Each locker: 0.45m deep \u00d7 0.49m wide \u00d7 1.80m tall,\n      centered at z=0.90\n    * Y centers: -1.75, -1.25, -0.75, -0.25, +0.25, +0.75,\n      +1.25, +1.75 (8 lockers spaced 0.50m apart, total\n      y span ~4m \u2014 leaves 1m gap each end of wall)\n    * 0.01m gaps between adjacent lockers (visible seams\n      at boundaries)\n    * Material: STEEL_GREY_DARK (large dark anchor masses\n      along both E and W walls)\n    * NB2 paints: locker doors with handles, ventilation\n      slats, padlocks, name plates, scuff marks\n  - 2 CHANGING BENCHES running N-S in the middle:\n    * Bench W at x=-1.5, bench E at x=+1.5\n    * Each bench: 0.40m \u00d7 3.00m \u00d7 0.45m (W \u00d7 L \u00d7 H)\n    * Seat slab: 0.40 \u00d7 3.00 \u00d7 0.04 at z=0.475\n    * 4 metal legs at corners: 0.04 \u00d7 0.04 \u00d7 0.43 each\n    * Material: WOOD_DARK seat + STEEL_GREY_DARK legs\n  - VANITY COUNTER on NORTH wall:\n    * Counter front body: 4.00m \u00d7 0.50m \u00d7 0.85m at\n      (0, +2.75, 0.425), STEEL_GREY_DARK\n    * Counter top: 4.10m \u00d7 0.55m \u00d7 0.04m at\n      (0, +2.725, 0.87) with slight overhang,\n      STONE_COUNTER_LIGHT\n    * 3 sink basin recesses (using _kitchen_sink_basin)\n      at x \u2208 {-2, 0, +2}, METAL_BRUSHED_STEEL\n    * Mirror above vanity: 4.00 \u00d7 0.04 \u00d7 1.00 at\n      (0, +2.95, 1.50) \u2014 z range 1.0 to 2.0\n    * Mirror material: METAL_BRUSHED_STEEL (suggests\n      reflective surface; NB2 paints reflection from\n      prompt context)\n  - DOOR on south wall, CENTERED at x=0:\n    * Single 1.0m swing door\n    * Walker enters and looks straight N down the central\n      aisle (between benches), past lockers on both sides,\n      to the vanity at the back\n  - 6 ceiling fluorescents (3 columns \u00d7 2 rows over the\n    central aisle and bench positions) at energy 180\n\nMaterials \u2014 institutional locker-room vocabulary:\n  - Floor: LINOLEUM_PALE (light)\n  - Walls: WALL_PAINT_OFF_WHITE (light)\n  - Ceiling: WALL_PAINT_OFF_WHITE (light)\n  - Lockers: STEEL_GREY_DARK (DARK ANCHORS \u2014 16 vertical\n    masses against E and W walls)\n  - Bench seats: WOOD_DARK (warm dark mid-tone)\n  - Bench legs: STEEL_GREY_DARK\n  - Vanity counter front: STEEL_GREY_DARK\n  - Vanity counter top: STONE_COUNTER_LIGHT (light highlight)\n  - Sink basins: METAL_BRUSHED_STEEL\n  - Mirror surface: METAL_BRUSHED_STEEL (NB2 paints reflection)\n  - Door: STEEL_GREY_DARK + WALL_PAINT_OFF_WHITE trim\n  - Fluorescent panels: EMISSIVE_FLUORESCENT\n\nAction zones (7):\n  at_W_locker_zone     \u2014 actor at W locker bank (x=-2.8, y=0)\n                         facing W (toward locker) \u2014 accessing\n                         gear, putting on uniform, the\n                         changing pose\n  at_E_locker_zone     \u2014 actor at E locker bank (mirror)\n  on_W_bench_zone      \u2014 actor seated on W bench (x=-1.5, y=0,\n                         z=0.50) facing W (toward W lockers,\n                         tying laces / putting on boots /\n                         post-loss head-in-hands)\n  on_E_bench_zone      \u2014 actor seated on E bench (mirror)\n  at_sink_zone         \u2014 actor at vanity sink (x=0, y=+1.9)\n                         facing N \u2014 washing face / shaving /\n                         looking at self in mirror, the\n                         grooming/introspection pose\n  center_aisle_zone    \u2014 actor standing in middle of room\n                         (x=0, y=0) facing N \u2014 the coach\n                         addressing the team, the captain's\n                         pep talk, the \"listen up\" beat\n  door_zone            \u2014 at south door (x=0, y=-2.0) facing N\n                         \u2014 entering the locker room (arrival\n                         before shift, return from field)\n\nIconic shots:\n  - Master wide \u2014 camera at SE corner z=1.7 looking NW\n    across the room: bench in foreground, lockers along\n    both walls receding, vanity at far end\n  - The pep talk \u2014 camera behind speaker at center_aisle,\n    shooting south down the room past benches at seated\n    team listening\n  - Reverse from the bench \u2014 camera at on_W_bench POV,\n    looking up at speaker in center aisle\n  - Locker reveal \u2014 camera tight on a single locker (e.g.\n    at +3.55, +0.25, 1.50 looking E), door swinging open\n    to reveal contents (NB2 paints whatever's inside)\n  - Mirror moment \u2014 camera at (0, +1.0, 1.6) looking N at\n    actor at sink, with their reflection in the mirror\n    ahead (a doubled subject \u2014 front of face + reflection)\n  - Down the aisle tracking \u2014 camera at door height tracking\n    N down the central aisle past benches and lockers, the\n    post-shift exhausted walk in\n  - The full-team dress \u2014 camera high looking down at\n    whole room, multiple actors at various lockers /\n    benches getting ready",
+  "dimensions_m": [
+    8.0,
+    6.0,
+    2.7
+  ],
+  "lighting_style": "warm fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "locker",
+    "room",
+    "informal",
+    "communal",
+    "prep",
+    "space",
+    "rows",
+    "vertical",
+    "metal",
+    "lockers",
+    "along",
+    "walls",
+    "total",
+    "long",
+    "changing",
+    "benches",
+    "running",
+    "parallel",
+    "sink",
+    "vanity"
+  ],
+  "compatible_archetypes": [
+    "walking_corridor_2p",
+    "crowd_protagonist"
+  ],
+  "action_zones": [
+    {
+      "name": "at_W_locker_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_locker",
+        "accessing_gear",
+        "the_changing_pose",
+        "putting_on_uniform",
+        "the_locker_open_reveal_pose",
+        "the_post_shift_unloading"
+      ]
+    },
+    {
+      "name": "at_E_locker_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_locker",
+        "accessing_gear",
+        "the_changing_pose",
+        "putting_on_uniform",
+        "the_locker_open_reveal_pose",
+        "alternate_locker_for_blocking"
+      ]
+    },
+    {
+      "name": "on_W_bench_zone",
+      "archetype_tags": [
+        "single_seated",
+        "on_bench",
+        "tying_laces_or_boots",
+        "the_changing_seated_pose",
+        "the_post_loss_head_in_hands",
+        "the_pre_game_jersey_on_seated_pose",
+        "facing_W_locker_for_gear_access"
+      ]
+    },
+    {
+      "name": "on_E_bench_zone",
+      "archetype_tags": [
+        "single_seated",
+        "on_bench",
+        "tying_laces_or_boots",
+        "the_changing_seated_pose",
+        "the_post_loss_head_in_hands",
+        "alternate_bench_for_blocking",
+        "facing_E_locker_for_gear_access"
+      ]
+    },
+    {
+      "name": "at_sink_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_sink",
+        "looking_in_mirror",
+        "the_grooming_pose",
+        "shaving_at_sink",
+        "washing_face_after_shift",
+        "the_introspective_mirror_moment",
+        "the_pre_shift_self_check"
+      ]
+    },
+    {
+      "name": "center_aisle_zone",
+      "archetype_tags": [
+        "single_close",
+        "in_center_of_room",
+        "addressing_the_team",
+        "the_coach_pep_talk_pose",
+        "the_captain_listen_up_pose",
+        "the_sergeant_briefing_squad",
+        "between_the_benches"
+      ]
+    },
+    {
+      "name": "door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_locker_room",
+        "the_arrival_before_shift",
+        "the_return_from_field",
+        "the_pre_game_arrival",
+        "the_post_loss_walk_in"
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "industrial wall with metal locker rows",
+    "south": "industrial wall with metal locker rows",
+    "east": "industrial wall with metal locker rows",
+    "west": "industrial wall with metal locker rows"
+  }
+}

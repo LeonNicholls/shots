@@ -1,0 +1,96 @@
+{
+    "genre_id": "family_ensemble",
+    "name": "The Table & The Threshold (4-5 Person Ensemble)",
+    "description": "High-density ensemble dramas (4 to 5 on-camera characters) set around shared tables, living rooms, or family thresholds where shifting alliances, simultaneous reactions, and group framing carry the dramatic tension.",
+    "structure": {
+        "parts": 5,
+        "part_names": [
+            "Part 1: The Gathering",
+            "Part 2: The First Fault Line",
+            "Part 3: The Coalition Shifts",
+            "Part 4: The Confrontation",
+            "Part 5: The New Arrangement"
+        ],
+        "target_duration_per_part_seconds": 90,
+        "total_duration_minutes": 7.5
+    },
+    "rules": {
+        "max_locations": 1,
+        "allowed_locations": [
+            "A single shared interior gathering space (e.g., a banquet hall prep table, a family dining room, an estate conference table, a cramped kitchen)"
+        ],
+        "max_characters": 5,
+        "character_archetypes": [
+            "The Organizer / Host trying to maintain order",
+            "The Skeptic / Older Relative holding institutional memory",
+            "The Catalyst / Sibling or Partner who forces the unspoken issue",
+            "The Mediator caught between two factions",
+            "The Quiet Observer whose single intervention tips the balance"
+        ],
+        "pacing": "Overlapping ensemble rhythm. Dialogue passes rapidly among all four or five characters in every part; alliances form and fracture visibly within wide and medium group frames.",
+        "twist_requirement": "A shared tabletop or threshold object (a seating chart, an heirloom, a centerpiece, a set of keys, a legal folder) crystallizes a shifting coalition, costly sacrifice, or unspoken fracture in how the group views one another."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "framing_guidelines": "Stage 4 to 5 characters across depth tiers (seated at a table corners/sides while one stands behind or leans in) so at least half the shots hold 3 or 4 characters in frame simultaneously without horizontal crowding.",
+        "hook_duration_seconds": 5
+    },
+    "cinematic_tropes": [
+        "Deep-focus 3-person and 4-person group frames where silent background reactions contradict the speaker",
+        "Tactile tabletop props (place cards, silverware, legal folders) passed or rearranged across the table",
+        "Distinctive wardrobe silhouettes, heights, and hair colors so every character reads instantly in wide shots",
+        "Every character speaks in every part — no silent background extras"
+    ],
+    "capability_profile": {
+        "primary_axes": [
+            "C4"
+        ],
+        "secondary_axes": [
+            "PS",
+            "MV"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 4,
+            "max_on_camera": 5,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 3,
+            "require_zone_shift_per_beat": false
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 10,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "high",
+                "low"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ],
+            "min_group_shot_ratio": 0.5
+        },
+        "constraint_directives": [
+            "4–5 Person Ensemble (C4): Include 4 to 5 on-camera characters in the room, and ensure EVERY on-camera character speaks in EVERY part of the script.",
+            "Visual Contrast DNA: Give each character a sharply distinct silhouette, height, wardrobe color palette, and hair/facial structure so they never blur together in group shots.",
+            "Ensemble Group Framing: Stage at least half of all shots as 3-person or 4-person group frames (WS/MS/OTS with multiple visible subjects) rather than isolating everyone in solo close-ups."
+        ]
+    }
+}

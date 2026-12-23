@@ -1,0 +1,134 @@
+{
+    "genre_id": "dinner",
+    "display_name": "The Dinner",
+    "description": "A two-hander across one table where the meal itself carries the subtext: every course, glass, and utensil is a declared prop doing dramatic work. Variants: the breakup, the moral bargain, the farewell meal, the buyout, the estrangement reckoning, or the confession over dessert. The 4 parts are COURSES and the climax is served at the table—either an emotional/relational turning point or a fair-play revelation. Designed as a 4-part short-form vertical drama. SPEC-ONLY: no golden example; generate from this specification and the shared NSS conventions.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Aperitif",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Seat both characters; establish the occasion's stated purpose and the real agenda underneath it. The table is set — every prop that will matter is placed and visible (Fair Play: the decisive object arrives with the table setting or first course, disguised as hospitality). Toast or first exchange ends on a word that lands wrong."
+            },
+            {
+                "id": "part_2",
+                "name": "The Main",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The negotiation proper, conducted through table business: serving, refusing, salting, pouring. Power shifts with who serves whom. One character's table behavior contradicts their words (declines the dish they claimed to love, pours with the wrong hand, won't touch the gift). End on an offer or accusation made while passing something."
+            },
+            {
+                "id": "part_3",
+                "name": "The Dessert",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "False sweetness: apparent resolution, softened voices, the trap closing under the sugar. The decisive object from Part 1 is touched, opened, or moved by the wrong person. End on the smallest possible action with the largest possible meaning (a ring left in a glass, a key under a napkin, an untouched plate pushed away)."
+            },
+            {
+                "id": "part_4",
+                "name": "The Check",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Settlement: who pays, and in what currency. The revelation is served — spoken plainly or shown in a final insert of the decisive prop. One character leaves the table; the other remains with the remains of the meal. The table's final state IS the ending."
+            }
+        ],
+        "rules": [
+            "Exactly TWO on-camera characters, both seated at one table for the majority of beats; standing is a dramatic event, not a default",
+            "Single set, single table zone as the proscenium; secondary zones (door, bar, kitchen pass) exist for entrances, exits, and one mid-meal break at most",
+            "Every food, drink, and table object that carries meaning MUST be a declared $PROP; the central dramatic or revealing object carries role: solving_clue (or role: hero) and is placed on the table in Part 1 (earned setup rule)",
+            "Table business is the subtext channel: each part requires at least one blocking action performed WITH a prop (pouring, serving, refusing, sliding) that advances the power dynamic",
+            "At least one insert/ECU per part of a table prop or a hand-on-prop action",
+            "Dialogue carries the surface negotiation; props carry the truth — when the two conflict, the props are right",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If the chosen set does not exist in the standing set catalog, generate a detailed 3D set specification for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "reuses": "Pure composition — no new grammar. one_room_mystery axis/blocking/prop conventions; role: solving_clue for the W008 Fair Play audit; part: directives for course boundaries."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [],
+        "required_per_part": [
+            "At least one insert/ECU of a table prop or hand-on-prop action",
+            "Over-shoulder and single coverage along the table's short axis (characters face each other along the lens axis)",
+            "Clear Z-axis spatial blocking and beat directives (>>)"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "intimate_bistro_dining",
+        "supported": [
+            {
+                "trope_id": "intimate_bistro_dining",
+                "display_name": "Intimate Candlelit Fine Dining Table",
+                "description": "Romantic yet claustrophobic high-end restaurant table: dark velvet banquette and bentwood dining chairs, pristine white linen tablecloth dressed with wine glasses, silverware, porcelain plates, and flickering table candle casting warm intimate chiaroscuro.",
+                "lighting_preset": "candlelight_dining",
+                "dressing_kits": [
+                    "dinnerware_table_setting",
+                    "candlelight_practical",
+                    "wine_service_kit",
+                    "restaurant_background_ambience"
+                ],
+                "compatible_archetypes": [
+                    "restaurant_2p_table",
+                    "table_seated_3_to_6p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "PT",
+            "C2"
+        ],
+        "secondary_axes": [
+            "PR",
+            "PS"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 3,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 2,
+            "min_posture_transitions": 3
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ],
+            "min_two_shots": 4
+        },
+        "constraint_directives": [
+            "Seated-to-Standing Posture Transitions (PT): Stage at least 3 deliberate posture transitions across the meal/table scene (e.g., seated across the table -> standing to clear/confront -> leaning over the table -> sitting back down or walking to the side station).",
+            "Tabletop Prop Progression & Two-Person Coverage (C2): Both characters speak in every part, with at least 4 across-the-table two-shots/OTS frames and tactile dining/tabletop props."
+        ]
+    }
+}

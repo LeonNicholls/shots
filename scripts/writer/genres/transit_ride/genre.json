@@ -1,0 +1,92 @@
+{
+    "genre_id": "transit_ride",
+    "name": "Closed Transit & Moving Vehicle",
+    "description": "Real-time two- or three-character dramas set inside a moving vehicle or transit car (late-night subway car, commuter train compartment, airport shuttle, ferry cabin, backseat ride) where fixed seating, passing exterior lights, and an approaching stop create a natural countdown.",
+    "structure": {
+        "parts": 5,
+        "part_names": [
+            "Part 1: Departure",
+            "Part 2: Between Stations",
+            "Part 3: The Tunnel / Signal Hold",
+            "Part 4: The Transfer Decision",
+            "Part 5: Doors Opening"
+        ],
+        "target_duration_per_part_seconds": 90,
+        "total_duration_minutes": 7.5
+    },
+    "rules": {
+        "max_locations": 1,
+        "allowed_locations": [
+            "Inside a single moving transit vehicle or passenger cabin (e.g., a late-night subway car, a regional train bench bay, an airport shuttle bus, a passenger car interior)"
+        ],
+        "max_characters": 3,
+        "character_archetypes": [
+            "The Traveler carrying a decisive item or secret",
+            "The Companion / Stranger sharing the bench or row",
+            "The Transit Voice / Automated Station PA (off-screen acoustic anchor)"
+        ],
+        "pacing": "Measured by station stops and transit motion. Each part corresponds to a stretch of the route, punctuated by passing tunnel/street lights and station announcements.",
+        "twist_requirement": "Before the doors open at the target stop, an irreversible confession, moral choice, or revelation changes who is getting off the vehicle, with whom, and why."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "framing_guidelines": "Use the narrow corridor geometry of transit seating, overhead grab bars, and window reflections. Maintain strict screen-direction continuity so the vehicle's direction of travel reads consistently across reverse angles.",
+        "hook_duration_seconds": 5
+    },
+    "cinematic_tropes": [
+        "Consistent direction-of-travel screen geometry with reverse angles properly mirrored across the seating axis",
+        "Rhythmic passing exterior lights (tunnel strobes, platform fluorescents, streetlamps) sweeping across faces",
+        "Seated side-by-side or face-to-face bay staging broken by a single decisive stand-up near the doors",
+        "Station PA chimes or route map indicators acting as an objective dramatic clock"
+    ],
+    "capability_profile": {
+        "primary_axes": [
+            "VH",
+            "DIR"
+        ],
+        "secondary_axes": [
+            "C2",
+            "PL"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 2,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 2,
+            "mirror_direction_of_travel": true
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "vehicle_cabin": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low"
+            ],
+            "orientations": [
+                "three_quarter_front",
+                "profile"
+            ],
+            "mirror_direction_of_travel": true
+        },
+        "constraint_directives": [
+            "Vehicle / Transit Cabin (VH): Stage the scene entirely inside a moving vehicle or transit car with fixed passenger seating, grab rails, and window bays.",
+            "Direction of Travel & Reverse-Angle Mirroring (DIR): Maintain a consistent direction of travel throughout the ride, and explicitly note mirrored screen orientation (three_quarter_front and profile) across reverse-angle pairs so the 180-degree transit axis never flips.",
+            "Both on-camera characters speak in every part."
+        ]
+    }
+}

@@ -1,0 +1,2694 @@
+{
+  "set_id": "courtroom_main",
+  "blend_path": "blender/sets/courtroom_main.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    9.4,
+    12.4,
+    4.33
+  ],
+  "lighting_style": "institutional daylight blend",
+  "lighting_preset": "courtroom_daylight",
+  "summary": "A formal Neoclassical municipal courtroom featuring rich walnut paneling, an elevated judicial bench, and spectator gallery.",
+  "description": "Characterized by classical architectural dignity, this courtroom balances rich walnut wainscoting and vintage plaster walls beneath coffer-accented troffer lighting and natural daylight spills. The space commands institutional gravity with an elevated north-facing judicial dais, flanking jury enclosure, and symmetric counsel stations. Its traditional wooden gallery and structured layout evoke a formal, high-stakes atmosphere suited for tense dramatic proceedings.",
+  "keywords": [
+    "courtroom",
+    "municipal",
+    "legal",
+    "judge bench",
+    "witness stand",
+    "jury box",
+    "neoclassical",
+    "walnut paneling",
+    "law",
+    "trial",
+    "civic interior"
+  ],
+  "compatible_archetypes": [
+    "courtroom_witness_stand",
+    "lecture_hall_speaker",
+    "interview_table_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "ACTOR_A_zone",
+      "blender_name": "ACTOR_A",
+      "aliases": [
+        "ACTOR_A"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P"
+      ]
+    },
+    {
+      "name": "ACTOR_ACTOR_zone",
+      "blender_name": "ACTOR_ACTOR",
+      "aliases": [
+        "ACTOR_ACTOR"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_podium",
+        "face_to_face_OTS_2P"
+      ]
+    },
+    {
+      "name": "ACTOR_B_zone",
+      "blender_name": "ACTOR_B",
+      "aliases": [
+        "ACTOR_B"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P"
+      ]
+    },
+    {
+      "name": "ACTOR_DEFENDANT_zone",
+      "blender_name": "ACTOR_DEFENDANT",
+      "aliases": [
+        "ACTOR_DEFENDANT"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "at_counsel_table",
+        "defense_position",
+        "defendant_seated"
+      ]
+    },
+    {
+      "name": "ACTOR_JUDGE_zone",
+      "blender_name": "ACTOR_JUDGE",
+      "aliases": [
+        "ACTOR_JUDGE"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "face_to_face_OTS_2P",
+        "judge_position"
+      ]
+    },
+    {
+      "name": "ACTOR_LAWYER_zone",
+      "blender_name": "ACTOR_LAWYER",
+      "aliases": [
+        "ACTOR_LAWYER"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "at_counsel_table",
+        "defense_position",
+        "lawyer_seated"
+      ]
+    },
+    {
+      "name": "ACTOR_LECTERN_zone",
+      "blender_name": "ACTOR_LECTERN",
+      "aliases": [
+        "ACTOR_LECTERN",
+        "lectern_zone"
+      ],
+      "archetype_tags": [
+        "single_close",
+        "at_lectern",
+        "behind_podium",
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "ACTOR_OPPOSING_COUNSEL_zone",
+      "blender_name": "ACTOR_OPPOSING_COUNSEL",
+      "aliases": [
+        "ACTOR_OPPOSING_COUNSEL"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "face_to_face_OTS_2P",
+        "at_counsel_table",
+        "prosecution_position"
+      ]
+    },
+    {
+      "name": "ACTOR_SPEAKER_zone",
+      "blender_name": "ACTOR_SPEAKER",
+      "aliases": [
+        "ACTOR_SPEAKER"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "at_podium"
+      ]
+    },
+    {
+      "name": "ACTOR_WITNESS_zone",
+      "blender_name": "ACTOR_WITNESS",
+      "aliases": [
+        "ACTOR_WITNESS"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "face_to_face_OTS_2P",
+        "witness_position"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_diagonal_zone",
+      "blender_name": "anchor_cam_CAM_master_diagonal",
+      "aliases": [
+        "anchor_cam_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_reverse_zone",
+      "blender_name": "anchor_cam_CAM_master_reverse",
+      "aliases": [
+        "anchor_cam_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_wide_zone",
+      "blender_name": "anchor_cam_CAM_master_wide",
+      "aliases": [
+        "anchor_cam_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_diagonal_zone",
+      "blender_name": "anchor_target_CAM_master_diagonal",
+      "aliases": [
+        "anchor_target_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_reverse_zone",
+      "blender_name": "anchor_target_CAM_master_reverse",
+      "aliases": [
+        "anchor_target_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_wide_zone",
+      "blender_name": "anchor_target_CAM_master_wide",
+      "aliases": [
+        "anchor_target_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "chambers_door_zone",
+      "blender_name": "chambers_door_zone",
+      "aliases": [
+        "chambers_door_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "chambers_entrance"
+      ]
+    },
+    {
+      "name": "defense_defendant_zone",
+      "blender_name": "defense_defendant_zone",
+      "aliases": [
+        "defense_defendant_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "at_counsel_table",
+        "defense_position",
+        "defendant_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "defense_lawyer_zone",
+      "blender_name": "defense_lawyer_zone",
+      "aliases": [
+        "defense_lawyer_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "at_counsel_table",
+        "defense_position",
+        "lawyer_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "defense_table_zone",
+      "blender_name": "defense_table_zone",
+      "aliases": [
+        "defense_table_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "at_counsel_table",
+        "defense_position",
+        "defendant_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "gallery_front_zone",
+      "blender_name": "gallery_front_zone",
+      "aliases": [
+        "gallery_front_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "gallery_seating"
+      ]
+    },
+    {
+      "name": "judge_bench_zone",
+      "blender_name": "judge_bench_zone",
+      "aliases": [
+        "judge_bench_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "face_to_face_OTS_2P",
+        "judge_position",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "jury_back_zone",
+      "blender_name": "jury_back_zone",
+      "aliases": [
+        "jury_back_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "at_jury_box"
+      ]
+    },
+    {
+      "name": "jury_front_zone",
+      "blender_name": "jury_front_zone",
+      "aliases": [
+        "jury_front_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "at_jury_box",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "lectern_zone",
+      "blender_name": "lectern_zone",
+      "aliases": [
+        "lectern_zone"
+      ],
+      "archetype_tags": [
+        "single_close",
+        "at_lectern",
+        "behind_podium",
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "prosecution_table_zone",
+      "blender_name": "prosecution_table_zone",
+      "aliases": [
+        "prosecution_table_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "at_counsel_table",
+        "prosecution_position",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "public_entry_zone",
+      "blender_name": "public_entry_zone",
+      "aliases": [
+        "public_entry_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "entry_arrival"
+      ]
+    },
+    {
+      "name": "surface_defense_table_zone",
+      "blender_name": "surface_defense_table",
+      "aliases": [
+        "surface_defense_table"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "surface_judge_bench_zone",
+      "blender_name": "surface_judge_bench",
+      "aliases": [
+        "surface_judge_bench"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "surface_prosecution_table_zone",
+      "blender_name": "surface_prosecution_table",
+      "aliases": [
+        "surface_prosecution_table"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "well_pacing_zone",
+      "blender_name": "well_pacing_zone",
+      "aliases": [
+        "well_pacing_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "pacing_cross_exam"
+      ]
+    },
+    {
+      "name": "Window_West_1_Backdrop_Anchor_zone",
+      "blender_name": "Window_West_1_Backdrop_Anchor",
+      "aliases": [
+        "Window_West_1_Backdrop_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Window_West_1_Blinds_Anchor_zone",
+      "blender_name": "Window_West_1_Blinds_Anchor",
+      "aliases": [
+        "Window_West_1_Blinds_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Window_West_2_Backdrop_Anchor_zone",
+      "blender_name": "Window_West_2_Backdrop_Anchor",
+      "aliases": [
+        "Window_West_2_Backdrop_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Window_West_2_Blinds_Anchor_zone",
+      "blender_name": "Window_West_2_Blinds_Anchor",
+      "aliases": [
+        "Window_West_2_Blinds_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "witness_stand_zone",
+      "blender_name": "witness_stand_zone",
+      "aliases": [
+        "witness_stand_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "in_courtroom",
+        "face_to_face_OTS_2P",
+        "witness_position",
+        "interior_standing"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$hero_item",
+      "blender_name": "$HERO_ITEM",
+      "aliases": [
+        "$hero_item",
+        "exhibit_a",
+        "evidence_stove",
+        "hero_item"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -3.75,
+        3.2,
+        0.9
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "Elevated judicial dais featuring walnut pilasters, integrated witness stand, and judicial bench against vintage plaster",
+    "south": "Double entryway doors leading into the spectator gallery pews with lower walnut wainscoting",
+    "east": "Tall vertical multi-pane windows admitting natural light spills above walnut wainscoting and jury box",
+    "west": "Walnut-paneled wall with decorative pilasters and a side access door for judicial chambers"
+  },
+  "cameras": [
+    {
+      "name": "CAM_ACTOR_A_ACTOR_LECTERN_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A+ACTOR_LECTERN",
+      "location": [
+        -2.792,
+        3.439,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.372,
+        0.0,
+        -2.4
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        -1.006,
+        1.576,
+        1.184
+      ],
+      "rotation_euler_rad": [
+        1.248,
+        -0.0,
+        2.483
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        -0.05,
+        0.3,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        -1.8,
+        -1.1,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_to_ACTOR_LECTERN_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN",
+      "location": [
+        -2.384,
+        0.557,
+        0.655
+      ],
+      "rotation_euler_rad": [
+        1.848,
+        -0.0,
+        -0.967
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_ACTOR_SPEAKER_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+ACTOR_SPEAKER",
+      "location": [
+        2.8,
+        3.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.424,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        0.22,
+        3.575,
+        1.31
+      ],
+      "rotation_euler_rad": [
+        1.38,
+        0.0,
+        0.165
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        -0.25,
+        3.15,
+        1.05
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        -1.65,
+        4.9,
+        1.05
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_to_ACTOR_SPEAKER_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER",
+      "location": [
+        0.4,
+        5.342,
+        1.013
+      ],
+      "rotation_euler_rad": [
+        -1.424,
+        3.142,
+        -0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_ACTOR_DEFENDANT_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B+ACTOR_DEFENDANT",
+      "location": [
+        0.2,
+        -2.25,
+        0.9
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        0.45,
+        0.33,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.409
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        0.05,
+        0.8,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        1.8,
+        2.2,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_to_ACTOR_DEFENDANT_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_DEFENDANT",
+      "location": [
+        2.25,
+        0.15,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.53,
+        -0.0,
+        1.462
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_DEFENDANT_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_DEFENDANT",
+      "location": [
+        -0.05,
+        0.33,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.409
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_DEFENDANT_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_DEFENDANT",
+      "location": [
+        -1.15,
+        2.3,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_DEFENDANT_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_DEFENDANT",
+      "location": [
+        0.25,
+        0.55,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_DEFENDANT_to_ACTOR_B_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -1.85,
+        0.15,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.53,
+        0.0,
+        -1.462
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_ACTOR_WITNESS_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE+ACTOR_WITNESS",
+      "location": [
+        -1.032,
+        1.988,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.491,
+        -0.0,
+        0.096
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE",
+      "location": [
+        -1.321,
+        4.552,
+        0.973
+      ],
+      "rotation_euler_rad": [
+        1.627,
+        0.0,
+        -1.313
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE",
+      "location": [
+        -0.25,
+        3.15,
+        1.05
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE",
+      "location": [
+        -1.65,
+        4.9,
+        1.05
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_to_ACTOR_WITNESS_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS",
+      "location": [
+        0.485,
+        4.545,
+        1.126
+      ],
+      "rotation_euler_rad": [
+        1.466,
+        0.0,
+        1.537
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LAWYER_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LAWYER",
+      "location": [
+        -1.25,
+        0.77,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.798
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LAWYER_defense_defendant_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LAWYER+defense_defendant",
+      "location": [
+        -1.8,
+        2.35,
+        0.9
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LAWYER_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LAWYER",
+      "location": [
+        -1.95,
+        2.3,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LAWYER_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LAWYER",
+      "location": [
+        -0.55,
+        0.55,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LAWYER_to_defense_defendant_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_defendant",
+      "location": [
+        -2.65,
+        0.95,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.457,
+        -0.0,
+        -1.88
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN",
+      "location": [
+        -1.091,
+        1.498,
+        1.146
+      ],
+      "rotation_euler_rad": [
+        1.894,
+        -0.0,
+        -0.999
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN",
+      "location": [
+        0.25,
+        3.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN",
+      "location": [
+        1.65,
+        2.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_to_ACTOR_A_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        0.044,
+        2.783,
+        1.775
+      ],
+      "rotation_euler_rad": [
+        1.2,
+        -0.0,
+        2.451
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_OPPOSING_COUNSEL_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_OPPOSING_COUNSEL",
+      "location": [
+        2.65,
+        1.618,
+        0.843
+      ],
+      "rotation_euler_rad": [
+        1.503,
+        -0.0,
+        2.469
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_OPPOSING_COUNSEL_jury_back_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_OPPOSING_COUNSEL+jury_back",
+      "location": [
+        0.994,
+        3.599,
+        1.1
+      ],
+      "rotation_euler_rad": [
+        1.482,
+        0.0,
+        -2.405
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_OPPOSING_COUNSEL_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_OPPOSING_COUNSEL",
+      "location": [
+        2.05,
+        2.3,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_OPPOSING_COUNSEL_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_OPPOSING_COUNSEL",
+      "location": [
+        3.45,
+        0.55,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_OPPOSING_COUNSEL_to_jury_back_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_back",
+      "location": [
+        1.199,
+        0.545,
+        0.769
+      ],
+      "rotation_euler_rad": [
+        1.595,
+        0.0,
+        -0.953
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_SPEAKER_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER",
+      "location": [
+        0.22,
+        3.525,
+        1.32
+      ],
+      "rotation_euler_rad": [
+        -1.38,
+        3.142,
+        -0.165
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_SPEAKER_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER",
+      "location": [
+        0.25,
+        3.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_SPEAKER_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER",
+      "location": [
+        1.65,
+        2.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_SPEAKER_to_ACTOR_ACTOR_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        0.4,
+        1.758,
+        1.717
+      ],
+      "rotation_euler_rad": [
+        1.333,
+        -0.0,
+        0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS",
+      "location": [
+        -1.237,
+        4.56,
+        0.977
+      ],
+      "rotation_euler_rad": [
+        1.514,
+        0.0,
+        1.505
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS",
+      "location": [
+        -2.85,
+        2.9,
+        0.9
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS",
+      "location": [
+        -4.25,
+        4.65,
+        0.9
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_to_ACTOR_JUDGE_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE",
+      "location": [
+        -3.009,
+        4.209,
+        0.924
+      ],
+      "rotation_euler_rad": [
+        1.579,
+        0.0,
+        -1.345
+      ]
+    },
+    {
+      "name": "CAM_chambers_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chambers_door",
+      "location": [
+        -2.744,
+        5.088,
+        1.123
+      ],
+      "rotation_euler_rad": [
+        2.059,
+        0.0,
+        1.072
+      ]
+    },
+    {
+      "name": "CAM_chambers_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chambers_door",
+      "location": [
+        -3.75,
+        3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_chambers_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chambers_door",
+      "location": [
+        -4.25,
+        5.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_chambers_door_to_witness_stand_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        -3.512,
+        5.75,
+        1.847
+      ],
+      "rotation_euler_rad": [
+        0.939,
+        0.0,
+        -2.449
+      ]
+    },
+    {
+      "name": "CAM_chambers_door_witness_stand_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chambers_door+witness_stand",
+      "location": [
+        -1.595,
+        5.75,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.274,
+        -0.0,
+        2.005
+      ]
+    },
+    {
+      "name": "CAM_defense_defendant_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_defendant",
+      "location": [
+        -2.35,
+        0.77,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.798
+      ]
+    },
+    {
+      "name": "CAM_defense_defendant_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_defendant",
+      "location": [
+        -1.15,
+        2.3,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_defense_defendant_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_defendant",
+      "location": [
+        0.25,
+        0.55,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_defense_defendant_to_ACTOR_LAWYER_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LAWYER",
+      "location": [
+        -0.95,
+        0.95,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.457,
+        0.0,
+        1.88
+      ]
+    },
+    {
+      "name": "CAM_defense_lawyer_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_lawyer",
+      "location": [
+        -1.298,
+        1.501,
+        1.14
+      ],
+      "rotation_euler_rad": [
+        1.282,
+        0.0,
+        2.383
+      ]
+    },
+    {
+      "name": "CAM_defense_lawyer_lectern_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_lawyer+lectern",
+      "location": [
+        -2.78,
+        3.615,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.372,
+        0.0,
+        -2.498
+      ]
+    },
+    {
+      "name": "CAM_defense_lawyer_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_lawyer",
+      "location": [
+        -1.95,
+        2.3,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_defense_lawyer_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_lawyer",
+      "location": [
+        -0.55,
+        0.55,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_defense_lawyer_to_lectern_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern",
+      "location": [
+        -2.785,
+        0.612,
+        0.67
+      ],
+      "rotation_euler_rad": [
+        1.818,
+        0.0,
+        -1.052
+      ]
+    },
+    {
+      "name": "CAM_defense_table_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_table",
+      "location": [
+        -0.774,
+        1.358,
+        1.158
+      ],
+      "rotation_euler_rad": [
+        1.268,
+        0.0,
+        2.238
+      ]
+    },
+    {
+      "name": "CAM_defense_table_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_table",
+      "location": [
+        -1.55,
+        2.3,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_defense_table_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_table",
+      "location": [
+        -0.15,
+        0.55,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_defense_table_to_well_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "well_pacing",
+      "location": [
+        -2.368,
+        0.697,
+        0.664
+      ],
+      "rotation_euler_rad": [
+        1.83,
+        -0.0,
+        -1.204
+      ]
+    },
+    {
+      "name": "CAM_defense_table_well_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_table+well_pacing",
+      "location": [
+        -1.987,
+        3.635,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.372,
+        -0.0,
+        -2.644
+      ]
+    },
+    {
+      "name": "CAM_gallery_front_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "gallery_front",
+      "location": [
+        -2.35,
+        -0.5,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_gallery_front_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "gallery_front",
+      "location": [
+        -2.25,
+        0.1,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_gallery_front_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "gallery_front",
+      "location": [
+        -0.85,
+        -1.65,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench",
+      "location": [
+        -0.15,
+        3.75,
+        1.05
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench",
+      "location": [
+        -0.25,
+        3.15,
+        1.05
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench",
+      "location": [
+        -1.65,
+        4.9,
+        1.05
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_jury_back_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_back",
+      "location": [
+        2.805,
+        1.758,
+        0.857
+      ],
+      "rotation_euler_rad": [
+        1.639,
+        -0.0,
+        -0.996
+      ]
+    },
+    {
+      "name": "CAM_jury_back_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_back",
+      "location": [
+        2.2,
+        2.75,
+        0.95
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_jury_back_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_back",
+      "location": [
+        3.95,
+        4.15,
+        0.95
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_jury_back_to_ACTOR_OPPOSING_COUNSEL_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_OPPOSING_COUNSEL",
+      "location": [
+        4.014,
+        3.098,
+        1.031
+      ],
+      "rotation_euler_rad": [
+        1.458,
+        0.0,
+        2.426
+      ]
+    },
+    {
+      "name": "CAM_jury_front_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front",
+      "location": [
+        2.629,
+        1.296,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.476
+      ]
+    },
+    {
+      "name": "CAM_jury_front_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front",
+      "location": [
+        1.5,
+        2.75,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_jury_front_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front",
+      "location": [
+        3.25,
+        4.15,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_jury_front_prosecution_table_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front+prosecution_table",
+      "location": [
+        4.25,
+        -0.146,
+        0.9
+      ],
+      "rotation_euler_rad": [
+        1.508,
+        0.0,
+        0.801
+      ]
+    },
+    {
+      "name": "CAM_jury_front_to_prosecution_table_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "prosecution_table",
+      "location": [
+        3.84,
+        2.622,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.519,
+        -0.0,
+        2.364
+      ]
+    },
+    {
+      "name": "CAM_lectern_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern",
+      "location": [
+        -1.166,
+        1.601,
+        1.19
+      ],
+      "rotation_euler_rad": [
+        1.86,
+        0.0,
+        -1.096
+      ]
+    },
+    {
+      "name": "CAM_lectern_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern",
+      "location": [
+        0.25,
+        3.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_lectern_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern",
+      "location": [
+        1.65,
+        2.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_lectern_to_defense_lawyer_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_lawyer",
+      "location": [
+        0.105,
+        2.778,
+        1.76
+      ],
+      "rotation_euler_rad": [
+        1.237,
+        0.0,
+        2.339
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -3.6,
+        -4.5,
+        1.9
+      ],
+      "rotation_euler_rad": [
+        1.48,
+        -0.0,
+        -0.563
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 28.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        4.6,
+        1.8
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -5.2,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.536,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_prosecution_table_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "prosecution_table",
+      "location": [
+        2.774,
+        1.491,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.339
+      ]
+    },
+    {
+      "name": "CAM_prosecution_table_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "prosecution_table",
+      "location": [
+        2.05,
+        2.3,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_prosecution_table_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "prosecution_table",
+      "location": [
+        3.45,
+        0.55,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_prosecution_table_to_jury_front_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front",
+      "location": [
+        1.852,
+        -0.05,
+        0.8
+      ],
+      "rotation_euler_rad": [
+        1.519,
+        -0.0,
+        -0.501
+      ]
+    },
+    {
+      "name": "CAM_public_entry_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "public_entry",
+      "location": [
+        0.15,
+        -4.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_public_entry_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "public_entry",
+      "location": [
+        0.25,
+        -3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_public_entry_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "public_entry",
+      "location": [
+        1.65,
+        -5.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_well_pacing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "well_pacing",
+      "location": [
+        -0.736,
+        1.379,
+        1.172
+      ],
+      "rotation_euler_rad": [
+        1.874,
+        -0.0,
+        -1.242
+      ]
+    },
+    {
+      "name": "CAM_well_pacing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "well_pacing",
+      "location": [
+        2.25,
+        1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_well_pacing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "well_pacing",
+      "location": [
+        0.5,
+        0.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_well_pacing_to_defense_table_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_table",
+      "location": [
+        0.686,
+        2.356,
+        1.766
+      ],
+      "rotation_euler_rad": [
+        1.222,
+        -0.0,
+        2.199
+      ]
+    },
+    {
+      "name": "CAM_witness_stand_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        -3.054,
+        5.382,
+        1.357
+      ],
+      "rotation_euler_rad": [
+        1.083,
+        0.0,
+        -2.586
+      ]
+    },
+    {
+      "name": "CAM_witness_stand_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        -2.85,
+        2.9,
+        0.9
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_witness_stand_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        -4.25,
+        4.65,
+        0.9
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_witness_stand_to_chambers_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chambers_door",
+      "location": [
+        -2.039,
+        4.67,
+        0.733
+      ],
+      "rotation_euler_rad": [
+        1.989,
+        0.0,
+        1.054
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

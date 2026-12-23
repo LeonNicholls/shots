@@ -1,0 +1,143 @@
+{
+    "genre_id": "cursed_pawn_shop",
+    "display_name": "The Cursed Pawn Shop",
+    "description": "An anthology micro-horror series set in one standing pawn shop: each episode, a guest brings in (or buys) one cursed object whose rule is demonstrated, ignored, and executed. The genre that opens the episodic dimension — a standing set and recurring host reused verbatim across episodes, per-episode guest casts, and series-level persistent state (the shelf, the ledger) that accumulates one entry per episode. Room 408 measured drift within a film; this genre measures it across a season. Designed as 4-part short-form vertical episodes.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Walk-In",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the shop via its series anchors (shelf, ledger, counter ritual), the recurring host's appraisal ritual, and the guest's want. The object of the week arrives and receives its first insert ECU. Something about it is off in a way the host clearly recognizes and the guest doesn't. End on the host naming a price that isn't money, or a warning phrased as boilerplate."
+            },
+            {
+                "id": "part_2",
+                "name": "The Provenance",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The object's history told as a montage (veracity: embellished — pawn shop stories are always polished), and the curse's RULE demonstrated live in the shop on something small and disposable (Fair Play: the mechanism must execute once, visibly, before it matters). The guest sees opportunity where the audience sees the trap. End on the guest's decision hardening."
+            },
+            {
+                "id": "part_3",
+                "name": "The Deal",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The transaction — terms stated precisely, warning delivered exactly once and waved off. The guest begins using the object; the rule executes correctly but not yet catastrophically, its cost accruing in a way the audience can count and the guest rationalizes. End on the guest crossing the line the rule punishes."
+            },
+            {
+                "id": "part_4",
+                "name": "The Ledger",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Consequence lands off-screen or at its edge — implication over gore. Resolution is administrative: the object returns to the shop, the host inscribes the ledger's next numbered line, the object takes its place on the shelf among the previous episodes' objects (series anchor insert). Tag: the bell over the door rings — next episode's walk-in silhouetted. The shop is the only thing that never pays."
+            }
+        ],
+        "rules": [
+            "Exactly ONE standing set, referenced by set_id from the series standing-set catalog; the shop must render consistent with its canonical episode-1 look (series anchors are the checklist)",
+            "The SERIES block MUST declare series_id, episode number, the recurring cast, series_persists props, and series_anchors",
+            "Recurring cast (scope: series) must remain visually identical across episodes — these are the LoRA/reference-pack characters; guest cast (scope: episode) appears in exactly one episode and carries no cross-episode identity burden",
+            "At most TWO on-camera characters in any frame: the host and the episode's guest",
+            "Exactly ONE prop per episode declared role: object_of_week, with detailed dna and at least one insert ECU per part in which it appears",
+            "The curse's rule MUST be stated in dialogue AND demonstrated executing on something disposable before Part 3 (Fair Play rule); the rule may not change after demonstration — the horror is that it works exactly as shown",
+            "The ledger (or equivalent) MUST be declared series_persists: true with series_state(N) per episode; its accumulated count is the series clock",
+            "Part 4 MUST include the shelf insert showing the object joining previous episodes' objects — the series' visual continuity proof and its dread engine",
+            "Provenance montage follows noir_confession montage conventions (mode: montage, veracity declared, motifs optional)",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention; Part 4's tag hooks the NEXT episode",
+            "If the standing set does not exist in the catalog, generate a detailed 3D set specification for Project Overlord and register it before episode 1"
+        ]
+    },
+    "schema_extensions": {
+        "header.SERIES_block": "New top-level header block '== SERIES =='. Declares series_id, episode: N, standing_set: (catalog set_id the SETS block must match), recurring_cast: (@NAMEs with scope: series), series_persists: (props whose state accumulates across episodes), and series_anchors: (visual elements that must match the canonical episode-1 render in every episode — the cross-episode drift checklist, LOOP anchors promoted to season scale).",
+        "cast.scope": "New cast field: series | episode (default episode). scope: series characters recur across episodes and require reference-pack/LoRA identity locking; scope: episode characters are single-episode guests whose identity only needs to survive one script.",
+        "prop.role.object_of_week": "New role value marking the episode's rotating anthology payload. Exactly one per episode. Downstream: highest reference-image priority, mandatory insert coverage, and the prop W008 audits for rule demonstration.",
+        "prop.series_persists": "Episode-scale analog of persists: the prop survives across episodes and its authored series_state(N) lines declare its accumulated condition in episode N (e.g. ledger entry counts, shelf population). Deltas between consecutive episodes are series continuity content.",
+        "beat.reuses": "This genre composes existing machinery rather than minting new directives: mode: montage + veracity from noir_confession for provenance; insert conventions from one_room_mystery; the anchors concept from time_loop_room at series scale."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "explicit depiction of the curse's final consequence (implication only)"
+        ],
+        "required_per_part": [
+            "At least one insert/ECU of the object_of_week or a series anchor (ledger, shelf)",
+            "Clear Z-axis spatial blocking: guest approaches the counter along the lens axis; the counter is the proscenium",
+            "Part 4 must include the shelf series-anchor insert and the ledger inscription insert"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "antique_curio_pawn_shop",
+        "supported": [
+            {
+                "trope_id": "antique_curio_pawn_shop",
+                "display_name": "Gothic Antiquarian Curio & Pawn Shop",
+                "description": "Overstuffed, shadowy antique curio shop: dark aged wood display cases with beveled glass countertops, rows of floor-to-ceiling wooden bookshelves packed with oddities and leather tomes, brass desk scales, velvet trays displaying vintage jewelry, hanging brass pendulum wall clock, and warm tungsten amber pool from a green banker's desk lamp.",
+                "lighting_preset": "antique_curio_shop",
+                "dressing_kits": [
+                    "curio_glass_counter",
+                    "oddities_shelf_clutter",
+                    "bankers_lamp_suite",
+                    "brass_clock_pendulum"
+                ],
+                "compatible_archetypes": [
+                    "office_desk_2p",
+                    "threshold_2p",
+                    "interview_seated_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "PR",
+            "C2"
+        ],
+        "secondary_axes": [
+            "PS",
+            "SR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 2,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 2
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ],
+            "min_two_shots": 4,
+            "min_inserts_per_part": 1
+        },
+        "constraint_directives": [
+            "Hero Artifact Prop & Macro Inserts (PR): Center the counter negotiation on a specific physical object with multi-stage `state_progression` and dedicated `INSERT` / `ECU` inspection shots in every part.",
+            "Counter Divide Two-Person Staging (C2): Both characters speak in every part across the glass counter."
+        ]
+    }
+}

@@ -1,0 +1,110 @@
+{
+  "set_id": "house_bedroom",
+  "summary": "Suburban primary bedroom \u2014 4.5m \u00d7 4.5m \u00d7 2.7m. Designed for the canonical micro-drama bedroom beats: late-night pillow conversations, morning argument before work, returning home exhausted, lying-awake-at-night solitary contemplation, dressing/packing departure scenes, partner-blocking-exit confrontations.",
+  "description": "Suburban primary bedroom \u2014 4.5m \u00d7 4.5m \u00d7 2.7m. Designed for\nthe canonical micro-drama bedroom beats: late-night pillow\nconversations, morning argument before work, returning home\nexhausted, lying-awake-at-night solitary contemplation,\ndressing/packing departure scenes, partner-blocking-exit\nconfrontations.\n\nLayout (origin at floor center):\n  - Queen bed centered against the NORTH wall, headboard at wall.\n  - Two nightstands flanking the bed at the head end, each with\n    a warm practical lamp.\n  - Window centered on the EAST wall \u2014 morning sun source for\n    \"morning argument before work\" beats.\n  - Built-in closet centered on the WEST wall, double doors.\n  - Doorway near the west corner of the SOUTH wall.\n  - Six-drawer dresser on the SOUTH wall, east of the doorway.\n  - Curtain panels flanking the window for both day and night\n    styling.\n\nLighting: window shaft + two warm bedside lamps + a single dim\nceiling fixture. NB2 can render any time of day from this base\nby promoting/suppressing different sources at the prompt.\n\nAction zones:\n  bed_main           \u2014 at bed center (lying or sitting in bed)\n  bed_west_side      \u2014 west edge of bed (sitting on edge)\n  bed_east_side      \u2014 east edge of bed\n  dresser_zone       \u2014 at the dresser (getting dressed, packing)\n  closet_zone        \u2014 at the closet doors (selecting outfit)\n  doorway_zone       \u2014 south wall doorway (entering/leaving)\n  window_zone        \u2014 at the east window (looking out)\n\nProp attachment snaps:\n  nightstand_W_top / nightstand_E_top \u2014 water glass, phone, alarm,\n                                         books, framed photo\n  dresser_top         \u2014 items on top of dresser (jewelry, photos)\n  bed_pillow_W / E    \u2014 pillow positions (for swapping styled\n                        pillows or removing for \"unmade\" beats)",
+  "dimensions_m": [
+    4.5,
+    4.5,
+    2.7
+  ],
+  "lighting_style": "warm practical",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "house",
+    "bedroom",
+    "suburban",
+    "primary",
+    "designed",
+    "canonical",
+    "micro",
+    "drama",
+    "beats",
+    "late",
+    "night",
+    "pillow",
+    "conversations",
+    "morning",
+    "argument",
+    "before",
+    "work",
+    "returning",
+    "home",
+    "exhausted"
+  ],
+  "compatible_archetypes": [
+    "bedside_visitor",
+    "bedside_intimate",
+    "couple_in_bed",
+    "monologue_solo"
+  ],
+  "action_zones": [
+    {
+      "name": "bed_main",
+      "archetype_tags": [
+        "lying_in_bed",
+        "sitting_on_bed_edge",
+        "single_close",
+        "two_shot_seated",
+        "intimate_pillow_talk"
+      ]
+    },
+    {
+      "name": "bed_west_side",
+      "archetype_tags": [
+        "sitting_on_bed_edge",
+        "standing_over_seated",
+        "single_close"
+      ]
+    },
+    {
+      "name": "bed_east_side",
+      "archetype_tags": [
+        "sitting_on_bed_edge",
+        "standing_over_seated",
+        "single_close"
+      ]
+    },
+    {
+      "name": "dresser_zone",
+      "archetype_tags": [
+        "working_at_furniture",
+        "back_to_camera",
+        "single_close",
+        "dressing_packing"
+      ]
+    },
+    {
+      "name": "closet_zone",
+      "archetype_tags": [
+        "working_at_furniture",
+        "single_close",
+        "selecting_outfit"
+      ]
+    },
+    {
+      "name": "doorway_zone",
+      "archetype_tags": [
+        "arrival_close",
+        "entrance_reveal",
+        "single_entry",
+        "doorway_threshold",
+        "blocking_exit"
+      ]
+    },
+    {
+      "name": "window_zone",
+      "archetype_tags": [
+        "backlit_silhouette",
+        "looking_out",
+        "contemplative",
+        "single_dramatic"
+      ]
+    }
+  ],
+  "wall_features": {
+    "south": "with doorway, west portion",
+    "north": "full, no openings \u2014 bed is against it",
+    "east": "with window",
+    "west": "with closet opening"
+  }
+}

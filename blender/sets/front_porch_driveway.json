@@ -1,0 +1,2622 @@
+{
+  "set_id": "front_porch_driveway",
+  "blend_path": "blender/sets/front_porch_driveway.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    14.0,
+    13.0,
+    8.8
+  ],
+  "lighting_style": "exterior golden hour",
+  "lighting_preset": "exterior_golden_hour",
+  "summary": "A quintessential suburban Craftsman house front exterior and manicured yard bathed in late afternoon golden-hour light.",
+  "description": "This Craftsman residential exterior features a crisp white clapboard facade with a welcoming gabled front porch, tapered columns, and a navy entry door. The front yard is detailed with a scored concrete walkway, manicured lawn, curbside mailbox, and a parked golden sedan in the driveway. Dressed with rocking chairs and a doorstep delivery parcel, the set evokes an authentic, peaceful neighborhood atmosphere with rich, warm sunlight and elongated shadows.",
+  "keywords": [
+    "craftsman",
+    "suburban",
+    "house exterior",
+    "front porch",
+    "golden hour",
+    "lawn",
+    "driveway",
+    "sedan",
+    "residential",
+    "neighborhood",
+    "clapboard"
+  ],
+  "compatible_archetypes": [
+    "threshold_2p",
+    "alley_or_back_door_2p",
+    "walking_corridor_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "ACTOR_A_zone",
+      "blender_name": "ACTOR_A",
+      "aliases": [
+        "ACTOR_A"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "in_corridor"
+      ]
+    },
+    {
+      "name": "ACTOR_A_backdoor_zone",
+      "blender_name": "ACTOR_A_backdoor",
+      "aliases": [
+        "ACTOR_A_backdoor"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "ACTOR_A_corridor_zone",
+      "blender_name": "ACTOR_A_corridor",
+      "aliases": [
+        "ACTOR_A_corridor"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "in_corridor"
+      ]
+    },
+    {
+      "name": "ACTOR_A_threshold_zone",
+      "blender_name": "ACTOR_A_threshold",
+      "aliases": [
+        "ACTOR_A_threshold"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "ACTOR_B_zone",
+      "blender_name": "ACTOR_B",
+      "aliases": [
+        "ACTOR_B"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "in_corridor"
+      ]
+    },
+    {
+      "name": "ACTOR_B_backdoor_zone",
+      "blender_name": "ACTOR_B_backdoor",
+      "aliases": [
+        "ACTOR_B_backdoor"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "ACTOR_B_corridor_zone",
+      "blender_name": "ACTOR_B_corridor",
+      "aliases": [
+        "ACTOR_B_corridor"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "in_corridor"
+      ]
+    },
+    {
+      "name": "ACTOR_B_threshold_zone",
+      "blender_name": "ACTOR_B_threshold",
+      "aliases": [
+        "ACTOR_B_threshold"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_diagonal_zone",
+      "blender_name": "anchor_cam_CAM_master_diagonal",
+      "aliases": [
+        "anchor_cam_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_reverse_zone",
+      "blender_name": "anchor_cam_CAM_master_reverse",
+      "aliases": [
+        "anchor_cam_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_wide_zone",
+      "blender_name": "anchor_cam_CAM_master_wide",
+      "aliases": [
+        "anchor_cam_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_diagonal_zone",
+      "blender_name": "anchor_target_CAM_master_diagonal",
+      "aliases": [
+        "anchor_target_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_reverse_zone",
+      "blender_name": "anchor_target_CAM_master_reverse",
+      "aliases": [
+        "anchor_target_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_wide_zone",
+      "blender_name": "anchor_target_CAM_master_wide",
+      "aliases": [
+        "anchor_target_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "at_door_outside_zone",
+      "blender_name": "at_door_outside_zone",
+      "aliases": [
+        "at_door_outside_zone",
+        "porch door",
+        "outside door"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "at_mailbox_zone",
+      "blender_name": "at_mailbox_zone",
+      "aliases": [
+        "at_mailbox_zone",
+        "mailbox",
+        "curbside mail"
+      ],
+      "archetype_tags": [
+        "single_standing"
+      ]
+    },
+    {
+      "name": "driveway_end_zone",
+      "blender_name": "driveway_end_zone",
+      "aliases": [
+        "driveway_end_zone",
+        "driveway entrance",
+        "street edge"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "in_corridor"
+      ]
+    },
+    {
+      "name": "foyer_threshold_zone",
+      "blender_name": "foyer_threshold_zone",
+      "aliases": [
+        "foyer_threshold_zone",
+        "foyer",
+        "front hall entrance"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "hallway_mid_zone",
+      "blender_name": "hallway_mid_zone",
+      "aliases": [
+        "hallway_mid_zone",
+        "hallway middle",
+        "corridor"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "in_corridor",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "in_driveway_zone",
+      "blender_name": "in_driveway_zone",
+      "aliases": [
+        "in_driveway_zone",
+        "driveway",
+        "by car"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "in_corridor"
+      ]
+    },
+    {
+      "name": "inner_door_zone",
+      "blender_name": "inner_door_zone",
+      "aliases": [
+        "inner_door_zone",
+        "inner door",
+        "back hallway"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "on_lawn_zone",
+      "blender_name": "on_lawn_zone",
+      "aliases": [
+        "on_lawn_zone",
+        "front lawn",
+        "grass"
+      ],
+      "archetype_tags": [
+        "single_standing"
+      ]
+    },
+    {
+      "name": "on_porch_step_zone",
+      "blender_name": "on_porch_step_zone",
+      "aliases": [
+        "on_porch_step_zone",
+        "porch steps",
+        "front stairs"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "on_porch_zone",
+      "blender_name": "on_porch_zone",
+      "aliases": [
+        "on_porch_zone",
+        "front porch",
+        "deck"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "on_sidewalk_zone",
+      "blender_name": "on_sidewalk_zone",
+      "aliases": [
+        "on_sidewalk_zone",
+        "sidewalk",
+        "curb"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "in_corridor",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "on_walkway_zone",
+      "blender_name": "on_walkway_zone",
+      "aliases": [
+        "on_walkway_zone",
+        "concrete walkway",
+        "path"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "in_corridor",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "porch_chair_east_zone",
+      "blender_name": "porch_chair_east_zone",
+      "aliases": [
+        "porch_chair_east_zone",
+        "porch chair east"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "porch_chair_west_zone",
+      "blender_name": "porch_chair_west_zone",
+      "aliases": [
+        "porch_chair_west_zone",
+        "porch chair west"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "surface_ground_zone",
+      "blender_name": "surface_ground",
+      "aliases": [
+        "surface_ground"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "surface_porch_zone",
+      "blender_name": "surface_porch",
+      "aliases": [
+        "surface_porch"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "surface_table_zone",
+      "blender_name": "surface_table",
+      "aliases": [
+        "surface_table"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "through_window_zone",
+      "blender_name": "through_window_zone",
+      "aliases": [
+        "through_window_zone",
+        "window peering",
+        "behind curtain"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "Win_Left_Blinds_Anchor_zone",
+      "blender_name": "Win_Left_Blinds_Anchor",
+      "aliases": [
+        "Win_Left_Blinds_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Win_Right_Blinds_Anchor_zone",
+      "blender_name": "Win_Right_Blinds_Anchor",
+      "aliases": [
+        "Win_Right_Blinds_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "hero_item",
+      "blender_name": "$HERO_ITEM",
+      "aliases": [
+        "hero_item",
+        "package",
+        "delivery box"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.68,
+        3.65,
+        0.14
+      ]
+    },
+    {
+      "name": "morning_newspaper",
+      "blender_name": "MORNING_NEWSPAPER",
+      "aliases": [
+        "morning_newspaper",
+        "newspaper",
+        "morning paper"
+      ],
+      "facing_deg": 24.0,
+      "location": [
+        0.32,
+        3.65,
+        0.035
+      ]
+    },
+    {
+      "name": "porch_coffee_mug",
+      "blender_name": "PORCH_COFFEE_MUG",
+      "aliases": [
+        "porch_coffee_mug",
+        "mug",
+        "coffee cup"
+      ],
+      "facing_deg": 40.0,
+      "location": [
+        -2.48,
+        2.74,
+        0.459
+      ]
+    },
+    {
+      "name": "table_book_stack",
+      "blender_name": "TABLE_BOOK_STACK",
+      "aliases": [
+        "table_book_stack",
+        "books",
+        "novel stack"
+      ],
+      "facing_deg": 14.0,
+      "location": [
+        -2.3,
+        2.86,
+        0.451
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "White horizontal clapboard house facade with covered gabled porch, square tapered columns, navy entrance door, and double-hung sash windows",
+    "south": "Open perimeter facing the street curb with curbside mailbox and sidewalk edge",
+    "east": "Asphalt driveway with parked golden sedan and perimeter property line",
+    "west": "Manicured lawn extending toward neighboring property line with light garden landscaping"
+  },
+  "cameras": [
+    {
+      "name": "CAM_ACTOR_A_ACTOR_B_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A+ACTOR_B",
+      "location": [
+        -1.8,
+        4.225,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_backdoor_ACTOR_B_backdoor_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_backdoor+ACTOR_B_backdoor",
+      "location": [
+        -1.8,
+        4.225,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_backdoor_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_backdoor",
+      "location": [
+        -0.22,
+        4.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.914
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_backdoor_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_backdoor",
+      "location": [
+        0.25,
+        5.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_backdoor_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_backdoor",
+      "location": [
+        1.65,
+        3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_backdoor_to_ACTOR_B_backdoor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_backdoor",
+      "location": [
+        -0.4,
+        3.3,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        -0.0,
+        -0.278
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_corridor_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_corridor",
+      "location": [
+        -1.295,
+        -1.439,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.244
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_corridor_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_corridor",
+      "location": [
+        0.25,
+        0.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_corridor_on_lawn_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_corridor+on_lawn",
+      "location": [
+        -1.04,
+        -4.012,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        0.165
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_corridor_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_corridor",
+      "location": [
+        1.65,
+        -1.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_corridor_to_on_lawn_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_lawn",
+      "location": [
+        0.51,
+        -1.321,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.528,
+        0.0,
+        1.622
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        -0.22,
+        4.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.914
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        0.25,
+        5.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        1.65,
+        3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_threshold_ACTOR_B_threshold_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_threshold+ACTOR_B_threshold",
+      "location": [
+        -1.8,
+        4.225,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_threshold_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_threshold",
+      "location": [
+        -0.22,
+        4.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.914
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_threshold_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_threshold",
+      "location": [
+        0.25,
+        5.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_threshold_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_threshold",
+      "location": [
+        1.65,
+        3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_threshold_to_ACTOR_B_threshold_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_threshold",
+      "location": [
+        -0.4,
+        3.3,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        -0.0,
+        -0.278
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_to_ACTOR_B_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -0.4,
+        3.3,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        -0.0,
+        -0.278
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_backdoor_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_backdoor",
+      "location": [
+        -0.22,
+        3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.228
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_backdoor_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_backdoor",
+      "location": [
+        -0.25,
+        2.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_backdoor_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_backdoor",
+      "location": [
+        -1.65,
+        4.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_backdoor_to_ACTOR_A_backdoor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_backdoor",
+      "location": [
+        -0.4,
+        5.15,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        0.0,
+        -2.863
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_corridor_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_corridor",
+      "location": [
+        0.22,
+        -4.19,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.219
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_corridor_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_corridor",
+      "location": [
+        -0.25,
+        -4.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_corridor_on_sidewalk_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_corridor+on_sidewalk",
+      "location": [
+        2.7,
+        -4.1,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.515,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_corridor_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_corridor",
+      "location": [
+        -1.65,
+        -3.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_corridor_to_on_sidewalk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_sidewalk",
+      "location": [
+        0.4,
+        -2.75,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.505,
+        0.0,
+        2.966
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -0.22,
+        3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.228
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -0.25,
+        2.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -1.65,
+        4.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_threshold_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_threshold",
+      "location": [
+        -0.22,
+        3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.228
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_threshold_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_threshold",
+      "location": [
+        -0.25,
+        2.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_threshold_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_threshold",
+      "location": [
+        -1.65,
+        4.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_threshold_to_ACTOR_A_threshold_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_threshold",
+      "location": [
+        -0.4,
+        5.15,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        0.0,
+        -2.863
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_to_ACTOR_A_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        -0.4,
+        5.15,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        0.0,
+        -2.863
+      ]
+    },
+    {
+      "name": "CAM_at_door_outside_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_door_outside",
+      "location": [
+        -0.22,
+        4.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.914
+      ]
+    },
+    {
+      "name": "CAM_at_door_outside_foyer_threshold_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_door_outside+foyer_threshold",
+      "location": [
+        -1.8,
+        4.275,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_at_door_outside_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_door_outside",
+      "location": [
+        0.25,
+        5.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_at_door_outside_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_door_outside",
+      "location": [
+        1.65,
+        3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_at_door_outside_to_foyer_threshold_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "foyer_threshold",
+      "location": [
+        -0.4,
+        3.3,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.474,
+        0.0,
+        -0.261
+      ]
+    },
+    {
+      "name": "CAM_at_mailbox_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_mailbox",
+      "location": [
+        2.2,
+        -4.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.7
+      ]
+    },
+    {
+      "name": "CAM_at_mailbox_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_mailbox",
+      "location": [
+        1.6,
+        -4.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_at_mailbox_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_mailbox",
+      "location": [
+        3.35,
+        -2.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_driveway_end_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "driveway_end",
+      "location": [
+        4.75,
+        -3.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_driveway_end_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "driveway_end",
+      "location": [
+        4.85,
+        -3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_driveway_end_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "driveway_end",
+      "location": [
+        6.25,
+        -5.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_foyer_threshold_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "foyer_threshold",
+      "location": [
+        -0.22,
+        3.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.228
+      ]
+    },
+    {
+      "name": "CAM_foyer_threshold_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "foyer_threshold",
+      "location": [
+        0.25,
+        5.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.884
+      ]
+    },
+    {
+      "name": "CAM_foyer_threshold_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "foyer_threshold",
+      "location": [
+        1.65,
+        4.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_foyer_threshold_to_at_door_outside_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_door_outside",
+      "location": [
+        -0.4,
+        5.25,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.474,
+        -0.0,
+        -2.881
+      ]
+    },
+    {
+      "name": "CAM_hallway_mid_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "hallway_mid",
+      "location": [
+        0.22,
+        4.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.162
+      ]
+    },
+    {
+      "name": "CAM_hallway_mid_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "hallway_mid",
+      "location": [
+        -0.25,
+        3.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_hallway_mid_on_porch_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "hallway_mid+on_porch",
+      "location": [
+        2.8,
+        4.15,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_hallway_mid_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "hallway_mid",
+      "location": [
+        -1.65,
+        5.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_hallway_mid_to_on_porch_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_porch",
+      "location": [
+        0.4,
+        5.75,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.52,
+        -0.0,
+        3.007
+      ]
+    },
+    {
+      "name": "CAM_in_driveway_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_driveway",
+      "location": [
+        4.75,
+        0.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_in_driveway_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_driveway",
+      "location": [
+        4.85,
+        0.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_in_driveway_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_driveway",
+      "location": [
+        6.25,
+        -1.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_inner_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "inner_door",
+      "location": [
+        -1.031,
+        5.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.881
+      ]
+    },
+    {
+      "name": "CAM_inner_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "inner_door",
+      "location": [
+        -0.25,
+        4.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_inner_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "inner_door",
+      "location": [
+        -1.65,
+        5.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.42
+      ]
+    },
+    {
+      "name": "CAM_inner_door_through_window_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "inner_door+through_window",
+      "location": [
+        0.364,
+        2.976,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        0.524
+      ]
+    },
+    {
+      "name": "CAM_inner_door_to_through_window_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "through_window",
+      "location": [
+        0.59,
+        5.75,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.518,
+        -0.0,
+        1.913
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        4.5,
+        -3.8,
+        1.7
+      ],
+      "rotation_euler_rad": [
+        1.583,
+        -0.0,
+        0.571
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        3.8,
+        1.65
+      ],
+      "rotation_euler_rad": [
+        1.513,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 20.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -5.7,
+        1.85
+      ],
+      "rotation_euler_rad": [
+        1.501,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_on_lawn_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_lawn",
+      "location": [
+        -1.632,
+        -1.495,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.574
+      ]
+    },
+    {
+      "name": "CAM_on_lawn_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_lawn",
+      "location": [
+        -2.75,
+        0.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_on_lawn_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_lawn",
+      "location": [
+        -1.35,
+        -1.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_on_lawn_to_ACTOR_A_corridor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_corridor",
+      "location": [
+        -3.378,
+        -1.969,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.528,
+        -0.0,
+        -1.292
+      ]
+    },
+    {
+      "name": "CAM_on_porch_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_porch",
+      "location": [
+        0.22,
+        4.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.98
+      ]
+    },
+    {
+      "name": "CAM_on_porch_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_porch",
+      "location": [
+        0.25,
+        4.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_on_porch_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_porch",
+      "location": [
+        1.65,
+        2.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_on_porch_step_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_porch_step",
+      "location": [
+        -1.102,
+        1.972,
+        1.128
+      ],
+      "rotation_euler_rad": [
+        1.907,
+        0.0,
+        -2.118
+      ]
+    },
+    {
+      "name": "CAM_on_porch_step_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_porch_step",
+      "location": [
+        0.25,
+        3.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_on_porch_step_porch_chair_east_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_porch_step+porch_chair_east",
+      "location": [
+        -2.724,
+        -0.037,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.372,
+        0.0,
+        -0.719
+      ]
+    },
+    {
+      "name": "CAM_on_porch_step_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_porch_step",
+      "location": [
+        1.65,
+        1.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_on_porch_step_to_porch_chair_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porch_chair_east",
+      "location": [
+        0.056,
+        0.72,
+        1.781
+      ],
+      "rotation_euler_rad": [
+        1.186,
+        -0.0,
+        0.708
+      ]
+    },
+    {
+      "name": "CAM_on_porch_to_hallway_mid_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "hallway_mid",
+      "location": [
+        0.4,
+        2.35,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.524,
+        -0.0,
+        0.126
+      ]
+    },
+    {
+      "name": "CAM_on_sidewalk_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_sidewalk",
+      "location": [
+        0.22,
+        -4.01,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.923
+      ]
+    },
+    {
+      "name": "CAM_on_sidewalk_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_sidewalk",
+      "location": [
+        0.25,
+        -3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_on_sidewalk_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_sidewalk",
+      "location": [
+        1.65,
+        -5.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_on_sidewalk_to_ACTOR_B_corridor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_corridor",
+      "location": [
+        0.4,
+        -5.45,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.505,
+        0.0,
+        0.176
+      ]
+    },
+    {
+      "name": "CAM_on_walkway_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_walkway",
+      "location": [
+        0.15,
+        -0.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_on_walkway_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_walkway",
+      "location": [
+        0.25,
+        0.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_on_walkway_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_walkway",
+      "location": [
+        1.65,
+        -1.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_porch_chair_east_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porch_chair_east",
+      "location": [
+        -0.947,
+        1.837,
+        1.202
+      ],
+      "rotation_euler_rad": [
+        1.234,
+        0.0,
+        0.681
+      ]
+    },
+    {
+      "name": "CAM_porch_chair_east_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porch_chair_east",
+      "location": [
+        -3.523,
+        2.967,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.643
+      ]
+    },
+    {
+      "name": "CAM_porch_chair_east_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porch_chair_east",
+      "location": [
+        -1.875,
+        4.486,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -3.072
+      ]
+    },
+    {
+      "name": "CAM_porch_chair_east_to_on_porch_step_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "on_porch_step",
+      "location": [
+        -2.343,
+        2.818,
+        0.649
+      ],
+      "rotation_euler_rad": [
+        1.86,
+        0.0,
+        -2.146
+      ]
+    },
+    {
+      "name": "CAM_porch_chair_west_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porch_chair_west",
+      "location": [
+        -1.891,
+        2.731,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.546
+      ]
+    },
+    {
+      "name": "CAM_porch_chair_west_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porch_chair_west",
+      "location": [
+        -1.283,
+        2.694,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.534
+      ]
+    },
+    {
+      "name": "CAM_porch_chair_west_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porch_chair_west",
+      "location": [
+        -2.878,
+        1.119,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.105
+      ]
+    },
+    {
+      "name": "CAM_through_window_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "through_window",
+      "location": [
+        -0.824,
+        5.27,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.93
+      ]
+    },
+    {
+      "name": "CAM_through_window_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "through_window",
+      "location": [
+        -2.325,
+        3.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_through_window_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "through_window",
+      "location": [
+        -3.725,
+        4.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_through_window_to_inner_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "inner_door",
+      "location": [
+        -2.264,
+        4.228,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.519,
+        -0.0,
+        -0.907
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

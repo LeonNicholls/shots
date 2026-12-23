@@ -1,0 +1,122 @@
+{
+  "set_id": "hospital_or",
+  "slug": "INT. HOSPITAL OR - DAY",
+  "description": "Hospital operating room \u2014 6.5m \u00d7 7.5m \u00d7 3.2m. Modern surgical\ntheater with single-pedestal operating table at room center,\ntwin overhead surgical lights on swing arms, anesthesia machine\n+ vital signs monitor at patient's head, mayo instrument stand,\nIV poles, sterile supply table along west wall, tall storage\ncabinet on east wall, double-swing entry doors on south wall.\nPale linoleum floor, surgical-green walls, white ceiling.\n\nCinematic vocabulary:\n  - The dramatic surgery \u2014 life or death on the table, the\n    surgeon's gloved hands extending into the wound\n  - \"We're losing him\" \u2014 heart monitor flatline, defibrillator\n    paddles, chest compressions, the room going still\n  - The new surgeon's first solo procedure \u2014 overhead lights\n    blazing, the team watching for hesitation\n  - The illegal underground operation \u2014 gangster patched up\n    in a corrupted OR, no anesthesiologist, dim lights only\n  - The transplant \u2014 multi-team, the running clock\n  - The wrong patient / surgical mistake \u2014 the realization\n    beat\n  - Through the sterile drape \u2014 anesthesiologist's view from\n    the head, looking down the patient's body to the\n    surgical site\n  - The aftermath \u2014 empty OR after a long surgery, drape\n    being removed, lights still hot\n  - The teaching surgery \u2014 through observation gallery\n    (NB2 paints the gallery window into the wall if the\n    prompt calls for it)\n  - The surgical scrub-in \u2014 surgeon entering with hands\n    held up after scrubbing, gowning beat (from outside the\n    OR, into the OR)\n\nDistinguished from existing sets:\n  - vs hospital_patient_room: ACTIVE surgical procedure\n    space, not recovery \u2014 operating table with pedestal\n    instead of patient bed, overhead surgical lights\n    instead of room lights, dense equipment array vs\n    homely room\n  - vs hospital_double_room: single-table surgical vs\n    twin-bed recovery\n  - vs hospital_er_waiting: where the urgent rush ENDS \u2014\n    ER waiting is the queue, OR is the operation\n  - vs hospital_nurses_station: the destination room\n    (nurses station is the hub between rooms)\n  - First set with: OVERHEAD SURGICAL LIGHTS (twin\n    EMISSIVE_DAYLIGHT_SKY discs on swing arms \u2014 the\n    iconic UFO-shaped bright dome over the patient),\n    OPERATING TABLE (single pedestal with narrow padded\n    top \u2014 NOT a bed), ANESTHESIA MACHINE at patient head,\n    MAYO STAND (wheeled surgical instrument tray),\n    IV POLES flanking the patient\n\nLayout (origin at floor center, doors on SOUTH wall):\n  - Floor: LINOLEUM_PALE (medical-grade linoleum, easy\n    clean \u2014 NB2 paints sterile sheen, slight reflectivity)\n  - Walls: WALL_PAINT_INSTITUTIONAL_GREEN (the iconic\n    \"surgical green\" \u2014 designed in the 1900s to reduce\n    eye strain after staring at red blood)\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - OPERATING TABLE at room center:\n    * Long axis N-S, head at north (the iconic\n      patient-feet-toward-doors orientation)\n    * Pedestal: cylinder radius 0.20, height 0.80m,\n      centered at (0, 0) \u2014 STEEL_GREY_DARK\n    * Top: 0.55m wide \u00d7 2.00m long \u00d7 0.05m thick at\n      z=0.80-0.85 \u2014 METAL_BRUSHED_STEEL (padded top\n      NB2 paints surgical drapes covering patient)\n  - 2 OVERHEAD SURGICAL LIGHTS suspended over table:\n    * Light W: at (-0.40, 0, 2.40) \u2014 disc with arm to\n      ceiling\n    * Light E: at (+0.40, 0, 2.40) \u2014 disc with arm\n    * Each: cylinder disc radius 0.30 \u00d7 0.08 thick,\n      EMISSIVE_DAYLIGHT_SKY (bright cool white)\n    * Arm: thin cylinder from disc to ceiling at z=H\n    * NB2 paints the multi-bulb cluster pattern\n      inside the disc reflector\n  - ANESTHESIA MACHINE at NW of patient head:\n    * Position: (-0.80, +1.70, 0)\n    * Size: 0.60m wide \u00d7 0.50m deep \u00d7 1.50m tall\n    * Material: METAL_BRUSHED_STEEL body\n    * Topped with monitor box: PLASTIC_BLACK +\n      EMISSIVE_SCREEN face\n    * NB2 paints: gas tanks, ventilator, tubes\n  - VITAL SIGNS MONITOR on stand at NE of patient head:\n    * Pole: cylinder radius 0.025 \u00d7 1.40m at\n      (+0.80, +1.70, 0.70), STEEL_GREY_DARK\n    * Screen: 0.50 \u00d7 0.10 \u00d7 0.40 box at z=1.55,\n      EMISSIVE_SCREEN (NB2 paints heart trace,\n      BP, SpO2, etc.)\n  - MAYO INSTRUMENT STAND east of patient lower body:\n    * Pole: cylinder radius 0.025 \u00d7 1.20m at\n      (+1.30, -0.50, 0.60)\n    * Tray: 0.50 \u00d7 0.30 \u00d7 0.04 box at z=1.20,\n      METAL_BRUSHED_STEEL (NB2 paints scalpels,\n      retractors, gauze, etc.)\n  - 2 IV POLES flanking patient at chest level:\n    * IV pole W: cylinder radius 0.02 \u00d7 1.80m at\n      (-1.30, +0.80, 0.90)\n    * IV pole E: at (+1.30, +0.80, 0.90)\n    * Material: STEEL_GREY_DARK\n    * NB2 paints: IV bag, drip line, tape\n  - STERILE SUPPLY TABLE along west wall:\n    * Position center: (-2.95, -1.0, 0)\n    * Size: 0.60m deep \u00d7 1.80m long \u00d7 0.85m tall\n    * Material: METAL_BRUSHED_STEEL\n    * NB2 paints: instrument trays, sterile-pack\n      envelopes, gauze rolls\n  - TALL STORAGE CABINET against east wall:\n    * Position center: (+2.95, +1.0, 0)\n    * Size: 0.50m deep \u00d7 1.80m long \u00d7 1.80m tall\n    * Material: METAL_BRUSHED_STEEL\n    * NB2 paints: glass front, stacked supplies inside\n  - DOOR on south wall, centered (single swing door\n    for cinematic clarity \u2014 NB2 can paint as double\n    swing if prompt calls for it)\n  - 4 ceiling fluorescents in 2\u00d72 grid (ambient sterile\n    light, energy 250) at (\u00b11.5, \u00b12.0)\n\nMaterials \u2014 sterile surgical vocabulary:\n  - Floor: LINOLEUM_PALE\n  - Walls: WALL_PAINT_INSTITUTIONAL_GREEN\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - Operating table top: METAL_BRUSHED_STEEL\n  - Operating table pedestal: STEEL_GREY_DARK\n  - Surgical light discs: EMISSIVE_DAYLIGHT_SKY\n  - Surgical light arms: STEEL_GREY_DARK\n  - Anesthesia machine body: METAL_BRUSHED_STEEL\n  - Anesthesia monitor: PLASTIC_BLACK + EMISSIVE_SCREEN\n  - Vital signs monitor: EMISSIVE_SCREEN\n  - Vital signs stand: STEEL_GREY_DARK\n  - Mayo stand pole: STEEL_GREY_DARK\n  - Mayo stand tray: METAL_BRUSHED_STEEL\n  - IV poles: STEEL_GREY_DARK\n  - Supply table: METAL_BRUSHED_STEEL\n  - Wall cabinet: METAL_BRUSHED_STEEL\n  - Door: STEEL_GREY_DARK + METAL_BRUSHED_STEEL kickplate\n  - Fluorescent panels: EMISSIVE_FLUORESCENT\n\nAction zones (6):\n  patient_table_zone        \u2014 patient lying supine on operating\n                              table (z=0.85, the surgical site\n                              presented under the lights)\n  lead_surgeon_zone         \u2014 east of table facing west, the\n                              primary operator's standing\n                              position (the \"right side of the\n                              patient\" convention for most\n                              abdominal procedures)\n  assistant_surgeon_zone    \u2014 west of table facing east, across\n                              from the lead surgeon (the second\n                              set of hands, retracting tissue)\n  anesthesiologist_zone     \u2014 north of patient head facing south\n                              (at the head of the patient,\n                              behind the sterile drape, managing\n                              the airway and drugs)\n  circulating_nurse_zone    \u2014 at the supply table on west wall\n                              (the unsterile team member, fetches\n                              supplies, fills out the count)\n  door_zone                 \u2014 at the south door (entering the OR\n                              in scrubbed gown, or rushing the\n                              patient out)\n\nIconic shots:\n  - Bird's-eye over surgery: high overhead camera looking\n    straight down at table, both surgical lights flanking,\n    team gathered (the dramatic God-view operating shot)\n  - Through the lights: low angle from foot of table looking\n    up the body toward the head, surgical lights blazing\n    downward as silhouettes\n  - Surgeon's eyeline: tight on lead surgeon at east side,\n    looking down at the surgical site, mask + headlight,\n    focused intensity\n  - The flatline: tight on vital signs monitor screen\n    showing the line going flat, then pull back to reveal\n    the room reacting\n  - Anesthesia POV: from north of patient head looking south\n    down the body, drape in foreground, surgical site\n    in middle ground, surgeons hovering\n  - Door push-through: gurney rushing in through south doors,\n    camera tracking with it as it approaches the table\n  - The empty OR: wide static shot after surgery, table\n    empty, drapes piled, lights still on, the after-the-storm\n    beat",
+  "dimensions_m": [
+    6.5,
+    7.5,
+    3.2
+  ],
+  "walls": {
+    "north": "Sterile white tiled medical wall with stainless storage cabinets",
+    "south": "With door with double entry swing doors",
+    "east": "Sterile white tiled medical wall with scrub sink and viewing window",
+    "west": "Sterile white tiled medical wall with instrument trays and monitors"
+  },
+  "zones": [
+    {
+      "id": "lead_surgeon_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "lead",
+      "description": "Lead surgeon or examiner standing at the table facing South."
+    },
+    {
+      "id": "assistant_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "assistant",
+      "description": "Assistant or detective opposite the lead examiner."
+    },
+    {
+      "id": "scrub_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the scrub-in double doors."
+    },
+    {
+      "id": "patient_table_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "assistant_surgeon_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "anesthesiologist_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "circulating_nurse_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$VITALS_MONITOR",
+      "placement_type": "surface",
+      "zone": "patient_in_bed_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Digital hospital vitals telemetry monitor with glowing green EKG pulse",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$MEDICAL_CLIPBOARD",
+      "placement_type": "surface",
+      "zone": "bedside_standing_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Stainless steel medical clipboard with diagnostic charts",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "group_around_object",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "medical_surgery_or",
+  "lighting_preset": "hospital_or",
+  "dressing_kits": [
+    "hospital_or_kit",
+    "architectural_trim"
+  ]
+}

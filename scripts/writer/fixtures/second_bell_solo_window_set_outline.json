@@ -1,0 +1,387 @@
+{
+  "title": "Second Bell",
+  "genre_id": "open_line",
+  "logline": "Locked in a covert listening post from dusk to deep night, a federal negotiator uses the shrinking millisecond delay of hourly cathedral bells bleeding through a kidnapper's phone line to deduce he is walking block by block toward her window.",
+  "setting": {
+    "set_id": "fbi_wiretap_bunker_window",
+    "exists_in_catalog": false,
+    "slug": "INT. FBI LISTENING POST - DUSK TO NIGHT",
+    "desc": "A cramped, claustrophobic 4th-floor covert FBI wiretap listening post (4.5m x 5.0m x 3.0m) overlooking an urban cathedral district. The north wall features a tall industrial window fitted with slatted aluminum venetian blinds through which exterior light transforms across four hours — from warm amber dusk (6:00 PM) to deep blue hour (7:00 PM) to sodium-orange streetlight (8:00 PM - 9:00 PM). Non-reflective matte acoustic foam tiles and a surveillance corkboard line the walls to eliminate glass reflections. A modular folding console table sits centrally facing north-south, loaded with a waveform monitor, tactical speakerphone, mute switch box, and mixing faders, with a heavy steel fire door on the south threshold wall.",
+    "zones": [
+      "console_zone",
+      "window_zone",
+      "corkboard_zone",
+      "threshold_zone"
+    ],
+    "window_wall": "north",
+    "missing_set_description": "A claustrophobic 4.5m x 5.0m x 3.0m FBI Covert Wiretap / Surveillance Listening Post ('fbi_wiretap_bunker_window') designed specifically with a north exterior window fitted with slatted aluminum venetian blinds so exterior light shifts from warm amber dusk to blue hour to sodium-orange streetlight across the 4-hour narrative. All surfaces (matte acoustic foam baffles, brushed metal racks, non-glare monitor hoods) are strictly non-reflective to guarantee zero secondary face reflections. Features four primary zones: 'console_zone' (central folding console table with audio-forensic gear), 'window_zone' (north exterior window with venetian blinds overlooking the street toward St. Jude's Cathedral), 'corkboard_zone' (west wall surveillance pinboard with acoustic grid map and reel-to-reel rack), and 'threshold_zone' (south reinforced steel entry door with magnetic deadbolt intercom panel).",
+    "missing_set_spec": {
+      "set_id": "fbi_wiretap_bunker_window",
+      "slug": "INT. FBI LISTENING POST - DUSK TO NIGHT",
+      "description": "A cramped 4.5m x 5.0m x 3.0m covert FBI surveillance listening post converted from a 4th-floor industrial loft room. The north wall holds a wide exterior window with slatted aluminum venetian blinds casting sharp light bars that shift from warm amber dusk to blue hour to sodium-orange night streetlight. Central folding console table holds audio-forensic gear ($WAVEFORM_MONITOR, $SPEAKERPHONE, $MUTE_SWITCH_BOX, $MIXING_CONSOLE). West wall holds a surveillance corkboard ($CITY_GRID_MAP) and matte black 19-inch equipment racks. East wall is lined with dark charcoal pyramidal acoustic foam baffles (zero specular reflection). South wall has a reinforced steel fire door with an intercom/deadbolt control panel ($DEADBOLT_PANEL).",
+      "dimensions_m": [
+        4.5,
+        5.0,
+        3.0
+      ],
+      "walls": {
+        "east": "Dark charcoal matte pyramidal acoustic foam tiles and snaking black coaxial cable bundles; no glass or reflective surfaces.",
+        "north": "Tall industrial exterior window with slatted aluminum venetian blinds overlooking the city street and St. Jude's Cathedral tower two blocks north, admitting time-of-day window light (warm amber dusk -> blue hour -> sodium-orange streetlight).",
+        "south": "Reinforced matte-gray steel fire door with heavy deadbolt and wall-mounted $DEADBOLT_PANEL intercom box.",
+        "west": "Matte-black 19-inch equipment racks with reel-to-reel tape decks and a large non-glare cork surveillance pinboard holding $CITY_GRID_MAP."
+      },
+      "zones": [
+        {
+          "id": "console_zone",
+          "posture": "seated",
+          "furniture": "console_table",
+          "facing": "north",
+          "wall": "north",
+          "role": "primary_workstation"
+        },
+        {
+          "id": "window_zone",
+          "posture": "standing",
+          "furniture": "venetian_blind_window",
+          "facing": "north",
+          "wall": "north",
+          "role": "window_observation"
+        },
+        {
+          "id": "corkboard_zone",
+          "posture": "standing",
+          "furniture": "surveillance_corkboard",
+          "facing": "west",
+          "wall": "west",
+          "role": "evidence_board"
+        },
+        {
+          "id": "threshold_zone",
+          "posture": "standing",
+          "furniture": "steel_fire_door",
+          "facing": "south",
+          "wall": "south",
+          "role": "entrance"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$WAVEFORM_MONITOR",
+          "placement_type": "surface",
+          "zone": "console_zone",
+          "surface": "console_table",
+          "character": null,
+          "prompt": "A rugged rack-mounted dual-channel digital waveform monitor with a dark glass screen displaying two sharp glowing audio wave traces and a digital millisecond delay counter.",
+          "role": "solving_clue"
+        },
+        {
+          "id": "$SPEAKERPHONE",
+          "placement_type": "surface",
+          "zone": "console_zone",
+          "surface": "console_table",
+          "character": null,
+          "prompt": "A heavy matte-black federal tactical desktop speakerphone unit with a perforated metal grille, red active-line LED, and a thick braided quarter-inch audio jack cable.",
+          "role": "hero"
+        },
+        {
+          "id": "$MUTE_SWITCH_BOX",
+          "placement_type": "surface",
+          "zone": "console_zone",
+          "surface": "console_table",
+          "character": null,
+          "prompt": "A brushed aluminum inline microphone mute switch box with a heavy toggle switch and an illuminated amber 'MIC MUTE' indicator lamp.",
+          "role": "hero"
+        },
+        {
+          "id": "$ACOUSTIC_LOG_PAD",
+          "placement_type": "surface",
+          "zone": "console_zone",
+          "surface": "console_table",
+          "character": null,
+          "prompt": "A yellow legal forensic log pad clipped to a dark metal clipboard, marked with handwritten hourly columns and millisecond delta calculations.",
+          "role": "solving_clue"
+        },
+        {
+          "id": "$GREASE_PENCIL",
+          "placement_type": "held",
+          "zone": "console_zone",
+          "surface": null,
+          "character": "@DANA",
+          "prompt": "A sharp crimson china-marker grease pencil with a spiral paper-wrapped tip.",
+          "role": "hero"
+        },
+        {
+          "id": "$MIXING_CONSOLE",
+          "placement_type": "surface",
+          "zone": "console_zone",
+          "surface": "console_table",
+          "character": null,
+          "prompt": "A compact 12-channel analog-digital tactical mixing console with illuminated VU meters, sliding faders, and rotary frequency-notch potentiometers.",
+          "role": "hero"
+        },
+        {
+          "id": "$CITY_GRID_MAP",
+          "placement_type": "wall",
+          "zone": "corkboard_zone",
+          "surface": null,
+          "character": null,
+          "prompt": "A laminated dark-mode municipal street grid map mounted on a corkboard, marked with concentric red grease-pencil circles radiating from St. Jude's Cathedral.",
+          "role": "solving_clue"
+        },
+        {
+          "id": "$DEADBOLT_PANEL",
+          "placement_type": "wall",
+          "zone": "threshold_zone",
+          "surface": null,
+          "character": null,
+          "prompt": "A heavy industrial steel wall-mounted intercom and magnetic fire-door lockdown control panel with a red buzzer LED and an armored toggle switch.",
+          "role": "hero"
+        }
+      ],
+      "lighting": {
+        "ambient_evolution": "Part 1 (6:00 PM): warm amber dusk rays through north window blinds; Part 2 (7:00 PM): deep cobalt blue-hour twilight; Part 3 (8:00 PM): transitional twilight with emerging sodium-orange streetlight; Part 4 (9:00 PM): deep night dominated by harsh high-contrast sodium-orange streetlight slats.",
+        "contrast": "high_noir_chiaroscuro",
+        "fill": "Subtle cyan-green glow from $WAVEFORM_MONITOR and warm VU meters on $MIXING_CONSOLE; zero mirror or glass reflections.",
+        "key": "Directional exterior light slicing through the north window venetian blinds, evolving across 4 hours from warm amber dusk (3200K) to blue hour (6500K) to sodium-orange streetlight (2100K).",
+        "palette": [
+          "warm_amber_dusk",
+          "cobalt_blue_hour",
+          "sodium_vapor_orange",
+          "oscilloscope_cyan_green"
+        ]
+      },
+      "compatible_archetypes": [
+        "monologue_solo",
+        "office_desk_2p",
+        "threshold_2p"
+      ],
+      "cinematic_trope": "fbi_wiretap_listening_post",
+      "lighting_preset": "fbi_listening_post",
+      "dressing_kits": [
+        "listening_post_suite",
+        "venetian_blinds",
+        "surveillance_corkboard",
+        "cable_run_bundle"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@DANA",
+      "sex": "female",
+      "age": "30s",
+      "role": "Crisis Negotiator / Acoustic Forensics Specialist",
+      "dna": "Sharp-featured woman in her late 30s with intense hazel eyes, a distinct small pale scar bisecting her left eyebrow, dark hair pulled back into a tight, unchanging low knot, high cheekbones, and composed, hyper-focused posture. Wearing a tailored charcoal blazer over a dark crew-neck top and a sleek silver single-ear communications headset with a boom mic. No jewelry or reflective glasses.",
+      "voice": "calm_alto_negotiator",
+      "wardrobe_default": "Tailored charcoal blazer over a matte black crew-neck top, silver communications headset with thin boom mic over her left ear, small scar visible through her left eyebrow. Identical across all four hours.",
+      "engine": "Ice-cold forensic precision masking survival urgency: keep the caller talking on the line long enough to triangulate his exact approach vector before he breaches her covert listening post.",
+      "tics": [
+        "Lightly tapping the tip of the $GREASE_PENCIL against the console edge in rhythm with the millisecond counter",
+        "Touching the silver headset frame near her scarred left eyebrow when isolating a frequency"
+      ],
+      "mask_crack": "Her left thumb freezes on the $MUTE_SWITCH_BOX and her breath catches silently in her throat as her eyes dart from the +160ms waveform spike to the sodium-lit street below the venetian blinds.",
+      "gait": "Measured, silent weight transfers along the narrow aisle between the console and the venetian-blinded window; coiled stillness when listening.",
+      "business_default": "Adjusting the gain pot on the $MIXING_CONSOLE, logging millisecond deltas with $GREASE_PENCIL on the $ACOUSTIC_LOG_PAD, and pressing the illuminated mute switch on $MUTE_SWITCH_BOX.",
+      "softening_target": "A quiet, empathetic cadence she uses to coax @VANCE into speaking right as the hour strikes so his voice-gate stays open.",
+      "voice_profile": "Controlled, resonant low alto with deliberate pauses, surgical diction, and an intimate, unhurried late-night radio calm.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@VANCE",
+      "sex": "male",
+      "age": "40s",
+      "role": "Caller / Abductor",
+      "dna": "Disembodied voice only; never appears in frame or reflections.",
+      "voice": "raspy_baritone_caller",
+      "wardrobe_default": "voice_only_none",
+      "engine": "Predatory dominance: use the fabricated hostage crisis as a psychological decoy to pin the lead negotiator at her console while he walks right up to her covert safehouse.",
+      "tics": null,
+      "mask_crack": null,
+      "gait": null,
+      "business_default": null,
+      "softening_target": null,
+      "voice_profile": "Dry, close-mic baritone with a measured, taunting intimacy and slight breathiness from walking in cold night air.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Phase-delayed low-frequency bronze cathedral bell harmonics (412 Hz cracked overtone), distant wet asphalt tire hiss, and concrete stairwell resonance closing in block by block.",
+        "claimed": "Synthetic looped rural wind through rusted corrugated tin and a diesel generator hum at an abandoned Oakhaven grain silo 30 miles west."
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$WAVEFORM_MONITOR",
+      "prompt": "A rugged rack-mounted dual-channel digital waveform monitor with a dark glass screen displaying two sharp glowing audio wave traces (Channel A Room, Channel B Line) and a bright digital millisecond delay counter in the corner.",
+      "narrative_role": "Dual-channel digital oscilloscope and spectrum analyzer displaying Room Mic (Channel A, amber trace) vs. Phone Line (Channel B, cyan trace) with a millisecond delta readout (+500ms -> +320ms -> +160ms -> 0ms).",
+      "initial_placement": "surface({console_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$SPEAKERPHONE",
+      "prompt": "A heavy matte-black federal tactical desktop speakerphone unit with a perforated metal grille, red active-line LED, and a thick braided quarter-inch audio jack cable plugged into its front port.",
+      "narrative_role": "High-gain tactical communications speaker unit broadcasting @VANCE's disembodied voice and the delayed cathedral bell bleed; serves as @DANA's primary eyeline axis anchor.",
+      "initial_placement": "surface({console_zone}, left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$MUTE_SWITCH_BOX",
+      "prompt": "A brushed aluminum inline microphone mute switch box with a heavy toggle switch and an illuminated amber 'MIC MUTE' indicator lamp.",
+      "narrative_role": "Inline hardware courier-mic mute switch box allowing @DANA to cut her outbound voice and speak her acoustic deductions aloud without @VANCE hearing.",
+      "initial_placement": "surface({console_zone}, right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$ACOUSTIC_LOG_PAD",
+      "prompt": "A yellow legal forensic log pad clipped to a dark metal clipboard, marked with handwritten hourly columns (18:00, 19:00, 20:00, 21:00) and millisecond delta calculations at 340 m/s.",
+      "narrative_role": "Forensic time-log pad where @DANA records the hourly cathedral bell timestamps and shrinking millisecond deltas (6:00 PM: 500ms, 7:00 PM: 320ms, 8:00 PM: 160ms, 9:00 PM: 0ms).",
+      "initial_placement": "surface({console_zone}, front_right)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$GREASE_PENCIL",
+      "prompt": "A sharp crimson china-marker grease pencil with a spiral paper-wrapped tip.",
+      "narrative_role": "Writing instrument paired with $ACOUSTIC_LOG_PAD and $CITY_GRID_MAP for logging deltas and marking concentric distance rings; used in @DANA's rhythmic tapping tic.",
+      "initial_placement": "held(@DANA)",
+      "held_by": "@DANA",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$MIXING_CONSOLE",
+      "prompt": "A compact 12-channel analog-digital tactical mixing console with illuminated VU meters, sliding faders, and rotary frequency-notch potentiometers.",
+      "narrative_role": "Multi-channel tactile audio forensics board used by @DANA to isolate the 412 Hz cathedral bell harmonic and notch out @VANCE's fake wind loop.",
+      "initial_placement": "surface({console_zone}, center_rear)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CITY_GRID_MAP",
+      "prompt": "A laminated dark-mode municipal street grid map mounted on a corkboard, marked with concentric red grease-pencil circles radiating from St. Jude's Cathedral toward the listening post block.",
+      "narrative_role": "Laminated acoustic radius map pinned to the surveillance board showing St. Jude's Cathedral and concentric 100-meter sound-travel rings converging on the listening post.",
+      "initial_placement": "wall(west, {corkboard_zone})",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$DEADBOLT_PANEL",
+      "prompt": "A heavy industrial steel wall-mounted intercom and magnetic fire-door lockdown control panel with a red buzzer LED and an armored toggle switch.",
+      "narrative_role": "Armored stairwell intercom and magnetic lockdown switch by the south door that buzzes at 9:00 PM and allows @DANA to trap @VANCE in the ground-floor vestibule.",
+      "initial_placement": "wall(south, {threshold_zone})",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "Over a four-hour standoff from dusk (6:00 PM) to deep night (9:00 PM), Crisis Negotiator @DANA realizes from the shrinking half-second delay of hourly cathedral bells between her window and the phone line (at 340 m/s) that the caller isn't 30 miles away — he is walking block by block toward her covert listening post.",
+  "status_quo_baseline": "At 6:00 PM (dusk), Federal Crisis Negotiator @DANA is locked in a 4th-floor covert listening post managing a high-stakes hostage call with @VANCE, who claims to be barricaded 30 miles away in a rural grain silo while demanding a 9:00 PM ransom drop.",
+  "anomaly_or_flaw": "Every hour on the hour, the heavy bronze toll of St. Jude's Cathedral (located 200 meters north of the listening post) bleeds through @VANCE's live phone microphone AFTER striking @DANA's physical window, except the acoustic delay shrinks rather than grows — proving he is inside the urban acoustic radius and walking directly toward her building. Furthermore, because digital VoIP/cellular encoding introduces a fixed 150ms processing latency, a 500ms total delay at 6:00 PM means 350ms of air-transit delta (~119m closer to the cathedral or 320m away), and by 9:00 PM the bell bleed arrives 140ms BEFORE the acoustic wave hits her window — proving @VANCE is now at the base of her building where the direct line-of-sight acoustic path or telephony speed outpaces the air wave to her 4th-floor window, culminating in the synchronous 0ms buzz of her own hallway entry intercom.",
+  "dramatic_reversal": "At 9:00 PM, instead of waiting for a ransom wire, the ninth cathedral bell rings with zero air-transit delta and the physical steel fire door buzzes inside the room simultaneously with the buzz on the open phone line — whereupon @DANA reveals she already evacuated the building's tactical team into the stairwell behind him and locks the magnetic deadbolt.",
+  "crime": "Staged hostage ransom standoff used as a tactical diversion to stalk and assassinate the lead federal negotiator inside her covert listening post.",
+  "alibi": "Caller @VANCE claims he is holding the kidnapped witness in an abandoned grain silo in Oakhaven, 30 miles west of the city, demanding a wire transfer and helicopter extraction by 9:00 PM while playing a looped rural wind track over the line.",
+  "flaw": "@VANCE uses a directional noise-gated microphone with a looped rural wind track to fake being 30 miles away, but fails to account for the 110-decibel low-frequency bronze toll of St. Jude's Cathedral penetrating his mic gate whenever he speaks on the hour, creating a shrinking acoustic time-of-arrival delta (340 m/s) relative to @DANA's window.",
+  "columbo_turn": "At 7:59:50 PM (Part 3), pretending to concede to his 9:00 PM helicopter demand, @DANA casually asks @VANCE to read aloud the twelve-digit routing confirmation code right at 8:00:00 PM — forcing his voice-activated noise gate to stay wide open during the eighth toll of St. Jude's Cathedral and proving on the $WAVEFORM_MONITOR that the acoustic delay has collapsed to 160ms (directly outside her building).",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "coverage": {
+    "subject": "@DANA",
+    "min_shots": 24,
+    "shot_sizes": [
+      "WS",
+      "MS",
+      "MCU",
+      "CU",
+      "ECU"
+    ],
+    "heights": [
+      "eye_level",
+      "low",
+      "high"
+    ],
+    "orientations": [
+      "frontal",
+      "profile",
+      "three_quarter_back"
+    ]
+  },
+  "causal_ledger": {
+    "incident_time": "5:45 PM (Call initiation and hostage threat lockdown)",
+    "discovery_time": "6:00 PM (First hourly cathedral bell strike at dusk; call terminates at 9:00 PM deep night)",
+    "claimed_timeline": "5:45 PM: @VANCE initiates the hostage negotiation call, claiming he has been barricaded inside the Oakhaven grain silo (30 miles west) since 4:00 PM.\n6:00 PM - 9:00 PM: @VANCE claims he is stationary inside the windowless concrete silo monitoring police frequencies while waiting for the 9:00 PM ransom drop.",
+    "actual_timeline": "6:00 PM (Dusk / Warm Amber): St. Jude's Cathedral bells toll 6 times. The acoustic wave hits @DANA's north window at T+0.58s (200m from cathedral), and arrives over @VANCE's phone line 500ms later (+500ms delta on $WAVEFORM_MONITOR). Accounting for 150ms cellular codec latency, @VANCE's microphone received the bell 350ms after @DANA's window (putting him 119m further south, ~320m from the cathedral, two blocks away).\n7:00 PM (Blue Hour): Cathedral bells toll 7 times. The delta on $WAVEFORM_MONITOR shrinks from +500ms to +320ms (170ms acoustic delta = ~58m south of @DANA, one block away).\n8:00 PM (Deep Twilight / Sodium-Orange): Cathedral bells toll 8 times. @DANA tricks @VANCE into speaking over the chime to test live mic gating. The delta shrinks to +160ms (only 10ms acoustic delta + 150ms codec latency = @VANCE is at the exact same radial distance from the cathedral as @DANA's building, crossing the street below).\n9:00 PM (Deep Night / Harsh Sodium-Orange): Cathedral bells toll 9 times. The phone bleed and the room's physical glass vibration align at the exact 150ms codec floor, followed immediately by the physical buzzer of the listening post's downstairs steel fire door echoing simultaneously in the room and through @VANCE's open mic.",
+    "physical_rate_or_duration": "Speed of sound in dry air at 15°C = 340 m/s (0.34 meters per millisecond). Cellular encrypted VoIP line introduces a constant 150ms codec/network transit latency. At 6:00 PM, total observed delay between window impact and speaker output is 500ms (350ms acoustic path difference = 119m further from the bell source, ~2 city blocks). At 7:00 PM, observed delay is 320ms (170ms acoustic path difference = 58m, 1 block). At 8:00 PM, observed delay is 160ms (10ms acoustic path difference = 3.4m, directly across the street). At 9:00 PM, the acoustic wave hits his street-level phone and her 4th-floor window simultaneously, and his hand strikes the building's steel fire door, transmitting through the concrete structure at 3,200 m/s simultaneously with the phone line.",
+    "causal_exclusivity": "1) St. Jude's Cathedral has a unique tuned E-flat strike with a cracked third harmonic (412 Hz notch) visible on the $WAVEFORM_MONITOR spectrum analyzer, ruling out generic church bells or radio broadcasts. 2) The acoustic bleed only occurs when @VANCE's voice-activated noise gate opens while he speaks, ruling out ambient cross-talk inside @DANA's own equipment. 3) The monotonic reduction of the time-of-arrival delta across four consecutive hourly strikes (+500ms -> +320ms -> +160ms -> synchronous building entry buzz) rules out a stationary hideout or a passing vehicle, mathematically locking @VANCE to a pedestrian vector converging on @DANA's listening post."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Half-Second Ghost (6:00 PM - Dusk)",
+      "dramatic_goal": "6:00 PM (Warm Amber Dusk). Establish @DANA's solo control in the covert listening post (charcoal blazer, silver headset, left eyebrow scar) and @VANCE's threat over $SPEAKERPHONE. At 6:00 PM, St. Jude's Cathedral bells toll outside the north window; 500ms later, the exact same cracked bell chime bleeds through @VANCE's phone line onto $WAVEFORM_MONITOR. @DANA logs '+500ms = ~2 blocks' on $ACOUSTIC_LOG_PAD with $GREASE_PENCIL. Establish diverse camera coverage (WS, MS, MCU, CU, ECU; eye_level, low, high; profile, three_quarter_back).",
+      "key_props_used": [
+        "$WAVEFORM_MONITOR",
+        "$SPEAKERPHONE",
+        "$MUTE_SWITCH_BOX",
+        "$ACOUSTIC_LOG_PAD",
+        "$GREASE_PENCIL",
+        "$MIXING_CONSOLE"
+      ],
+      "part_cliffhanger": "@DANA mutes her mic on $MUTE_SWITCH_BOX, stares at the dual green waveform spikes separated by 500 milliseconds, and whispers to the empty room: 'Sound travels 340 meters a second. You're not in Oakhaven, Vance. You're two blocks away.'"
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Shrinking Radius (7:00 PM - Blue Hour)",
+      "dramatic_goal": "7:00 PM (Cool Blue Hour). The window light shifts from warm amber to deep twilight blue across @DANA's unchanging face, charcoal blazer, and silver headset. @DANA moves along the Z-axis between the console and the north window as the 7:00 PM cathedral bells toll. The $WAVEFORM_MONITOR insert reveals the delay between the room mic and phone line has shrunk from 500ms to 320ms. @VANCE smoothly deflects a question about background noise, but @DANA marks a one-block radius on the $CITY_GRID_MAP.",
+      "key_props_used": [
+        "$WAVEFORM_MONITOR",
+        "$SPEAKERPHONE",
+        "$MUTE_SWITCH_BOX",
+        "$ACOUSTIC_LOG_PAD",
+        "$GREASE_PENCIL",
+        "$CITY_GRID_MAP"
+      ],
+      "part_cliffhanger": "As blue hour deepens over her scarred eyebrow, @DANA draws a tight circle one block south on $CITY_GRID_MAP: 'Three hundred twenty milliseconds. The delay didn't grow. It shrank. He's walking toward me.'"
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The False Concession (8:00 PM - Sodium Twilight)",
+      "dramatic_goal": "8:00 PM (Transition to Sodium-Orange Night). Orange streetlight begins slicing through the north venetian blinds as night falls. @DANA moves toward the threshold zone and feigns concession to @VANCE's demands, executing the Columbo turn: she asks him to read back a twelve-digit transfer confirmation number right as the clock hits 8:00:00 PM so his voice-gate stays open during the eighth bell. $WAVEFORM_MONITOR shows the delay collapsing to 160ms (the codec latency floor — zero air delta). @DANA's composure cracks as she looks down through the blinds.",
+      "key_props_used": [
+        "$WAVEFORM_MONITOR",
+        "$SPEAKERPHONE",
+        "$MUTE_SWITCH_BOX",
+        "$MIXING_CONSOLE",
+        "$ACOUSTIC_LOG_PAD",
+        "$GREASE_PENCIL"
+      ],
+      "part_cliffhanger": "The $WAVEFORM_MONITOR flashes a 160ms delta — pure digital latency, zero air distance. @DANA's thumb freezes on $MUTE_SWITCH_BOX as sodium-orange light bars her face: he is standing directly across the street."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: Zero Delta (9:00 PM - Deep Night)",
+      "dramatic_goal": "9:00 PM (Deep Night / Harsh Sodium-Orange Streetlight). Deep night shadows and harsh sodium-orange bars cut across the bunker. The 9:00 PM cathedral bell tolls simultaneously through the north window and $SPEAKERPHONE, immediately followed by the harsh buzz of the building's downstairs fire-door intercom echoing in the room and through @VANCE's open mic. @DANA confronts @VANCE with the 340 m/s acoustic math, reveals there was never a hostage in Oakhaven, and flips the $DEADBOLT_PANEL switch to trap him in the ground-floor vestibule with waiting federal marshals before unplugging $SPEAKERPHONE.",
+      "key_props_used": [
+        "$WAVEFORM_MONITOR",
+        "$SPEAKERPHONE",
+        "$MUTE_SWITCH_BOX",
+        "$DEADBOLT_PANEL",
+        "$MIXING_CONSOLE"
+      ],
+      "part_cliffhanger": "As @VANCE's breathing panics over the speaker and muffled tactical shouts echo through his phone mic from the ground-floor stairwell, @DANA calmly pulls the main audio jack from $SPEAKERPHONE, plunging the line into dead silence."
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shots Governance Schema",
+  "description": "Schemas for governance JSON/JSONL artifacts (decisions, ledger, gates, approvals)",
+  "definitions": {
+    "DecisionRecord": {
+      "type": "object",
+      "properties": {
+        "ts": {
+          "type": "string",
+          "description": "ISO timestamp of the decision"
+        },
+        "run_id": {
+          "type": "string",
+          "description": "Unique identifier for this specific pipeline run"
+        },
+        "phase": {
+          "type": "string",
+          "description": "Pipeline phase: block, render, style, motion, etc."
+        },
+        "decision_type": {
+          "type": "string",
+          "description": "Type of decision: archetype_match, camera_selection, fallback, typo_correction, gate, etc."
+        },
+        "subject": {
+          "type": "object",
+          "properties": {
+            "scene": {
+              "type": "number"
+            },
+            "shot": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "The subject of the decision (scene number, shot ID)"
+        },
+        "chosen": {
+          "type": "string",
+          "description": "The chosen candidate / action"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "score": {
+                "type": "number"
+              },
+              "rejected_because": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Other considered alternatives and why they were rejected"
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Confidence score of the decision"
+        },
+        "rule": {
+          "type": "string",
+          "description": "The rule or heuristic that forced/guided this decision"
+        },
+        "inputs_hash": {
+          "type": "string",
+          "description": "Content hash of inputs at decision time"
+        }
+      },
+      "required": [
+        "ts",
+        "run_id",
+        "phase",
+        "decision_type",
+        "subject",
+        "chosen"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "LedgerEvent": {
+      "type": "object",
+      "properties": {
+        "ts": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "event_type": {
+          "type": "string",
+          "enum": [
+            "reserve",
+            "reconcile",
+            "local"
+          ]
+        },
+        "phase": {
+          "type": "string"
+        },
+        "scene": {
+          "type": "number"
+        },
+        "shot": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "estimated_cost": {
+          "type": "number"
+        },
+        "actual_cost": {
+          "type": "number"
+        },
+        "tokens": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "number"
+            },
+            "output": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "duration_ms": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "default": "USD"
+        }
+      },
+      "required": [
+        "ts",
+        "run_id",
+        "event_type",
+        "phase",
+        "provider",
+        "model",
+        "purpose"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "GateResult": {
+      "type": "object",
+      "properties": {
+        "ts": {
+          "type": "string"
+        },
+        "phase": {
+          "type": "string"
+        },
+        "scene_id": {
+          "type": "string"
+        },
+        "shot_id": {
+          "type": "string"
+        },
+        "gate_id": {
+          "type": "string",
+          "description": "Unique name of the gate (e.g. actor_pixel_count, luminance_sanity)"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "warn",
+            "fail"
+          ]
+        },
+        "measured_value": {
+          "description": "The observed value"
+        },
+        "threshold": {
+          "description": "The expected or threshold value"
+        },
+        "message": {
+          "type": "string",
+          "description": "Descriptive status/error message"
+        }
+      },
+      "required": [
+        "ts",
+        "phase",
+        "gate_id",
+        "status",
+        "message"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "Approval": {
+      "type": "object",
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "ts": {
+          "type": "string"
+        },
+        "frames_hash": {
+          "type": "string"
+        },
+        "shots_to_refine": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "approved",
+        "ts",
+        "frames_hash"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    }
+  }
+}

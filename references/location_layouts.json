@@ -1,0 +1,1869 @@
+{
+  "version": "1.0",
+  "description": "Canonical cinematic and architectural location layout blueprints for movie settings across all genres in scripts/writer/genres and standing sets.",
+  "layouts": {
+    "executive_office": {
+      "location_type": "executive_office",
+      "display_name": "Executive / Captain's Office",
+      "aliases": [
+        "police_captain_office",
+        "captain_office",
+        "executive_office",
+        "detective_office",
+        "judges_chambers",
+        "principal_office",
+        "private_office",
+        "law_study",
+        "secluded_writing_study",
+        "victorian_study_mystery",
+        "corporate_law_war_room"
+      ],
+      "description": "Private authority or executive workspace. The occupant commands the room from the Command Position behind the desk, facing the room entrance and visitors. Visitors sit directly in front of the desk facing the occupant.",
+      "compatible_genres": [
+        "one_room_mystery",
+        "open_line",
+        "oral_history",
+        "deposition",
+        "bodycam_dispatch",
+        "interrogation",
+        "twist_tales",
+        "epistolary_drama"
+      ],
+      "compatible_archetypes": [
+        "office_desk_2p",
+        "office_executive_desk",
+        "monologue_solo"
+      ],
+      "room_proportions": [5.0, 6.0, 3.0],
+      "wall_semantics": {
+        "north": "window_or_credenza_backdrop",
+        "south": "entrance_door",
+        "east": "side_wall_storage",
+        "west": "side_wall_storage"
+      },
+      "spatial_axis": "south_door -> visitor_chairs (facing north) -> desk -> host_chair (facing south) -> north_backdrop",
+      "command_position_rules": "The executive/captain desk is placed in the upper/North quadrant of the room. The host chair is positioned behind the desk (North of desk) facing South toward the entrance door and incoming visitors. Visitor chairs are positioned on the opposite side of the desk (South of desk), facing North toward the host. Visitor chairs must NEVER be placed on the side flanks. Credenza or bookshelves sit along perimeter walls.",
+      "primary_furniture": {
+        "type": "desk",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "north",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "host": {
+          "relative_pos": "behind_desk",
+          "facing": "south",
+          "facing_target": "door"
+        },
+        "visitor": {
+          "relative_pos": "front_of_desk",
+          "facing": "north",
+          "facing_target": "host",
+          "min_legroom_m": 0.55,
+          "min_door_clearance_m": 1.0
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "captain_at_desk_zone",
+          "aliases": ["host_at_desk_zone", "exec_at_desk_zone"],
+          "posture": "seated",
+          "facing": "south",
+          "role": "host",
+          "description": "Seated behind the desk in the authority command position facing visitors and the entrance door."
+        },
+        {
+          "id": "captain_standing_zone",
+          "aliases": ["host_standing_zone", "exec_standing_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "host",
+          "description": "Standing behind the desk leaning over or rising, facing the visitor across the desk."
+        },
+        {
+          "id": "visitor_chair_w_zone",
+          "aliases": ["visitor_chair_1_zone", "guest_chair_w_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Seated in the west visitor chair in front of the desk, facing the host."
+        },
+        {
+          "id": "visitor_chair_e_zone",
+          "aliases": ["visitor_chair_2_zone", "guest_chair_e_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Seated in the east visitor chair in front of the desk, facing the host."
+        },
+        {
+          "id": "before_desk_standing_zone",
+          "aliases": ["in_front_of_desk_zone", "visitor_standing_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Standing defiantly in front of the desk, eye-level with the seated host."
+        },
+        {
+          "id": "door_threshold_zone",
+          "aliases": ["door_zone", "entrance_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the entrance door, entering or dramatically exiting the room."
+        },
+        {
+          "id": "at_window_zone",
+          "aliases": ["window_zone", "city_view_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "observer",
+          "description": "At the window behind the desk, looking out over the city or turning toward the room."
+        }
+      ]
+    },
+    "interrogation_room": {
+      "location_type": "interrogation_room",
+      "display_name": "Police Interrogation Room / Deposition Chamber",
+      "aliases": [
+        "police_interrogation_room",
+        "interrogation_room",
+        "police_interrogation_box",
+        "federal_deposition_chamber",
+        "deposition_room",
+        "interview_room",
+        "holding_interview"
+      ],
+      "description": "Windowless institutional interrogation or deposition room. Heavy rectangular interview table centered. Suspect and interrogator sit on opposite ends of the table facing each other across the solving evidence.",
+      "compatible_genres": [
+        "interrogation",
+        "deposition",
+        "noir_confession",
+        "bodycam_dispatch",
+        "one_room_mystery"
+      ],
+      "compatible_archetypes": [
+        "interrogation_room_2p",
+        "interview_table_2p",
+        "office_desk_2p",
+        "threshold_2p"
+      ],
+      "room_proportions": [3.5, 4.0, 2.7],
+      "wall_semantics": {
+        "north": "one_way_observation_mirror",
+        "south": "solid_wall",
+        "east": "entrance_door",
+        "west": "solid_wall"
+      },
+      "spatial_axis": "south_suspect_chair (facing north) -> table -> north_interrogator_chair (facing south) -> north_mirror",
+      "command_position_rules": "The interrogation table is centered along the long axis (North-South). The suspect chair sits at the South end facing North directly toward the one-way mirror (so observers in the viewing room see the suspect's face). The interrogator chair sits at the North end with back to the mirror, facing South toward the suspect. The door is on the East or West wall near the interrogator's end.",
+      "primary_furniture": {
+        "type": "table",
+        "catalog_asset": "table.glb",
+        "preferred_quadrant": "center",
+        "facing": "north"
+      },
+      "seating_rules": {
+        "suspect": {
+          "relative_pos": "south_end_of_table",
+          "facing": "north",
+          "facing_target": "mirror"
+        },
+        "interrogator": {
+          "relative_pos": "north_end_of_table",
+          "facing": "south",
+          "facing_target": "suspect"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "suspect_seat_zone",
+          "aliases": ["suspect_chair_zone", "accused_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "suspect",
+          "description": "Seated at the table facing the one-way observation mirror."
+        },
+        {
+          "id": "interrogator_seat_zone",
+          "aliases": ["detective_seat_zone", "counsel_seat_zone"],
+          "posture": "seated",
+          "facing": "south",
+          "role": "interrogator",
+          "description": "Seated with back to the mirror facing the suspect across the table."
+        },
+        {
+          "id": "standing_over_table_zone",
+          "aliases": ["intimidation_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "interrogator",
+          "description": "Standing beside the table, leaning over the evidence bag to intimidate."
+        },
+        {
+          "id": "door_zone",
+          "aliases": ["door_threshold_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the heavy metal door, entering with files or leaving the suspect in isolation."
+        }
+      ]
+    },
+    "hospital_patient_room": {
+      "location_type": "hospital_patient_room",
+      "display_name": "Hospital Patient Room / Recovery Bay",
+      "aliases": [
+        "hospital_patient_room",
+        "hospital_room",
+        "hospital_double_room",
+        "hospital_recovery_room",
+        "hospital_icu",
+        "infirmary",
+        "examination_room"
+      ],
+      "description": "Clinical recovery room with an adjustable medical bed against the headwall, bedside visitor chair, IV pole, and wall-mounted vitals monitor.",
+      "compatible_genres": [
+        "oral_history",
+        "one_room_mystery",
+        "twist_tales",
+        "time_loop_room"
+      ],
+      "compatible_archetypes": [
+        "bedside_visitor",
+        "bedside_intimate",
+        "hospital_room_3p"
+      ],
+      "room_proportions": [4.0, 4.5, 2.8],
+      "wall_semantics": {
+        "north": "window_daylight",
+        "south": "solid_wall",
+        "east": "wide_hospital_door",
+        "west": "headwall_with_monitor"
+      },
+      "spatial_axis": "west_headwall -> bed_head -> bed_foot -> east_door; south_visitor_chair (facing north) -> bed",
+      "command_position_rules": "Head of bed rests against the West headwall; foot of bed points East into the room toward the doorway sightline. Visitor chair sits on the South side of the bed near the patient's head, facing North toward the bed. IV pole and telemetry monitors sit on the North side opposite the visitor so doctors have clear bedside access. Wide door on East wall.",
+      "primary_furniture": {
+        "type": "bed",
+        "catalog_asset": "hospital_bed.glb",
+        "preferred_quadrant": "center_west",
+        "facing": "east"
+      },
+      "seating_rules": {
+        "patient": {
+          "relative_pos": "in_bed",
+          "facing": "east",
+          "facing_target": "door"
+        },
+        "visitor": {
+          "relative_pos": "beside_bed_south",
+          "facing": "north",
+          "facing_target": "patient"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "patient_in_bed_zone",
+          "aliases": ["patient_bed_zone"],
+          "posture": "lying",
+          "facing": "east",
+          "role": "patient",
+          "description": "Patient supine in hospital bed with head toward west headwall."
+        },
+        {
+          "id": "visitor_chair_zone",
+          "aliases": ["bedside_visitor_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Seated in the bedside visitor chair, close to patient's hand."
+        },
+        {
+          "id": "bedside_standing_zone",
+          "aliases": ["doctor_standing_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "doctor",
+          "description": "Standing on the opposite side of the bed, reviewing chart or vitals."
+        },
+        {
+          "id": "doorway_zone",
+          "aliases": ["door_zone"],
+          "posture": "standing",
+          "facing": "west",
+          "role": "entrance",
+          "description": "At the entrance door, entering with chart or delivering news."
+        }
+      ]
+    },
+    "listening_post_comms": {
+      "location_type": "listening_post_comms",
+      "display_name": "FBI Wiretap Listening Post / Comms Bunker",
+      "aliases": [
+        "fbi_wiretap_listening_post",
+        "wiretap_listening_post",
+        "cctv_security_guard_post",
+        "emergency_911_dispatch_bunker",
+        "dispatch_room",
+        "comms_suite",
+        "surveillance_room",
+        "security_guard_post"
+      ],
+      "description": "Secure tactical monitoring room converted from a captain's office or basement bunker. Equipment suite with spectral analyzers, mixing consoles, patch bays, and cables.",
+      "compatible_genres": [
+        "open_line",
+        "security_cam",
+        "bodycam_dispatch",
+        "one_room_mystery"
+      ],
+      "compatible_archetypes": [
+        "monologue_solo",
+        "office_desk_2p",
+        "threshold_2p"
+      ],
+      "room_proportions": [5.0, 6.0, 2.8],
+      "wall_semantics": {
+        "north": "window_or_surveillance_wall",
+        "south": "entrance_door",
+        "east": "server_racks",
+        "west": "corkboard"
+      },
+      "spatial_axis": "south_door -> visitor_chairs (facing north) -> monitoring_desk -> operator_chair (facing south) -> north_window",
+      "command_position_rules": "Monitoring console desk placed in upper/North area. The primary operator chair is seated behind the console facing South toward the entrance door (or facing monitors with clear sightline to door). Visitor/analyst chairs are on the South side facing North. Cable runs snake along baseboards; server racks and investigation corkboard on perimeter walls.",
+      "primary_furniture": {
+        "type": "workstation",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "north",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "operator": {
+          "relative_pos": "behind_console",
+          "facing": "south",
+          "facing_target": "door"
+        },
+        "visitor": {
+          "relative_pos": "front_of_console",
+          "facing": "north",
+          "facing_target": "operator"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "captain_at_desk_zone",
+          "aliases": ["operator_at_console_zone"],
+          "posture": "seated",
+          "facing": "south",
+          "role": "operator",
+          "description": "Seated at the monitoring desk facing south toward the door and visitors."
+        },
+        {
+          "id": "captain_standing_zone",
+          "aliases": ["analyst_standing_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "operator",
+          "description": "Standing behind the console, adjusting rack equipment or monitoring display."
+        },
+        {
+          "id": "visitor_chair_w_zone",
+          "aliases": ["analyst_chair_w_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Seated in front of the console on the west side, facing the operator."
+        },
+        {
+          "id": "visitor_chair_e_zone",
+          "aliases": ["analyst_chair_e_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Seated in front of the console on the east side, facing the operator."
+        },
+        {
+          "id": "before_desk_standing_zone",
+          "aliases": ["in_front_of_console_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Standing in front of the console, delivering reports or listening."
+        },
+        {
+          "id": "door_threshold_zone",
+          "aliases": ["door_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the entrance door, entering the secure communications suite."
+        },
+        {
+          "id": "at_window_zone",
+          "aliases": ["at_window_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "observer",
+          "description": "Standing at the north window overlooking the rainy night cityscape."
+        }
+      ]
+    },
+    "dining_room": {
+      "location_type": "dining_room",
+      "display_name": "Residential Formal Dining Room / Bistro",
+      "aliases": [
+        "house_dining_room",
+        "formal_dining_room",
+        "dining_room",
+        "intimate_bistro_dining",
+        "restaurant_main",
+        "restaurant_booth",
+        "noir_diner_booth",
+        "dinner_table"
+      ],
+      "description": "Dining room with central rectangular table beneath chandelier. Head and foot seating face each other along the length; side chairs face across the table.",
+      "compatible_genres": [
+        "dinner",
+        "noir_confession",
+        "one_room_mystery",
+        "twist_tales"
+      ],
+      "compatible_archetypes": [
+        "restaurant_2p_table",
+        "table_seated_3_to_6p"
+      ],
+      "room_proportions": [4.5, 5.5, 2.8],
+      "wall_semantics": {
+        "north": "window_daylight",
+        "south": "entrance_door",
+        "east": "kitchen_archway",
+        "west": "sideboard_wall"
+      },
+      "spatial_axis": "head_chair (north, facing south) <-> foot_chair (south, facing north); west_chairs (facing east) <-> east_chairs (facing west)",
+      "command_position_rules": "Table centered at (0, 0). Head chair at North end (presiding host position) facing South. Foot chair at South end facing North. West chairs face East across the table; East chairs face West. Sideboard against West wall; service door or archway to kitchen on East wall.",
+      "primary_furniture": {
+        "type": "table",
+        "catalog_asset": "dining_table.glb",
+        "preferred_quadrant": "center",
+        "facing": "north"
+      },
+      "seating_rules": {
+        "head": {
+          "relative_pos": "north_end",
+          "facing": "south",
+          "facing_target": "foot"
+        },
+        "foot": {
+          "relative_pos": "south_end",
+          "facing": "north",
+          "facing_target": "head"
+        },
+        "west_side": {
+          "relative_pos": "west_edge",
+          "facing": "east",
+          "facing_target": "east_side"
+        },
+        "east_side": {
+          "relative_pos": "east_edge",
+          "facing": "west",
+          "facing_target": "west_side"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "head_seat_zone",
+          "aliases": ["host_seat_zone"],
+          "posture": "seated",
+          "facing": "south",
+          "role": "host",
+          "description": "Seated at head of table (north end), presiding over dinner."
+        },
+        {
+          "id": "foot_seat_zone",
+          "aliases": ["guest_seat_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "guest",
+          "description": "Seated at foot of table (south end), facing the host."
+        },
+        {
+          "id": "table_seat_w_zone",
+          "aliases": ["table_seat_w1_zone"],
+          "posture": "seated",
+          "facing": "east",
+          "role": "diner",
+          "description": "Seated on west side of table, facing east across the table."
+        },
+        {
+          "id": "table_seat_e_zone",
+          "aliases": ["table_seat_e1_zone"],
+          "posture": "seated",
+          "facing": "west",
+          "role": "diner",
+          "description": "Seated on east side of table, facing west across the table."
+        },
+        {
+          "id": "sideboard_zone",
+          "aliases": ["buffet_zone"],
+          "posture": "standing",
+          "facing": "west",
+          "role": "service",
+          "description": "At the sideboard fetching wine or dishes."
+        },
+        {
+          "id": "archway_zone",
+          "aliases": ["kitchen_door_zone"],
+          "posture": "standing",
+          "facing": "west",
+          "role": "entrance",
+          "description": "At the kitchen archway, entering or serving."
+        }
+      ]
+    },
+    "courtroom": {
+      "location_type": "courtroom",
+      "display_name": "Courtroom / Judicial Hearing Chamber",
+      "aliases": [
+        "courtroom_main",
+        "courtroom",
+        "judicial_hearing_room",
+        "courtroom_witness_stand"
+      ],
+      "description": "Formal courtroom chamber with elevated judge's bench, witness stand, and counsel tables.",
+      "compatible_genres": [
+        "deposition",
+        "oral_history",
+        "one_room_mystery"
+      ],
+      "compatible_archetypes": [
+        "courtroom_witness_stand",
+        "lecture_hall_speaker",
+        "interview_table_2p"
+      ],
+      "room_proportions": [8.0, 10.0, 4.0],
+      "wall_semantics": {
+        "north": "judge_bench_wall",
+        "south": "gallery_double_doors",
+        "east": "jury_box_wall",
+        "west": "witness_stand_wall"
+      },
+      "spatial_axis": "north_bench (facing south) -> counsel_tables (facing north) -> south_gallery_doors",
+      "command_position_rules": "Judge's bench is elevated at North end facing South. Witness stand is to the side (Northwest) angled toward counsel tables. Counsel tables centered facing North toward the bench. Double entrance doors at South wall.",
+      "primary_furniture": {
+        "type": "bench",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "north",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "judge": {
+          "relative_pos": "at_bench",
+          "facing": "south",
+          "facing_target": "courtroom"
+        },
+        "witness": {
+          "relative_pos": "witness_stand",
+          "facing": "south",
+          "facing_target": "counsel"
+        },
+        "counsel": {
+          "relative_pos": "counsel_table",
+          "facing": "north",
+          "facing_target": "judge"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "judge_bench_zone",
+          "posture": "seated",
+          "facing": "south",
+          "role": "judge",
+          "description": "Seated at the elevated bench facing the courtroom."
+        },
+        {
+          "id": "witness_stand_zone",
+          "posture": "seated",
+          "facing": "south",
+          "role": "witness",
+          "description": "Seated in the witness stand facing counsel."
+        },
+        {
+          "id": "prosecution_table_zone",
+          "posture": "seated",
+          "facing": "north",
+          "role": "counsel",
+          "description": "Seated at counsel table facing the judge."
+        },
+        {
+          "id": "defense_table_zone",
+          "posture": "seated",
+          "facing": "north",
+          "role": "counsel",
+          "description": "Seated at counsel table facing the judge."
+        }
+      ]
+    },
+    "broadcast_studio": {
+      "location_type": "broadcast_studio",
+      "display_name": "Radio DJ Booth / TV Broadcast Studio",
+      "aliases": [
+        "emergency_tv_broadcast_studio",
+        "late_night_radio_station",
+        "radio_station",
+        "broadcast_studio",
+        "podcast_studio",
+        "documentary_interview_studio"
+      ],
+      "description": "Sound-isolated broadcasting booth with acoustic foam walls, console desk, articulated microphone booms, and monitors.",
+      "compatible_genres": [
+        "midnight_dj",
+        "emergency_broadcast",
+        "oral_history"
+      ],
+      "compatible_archetypes": [
+        "monologue_solo",
+        "interview_table_2p",
+        "threshold_2p"
+      ],
+      "room_proportions": [4.0, 5.0, 2.7],
+      "wall_semantics": {
+        "north": "soundproof_observation_window",
+        "south": "entrance_door",
+        "east": "acoustic_foam_wall",
+        "west": "acoustic_foam_wall"
+      },
+      "spatial_axis": "south_door -> console -> dj_chair (facing south/door or window)",
+      "command_position_rules": "Broadcast console in center or upper quadrant. DJ/Host seated facing South toward the entrance or North toward the observation window. Guest mic on opposite side facing DJ. Soundproof heavy door on perimeter.",
+      "primary_furniture": {
+        "type": "console",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "center",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "dj": {
+          "relative_pos": "behind_console",
+          "facing": "south",
+          "facing_target": "guest_or_door"
+        },
+        "guest": {
+          "relative_pos": "front_of_console",
+          "facing": "north",
+          "facing_target": "dj"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "dj_at_console_zone",
+          "aliases": ["host_at_desk_zone"],
+          "posture": "seated",
+          "facing": "south",
+          "role": "host",
+          "description": "Seated at the broadcast console speaking into the boom microphone."
+        },
+        {
+          "id": "guest_mic_zone",
+          "aliases": ["guest_chair_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "guest",
+          "description": "Seated across the console at the guest microphone."
+        },
+        {
+          "id": "door_threshold_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the soundproof studio door."
+        }
+      ]
+    },
+    "open_office": {
+      "location_type": "open_office",
+      "display_name": "Police Bullpen / Squad Room / Open Floor",
+      "aliases": [
+        "police_bullpen",
+        "office_open_floor",
+        "briefing_room",
+        "police_patrol_briefing_room",
+        "squad_room"
+      ],
+      "description": "Communal precinct squad room or open office with clustered desks, notice boards, and central walkway.",
+      "compatible_genres": [
+        "bodycam_dispatch",
+        "one_room_mystery",
+        "heist_reconstruction"
+      ],
+      "compatible_archetypes": [
+        "office_desk_2p",
+        "interior_standing_2p",
+        "interior_standing_3p"
+      ],
+      "room_proportions": [6.5, 8.0, 3.0],
+      "wall_semantics": {
+        "north": "perimeter_glass_or_board",
+        "south": "entrance_door",
+        "east": "side_desks",
+        "west": "side_desks"
+      },
+      "spatial_axis": "south_door -> central_aisle -> desk_clusters -> north_briefing_board",
+      "command_position_rules": "Desks arranged in facing pairs along a wide central walkway. Briefing/tactical board along North or East wall. Main entrance door at South wall.",
+      "primary_furniture": {
+        "type": "desks",
+        "catalog_asset": "office_desk.glb",
+        "preferred_quadrant": "center",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "desk_1": {
+          "relative_pos": "north_side_of_cluster",
+          "facing": "south",
+          "facing_target": "desk_2"
+        },
+        "desk_2": {
+          "relative_pos": "south_side_of_cluster",
+          "facing": "north",
+          "facing_target": "desk_1"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "detective_desk_1_zone",
+          "posture": "seated",
+          "facing": "south",
+          "role": "detective",
+          "description": "Seated at desk facing south into the squad room."
+        },
+        {
+          "id": "detective_desk_2_zone",
+          "posture": "seated",
+          "facing": "north",
+          "role": "detective",
+          "description": "Seated at facing desk looking north at partner."
+        },
+        {
+          "id": "briefing_board_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "presenter",
+          "description": "Standing at the tactical whiteboard addressing officers."
+        },
+        {
+          "id": "door_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "Entering from precinct hallway into bullpen."
+        }
+      ]
+    },
+    "living_room": {
+      "location_type": "living_room",
+      "display_name": "Living Room Lounge / Parlor / Den",
+      "aliases": [
+        "house_living_room",
+        "living_room",
+        "apartment_loft",
+        "suburban_parlor_den",
+        "parlor",
+        "den"
+      ],
+      "description": "Domestic lounge or parlor with conversational seating (sofa and armchairs) arranged around a central coffee table.",
+      "compatible_genres": [
+        "epistolary_drama",
+        "twist_tales",
+        "one_room_mystery"
+      ],
+      "compatible_archetypes": [
+        "living_room_couch_2p_adjacent",
+        "living_room_2p_seated_facing",
+        "monologue_solo"
+      ],
+      "room_proportions": [5.0, 6.0, 2.8],
+      "wall_semantics": {
+        "north": "fireplace_or_window",
+        "south": "entrance_door",
+        "east": "bookshelves",
+        "west": "credenza"
+      },
+      "spatial_axis": "south_door -> sofa (facing north) -> coffee_table -> armchairs (facing south)",
+      "command_position_rules": "Sofa centered facing North toward coffee table and focal wall/fireplace. Armchairs placed across coffee table facing South, or angled inward at 45 degrees. Clear 0.45m clearance between sofa and coffee table.",
+      "primary_furniture": {
+        "type": "sofa",
+        "catalog_asset": "sofa.glb",
+        "preferred_quadrant": "center_south",
+        "facing": "north"
+      },
+      "seating_rules": {
+        "sofa": {
+          "relative_pos": "south_of_table",
+          "facing": "north",
+          "facing_target": "armchairs"
+        },
+        "armchairs": {
+          "relative_pos": "north_of_table",
+          "facing": "south",
+          "facing_target": "sofa"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "sofa_center_zone",
+          "aliases": ["couch_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "occupant",
+          "description": "Seated in the center of the sofa facing into the room."
+        },
+        {
+          "id": "armchair_w_zone",
+          "aliases": ["armchair_zone"],
+          "posture": "seated",
+          "facing": "east",
+          "role": "visitor",
+          "description": "Seated in armchair facing toward the sofa."
+        },
+        {
+          "id": "coffee_table_zone",
+          "posture": "standing",
+          "facing": "south",
+          "role": "center",
+          "description": "Standing over coffee table picking up items."
+        },
+        {
+          "id": "door_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "Entering through living room doorway."
+        }
+      ]
+    },
+    "retail_counter": {
+      "location_type": "retail_counter",
+      "display_name": "Pawn Shop / Store Counter / Tavern Bar",
+      "aliases": [
+        "antique_curio_pawn_shop",
+        "cursed_pawn_shop",
+        "convenience_store",
+        "bar_counter",
+        "tavern",
+        "coffee_shop"
+      ],
+      "description": "Commercial transactional space with a service counter dividing the room into employee/clerk area and customer/patron area.",
+      "compatible_genres": [
+        "cursed_pawn_shop",
+        "open_line",
+        "noir_confession"
+      ],
+      "compatible_archetypes": [
+        "across_a_counter_2p",
+        "bar_counter_2p"
+      ],
+      "room_proportions": [4.5, 5.5, 3.0],
+      "wall_semantics": {
+        "north": "display_shelving_behind_counter",
+        "south": "store_entrance_door",
+        "east": "curio_cases",
+        "west": "curio_cases"
+      },
+      "spatial_axis": "south_door -> customer_area -> counter -> clerk_area -> north_shelves",
+      "command_position_rules": "Service counter spans across the room (East-West) in the North-Center area. The clerk stands/sits behind the counter (North) facing South toward the customer and entrance. The customer stands in front of the counter (South) facing North toward the clerk.",
+      "primary_furniture": {
+        "type": "counter",
+        "catalog_asset": "table.glb",
+        "preferred_quadrant": "center_north",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "clerk": {
+          "relative_pos": "behind_counter",
+          "facing": "south",
+          "facing_target": "customer"
+        },
+        "customer": {
+          "relative_pos": "in_front_of_counter",
+          "facing": "north",
+          "facing_target": "clerk"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "clerk_behind_counter_zone",
+          "aliases": ["worker_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "clerk",
+          "description": "Standing behind the counter inspecting items or ringing register."
+        },
+        {
+          "id": "customer_at_counter_zone",
+          "aliases": ["customer_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "customer",
+          "description": "Standing in front of the counter presenting item to clerk."
+        },
+        {
+          "id": "door_zone",
+          "aliases": ["entrance_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "Entering shop from street doorway."
+        }
+      ]
+    },
+    "laboratory": {
+      "location_type": "laboratory",
+      "display_name": "Turing Cleanroom / Specimen Lab / Archival Lab",
+      "aliases": [
+        "sci_fi_turing_cleanroom",
+        "turing_session",
+        "vhs_media_archival_lab",
+        "laboratory",
+        "research_cleanroom",
+        "police_morgue"
+      ],
+      "description": "Sterile scientific laboratory, AI evaluation cleanroom, or archival tape lab with partitioned subject and researcher stations.",
+      "compatible_genres": [
+        "turing_session",
+        "analog_horror"
+      ],
+      "compatible_archetypes": [
+        "monologue_solo",
+        "office_desk_2p",
+        "interview_table_2p"
+      ],
+      "room_proportions": [4.5, 5.0, 2.8],
+      "wall_semantics": {
+        "north": "observation_or_terminal_wall",
+        "south": "airlock_door",
+        "east": "equipment_racks",
+        "west": "specimen_bench"
+      },
+      "spatial_axis": "south_door -> evaluator_console -> glass_barrier -> north_subject_station",
+      "command_position_rules": "Subject seated in central testing station facing evaluator or glass partition. Evaluator seated at console facing subject. Equipment racks on perimeter walls.",
+      "primary_furniture": {
+        "type": "console",
+        "catalog_asset": "table.glb",
+        "preferred_quadrant": "center",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "evaluator": {
+          "relative_pos": "console_station",
+          "facing": "north",
+          "facing_target": "subject"
+        },
+        "subject": {
+          "relative_pos": "subject_station",
+          "facing": "south",
+          "facing_target": "evaluator"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "subject_zone",
+          "posture": "seated",
+          "facing": "south",
+          "role": "subject",
+          "description": "Seated in evaluation chair facing evaluator across glass partition."
+        },
+        {
+          "id": "evaluator_zone",
+          "posture": "seated",
+          "facing": "north",
+          "role": "evaluator",
+          "description": "Seated at evaluation terminal recording telemetry."
+        },
+        {
+          "id": "airlock_door_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the pressurized airlock door."
+        }
+      ]
+    },
+    "confined_capsule": {
+      "location_type": "confined_capsule",
+      "display_name": "Space Capsule / Bathysphere / Motel Loop Room",
+      "aliases": [
+        "deep_sea_bathysphere",
+        "bathysphere_descent",
+        "orbital_space_capsule",
+        "orbital_command_capsule",
+        "space_capsule",
+        "motel_room_time_loop",
+        "elevator"
+      ],
+      "description": "Extremely confined survival space: submarine spherical hull, orbital capsule, elevator cab, or motel time loop.",
+      "compatible_genres": [
+        "bathysphere_descent",
+        "space_capsule",
+        "time_loop_room"
+      ],
+      "compatible_archetypes": [
+        "monologue_solo",
+        "interior_standing_2p",
+        "elevator_confined_tension"
+      ],
+      "room_proportions": [3.0, 3.5, 2.5],
+      "wall_semantics": {
+        "north": "observation_viewport",
+        "south": "pressure_hatch",
+        "east": "life_support_panels",
+        "west": "instrument_panels"
+      },
+      "spatial_axis": "south_hatch -> pilot_chair (facing north viewport) -> viewport",
+      "command_position_rules": "Pilot station centered facing North observation viewport or viewscreen. Co-pilot adjacent or facing secondary console. Pressure hatch at South wall.",
+      "primary_furniture": {
+        "type": "pilot_chair",
+        "catalog_asset": "office_chair.glb",
+        "preferred_quadrant": "center",
+        "facing": "north"
+      },
+      "seating_rules": {
+        "pilot": {
+          "relative_pos": "pilot_station",
+          "facing": "north",
+          "facing_target": "viewport"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "pilot_station_zone",
+          "aliases": ["pilot_couch_zone", "pilot_seat_zone", "pilot_chair_zone", "commander_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "pilot",
+          "description": "Seated in pilot chair facing primary viewport and instrumentation."
+        },
+        {
+          "id": "co_pilot_zone",
+          "aliases": ["co_pilot_couch_zone", "copilot_couch_zone", "copilot_seat_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "co_pilot",
+          "description": "Seated beside pilot monitoring life support."
+        },
+        {
+          "id": "instrument_panel_zone",
+          "aliases": ["telemetry_console_zone", "control_console_zone", "flight_console_zone", "surface_desk_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "operator",
+          "description": "Standing at the forward North instrument and telemetry console."
+        },
+        {
+          "id": "viewport_observation_zone",
+          "aliases": ["viewport_zone", "porthole_zone", "observation_window_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "observation",
+          "description": "Standing at the forward North observation viewport looking out into space."
+        },
+        {
+          "id": "hatch_zone",
+          "aliases": ["airlock_hatch_zone", "pressure_hatch_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "entrance",
+          "description": "At the rear pressure hatch."
+        }
+      ]
+    },
+    "transit_cabin": {
+      "location_type": "transit_cabin",
+      "display_name": "Transit Cabin (Airplane / Subway / Train)",
+      "aliases": [
+        "airplane_cabin",
+        "subway_car",
+        "commuter_train_car"
+      ],
+      "description": "Confined passenger transportation vehicle with central aisle circulation, passenger row or bench seating, and side window viewports.",
+      "compatible_genres": [
+        "one_room_mystery",
+        "open_line",
+        "twist_tales"
+      ],
+      "compatible_archetypes": [
+        "public_transport_row_seating",
+        "backseat_passengers",
+        "bench_park_2p",
+        "walking_corridor_2p"
+      ],
+      "room_proportions": [3.6, 8.5, 2.4],
+      "wall_semantics": {
+        "north": "cockpit_or_cab_bulkhead",
+        "south": "aft_galley_or_end_doors",
+        "east": "window_apertures",
+        "west": "window_apertures"
+      },
+      "spatial_axis": "south_galley -> aisle -> passenger_seats (facing north) -> north_bulkhead",
+      "command_position_rules": "Longitudinal center aisle runs North-South. Passenger seats face forward (+Y / North). Action zones anchored at canonical window, middle, and aisle seats, plus aisle standing zones.",
+      "primary_furniture": {
+        "type": "passenger_seats",
+        "catalog_asset": "office_chair.glb",
+        "preferred_quadrant": "center",
+        "facing": "north"
+      },
+      "seating_rules": {
+        "passenger_window": {
+          "relative_pos": "window_seat",
+          "facing": "north",
+          "facing_target": "bulkhead"
+        },
+        "passenger_aisle": {
+          "relative_pos": "aisle_seat",
+          "facing": "north",
+          "facing_target": "bulkhead"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "window_seat_W_zone",
+          "aliases": ["window_seat_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "passenger",
+          "description": "Seated in the west window seat looking forward or turning to the window."
+        },
+        {
+          "id": "aisle_seat_W_zone",
+          "aliases": ["aisle_seat_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "passenger",
+          "description": "Seated in west aisle seat with direct sightline down the aisle."
+        },
+        {
+          "id": "window_seat_E_zone",
+          "posture": "seated",
+          "facing": "north",
+          "role": "passenger",
+          "description": "Seated in the east window seat."
+        },
+        {
+          "id": "aisle_seat_E_zone",
+          "posture": "seated",
+          "facing": "north",
+          "role": "passenger",
+          "description": "Seated in east aisle seat."
+        },
+        {
+          "id": "in_aisle_standing_zone",
+          "aliases": ["in_aisle_zone", "standing_in_aisle_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "transit",
+          "description": "Standing in the narrow central aisle between seat rows."
+        },
+        {
+          "id": "door_threshold_zone",
+          "aliases": ["galley_zone", "at_lavatory_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the aft entrance/galley threshold."
+        }
+      ]
+    },
+    "detention_cell": {
+      "location_type": "detention_cell",
+      "display_name": "Detention Cell / Holding Cell",
+      "aliases": [
+        "police_holding_cell",
+        "prison_cell",
+        "holding_cell"
+      ],
+      "description": "High-security confinement cell featuring reinforced bars or steel mesh along one wall, a concrete or metal bunk cot, and a stainless steel fixture.",
+      "compatible_genres": [
+        "interrogation",
+        "noir_confession",
+        "one_room_mystery"
+      ],
+      "compatible_archetypes": [
+        "monologue_solo",
+        "vertical_separation_2p",
+        "threshold_2p"
+      ],
+      "room_proportions": [3.0, 3.5, 2.8],
+      "wall_semantics": {
+        "north": "cell_bars_and_sliding_door",
+        "south": "solid_cinderblock_wall",
+        "east": "solid_wall_with_bunk",
+        "west": "solid_wall"
+      },
+      "spatial_axis": "south_bunk -> inmate (facing north bars) -> north_bars -> corridor_guard",
+      "command_position_rules": "The bunk is positioned along the East wall. Inmate sits on bunk facing West or stands at the barred North wall facing out into the corridor. Guard or visitor approaches from the corridor on the other side of North bars.",
+      "primary_furniture": {
+        "type": "bunk",
+        "catalog_asset": "hospital_bed.glb",
+        "preferred_quadrant": "east",
+        "facing": "west"
+      },
+      "seating_rules": {
+        "inmate": {
+          "relative_pos": "on_bunk",
+          "facing": "west",
+          "facing_target": "cell_interior"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "bunk_seated_zone",
+          "aliases": ["cell_bunk_zone", "cot_zone"],
+          "posture": "seated",
+          "facing": "west",
+          "role": "inmate",
+          "description": "Seated on the concrete or metal bunk cot."
+        },
+        {
+          "id": "at_bars_standing_zone",
+          "aliases": ["bars_zone", "holding_bars_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "inmate",
+          "description": "Standing at the steel bars, hands gripping the metal looking into corridor."
+        },
+        {
+          "id": "cell_door_zone",
+          "aliases": ["door_threshold_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "guard",
+          "description": "Outside the cell door in the corridor looking in."
+        }
+      ]
+    },
+    "visitation_partition": {
+      "location_type": "visitation_partition",
+      "display_name": "Prison Visitation Partition Room",
+      "aliases": [
+        "prison_visiting",
+        "visitation_room"
+      ],
+      "description": "Institutional visitation room divided across the center by a ballistic glass partition and counter with wired telephone handsets.",
+      "compatible_genres": [
+        "interrogation",
+        "deposition",
+        "noir_confession"
+      ],
+      "compatible_archetypes": [
+        "across_a_counter_2p",
+        "intercut_phone_2p",
+        "interview_table_2p"
+      ],
+      "room_proportions": [4.0, 5.0, 2.8],
+      "wall_semantics": {
+        "north": "inmate_entry_door",
+        "south": "visitor_entry_door",
+        "east": "solid_partition_wall",
+        "west": "solid_partition_wall"
+      },
+      "spatial_axis": "south_visitor (facing north) -> glass_partition -> north_inmate (facing south)",
+      "command_position_rules": "Central partition wall runs East-West dividing inmate side (North) from visitor side (South). Inmate sits on North side facing South through the glass; visitor sits on South side facing North. Telephone handsets on both sides.",
+      "primary_furniture": {
+        "type": "partition_counter",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "center",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "visitor": {
+          "relative_pos": "visitor_side",
+          "facing": "north",
+          "facing_target": "inmate"
+        },
+        "inmate": {
+          "relative_pos": "inmate_side",
+          "facing": "south",
+          "facing_target": "visitor"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "visitor_station_zone",
+          "aliases": ["visitor_chair_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Visitor seated holding telephone handset, facing inmate through partition glass."
+        },
+        {
+          "id": "inmate_station_zone",
+          "aliases": ["inmate_chair_zone"],
+          "posture": "seated",
+          "facing": "south",
+          "role": "inmate",
+          "description": "Inmate seated holding receiver, facing visitor through partition glass."
+        },
+        {
+          "id": "visitor_door_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the public visitor entrance door on South wall."
+        },
+        {
+          "id": "inmate_door_zone",
+          "posture": "standing",
+          "facing": "south",
+          "role": "entrance",
+          "description": "At the correctional inmate access door on North wall."
+        }
+      ]
+    },
+    "residential_bedroom": {
+      "location_type": "residential_bedroom",
+      "display_name": "Residential Bedroom / Hotel Room",
+      "aliases": [
+        "house_bedroom",
+        "hotel_room",
+        "bedroom"
+      ],
+      "description": "Private sleeping quarters with a double/queen bed against the North headwall, flanked by nightstands, with wardrobe/closet and entrance door.",
+      "compatible_genres": [
+        "one_room_mystery",
+        "oral_history",
+        "time_loop_room",
+        "epistolary_drama"
+      ],
+      "compatible_archetypes": [
+        "bedside_visitor",
+        "bedside_intimate",
+        "couple_in_bed",
+        "monologue_solo",
+        "threshold_2p"
+      ],
+      "room_proportions": [4.5, 5.0, 2.8],
+      "wall_semantics": {
+        "north": "headwall_with_bed",
+        "south": "entrance_door_and_closet",
+        "east": "window",
+        "west": "dresser_or_desk"
+      },
+      "spatial_axis": "north_bed_head -> bed_foot -> south_door; east_nightstand -> bed -> west_nightstand",
+      "command_position_rules": "Bed headboard placed flush against North wall; bed extends Southward. Seated occupant commands the room looking South toward the entrance door. Nightstands flank the bed on East and West. Entrance door at South wall.",
+      "primary_furniture": {
+        "type": "bed",
+        "catalog_asset": "hospital_bed.glb",
+        "preferred_quadrant": "north",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "occupant": {
+          "relative_pos": "in_bed",
+          "facing": "south",
+          "facing_target": "door"
+        },
+        "visitor": {
+          "relative_pos": "bedside_chair",
+          "facing": "north",
+          "facing_target": "occupant"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "in_bed_zone",
+          "aliases": ["bed_zone", "sleeping_zone"],
+          "posture": "lying",
+          "facing": "south",
+          "role": "occupant",
+          "description": "Lying in bed with head at North headboard."
+        },
+        {
+          "id": "edge_of_bed_zone",
+          "posture": "seated",
+          "facing": "south",
+          "role": "occupant",
+          "description": "Seated on the foot or edge of the bed looking South."
+        },
+        {
+          "id": "bedside_visitor_zone",
+          "posture": "seated",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Seated in bedside chair facing head of bed."
+        },
+        {
+          "id": "door_threshold_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the entrance door looking into the bedroom."
+        },
+        {
+          "id": "at_window_zone",
+          "posture": "standing",
+          "facing": "south",
+          "role": "observer",
+          "description": "Standing at the East window."
+        }
+      ]
+    },
+    "residential_kitchen": {
+      "location_type": "residential_kitchen",
+      "display_name": "Residential Kitchen / Break Room",
+      "aliases": [
+        "house_kitchen",
+        "office_break_room",
+        "kitchen"
+      ],
+      "description": "Domestic kitchen or staff break room featuring an L-shaped or island counter, refrigerator, sink, and high-top counter stools.",
+      "compatible_genres": [
+        "one_room_mystery",
+        "dinner",
+        "oral_history"
+      ],
+      "compatible_archetypes": [
+        "kitchen_counter_2p",
+        "table_seated_3_to_6p",
+        "across_a_counter_2p"
+      ],
+      "room_proportions": [4.5, 5.0, 2.8],
+      "wall_semantics": {
+        "north": "cabinetry_and_window",
+        "south": "dining_or_hallway_threshold",
+        "east": "refrigerator_and_pantry",
+        "west": "sink_and_prep_counter"
+      },
+      "spatial_axis": "north_prep_counter (host facing south) -> counter -> visitor_stools (facing north) -> south_threshold",
+      "command_position_rules": "Primary prep island or counter positioned in North/West quadrant. Cook stands behind counter facing South into the room (Command Position). Stools or standing conversationalists face North across counter.",
+      "primary_furniture": {
+        "type": "kitchen_counter",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "north_center",
+        "facing": "south"
+      },
+      "seating_rules": {
+        "cook": {
+          "relative_pos": "behind_counter",
+          "facing": "south",
+          "facing_target": "stools"
+        },
+        "visitor": {
+          "relative_pos": "at_counter_stools",
+          "facing": "north",
+          "facing_target": "cook"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "cook_prep_zone",
+          "aliases": ["behind_counter_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "cook",
+          "description": "Standing behind the counter preparing food/drinks, commanding the room."
+        },
+        {
+          "id": "counter_stools_zone",
+          "aliases": ["seated_at_counter_zone"],
+          "posture": "seated",
+          "facing": "north",
+          "role": "visitor",
+          "description": "Seated on stool at counter facing the cook."
+        },
+        {
+          "id": "refrigerator_zone",
+          "posture": "standing",
+          "facing": "east",
+          "role": "prep",
+          "description": "At the refrigerator retrieving ingredients."
+        },
+        {
+          "id": "entry_threshold_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "Entering through the kitchen doorway threshold."
+        }
+      ]
+    },
+    "residential_bathroom": {
+      "location_type": "residential_bathroom",
+      "display_name": "Residential Bathroom",
+      "aliases": [
+        "house_bathroom",
+        "bathroom"
+      ],
+      "description": "Intimate domestic bathroom with vanity mirror, porcelain basin, shower/tub, and privacy door.",
+      "compatible_genres": [
+        "one_room_mystery",
+        "psych_thriller",
+        "noir_confession"
+      ],
+      "compatible_archetypes": [
+        "bathroom_mirror_psychological",
+        "monologue_solo",
+        "threshold_2p"
+      ],
+      "room_proportions": [2.5, 3.0, 2.6],
+      "wall_semantics": {
+        "north": "vanity_mirror_and_sink",
+        "south": "entrance_door",
+        "east": "shower_or_tub",
+        "west": "towel_rails_and_toilet"
+      },
+      "spatial_axis": "north_mirror -> sink -> south_door",
+      "command_position_rules": "Vanity mirror centered on North wall. Protagonist stands at sink facing North (looking into mirror), with their reflection facing South toward the camera.",
+      "primary_furniture": {
+        "type": "vanity_counter",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "north",
+        "facing": "south"
+      },
+      "canonical_action_zones": [
+        {
+          "id": "at_mirror_zone",
+          "aliases": ["vanity_sink_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "protagonist",
+          "description": "Standing at sink looking into the North vanity mirror."
+        },
+        {
+          "id": "door_threshold_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the entrance door."
+        },
+        {
+          "id": "at_tub_zone",
+          "posture": "seated",
+          "facing": "south",
+          "role": "occupant",
+          "description": "Seated on the tub rim."
+        }
+      ]
+    },
+    "corridor_hallway": {
+      "location_type": "corridor_hallway",
+      "display_name": "Corridor / Foyer / Lobby Threshold",
+      "aliases": [
+        "house_hallway_foyer",
+        "elevator_lobby",
+        "front_porch_driveway",
+        "corridor"
+      ],
+      "description": "Longitudinal circulation space connecting exterior entrance to interior rooms, featuring doorway thresholds and directional transit lines.",
+      "compatible_genres": [
+        "bodycam_dispatch",
+        "one_room_mystery",
+        "heist_reconstruction"
+      ],
+      "compatible_archetypes": [
+        "threshold_2p",
+        "walking_corridor_2p",
+        "alley_or_back_door_2p"
+      ],
+      "room_proportions": [3.0, 6.0, 2.8],
+      "wall_semantics": {
+        "north": "interior_room_threshold",
+        "south": "exterior_entrance_door",
+        "east": "solid_wall_with_fixtures",
+        "west": "solid_wall_with_doors"
+      },
+      "spatial_axis": "south_exterior_door -> corridor -> north_interior_threshold",
+      "command_position_rules": "Primary circulation runs South-North from the exterior entrance toward inner doors. Dramatic encounter occurs at mid-hallway confrontation zone.",
+      "primary_furniture": {
+        "type": "console_table",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "east",
+        "facing": "west"
+      },
+      "canonical_action_zones": [
+        {
+          "id": "foyer_threshold_zone",
+          "aliases": ["entry_door_zone", "front_door_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "Standing at the front entrance door looking down hallway."
+        },
+        {
+          "id": "hallway_mid_zone",
+          "posture": "standing",
+          "facing": "south",
+          "role": "resident",
+          "description": "Mid-hallway encounter facing toward the entrance."
+        },
+        {
+          "id": "inner_door_zone",
+          "posture": "standing",
+          "facing": "south",
+          "role": "exit",
+          "description": "At the interior door leading deeper into the building."
+        }
+      ]
+    },
+    "industrial_warehouse": {
+      "location_type": "industrial_warehouse",
+      "display_name": "Industrial Warehouse / Parking Garage / Locker Room",
+      "aliases": [
+        "warehouse",
+        "parking_garage",
+        "locker_room"
+      ],
+      "description": "Cavernous utilitarian space with high ceilings, structural concrete or steel columns, industrial pallet racking, and overhead roll-up doors.",
+      "compatible_genres": [
+        "heist_reconstruction",
+        "bodycam_dispatch",
+        "open_line"
+      ],
+      "compatible_archetypes": [
+        "exterior_parking_lot_2p",
+        "walking_corridor_2p",
+        "crowd_protagonist",
+        "monologue_solo",
+        "threshold_2p"
+      ],
+      "room_proportions": [10.0, 12.0, 4.5],
+      "wall_semantics": {
+        "north": "heavy_storage_racks",
+        "south": "large_roll_up_industrial_door",
+        "east": "concrete_wall_with_piping",
+        "west": "side_access_pedestrian_door"
+      },
+      "spatial_axis": "south_roll_up_door -> wide_floor -> north_racks",
+      "command_position_rules": "Central open floor between structural columns provides wide camera angles. Industrial door at South wall, meeting/staging point at central clearance.",
+      "primary_furniture": {
+        "type": "pallet_racks",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "north",
+        "facing": "south"
+      },
+      "canonical_action_zones": [
+        {
+          "id": "center_floor_zone",
+          "aliases": ["open_floor_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "staging",
+          "description": "Standing in open central floor space."
+        },
+        {
+          "id": "roll_up_door_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the roll-up industrial loading door."
+        },
+        {
+          "id": "side_door_zone",
+          "posture": "standing",
+          "facing": "east",
+          "role": "exit",
+          "description": "At the pedestrian exit door."
+        },
+        {
+          "id": "storage_racks_zone",
+          "posture": "standing",
+          "facing": "south",
+          "role": "covert",
+          "description": "Concealed beside heavy storage racks."
+        }
+      ]
+    },
+    "medical_surgery_or": {
+      "location_type": "medical_surgery_or",
+      "display_name": "Operating Room / Morgue Autopsy Suite",
+      "aliases": [
+        "hospital_or",
+        "police_morgue"
+      ],
+      "description": "Sterile clinical procedure suite centered around a stainless surgical table or autopsy slab, with overhead articulated boom lamps and stainless cabinetry.",
+      "compatible_genres": [
+        "oral_history",
+        "one_room_mystery",
+        "interrogation"
+      ],
+      "compatible_archetypes": [
+        "group_around_object",
+        "monologue_solo",
+        "threshold_2p"
+      ],
+      "room_proportions": [6.0, 6.0, 3.2],
+      "wall_semantics": {
+        "north": "stainless_storage_cabinets",
+        "south": "double_entry_swing_doors",
+        "east": "scrub_sink_and_viewing_window",
+        "west": "instrument_trays_and_monitors"
+      },
+      "spatial_axis": "south_doors -> center_table -> north_cabinets",
+      "command_position_rules": "Operating or autopsy table is precisely centered. Lead surgeon or medical examiner stands on the North side facing South toward the entrance, with assistants surrounding the subject.",
+      "primary_furniture": {
+        "type": "operating_table",
+        "catalog_asset": "hospital_bed.glb",
+        "preferred_quadrant": "center",
+        "facing": "south"
+      },
+      "canonical_action_zones": [
+        {
+          "id": "lead_surgeon_zone",
+          "aliases": ["examiner_zone", "doctor_zone"],
+          "posture": "standing",
+          "facing": "south",
+          "role": "lead",
+          "description": "Lead surgeon or examiner standing at the table facing South."
+        },
+        {
+          "id": "assistant_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "assistant",
+          "description": "Assistant or detective opposite the lead examiner."
+        },
+        {
+          "id": "scrub_door_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the scrub-in double doors."
+        }
+      ]
+    },
+    "reception_lobby": {
+      "location_type": "reception_lobby",
+      "display_name": "Reception Lobby / Nurses' Station / Precinct Lobby",
+      "aliases": [
+        "office_reception",
+        "hospital_nurses_station",
+        "police_waiting_room"
+      ],
+      "description": "Public-facing service environment with a prominent service counter separating staff workstations from the visitor waiting lounge.",
+      "compatible_genres": [
+        "bodycam_dispatch",
+        "open_line",
+        "oral_history"
+      ],
+      "compatible_archetypes": [
+        "across_a_counter_2p",
+        "waiting_room_2p",
+        "crowd_protagonist",
+        "threshold_2p"
+      ],
+      "room_proportions": [6.0, 7.0, 3.0],
+      "wall_semantics": {
+        "north": "back_office_doors_and_records",
+        "south": "main_building_entrance",
+        "east": "waiting_lounge_seating",
+        "west": "service_counter_and_desks"
+      },
+      "spatial_axis": "south_entrance -> waiting_lounge -> counter -> staff (facing east)",
+      "command_position_rules": "Receptionist or nurse sits behind counter facing East/South toward incoming public. Visitors approach front of counter facing West/North.",
+      "primary_furniture": {
+        "type": "reception_counter",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "west_center",
+        "facing": "east"
+      },
+      "seating_rules": {
+        "staff": {
+          "relative_pos": "behind_counter",
+          "facing": "east",
+          "facing_target": "visitors"
+        },
+        "visitor": {
+          "relative_pos": "front_of_counter",
+          "facing": "west",
+          "facing_target": "staff"
+        }
+      },
+      "canonical_action_zones": [
+        {
+          "id": "staff_behind_counter_zone",
+          "aliases": ["receptionist_zone", "nurse_station_zone"],
+          "posture": "seated",
+          "facing": "east",
+          "role": "staff",
+          "description": "Staff seated behind the reception counter facing incoming public."
+        },
+        {
+          "id": "visitor_at_counter_zone",
+          "posture": "standing",
+          "facing": "west",
+          "role": "visitor",
+          "description": "Visitor standing at the counter interacting with staff."
+        },
+        {
+          "id": "waiting_bench_zone",
+          "posture": "seated",
+          "facing": "west",
+          "role": "visitor",
+          "description": "Seated in the waiting lounge chairs."
+        },
+        {
+          "id": "entrance_threshold_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "Entering through the main lobby doors."
+        }
+      ]
+    },
+    "observation_room": {
+      "location_type": "observation_room",
+      "display_name": "Observation Room / Viewing Booth / Archival Room",
+      "aliases": [
+        "police_viewing_room",
+        "records_room",
+        "psych_ward_observation"
+      ],
+      "description": "Dimly lit surveillance or research space with a large one-way mirror looking into an adjacent room, or rows of towering record archives.",
+      "compatible_genres": [
+        "interrogation",
+        "open_line",
+        "noir_confession"
+      ],
+      "compatible_archetypes": [
+        "monologue_solo",
+        "group_around_object",
+        "threshold_2p"
+      ],
+      "room_proportions": [3.5, 4.5, 2.7],
+      "wall_semantics": {
+        "north": "one_way_mirror_pane",
+        "south": "entrance_door",
+        "east": "recording_equipment_rack",
+        "west": "solid_wall"
+      },
+      "spatial_axis": "south_door -> observation_station (facing north) -> north_one_way_mirror",
+      "command_position_rules": "Observers stand or sit along the North wall looking directly through the one-way mirror into the interrogation or procedure room.",
+      "primary_furniture": {
+        "type": "surveillance_desk",
+        "catalog_asset": "executive_desk.glb",
+        "preferred_quadrant": "north",
+        "facing": "north"
+      },
+      "canonical_action_zones": [
+        {
+          "id": "observer_at_mirror_zone",
+          "aliases": ["viewing_window_zone"],
+          "posture": "standing",
+          "facing": "north",
+          "role": "observer",
+          "description": "Standing at the one-way mirror peering into the adjacent room."
+        },
+        {
+          "id": "recording_tech_zone",
+          "posture": "seated",
+          "facing": "north",
+          "role": "operator",
+          "description": "Seated at the observation console monitoring audio/video."
+        },
+        {
+          "id": "door_threshold_zone",
+          "posture": "standing",
+          "facing": "north",
+          "role": "entrance",
+          "description": "At the dark observation room door."
+        }
+      ]
+    }
+  }
+}
+

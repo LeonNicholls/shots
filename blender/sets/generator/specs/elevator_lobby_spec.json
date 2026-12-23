@@ -1,0 +1,115 @@
+{
+  "set_id": "elevator_lobby",
+  "slug": "INT. ELEVATOR LOBBY - DAY",
+  "description": "Elevator lobby + hallway \u2014 13.0m \u00d7 6.0m \u00d7 2.8m. H-shape corridor.\n\nThe cinematic hallway-with-elevators set. A main E-W corridor of\n2.5m width runs through the middle, with TWO PERPENDICULAR BRANCHES\nflanking each end \u2014 characters can walk to the elevators from off-\ncamera (entering via the branches) and walk OFF-camera after leaving\nthe elevators (turning left or right into the branches). This is\nthe iconic blocking layout for chase scenes, paranoid waits, and\nthe \"doors ding open and someone emerges\" moment.\n\nOn the main hallway NORTH wall: two elevator doors (closed sliding\nMETAL_BRUSHED_STEEL panels with frame trim and floor indicators),\nplus an UP/DOWN call button between them. Two office/apartment doors\nflank the elevators (one on each side, x=\u00b13).\n\nOn the main hallway SOUTH wall: two more office/apartment doors\n(x=\u00b12), positioned to give actors a \"knock at my door\" or \"enter/\nexit room\" beat opposite from the elevators.\n\nAt each end of the main hallway, the corridor OPENS into a 2.5m-wide\nperpendicular corridor running N-S (length 6m). These branches give\nactors a place to walk off-camera, and give the camera a long lens\none-point-perspective shot down the main hallway with the branch\nreceding past it.\n\nCINEMATIC VOCABULARY:\n  * the_elevator_doors_ding_open\n  * the_doors_close_just_in_time\n  * the_lover_runs_to_catch_elevator\n  * the_villain_emerges_from_elevator\n  * the_two_people_meet_at_elevator (awkward small talk)\n  * the_floor_indicator_watch_pose\n  * the_dejected_office_worker_walk_home\n  * the_chase_down_hallway\n  * the_kubrick_one_point_perspective\n  * the_lynch_corridor_dread\n  * the_disappear_around_corner\n  * the_someone_waits_at_my_door_at_night\n  * the_panic_repeated_button_press_pose\n  * the_office_drama_hallway_meeting\n  * the_perp_walk_to_interrogation\n  * the_one_last_look_back_before_doors_close\n\nDISTINCT FROM:\n  - elevator: that's the INTERIOR of the elevator CAR (2\u00d71.7\u00d72.4m,\n    closed box with mirror); this is the LOBBY OUTSIDE the elevator\n    with corridor extending in 3 directions\n  - house_hallway_foyer: residential narrow hallway with stairs\n    and front door; this is wider commercial/hotel corridor with\n    elevators and branching off-camera escape routes\n  - office_open_floor: the bullpen workspace; this is the transitional\n    corridor connecting offices to elevators",
+  "dimensions_m": [
+    13.0,
+    6.0,
+    2.8
+  ],
+  "walls": {
+    "north": "Modern corporate lobby stone wall with observation viewport",
+    "south": "Modern corporate lobby stone wall with pressure hatch",
+    "east": "Modern corporate lobby stone wall with life support panels",
+    "west": "Modern corporate lobby stone wall with instrument panels"
+  },
+  "zones": [
+    {
+      "id": "pilot_station_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "pilot",
+      "description": "Seated in pilot chair facing primary viewport and instrumentation."
+    },
+    {
+      "id": "co_pilot_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "co_pilot",
+      "description": "Seated beside pilot monitoring life support."
+    },
+    {
+      "id": "hatch_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "entrance",
+      "description": "At the rear pressure hatch."
+    },
+    {
+      "id": "mid_hallway_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_elevator_1_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_elevator_2_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_call_button_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_office_door_SW_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching cool fluorescent"
+  },
+  "compatible_archetypes": [
+    "walking_corridor_2p",
+    "threshold_2p",
+    "monologue_solo",
+    "interior_standing_2p",
+    "elevator_confined_tension"
+  ],
+  "cinematic_trope": "confined_capsule",
+  "lighting_preset": "elevator_lobby",
+  "dressing_kits": [
+    "elevator_lobby_kit",
+    "architectural_trim"
+  ]
+}

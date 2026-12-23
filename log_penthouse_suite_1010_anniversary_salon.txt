@@ -1,0 +1,249 @@
+[OverlordV2] Multi-set spec contains 4 sets; building 'penthouse_suite_1010_anniversary_salon' (pass --set-id <id> to select another).
+[OverlordV2][Stage0] set_id='penthouse_suite_1010_anniversary_salon' dims=[7.5, 6, 3.2] provider=gemini planner=gemini-helium vision=qwen4:35b-a3b-q4_K_M fast=gemma4:26b engine=EEVEE zones=['supper_table_zone', 'credenza_phone_zone', 'hearth_seating_zone', 'service_foyer_zone'] hero_props=28
+[OverlordV2][Stage0] session_dir=/run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session output_dir=blender/sets/
+
+[Set Previs] Synthesizing cinematic visual prompt for set 'penthouse_suite_1010_anniversary_salon' using gemini-helium...
+
+[Set Previs] Trope Deconstructed: Opulent Penthouse Bottle-Chamber Dinner Siege Salon
+[Set Previs] Generated Reference Image Prompt:
+>>> Wide-angle architectural interior establishing photograph, 24mm rectilinear lens, eye-level 1.5m camera height positioned near the recessed south entry foyer looking straight north across a completely empty, unpopulated 7.5m by 6.0m by 3.2m luxury penthouse anniversary salon at night, showing the herringbone dark oak parquet floor, recessed plaster coffered ceiling with deep crown molding and a warm brass-and-crystal chandelier, and three full intersecting walls with clear circulation corridors between zones. Along the north wall, tall rain-streaked French balcony windows streaked with glistening water droplets overlook dark blurred metropolitan night bokeh, framed by floor-to-ceiling emerald velvet drapes pulled back with brass tiebacks. On the west wall, a recessed dining alcove lit by warm brass picture sconces sits beside a closed dark mahogany pocket door leading to the bedroom; inside the alcove stands a rectangular dark walnut dining table with four upholstered dining chairs tucked around it, partially covered on one end by a crisp white linen tablecloth and left bare polished dark wood on the other end. Along the east wall, rich walnut wainscoting runs beneath cream silk wallcoverings, anchored by a veined dark marble fireplace hearth flanked by two upholstered wingback armchairs facing the firebox across a low woven rug, and beyond it a built-in mahogany wet bar credenza sideboard. Arranged cleanly on the white linen side of the dining table are three untouched crystal champagne flutes; on the exposed dark wood side sit an open laptop glowing faintly, a warm brass task lamp casting an amber pool over a formal paper document bearing a bold red CODE-4X stamp, a slim steel-cased flash drive etched LEDGER-TF reflecting the lamp light, a dark leather-bound folio with embossed edges, and a small worn leather sewing kit with brass scissors and a spool of thread peeking out. Parked motionless beside the dining table is a polished silver tea trolley holding a silver teapot, delicate cups, and a neatly folded linen napkin. Resting on the polished top of the east built-in wet bar credenza are a matte black speakerphone unit with a lit blinking red indicator light, a small closed cufflink case laid flat beside it, crystal decanters, and understated barware. Zero humans, zero figures, zero silhouettes, completely actor-free empty standing film set with no reflections of anyone in the glass. Lit with cinematic 3:1 contrast balancing warm 3200K tungsten practical pools from the brass lamp, wall sconces, chandelier, and low fireplace embers against cool 4000K rainy blue-cyan city light bleeding through the north balcony windows and the faint laptop screen illumination, revealing fine wood grain, woven velvet texture, subtle silk sheen, delicate dust motes in the warm lamp glow, photorealistic cinema production design, crisp straight vertical lines, natural film grain, shot on ARRI Alexa LF.
+
+[Set Previs] Generating 16:9 reference image locally with ComfyUI...
+[ComfyUI] Connecting to http://127.0.0.1:8188/prompt ...
+[ComfyUI] Prompt queued successfully. Prompt ID: 9d4b5033-2920-4d46-b29c-226f61f2ea22
+[ComfyUI] Downloading generated image from http://127.0.0.1:8188/view?filename=image_00201_.png&subfolder=&type=output ...
+[ComfyUI] Successfully saved texture to /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session/reference_penthouse_suite_1010_anniversary_salon.png
+[ComfyUI] Freed GPU VRAM (/free, unload_models=True).
+[Set Previs] ✅ Successfully saved reference image: /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session/reference_penthouse_suite_1010_anniversary_salon.png
+[Set Previs] ✅ Successfully saved previs metadata: /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session/reference_penthouse_suite_1010_anniversary_salon.json
+[OverlordV2] Partitioned hero_props for base set: kept 8 (omitted 4 held, 16 ephemeral).
+[OverlordV2][Stage1] Synthesis attempt 1/3 finished in 61.95s (cost=$0.0491)
+[Solver] Auto-fix: Capped wainscoting 'wainscot_north' thickness to 0.035m.
+[Solver] Auto-fix: Capped wainscoting 'wainscot_south' thickness to 0.035m.
+[Solver] Auto-fix: Capped wainscoting 'wainscot_east' thickness to 0.035m.
+[Solver] Auto-fix: Capped wainscoting 'wainscot_west' thickness to 0.035m.
+[Solver] Auto-fix: Positioned flanking drapery 'drape_north_west' beside north window.
+[Solver] Auto-fix: Positioned flanking drapery 'drape_north_east' beside north window.
+[Solver] Auto-fix: Positioned flanking drapery 'rod_north' beside north window.
+[Solver] Auto-fix: Positioned flanking drapery 'drape_west_north' beside west window.
+[Solver] Auto-fix: Positioned flanking drapery 'drape_west_south' beside west window.
+[Solver] Auto-fix: Positioned flanking drapery 'rod_west' beside west window.
+[Solver] Auto-fix: Matched dynamic_prop 'folio' (Embossed Leather-Bound Folio) -> 'document_file_folder.glb'.
+[Solver] Auto-fix: Preserved GLB aspect ratio for 'credenza_sideboard' (drawers.glb).
+[Solver] Auto-fix: Matched hero_prop 'decanter_1' (Tall Crystal Decanter) -> 'whiskey_decanter.glb'.
+[Solver] Auto-fix: Matched hero_prop 'decanter_2' (Whiskey Crystal Decanter) -> 'whiskey_decanter.glb'.
+[Solver] Auto-fix: Matched hero_prop 'decanter_3' (Small Crystal Stopper Bottle) -> 'whiskey_decanter.glb'.
+[Solver] Auto-fix: Matched hero_prop 'mantel_bottle' (Dark Decorative Mantel Bottle) -> 'whiskey_decanter.glb'.
+[Solver] Auto-fix: Preserved GLB aspect ratio for 'console_south_mirror' (wood_side_table.glb).
+[Solver] Auto-fix: Matched practical_light 'sconce_west_north' (Brass Wall Sconce West North) -> 'sconce_light.glb'.
+[Solver] Auto-fix: Matched practical_light 'sconce_north_east' (Brass Wall Sconce North East) -> 'sconce_light.glb'.
+[Solver] Auto-fix: Matched practical_light 'sconce_east_credenza' (Brass Wall Sconce Above Credenza) -> 'sconce_light.glb'.
+[Solver] Auto-fix: Matched practical_light 'sconce_east_north' (Brass Wall Sconce East North) -> 'sconce_light.glb'.
+[Solver] Auto-fix: Set mirror/art 'console_south_mirror' to eye-level height (1.52m center).
+[Solver] Auto-fix: Scaled wall item 'mirror_south' width to 80% to fit south wall cleanly.
+[Solver] Auto-fix: Slid wall item 'mirror_south' along south wall to 3.10m to clear collision.
+[Solver] Auto-fix: Dropped excess drapery 'rod_north' (no free window flank available).
+[Solver] Auto-fix: Dropped excess drapery 'drape_west_south' (no free window flank available).
+[Solver] Auto-fix: Dropped excess drapery 'rod_west' (no free window flank available).
+[Solver] Auto-fix: Mounted ceiling fixture 'chandelier_main' at Z=2.10m instead of floor.
+[Solver] Auto-fix: Centered paired sconce 'sconce_east_credenza' on east wall at -0.08m.
+[Solver] Auto-fix: Centered paired sconce 'sconce_east_north' on east wall at 2.29m.
+[Solver] Auto-fix: Turned seat 'armchair_hearth_south' toward hearth/media focal point.
+[Solver] Auto-fix: Packed 8 surface prop(s) cleanly on 'supper_table'.
+[Solver] Auto-fix: Packed 5 surface prop(s) cleanly on 'credenza_sideboard'.
+[Solver] Auto-fix: Packed 3 surface prop(s) cleanly on 'arch_fireplace'.
+[Solver] Auto-fix: Clamped practical light 'light_sconce_west_north' inside safe room bounds.
+[Solver] Auto-fix: Clamped practical light 'light_sconce_north_east' inside safe room bounds.
+[Solver] Auto-fix: Clamped practical light 'light_sconce_east_credenza' inside safe room bounds.
+[Solver] Auto-fix: Clamped practical light 'light_sconce_east_north' inside safe room bounds.
+[Solver] Auto-fix: Clamped practical light 'light_window_north_moon' inside safe room bounds.
+[Solver] Auto-fix: Clamped practical light 'light_window_west_moon' inside safe room bounds.
+
+[Solver][Initial Solve] set='penthouse_suite_1010_anniversary_salon' room=[7.5, 6.0, 3.2] ceiling=coffered alcoves=1 openings=4 arch=5 placements=40 zones=4 rugs=0 practicals=9
+  Alcove: alcove_service_foyer | wall=south off=-2.0m size=1.4x0.9x2.4m
+  Opening: win_north_balcony | window | wall=north off=0.0m size=1.65x2.55m wet_glass
+  Opening: door_bedroom_north | door | wall=north off=-2.1m size=0.95x2.15m
+  Opening: win_west_balcony | window | wall=west off=-0.2m size=2.4x2.55m wet_glass
+  Opening: door_entry_south | door | wall=south off=0.0m size=1.5x2.2m
+  Arch: arch_fireplace | fireplace | wall=east loc=[3.475, 1.1, 0.0] dims=[1.55, 0.55, 1.25]
+  Arch: wainscot_north | wainscoting | wall=north loc=[0.0, 2.982, 0.0] dims=[7.5, 0.035, 0.95]
+  Arch: wainscot_south | wainscoting | wall=south loc=[0.0, -2.982, 0.0] dims=[7.5, 0.035, 0.95]
+  Arch: wainscot_east | wainscoting | wall=east loc=[3.732, 0.0, 0.0] dims=[6.0, 0.035, 0.95]
+  Arch: wainscot_west | wainscoting | wall=west loc=[-3.732, 0.0, 0.0] dims=[6.0, 0.035, 0.95]
+  Placement: supper_table | furniture | asset=wooden_table.glb (exact) | floor | loc=[-1.85, -0.05, 0.0] | dims=[2.2, 0.95, 0.77] | scale=[0.9948, 1.1458, 1.0061] | compass=90.0
+  Placement: chair_supper_1 | furniture | asset=dark_wood_chair.glb (exact) | relative_to | loc=[-0.795, 0.5, 0.0] | dims=[0.48, 0.52, 0.92] | scale=[1.3315, 1.1092, 1.0884] | compass=270.0
+  Placement: chair_supper_2 | furniture | asset=dark_wood_chair.glb (exact) | relative_to | loc=[-0.795, -0.6, 0.0] | dims=[0.48, 0.52, 0.92] | scale=[1.3315, 1.1092, 1.0884] | compass=270.0
+  Placement: chair_supper_3 | furniture | asset=dark_wood_chair.glb (exact) | relative_to | loc=[-2.905, 0.5, 0.0] | dims=[0.48, 0.52, 0.92] | scale=[1.3315, 1.1092, 1.0884] | compass=90.0
+  Placement: chair_supper_4 | furniture | asset=dark_wood_chair.glb (exact) | relative_to | loc=[-2.905, -0.6, 0.0] | dims=[0.48, 0.52, 0.92] | scale=[1.3315, 1.1092, 1.0884] | compass=90.0
+  Placement: tea_trolley | dynamic_prop | asset=PROXY (primitive_proxy) | floor | loc=[-2.25, -1.95, 0.0] | dims=[0.78, 0.46, 0.8] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: tea_trolley_napkins | hero_prop | asset=cloth_napkins.glb (exact) | on:tea_trolley | loc=[-2.192, -1.95, 0.801] | dims=[0.28, 0.16, 0.05] | scale=[0.8573, 1.0329, 0.9042] | compass=90.0
+  Placement: laptop_supper | hero_prop | asset=laptop_computer.glb (exact) | on:supper_table | loc=[-1.891, 0.03, 0.77] | dims=[0.35, 0.26, 0.23] | scale=[1.0133, 0.8483, 0.9875] | compass=90.0
+  Placement: lamp_supper_table | practical_light | asset=wood_desk_lamp.glb (exact) | on:supper_table | loc=[-2.019, 0.478, 0.77] | dims=[0.28, 0.28, 0.48] | scale=[0.5846, 0.5846, 0.6157] | compass=90.0
+  Placement: ref_1010_a | dynamic_prop | asset=file_folder.glb (exact) | on:supper_table | loc=[-1.661, 0.449, 0.773] | dims=[0.32, 0.24, 0.03] | scale=[1.0069, 0.9954, 1.6484] | compass=90.0
+  Placement: leather_kit | dynamic_prop | asset=PROXY (primitive_proxy) | on:supper_table | loc=[-1.665, -0.01, 0.77] | dims=[0.18, 0.13, 0.05] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: folio | dynamic_prop | asset=document_file_folder.glb (label_match) | on:supper_table | loc=[-1.667, -0.586, 0.773] | dims=[0.34, 0.25, 0.03] | scale=[1.4102, 0.7867, 1.6484] | compass=90.0
+  Placement: champagne_flutes | dynamic_prop | asset=PROXY (primitive_proxy) | on:supper_table | loc=[-2.069, -0.595, 0.77] | dims=[0.22, 0.22, 0.24] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: ledger_tf | dynamic_prop | asset=PROXY (primitive_proxy) | on:supper_table | loc=[-1.832, 0.506, 0.77] | dims=[0.08, 0.04, 0.04] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: napkins_supper | hero_prop | asset=cloth_napkins.glb (exact) | on:supper_table | loc=[-2.129, -0.09, 0.771] | dims=[0.26, 0.16, 0.05] | scale=[0.7961, 1.0329, 0.9042] | compass=90.0
+  Placement: credenza_sideboard | furniture | asset=drawers.glb (exact) | wall | loc=[3.435, -1.35, 0.0] | dims=[0.778, 0.48, 0.86] | scale=[2.15, 0.8247, 1.2286] | compass=270.0
+  Placement: speakerphone | dynamic_prop | asset=office_phone2.glb (exact) | on:credenza_sideboard | loc=[3.521, -1.509, 0.86] | dims=[0.24, 0.2, 0.09] | scale=[1.0724, 1.1377, 1.6129] | compass=270.0
+  Placement: cufflink_case | dynamic_prop | asset=PROXY (primitive_proxy) | on:credenza_sideboard | loc=[3.354, -1.542, 0.86] | dims=[0.09, 0.07, 0.04] | scale=[1.0, 1.0, 1.0] | compass=270.0
+  Placement: decanter_1 | hero_prop | asset=whiskey_decanter.glb (label_match) | on:credenza_sideboard | loc=[3.303, -1.166, 0.86] | dims=[0.11, 0.11, 0.28] | scale=[0.7333, 0.7333, 0.7499] | compass=270.0
+  Placement: decanter_2 | hero_prop | asset=whiskey_decanter.glb (label_match) | on:credenza_sideboard | loc=[3.295, -1.39, 0.86] | dims=[0.1, 0.1, 0.25] | scale=[0.6667, 0.6667, 0.6695] | compass=270.0
+  Placement: decanter_3 | hero_prop | asset=whiskey_decanter.glb (label_match) | on:credenza_sideboard | loc=[3.436, -1.204, 0.86] | dims=[0.09, 0.09, 0.22] | scale=[0.6, 0.6, 0.5892] | compass=270.0
+  Placement: hearth_rug | furniture | asset=PROXY (primitive_proxy) | floor | loc=[2.0, 1.05, 0.0] | dims=[2.2, 2.5, 0.04] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: armchair_hearth_north | furniture | asset=armchair.glb (exact) | floor | loc=[1.35, 1.95, 0.001] | dims=[0.82, 0.84, 0.94] | scale=[1.1867, 1.2046, 1.0989] | compass=180.0
+  Placement: armchair_hearth_south | furniture | asset=armchair.glb (exact) | floor | loc=[1.6, 0.35, 0.001] | dims=[0.82, 0.84, 0.94] | scale=[1.1867, 1.2046, 1.0989] | compass=90.0
+  Placement: side_table_hearth | furniture | asset=wood_side_table.glb (exact) | floor | loc=[2.35, 1.95, 0.0] | dims=[0.5, 0.5, 0.52] | scale=[0.9091, 0.9091, 1.1556] | compass=270.0
+  Placement: mantel_clock | hero_prop | asset=desk_clock.glb (exact) | on:arch_fireplace | loc=[3.323, 1.1, 1.25] | dims=[0.18, 0.14, 0.22] | scale=[1.0804, 0.8403, 1.1387] | compass=270.0
+  Placement: mantel_candlestick | hero_prop | asset=candlestick.glb (exact) | on:arch_fireplace | loc=[3.494, 1.1, 1.25] | dims=[0.14, 0.14, 0.2] | scale=[0.9259, 1.005, 1.0384] | compass=270.0
+  Placement: mantel_bottle | hero_prop | asset=whiskey_decanter.glb (label_match) | on:arch_fireplace | loc=[3.637, 1.1, 1.25] | dims=[0.09, 0.09, 0.26] | scale=[0.6, 0.6, 0.6963] | compass=270.0
+  Placement: console_south_mirror | furniture | asset=wood_side_table.glb (exact) | wall | loc=[2.0, -2.681, 1.12] | dims=[1.05, 0.559, 0.8] | scale=[1.9091, 1.0159, 1.7778] | compass=0.0
+  Placement: mirror_south | wall_fixture | asset=mirror.glb (exact) | wall | loc=[3.1, -2.93, 1.875] | dims=[0.84, 0.1, 1.45] | scale=[0.5252, 0.8285, 0.9062] | compass=0.0
+  Placement: plant_se_corner | hero_prop | asset=pot_plant1.glb (exact) | floor | loc=[3.15, -2.45, 0.0] | dims=[0.55, 0.55, 0.9] | scale=[0.4611, 0.4331, 1.5283] | compass=180.0
+  Placement: art_west_south | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[-3.7, -2.35, 1.8] | dims=[0.65, 0.04, 0.5] | scale=[1.3433, 1.2422, 1.3847] | compass=90.0
+  Placement: drape_north_west | wall_fixture | asset=PROXY (primitive_proxy) | wall | loc=[-1.185, 2.825, 0.0] | dims=[0.36, 0.16, 2.75] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: drape_north_east | wall_fixture | asset=PROXY (primitive_proxy) | wall | loc=[1.185, 2.825, 0.0] | dims=[0.36, 0.16, 2.75] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: drape_west_north | wall_fixture | asset=PROXY (primitive_proxy) | wall | loc=[-3.575, 1.36, 0.0] | dims=[0.36, 0.16, 2.75] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: chandelier_main | practical_light | asset=chandelier.glb (exact) | ceiling | loc=[0.0, 0.35, 3.036] | dims=[0.95, 0.95, 0.95] | scale=[0.5384, 0.5333, 0.475] | compass=180.0
+  Placement: sconce_west_north | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[-3.63, 2.15, 1.996] | dims=[0.22, 0.16, 0.3] | scale=[1.5884, 0.7964, 1.3921] | compass=90.0
+  Placement: sconce_north_east | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[2.35, 2.88, 1.996] | dims=[0.22, 0.16, 0.3] | scale=[1.5884, 0.7964, 1.3921] | compass=180.0
+  Placement: sconce_east_credenza | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[3.63, -0.085, 2.066] | dims=[0.22, 0.16, 0.3] | scale=[1.5884, 0.7964, 1.3921] | compass=270.0
+  Placement: sconce_east_north | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[3.63, 2.285, 1.996] | dims=[0.22, 0.16, 0.3] | scale=[1.5884, 0.7964, 1.3921] | compass=270.0
+  Zone: supper_table_zone | seated | loc=[-0.795, 0.5, 0.0] facing=270.0 | chair=chair_supper_1 surface=supper_table
+  Zone: credenza_phone_zone | standing | loc=[2.645, -1.35, 0.0] facing=90.0 | chair=None surface=credenza_sideboard
+  Zone: hearth_seating_zone | seated | loc=[1.35, 1.95, 0.0] facing=180.0 | chair=armchair_hearth_north surface=None
+  Zone: service_foyer_zone | standing | loc=[-1.85, -2.25, 0.0] facing=0.0 | chair=None surface=None
+  Practical: light_chandelier | lamp | loc=[0.0, 0.35, 1.9] 2900K energy=140.0
+  Practical: light_supper_lamp | lamp | loc=[-2.019, 0.478, 1.37] 2700K energy=55.0
+  Practical: light_sconce_west_north | sconce | loc=[-3.5, 2.15, 2.2] 2800K energy=45.0
+  Practical: light_sconce_north_east | sconce | loc=[2.35, 2.75, 2.2] 2800K energy=45.0
+  Practical: light_sconce_east_credenza | sconce | loc=[3.5, -0.085, 2.27] 2800K energy=50.0
+  Practical: light_sconce_east_north | sconce | loc=[3.5, 2.285, 2.2] 2800K energy=45.0
+  Practical: light_fireplace_glow | lamp | loc=[3.35, 1.1, 0.45] 2000K energy=85.0
+  Practical: light_window_north_moon | lamp | loc=[0.0, 2.75, 1.65] 6500K energy=65.0
+  Practical: light_window_west_moon | lamp | loc=[-3.5, -0.2, 1.65] 6500K energy=70.0
+[HeroCodegen] Skipping bespoke build for 'tea_trolley' (['SyntaxError at line 24: positional argument follows keyword argument']); keeping beveled proxy.
+[HeroCodegen] Synthesized bespoke builder for 'leather_kit' -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session/hero_props/leather_kit.py
+[HeroCodegen] Synthesized bespoke builder for 'champagne_flutes' -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session/hero_props/champagne_flutes.py
+[ComfyUI] Connecting to http://127.0.0.1:8188/prompt ...
+[ComfyUI] Prompt queued successfully. Prompt ID: fa6eb02f-9cd9-4962-9b20-87ada6a2e2a5
+[ComfyUI] Downloading generated image from http://127.0.0.1:8188/view?filename=image_00202_.png&subfolder=&type=output ...
+[ComfyUI] Successfully saved texture to /run/media/leon/oldlarge/Downloads/shots/blender/sets/textures/overlord_cache/wall_cream_silk_over_walnut_wainscoting_7_6_5/diffuse.png
+[PBRTextures] Synthesized wall PBR set (comfyui) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/textures/overlord_cache/wall_cream_silk_over_walnut_wainscoting_7_6_5
+[ComfyUI] Connecting to http://127.0.0.1:8188/prompt ...
+[ComfyUI] Prompt queued successfully. Prompt ID: f1d09b50-f909-40a8-add7-d3081053606d
+[ComfyUI] Downloading generated image from http://127.0.0.1:8188/view?filename=image_00203_.png&subfolder=&type=output ...
+[ComfyUI] Successfully saved texture to /run/media/leon/oldlarge/Downloads/shots/blender/sets/textures/overlord_cache/floor_herringbone_walnut_parquet_2_1_1/diffuse.png
+[PBRTextures] Synthesized floor PBR set (comfyui) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/textures/overlord_cache/floor_herringbone_walnut_parquet_2_1_1
+[ComfyUI] Freed GPU VRAM (/free, unload_models=True).
+  [Blender] [Compiler] Bespoke codegen fallback for 'champagne_flutes': Execution error: unsupported operand type(s) for +: 'float' and 'tuple'
+  [Blender] [LightingState] Successfully set scene lighting state to normal_warm_night
+  [Blender] [LightingState] Successfully set scene lighting state to normal_warm_night
+  [Blender] PROP_ORIENTATION_WARNING: Interactive equipment 'laptop_supper' (yaw 90.0 deg) is facing away from operator chair 'chair_supper_3' (dot product -0.90 < 0)! Expected facing toward (-2.86, 0.50). [AUTO-CORRECTED to yaw -115.5 deg]
+  [Blender] === SCENE INTEGRITY AUDIT: 1 WARNING(S) FOUND ===
+  [Blender] PROP_ORIENTATION_WARNING: Interactive equipment 'laptop_supper' (yaw 90.0 deg) is facing away from operator chair 'chair_supper_3' (dot product -0.90 < 0)! Expected facing toward (-2.86, 0.50). [AUTO-CORRECTED to yaw -115.5 deg]
+  [Blender] [Compiler] Rendered 3 preview view(s) in-process -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session
+  [Blender] [Compiler] Built 'penthouse_suite_1010_anniversary_salon' (426 objects, 1 integrity warnings) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session/session_scene.blend
+[CompileReport][Initial Build] engine=BLENDER_EEVEE objects=426 zones=4 warnings=1
+  [CompileWarning] PROP_ORIENTATION_WARNING: Interactive equipment 'laptop_supper' (yaw 90.0 deg) is facing away from operator chair 'chair_supper_3' (dot product -0.90 < 0)! Expected facing toward (-2.86, 0.50). [AUTO-CORRECTED to yaw -115.5 deg]
+  zone_visibility: {"supper_table_zone": ["CAM_master_wide", "CAM_master_reverse"], "credenza_phone_zone": ["CAM_master_wide", "CAM_master_reverse"], "hearth_seating_zone": ["CAM_master_wide", "CAM_master_reverse"], "service_foyer_zone": ["CAM_master_wide", "CAM_master_reverse"]}
+  focal_visibility: {"arch_fireplace": ["CAM_master_wide", "CAM_master_reverse"], "Window_win_north_balcony": ["CAM_master_wide"], "Door_door_bedroom_north": ["CAM_master_wide"], "Window_win_west_balcony": ["CAM_master_wide", "CAM_master_reverse"], "Door_door_entry_south": ["CAM_master_wide", "CAM_master_reverse"], "supper_table": ["CAM_master_reverse"], "side_table_hearth": ["CAM_master_wide", "CAM_master_reverse"], "console_south_mirror": ["CAM_master_wide", "CAM_master_reverse"]}
+  conversational_axes: [{"zones": ["supper_table_zone", "service_foyer_zone"], "distance_m": 2.95, "clear": true, "blocker": null}]
+[Exposure][Initial Build] ok=True | preview_master_wide.png(luma=0.4912, dark=0.0114, bright=0.0003), preview_master_reverse.png(luma=0.5056, dark=0.0003, bright=0.0), preview_plan_topdown.png(luma=0.3101, dark=0.0296, bright=0.0)
+[LLMClient] Attaching 3 image(s) to Ollama model 'qwen4:35b-a3b-q4_K_M' (staging_review).
+
+[Reviewer][Stage2] VLM verdict=REVISE in 11.99s | issues=1 patches=1 | summary=Spatial staging is sound; lighting mood does not match the night exterior required by SetSpec.
+  [Reviewer Issue] Lighting mood is daylight/dusk rather than the specified night interior. The SetSpec requires a 'NIGHT' scene with rain-streaked windows, but the current renders show bright, sunlit windows casting full daylight across the room, breaking the dramatic noir/thriller tone intended for the code-transfer scenes.
+  [Reviewer RawPatch 1] {"op": "update", "section": "lighting", "value": {"time_of_day": "night", "contrast_ratio": "noir", "key_direction": "chandelier_top_down_and_rim_cool_window_left", "practicals": [{"id": "chandelier_main", "kind": "point", "x_m": 0, "y_m": 0, "z_m": 2.8, "color_temp_k": 2700, "intensity": 180}, {"id": "sconce_west_north", "kind": "point", "x_m": -3.7, "y_m": 2.0, "z_m": 1.8, "color_temp_k": 3000, "intensity": 60}, {"id": "sconce_east_north", "kind": "point", "x_m": 3.7, "y_m": 2.0, "z_m": 1.8, "color_temp_k": 3000, "intensity": 60}, {"id": "sconce_east_credenza", "kind": "point", "x_m": 3.7, "y_m": -1.3, "z_m": 1.8, "color_temp_k": 3000, "intensity": 60}, {"id": "win_north_balcony", "kind": "area", "x_m": 0, "y_m": 3.0, "z_m": 1.5, "color_temp_k": 8000, "intensity": 40}, {"id": "win_west_balcony", "kind": "area", "x_m": -3.7, "y_m": 0, "z_m": 1.5, "color_temp_k": 8000, "intensity": 40}, {"id": "lamp_supper_table", "kind": "point", "x_m": -2.8, "y_m": 0.5, "z_m": 0.9, "color_temp_k": 2900, "intensity": 35}]}}
+[Reviewer] Applying 1 patch(es) (revision 1/2): Spatial staging is sound; lighting mood does not match the night exterior required by SetSpec.
+[Reviewer]   Updated lighting specification.
+
+[Solver][Revision 1] set='penthouse_suite_1010_anniversary_salon' room=[7.5, 6.0, 3.2] ceiling=coffered alcoves=1 openings=4 arch=5 placements=40 zones=4 rugs=0 practicals=7
+  Alcove: alcove_service_foyer | wall=south off=-2.0m size=1.4x0.9x2.4m
+  Opening: win_north_balcony | window | wall=north off=0.0m size=1.65x2.55m wet_glass
+  Opening: door_bedroom_north | door | wall=north off=-2.1m size=0.95x2.15m
+  Opening: win_west_balcony | window | wall=west off=-0.2m size=2.4x2.55m wet_glass
+  Opening: door_entry_south | door | wall=south off=0.0m size=1.5x2.2m
+  Arch: arch_fireplace | fireplace | wall=east loc=[3.475, 1.1, 0.0] dims=[1.55, 0.55, 1.25]
+  Arch: wainscot_north | wainscoting | wall=north loc=[0.0, 2.982, 0.0] dims=[7.5, 0.035, 0.95]
+  Arch: wainscot_south | wainscoting | wall=south loc=[0.0, -2.982, 0.0] dims=[7.5, 0.035, 0.95]
+  Arch: wainscot_east | wainscoting | wall=east loc=[3.732, 0.0, 0.0] dims=[6.0, 0.035, 0.95]
+  Arch: wainscot_west | wainscoting | wall=west loc=[-3.732, 0.0, 0.0] dims=[6.0, 0.035, 0.95]
+  Placement: supper_table | furniture | asset=wooden_table.glb (exact) | floor | loc=[-1.85, -0.05, 0.0] | dims=[2.2, 0.95, 0.77] | scale=[0.9948, 1.1458, 1.0061] | compass=90.0
+  Placement: chair_supper_1 | furniture | asset=dark_wood_chair.glb (exact) | relative_to | loc=[-0.795, 0.5, 0.0] | dims=[0.48, 0.52, 0.92] | scale=[1.3315, 1.1092, 1.0884] | compass=270.0
+  Placement: chair_supper_2 | furniture | asset=dark_wood_chair.glb (exact) | relative_to | loc=[-0.795, -0.6, 0.0] | dims=[0.48, 0.52, 0.92] | scale=[1.3315, 1.1092, 1.0884] | compass=270.0
+  Placement: chair_supper_3 | furniture | asset=dark_wood_chair.glb (exact) | relative_to | loc=[-2.905, 0.5, 0.0] | dims=[0.48, 0.52, 0.92] | scale=[1.3315, 1.1092, 1.0884] | compass=90.0
+  Placement: chair_supper_4 | furniture | asset=dark_wood_chair.glb (exact) | relative_to | loc=[-2.905, -0.6, 0.0] | dims=[0.48, 0.52, 0.92] | scale=[1.3315, 1.1092, 1.0884] | compass=90.0
+  Placement: tea_trolley | dynamic_prop | asset=PROXY (primitive_proxy) | floor | loc=[-2.25, -1.95, 0.0] | dims=[0.78, 0.46, 0.8] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: tea_trolley_napkins | hero_prop | asset=cloth_napkins.glb (exact) | on:tea_trolley | loc=[-2.192, -1.95, 0.801] | dims=[0.28, 0.16, 0.05] | scale=[0.8573, 1.0329, 0.9042] | compass=90.0
+  Placement: laptop_supper | hero_prop | asset=laptop_computer.glb (exact) | on:supper_table | loc=[-1.891, 0.03, 0.77] | dims=[0.35, 0.26, 0.23] | scale=[1.0133, 0.8483, 0.9875] | compass=90.0
+  Placement: lamp_supper_table | practical_light | asset=wood_desk_lamp.glb (exact) | on:supper_table | loc=[-2.019, 0.478, 0.77] | dims=[0.28, 0.28, 0.48] | scale=[0.5846, 0.5846, 0.6157] | compass=90.0
+  Placement: ref_1010_a | dynamic_prop | asset=file_folder.glb (exact) | on:supper_table | loc=[-1.661, 0.449, 0.773] | dims=[0.32, 0.24, 0.03] | scale=[1.0069, 0.9954, 1.6484] | compass=90.0
+  Placement: leather_kit | dynamic_prop | asset=PROXY (primitive_proxy) | on:supper_table | loc=[-1.665, -0.01, 0.77] | dims=[0.18, 0.13, 0.05] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: folio | dynamic_prop | asset=document_file_folder.glb (label_match) | on:supper_table | loc=[-1.667, -0.586, 0.773] | dims=[0.34, 0.25, 0.03] | scale=[1.4102, 0.7867, 1.6484] | compass=90.0
+  Placement: champagne_flutes | dynamic_prop | asset=PROXY (primitive_proxy) | on:supper_table | loc=[-2.069, -0.595, 0.77] | dims=[0.22, 0.22, 0.24] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: ledger_tf | dynamic_prop | asset=PROXY (primitive_proxy) | on:supper_table | loc=[-1.832, 0.506, 0.77] | dims=[0.08, 0.04, 0.04] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: napkins_supper | hero_prop | asset=cloth_napkins.glb (exact) | on:supper_table | loc=[-2.129, -0.09, 0.771] | dims=[0.26, 0.16, 0.05] | scale=[0.7961, 1.0329, 0.9042] | compass=90.0
+  Placement: credenza_sideboard | furniture | asset=drawers.glb (exact) | wall | loc=[3.435, -1.35, 0.0] | dims=[0.778, 0.48, 0.86] | scale=[2.15, 0.8247, 1.2286] | compass=270.0
+  Placement: speakerphone | dynamic_prop | asset=office_phone2.glb (exact) | on:credenza_sideboard | loc=[3.521, -1.509, 0.86] | dims=[0.24, 0.2, 0.09] | scale=[1.0724, 1.1377, 1.6129] | compass=270.0
+  Placement: cufflink_case | dynamic_prop | asset=PROXY (primitive_proxy) | on:credenza_sideboard | loc=[3.354, -1.542, 0.86] | dims=[0.09, 0.07, 0.04] | scale=[1.0, 1.0, 1.0] | compass=270.0
+  Placement: decanter_1 | hero_prop | asset=whiskey_decanter.glb (label_match) | on:credenza_sideboard | loc=[3.303, -1.166, 0.86] | dims=[0.11, 0.11, 0.28] | scale=[0.7333, 0.7333, 0.7499] | compass=270.0
+  Placement: decanter_2 | hero_prop | asset=whiskey_decanter.glb (label_match) | on:credenza_sideboard | loc=[3.295, -1.39, 0.86] | dims=[0.1, 0.1, 0.25] | scale=[0.6667, 0.6667, 0.6695] | compass=270.0
+  Placement: decanter_3 | hero_prop | asset=whiskey_decanter.glb (label_match) | on:credenza_sideboard | loc=[3.436, -1.204, 0.86] | dims=[0.09, 0.09, 0.22] | scale=[0.6, 0.6, 0.5892] | compass=270.0
+  Placement: hearth_rug | furniture | asset=PROXY (primitive_proxy) | floor | loc=[2.0, 1.05, 0.0] | dims=[2.2, 2.5, 0.04] | scale=[1.0, 1.0, 1.0] | compass=0.0
+  Placement: armchair_hearth_north | furniture | asset=armchair.glb (exact) | floor | loc=[1.35, 1.95, 0.001] | dims=[0.82, 0.84, 0.94] | scale=[1.1867, 1.2046, 1.0989] | compass=180.0
+  Placement: armchair_hearth_south | furniture | asset=armchair.glb (exact) | floor | loc=[1.6, 0.35, 0.001] | dims=[0.82, 0.84, 0.94] | scale=[1.1867, 1.2046, 1.0989] | compass=90.0
+  Placement: side_table_hearth | furniture | asset=wood_side_table.glb (exact) | floor | loc=[2.35, 1.95, 0.0] | dims=[0.5, 0.5, 0.52] | scale=[0.9091, 0.9091, 1.1556] | compass=270.0
+  Placement: mantel_clock | hero_prop | asset=desk_clock.glb (exact) | on:arch_fireplace | loc=[3.323, 1.1, 1.25] | dims=[0.18, 0.14, 0.22] | scale=[1.0804, 0.8403, 1.1387] | compass=270.0
+  Placement: mantel_candlestick | hero_prop | asset=candlestick.glb (exact) | on:arch_fireplace | loc=[3.494, 1.1, 1.25] | dims=[0.14, 0.14, 0.2] | scale=[0.9259, 1.005, 1.0384] | compass=270.0
+  Placement: mantel_bottle | hero_prop | asset=whiskey_decanter.glb (label_match) | on:arch_fireplace | loc=[3.637, 1.1, 1.25] | dims=[0.09, 0.09, 0.26] | scale=[0.6, 0.6, 0.6963] | compass=270.0
+  Placement: console_south_mirror | furniture | asset=wood_side_table.glb (exact) | wall | loc=[2.0, -2.681, 1.12] | dims=[1.05, 0.559, 0.8] | scale=[1.9091, 1.0159, 1.7778] | compass=0.0
+  Placement: mirror_south | wall_fixture | asset=mirror.glb (exact) | wall | loc=[3.1, -2.93, 1.875] | dims=[0.84, 0.1, 1.45] | scale=[0.5252, 0.8285, 0.9062] | compass=0.0
+  Placement: plant_se_corner | hero_prop | asset=pot_plant1.glb (exact) | floor | loc=[3.15, -2.45, 0.0] | dims=[0.55, 0.55, 0.9] | scale=[0.4611, 0.4331, 1.5283] | compass=180.0
+  Placement: art_west_south | wall_fixture | asset=picture_frame.glb (exact) | wall | loc=[-3.7, -2.35, 1.8] | dims=[0.65, 0.04, 0.5] | scale=[1.3433, 1.2422, 1.3847] | compass=90.0
+  Placement: drape_north_west | wall_fixture | asset=PROXY (primitive_proxy) | wall | loc=[-1.185, 2.825, 0.0] | dims=[0.36, 0.16, 2.75] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: drape_north_east | wall_fixture | asset=PROXY (primitive_proxy) | wall | loc=[1.185, 2.825, 0.0] | dims=[0.36, 0.16, 2.75] | scale=[1.0, 1.0, 1.0] | compass=180.0
+  Placement: drape_west_north | wall_fixture | asset=PROXY (primitive_proxy) | wall | loc=[-3.575, 1.36, 0.0] | dims=[0.36, 0.16, 2.75] | scale=[1.0, 1.0, 1.0] | compass=90.0
+  Placement: chandelier_main | practical_light | asset=chandelier.glb (exact) | ceiling | loc=[0.0, 0.35, 3.036] | dims=[0.95, 0.95, 0.95] | scale=[0.5384, 0.5333, 0.475] | compass=180.0
+  Placement: sconce_west_north | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[-3.63, 2.15, 1.996] | dims=[0.22, 0.16, 0.3] | scale=[1.5884, 0.7964, 1.3921] | compass=90.0
+  Placement: sconce_north_east | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[2.35, 2.88, 1.996] | dims=[0.22, 0.16, 0.3] | scale=[1.5884, 0.7964, 1.3921] | compass=180.0
+  Placement: sconce_east_credenza | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[3.63, -0.085, 2.066] | dims=[0.22, 0.16, 0.3] | scale=[1.5884, 0.7964, 1.3921] | compass=270.0
+  Placement: sconce_east_north | practical_light | asset=sconce_light.glb (label_match) | wall | loc=[3.63, 2.285, 1.996] | dims=[0.22, 0.16, 0.3] | scale=[1.5884, 0.7964, 1.3921] | compass=270.0
+  Zone: supper_table_zone | seated | loc=[-0.795, 0.5, 0.0] facing=270.0 | chair=chair_supper_1 surface=supper_table
+  Zone: credenza_phone_zone | standing | loc=[2.645, -1.35, 0.0] facing=90.0 | chair=None surface=credenza_sideboard
+  Zone: hearth_seating_zone | seated | loc=[1.35, 1.95, 0.0] facing=180.0 | chair=armchair_hearth_north surface=None
+  Zone: service_foyer_zone | standing | loc=[-1.85, -2.25, 0.0] facing=0.0 | chair=None surface=None
+  Practical: chandelier_main | lamp | loc=[0.0, 0.0, 2.8] 2700K energy=180.0
+  Practical: sconce_west_north | lamp | loc=[-3.5, 2.0, 1.8] 3000K energy=60.0
+  Practical: sconce_east_north | lamp | loc=[3.5, 2.0, 1.8] 3000K energy=60.0
+  Practical: sconce_east_credenza | lamp | loc=[3.5, -1.3, 1.8] 3000K energy=60.0
+  Practical: win_north_balcony | lamp | loc=[0.0, 2.75, 1.5] 8000K energy=40.0
+  Practical: win_west_balcony | lamp | loc=[-3.5, 0.0, 1.5] 8000K energy=40.0
+  Practical: lamp_supper_table | lamp | loc=[-2.8, 0.5, 0.9] 2900K energy=35.0
+  [Blender] [Compiler] Bespoke codegen fallback for 'champagne_flutes': Execution error: unsupported operand type(s) for +: 'float' and 'tuple'
+  [Blender] [LightingState] Successfully set scene lighting state to normal_warm_night
+  [Blender] [LightingState] Successfully set scene lighting state to normal_warm_night
+  [Blender] PROP_ORIENTATION_WARNING: Interactive equipment 'laptop_supper' (yaw 90.0 deg) is facing away from operator chair 'chair_supper_3' (dot product -0.90 < 0)! Expected facing toward (-2.86, 0.50). [AUTO-CORRECTED to yaw -115.5 deg]
+  [Blender] === SCENE INTEGRITY AUDIT: 1 WARNING(S) FOUND ===
+  [Blender] PROP_ORIENTATION_WARNING: Interactive equipment 'laptop_supper' (yaw 90.0 deg) is facing away from operator chair 'chair_supper_3' (dot product -0.90 < 0)! Expected facing toward (-2.86, 0.50). [AUTO-CORRECTED to yaw -115.5 deg]
+  [Blender] [Compiler] Rendered 3 preview view(s) in-process -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session
+  [Blender] [Compiler] Built 'penthouse_suite_1010_anniversary_salon' (424 objects, 1 integrity warnings) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session/session_scene.blend
+[CompileReport][Revision 1] engine=BLENDER_EEVEE objects=424 zones=4 warnings=1
+  [CompileWarning] PROP_ORIENTATION_WARNING: Interactive equipment 'laptop_supper' (yaw 90.0 deg) is facing away from operator chair 'chair_supper_3' (dot product -0.90 < 0)! Expected facing toward (-2.86, 0.50). [AUTO-CORRECTED to yaw -115.5 deg]
+  zone_visibility: {"supper_table_zone": ["CAM_master_wide", "CAM_master_reverse"], "credenza_phone_zone": ["CAM_master_wide", "CAM_master_reverse"], "hearth_seating_zone": ["CAM_master_wide", "CAM_master_reverse"], "service_foyer_zone": ["CAM_master_wide", "CAM_master_reverse"]}
+  focal_visibility: {"arch_fireplace": ["CAM_master_wide", "CAM_master_reverse"], "Window_win_north_balcony": ["CAM_master_wide"], "Door_door_bedroom_north": ["CAM_master_wide"], "Window_win_west_balcony": ["CAM_master_wide", "CAM_master_reverse"], "Door_door_entry_south": ["CAM_master_wide", "CAM_master_reverse"], "supper_table": ["CAM_master_reverse"], "side_table_hearth": ["CAM_master_wide", "CAM_master_reverse"], "console_south_mirror": ["CAM_master_wide", "CAM_master_reverse"]}
+  conversational_axes: [{"zones": ["supper_table_zone", "service_foyer_zone"], "distance_m": 2.95, "clear": true, "blocker": null}]
+[Exposure][Revision 1] ok=True | preview_master_wide.png(luma=0.4562, dark=0.0131, bright=0.0003), preview_master_reverse.png(luma=0.4775, dark=0.0004, bright=0.0002), preview_plan_topdown.png(luma=0.2909, dark=0.0282, bright=0.0002)
+[LLMClient] Attaching 3 image(s) to Ollama model 'qwen4:35b-a3b-q4_K_M' (staging_review).
+
+[Reviewer][Stage2] VLM verdict=PASS in 7.27s | issues=0 patches=0 | summary=Spatial staging, architectural features, and lighting match the SetSpec cleanly.
+[Finalize] Copying blend file to /run/media/leon/oldlarge/Downloads/shots/blender/sets/penthouse_suite_1010_anniversary_salon.blend...
+[Finalize] Running single-pass Blender finalizer on /run/media/leon/oldlarge/Downloads/shots/blender/sets/penthouse_suite_1010_anniversary_salon.blend...
+[Finalize] Calling Ollama to generate cinematic metadata...
+[Finalize] Synchronized coverage cameras and raycast backdrop metadata to /run/media/leon/oldlarge/Downloads/shots/blender/sets/generator/sessions/penthouse_suite_1010_anniversary_salon_session/set_spec.json.
+[Finalize] Writing companion JSON metadata to /run/media/leon/oldlarge/Downloads/shots/blender/sets/penthouse_suite_1010_anniversary_salon.json...
+[Finalize] Refreshed /run/media/leon/oldlarge/Downloads/shots/blender/standing_sets_catalog.json (74 sets)
+[Finalize] Set 'penthouse_suite_1010_anniversary_salon' successfully finalized and exported!
+[OverlordV2][Stage3] Archetype compliance (['table_seated_3_to_6p', 'interior_standing_3p']): passed=True issues=[]
+[OverlordV2] Completed 'penthouse_suite_1010_anniversary_salon' in 549.15s (5 LLM calls, $0.0491) -> /run/media/leon/oldlarge/Downloads/shots/blender/sets/penthouse_suite_1010_anniversary_salon.json

@@ -1,0 +1,76 @@
+{
+  "1": {
+    "inputs": {
+      "audio": "chirp3-hd-gacrux.wav",
+      "audioUI": "/api/view?filename=chirp3-hd-gacrux.wav&type=input&subfolder=&rand=0.9434227281660696"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "Load Audio - Target"
+    }
+  },
+  "2": {
+    "inputs": {
+      "audio": "narration (1).wav",
+      "audioUI": "/api/view?filename=narration%20(1).wav&type=input&subfolder=&rand=0.11452285913936555"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "Load Audio - Reference"
+    }
+  },
+  "3": {
+    "inputs": {
+      "device": "cuda",
+      "reference_voice": [
+        "8",
+        1
+      ],
+      "target_voice": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "Chatterbox_VC",
+    "_meta": {
+      "title": "Chatterbox VC"
+    }
+  },
+  "6": {
+    "inputs": {
+      "filename_prefix": "audio",
+      "quality": "V0",
+      "audioUI": "",
+      "audio": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "SaveAudioMP3",
+    "_meta": {
+      "title": "Save Audio (MP3)"
+    }
+  },
+  "8": {
+    "inputs": {
+      "video": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents",
+    "_meta": {
+      "title": "Get Video Components"
+    }
+  },
+  "9": {
+    "inputs": {
+      "file": "output_F_00006_.mp4",
+      "video-preview": ""
+    },
+    "class_type": "LoadVideo",
+    "_meta": {
+      "title": "Load Video"
+    }
+  }
+}

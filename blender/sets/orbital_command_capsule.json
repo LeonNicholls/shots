@@ -1,0 +1,971 @@
+{
+  "set_id": "orbital_command_capsule",
+  "blend_path": "blender/sets/orbital_command_capsule.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    6.8,
+    8.07,
+    3.5
+  ],
+  "lighting_style": "moody warm-versus-cool orbital sci-fi",
+  "lighting_preset": "orbital_capsule_moody",
+  "summary": "An industrial, cassette-futurist orbital command capsule featuring a dual-seat flight deck overlooking Earth's curvature.",
+  "description": "This cramped, utilitarian spacecraft interior is encased in a ribbed steel pressure hull lined with crinkled silver Mylar and gold Kapton thermal foil. Two contoured flight couches face a brushed-aluminum telemetry console equipped with a throttle stick, pyro release guard, OLED annunciators, and a ticking T-14:00 countdown chronometer beneath a bolted viewport. Contrasting warm instrument glows and cool orbital light create a tense, high-stakes atmosphere suited for dramatic mission-critical scenes.",
+  "keywords": [
+    "spacecraft",
+    "orbital capsule",
+    "cassette-futurism",
+    "sci-fi",
+    "flight deck",
+    "cockpit",
+    "telemetry",
+    "industrial",
+    "earth viewport",
+    "countdown"
+  ],
+  "compatible_archetypes": [
+    "monologue_solo"
+  ],
+  "action_zones": [
+    {
+      "name": "co_pilot_couch_zone",
+      "blender_name": "co_pilot_couch_zone",
+      "aliases": [
+        "co_pilot_couch_zone",
+        "co-pilot couch",
+        "right seat",
+        "cargo couch",
+        "pilot_couch_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.95,
+        1.15,
+        0.0
+      ],
+      "chair_object": "CoPilot_Couch",
+      "surface_object": "FlightDeck_MainCounter",
+      "seat_pan_z": 0.499
+    },
+    {
+      "name": "instrument_panel_zone",
+      "blender_name": "instrument_panel_zone",
+      "aliases": [
+        "instrument_panel_zone",
+        "instrument panel",
+        "telemetry console",
+        "dash",
+        "forward console"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "single_dramatic",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.2,
+        2.05,
+        0.0
+      ]
+    },
+    {
+      "name": "pilot_couch_zone",
+      "blender_name": "pilot_couch_zone",
+      "aliases": [
+        "pilot_couch_zone",
+        "pilot couch",
+        "left seat",
+        "pilot seat",
+        "captain chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.95,
+        1.15,
+        0.0
+      ],
+      "chair_object": "Pilot_Couch",
+      "surface_object": "FlightDeck_MainCounter",
+      "seat_pan_z": 0.499
+    },
+    {
+      "name": "surface_desk_zone",
+      "blender_name": "surface_desk_zone",
+      "aliases": [
+        "surface_desk_zone",
+        "desk",
+        "workstation",
+        "aft desk",
+        "surface desk"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "single_dramatic",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.65,
+        -2.55,
+        0.0
+      ]
+    },
+    {
+      "name": "viewport_observation_zone",
+      "blender_name": "viewport_observation_zone",
+      "aliases": [
+        "viewport_observation_zone",
+        "viewport",
+        "porthole",
+        "observation window",
+        "front window"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "single_dramatic",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.35,
+        2.05,
+        0.0
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "chronometer",
+      "blender_name": "CHRONOMETER",
+      "aliases": [
+        "mission timer",
+        "chronometer",
+        "countdown clock"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        3.595,
+        1.36
+      ]
+    },
+    {
+      "name": "comm_umbilical_toggle",
+      "blender_name": "COMM_UMBILICAL_TOGGLE",
+      "aliases": [
+        "comm_umbilical_toggle",
+        "comm toggle",
+        "aft pod comm"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.62,
+        2.865,
+        0.81
+      ]
+    },
+    {
+      "name": "manual_burn_card",
+      "blender_name": "MANUAL_BURN_CARD",
+      "aliases": [
+        "manual_burn_card",
+        "burn card",
+        "de-orbit checklist",
+        "flight card"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.4,
+        1.25,
+        0.51
+      ]
+    },
+    {
+      "name": "pyro_release_guard",
+      "blender_name": "PYRO_RELEASE_GUARD",
+      "aliases": [
+        "pyro_release_guard",
+        "pyro guard",
+        "jettison switch"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.62,
+        2.865,
+        0.81
+      ]
+    },
+    {
+      "name": "telemetry_console",
+      "blender_name": "TELEMETRY_CONSOLE",
+      "aliases": [
+        "telemetry_console",
+        "telemetry console",
+        "main console"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        2.865,
+        0.81
+      ]
+    },
+    {
+      "name": "throttle_stick",
+      "blender_name": "THROTTLE_STICK",
+      "aliases": [
+        "throttle_stick",
+        "throttle stick",
+        "attitude controller",
+        "joystick"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.51,
+        1.27,
+        0.53
+      ]
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "CHRONOMETER",
+      "blender_name": "Prop_CHRONOMETER",
+      "location": [
+        0.0,
+        3.595,
+        1.36
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "MANUAL_BURN_CARD",
+      "blender_name": "Prop_MANUAL_BURN_CARD",
+      "location": [
+        -1.4,
+        1.25,
+        0.501
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "THROTTLE_STICK",
+      "blender_name": "Prop_THROTTLE_STICK",
+      "location": [
+        -0.51,
+        1.27,
+        0.521
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Active telemetry flight console topped by a reinforced observation porthole viewing Earth's curvature",
+    "south": "Hermetic access hatch bulkhead flanked by emergency oxygen canisters and manual equalization valves",
+    "east": "Curved hull lined with quilted gold thermal blankets and modular life-support equipment racks",
+    "west": "Curved hull lined with quilted silver thermal blankets and bundled avionics umbilical conduits"
+  },
+  "cameras": [
+    {
+      "name": "CAM_co_pilot_couch_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "co_pilot_couch",
+      "location": [
+        1.1,
+        2.3,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_co_pilot_couch_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "co_pilot_couch",
+      "location": [
+        1.2,
+        2.9,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_co_pilot_couch_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "co_pilot_couch",
+      "location": [
+        2.6,
+        1.15,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_instrument_panel_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "instrument_panel",
+      "location": [
+        -0.05,
+        3.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_instrument_panel_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "instrument_panel",
+      "location": [
+        0.05,
+        3.425,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.962
+      ]
+    },
+    {
+      "name": "CAM_instrument_panel_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "instrument_panel",
+      "location": [
+        1.45,
+        2.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.35,
+        -2.75,
+        1.85
+      ],
+      "rotation_euler_rad": [
+        1.434,
+        0.0,
+        -0.561
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.95,
+        2.25,
+        1.75
+      ],
+      "rotation_euler_rad": [
+        1.436,
+        -0.0,
+        2.566
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 22.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -1.25,
+        1.48
+      ],
+      "rotation_euler_rad": [
+        1.535,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_pilot_couch_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pilot_couch",
+      "location": [
+        -0.8,
+        2.3,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_pilot_couch_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pilot_couch",
+      "location": [
+        -0.7,
+        2.9,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_pilot_couch_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pilot_couch",
+      "location": [
+        0.7,
+        1.15,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_surface_desk_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "surface_desk",
+      "location": [
+        -1.5,
+        -1.4,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_surface_desk_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "surface_desk",
+      "location": [
+        -1.4,
+        -0.8,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_surface_desk_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "surface_desk",
+      "location": [
+        0.0,
+        -2.55,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_viewport_observation_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "viewport_observation",
+      "location": [
+        0.5,
+        3.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_viewport_observation_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "viewport_observation",
+      "location": [
+        0.6,
+        3.425,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.962
+      ]
+    },
+    {
+      "name": "CAM_viewport_observation_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "viewport_observation",
+      "location": [
+        2.0,
+        2.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_co_pilot_couch_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "copilot_couch",
+        "south_hermetic_hatch",
+        "south_o2_tank_l",
+        "south_o2_tank_r"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_co_pilot_couch_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "copilot_couch",
+        "south_bulkheadstiffener_+1",
+        "south_equalizationmanifold_left",
+        "south_hermetic_hatch",
+        "south_o2_tank_l",
+        "south_plaque_emergencyhatchchart"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_co_pilot_couch_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "copilot_couch",
+        "hull_archrib",
+        "west_avionics_switchpanel",
+        "west_silverfoil_bay"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_instrument_panel_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "crew_suitlocker_sw",
+        "south_equalizationmanifold_left",
+        "south_hatch_pressurecollar",
+        "south_hermetic_hatch",
+        "south_o2_tank_l"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_instrument_panel_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "aft_telemetry_monitor",
+        "hull_archrib",
+        "south_hatch_pressurecollar",
+        "south_hermetic_hatch",
+        "south_o2_tank_l",
+        "west_silverfoil_bay"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_instrument_panel_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_avionics_switchpanel",
+        "west_silverfoil_bay"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_goldfoil_bay",
+        "flightdeck_counter_root",
+        "flightdeck_monitor_right",
+        "flightdeck_upperdash_root",
+        "north_bulkheadvent_left_amber"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "copilot_couch",
+        "south_bulkheadstiffener_-1",
+        "west_silverfoil_bay"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "copilot_couch",
+        "deck_floorseam_x_+0",
+        "flightdeck_upperdash_root",
+        "pilot_couch"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_pilot_couch_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "aft_telemetry_monitor",
+        "crew_suitlocker_sw",
+        "pilot_couch",
+        "south_hatch_pressurecollar",
+        "south_hermetic_hatch",
+        "south_plaque_deorbitprofile"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_pilot_couch_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "pilot_couch",
+        "south_hermetic_hatch",
+        "south_plaque_deorbitprofile",
+        "switch_south_hatchinterlock_l",
+        "west_silverfoil_bay",
+        "workstation_desk"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_pilot_couch_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilot_couch",
+        "west_avionics_switchpanel",
+        "west_silverfoil_bay"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_surface_desk_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "crew_suitlocker_sw",
+        "south_o2_tank_l"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_surface_desk_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "aft_telemetry_monitor",
+        "crew_suitlocker_sw",
+        "south_o2_tank_l"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_surface_desk_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "crew_suitlocker_sw",
+        "west_silverfoil_bay",
+        "west_umbilicalconduit"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_viewport_observation_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_equalizationmanifold_right",
+        "south_hermetic_hatch",
+        "south_plaque_deorbitprofile"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_viewport_observation_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "crew_suitlocker_sw",
+        "south_bulkheadstiffener_-0",
+        "south_o2_tank_r",
+        "vent_south_lifesupport_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_viewport_observation_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_silverfoil_bay",
+        "west_umbilicalconduit"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true,
+  "layout_blueprint": "orbital_space_capsule"
+}

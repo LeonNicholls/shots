@@ -1,0 +1,231 @@
+{
+  "title": "The Blind Wedge",
+  "genre_id": "security_cam",
+  "logline": "When four million dollars in uncut diamonds vanishes from a depository's 1.2-meter surveillance blind spot, a forensic insurance auditor proves grand larceny through the cold arithmetic of human walking cadence and biomechanical load displacement across six camera crossings.",
+  "setting": {
+    "set_id": "warehouse",
+    "exists_in_catalog": true,
+    "slug": "INT. WHOLESALE DIAMOND DEPOSITORY - NIGHT",
+    "desc": "High-ceilinged industrial depository warehouse with exposed steel trusses, polished concrete flooring reflecting fluorescent overheads, and a central load-bearing steel pillar dividing the sorting floor and secure transit zones. Heavy security mesh cages line the perimeter.",
+    "zones": [
+      "center_floor",
+      "crate_opening_zone",
+      "pillar_cover_n",
+      "pillar_cover_s",
+      "shaft_E_zone",
+      "shaft_W_zone",
+      "barrel_cluster_NE",
+      "barrel_cluster_SW"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@KAHN",
+      "sex": "male",
+      "age": "50s",
+      "role": "Lead Insurance Forensic Investigator",
+      "dna": "Sallow skin under harsh monitor glow, heavy dark circles beneath sunken gray eyes, thinning silver hair combed flat, sharp hawk nose, thin dry lips, slightly hunched shoulders from decades of video forensics.",
+      "voice": "Low, dry, clinical baritone with steady rhythmic cadence",
+      "wardrobe_default": "Worn charcoal wool cardigan over rumpled off-white poplin shirt, loosened navy knit tie, gray slacks with chalk dust at the knees.",
+      "engine": "Obsessive drive to reduce chaotic human deception to immutable physical and mathematical proofs.",
+      "tics": [
+        "Tapping the side of a brass stopwatch against the metal console desk in rhythmic 12-beat increments",
+        "Squinting one eye while freeze-framing timecodes"
+      ],
+      "mask_crack": "A sharp, breathless intake of air when the frame counter ticks one frame past the predicted transit interval.",
+      "gait": "Methodical, deliberate, heavy heel-strike pacing around the analysis terminal.",
+      "business_default": "Scrubbing jog-shuttle dial on $INVESTIGATOR_TERMINAL with left hand while logging frame counts on $NOTEPAD with $BALLPOINT_PEN",
+      "softening_target": "A battered photograph of his estranged daughter taped to the corner of the surveillance console.",
+      "voice_profile": "Low, gravelly baritone, dry and clinical, speaking in clipped measurement units.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@VAUGHN",
+      "sex": "male",
+      "age": "40s",
+      "role": "Depository Shift Supervisor (Surveillance Subject)",
+      "dna": "Stocky build, square jaw, buzz-cut brown hair, rigid military posture, neutral impassive expression that never alters between feeds.",
+      "voice": "Flat institutional cadence with monotone pitch",
+      "wardrobe_default": "Standard navy industrial jumpsuit with Depository crest on left breast, steel-toed work boots, utility tool belt.",
+      "engine": "Maintaining absolute, robotic symmetry in physical movement to evade behavioral suspicion.",
+      "tics": [
+        "Rolling left shoulder slightly when shifting stance",
+        "Clenching right fist against thigh at regular intervals"
+      ],
+      "mask_crack": "A micro-hesitation in left-foot toe strike immediately after clearing the pillar shadow.",
+      "gait": "Strict 112 steps-per-minute cadence, 0.60-meter stride length, mechanical consistency.",
+      "business_default": "Holding a clipboard in the crook of left arm while conducting routine floor rounds.",
+      "softening_target": "Checking a wrist chronometer reflexively before entering each camera zone.",
+      "voice_profile": "Monotone, formal, flat institutional cadence.",
+      "presence": "flashback_only",
+      "audio_bed": null,
+      "render_fidelity": "below_noise_floor"
+    }
+  ],
+  "props": [
+    {
+      "name": "$INVESTIGATOR_TERMINAL",
+      "prompt": "Heavy industrial 4-channel CRT/LCD monitor console with jog-shuttle wheel, dual timecode displays, and video switcher buttons.",
+      "narrative_role": "Forensic playback tool used by @KAHN to isolate and cross-analyze multi-camera surveillance feeds.",
+      "initial_placement": "surface({center_floor}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$NOTEPAD",
+      "prompt": "Grid-lined forensic evidence ledger with handwritten timestamp tables, frame counts, and velocity formulas.",
+      "narrative_role": "Records the arithmetic cadence calculations and velocity formulas for each subject crossing the blind wedge.",
+      "initial_placement": "held(@KAHN)",
+      "held_by": "@KAHN",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$BALLPOINT_PEN",
+      "prompt": "Stainless steel click ballpoint pen with black ink barrel.",
+      "narrative_role": "Paired writing instrument used by @KAHN to annotate velocity deviations and frame counts on $NOTEPAD.",
+      "initial_placement": "held(@KAHN)",
+      "held_by": "@KAHN",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CHRONOMETER_CALCULATOR",
+      "prompt": "Digital forensic frame counter and split-second chronometer with luminous LED display.",
+      "narrative_role": "Measures elapsed frame times between camera entry and exit triggers.",
+      "initial_placement": "surface({center_floor}, east_edge)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$STEEL_LOCKBOX",
+      "prompt": "Heavy brushed-steel wholesale diamond transit lockbox with dual electronic keypad and tamper-evident seal.",
+      "narrative_role": "The secured receptacle containing the 4.0 kg uncut diamond consignment, located adjacent to the central pillar.",
+      "initial_placement": "surface({pillar_cover_n}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$THERMOS",
+      "prompt": "Dented stainless steel thermal coffee flask with screw-on drinking cup cap.",
+      "narrative_role": "Personal thermal flask kept on the workstation during the multi-hour video forensic review.",
+      "initial_placement": "surface({center_floor}, west_edge)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "A wholesale diamond vault depository in an industrial warehouse features four fixed surveillance cameras that cover 99.4% of the sorting floor, leaving a single 1.2-meter blind wedge behind the central structural pillar. On the night of a major shipment intake, six night-shift staff members cross through the pillar's blind wedge. The diamond transfer case ($STEEL_LOCKBOX) was emptied during the shift with zero direct visual evidence.",
+  "status_quo_baseline": "Depository management asserts that the theft is an untraceable inside job with no visual evidence, as all six individuals on shift appear to maintain seamless, continuous transit past the pillar on surveillance feeds with no overt pauses, deviations, or visible bag-handling.",
+  "anomaly_or_flaw": "Human walking pace is biomechanically constant during steady forward momentum. Five warehouse staff traversed the 2.4-meter transit arc behind the 1.2-meter pillar at their calibrated entrance velocity of 1.25–1.35 m/s, exiting in precisely 1.83–1.92 seconds (22–23 frames at 12 fps). Senior vault auditor @VAUGHN entered at 1.30 m/s but exited at 2.42 seconds—a 0.50-second (6 frames) lag. Furthermore, his post-transit stride displays a 3.2-degree increase in knee flexion and 8mm deeper heel compression, matching the physical strain of suddenly bearing an additional 4.0 kg mass of high-density uncut diamonds.",
+  "dramatic_reversal": "Investigator @KAHN locks the multi-camera playback to a dual-feed timecode comparison, calculating frame-by-frame velocity vectors. The arithmetic proof demonstrates that @VAUGHN could not have maintained forward momentum without coming to a complete dead halt for 0.50 seconds behind the pillar—the exact time required to unlatch $STEEL_LOCKBOX and conceal the 4.0 kg diamond pouch in his harness, confirmed by a post-transit 3.2-degree knee-flexion load shift.",
+  "crime": "A wholesale diamond vault depository in an industrial warehouse features four fixed surveillance cameras that cover 99.4% of the sorting floor, leaving a single 1.2-meter blind wedge behind the central structural pillar. On the night of a major shipment intake, six night-shift staff members cross through the pillar's blind wedge. The diamond transfer case ($STEEL_LOCKBOX) was emptied during the shift with zero direct visual evidence.",
+  "alibi": "Depository management asserts that the theft is an untraceable inside job with no visual evidence, as all six individuals on shift appear to maintain seamless, continuous transit past the pillar on surveillance feeds with no overt pauses, deviations, or visible bag-handling.",
+  "flaw": "Human walking pace is biomechanically constant during steady forward momentum. Five warehouse staff traversed the 2.4-meter transit arc behind the 1.2-meter pillar at their calibrated entrance velocity of 1.25–1.35 m/s, exiting in precisely 1.83–1.92 seconds (22–23 frames at 12 fps). Senior vault auditor @VAUGHN entered at 1.30 m/s but exited at 2.42 seconds—a 0.50-second (6 frames) lag. Furthermore, his post-transit stride displays a 3.2-degree increase in knee flexion and 8mm deeper heel compression, matching the physical strain of suddenly bearing an additional 4.0 kg mass of high-density uncut diamonds.",
+  "columbo_turn": "Investigator @KAHN locks the multi-camera playback to a dual-feed timecode comparison, calculating frame-by-frame velocity vectors. The arithmetic proof demonstrates that @VAUGHN could not have maintained forward momentum without coming to a complete dead halt for 0.50 seconds behind the pillar—the exact time required to unlatch $STEEL_LOCKBOX and conceal the 4.0 kg diamond pouch in his harness, confirmed by a post-transit 3.2-degree knee-flexion load shift.",
+  "loop_spec": null,
+  "cameras": [
+    {
+      "id": "%CAM_01_NORTH_INVENTORY",
+      "mount": "wall(north, {crate_opening_zone}), height_m: 3.8",
+      "lens": "3.6mm fixed focal, tilt: -35 deg, vertical 9:16 orientation",
+      "mode": "color_lowlight",
+      "degradation": "720p, 12fps, h264_macroblocking, low-bitrate compression artifacts, chroma noise in shadow gradients",
+      "osd": "CAM 01 [N-SORT] | %H:%M:%S:%f | REC"
+    },
+    {
+      "id": "%CAM_02_PILLAR_EAST",
+      "mount": "wall(east, {pillar_cover_n}), height_m: 2.8",
+      "lens": "2.8mm wide-angle, tilt: -20 deg, vertical 9:16 orientation",
+      "mode": "ir_nightvision",
+      "degradation": "480p, 12fps, monochrome IR bloom, high sensor grain, interlaced scan lines, edge blur",
+      "osd": "CAM 02 [E-PILLAR] | %H:%M:%S:%f | IR AUTO"
+    },
+    {
+      "id": "%CAM_03_SOUTH_CORRIDOR",
+      "mount": "wall(south, {center_floor}), height_m: 3.2",
+      "lens": "6.0mm narrow telephoto, tilt: -15 deg, vertical 9:16 orientation",
+      "mode": "color_lowlight",
+      "degradation": "720p, 12fps, timestamp desync jitter (+0.08s baseline offset burned to OSD), h264 quantization blocking",
+      "osd": "CAM 03 [S-AISLE] | %H:%M:%S:%f | REC"
+    },
+    {
+      "id": "%CAM_04_OVERHEAD_TERMINAL",
+      "mount": "ceiling(center, {pillar_cover_s}), height_m: 4.8",
+      "lens": "2.1mm fisheye, down-angle: -90 deg nadir, vertical 9:16 crop",
+      "mode": "ir_nightvision",
+      "degradation": "1080p, 12fps, barrel distortion, IR vignetting at perimeter, 12fps hardware stutter",
+      "osd": "CAM 04 [NADIR-VAULT] | %H:%M:%S:%f | LIVE"
+    }
+  ],
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "22:14:30",
+    "discovery_time": "23:45:00",
+    "claimed_timeline": "22:00:00 - 22:30:00: Six staff members conduct standard perimeter security and inventory sweeps through the warehouse floor. Shift supervisor @VAUGHN claims he walked his regular continuous patrol loop at constant speed across the central floor, passing the support pillar without stopping or interacting with $STEEL_LOCKBOX, exiting the facility at shift handover with zero reported anomalies.",
+    "actual_timeline": "22:10:15 - 22:13:50: Five warehouse workers transit the 2.4-meter blind arc behind the 1.2-meter pillar at standard walking velocities (1.25–1.35 m/s, exactly 22–24 frames at 12 fps). 22:14:30.08: @VAUGHN enters the blind wedge on %CAM_01 at 1.30 m/s. 22:14:30.80 - 22:14:31.30: @VAUGHN comes to a 0.50-second full stop behind the pillar, releases the magnetic latch on $STEEL_LOCKBOX, and inserts the 4.0 kg diamond pouch into his internal harness. 22:14:32.50: @VAUGHN exits the blind wedge onto %CAM_03, 6 frames (0.50s) behind continuous stride trajectory, bearing an additional 4.0 kg mass evidenced by altered knee flexion and heel compression.",
+    "physical_rate_or_duration": "Human walking velocity under steady forward momentum is 1.25 to 1.35 m/s (stride length 0.60m, cadence 112 steps/min). Distance around the 1.2-meter diameter pillar blind wedge is 2.40 meters, requiring 1.83 to 1.92 seconds (22–23 frames at 12 fps). The 0.50-second (6 frames at 12 fps) surplus mathematically mandates a zero-velocity deceleration event. The physical actuation of the mechanical quick-release magnetic catch on $STEEL_LOCKBOX requires 0.45 seconds. An added load of 4.0 kg increases downward joint load by ~39.2 N, yielding a measurable 3.2° increase in knee flexion angle and 8mm increase in rubber floor mat displacement.",
+    "causal_exclusivity": "The 1.2-meter wedge behind the central pillar is an enclosed blind zone with zero external access conduits, ventilation ducts, or alternate ingress/egress points. The other five staff members' transit times match their pre-entry velocity vectors to within ±0.04 seconds (less than 1 video frame), proving zero interaction with $STEEL_LOCKBOX. @VAUGHN is the sole individual exhibiting the 0.50s temporal deficit (6 full frames at 12 fps) and the sole subject whose post-transit biomechanical signature exhibits the 4.0 kg weight acquisition. Camera timecodes are hardware-locked via master NTP server, ruling out sensor clock drift."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Quiet Feed",
+      "dramatic_goal": "Framing card establishes recovered surveillance evidence from Depository Vault 4. Investigator @KAHN tours the four synchronized camera feeds, establishing the warehouse geography and the 1.2-meter blind wedge behind the central structural pillar where $STEEL_LOCKBOX sits. He documents the routine transits of the night staff, establishing baseline walking cadences. As the timecode rolls past 22:14:00, the first sub-second frame hitch appears on %CAM_02_PILLAR_EAST—a barely perceptible shadow flicker.",
+      "key_props_used": [
+        "$INVESTIGATOR_TERMINAL",
+        "$NOTEPAD",
+        "$BALLPOINT_PEN",
+        "$STEEL_LOCKBOX"
+      ],
+      "part_cliffhanger": "@KAHN freezes the frame at 22:14:31 as %CAM_02 registers a 3-frame luminance drop in the pillar's blind corner."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Discrepancy",
+      "dramatic_goal": "Anomaly arrives as pure mathematical data: @KAHN performs a comparative velocity analysis across the six warehouse workers who crossed the 1.2-meter blind wedge between 22:00:00 and 22:30:00. On %CAM_01 and %CAM_03, each subject enters at a calibrated walking speed between 1.25 m/s and 1.35 m/s. The first five subjects traverse the 2.4-meter blind arc in exactly 22 to 24 frames (1.83s to 2.00s at 12 fps), perfectly matching their entrance inertia. But the sixth crossing—supervisor @VAUGHN at 22:14:30—shows an unprompted mathematical mismatch.",
+      "key_props_used": [
+        "$INVESTIGATOR_TERMINAL",
+        "$CHRONOMETER_CALCULATOR",
+        "$NOTEPAD",
+        "$BALLPOINT_PEN"
+      ],
+      "part_cliffhanger": "@KAHN's split-screen timecode counter reveals @VAUGHN entered the wedge at 22:14:30.08 and exited at 22:14:32.50—a 0.50-second temporal surplus that violates continuous human walking momentum."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Blind Spot",
+      "dramatic_goal": "Escalation and rule reveal: @KAHN isolates the geometry of the blind wedge on %CAM_02 and %CAM_04. At a constant stride length of 0.60m, a human cannot slow down by 0.50 seconds over 2.4 meters without either stutter-stepping or coming to a full dead stop for 0.45-0.50 seconds. @KAHN cross-references %CAM_04 overhead nadir feed: @VAUGHN's entry vector was linear and unhesitating. The 0.50-second pause is the exact physical duration required to flip the dual magnetic latches on $STEEL_LOCKBOX and transfer the 4.0 kg diamond pouch into an inner vest compartment.",
+      "key_props_used": [
+        "$INVESTIGATOR_TERMINAL",
+        "$CHRONOMETER_CALCULATOR",
+        "$NOTEPAD",
+        "$BALLPOINT_PEN",
+        "$STEEL_LOCKBOX"
+      ],
+      "part_cliffhanger": "@KAHN zooms in on @VAUGHN's exit frames on %CAM_03: while his upper torso maintains identical posture, his boot compression and gait geometry reveal a telltale physical transformation."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Last Camera",
+      "dramatic_goal": "Checkmate on the final surviving feed: @KAHN executes the biomechanical load analysis on %CAM_03's exit footage. Prior to entering the wedge, @VAUGHN's knee flexion was 18.4° with a 4mm heel-lift; upon exiting, his knee flexion deepens to 21.6° and his heel sinks 12mm deeper into the rubber floor matting—the exact biomechanical strain of carrying an added 4.0 kg deadweight. The arithmetic is irrefutable. %CAM_03 cuts to static as a final administrative found-footage card records @VAUGHN's arrest and the full recovery of the uncut diamonds from his vehicle.",
+      "key_props_used": [
+        "$INVESTIGATOR_TERMINAL",
+        "$NOTEPAD",
+        "$BALLPOINT_PEN",
+        "$CHRONOMETER_CALCULATOR",
+        "$STEEL_LOCKBOX"
+      ],
+      "part_cliffhanger": "Final text card cuts in over black screen: 'CLAIM REJECTED. SUBJECT ARRESTED 03:15 HRS. 4.00 KG UNCUT GEMS RECOVERED IN CARRIER LINING. CASE CLOSED.'"
+    }
+  ]
+}

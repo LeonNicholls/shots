@@ -1,0 +1,1578 @@
+{
+  "across_a_counter_2p": {
+    "archetype_id": "across_a_counter_2p",
+    "description": "Across-a-counter transactional encounter. Worker behind counter, customer in front. Half-height glass partition. Suited for reception desks, hotel check-in, bank teller windows, pharmacy counters, DMV, convenience-store registers \u2014 any brief service interaction.",
+    "num_actors": 2,
+    "room_size_m": [
+      4.5,
+      4.0,
+      3.0
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "seated_at_bar",
+          "behind_counter"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "seated_at_bar",
+          "at_counter"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "alley_or_back_door_2p": {
+    "archetype_id": "alley_or_back_door_2p",
+    "description": "Two characters standing in a narrow alleyway. Bounded by walls on both sides, with a dumpster and door. Verticality and confinement.",
+    "num_actors": 2,
+    "room_size_m": [
+      3.5,
+      12.0,
+      8.0
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "doorway_threshold"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "doorway_threshold"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "backseat_passengers": {
+    "archetype_id": "backseat_passengers",
+    "description": "One to three characters in the rear bench of a sedan or SUV. Front seat backrests and headrests ahead provide constant foreground framing. Suited for ride-share, captive transport, family rides, escapees, or any beat where the dynamic is between rear-cabin occupants while a driver is implied (or absent) at the front.",
+    "num_actors": 3,
+    "room_size_m": [
+      1.6,
+      2.5,
+      1.6
+    ],
+    "lighting_preset": "natural_daylight",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_C"
+      },
+      {
+        "slot_id": "ACTOR_C",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "bar_counter_2p": {
+    "archetype_id": "bar_counter_2p",
+    "description": "Two characters seated on bar stools side-by-side at a bar counter, both facing the bar. Confessional, casual, post-work decompression, romantic-tentative, encounter-with-stranger. Strong noir / character introspection / meet-cute tradition.",
+    "num_actors": 2,
+    "room_size_m": [
+      9.0,
+      6.0,
+      3.2
+    ],
+    "lighting_preset": "noir_bar",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "seated_at_bar",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "seated_at_bar",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "bathroom_mirror_psychological": {
+    "archetype_id": "bathroom_mirror_psychological",
+    "description": "One or two characters at a bathroom vanity mirror, where physical body and reflected face share the frame. The mirror as physical manifestation of duality. Suited for introspection, fractured-identity, post-act guilt, masking-of-intentions, or any beat where the dramatic question is the character's relationship with the self.",
+    "num_actors": 2,
+    "room_size_m": [
+      3.0,
+      2.5,
+      2.4
+    ],
+    "lighting_preset": "warm_practical",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "at_mirror"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "at_mirror"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "bedside_intimate": {
+    "archetype_id": "bedside_intimate",
+    "description": "Both characters in bed together. Pillow talk, post-conflict reconciliation, dawn conversation. Highly intimate register \u2014 single-source soft lighting, similar eye levels, very close proximity.",
+    "num_actors": 2,
+    "room_size_m": [
+      4.5,
+      5.5,
+      2.7
+    ],
+    "lighting_preset": "soft_intimate",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "at_bedside"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "at_bedside"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "bedside_visitor": {
+    "archetype_id": "bedside_visitor",
+    "description": "Patient propped up in bed; visitor seated in chair at bedside. Vigil, illness, dying, comfort, confession, last words. Asymmetric agency: patient is geometrically constrained, visitor has all the movement.",
+    "num_actors": 2,
+    "room_size_m": [
+      5.5,
+      6.5,
+      2.8
+    ],
+    "lighting_preset": "soft_intimate",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "at_bedside",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      },
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "at_bedside"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "bench_park_2p": {
+    "archetype_id": "bench_park_2p",
+    "description": "Two characters seated on a park bench, outdoors, side-by-side facing forward toward an implied view. Natural justification for not facing each other directly. Suited for friendship beats, gentle news, reflective conversation.",
+    "num_actors": 2,
+    "room_size_m": [
+      12.0,
+      12.0,
+      6.0
+    ],
+    "lighting_preset": "golden_hour",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "outdoor_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "outdoor_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": [
+      "bench_surface"
+    ]
+  },
+  "building_exterior": {
+    "archetype_id": "building_exterior",
+    "description": "Neoclassical institutional building exterior facade with Doric columns, recessed windows, cornices, grand entrance with pediment, stone steps, and sidewalk. Provides rich structural depth-conditioning for exterior establishing shots of courthouses, government buildings, libraries, and similar.",
+    "num_actors": 0,
+    "room_size_m": [
+      60.0,
+      30.0,
+      25.0
+    ],
+    "lighting_preset": "natural_daylight",
+    "zone_requirements": [],
+    "hero_prop_surfaces": []
+  },
+  "car_2p_front_seats": {
+    "archetype_id": "car_2p_front_seats",
+    "description": "Two characters in the front seats of a car, side by side, both facing forward through the windshield. Confessional, surveillance, road-trip intimacy, post-event debrief. The lack of eye contact is the dramatic point.",
+    "num_actors": 2,
+    "room_size_m": [
+      10.0,
+      12.0,
+      4.0
+    ],
+    "lighting_preset": "car_night",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_vehicle"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_vehicle"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": [
+      "console_surface"
+    ]
+  },
+  "car_2p_one_outside_at_window": {
+    "archetype_id": "car_2p_one_outside_at_window",
+    "description": "Driver inside vehicle, second character standing at the driver's window leaning down to talk through it. Cop traffic stop, drug deal, last-words goodbye.",
+    "num_actors": 2,
+    "room_size_m": [
+      12.0,
+      15.0,
+      4.0
+    ],
+    "lighting_preset": "car_night",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_vehicle"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "in_vehicle"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "couple_in_bed": {
+    "archetype_id": "couple_in_bed",
+    "description": "Two characters lying side-by-side in a bed, supine, faces against pillows, comforter draped over both. Suited for sleeping, waking, post-coital aftermath, pre-fight silence, vigil \u2014 any beat where the dramatic content is two people lying still with something unresolved.",
+    "num_actors": 2,
+    "room_size_m": [
+      4.0,
+      4.0,
+      2.6
+    ],
+    "lighting_preset": "soft_intimate",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "at_bedside",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "at_bedside",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "courtroom_witness_stand": {
+    "archetype_id": "courtroom_witness_stand",
+    "description": "Courtroom \u2014 witness, questioning lawyer, judge, jury. The 'witness being interrogated' beat. Suited for legal drama, hearings, war tribunals, treason trials, parliamentary inquiry \u2014 any formal-adversarial questioning scene.",
+    "num_actors": 12,
+    "room_size_m": [
+      9.0,
+      11.0,
+      4.0
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_JUDGE",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_courtroom",
+          "face_to_face_OTS_2P",
+          "judge_position"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_WITNESS",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_courtroom",
+          "face_to_face_OTS_2P",
+          "witness_position"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_OPPOSING_COUNSEL",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_courtroom",
+          "face_to_face_OTS_2P",
+          "at_counsel_table",
+          "prosecution_position"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_DEFENDANT",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_courtroom",
+          "at_counsel_table",
+          "defense_position",
+          "defendant_seated"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_LAWYER",
+        "posture": "seated_at_table",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_courtroom",
+          "at_counsel_table",
+          "defense_position",
+          "lawyer_seated"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_LECTERN",
+        "posture": "standing",
+        "zone_tags": [
+          "single_close",
+          "at_lectern",
+          "behind_podium"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "crowd_protagonist": {
+    "archetype_id": "crowd_protagonist",
+    "description": "Single protagonist embedded in a crowd of anonymous bodies. The 'one among many' geometry. Suited for protest scenes, plaza/street crowds, station concourses, marketplaces, rallies, religious gatherings \u2014 any beat where the dramatic question is the protagonist's individuation against an indistinct mass.",
+    "num_actors": 9,
+    "room_size_m": [
+      10.0,
+      10.0,
+      4.0
+    ],
+    "lighting_preset": "natural_daylight",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_PROTAGONIST",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "elevator_confined_tension": {
+    "archetype_id": "elevator_confined_tension",
+    "description": "Two to five characters confined in a commercial elevator car, all facing the doors. Forced standing proximity, no escape, the box itself as antagonist. Suited for awkward-encounter, pre-confrontation, hostile-stranger, or trapped-with-target beats.",
+    "num_actors": 5,
+    "room_size_m": [
+      1.5,
+      2.0,
+      2.4
+    ],
+    "lighting_preset": "cool_office",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "confined_space"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "confined_space"
+        ],
+        "face_target": "ACTOR_C"
+      },
+      {
+        "slot_id": "ACTOR_C",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "confined_space"
+        ],
+        "face_target": "ACTOR_D"
+      },
+      {
+        "slot_id": "ACTOR_D",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "confined_space"
+        ],
+        "face_target": "ACTOR_E"
+      },
+      {
+        "slot_id": "ACTOR_E",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "confined_space"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "exterior_parking_lot_2p": {
+    "archetype_id": "exterior_parking_lot_2p",
+    "description": "Two characters standing in a parking lot. Open space with cars as background dressing. Neutral outdoor lighting, clandestine meeting vibe.",
+    "num_actors": 2,
+    "room_size_m": [
+      20.0,
+      20.0,
+      10.0
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "outdoor_seated"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "outdoor_seated"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "graveyard_funeral_2p": {
+    "archetype_id": "graveyard_funeral_2p",
+    "description": "Two characters standing graveside looking down at a grave, then occasionally at each other.",
+    "num_actors": 2,
+    "room_size_m": [
+      20.0,
+      20.0,
+      10.0
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "group_around_object": {
+    "archetype_id": "group_around_object",
+    "description": "3-6 characters clustered around a focal object on a central work table. The object is the dramatic subject; characters are reaction. Suited for investigation, autopsy, war-room planning, evidence review, scientific reveal.",
+    "num_actors": 4,
+    "room_size_m": [
+      5.0,
+      5.0,
+      3.0
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_ACTOR",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "hospital_room_3p": {
+    "archetype_id": "hospital_room_3p",
+    "description": "Three characters in a hospital room: patient (bed), visitor (bedside chair), clinician (standing, foot of bed). Suited for diagnosis, end-of-life consultations, delivery-of-news scenes.",
+    "num_actors": 3,
+    "room_size_m": [
+      4.5,
+      5.5,
+      2.7
+    ],
+    "lighting_preset": "clinical_cool",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "at_bedside",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      },
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "at_bedside"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_C",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "at_bedside"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "intercut_phone_2p": {
+    "archetype_id": "intercut_phone_2p",
+    "description": "Two characters on a phone call, intercut between two locations. Each location has independent master/MCU/CU/phone-detail coverage. Both binding contracts must be filled simultaneously \u2014 phone_caller_a + phone_caller_b.",
+    "num_actors": 2,
+    "room_size_m": [
+      16.0,
+      5.0,
+      2.7
+    ],
+    "lighting_preset": "warm_practical",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "interior_standing_2p": {
+    "archetype_id": "interior_standing_2p",
+    "description": "Two characters standing in an interior room, facing each other and talking. Suited for general conversations, arguments, or casual chats.",
+    "num_actors": 2,
+    "room_size_m": [
+      5.0,
+      5.0,
+      2.7
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "interior_standing"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "interior_standing"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "interior_standing_3p": {
+    "archetype_id": "interior_standing_3p",
+    "description": "Three characters standing in an interior room, arranged in a triangular formation. Suited for group conversations, confrontations, or three-way debriefs.",
+    "num_actors": 3,
+    "room_size_m": [
+      5.5,
+      5.5,
+      2.7
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "interior_standing"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "interior_standing"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_C",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "interior_standing"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "interrogation_room_2p": {
+    "archetype_id": "interrogation_room_2p",
+    "description": "Police interrogation room. Suspect seated at small steel table, detective standing across. Bare walls, harsh fluorescent, one-way mirror. Inverts the seated-power-dynamic of office_executive_desk: seated = vulnerable, standing = aggressor. Suited for procedural questionings, internal affairs, crime drama interrogations, any 'tell us what happened' beat.",
+    "num_actors": 2,
+    "room_size_m": [
+      3.0,
+      3.5,
+      2.7
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "interview_table_2p": {
+    "archetype_id": "interview_table_2p",
+    "description": "Two characters across a small table \u2014 no power asymmetry. Recording device / documents between them ground the scene in information-gathering. Suited for journalist interviews, therapy intake, casting auditions, talking-head and interrogation formats.",
+    "num_actors": 2,
+    "room_size_m": [
+      5.0,
+      6.0,
+      2.8
+    ],
+    "lighting_preset": "documentary",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "kitchen_counter_2p": {
+    "archetype_id": "kitchen_counter_2p",
+    "description": "Two characters standing on opposite sides of a kitchen island/counter; one often working (chopping, washing) while the other talks. Domestic-mundane, loaded with subtext. Family conversations, marital tension, heart-to-hearts disguised as casual chat.",
+    "num_actors": 2,
+    "room_size_m": [
+      7.0,
+      7.0,
+      2.7
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "seated_at_bar",
+          "at_counter"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "seated_at_bar",
+          "at_counter"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "lecture_hall_speaker": {
+    "archetype_id": "lecture_hall_speaker",
+    "description": "One speaker addressing a seated audience from behind a podium. Speaker is the dramatic subject; audience contextualizes. Suited for lectures, briefings, hearings, philosophical addresses, speeches (one-to-many geometry).",
+    "num_actors": 10,
+    "room_size_m": [
+      8.0,
+      10.0,
+      4.0
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_ACTOR",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "at_podium",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_SPEAKER",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "at_podium"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "living_room_2p_seated_facing": {
+    "archetype_id": "living_room_2p_seated_facing",
+    "description": "Two characters seated on opposing furniture (sofa + armchair) facing each other across a coffee table in a living room. Domestic, often serious. Suited for: marriage discussions, parent-child confrontations, breakup, bad news from a friend, grief.",
+    "num_actors": 2,
+    "room_size_m": [
+      7.0,
+      8.0,
+      2.8
+    ],
+    "lighting_preset": "warm_practical",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_seating_area",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_seating_area",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "living_room_couch_2p_adjacent": {
+    "archetype_id": "living_room_couch_2p_adjacent",
+    "description": "Two characters seated together on the same couch, side-by-side, facing forward (toward TV/fireplace) or angled inward. Familiar/intimate register; suited for sleepy conversation, watching-together beats, hand-holding, post-conflict reconciliation.",
+    "num_actors": 2,
+    "room_size_m": [
+      5.5,
+      6.5,
+      2.7
+    ],
+    "lighting_preset": "warm_practical",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_seating_area",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_seating_area",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "mexican_standoff_triangular": {
+    "archetype_id": "mexican_standoff_triangular",
+    "description": "Three armed characters at the vertices of a triangle, each aiming at the next. Closed loop of mutually assured destruction. Peak narrative deadlock \u2014 eye contact and micro-expressions carry the entire scene.",
+    "num_actors": 3,
+    "room_size_m": [
+      10.0,
+      10.0,
+      4.0
+    ],
+    "lighting_preset": "golden_hour",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      },
+      {
+        "slot_id": "ACTOR_C",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "monologue_solo": {
+    "archetype_id": "monologue_solo",
+    "description": "One character speaking direct-to-camera or to an unseen listener. Documentary, testimonial, narration, voice-over framing. Single subject with varied angles for editing variety. Highly relevant for historical-parallels and narrator-driven formats.",
+    "num_actors": 1,
+    "room_size_m": [
+      6.0,
+      6.0,
+      2.8
+    ],
+    "lighting_preset": "documentary",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "single_dramatic"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "monologue_solo_outdoor": {
+    "archetype_id": "monologue_solo_outdoor",
+    "description": "Single character speaking outdoors with environmental context. Natural daylight or golden-hour lighting. Long lenses available for landscape compression. Heavily relevant for narrator-driven historical-parallels formats.",
+    "num_actors": 1,
+    "room_size_m": [
+      16.0,
+      16.0,
+      8.0
+    ],
+    "lighting_preset": "natural_daylight",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "doorway_threshold",
+          "single_dramatic"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "office_desk_2p": {
+    "archetype_id": "office_desk_2p",
+    "description": "One character seated behind a desk (authority); one across (visitor). Asymmetric power dynamic. Suited for interrogation, performance review, hiring/firing, investigation, professional consultation.",
+    "num_actors": 2,
+    "room_size_m": [
+      6.0,
+      7.0,
+      3.0
+    ],
+    "lighting_preset": "cool_office",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "at_desk",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "at_desk",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": [
+      "desk_surface"
+    ]
+  },
+  "office_executive_desk": {
+    "archetype_id": "office_executive_desk",
+    "description": "Executive private office. Authority figure seated behind a prestige desk, visitor standing in front. Encodes seated-power dynamic in OTS asymmetry. Suited for boss/employee, lawyer/client, principal/student, exit interviews, performance reviews, and any 'summoned to the office' scene.",
+    "num_actors": 2,
+    "room_size_m": [
+      5.0,
+      6.0,
+      3.0
+    ],
+    "lighting_preset": "warm_practical",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "at_desk"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "at_desk"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": [
+      "desk_surface"
+    ]
+  },
+  "park_or_field_walking_2p": {
+    "archetype_id": "park_or_field_walking_2p",
+    "description": "Two characters walking side-by-side outdoors. Open space, unconstrained camera movement. Both in mid-stride pose; Veo animates the walk. ",
+    "num_actors": 2,
+    "room_size_m": [
+      30.0,
+      30.0,
+      10.0
+    ],
+    "lighting_preset": "golden_hour",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "in_corridor",
+          "outdoor_seated"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "in_corridor",
+          "outdoor_seated"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "public_transport_row_seating": {
+    "archetype_id": "public_transport_row_seating",
+    "description": "Two to four characters seated in the parallel rows of a bus, train, or commuter rail. Forward-facing rigidity: no natural eye contact, conversation in profile or via lateral glance or row-behind turn. Tall seat backs frame the foreground of every shot.",
+    "num_actors": 4,
+    "room_size_m": [
+      2.55,
+      6.0,
+      2.2
+    ],
+    "lighting_preset": "cool_office",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_C"
+      },
+      {
+        "slot_id": "ACTOR_C",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_D"
+      },
+      {
+        "slot_id": "ACTOR_D",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "restaurant_2p_table": {
+    "archetype_id": "restaurant_2p_table",
+    "description": "Two characters seated across a small dining table in an upscale restaurant. Hero prop on table surface. Suitable for confrontation, reveal, intimate dialogue, breakup, marriage proposal.",
+    "num_actors": 2,
+    "room_size_m": [
+      8.0,
+      8.0,
+      3.0
+    ],
+    "lighting_preset": "warm_practical",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "dining_conversation",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "dining_conversation",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "rooftop_edge_confrontation": {
+    "archetype_id": "rooftop_edge_confrontation",
+    "description": "Two characters on a rooftop near the edge; one with their back to the parapet, the other advancing or holding position. The drop is the third character. Suited for climactic chases, philosophical-leap moments, fugitive cornered beats, or any scene where the dramatic stakes are 'lethal Z-axis.'",
+    "num_actors": 2,
+    "room_size_m": [
+      8.0,
+      6.0,
+      4.0
+    ],
+    "lighting_preset": "golden_hour",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "stairwell_encounter": {
+    "archetype_id": "stairwell_encounter",
+    "description": "Two characters meet on the stairs of a stairwell, both upright on the steps themselves at different elevations. Vertical separation as the dramatic geometry: the higher figure has the literal high ground. Suited for chance encounters, confrontations, pursuit pauses, intimate moments in narrow vertical space.",
+    "num_actors": 2,
+    "room_size_m": [
+      1.4,
+      6.5,
+      5.0
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "seated_at_bar",
+          "in_corridor"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "seated_at_bar",
+          "in_corridor"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "table_seated_3_to_6p": {
+    "archetype_id": "table_seated_3_to_6p",
+    "description": "Long rectangular dining table seating 3-6 characters. Head-of-table position (ACTOR_A) carries dramatic weight. Suited for family drama, ensemble scenes, holiday confrontations.",
+    "num_actors": 6,
+    "room_size_m": [
+      7.0,
+      8.0,
+      3.0
+    ],
+    "lighting_preset": "warm_practical",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_ACTOR",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "therapy_session_2p": {
+    "archetype_id": "therapy_session_2p",
+    "description": "Therapy session with therapist in armchair and patient on couch, blocked at 90\u00b0 to each other (perpendicular body axes) rather than face-to-face. Encodes professional, deliberate spatial distance. Suited for therapy / counseling scenes, lawyer-client in chambers, doctor-patient consultations, mentor-prot\u00e9g\u00e9 private conversation, intervention scenes. The 90\u00b0 relationship distinguishes this from living_room (peer face-to-face) and interview (transactional across-table).",
+    "num_actors": 2,
+    "room_size_m": [
+      5.0,
+      5.0,
+      3.0
+    ],
+    "lighting_preset": "warm_practical",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "face_to_face_OTS_2P",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": [
+      "table_surface"
+    ]
+  },
+  "threshold_2p": {
+    "archetype_id": "threshold_2p",
+    "description": "Two characters at a doorway: one inside, one at the threshold or outside. The dramatic point is whether someone crosses the line. Suited for refusals, departures, returns, intrusions, 'you can't come in'.",
+    "num_actors": 2,
+    "room_size_m": [
+      5.0,
+      7.0,
+      3.0
+    ],
+    "lighting_preset": "warm_practical",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "doorway_threshold"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "doorway_threshold"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": [
+      "ground_surface"
+    ]
+  },
+  "vertical_separation_2p": {
+    "archetype_id": "vertical_separation_2p",
+    "description": "Two characters with significant vertical separation (staircase, balcony, raised platform). Geometric asymmetry encodes power/danger/hierarchy. Coverage emphasizes high-low rhetoric and its reverses.",
+    "num_actors": 2,
+    "room_size_m": [
+      6.0,
+      8.0,
+      4.5
+    ],
+    "lighting_preset": "cool_naturalistic",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "waiting_room_2p": {
+    "archetype_id": "waiting_room_2p",
+    "description": "Two characters seated in adjacent chairs along a wall, both facing forward. Hospital waiting rooms, police stations.",
+    "num_actors": 2,
+    "room_size_m": [
+      8.0,
+      6.0,
+      3.0
+    ],
+    "lighting_preset": "office_fluorescent",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_seating_area",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_B"
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "seated",
+        "zone_tags": [
+          "single_seated",
+          "two_shot_seated",
+          "in_seating_area",
+          "face_to_face_OTS_2P"
+        ],
+        "face_target": "ACTOR_A"
+      }
+    ],
+    "hero_prop_surfaces": []
+  },
+  "walking_corridor_2p": {
+    "archetype_id": "walking_corridor_2p",
+    "description": "Two characters walking side-by-side down a corridor \u2014 the canonical walk-and-talk staging. Both in mid-stride pose; Veo animates the walk. Suited for journey beats, exposition-while-moving, Sorkin-style continuous dialogue.",
+    "num_actors": 2,
+    "room_size_m": [
+      3.0,
+      12.0,
+      2.7
+    ],
+    "lighting_preset": "cool_office",
+    "zone_requirements": [
+      {
+        "slot_id": "ACTOR_A",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "in_corridor"
+        ],
+        "face_target": ""
+      },
+      {
+        "slot_id": "ACTOR_B",
+        "posture": "standing",
+        "zone_tags": [
+          "single_standing",
+          "in_corridor"
+        ],
+        "face_target": ""
+      }
+    ],
+    "hero_prop_surfaces": []
+  }
+}

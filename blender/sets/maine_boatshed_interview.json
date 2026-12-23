@@ -1,0 +1,461 @@
+{
+  "set_id": "maine_boatshed_interview",
+  "blend_path": "blender/sets/maine_boatshed_interview.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    7.36,
+    7.36,
+    3.4
+  ],
+  "lighting_style": "interior warm documentary",
+  "lighting_preset": "warm_indoors",
+  "summary": "A weathered timber-frame Maine boatbuilding shed centered around a wooden slipway jig with an oak hull frame and a staged documentary interview corner.",
+  "description": "This rustic 7m x 7m timber-frame boatbuilding workshop features rough-sawn pine walls, exposed dark walnut ceiling beams, and a central wooden slipway jig supporting 32 steam-bent white oak hull ribs. In the center-west zone, a worn shipwright's chair and a tool-strewn carpenter's workbench are staged for a documentary interview. The space evokes an authentic, tactile maritime mood, illuminated by a warm 3200K studio softbox key light and 2800K tungsten workshop sconces.",
+  "keywords": [
+    "boatbuilding",
+    "shed",
+    "workshop",
+    "maine",
+    "shipwright",
+    "carpentry",
+    "woodworking",
+    "documentary",
+    "interview",
+    "timber",
+    "rustic",
+    "maritime",
+    "hull",
+    "workbench"
+  ],
+  "compatible_archetypes": [
+    "monologue_solo",
+    "office_desk_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "ACTOR_A_standing_zone",
+      "blender_name": "ACTOR_A_standing",
+      "aliases": [
+        "ACTOR_A_standing"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "single_dramatic",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "ACTOR_B_seated_zone",
+      "blender_name": "ACTOR_B_seated",
+      "aliases": [
+        "ACTOR_B_seated"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P"
+      ]
+    },
+    {
+      "name": "boatshed_chair_zone",
+      "blender_name": "boatshed_chair_zone",
+      "aliases": [
+        "boatshed_chair_zone",
+        "chair",
+        "shipwright chair",
+        "draftsman chair",
+        "interview chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing",
+        "single_standing",
+        "single_dramatic"
+      ]
+    },
+    {
+      "name": "North_Window_Exterior_Anchor_zone",
+      "blender_name": "North_Window_Exterior_Anchor",
+      "aliases": [
+        "North_Window_Exterior_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "South_Wall_Sound_Baffle_Anchor_zone",
+      "blender_name": "South_Wall_Sound_Baffle_Anchor",
+      "aliases": [
+        "South_Wall_Sound_Baffle_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "Studio_Floor_Cable_Bundle_Anchor_zone",
+      "blender_name": "Studio_Floor_Cable_Bundle_Anchor",
+      "aliases": [
+        "Studio_Floor_Cable_Bundle_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "workbench_side_zone",
+      "blender_name": "workbench_side",
+      "aliases": [
+        "workbench_side"
+      ],
+      "archetype_tags": [
+        "desk_surface"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "yard_ledger",
+      "blender_name": "YARD_LEDGER",
+      "aliases": [
+        "yard_ledger",
+        "ledger",
+        "yard ledger",
+        "notebook",
+        "shipwright ledger"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -2.92,
+        -1.0,
+        0.79
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "Rough-sawn pine plank wall with tungsten workshop sconces",
+    "south": "Rough-sawn pine plank wall with tungsten workshop sconces",
+    "east": "Rough-sawn pine plank wall featuring a three-tier timber storage rack",
+    "west": "Rough-sawn pine plank wall framing the center-west carpenter's workbench and interview area"
+  },
+  "cameras": [
+    {
+      "name": "CAM_ACTOR_A_standing_ACTOR_B_seated_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_standing+ACTOR_B_seated",
+      "location": [
+        0.431,
+        0.595,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.384,
+        -0.0,
+        2.723
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_standing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_standing",
+      "location": [
+        0.149,
+        -1.009,
+        1.238
+      ],
+      "rotation_euler_rad": [
+        1.929,
+        0.0,
+        1.396
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_standing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_standing",
+      "location": [
+        -1.0,
+        -2.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_standing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_standing",
+      "location": [
+        -2.4,
+        -0.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_standing_to_ACTOR_B_seated_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_seated",
+      "location": [
+        -0.971,
+        -0.314,
+        1.792
+      ],
+      "rotation_euler_rad": [
+        1.128,
+        0.0,
+        -2.266
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_seated_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_seated",
+      "location": [
+        -0.571,
+        -0.689,
+        1.542
+      ],
+      "rotation_euler_rad": [
+        1.212,
+        0.0,
+        -2.232
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_seated_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_seated",
+      "location": [
+        -1.6,
+        -1.0,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_seated_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B_seated",
+      "location": [
+        0.15,
+        0.4,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_seated_to_ACTOR_A_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A_standing",
+      "location": [
+        0.696,
+        -1.055,
+        1.088
+      ],
+      "rotation_euler_rad": [
+        1.833,
+        -0.0,
+        1.43
+      ]
+    },
+    {
+      "name": "CAM_boatshed_chair_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "boatshed_chair",
+      "location": [
+        -0.53,
+        -0.73,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.441
+      ]
+    },
+    {
+      "name": "CAM_boatshed_chair_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "boatshed_chair",
+      "location": [
+        0.07,
+        -0.83,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_boatshed_chair_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "boatshed_chair",
+      "location": [
+        -1.68,
+        -2.23,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        2.15,
+        -2.85,
+        1.62
+      ],
+      "rotation_euler_rad": [
+        1.463,
+        0.0,
+        0.983
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.85,
+        2.85,
+        1.65
+      ],
+      "rotation_euler_rad": [
+        1.433,
+        0.0,
+        -2.78
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 16.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.42,
+        -3.32,
+        1.48
+      ],
+      "rotation_euler_rad": [
+        1.457,
+        0.0,
+        -0.207
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

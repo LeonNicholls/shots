@@ -1,0 +1,95 @@
+{
+  "set_id": "restaurant_main",
+  "summary": "Restaurant Main \u2014 10.0m \u00d7 8.0m \u00d7 3.5m. A spacious dining room with a mahogany bar on the right, floor-to-ceiling windows at the back, kitchen access and framed paintings on the left, and entrance/maitre'd at the front. The center contains rows of square tables and chairs.",
+  "description": "Restaurant Main \u2014 10.0m \u00d7 8.0m \u00d7 3.5m. A spacious dining room with a\nmahogany bar on the right, floor-to-ceiling windows at the back, kitchen\naccess and framed paintings on the left, and entrance/maitre'd at the front.\nThe center contains rows of square tables and chairs.\n\nLayout (origin at floor center):\n  - North wall (back): floor-to-ceiling windows.\n  - East wall (right): mahogany bar, with a bartender alley and back-bar wine shelves.\n  - West wall (left): framed oil paintings and door to kitchen.\n  - South wall (front): entrance door and maitre'd stand.\n  - Center: 2 rows of 3 square tables with chairs.\n\nAction zones:\n  maitred_zone          - at the entrance stand\n  kitchen_door_zone     - near the kitchen door on the west wall\n  bartender_zone        - behind the bar\n  bar_stool_1_zone      - at the bar\n  table_seat_N_zone     - sitting at a center table facing south\n  table_seat_S_zone     - sitting at a center table facing north",
+  "dimensions_m": [
+    10.0,
+    8.0,
+    3.5
+  ],
+  "lighting_style": "warm fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "restaurant",
+    "main",
+    "spacious",
+    "dining",
+    "room",
+    "mahogany",
+    "bar",
+    "right",
+    "windows",
+    "back",
+    "kitchen",
+    "access",
+    "framed",
+    "paintings",
+    "left",
+    "entrance",
+    "maitre",
+    "front",
+    "contains",
+    "rows"
+  ],
+  "compatible_archetypes": [
+    "restaurant_2p_table",
+    "table_seated_3_to_6p",
+    "bar_counter_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "maitred_zone",
+      "archetype_tags": [
+        "single_standing",
+        "greeting_guest",
+        "reading_menu"
+      ]
+    },
+    {
+      "name": "kitchen_door_zone",
+      "archetype_tags": [
+        "single_entry",
+        "doorway_threshold",
+        "carrying_tray"
+      ]
+    },
+    {
+      "name": "bartender_zone",
+      "archetype_tags": [
+        "single_standing",
+        "the_bartender_confidant_lean",
+        "cleaning_glass"
+      ]
+    },
+    {
+      "name": "bar_stool_1_zone",
+      "archetype_tags": [
+        "single_close",
+        "seated_at_bar",
+        "the_bourbon_alone_pose"
+      ]
+    },
+    {
+      "name": "table_seat_N_zone",
+      "archetype_tags": [
+        "single_close",
+        "two_shot_seated",
+        "dining_conversation"
+      ]
+    },
+    {
+      "name": "table_seat_S_zone",
+      "archetype_tags": [
+        "single_close",
+        "two_shot_seated",
+        "dining_conversation"
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "floor-to-ceiling windows",
+    "east": "mahogany bar, with a bartender alley and back-bar wine shelves",
+    "west": "framed oil paintings and door to kitchen",
+    "south": "entrance door and maitre'd stand"
+  }
+}

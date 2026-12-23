@@ -1,0 +1,60 @@
+{
+  "built_at": "2026-11-09T13:56:59",
+  "sources": {
+    "concepts": {
+      "path": "/run/media/leon/newlarge/google/movies/writer/data/concepts.json",
+      "sha256": "90573080c64396499a8b2f36f8399e1fa21c5accfe43addf7e725246447361f3",
+      "unique_count": 146234
+    },
+    "archetypes": {
+      "path": "/run/media/leon/newlarge/google/movies/writer/data/45_story_archetypes.json",
+      "sha256": "0314eb51ebbbc2cb6b0b4535fac7c3fd89e452d700e75d53aafd1e4e3477ab0e"
+    },
+    "provenance_note": "concepts.json is condensed from r/WritingPrompts posts; sparks are inspiration inputs only."
+  },
+  "models": {
+    "embedding": "gemini-embedding-001",
+    "embedding_dim": 256,
+    "tagging": "gemini-helium"
+  },
+  "thresholds": {
+    "min_words": 4,
+    "shortlist_sizes": [
+      600,
+      2000
+    ],
+    "min_sparks_per_genre": 100,
+    "max_sparks_per_genre": 300
+  },
+  "prefiltered_count": 146108,
+  "counts": {
+    "analog_horror": 241,
+    "bathysphere_descent": 300,
+    "bodycam_dispatch": 300,
+    "contact_drama": 300,
+    "cursed_pawn_shop": 300,
+    "deposition": 300,
+    "dinner": 300,
+    "emergency_broadcast": 300,
+    "epistolary_drama": 300,
+    "family_ensemble": 300,
+    "faux_nature_doc": 282,
+    "golden_hour_exterior": 300,
+    "heist_reconstruction": 300,
+    "impossible_places": 282,
+    "interrogation": 300,
+    "midnight_dj": 300,
+    "noir_confession": 300,
+    "one_room_mystery": 300,
+    "open_line": 300,
+    "oral_history": 271,
+    "security_cam": 300,
+    "space_capsule": 300,
+    "time_loop_room": 300,
+    "transit_ride": 300,
+    "turing_session": 300,
+    "twist_tales": 300,
+    "walk_and_talk": 300
+  },
+  "widened_genres": []
+}

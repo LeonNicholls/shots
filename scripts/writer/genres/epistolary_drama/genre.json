@@ -1,0 +1,132 @@
+{
+    "genre_id": "epistolary_drama",
+    "display_name": "The Correspondence",
+    "description": "A story told entirely through messages — letters, voicemails, transmissions, texts — read in alternating voiceover over montage imagery. No scene beats, no blocking, potentially zero on-camera characters: the first fully narration-carried genre. The drama lives in the gaps between messages (what is unanswered, delayed, or crossed in transit) and in a final message that recontextualizes the whole exchange. Designed as a 4-part short-form vertical drama. SPEC-ONLY: no golden example; generate from this specification and the shared NSS conventions.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The First Letters",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the two correspondents, the channel (letters, voicemail, radio, app), and the distance between them — geographic, temporal, or otherwise. Each message opens with a CARD header (sender, date/timestamp). Plant the detail that the twist will hinge on inside a header or an offhand line (Fair Play: the recontextualizing fact is on screen from the start, unremarked). End on the first reply that doesn't quite answer what was asked."
+            },
+            {
+                "id": "part_2",
+                "name": "The Exchange",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The correspondence deepens and the gap widens: replies arrive out of rhythm, a question is dodged twice, the imagery under one voice begins diverging from what that voice claims. Motifs recur across both correspondents' montages — the shared object, place, or image that binds them. End on a message that goes unanswered."
+            },
+            {
+                "id": "part_3",
+                "name": "The Silence",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The channel degrades: shorter messages, longer gaps between CARD dates, one side writing into silence. A RECALL replays an earlier montage shot with its meaning shifted by what has since been learned. End on the arrival notification of the final message — before its content."
+            },
+            {
+                "id": "part_4",
+                "name": "The Last Message",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "The final message recontextualizes everything — the dates were out of order, one correspondent has been gone since Part 1, the replies were never sent, the 'you' was someone else. The Part 1 detail detonates. Close on the channel itself: the unsent draft, the full mailbox, the letter returned unopened."
+            }
+        ],
+        "rules": [
+            "All correspondents are presence: voiceover; on-camera beats are OPTIONAL and, if used, limited to hands, objects, and environments — faces of correspondents may appear only in montage as flashback_only imagery",
+            "Every message opens with a >CARD: header carrying sender and date/timestamp; CARD dates are authored narrative data (the timeline twist, if any, must be verifiable from the headers alone — Fair Play rule)",
+            "All imagery is mode: montage with declared veracity — a correspondent's montage may be embellished or false relative to their words, and the divergence is authored",
+            "At least TWO motifs declared in the MOTIFS block, each appearing in BOTH correspondents' montage imagery — motifs are the relationship made visible",
+            "The recontextualizing fact MUST be legible on screen (in a CARD header, an insert, or a montage shot) before Part 4 reveals its meaning",
+            "Voices alternate: no correspondent narrates two consecutive messages except across the Part 3 silence, where one-sided messages are the point",
+            "No scene beats with blocking are required anywhere in the script — this genre may lint clean with zero zones referenced",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "Sets are optional; if an anchor location is used (the desk where letters are written), declare it normally — otherwise the SETS block may contain a single minimal montage-anchor set for catalog compliance"
+        ]
+    },
+    "schema_extensions": {
+        "reuses": "Pure composition — no new grammar. presence: voiceover (shipped, previously unused) and flashback_only from noir_confession; mode: montage + veracity + MOTIFS + >RECALL: from noir_confession; >CARD: from security_cam as message headers with authored dates. The novelty is structural: the first genre where scene beats and blocking are entirely optional — a parser/linter edge case worth a golden test."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": false,
+        "forbidden_shots": [
+            "correspondents' faces outside montage"
+        ],
+        "required_per_part": [
+            "At least one >CARD: message header with legible sender and date",
+            "At least one motif appearance",
+            "At least one insert/ECU of the channel's physical medium (envelope, phone screen, tape reel, radio dial)"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "secluded_writing_study",
+        "supported": [
+            {
+                "trope_id": "secluded_writing_study",
+                "display_name": "Secluded 19th-Century Parsonage Writing Study",
+                "description": "Intimate, bookish 19th-century study: dark walnut secretary writing desk with sloped writing flap, brass inkwell, dip pen, stacked cream stationery sheets, candle in pewter chamberstick, floor-to-ceiling bookshelf with worn bindings, and mullioned casement window with sheer linen curtain.",
+                "lighting_preset": "desk_candlelight_nocturne",
+                "dressing_kits": [
+                    "secretary_writing_desk",
+                    "quill_inkwell_stationery",
+                    "chamberstick_candle",
+                    "casement_window_linen"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "C0",
+            "VO"
+        ],
+        "secondary_axes": [
+            "PR",
+            "PS"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 0,
+            "max_on_camera": 0,
+            "hands_only_on_camera": true
+        },
+        "blocking_constraints": {
+            "min_zones": 1
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true
+        },
+        "coverage_defaults": {
+            "subject": "TABLETOP",
+            "min_shots": 8,
+            "shot_sizes": [
+                "CU",
+                "ECU",
+                "INSERT",
+                "MS"
+            ],
+            "heights": [
+                "high",
+                "eye_level"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front"
+            ],
+            "hands_only_framing": true,
+            "min_inserts_per_part": 2
+        },
+        "constraint_directives": [
+            "Hands-Only / Zero Full-Body On-Camera Cast (C0): Never frame a human face, head, or full torso on camera. Visuals are strictly restricted to tabletop props, documents, and anonymous hands/wrists/sleeves entering the edge of frame.",
+            "Off-Screen Voice-Over Dialogue (VO): All spoken lines must be delivered as `(V.O.)` or off-screen recordings while the camera stays locked on tactile tabletop artifacts and prop state progression."
+        ]
+    }
+}

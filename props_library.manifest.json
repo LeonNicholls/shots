@@ -1,0 +1,4084 @@
+{
+  "library_blend": "props_library.blend",
+  "asset_count": 137,
+  "material_count": 53,
+  "assets": {
+    "dining_table": {
+      "collection": "dining_table",
+      "objects": [
+        "origin",
+        "top",
+        "table_leg_nn",
+        "table_leg_np",
+        "table_leg_pn",
+        "table_leg_pp"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "seat_N1": [
+          -0.4000000059604645,
+          0.5,
+          0.0
+        ],
+        "seat_N2": [
+          0.4000000059604645,
+          0.5,
+          0.0
+        ],
+        "seat_S1": [
+          -0.4000000059604645,
+          -0.5,
+          0.0
+        ],
+        "seat_S2": [
+          0.4000000059604645,
+          -0.5,
+          0.0
+        ],
+        "seat_E": [
+          0.8500000238418579,
+          0.0,
+          0.0
+        ],
+        "seat_W": [
+          -0.8500000238418579,
+          0.0,
+          0.0
+        ],
+        "corner_NE": [
+          0.699999988079071,
+          0.3499999940395355,
+          0.75
+        ],
+        "corner_SE": [
+          0.699999988079071,
+          -0.3499999940395355,
+          0.75
+        ],
+        "corner_NW": [
+          -0.699999988079071,
+          0.3499999940395355,
+          0.75
+        ],
+        "corner_SW": [
+          -0.699999988079071,
+          -0.3499999940395355,
+          0.75
+        ]
+      }
+    },
+    "square_table": {
+      "collection": "square_table",
+      "objects": [
+        "origin",
+        "top",
+        "table_leg_nn",
+        "table_leg_np",
+        "table_leg_pn",
+        "table_leg_pp"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "seat_N1": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ],
+        "seat_S1": [
+          0.0,
+          -0.699999988079071,
+          0.0
+        ],
+        "seat_E": [
+          0.699999988079071,
+          0.0,
+          0.0
+        ],
+        "seat_W": [
+          -0.699999988079071,
+          0.0,
+          0.0
+        ],
+        "corner_NE": [
+          0.6000000238418579,
+          0.6000000238418579,
+          0.0
+        ],
+        "corner_NW": [
+          -0.6000000238418579,
+          0.6000000238418579,
+          0.0
+        ],
+        "corner_SE": [
+          0.6000000238418579,
+          -0.6000000238418579,
+          0.0
+        ],
+        "corner_SW": [
+          -0.6000000238418579,
+          -0.6000000238418579,
+          0.0
+        ]
+      }
+    },
+    "round_cafe_table": {
+      "collection": "round_cafe_table",
+      "objects": [
+        "origin",
+        "top",
+        "pedestal",
+        "base"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "seat_A": [
+          0.0,
+          0.550000011920929,
+          0.0
+        ],
+        "seat_B": [
+          0.0,
+          -0.550000011920929,
+          0.0
+        ]
+      }
+    },
+    "desk": {
+      "collection": "desk",
+      "objects": [
+        "origin",
+        "top",
+        "pedestal_R",
+        "back_panel"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "surface_left": [
+          -0.46666666865348816,
+          0.0,
+          0.75
+        ],
+        "surface_right": [
+          0.46666666865348816,
+          0.0,
+          0.75
+        ],
+        "seat_user": [
+          0.0,
+          -0.800000011920929,
+          0.0
+        ],
+        "seat_visitor": [
+          0.0,
+          0.800000011920929,
+          0.0
+        ]
+      }
+    },
+    "desk_executive": {
+      "collection": "desk_executive",
+      "objects": [
+        "origin",
+        "top",
+        "pedestal_L",
+        "pedestal_R",
+        "modesty_panel",
+        "drawer_line_L_0",
+        "drawer_line_L_1",
+        "drawer_line_R_0",
+        "drawer_line_R_1"
+      ],
+      "snap_points": {
+        "surface_center": [
+          0.0,
+          0.0,
+          0.7799999713897705
+        ],
+        "surface_front": [
+          0.0,
+          -0.44999998807907104,
+          0.7799999713897705
+        ],
+        "surface_back": [
+          0.0,
+          0.44999998807907104,
+          0.7799999713897705
+        ],
+        "surface_left": [
+          -0.6000000238418579,
+          0.0,
+          0.7799999713897705
+        ],
+        "surface_right": [
+          0.6000000238418579,
+          0.0,
+          0.7799999713897705
+        ],
+        "seat_executive": [
+          0.0,
+          0.949999988079071,
+          0.0
+        ],
+        "seat_visitor": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      }
+    },
+    "dining_chair": {
+      "collection": "dining_chair",
+      "objects": [
+        "origin",
+        "seat",
+        "backrest",
+        "leg_nn",
+        "leg_np",
+        "leg_pn",
+        "leg_pp"
+      ],
+      "snap_points": {
+        "seat": [
+          0.0,
+          0.05000000074505806,
+          0.44999998807907104
+        ],
+        "back_rest": [
+          0.0,
+          -0.20000000298023224,
+          0.8500000238418579
+        ]
+      }
+    },
+    "office_chair": {
+      "collection": "office_chair",
+      "objects": [
+        "origin",
+        "seat_pad",
+        "base_post",
+        "base_spoke_0",
+        "base_spoke_1",
+        "base_spoke_2",
+        "base_spoke_3",
+        "base_spoke_4",
+        "backrest",
+        "arm_R",
+        "arm_L"
+      ],
+      "snap_points": {
+        "seat": [
+          0.0,
+          0.019999999552965164,
+          0.5
+        ],
+        "back_rest": [
+          0.0,
+          -0.18000000715255737,
+          0.75
+        ]
+      }
+    },
+    "armchair": {
+      "collection": "armchair",
+      "objects": [
+        "origin",
+        "seat",
+        "backrest",
+        "arm_R",
+        "arm_L",
+        "base"
+      ],
+      "snap_points": {
+        "seat": [
+          0.0,
+          0.05000000074505806,
+          0.41999998688697815
+        ],
+        "back_rest": [
+          0.0,
+          -0.22499999403953552,
+          0.7699999809265137
+        ]
+      }
+    },
+    "sofa_3seat": {
+      "collection": "sofa_3seat",
+      "objects": [
+        "origin",
+        "seat",
+        "backrest",
+        "arm_R",
+        "arm_L",
+        "base"
+      ],
+      "snap_points": {
+        "seat_L": [
+          -0.6666666865348816,
+          0.05000000074505806,
+          0.41999998688697815
+        ],
+        "back_rest_L": [
+          -0.6666666865348816,
+          -0.25,
+          0.7200000286102295
+        ],
+        "seat_C": [
+          0.0,
+          0.05000000074505806,
+          0.41999998688697815
+        ],
+        "back_rest_C": [
+          0.0,
+          -0.25,
+          0.7200000286102295
+        ],
+        "seat_R": [
+          0.6666666865348816,
+          0.05000000074505806,
+          0.41999998688697815
+        ],
+        "back_rest_R": [
+          0.6666666865348816,
+          -0.25,
+          0.7200000286102295
+        ]
+      }
+    },
+    "loveseat": {
+      "collection": "loveseat",
+      "objects": [
+        "origin",
+        "seat",
+        "backrest",
+        "arm_R",
+        "arm_L",
+        "base"
+      ],
+      "snap_points": {
+        "seat_L": [
+          -0.375,
+          0.05000000074505806,
+          0.41999998688697815
+        ],
+        "seat_R": [
+          0.375,
+          0.05000000074505806,
+          0.41999998688697815
+        ]
+      }
+    },
+    "bar_stool": {
+      "collection": "bar_stool",
+      "objects": [
+        "origin",
+        "seat",
+        "post",
+        "foot_ring",
+        "base"
+      ],
+      "snap_points": {
+        "seat": [
+          0.0,
+          0.0,
+          0.75
+        ]
+      }
+    },
+    "bus_seat": {
+      "collection": "bus_seat",
+      "objects": [
+        "origin",
+        "cushion",
+        "backrest",
+        "pedestal"
+      ],
+      "snap_points": {
+        "seat": [
+          0.0,
+          0.05000000074505806,
+          0.44999998807907104
+        ],
+        "back_rest": [
+          0.0,
+          -0.25,
+          1.100000023841858
+        ]
+      }
+    },
+    "bench": {
+      "collection": "bench",
+      "objects": [
+        "origin",
+        "seat",
+        "leg_n",
+        "leg_p"
+      ],
+      "snap_points": {
+        "seat_1": [
+          -0.5,
+          0.0,
+          0.44999998807907104
+        ],
+        "seat_2": [
+          0.0,
+          0.0,
+          0.44999998807907104
+        ],
+        "seat_3": [
+          0.5,
+          0.0,
+          0.44999998807907104
+        ]
+      }
+    },
+    "bed_queen": {
+      "collection": "bed_queen",
+      "objects": [
+        "origin",
+        "frame",
+        "mattress",
+        "headboard",
+        "pillow"
+      ],
+      "snap_points": {
+        "pillow": [
+          0.0,
+          -0.699999988079071,
+          0.6499999761581421
+        ],
+        "foot": [
+          0.0,
+          0.75,
+          0.550000011920929
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.550000011920929
+        ],
+        "bedside_L": [
+          -1.0,
+          0.0,
+          0.550000011920929
+        ],
+        "bedside_R": [
+          1.0,
+          0.0,
+          0.550000011920929
+        ]
+      }
+    },
+    "coffee_table": {
+      "collection": "coffee_table",
+      "objects": [
+        "origin",
+        "top",
+        "ct_leg_nn",
+        "ct_leg_np",
+        "ct_leg_pn",
+        "ct_leg_pp"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.44999998807907104
+        ]
+      }
+    },
+    "nightstand": {
+      "collection": "nightstand",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.6000000238418579
+        ]
+      }
+    },
+    "bookshelf": {
+      "collection": "bookshelf",
+      "objects": [
+        "origin",
+        "side_L",
+        "side_R",
+        "back",
+        "shelf_0",
+        "shelf_1",
+        "shelf_2",
+        "shelf_3",
+        "shelf_4",
+        "shelf_5"
+      ],
+      "snap_points": {
+        "shelf_1": [
+          0.0,
+          0.0,
+          0.35499998927116394
+        ],
+        "shelf_2": [
+          0.0,
+          0.0,
+          0.7099999785423279
+        ],
+        "shelf_3": [
+          0.0,
+          0.0,
+          1.065000057220459
+        ],
+        "shelf_4": [
+          0.0,
+          0.0,
+          1.4199999570846558
+        ]
+      }
+    },
+    "wardrobe": {
+      "collection": "wardrobe",
+      "objects": [
+        "origin",
+        "body",
+        "door_L",
+        "knob_L",
+        "door_R",
+        "knob_R"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          1.7000000476837158
+        ],
+        "front": [
+          0.0,
+          0.550000011920929,
+          0.0
+        ]
+      }
+    },
+    "filing_cabinet": {
+      "collection": "filing_cabinet",
+      "objects": [
+        "origin",
+        "body",
+        "drawer_0",
+        "handle_0",
+        "drawer_1",
+        "handle_1",
+        "drawer_2",
+        "handle_2",
+        "drawer_3",
+        "handle_3"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          1.2999999523162842
+        ],
+        "front": [
+          0.0,
+          0.800000011920929,
+          0.0
+        ]
+      }
+    },
+    "kitchen_counter": {
+      "collection": "kitchen_counter",
+      "objects": [
+        "origin",
+        "body",
+        "top"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.9399999976158142
+        ],
+        "stool_L": [
+          -0.30000001192092896,
+          0.625,
+          0.0
+        ],
+        "stool_R": [
+          0.30000001192092896,
+          0.625,
+          0.0
+        ]
+      }
+    },
+    "doorway": {
+      "collection": "doorway",
+      "objects": [
+        "origin",
+        "jamb_L",
+        "jamb_R",
+        "header",
+        "wall_stub_L",
+        "wall_stub_R"
+      ],
+      "snap_points": {
+        "threshold": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hinge_L": [
+          -0.44999998807907104,
+          0.0,
+          0.0
+        ],
+        "hinge_R": [
+          0.44999998807907104,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "door_leaf": {
+      "collection": "door_leaf",
+      "objects": [
+        "origin",
+        "leaf",
+        "knob"
+      ],
+      "snap_points": {
+        "hinge": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "knob": [
+          0.7799999713897705,
+          0.019999999552965164,
+          1.0
+        ]
+      }
+    },
+    "window": {
+      "collection": "window",
+      "objects": [
+        "origin",
+        "header",
+        "sill",
+        "stile_L",
+        "stile_R",
+        "glass"
+      ],
+      "snap_points": {
+        "sill": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          1.7000000476837158
+        ]
+      }
+    },
+    "staircase": {
+      "collection": "staircase",
+      "objects": [
+        "origin",
+        "step_00",
+        "step_01",
+        "step_02",
+        "step_03",
+        "step_04",
+        "step_05",
+        "step_06",
+        "step_07",
+        "step_08",
+        "step_09",
+        "step_10",
+        "step_11",
+        "stringer_L",
+        "stringer_R"
+      ],
+      "snap_points": {
+        "bottom_step": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "top_step": [
+          0.0,
+          3.359999895095825,
+          2.1600000858306885
+        ],
+        "midpoint": [
+          0.0,
+          1.6799999475479126,
+          1.0800000429153442
+        ]
+      }
+    },
+    "railing": {
+      "collection": "railing",
+      "objects": [
+        "origin",
+        "top_rail",
+        "bottom_rail",
+        "post_L",
+        "post_R",
+        "baluster_0",
+        "baluster_1",
+        "baluster_2"
+      ],
+      "snap_points": {
+        "start": [
+          -0.5,
+          0.0,
+          0.0
+        ],
+        "end": [
+          0.5,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "wall_partial": {
+      "collection": "wall_partial",
+      "objects": [
+        "origin",
+        "body",
+        "cap"
+      ],
+      "snap_points": {
+        "start": [
+          -0.5,
+          0.0,
+          0.0
+        ],
+        "end": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "top": [
+          0.0,
+          0.0,
+          1.1299999952316284
+        ]
+      }
+    },
+    "pillar": {
+      "collection": "pillar",
+      "objects": [
+        "origin",
+        "shaft",
+        "plinth",
+        "capital"
+      ],
+      "snap_points": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "fireplace": {
+      "collection": "fireplace",
+      "objects": [
+        "origin",
+        "body",
+        "firebox",
+        "mantel"
+      ],
+      "snap_points": {
+        "mantel": [
+          0.0,
+          0.0,
+          1.25
+        ],
+        "hearth": [
+          0.0,
+          0.30000001192092896,
+          0.0
+        ],
+        "mantel_center": [
+          0.0,
+          0.0,
+          1.25
+        ]
+      }
+    },
+    "drinking_glass": {
+      "collection": "drinking_glass",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.10000000149011612
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.05000000074505806
+        ]
+      }
+    },
+    "wine_glass": {
+      "collection": "wine_glass",
+      "objects": [
+        "origin",
+        "foot",
+        "stem",
+        "bowl"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.18000000715255737
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.07000000029802322
+        ]
+      }
+    },
+    "coffee_mug": {
+      "collection": "coffee_mug",
+      "objects": [
+        "origin",
+        "body",
+        "handle"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.10000000149011612
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.06499999761581421,
+          0.0,
+          0.05000000074505806
+        ]
+      }
+    },
+    "bottle": {
+      "collection": "bottle",
+      "objects": [
+        "origin",
+        "body",
+        "shoulder",
+        "neck",
+        "cap"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.33000001311302185
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.10000000149011612
+        ]
+      }
+    },
+    "plate": {
+      "collection": "plate",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.012000000104308128
+        ]
+      }
+    },
+    "cake": {
+      "collection": "cake",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.05000000074505806
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "red_velvet_cake": {
+      "collection": "red_velvet_cake",
+      "objects": [
+        "origin",
+        "sponge",
+        "frosting",
+        "back_frosting"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.06800000369548798
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "book": {
+      "collection": "book",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.029999999329447746
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.014999999664723873
+        ]
+      }
+    },
+    "newspaper": {
+      "collection": "newspaper",
+      "objects": [
+        "origin",
+        "body",
+        "fold"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.017999999225139618
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.012000000104308128
+        ]
+      }
+    },
+    "letter_envelope": {
+      "collection": "letter_envelope",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.004999999888241291
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.0024999999441206455
+        ]
+      }
+    },
+    "document_stack": {
+      "collection": "document_stack",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.019999999552965164
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.009999999776482582
+        ]
+      }
+    },
+    "phone_mobile": {
+      "collection": "phone_mobile",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.009999999776482582
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.004999999888241291
+        ]
+      }
+    },
+    "phone_landline": {
+      "collection": "phone_landline",
+      "objects": [
+        "origin",
+        "base",
+        "cradle",
+        "handset_body",
+        "handset_end_L",
+        "handset_end_R",
+        "dial"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.11999999731779099
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.10000000149011612
+        ]
+      }
+    },
+    "laptop": {
+      "collection": "laptop",
+      "objects": [
+        "origin",
+        "base",
+        "lid"
+      ],
+      "snap_points": {
+        "hinge": [
+          0.0,
+          0.0,
+          0.014999999664723873
+        ],
+        "keyboard": [
+          0.0,
+          -0.10999999940395355,
+          0.019999999552965164
+        ],
+        "screen_center": [
+          0.0,
+          -0.07000000029802322,
+          0.20000000298023224
+        ]
+      }
+    },
+    "camera_slr": {
+      "collection": "camera_slr",
+      "objects": [
+        "origin",
+        "body",
+        "lens",
+        "prism",
+        "shutter"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.125
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.054999999701976776,
+          0.0,
+          0.05000000074505806
+        ],
+        "grip_lens": [
+          0.0,
+          0.07500000298023224,
+          0.05000000074505806
+        ]
+      }
+    },
+    "handgun": {
+      "collection": "handgun",
+      "objects": [
+        "origin",
+        "slide",
+        "grip",
+        "guard"
+      ],
+      "snap_points": {
+        "grip": [
+          -0.05999999865889549,
+          0.0,
+          0.0
+        ],
+        "muzzle": [
+          0.09000000357627869,
+          0.0,
+          0.029999999329447746
+        ]
+      }
+    },
+    "knife_kitchen": {
+      "collection": "knife_kitchen",
+      "objects": [
+        "origin",
+        "handle",
+        "bolster",
+        "blade"
+      ],
+      "snap_points": {
+        "tip": [
+          0.18000000715255737,
+          0.0,
+          0.013000000268220901
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          -0.05000000074505806,
+          0.0,
+          0.012500000186264515
+        ]
+      }
+    },
+    "briefcase": {
+      "collection": "briefcase",
+      "objects": [
+        "origin",
+        "body",
+        "handle_top",
+        "handle_post_L",
+        "handle_post_R",
+        "latch_L",
+        "latch_R"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.38999998569488525
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.3799999952316284
+        ]
+      }
+    },
+    "handbag": {
+      "collection": "handbag",
+      "objects": [
+        "origin",
+        "body",
+        "strap",
+        "clasp"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.41999998688697815
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.3199999928474426
+        ]
+      }
+    },
+    "backpack": {
+      "collection": "backpack",
+      "objects": [
+        "origin",
+        "body",
+        "top_loop",
+        "strap_L",
+        "strap_R",
+        "pocket"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.49000000953674316
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.4699999988079071
+        ]
+      }
+    },
+    "cigarette": {
+      "collection": "cigarette",
+      "objects": [
+        "origin",
+        "body",
+        "filter"
+      ],
+      "snap_points": {
+        "tip": [
+          0.03999999910593033,
+          0.0,
+          0.004000000189989805
+        ],
+        "filter_end": [
+          -0.04500000178813934,
+          0.0,
+          0.0044999998062849045
+        ],
+        "grip": [
+          -0.02500000037252903,
+          0.0,
+          0.0044999998062849045
+        ]
+      }
+    },
+    "lighter": {
+      "collection": "lighter",
+      "objects": [
+        "origin",
+        "body",
+        "hood",
+        "wheel"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.0820000022649765
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.03500000014901161
+        ]
+      }
+    },
+    "pen": {
+      "collection": "pen",
+      "objects": [
+        "origin",
+        "barrel",
+        "cap",
+        "clip"
+      ],
+      "snap_points": {
+        "tip": [
+          -0.06499999761581421,
+          0.0,
+          0.004999999888241291
+        ],
+        "top": [
+          0.07500000298023224,
+          0.0,
+          0.004999999888241291
+        ],
+        "grip": [
+          -0.03999999910593033,
+          0.0,
+          0.004999999888241291
+        ]
+      }
+    },
+    "notepad": {
+      "collection": "notepad",
+      "objects": [
+        "origin",
+        "body",
+        "spiral"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.019999999552965164
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.012000000104308128
+        ]
+      }
+    },
+    "keys_on_ring": {
+      "collection": "keys_on_ring",
+      "objects": [
+        "origin",
+        "ring",
+        "key_1",
+        "key_2"
+      ],
+      "snap_points": {
+        "grip": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "top": [
+          0.0,
+          0.0,
+          0.004999999888241291
+        ]
+      }
+    },
+    "framed_photo": {
+      "collection": "framed_photo",
+      "objects": [
+        "origin",
+        "body",
+        "stand"
+      ],
+      "snap_points": {
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.06499999761581421
+        ]
+      }
+    },
+    "suitcase_wheeled": {
+      "collection": "suitcase_wheeled",
+      "objects": [
+        "origin",
+        "body",
+        "wheel_L",
+        "wheel_R",
+        "handle_post_L",
+        "handle_post_R",
+        "handle_grip",
+        "carry_handle"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          1.2050000429153442
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          1.1924999952316284
+        ]
+      }
+    },
+    "sedan": {
+      "collection": "sedan",
+      "objects": [
+        "origin",
+        "chassis",
+        "wheel_front_R",
+        "wheel_rear_R",
+        "wheel_front_L",
+        "wheel_rear_L",
+        "cabin"
+      ],
+      "snap_points": {
+        "door_driver": [
+          -0.8999999761581421,
+          0.4000000059604645,
+          0.5
+        ],
+        "door_passenger": [
+          0.8999999761581421,
+          0.4000000059604645,
+          0.5
+        ],
+        "seat_driver": [
+          -0.4000000059604645,
+          0.4000000059604645,
+          0.5
+        ],
+        "seat_passenger": [
+          0.4000000059604645,
+          0.4000000059604645,
+          0.5
+        ]
+      }
+    },
+    "suv_van": {
+      "collection": "suv_van",
+      "objects": [
+        "origin",
+        "chassis",
+        "wheel_front_R",
+        "wheel_rear_R",
+        "wheel_front_L",
+        "wheel_rear_L",
+        "cabin"
+      ],
+      "snap_points": {
+        "door_driver": [
+          -1.0,
+          0.5,
+          0.6000000238418579
+        ],
+        "door_passenger": [
+          1.0,
+          0.5,
+          0.6000000238418579
+        ],
+        "door_rear_L": [
+          -1.0,
+          -1.0,
+          0.6000000238418579
+        ],
+        "door_rear_R": [
+          1.0,
+          -1.0,
+          0.6000000238418579
+        ],
+        "seat_driver": [
+          -0.44999998807907104,
+          0.5,
+          0.699999988079071
+        ],
+        "seat_passenger": [
+          0.44999998807907104,
+          0.5,
+          0.699999988079071
+        ]
+      }
+    },
+    "bicycle": {
+      "collection": "bicycle",
+      "objects": [
+        "origin",
+        "wheel_front",
+        "wheel_rear",
+        "frame_top",
+        "frame_seat",
+        "frame_down",
+        "fork",
+        "handlebar",
+        "seat",
+        "pedal_L",
+        "pedal_R"
+      ],
+      "snap_points": {
+        "seat": [
+          -0.20000000298023224,
+          0.0,
+          1.0399999618530273
+        ],
+        "handlebars": [
+          0.5249999761581421,
+          0.0,
+          0.949999988079071
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "car_interior_front": {
+      "collection": "car_interior_front",
+      "objects": [
+        "origin",
+        "floor",
+        "dashboard",
+        "seat_driver_base",
+        "seat_driver_back",
+        "seat_passenger_base",
+        "seat_passenger_back",
+        "steering_wheel",
+        "windshield_frame"
+      ],
+      "snap_points": {
+        "seat_driver": [
+          -0.4000000059604645,
+          -0.10000000149011612,
+          0.550000011920929
+        ],
+        "seat_passenger": [
+          0.4000000059604645,
+          -0.10000000149011612,
+          0.550000011920929
+        ]
+      }
+    },
+    "streetlamp": {
+      "collection": "streetlamp",
+      "objects": [
+        "origin",
+        "base",
+        "post",
+        "head"
+      ],
+      "snap_points": {
+        "light_source": [
+          0.0,
+          0.0,
+          4.599999904632568
+        ]
+      }
+    },
+    "trash_can": {
+      "collection": "trash_can",
+      "objects": [
+        "origin",
+        "body",
+        "lid"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          1.0399999618530273
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "tree_deciduous": {
+      "collection": "tree_deciduous",
+      "objects": [
+        "origin",
+        "trunk",
+        "canopy"
+      ],
+      "snap_points": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "tree_evergreen": {
+      "collection": "tree_evergreen",
+      "objects": [
+        "origin",
+        "trunk",
+        "canopy"
+      ],
+      "snap_points": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bush": {
+      "collection": "bush",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "mailbox": {
+      "collection": "mailbox",
+      "objects": [
+        "origin",
+        "post",
+        "plate",
+        "body",
+        "door",
+        "flag"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          1.1799999475479126
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "fire_hydrant": {
+      "collection": "fire_hydrant",
+      "objects": [
+        "origin",
+        "flange",
+        "body",
+        "cap",
+        "bolt",
+        "outlet_L",
+        "outlet_R"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.6700000166893005
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bus_stop_shelter": {
+      "collection": "bus_stop_shelter",
+      "objects": [
+        "origin",
+        "roof",
+        "back",
+        "side_L",
+        "side_R",
+        "bench",
+        "bench_leg_L",
+        "bench_leg_R"
+      ],
+      "snap_points": {
+        "seat_L": [
+          -0.625,
+          -0.4000000059604645,
+          0.44999998807907104
+        ],
+        "seat_C": [
+          0.0,
+          -0.4000000059604645,
+          0.44999998807907104
+        ],
+        "seat_R": [
+          0.625,
+          -0.4000000059604645,
+          0.44999998807907104
+        ],
+        "entrance": [
+          0.0,
+          0.6000000238418579,
+          0.0
+        ]
+      }
+    },
+    "phone_booth": {
+      "collection": "phone_booth",
+      "objects": [
+        "origin",
+        "base",
+        "post_LB",
+        "post_LF",
+        "post_RB",
+        "post_RF",
+        "back_wall",
+        "glass_L",
+        "glass_R",
+        "roof",
+        "phone_box",
+        "receiver"
+      ],
+      "snap_points": {
+        "entrance": [
+          0.0,
+          0.44999998807907104,
+          0.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.10000000149011612
+        ],
+        "phone": [
+          0.0,
+          -0.25,
+          1.2999999523162842
+        ]
+      }
+    },
+    "picnic_table": {
+      "collection": "picnic_table",
+      "objects": [
+        "origin",
+        "top",
+        "seat_S",
+        "seat_N",
+        "post_LS",
+        "post_LN",
+        "post_RS",
+        "post_RN",
+        "rail_L",
+        "rail_R"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "seat_N_L": [
+          -0.6000000238418579,
+          0.550000011920929,
+          0.44999998807907104
+        ],
+        "seat_S_L": [
+          -0.6000000238418579,
+          -0.550000011920929,
+          0.44999998807907104
+        ],
+        "seat_N_C": [
+          0.0,
+          0.550000011920929,
+          0.44999998807907104
+        ],
+        "seat_S_C": [
+          0.0,
+          -0.550000011920929,
+          0.44999998807907104
+        ],
+        "seat_N_R": [
+          0.6000000238418579,
+          0.550000011920929,
+          0.44999998807907104
+        ],
+        "seat_S_R": [
+          0.6000000238418579,
+          -0.550000011920929,
+          0.44999998807907104
+        ]
+      }
+    },
+    "floor_lamp": {
+      "collection": "floor_lamp",
+      "objects": [
+        "origin",
+        "base",
+        "pole",
+        "shade"
+      ],
+      "snap_points": {
+        "light_source": [
+          0.0,
+          0.0,
+          1.4500000476837158
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "table_lamp": {
+      "collection": "table_lamp",
+      "objects": [
+        "origin",
+        "base",
+        "pole",
+        "shade"
+      ],
+      "snap_points": {
+        "light_source": [
+          0.0,
+          0.0,
+          0.36000001430511475
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pendant_anchor": {
+      "collection": "pendant_anchor",
+      "objects": [
+        "origin",
+        "ceiling_cap",
+        "cable",
+        "shade"
+      ],
+      "snap_points": {
+        "light_source": [
+          0.0,
+          0.0,
+          -0.949999988079071
+        ],
+        "ceiling_anchor": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "wall_sconce": {
+      "collection": "wall_sconce",
+      "objects": [
+        "origin",
+        "backplate",
+        "shade"
+      ],
+      "snap_points": {
+        "light_source": [
+          0.0,
+          0.10000000149011612,
+          1.7000000476837158
+        ],
+        "wall_anchor": [
+          0.0,
+          0.0,
+          1.600000023841858
+        ]
+      }
+    },
+    "candle": {
+      "collection": "candle",
+      "objects": [
+        "origin",
+        "body",
+        "wick"
+      ],
+      "snap_points": {
+        "flame": [
+          0.0,
+          0.0,
+          0.20499999821186066
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "votive": {
+      "collection": "votive",
+      "objects": [
+        "origin",
+        "body",
+        "wax"
+      ],
+      "snap_points": {
+        "flame": [
+          0.0,
+          0.0,
+          0.07000000029802322
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "tv_flatscreen": {
+      "collection": "tv_flatscreen",
+      "objects": [
+        "origin",
+        "stand_base",
+        "stand_neck",
+        "screen"
+      ],
+      "snap_points": {
+        "screen_center": [
+          0.0,
+          0.0,
+          0.5799999833106995
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "computer_monitor": {
+      "collection": "computer_monitor",
+      "objects": [
+        "origin",
+        "stand_base",
+        "stand_neck",
+        "screen"
+      ],
+      "snap_points": {
+        "screen_center": [
+          0.0,
+          0.0,
+          0.3799999952316284
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "toilet": {
+      "collection": "toilet",
+      "objects": [
+        "origin",
+        "bowl",
+        "tank",
+        "lid",
+        "tank_top"
+      ],
+      "snap_points": {
+        "seat": [
+          0.0,
+          0.05000000074505806,
+          0.41999998688697815
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front": [
+          0.0,
+          0.4000000059604645,
+          0.0
+        ]
+      }
+    },
+    "sink_pedestal": {
+      "collection": "sink_pedestal",
+      "objects": [
+        "origin",
+        "pedestal",
+        "basin",
+        "faucet",
+        "spout"
+      ],
+      "snap_points": {
+        "basin_top": [
+          0.0,
+          0.0,
+          0.800000011920929
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "front": [
+          0.0,
+          0.44999998807907104,
+          0.0
+        ]
+      }
+    },
+    "sink_kitchen": {
+      "collection": "sink_kitchen",
+      "objects": [
+        "origin",
+        "body",
+        "top",
+        "basin",
+        "faucet",
+        "spout"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.9399999976158142
+        ],
+        "basin": [
+          0.0,
+          0.0,
+          0.9399999976158142
+        ],
+        "front": [
+          0.0,
+          0.625,
+          0.0
+        ]
+      }
+    },
+    "bathtub": {
+      "collection": "bathtub",
+      "objects": [
+        "origin",
+        "body",
+        "basin",
+        "faucet",
+        "shower_head"
+      ],
+      "snap_points": {
+        "rim": [
+          0.0,
+          0.0,
+          0.550000011920929
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "entry": [
+          0.0,
+          1.0499999523162842,
+          0.0
+        ]
+      }
+    },
+    "refrigerator": {
+      "collection": "refrigerator",
+      "objects": [
+        "origin",
+        "body",
+        "door_freezer",
+        "door_fridge",
+        "handle_top",
+        "handle_bot"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          1.7999999523162842
+        ],
+        "door": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "front": [
+          0.0,
+          0.8500000238418579,
+          0.0
+        ]
+      }
+    },
+    "stove": {
+      "collection": "stove",
+      "objects": [
+        "origin",
+        "body",
+        "cooktop",
+        "burner_LB",
+        "burner_LF",
+        "burner_RB",
+        "burner_RF",
+        "oven_door",
+        "handle",
+        "controls"
+      ],
+      "snap_points": {
+        "cooktop": [
+          0.0,
+          0.0,
+          0.9300000071525574
+        ],
+        "front": [
+          0.0,
+          0.699999988079071,
+          0.0
+        ]
+      }
+    },
+    "hospital_bed": {
+      "collection": "hospital_bed",
+      "objects": [
+        "origin",
+        "frame",
+        "mattress_foot",
+        "mattress_head",
+        "headboard",
+        "rail_L",
+        "rail_R",
+        "wheel_LB",
+        "wheel_LF",
+        "wheel_RB",
+        "wheel_RF"
+      ],
+      "snap_points": {
+        "pillow": [
+          0.0,
+          -0.75,
+          0.949999988079071
+        ],
+        "foot": [
+          0.0,
+          0.8500000238418579,
+          0.8500000238418579
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.8500000238418579
+        ],
+        "bedside_L": [
+          -0.675000011920929,
+          0.0,
+          0.550000011920929
+        ],
+        "bedside_R": [
+          0.675000011920929,
+          0.0,
+          0.550000011920929
+        ]
+      }
+    },
+    "iv_stand": {
+      "collection": "iv_stand",
+      "objects": [
+        "origin",
+        "iv_post",
+        "iv_spoke_0",
+        "iv_spoke_1",
+        "iv_spoke_2",
+        "iv_spoke_3",
+        "iv_spoke_4",
+        "pole",
+        "crossbar",
+        "hook_L",
+        "hook_R"
+      ],
+      "snap_points": {
+        "hook_L": [
+          -0.12999999523162842,
+          0.0,
+          1.6200000047683716
+        ],
+        "hook_R": [
+          0.12999999523162842,
+          0.0,
+          1.6200000047683716
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "wheelchair": {
+      "collection": "wheelchair",
+      "objects": [
+        "origin",
+        "seat_pad",
+        "backrest",
+        "push_handle_L",
+        "push_handle_R",
+        "arm_L",
+        "arm_R",
+        "wheel_rear_L",
+        "wheel_rear_R",
+        "wheel_front_L",
+        "wheel_front_R",
+        "footrest_L",
+        "footrest_R"
+      ],
+      "snap_points": {
+        "seat": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "back_rest": [
+          0.0,
+          -0.18000000715255737,
+          0.800000011920929
+        ],
+        "handles": [
+          0.0,
+          -0.2199999988079071,
+          1.149999976158142
+        ]
+      }
+    },
+    "gurney": {
+      "collection": "gurney",
+      "objects": [
+        "origin",
+        "frame",
+        "mattress",
+        "pillow",
+        "rail_L",
+        "rail_R",
+        "wheel_LB",
+        "wheel_LF",
+        "wheel_RB",
+        "wheel_RF"
+      ],
+      "snap_points": {
+        "pillow": [
+          0.0,
+          -0.800000011920929,
+          1.0499999523162842
+        ],
+        "foot": [
+          0.0,
+          0.800000011920929,
+          0.949999988079071
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.949999988079071
+        ]
+      }
+    },
+    "exam_stool": {
+      "collection": "exam_stool",
+      "objects": [
+        "origin",
+        "seat_pad",
+        "post",
+        "spoke_0",
+        "spoke_1",
+        "spoke_2",
+        "spoke_3",
+        "spoke_4"
+      ],
+      "snap_points": {
+        "seat": [
+          0.0,
+          0.0,
+          0.550000011920929
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bar_counter": {
+      "collection": "bar_counter",
+      "objects": [
+        "origin",
+        "body",
+        "top",
+        "foot_rail"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          1.149999976158142
+        ],
+        "stool_L": [
+          -1.0,
+          0.625,
+          0.0
+        ],
+        "stool_C": [
+          0.0,
+          0.625,
+          0.0
+        ],
+        "stool_R": [
+          1.0,
+          0.625,
+          0.0
+        ]
+      }
+    },
+    "booth_seat": {
+      "collection": "booth_seat",
+      "objects": [
+        "origin",
+        "seat",
+        "backrest",
+        "base"
+      ],
+      "snap_points": {
+        "seat_L": [
+          -0.5,
+          0.0,
+          0.44999998807907104
+        ],
+        "back_rest_L": [
+          -0.5,
+          -0.125,
+          0.8500000238418579
+        ],
+        "seat_C": [
+          0.0,
+          0.0,
+          0.44999998807907104
+        ],
+        "back_rest_C": [
+          0.0,
+          -0.125,
+          0.8500000238418579
+        ],
+        "seat_R": [
+          0.5,
+          0.0,
+          0.44999998807907104
+        ],
+        "back_rest_R": [
+          0.5,
+          -0.125,
+          0.8500000238418579
+        ]
+      }
+    },
+    "conference_table": {
+      "collection": "conference_table",
+      "objects": [
+        "origin",
+        "top",
+        "pedestal_L",
+        "pedestal_R"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "seat_E": [
+          2.0,
+          0.0,
+          0.0
+        ],
+        "seat_W": [
+          -2.0,
+          0.0,
+          0.0
+        ],
+        "seat_N1": [
+          -1.0499999523162842,
+          1.100000023841858,
+          0.0
+        ],
+        "seat_S1": [
+          -1.0499999523162842,
+          -1.100000023841858,
+          0.0
+        ],
+        "seat_N2": [
+          -0.3499999940395355,
+          1.100000023841858,
+          0.0
+        ],
+        "seat_S2": [
+          -0.3499999940395355,
+          -1.100000023841858,
+          0.0
+        ],
+        "seat_N3": [
+          0.3499999940395355,
+          1.100000023841858,
+          0.0
+        ],
+        "seat_S3": [
+          0.3499999940395355,
+          -1.100000023841858,
+          0.0
+        ],
+        "seat_N4": [
+          1.0499999523162842,
+          1.100000023841858,
+          0.0
+        ],
+        "seat_S4": [
+          1.0499999523162842,
+          -1.100000023841858,
+          0.0
+        ]
+      }
+    },
+    "whiteboard": {
+      "collection": "whiteboard",
+      "objects": [
+        "origin",
+        "body",
+        "tray"
+      ],
+      "snap_points": {
+        "center": [
+          0.0,
+          0.0,
+          1.600000023841858
+        ],
+        "wall_anchor": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "tray": [
+          0.0,
+          0.054999999701976776,
+          1.0199999809265137
+        ]
+      }
+    },
+    "cubicle_partition": {
+      "collection": "cubicle_partition",
+      "objects": [
+        "origin",
+        "body",
+        "foot_L",
+        "foot_R"
+      ],
+      "snap_points": {
+        "start": [
+          -0.6000000238418579,
+          0.0,
+          0.0
+        ],
+        "end": [
+          0.6000000238418579,
+          0.0,
+          0.0
+        ],
+        "top": [
+          0.0,
+          0.0,
+          1.600000023841858
+        ]
+      }
+    },
+    "character_seated_at_table": {
+      "collection": "character_seated_at_table",
+      "objects": [
+        "origin",
+        "pelvis",
+        "torso",
+        "neck",
+        "head",
+        "eye_l",
+        "eye_r",
+        "nose",
+        "mouth",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "shoe_l",
+        "thigh_r",
+        "shin_r",
+        "shoe_r"
+      ],
+      "snap_points": {
+        "hips": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "eye": [
+          0.0,
+          0.15000000596046448,
+          1.2699999809265137
+        ],
+        "head": [
+          0.0,
+          0.07000000029802322,
+          1.3600000143051147
+        ],
+        "mouth": [
+          0.0,
+          0.20000000298023224,
+          1.2100000381469727
+        ],
+        "hand_l": [
+          -0.18000000715255737,
+          0.5799999833106995,
+          0.7799999713897705
+        ],
+        "hand_r": [
+          0.18000000715255737,
+          0.5799999833106995,
+          0.7799999713897705
+        ]
+      }
+    },
+    "character_seated": {
+      "collection": "character_seated",
+      "objects": [
+        "origin",
+        "pelvis",
+        "torso",
+        "neck",
+        "head",
+        "eye_l",
+        "eye_r",
+        "nose",
+        "mouth",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "shoe_l",
+        "thigh_r",
+        "shin_r",
+        "shoe_r"
+      ],
+      "snap_points": {
+        "hips": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "eye": [
+          0.0,
+          0.15000000596046448,
+          1.2699999809265137
+        ],
+        "head": [
+          0.0,
+          0.07000000029802322,
+          1.3600000143051147
+        ],
+        "mouth": [
+          0.0,
+          0.20000000298023224,
+          1.2100000381469727
+        ],
+        "hand_l": [
+          -0.07000000029802322,
+          0.20000000298023224,
+          0.5899999737739563
+        ],
+        "hand_r": [
+          0.07000000029802322,
+          0.20000000298023224,
+          0.5899999737739563
+        ]
+      }
+    },
+    "character_standing": {
+      "collection": "character_standing",
+      "objects": [
+        "origin",
+        "pelvis",
+        "torso",
+        "neck",
+        "head",
+        "eye_l",
+        "eye_r",
+        "nose",
+        "mouth",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "shoe_l",
+        "thigh_r",
+        "shin_r",
+        "shoe_r"
+      ],
+      "snap_points": {
+        "hips": [
+          0.0,
+          0.0,
+          0.8700000047683716
+        ],
+        "eye": [
+          0.0,
+          0.07999999821186066,
+          1.6399999856948853
+        ],
+        "head": [
+          0.0,
+          0.0,
+          1.7300000190734863
+        ],
+        "mouth": [
+          0.0,
+          0.12999999523162842,
+          1.5800000429153442
+        ],
+        "hand_l": [
+          -0.23000000417232513,
+          0.05000000074505806,
+          0.8500000238418579
+        ],
+        "hand_r": [
+          0.23000000417232513,
+          0.05000000074505806,
+          0.8500000238418579
+        ],
+        "foot_l": [
+          -0.10999999940395355,
+          0.05999999865889549,
+          0.0
+        ],
+        "foot_r": [
+          0.10999999940395355,
+          0.05999999865889549,
+          0.0
+        ]
+      }
+    },
+    "central_work_table": {
+      "collection": "central_work_table",
+      "objects": [
+        "origin",
+        "top",
+        "pedestal",
+        "base"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.8500000238418579
+        ],
+        "stand_n": [
+          0.0,
+          0.800000011920929,
+          0.0
+        ],
+        "stand_s": [
+          0.0,
+          -0.800000011920929,
+          0.0
+        ],
+        "stand_e": [
+          0.800000011920929,
+          0.0,
+          0.0
+        ],
+        "stand_w": [
+          -0.800000011920929,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "judge_bench": {
+      "collection": "judge_bench",
+      "objects": [
+        "origin",
+        "platform",
+        "bench_body",
+        "bench_top"
+      ],
+      "snap_points": {
+        "judge_position": [
+          0.0,
+          0.949999988079071,
+          0.4000000059604645
+        ],
+        "top_surface": [
+          0.0,
+          0.25,
+          1.2000000476837158
+        ],
+        "front_face": [
+          0.0,
+          0.0,
+          0.800000011920929
+        ]
+      }
+    },
+    "witness_stand": {
+      "collection": "witness_stand",
+      "objects": [
+        "origin",
+        "platform",
+        "front_panel",
+        "side_panel_l",
+        "side_panel_r"
+      ],
+      "snap_points": {
+        "witness_seat": [
+          0.0,
+          0.5249999761581421,
+          0.20000000298023224
+        ],
+        "front_face": [
+          0.0,
+          0.0,
+          0.6000000238418579
+        ]
+      }
+    },
+    "jury_box": {
+      "collection": "jury_box",
+      "objects": [
+        "origin",
+        "front_panel",
+        "side_panel_l",
+        "side_panel_r",
+        "back_panel"
+      ],
+      "snap_points": {
+        "seat_01": [
+          -0.75,
+          0.75,
+          0.0
+        ],
+        "seat_02": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "seat_03": [
+          0.75,
+          0.75,
+          0.0
+        ],
+        "seat_04": [
+          -0.75,
+          1.2999999523162842,
+          0.0
+        ],
+        "seat_05": [
+          0.0,
+          1.2999999523162842,
+          0.0
+        ],
+        "seat_06": [
+          0.75,
+          1.2999999523162842,
+          0.0
+        ]
+      }
+    },
+    "counsel_table": {
+      "collection": "counsel_table",
+      "objects": [
+        "origin",
+        "top",
+        "leg_nn",
+        "leg_np",
+        "leg_pn",
+        "leg_pp"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.75
+        ],
+        "seat_facing_pos": [
+          0.0,
+          -0.75,
+          0.0
+        ],
+        "seat_facing_neg": [
+          0.0,
+          0.75,
+          0.0
+        ]
+      }
+    },
+    "podium": {
+      "collection": "podium",
+      "objects": [
+        "origin",
+        "body",
+        "reading_surface"
+      ],
+      "snap_points": {
+        "speaker_position": [
+          0.0,
+          -0.30000001192092896,
+          0.0
+        ],
+        "front_face": [
+          0.0,
+          0.20000000298023224,
+          0.550000011920929
+        ],
+        "top_surface": [
+          0.0,
+          0.0,
+          1.100000023841858
+        ]
+      }
+    },
+    "character_mid_stride": {
+      "collection": "character_mid_stride",
+      "objects": [
+        "origin",
+        "pelvis",
+        "torso",
+        "neck",
+        "head",
+        "eye_l",
+        "eye_r",
+        "nose",
+        "mouth",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "shoe_l",
+        "thigh_r",
+        "shin_r",
+        "shoe_r"
+      ],
+      "snap_points": {
+        "hips": [
+          0.0,
+          0.0,
+          0.8700000047683716
+        ],
+        "eye": [
+          0.0,
+          0.07999999821186066,
+          1.6399999856948853
+        ],
+        "head": [
+          0.0,
+          0.0,
+          1.7300000190734863
+        ],
+        "mouth": [
+          0.0,
+          0.12999999523162842,
+          1.5800000429153442
+        ],
+        "hand_l": [
+          -0.18000000715255737,
+          0.3499999940395355,
+          1.0099999904632568
+        ],
+        "hand_r": [
+          0.20999999344348907,
+          -0.20000000298023224,
+          0.9599999785423279
+        ],
+        "foot_l": [
+          -0.10999999940395355,
+          -0.11999999731779099,
+          0.0
+        ],
+        "foot_r": [
+          0.10999999940395355,
+          0.46000000834465027,
+          0.18000000715255737
+        ]
+      }
+    },
+    "character_standing_aiming": {
+      "collection": "character_standing_aiming",
+      "objects": [
+        "origin",
+        "pelvis",
+        "torso",
+        "neck",
+        "head",
+        "eye_l",
+        "eye_r",
+        "nose",
+        "mouth",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "shoe_l",
+        "thigh_r",
+        "shin_r",
+        "shoe_r",
+        "pistol_grip",
+        "pistol_slide"
+      ],
+      "snap_points": {
+        "hips": [
+          0.0,
+          0.0,
+          0.8700000047683716
+        ],
+        "eye": [
+          0.0,
+          0.07999999821186066,
+          1.6399999856948853
+        ],
+        "head": [
+          0.0,
+          0.0,
+          1.7300000190734863
+        ],
+        "mouth": [
+          0.0,
+          0.12999999523162842,
+          1.5800000429153442
+        ],
+        "hand_l": [
+          -0.23000000417232513,
+          0.05000000074505806,
+          0.8500000238418579
+        ],
+        "hand_r": [
+          0.18000000715255737,
+          0.5,
+          1.4900000095367432
+        ],
+        "foot_l": [
+          -0.10999999940395355,
+          0.05999999865889549,
+          0.0
+        ],
+        "foot_r": [
+          0.10999999940395355,
+          0.05999999865889549,
+          0.0
+        ],
+        "aim": [
+          0.18000000715255737,
+          0.699999988079071,
+          1.5099999904632568
+        ]
+      }
+    },
+    "character_lying_supine": {
+      "collection": "character_lying_supine",
+      "objects": [
+        "origin",
+        "pelvis",
+        "torso",
+        "neck",
+        "head",
+        "eye_l",
+        "eye_r",
+        "nose",
+        "mouth",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "foot_l",
+        "thigh_r",
+        "shin_r",
+        "foot_r"
+      ],
+      "snap_points": {
+        "hips": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "eye": [
+          0.0,
+          -0.7400000095367432,
+          0.3100000023841858
+        ],
+        "head": [
+          0.0,
+          -0.7799999713897705,
+          0.3199999928474426
+        ],
+        "chest": [
+          0.0,
+          -0.30000001192092896,
+          0.2199999988079071
+        ],
+        "mouth": [
+          0.0,
+          -0.7200000286102295,
+          0.27000001072883606
+        ],
+        "foot_l": [
+          -0.10000000149011612,
+          0.9300000071525574,
+          0.07999999821186066
+        ],
+        "foot_r": [
+          0.10000000149011612,
+          0.9300000071525574,
+          0.07999999821186066
+        ]
+      }
+    },
+    "character_seated_at_bar": {
+      "collection": "character_seated_at_bar",
+      "objects": [
+        "origin",
+        "pelvis",
+        "torso",
+        "neck",
+        "head",
+        "eye_l",
+        "eye_r",
+        "nose",
+        "mouth",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "shoe_l",
+        "thigh_r",
+        "shin_r",
+        "shoe_r"
+      ],
+      "snap_points": {
+        "hips": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "eye": [
+          0.0,
+          0.15000000596046448,
+          1.2699999809265137
+        ],
+        "head": [
+          0.0,
+          0.07000000029802322,
+          1.3600000143051147
+        ],
+        "mouth": [
+          0.0,
+          0.20000000298023224,
+          1.2100000381469727
+        ],
+        "hand_l": [
+          -0.18000000715255737,
+          0.5799999833106995,
+          0.8700000047683716
+        ],
+        "hand_r": [
+          0.18000000715255737,
+          0.5799999833106995,
+          0.8700000047683716
+        ]
+      }
+    },
+    "character_seated_phone_call_r": {
+      "collection": "character_seated_phone_call_r",
+      "objects": [
+        "origin",
+        "pelvis",
+        "torso",
+        "neck",
+        "head",
+        "eye_l",
+        "eye_r",
+        "nose",
+        "mouth",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "shoe_l",
+        "thigh_r",
+        "shin_r",
+        "shoe_r"
+      ],
+      "snap_points": {
+        "hips": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "eye": [
+          0.0,
+          0.15000000596046448,
+          1.2699999809265137
+        ],
+        "head": [
+          0.0,
+          0.07000000029802322,
+          1.3600000143051147
+        ],
+        "mouth": [
+          0.0,
+          0.20000000298023224,
+          1.2100000381469727
+        ],
+        "hand_l": [
+          -0.07000000029802322,
+          0.20000000298023224,
+          0.5899999737739563
+        ],
+        "hand_r": [
+          0.20999999344348907,
+          0.05000000074505806,
+          1.2899999618530273
+        ]
+      }
+    },
+    "character_seated_at_table_phone_call_r": {
+      "collection": "character_seated_at_table_phone_call_r",
+      "objects": [
+        "origin",
+        "pelvis",
+        "torso",
+        "neck",
+        "head",
+        "eye_l",
+        "eye_r",
+        "nose",
+        "mouth",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "shoe_l",
+        "thigh_r",
+        "shin_r",
+        "shoe_r"
+      ],
+      "snap_points": {
+        "hips": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "eye": [
+          0.0,
+          0.15000000596046448,
+          1.2699999809265137
+        ],
+        "head": [
+          0.0,
+          0.07000000029802322,
+          1.3600000143051147
+        ],
+        "mouth": [
+          0.0,
+          0.20000000298023224,
+          1.2100000381469727
+        ],
+        "hand_l": [
+          -0.18000000715255737,
+          0.5799999833106995,
+          0.7799999713897705
+        ],
+        "hand_r": [
+          0.20999999344348907,
+          0.05000000074505806,
+          1.2899999618530273
+        ]
+      }
+    },
+    "couch": {
+      "collection": "couch",
+      "objects": [
+        "origin",
+        "base",
+        "seat",
+        "backrest",
+        "arm_L",
+        "arm_R"
+      ],
+      "snap_points": {
+        "seat_left": [
+          -0.5249999761581421,
+          0.05000000074505806,
+          0.41999998688697815
+        ],
+        "seat_right": [
+          0.5249999761581421,
+          0.05000000074505806,
+          0.41999998688697815
+        ]
+      }
+    },
+    "park_bench": {
+      "collection": "park_bench",
+      "objects": [
+        "origin",
+        "slat_0",
+        "slat_1",
+        "slat_2",
+        "backslat_0",
+        "backslat_1",
+        "end_frame_L",
+        "end_frame_R"
+      ],
+      "snap_points": {
+        "seat_left": [
+          -0.375,
+          0.05000000074505806,
+          0.44999998807907104
+        ],
+        "seat_right": [
+          0.375,
+          0.05000000074505806,
+          0.44999998807907104
+        ]
+      }
+    },
+    "bed": {
+      "collection": "bed",
+      "objects": [
+        "origin",
+        "frame",
+        "mattress",
+        "headboard",
+        "pillow_block"
+      ],
+      "snap_points": {
+        "pillow": [
+          0.0,
+          -0.699999988079071,
+          0.6499999761581421
+        ],
+        "foot": [
+          0.0,
+          0.75,
+          0.550000011920929
+        ],
+        "center": [
+          0.0,
+          0.0,
+          0.550000011920929
+        ],
+        "seat": [
+          0.699999988079071,
+          0.0,
+          0.550000011920929
+        ],
+        "bedside_L": [
+          -1.0,
+          0.0,
+          0.550000011920929
+        ],
+        "bedside_R": [
+          1.0,
+          0.0,
+          0.550000011920929
+        ]
+      }
+    },
+    "dining_table_long": {
+      "collection": "dining_table_long",
+      "objects": [
+        "origin",
+        "top",
+        "dtl_leg_nn",
+        "dtl_leg_np",
+        "dtl_leg_pn",
+        "dtl_leg_pp"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.7400000095367432
+        ],
+        "seat_E1": [
+          0.800000011920929,
+          -0.800000011920929,
+          0.0
+        ],
+        "seat_W1": [
+          -0.800000011920929,
+          -0.800000011920929,
+          0.0
+        ],
+        "seat_E2": [
+          0.800000011920929,
+          0.0,
+          0.0
+        ],
+        "seat_W2": [
+          -0.800000011920929,
+          0.0,
+          0.0
+        ],
+        "seat_E3": [
+          0.800000011920929,
+          0.800000011920929,
+          0.0
+        ],
+        "seat_W3": [
+          -0.800000011920929,
+          0.800000011920929,
+          0.0
+        ],
+        "seat_N": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "seat_S": [
+          0.0,
+          -1.5,
+          0.0
+        ]
+      }
+    },
+    "small_table": {
+      "collection": "small_table",
+      "objects": [
+        "origin",
+        "top",
+        "st_leg_nn",
+        "st_leg_np",
+        "st_leg_pn",
+        "st_leg_pp"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.7400000095367432
+        ]
+      }
+    },
+    "overbed_table": {
+      "collection": "overbed_table",
+      "objects": [
+        "origin",
+        "foot_base",
+        "post",
+        "arm",
+        "tray"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.22499999403953552,
+          0.949999988079071
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "coat_rack": {
+      "collection": "coat_rack",
+      "objects": [
+        "origin",
+        "post",
+        "foot_0",
+        "foot_1",
+        "foot_2",
+        "hook_0",
+        "hook_1",
+        "hook_2",
+        "hook_3",
+        "knob"
+      ],
+      "snap_points": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "top": [
+          0.0,
+          0.0,
+          1.7999999523162842
+        ]
+      }
+    },
+    "throw_pillow": {
+      "collection": "throw_pillow",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.15000000596046448
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "centerpiece_platter": {
+      "collection": "centerpiece_platter",
+      "objects": [
+        "origin",
+        "dish",
+        "well",
+        "contents"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.10000000149011612
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "door_frame": {
+      "collection": "door_frame",
+      "objects": [
+        "origin",
+        "jamb_L",
+        "jamb_R",
+        "header",
+        "threshold_strip",
+        "wall_stub_L",
+        "wall_stub_R"
+      ],
+      "snap_points": {
+        "threshold": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          1.024999976158142
+        ],
+        "hinge_L": [
+          -0.46000000834465027,
+          0.0,
+          0.0
+        ],
+        "hinge_R": [
+          0.46000000834465027,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "door": {
+      "collection": "door",
+      "objects": [
+        "origin",
+        "leaf",
+        "knob",
+        "knob_plate"
+      ],
+      "snap_points": {
+        "hinge": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "knob": [
+          0.7599999904632568,
+          0.019999999552965164,
+          0.949999988079071
+        ]
+      }
+    },
+    "car_proxy": {
+      "collection": "car_proxy",
+      "objects": [
+        "origin",
+        "chassis",
+        "cabin",
+        "hood",
+        "trunk",
+        "wheel_nn",
+        "wheel_pn",
+        "wheel_np",
+        "wheel_pp"
+      ],
+      "snap_points": {
+        "seat_driver": [
+          -0.44999998807907104,
+          0.4000000059604645,
+          0.4000000059604645
+        ],
+        "window_driver": [
+          -0.8999999761581421,
+          0.4000000059604645,
+          1.100000023841858
+        ]
+      }
+    },
+    "headstone": {
+      "collection": "headstone",
+      "objects": [
+        "origin",
+        "base",
+        "slab",
+        "arch",
+        "grave_mound"
+      ],
+      "snap_points": {
+        "inscription": [
+          0.0,
+          0.07500000298023224,
+          0.6299999952316284
+        ],
+        "grave_center": [
+          0.0,
+          1.125,
+          0.0
+        ],
+        "top": [
+          0.0,
+          0.0,
+          1.25
+        ]
+      }
+    },
+    "dumpster": {
+      "collection": "dumpster",
+      "objects": [
+        "origin",
+        "body",
+        "lid",
+        "wheel_nn",
+        "wheel_np",
+        "wheel_pn",
+        "wheel_pp"
+      ],
+      "snap_points": {
+        "front": [
+          0.0,
+          0.6000000238418579,
+          0.699999988079071
+        ],
+        "top": [
+          0.0,
+          0.0,
+          1.5
+        ]
+      }
+    },
+    "tree": {
+      "collection": "tree",
+      "objects": [
+        "origin",
+        "trunk",
+        "canopy"
+      ],
+      "snap_points": {
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "top": [
+          0.0,
+          0.0,
+          4.199999809265137
+        ]
+      }
+    },
+    "lamp_post": {
+      "collection": "lamp_post",
+      "objects": [
+        "origin",
+        "base_socket",
+        "base_collar",
+        "post",
+        "globe",
+        "finial"
+      ],
+      "snap_points": {
+        "light_source": [
+          0.0,
+          0.0,
+          3.700000047683716
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "small_envelope": {
+      "collection": "small_envelope",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.004999999888241291
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.0024999999441206455
+        ]
+      }
+    },
+    "small_package": {
+      "collection": "small_package",
+      "objects": [
+        "origin",
+        "body",
+        "ribbon_x",
+        "ribbon_y",
+        "bow"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.15000000596046448
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.07500000298023224
+        ]
+      }
+    },
+    "clipboard": {
+      "collection": "clipboard",
+      "objects": [
+        "origin",
+        "backboard",
+        "paper",
+        "clip"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.1599999964237213,
+          0.019999999552965164
+        ],
+        "bottom": [
+          0.0,
+          -0.1599999964237213,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          -0.10999999940395355,
+          0.004999999888241291
+        ]
+      }
+    },
+    "audio_recorder": {
+      "collection": "audio_recorder",
+      "objects": [
+        "origin",
+        "body",
+        "mic_L",
+        "mic_R",
+        "display"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.20999999344348907
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.0,
+          0.0,
+          0.07999999821186066
+        ]
+      }
+    },
+    "tv_screen": {
+      "collection": "tv_screen",
+      "objects": [
+        "origin",
+        "wall_plate",
+        "bracket",
+        "screen_panel",
+        "screen_glass"
+      ],
+      "snap_points": {
+        "screen_center": [
+          0.0,
+          0.10000000149011612,
+          0.0
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wall_anchor": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "medical_monitor": {
+      "collection": "medical_monitor",
+      "objects": [
+        "origin",
+        "base",
+        "caster_nn",
+        "caster_np",
+        "caster_pn",
+        "caster_pp",
+        "post",
+        "monitor_body",
+        "screen",
+        "cable"
+      ],
+      "snap_points": {
+        "screen_center": [
+          0.0,
+          -0.14000000059604645,
+          1.2999999523162842
+        ],
+        "base": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "waiting_room_chairs": {
+      "collection": "waiting_room_chairs",
+      "objects": [
+        "origin",
+        "rail",
+        "leg_nn",
+        "leg_np",
+        "leg_pn",
+        "leg_pp",
+        "seat_L_pad",
+        "back_L",
+        "seat_C_pad",
+        "back_C",
+        "seat_R_pad",
+        "back_R"
+      ],
+      "snap_points": {
+        "seat_L": [
+          -0.6000000238418579,
+          0.05000000074505806,
+          0.44999998807907104
+        ],
+        "seat_C": [
+          0.0,
+          0.05000000074505806,
+          0.44999998807907104
+        ],
+        "seat_R": [
+          0.6000000238418579,
+          0.05000000074505806,
+          0.44999998807907104
+        ]
+      }
+    },
+    "executive_desk": {
+      "collection": "executive_desk",
+      "objects": [
+        "origin",
+        "top",
+        "pedestal_L",
+        "pedestal_R",
+        "modesty_panel",
+        "drawer_groove_L_0",
+        "drawer_groove_L_1",
+        "drawer_groove_L_2",
+        "drawer_groove_R_0",
+        "drawer_groove_R_1",
+        "drawer_groove_R_2"
+      ],
+      "snap_points": {
+        "surface": [
+          0.0,
+          0.0,
+          0.7599999904632568
+        ],
+        "surface_left": [
+          -0.6000000238418579,
+          0.0,
+          0.7599999904632568
+        ],
+        "surface_right": [
+          0.6000000238418579,
+          0.0,
+          0.7599999904632568
+        ],
+        "seat_user": [
+          0.0,
+          -0.8999999761581421,
+          0.0
+        ],
+        "seat_visitor": [
+          0.0,
+          0.8999999761581421,
+          0.0
+        ],
+        "stand_visitor": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "modesty_front": [
+          0.0,
+          0.4300000071525574,
+          0.3499999940395355
+        ]
+      }
+    },
+    "dining_plate": {
+      "collection": "dining_plate",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.014999999664723873
+        ]
+      }
+    },
+    "dessert_plate": {
+      "collection": "dessert_plate",
+      "objects": [
+        "origin",
+        "body"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.009999999776482582
+        ]
+      }
+    },
+    "coffee_cup": {
+      "collection": "coffee_cup",
+      "objects": [
+        "origin",
+        "body",
+        "handle"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.07999999821186066
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.057999998331069946,
+          0.0,
+          0.03999999910593033
+        ]
+      }
+    },
+    "mug": {
+      "collection": "mug",
+      "objects": [
+        "origin",
+        "body",
+        "handle"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.0949999988079071
+        ],
+        "bottom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "grip": [
+          0.06400000303983688,
+          0.0,
+          0.04749999940395355
+        ]
+      }
+    },
+    "cutting_board": {
+      "collection": "cutting_board",
+      "objects": [
+        "origin",
+        "board"
+      ],
+      "snap_points": {
+        "top": [
+          0.0,
+          0.0,
+          0.019999999552965164
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,398 @@
+{
+  "title": "The Price of Value",
+  "genre_id": "twist_tales",
+  "logline": "A pathological haggler delights in buying magical treasures for pennies by lowballing the worth of his own health and marriage, only to face total ruin when he tries to liquidate his life back at his sworn appraisal.",
+  "setting": {
+    "set_id": "curiosity_market_stall",
+    "exists_in_catalog": false,
+    "slug": "INT. CURIOSITY MARKET STALL - NIGHT",
+    "desc": "A claustrophobic, dimly lit antique stall nestled in a fog-shrouded Victorian covered arcade. Heavy velvet drapes, weathered mahogany counter, brass display cases filled with glowing oddities, and a pendulum clock ticking softly on the wall.",
+    "zones": [
+      "stall_counter_zone",
+      "customer_standing_zone",
+      "display_case_zone",
+      "curtain_threshold_zone"
+    ],
+    "missing_set_description": "A 5.0m x 4.0m x 3.0m enclosed antique stall within a vaulted stone arcade. A heavy dark mahogany counter spans east-west across the center, separating the stallkeeper's alcove from the customer viewing area. North wall is lined with floor-to-ceiling wooden display shelves holding occult curiosities. South entrance has dark velvet burgundy curtains parted to reveal cobblestones. Overhead hanging Edison lamps cast warm amber pools of light.",
+    "missing_set_spec": {
+      "set_id": "curiosity_market_stall",
+      "slug": "INT. CURIOSITY MARKET STALL - NIGHT",
+      "description": "A 5.0m x 4.0m x 3.0m enclosed antique stall within a vaulted stone arcade. A heavy dark mahogany counter spans east-west across the center, separating the stallkeeper's alcove from the customer viewing area. North wall is lined with floor-to-ceiling wooden display shelves holding occult curiosities. South entrance has dark velvet burgundy curtains parted to reveal cobblestones. Overhead hanging Edison lamps cast warm amber pools of light.",
+      "dimensions_m": [
+        5.0,
+        4.0,
+        3.0
+      ],
+      "walls": {
+        "east": "Glass-fronted display cabinet lit by internal filament bulb, displaying jewelry and glowing glass vials.",
+        "north": "Floor-to-ceiling dark walnut shelving filled with glass bell jars, antique balance scales, and dusty leather-bound folios.",
+        "south": "Heavy pleated burgundy velvet curtains framing the stall doorway opening onto cobblestone arcade.",
+        "west": "Weathered brick wall with mounted brass pendulum clock ticking steadily, brass coat hooks, and hanging parchment charts."
+      },
+      "zones": [
+        {
+          "id": "stall_counter_zone",
+          "posture": "standing",
+          "furniture": "mahogany sales counter with green baize inlay",
+          "facing": "south",
+          "wall": "north",
+          "role": "primary_seating"
+        },
+        {
+          "id": "customer_standing_zone",
+          "posture": "standing",
+          "furniture": "open floor before counter",
+          "facing": "north",
+          "wall": "south",
+          "role": "entrance"
+        },
+        {
+          "id": "display_case_zone",
+          "posture": "standing",
+          "furniture": "illuminated glass display vitrine",
+          "facing": "west",
+          "wall": "east",
+          "role": "secondary"
+        },
+        {
+          "id": "curtain_threshold_zone",
+          "posture": "standing",
+          "furniture": "heavy velvet curtain doorway",
+          "facing": "north",
+          "wall": "south",
+          "role": "entrance"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$BRASS_SIGN",
+          "placement_type": "surface",
+          "zone": "stall_counter_zone",
+          "surface": "mahogany sales counter",
+          "character": null,
+          "prompt": "A polished heavy rectangular brass sign on an easel stand, engraved in crisp black enamel serif letters: 'ALL VALUATIONS FINAL'.",
+          "role": "solving_clue"
+        },
+        {
+          "id": "$LEDGER",
+          "placement_type": "surface",
+          "zone": "stall_counter_zone",
+          "surface": "mahogany sales counter",
+          "character": null,
+          "prompt": "A massive antique calfskin-bound transaction ledger with marbled endpapers and gilt-edged parchment pages.",
+          "role": "hero"
+        },
+        {
+          "id": "$STEEL_NIB_PEN",
+          "placement_type": "held",
+          "zone": null,
+          "surface": null,
+          "character": "@KEEPER",
+          "prompt": "An antique ebony dip pen with an oxidized steel nib and brass ferrule.",
+          "role": "hero"
+        },
+        {
+          "id": "$INKWELL",
+          "placement_type": "surface",
+          "zone": "stall_counter_zone",
+          "surface": "mahogany sales counter",
+          "character": null,
+          "prompt": "A heavy square cut-crystal inkwell filled with deep black iron-gall ink.",
+          "role": "hero"
+        },
+        {
+          "id": "$DIAMOND_NECKLACE",
+          "placement_type": "surface",
+          "zone": "display_case_zone",
+          "surface": "glass display vitrine",
+          "character": null,
+          "prompt": "A radiant platinum necklace featuring a flawless 5-carat teardrop diamond that refracts sharp spectral prisms.",
+          "role": "hero"
+        },
+        {
+          "id": "$VITALITY_VIAL",
+          "placement_type": "surface",
+          "zone": "stall_counter_zone",
+          "surface": "mahogany sales counter",
+          "character": null,
+          "prompt": "A small ornate blown-glass phial filled with an effervescent, amber-luminescent elixir.",
+          "role": "hero"
+        }
+      ],
+      "lighting": {
+        "contrast": "High contrast chiaroscuro (8:1 ratio), deep shadow falloff in corners",
+        "fill": "Cool blue-green ambient fill spilling from curtain threshold (50 lux, 5600K)",
+        "key": "Warm 2700K pendant pool directly over the center counter (400 lux)",
+        "palette": "Mahogany, deep burgundy, polished brass, tarnished gold, inky black"
+      },
+      "compatible_archetypes": [
+        "interior_standing_2p",
+        "retail_counter_confrontation"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@HOST",
+      "sex": "male",
+      "age": "50s",
+      "role": "Series Host / Limbo Narrator",
+      "dna": "Sharp razor-cut silver hair, impeccably tailored charcoal double-breasted suit, cold piercing pale gray eyes, unblinking theatrical stillness, thin arched eyebrows, hands clasping a vintage brass pocket watch in a stark black void.",
+      "voice": "voices/host_narrator_baritone.wav",
+      "wardrobe_default": "Charcoal three-piece bespoke wool suit with matte black silk tie and polished silver tie-bar.",
+      "engine": "To dissect human folly with the cold, clinical detachment of a coroner reciting an autopsy report.",
+      "tics": [
+        "Slight upward tilt of the chin before delivering an aphorism",
+        "Slow deliberate clasp of both hands at waist height"
+      ],
+      "mask_crack": "A micro-tightening at the corner of the mouth when human arrogance reaches its inevitable, self-inflicted demise.",
+      "gait": "Stationary and anchored in the spotlight pool of the limbo void, executing only slow, deliberate pivots to address the lens.",
+      "business_default": "Holding and rhythmically winding an antique brass pocket watch between thumb and forefinger",
+      "softening_target": "An exquisite, polite formal diction that almost resembles warmth until the cruel moral turns.",
+      "voice_profile": "Rich baritone, mid-Atlantic theatrical cadence, dry, measured, resonant, with clinical clarity.",
+      "presence": "host",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@HARVEY",
+      "sex": "male",
+      "age": "40s",
+      "role": "The Pathological Haggler",
+      "dna": "Sharply dressed in a slightly rumpled beige camel-hair coat, receding slicked-back brown hair, sharp predatory hawk nose, restless darting eyes, persistent smug smirk that tightens into desperate pallor as his reality unravels.",
+      "voice": "voices/harvey_haggler_raspy.wav",
+      "wardrobe_default": "Beige camel-hair overcoat over a dark navy turtleneck, leather gloves tucked into pocket, gold wedding band on left ring finger.",
+      "engine": "To conquer every transaction by extracting maximum value while devaluing everything he touches to absolute zero.",
+      "tics": [
+        "Flicking coins between knuckles",
+        "Nervously twisting gold wedding band on left ring finger",
+        "Licking dry lips before naming an insultingly low counter-offer"
+      ],
+      "mask_crack": "Voice cracking into a high, wheezing gasp while clutching his trembling chest.",
+      "gait": "Brisk, predatory swagger that collapses into a staggering, hunched shuffle by Part 4.",
+      "business_default": "Fiddling with price tags, tossing coins between knuckles, or nervously twisting his wedding band",
+      "softening_target": "A fleeting desperate pride in providing for a family whose emotional worth he never quantified until it was gone.",
+      "voice_profile": "Fast-talking, clipped, smug urban timbre that degenerates into hoarse, breathless pleading.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@KEEPER",
+      "sex": "male",
+      "age": "70s",
+      "role": "The Ledger Stallkeeper",
+      "dna": "Weathered ancient skin like cracked parchment, cloud-gray cataracts in one eye, heavy wool tweed waistcoat, wire-rim spectacles resting on a hooked nose, serene immutable half-smile of someone who never negotiates because the ledger balances itself.",
+      "voice": "voices/stallkeeper_elderly_gravel.wav",
+      "wardrobe_default": "Charcoal knitted wool cardigan over a collarless off-white linen shirt, dark canvas apron with pockets for ledger stamps and wax pencils.",
+      "engine": "Absolute, neutral execution of metaphysical contracts according to the customer's declared valuation.",
+      "tics": [
+        "Slowly dipping steel nib into black iron gall ink",
+        "Tapping the brass sign with a worn fingernail"
+      ],
+      "mask_crack": "None — unbroken ancient calm, only a slow nod when a deal seals.",
+      "gait": "Gliding, economical posture behind the mahogany counter with minimal wasted movement.",
+      "business_default": "Inscribing figures into a massive calfskin ledger with a steel dipping pen and wiping ink with blotting paper",
+      "softening_target": "Polite grandfatherly courtesy that masks cosmic inflexibility.",
+      "voice_profile": "Low, gravelly, quiet whisper with immutable gravitational weight.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$BRASS_SIGN",
+      "prompt": "A polished heavy rectangular brass countertop sign (15cm x 6cm) on an integral brass easel, deeply etched with crisp black enamel serif lettering reading: 'ALL VALUATIONS FINAL'.",
+      "narrative_role": "The Fair Play twist seed: a heavy countertop sign reading 'ALL VALUATIONS FINAL' that establishes the immutable contract law of the stall (appears unremarked in Parts 1-3, audited as solving clue).",
+      "initial_placement": "surface({stall_counter_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$LEDGER",
+      "prompt": "A massive antique ledger bound in aged brown calfskin with brass corner protectors and thick cream parchment leaves ruled in red ink.",
+      "narrative_role": "The cosmic contract ledger where @KEEPER logs the buyer's spoken verbal appraisals as binding monetary valuations.",
+      "initial_placement": "surface({stall_counter_zone}, north_center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$STEEL_NIB_PEN",
+      "prompt": "A long vintage ebony wood dip pen fitted with a sharp split steel nib stained with black ink.",
+      "narrative_role": "Paired writing instrument used by @KEEPER to inscribe the buyer's lowballed figures into the ledger.",
+      "initial_placement": "held(@KEEPER)",
+      "held_by": "@KEEPER",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$INKWELL",
+      "prompt": "A heavy square cut-crystal inkwell with a hinged brass lid containing black iron-gall ink.",
+      "narrative_role": "Stationary ink reservoir for @KEEPER's dip pen.",
+      "initial_placement": "surface({stall_counter_zone}, north_east)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$VITALITY_VIAL",
+      "prompt": "A miniature teardrop-shaped glass phial sealed with red wax, filled with a swirling amber liquid that radiates a soft warm glow.",
+      "narrative_role": "The supernatural elixir of thirty years of physical health purchased by Harvey for two quarters.",
+      "initial_placement": "surface({stall_counter_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$DIAMOND_NECKLACE",
+      "prompt": "An exquisite platinum chain suspending a pristine 5-carat pear-cut diamond that catches and splinters light into blinding flashes.",
+      "narrative_role": "The heirloom anniversary necklace purchased by Harvey for one dollar.",
+      "initial_placement": "surface({display_case_zone}, center)",
+      "held_by": null,
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$COINS",
+      "prompt": "Two standard silver-colored 25-cent US quarters, slightly worn at the edges.",
+      "narrative_role": "The insulting fifty-cent payment offered by Harvey as his valuation for thirty years of physical health.",
+      "initial_placement": "held(@HARVEY)",
+      "held_by": "@HARVEY",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$ONE_DOLLAR_BILL",
+      "prompt": "A single crumpled, creased United States one-dollar bill with faded green ink.",
+      "narrative_role": "The one-dollar payment offered by Harvey as his appraisal for his marriage and wife's love.",
+      "initial_placement": "held(@HARVEY)",
+      "held_by": "@HARVEY",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$CASH_ENVELOPE",
+      "prompt": "A thick manila bank envelope bursting with banded stacks of crisp one-hundred dollar bills.",
+      "narrative_role": "The desperate $10,000 cash Harvey attempts to use to buy back his life in Part 3.",
+      "initial_placement": "held(@HARVEY)",
+      "held_by": "@HARVEY",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$SMARTPHONE",
+      "prompt": "A sleek black modern smartphone in a leather folio case displaying glowing lock-screen notifications.",
+      "narrative_role": "Device through which Harvey receives the chilling, detached divorce text from his wife in Part 2.",
+      "initial_placement": "held(@HARVEY)",
+      "held_by": "@HARVEY",
+      "persists": false,
+      "cycle_states": null
+    },
+    {
+      "name": "$HOST_POCKET_WATCH",
+      "prompt": "An intricate antique 18k open-face brass pocket watch on a braided gold fob chain, ticking with rhythmic mechanical precision.",
+      "narrative_role": "Host's signature series anchor prop wound during the bookend monologues.",
+      "initial_placement": "held(@HOST)",
+      "held_by": "@HOST",
+      "persists": true,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "A compulsive haggler visits a mysterious night market stall where items cost whatever they are worth to the buyer, lowballing his health and marriage to buy mystical treasures for pocket change, only to discover the stall's binding terms enforce those exact valuations when he tries to buy his life back.",
+  "status_quo_baseline": "Harvey Vance believes he is a master negotiator who can exploit the stall's pricing rule by declaring his vital health and marriage to be worthless, treating his verbal valuations as harmless haggling trickery to walk away with priceless relics for pocket change.",
+  "anomaly_or_flaw": "The brass countertop sign declaring 'ALL VALUATIONS FINAL' operates as an inescapable metaphysical contract clause: whatever monetary value the buyer swears an aspect of their life is worth becomes its legally binding appraisal, making it impossible to buy back or liquidate at anything above that declared penny rate.",
+  "dramatic_reversal": "In Part 4, Harvey discovers the stall does not accept returns but will buy back his life's inventory at his own sworn appraisal rate. The stallkeeper pays him $1.50 in change ($0.50 for thirty years of health, $1.00 for his marriage), reclaiming the relics and leaving Harvey physically ruined and emotionally destitute with only a dollar and two quarters in his palm.",
+  "crime": "A compulsive haggler visits a mysterious night market stall where items cost whatever they are worth to the buyer, lowballing his health and marriage to buy mystical treasures for pocket change, only to discover the stall's binding terms enforce those exact valuations when he tries to buy his life back.",
+  "alibi": "Harvey Vance believes he is a master negotiator who can exploit the stall's pricing rule by declaring his vital health and marriage to be worthless, treating his verbal valuations as harmless haggling trickery to walk away with priceless relics for pocket change.",
+  "flaw": "The brass countertop sign declaring 'ALL VALUATIONS FINAL' operates as an inescapable metaphysical contract clause: whatever monetary value the buyer swears an aspect of their life is worth becomes its legally binding appraisal, making it impossible to buy back or liquidate at anything above that declared penny rate.",
+  "columbo_turn": "In Part 4, Harvey discovers the stall does not accept returns but will buy back his life's inventory at his own sworn appraisal rate. The stallkeeper pays him $1.50 in change ($0.50 for thirty years of health, $1.00 for his marriage), reclaiming the relics and leaving Harvey physically ruined and emotionally destitute with only a dollar and two quarters in his palm.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": {
+    "series_id": "twist_tales_s01",
+    "episode": 1,
+    "standing_set": "host_limbo_void",
+    "recurring_cast": [
+      "@HOST"
+    ],
+    "series_persists": [
+      "$HOST_POCKET_WATCH"
+    ],
+    "series_anchors": [
+      "Limbo spotlight pool with pitch black surround",
+      "Tick of an unseen metronome / pendulum clock",
+      "Host's bespoke charcoal three-piece suit and pocket watch"
+    ]
+  },
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "11:42 PM (First transaction and signed valuation)",
+    "discovery_time": "12:15 AM (Final repurchase settlement and biological collapse)",
+    "claimed_timeline": "Harvey claimed his verbal lowballing was just aggressive bargaining banter with no consequence on reality, and that he could freely return the magical goods or buy back his original state using outside cash ($10,000) whenever he pleased.",
+    "actual_timeline": "11:42 PM: Harvey enters stall, verbally declares thirty years of physical health is worth $0.50, signs ledger, and drinks elixir. 11:50 PM: Harvey declares his marriage is worth $1.00, gives $1 bill, takes diamond necklace. 11:58 PM: Wife file-for-divorce notice received via text; physical breathing capacity deteriorates. 12:08 AM: Harvey returns with $10,000 cash demanding returns. 12:15 AM: Stallkeeper enforces 'ALL VALUATIONS FINAL' and buys back the assets at Harvey's sworn appraisal of $1.50, causing immediate biological collapse and total emotional ruin.",
+    "physical_rate_or_duration": "Iron-gall ledger ink drying time: 180 seconds. Contract binding latency: instantaneous upon verbal agreement and signature. Biological vital capacity decay upon liquidation: 12 seconds to reduce pulmonary tidal volume and cardiovascular output to match the $0.50 valuation floor.",
+    "causal_exclusivity": "The binding ledger operates exclusively through direct verbal appraisal, personal signature, and physical exchange of currency by the buyer. No external third party or atmospheric factor could alter Harvey's biological vital capacity or domestic bond, which diminished in exact mathematical synchrony with his sworn ledger rates ($0.50 and $1.00)."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Valuation of Vigor",
+      "dramatic_goal": "Host bookend in the limbo set introduces Harvey Vance and delivers the opening aphorism: 'A bargain is a mirror with a price tag.' Transition to the night market stall where @KEEPER presents the $VITALITY_VIAL priced at 'what it's worth to you.' Beside the ledger sits $BRASS_SIGN: 'ALL VALUATIONS FINAL' (Seed 1). Harvey smugly lowballs his physical health at fifty cents ($COINS), drinks the elixir, and feels a surge of supernatural vigor.",
+      "key_props_used": [
+        "$HOST_POCKET_WATCH",
+        "$BRASS_SIGN",
+        "$LEDGER",
+        "$STEEL_NIB_PEN",
+        "$INKWELL",
+        "$VITALITY_VIAL",
+        "$COINS"
+      ],
+      "part_cliffhanger": "Harvey's eyes lock onto a glowing 5-carat diamond necklace with a predatory smirk as he prepares his next valuation."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Dollar Devotion",
+      "dramatic_goal": "Harvey demands the $DIAMOND_NECKLACE for his anniversary. When @KEEPER asks what his marriage is worth to him, Harvey scoffs that marital love is cheap drama, slapping down a $ONE_DOLLAR_BILL right beside the $BRASS_SIGN: 'ALL VALUATIONS FINAL' (Seed 2). @KEEPER logs the entry. Harvey takes the necklace, but his $SMARTPHONE buzzes with a notification that his wife has filed for divorce with zero emotional attachment. A sudden chest tightness strikes him, but Harvey dismisses both as cheap coincidences.",
+      "key_props_used": [
+        "$DIAMOND_NECKLACE",
+        "$ONE_DOLLAR_BILL",
+        "$BRASS_SIGN",
+        "$LEDGER",
+        "$STEEL_NIB_PEN",
+        "$SMARTPHONE"
+      ],
+      "part_cliffhanger": "Harvey's reflection in the glass vitrine shows his skin turning gray and hollow, but he laughs off the chill and stalks out."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Unbreakable Ledger",
+      "dramatic_goal": "Harvey rushes back to the stall late at night in agonizing physical distress — coughing blood, lungs failing, his home emptied. Desperate, he slams down a $CASH_ENVELOPE holding $10,000, pleading to buy back his health and his wife's love. @KEEPER serenely taps $BRASS_SIGN: 'ALL VALUATIONS FINAL' (Seed 3), explaining that sales cannot be reversed, but the stall will gladly repurchase his assets at their established official market valuation.",
+      "key_props_used": [
+        "$CASH_ENVELOPE",
+        "$BRASS_SIGN",
+        "$LEDGER",
+        "$STEEL_NIB_PEN",
+        "$INKWELL",
+        "$DIAMOND_NECKLACE",
+        "$VITALITY_VIAL"
+      ],
+      "part_cliffhanger": "@KEEPER opens the ledger to Harvey's signed page and dips his pen to calculate the total buyback payout."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Final Appraisal",
+      "dramatic_goal": "@KEEPER reads the binding ledger entries: Harvey's health was appraised by the owner at exactly $0.50, and his marriage at $1.00. @KEEPER slides $1.50 in change across the counter and reclaims the items. Harvey collapses to the floor, gasping and frail, holding $1.50 in his trembling hand. Host bookend in limbo closes the tale, delivering the inverted epitaph addressing lens: 'A price tag is a mirror with a bargain.'",
+      "key_props_used": [
+        "$LEDGER",
+        "$COINS",
+        "$ONE_DOLLAR_BILL",
+        "$HOST_POCKET_WATCH"
+      ],
+      "part_cliffhanger": "Host delivers the inverted epitaph into the camera lens with a coroner's chilling smile as the screen cuts to black."
+    }
+  ]
+}

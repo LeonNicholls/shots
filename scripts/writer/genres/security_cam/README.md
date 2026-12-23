@@ -1,0 +1,13 @@
+**"Security-Cam Found Footage"** spec plus *Camera Four*, a haunted self-storage piece. The design decisions:
+
+**The `== CAMERAS ==` block replaces the axis system entirely.** Each `%CAM` declares its mount (wall + zone + height), lens, tilt, mode, and — critically — a **degradation profile** (resolution, fps, artifact types) plus an OSD format string. Beats bind to a camera with `cam:` instead of `axis:/a_side:`, so the viewpoint becomes pure data: the renderer derives framing from declared geometry, and there's literally nothing for camera-motion errors to corrupt. This is the cleanest possible test of whether your camera directives actually control the output, because the expected result per camera is fully specified and never changes.
+
+**Timestamps are the plot.** Every beat carries a `timestamp:`, and the genre's Fair Play rule is timestamp-forensic: the impossibility is proven by two legible OSD inserts at the same second — the figure in Corridor B at 03:09:12 and the only entrance chained and empty at 03:09:12. The audience convicts the timeline before the character even notices.
+
+**`render_fidelity: below_noise_floor` weaponizes the weakness.** The Figure must never resolve past its viewing camera's compression — identity drift between appearances is *diegetically correct*. Combined with the degradation profiles, the genre's whole aesthetic is a contract that says "render everything at exactly the fidelity where model flaws are invisible or scary."
+
+**Two zero-cost directives:** `>SIGNAL LOST.` and `>CARD:` compile to stock static assets and typeset text — no generation. Between those, the reused OSD overlays, and 10 fps IR footage being dramatically cheaper to generate convincingly than 24fps color, this is probably the lowest cost-per-second genre in the set.
+
+You now have a three-genre test battery that isolates variables cleanly: **Open Line** stresses voice/audio with one face and free camera; **Room 408** stresses visual continuity and set-regeneration drift with anchors as the measuring stick; **Camera Four** stresses the camera-directive system with fixed geometry and near-zero identity load. Run all three and the failure patterns should tell you which layer of the pipeline needs work first.
+
+One structural observation across the three genres (open_line, time_loop_room, security_cam): each genre ended up defining its own transition directives (`>RESET.`, `>SIGNAL LOST.`, `>CARD:`) and its own viewpoint semantics. If more genres are coming, it might be worth promoting a generic mechanism into the core NSS spec — something like genre-registered directives and viewpoint modes — so genre files extend the grammar declaratively instead of each one patching the parser.

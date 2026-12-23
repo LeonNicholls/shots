@@ -1,0 +1,35 @@
+This application, ("Shots"), is a local generative AI studio that transforms screenplay scripts into cinematic movies through a structured multi-stage pipeline. It is designed to run locally on high-end hardware (like an NVIDIA RTX 4090) to maintain privacy and eliminate cloud API costs.
+
+The Video Generation Pipeline
+
+1. Script Parsing & Breakdown (The "Director")
+The process starts with a Fountain script (a standard screenplay format). An LLM (typically Gemini or Ollama running qwen4:35b-a3b-q4_K_M) acts as the "Director" to:
+ * Break down the script into a structured MovieSequence of scenes and individual shots.
+ * Extract Metadata, including "Character DNA" (physical traits, wardrobe) and "Environmental Bibles" (location details, lighting, and spatial anchors).
+ * Validate Continuity, ensuring that character positions and camera movements adhere to professional cinematography standards.
+
+2. Pre-Production (Locking the Look)
+Before any video is generated, the app "locks in" visual consistency:
+ * Character Sheets: Generates full-body turnarounds and close-ups for every character to ensure they look identical across different shots.
+ * Environmental Bibles: Generates high-fidelity "Wide Master Shots" of each location. These serve as a spatial reference so the room's layout doesn't change between camera angles.
+ * Technical Blocking: Creates minimalist top-down diagrams (blueprints) for every shot, mapping out exactly where the actors stand and how the camera moves.
+
+3. Shot Generation (The "Shoot")
+For every shot in the sequence, the Orchestrator coordinates three parallel tasks:
+ * Image Generation: Uses the character reference sheets, location bibles, and blocking diagrams as "contextual input" to generate a high-quality Base Frame. This ensures the characters and setting are perfectly consistent.
+ * Video Animation: Animates the base frame using LTX-Video (via ComfyUI), applying professional camera movements like Dolly In, Pan, or Orbit.
+ * Audio Generation: 
+     * Dialogue: Generates speech with zero-shot voice cloning based on character voice references.
+     * Ambiance/Music: Generates location-specific background sounds and thematic music using models like AudioCraft.
+
+4. Assembly & Post-Production (The "Editor")
+The final stage uses FFmpeg to layer and stitch the assets together:
+ * Shot Assembly: Combines the raw video with its specific dialogue and ambient audio tracks for each shot.
+ * Final Concatenation: Stitches all individual shots into a single cohesive .mp4 movie.
+ * Vision QA: Optionally uses a vision model (like moondream) to act as a "Script Supervisor," checking the final visuals against the original script's descriptions to ensure accuracy.
+
+Key Technical Components
+ * Orchestrator: The central logic that manages providers for LLM, Image, Video, and Audio.
+ * ComfyUI: The backend engine for image, video, and audio generation.
+ * FFmpeg: The engine used for final media assembly and encoding.
+ * VaultManager: Manages the storage and retrieval of consistent assets (character sheets, background plates) throughout the production.

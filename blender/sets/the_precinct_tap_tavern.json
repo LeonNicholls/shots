@@ -1,0 +1,1837 @@
+{
+  "set_id": "the_precinct_tap_tavern",
+  "blend_path": "blender/sets/the_precinct_tap_tavern.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    11.0,
+    8.05,
+    3.6
+  ],
+  "lighting_style": "neo-noir warm chiaroscuro",
+  "lighting_preset": "noir_amber_tavern",
+  "summary": "An intimate, windowless after-hours neighborhood cop tavern bathed in moody 5:1 neo-noir chiaroscuro.",
+  "description": "The Precinct Tap is a dimly lit after-hours neighborhood cop tavern featuring a coffered dark walnut ceiling, weathered plaster upper walls, full-perimeter wainscoting, and a worn oak plank floor. Anchored by a damp, scarred mahogany bar with crimson-leather barstools and two glowing 2800K amber Tiffany pendants, the windowless space evokes a quiet, closed-for-the-night mood with upturned booth chairs and a shuttered street exit.",
+  "keywords": [
+    "tavern",
+    "bar",
+    "cop bar",
+    "precinct",
+    "neo-noir",
+    "chiaroscuro",
+    "after-hours",
+    "mahogany",
+    "booths",
+    "amber",
+    "intimate",
+    "dark"
+  ],
+  "compatible_archetypes": [
+    "bar_counter_2p",
+    "across_a_counter_2p",
+    "threshold_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "bar_counter_center_zone",
+      "blender_name": "bar_counter_center_zone",
+      "aliases": [
+        "bar_counter_center_zone",
+        "center bar",
+        "bar top",
+        "tab clip",
+        "counter center"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "seated_at_bar",
+        "at_counter",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.55,
+        0.48,
+        0.0
+      ],
+      "surface_object": "Bar_Counter_Top"
+    },
+    {
+      "name": "bar_stool_east_zone",
+      "blender_name": "bar_stool_east_zone",
+      "aliases": [
+        "bar_stool_east_zone",
+        "east barstool",
+        "right stool",
+        "nora stool",
+        "bar seat east"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "seated_at_bar",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.25,
+        0.6,
+        0.0
+      ],
+      "chair_object": "BarStool_3",
+      "surface_object": "Bar_Counter_Top",
+      "seat_pan_z": 0.853
+    },
+    {
+      "name": "bar_stool_west_zone",
+      "blender_name": "bar_stool_west_zone",
+      "aliases": [
+        "bar_stool_west_zone",
+        "west barstool",
+        "left stool",
+        "daniel stool",
+        "bar seat west"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "seated_at_bar",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.15,
+        0.6,
+        0.0
+      ],
+      "chair_object": "BarStool_2",
+      "surface_object": "Bar_Counter_Top",
+      "seat_pan_z": 0.853
+    },
+    {
+      "name": "behind_bar_zone",
+      "blender_name": "behind_bar_zone",
+      "aliases": [
+        "behind_bar_zone",
+        "behind bar",
+        "bartender",
+        "bottle well",
+        "back bar"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "seated_at_bar",
+        "behind_counter",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.55,
+        2.3,
+        0.0
+      ]
+    },
+    {
+      "name": "tavern_door_zone",
+      "blender_name": "tavern_door_zone",
+      "aliases": [
+        "tavern_door_zone",
+        "door",
+        "exit door",
+        "street door",
+        "entrance",
+        "threshold"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.8,
+        -2.72,
+        0.0
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "bar_tab_slip",
+      "blender_name": "BAR_TAB_SLIP",
+      "aliases": [
+        "bar_tab_slip",
+        "tab slip",
+        "tally slip",
+        "bar tab"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.4,
+        1.28,
+        1.09
+      ]
+    },
+    {
+      "name": "brass_tab_clip",
+      "blender_name": "BRASS_TAB_CLIP",
+      "aliases": [
+        "brass_tab_clip",
+        "tab clip",
+        "brass clip",
+        "clipboard"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.55,
+        1.23,
+        1.09
+      ]
+    },
+    {
+      "name": "damp_coaster",
+      "blender_name": "DAMP_COASTER",
+      "aliases": [
+        "damp_coaster",
+        "coaster",
+        "beer coaster",
+        "damp coaster"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.14,
+        1.15,
+        1.09
+      ]
+    },
+    {
+      "name": "tab_pencil",
+      "blender_name": "TAB_PENCIL",
+      "aliases": [
+        "tab_pencil",
+        "pencil",
+        "golf pencil",
+        "yellow pencil"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.7,
+        1.23,
+        1.09
+      ]
+    },
+    {
+      "name": "whiskey_bottle",
+      "blender_name": "WHISKEY_BOTTLE",
+      "aliases": [
+        "whiskey_bottle",
+        "whiskey bottle",
+        "rye bottle",
+        "bottle"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.55,
+        1.56,
+        1.09
+      ]
+    },
+    {
+      "name": "whiskey_glass_daniel",
+      "blender_name": "WHISKEY_GLASS_DANIEL",
+      "aliases": [
+        "whiskey_glass_daniel",
+        "daniel glass",
+        "west glass",
+        "whiskey glass"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.35,
+        1.24,
+        1.09
+      ]
+    },
+    {
+      "name": "whiskey_glass_nora",
+      "blender_name": "WHISKEY_GLASS_NORA",
+      "aliases": [
+        "whiskey_glass_nora",
+        "nora glass",
+        "east glass",
+        "whiskey glass"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        1.41,
+        1.24,
+        1.09
+      ]
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "BAR_TAB_SLIP",
+      "blender_name": "Prop_BAR_TAB_SLIP",
+      "location": [
+        0.4,
+        1.28,
+        1.081
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "BRASS_TAB_CLIP",
+      "blender_name": "Prop_BRASS_TAB_CLIP",
+      "location": [
+        0.55,
+        1.23,
+        1.081
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "DAMP_COASTER",
+      "blender_name": "Prop_DAMP_COASTER",
+      "location": [
+        -0.14,
+        1.15,
+        1.081
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "TAB_PENCIL",
+      "blender_name": "Prop_TAB_PENCIL",
+      "location": [
+        0.7,
+        1.23,
+        1.084
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "WHISKEY_BOTTLE",
+      "blender_name": "Prop_WHISKEY_BOTTLE",
+      "location": [
+        0.55,
+        1.56,
+        1.081
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "WHISKEY_GLASS_DANIEL",
+      "blender_name": "Prop_WHISKEY_GLASS_DANIEL",
+      "location": [
+        -0.35,
+        1.24,
+        1.08
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "WHISKEY_GLASS_NORA",
+      "blender_name": "Prop_WHISKEY_GLASS_NORA",
+      "location": [
+        1.41,
+        1.24,
+        1.08
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Tiered mahogany back-bar shelves stocked with amber bottles, mirror glass dulled with age, glassware rack, and darkened neon sign behind the 5.5m bar counter",
+    "south": "Heavy dark oak street exit door with frosted pebbled glass covered by closed interior wooden shutters, brass deadbolt, and 'CLOSED' sign",
+    "east": "Dark walnut wainscoting with framed precinct softball photos, brass commendation plaques, and wooden coat hooks",
+    "west": "Dim wood-paneled booth wall with wooden chairs stacked upside down on tables for after-hours closing and narrow hallway alcove"
+  },
+  "cameras": [
+    {
+      "name": "CAM_bar_counter_center_bar_stool_east_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_counter_center+bar_stool_east",
+      "location": [
+        0.596,
+        2.314,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        0.0,
+        -2.972
+      ]
+    },
+    {
+      "name": "CAM_bar_counter_center_behind_bar_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_counter_center+behind_bar",
+      "location": [
+        -2.18,
+        1.39,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_bar_counter_center_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_counter_center",
+      "location": [
+        0.33,
+        1.481,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.925
+      ]
+    },
+    {
+      "name": "CAM_bar_counter_center_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_counter_center",
+      "location": [
+        0.8,
+        2.23,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_bar_counter_center_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_counter_center",
+      "location": [
+        2.2,
+        0.48,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_bar_counter_center_to_bar_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east",
+      "location": [
+        0.039,
+        0.798,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.449,
+        -0.0,
+        -1.733
+      ]
+    },
+    {
+      "name": "CAM_bar_counter_center_to_behind_bar_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "behind_bar",
+      "location": [
+        0.15,
+        0.03,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.506,
+        0.0,
+        -0.174
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_bar_stool_west_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east+bar_stool_west",
+      "location": [
+        0.55,
+        -1.5,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.499,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_behind_bar_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east+behind_bar",
+      "location": [
+        -1.65,
+        0.4,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        -0.0,
+        -1.18
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east",
+      "location": [
+        1.686,
+        -0.687,
+        1.351
+      ],
+      "rotation_euler_rad": [
+        1.46,
+        0.0,
+        0.327
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east",
+      "location": [
+        1.5,
+        2.35,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east",
+      "location": [
+        2.9,
+        0.6,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_tavern_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east+tavern_door",
+      "location": [
+        4.287,
+        -0.602,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        1.735
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_to_bar_counter_center_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_counter_center",
+      "location": [
+        1.626,
+        1.07,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.449,
+        -0.0,
+        2.073
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_to_bar_stool_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_west",
+      "location": [
+        1.7,
+        0.2,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.492,
+        0.0,
+        1.358
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_to_behind_bar_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "behind_bar",
+      "location": [
+        1.051,
+        0.032,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.506,
+        -0.0,
+        0.218
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_east_to_tavern_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tavern_door",
+      "location": [
+        1.572,
+        1.107,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        -1.498,
+        3.142,
+        0.06
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_west_behind_bar_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_west+behind_bar",
+      "location": [
+        -2.35,
+        2.5,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        0.0,
+        -1.961
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_west_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_west",
+      "location": [
+        0.72,
+        -0.447,
+        1.333
+      ],
+      "rotation_euler_rad": [
+        1.474,
+        0.0,
+        0.693
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_west_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_west",
+      "location": [
+        0.1,
+        2.35,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_west_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_west",
+      "location": [
+        1.5,
+        0.6,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_west_tavern_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_west+tavern_door",
+      "location": [
+        3.239,
+        0.358,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        2.102
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_west_to_bar_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east",
+      "location": [
+        -0.6,
+        0.2,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.492,
+        -0.0,
+        -1.358
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_west_to_behind_bar_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "behind_bar",
+      "location": [
+        -0.691,
+        0.336,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.506,
+        -0.0,
+        -0.564
+      ]
+    },
+    {
+      "name": "CAM_bar_stool_west_to_tavern_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tavern_door",
+      "location": [
+        -0.032,
+        1.189,
+        1.206
+      ],
+      "rotation_euler_rad": [
+        1.634,
+        0.0,
+        -2.703
+      ]
+    },
+    {
+      "name": "CAM_behind_bar_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "behind_bar",
+      "location": [
+        -0.038,
+        1.449,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.605
+      ]
+    },
+    {
+      "name": "CAM_behind_bar_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "behind_bar",
+      "location": [
+        0.3,
+        0.55,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_behind_bar_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "behind_bar",
+      "location": [
+        -1.1,
+        2.3,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_behind_bar_to_bar_counter_center_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_counter_center",
+      "location": [
+        0.15,
+        2.75,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.506,
+        -0.0,
+        -2.967
+      ]
+    },
+    {
+      "name": "CAM_behind_bar_to_bar_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east",
+      "location": [
+        0.009,
+        2.564,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.506,
+        -0.0,
+        -2.578
+      ]
+    },
+    {
+      "name": "CAM_behind_bar_to_bar_stool_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_west",
+      "location": [
+        0.351,
+        2.868,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.506,
+        -0.0,
+        2.924
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        3.65,
+        -2.65,
+        1.65
+      ],
+      "rotation_euler_rad": [
+        1.454,
+        -0.0,
+        0.913
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        2.75,
+        2.25,
+        1.68
+      ],
+      "rotation_euler_rad": [
+        1.433,
+        0.0,
+        2.392
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.65,
+        -2.55,
+        1.52
+      ],
+      "rotation_euler_rad": [
+        1.479,
+        -0.0,
+        -0.758
+      ]
+    },
+    {
+      "name": "CAM_tavern_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tavern_door",
+      "location": [
+        1.309,
+        -1.45,
+        1.447
+      ],
+      "rotation_euler_rad": [
+        1.668,
+        0.0,
+        -2.773
+      ]
+    },
+    {
+      "name": "CAM_tavern_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tavern_door",
+      "location": [
+        2.05,
+        -0.97,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_tavern_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tavern_door",
+      "location": [
+        3.45,
+        -2.72,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_tavern_door_to_bar_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_east",
+      "location": [
+        2.268,
+        -3.096,
+        1.68
+      ],
+      "rotation_euler_rad": [
+        1.421,
+        0.0,
+        0.269
+      ]
+    },
+    {
+      "name": "CAM_tavern_door_to_bar_stool_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bar_stool_west",
+      "location": [
+        2.372,
+        -2.904,
+        1.674
+      ],
+      "rotation_euler_rad": [
+        1.439,
+        -0.0,
+        0.624
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_bar_counter_center_bar_stool_east_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "mahogany_bar_counter",
+        "south_street_exit_door",
+        "south_tavern_sideboard",
+        "wainscot_south_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_counter_center_behind_bar_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "backbar_unit",
+        "bar_sparecoasters_east",
+        "mahogany_bar_counter",
+        "wainscot_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_counter_center_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_street_exit_door",
+        "south_tavern_sideboard",
+        "wainscot_south_east",
+        "wainscot_south_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_counter_center_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "mahogany_bar_counter",
+        "south_street_exit_door",
+        "south_tavern_sideboard",
+        "whiskey_bottle"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_counter_center_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "alcove_backwall",
+        "bar_servicetumbler_west",
+        "barstool",
+        "mahogany_bar_counter",
+        "wainscot_west_south",
+        "west_closing_booths"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_counter_center_to_bar_stool_east_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "barstool",
+        "mahogany_bar_counter",
+        "wainscot_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_counter_center_to_behind_bar_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "mahogany_bar_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_bar_stool_west_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "barstool",
+        "mahogany_bar_counter",
+        "whiskey_bottle"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_behind_bar_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "backbar_unit",
+        "barstool",
+        "mahogany_bar_counter",
+        "precinct_brass_plaque",
+        "wainscot_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "mahogany_bar_counter",
+        "whiskey_glass_nora"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "mahogany_bar_counter",
+        "south_louvered_shutter",
+        "south_street_exit_door",
+        "southwall_precinctcharter",
+        "wainscot_south_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "alcove_backwall",
+        "alcove_northwall",
+        "barstool",
+        "mahogany_bar_counter",
+        "wainscot_west_south",
+        "west_closing_booths"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_tavern_door_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "booth_table",
+        "south_tavern_sideboard",
+        "southwall_tavernprint",
+        "west_closing_booths"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_to_bar_counter_center_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "barstool",
+        "booth_2_upturnedchair",
+        "wainscot_south_west",
+        "wainscot_west_south",
+        "west_closing_booths"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_to_bar_stool_west_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_frontdie_moldings",
+        "barstool",
+        "mahogany_bar_counter",
+        "wainscot_west_south",
+        "west_alcove_architrave"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_to_behind_bar_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "mahogany_bar_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_east_to_tavern_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_louvered_shutter",
+        "south_street_exit_door",
+        "southwall_precinctcharter",
+        "wainscot_south_east",
+        "wainscot_south_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_west_behind_bar_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "mahogany_bar_counter",
+        "precinct_softball_photo",
+        "wainscot_east",
+        "wainscot_south_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_west_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "mahogany_bar_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_west_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "mahogany_bar_counter",
+        "southwall_precinctcharter",
+        "southwall_tavernprint",
+        "wainscot_south_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_west_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "alcove_backwall",
+        "bar_servicetumbler_west",
+        "barstool",
+        "booth_table",
+        "mahogany_bar_counter",
+        "wainscot_west_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_west_tavern_door_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_tavern_sideboard",
+        "wainscot_south_west",
+        "wainscot_west_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_west_to_bar_stool_east_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "bar_frontdie_moldings",
+        "barstool",
+        "brass_draft_tap_tower",
+        "mahogany_bar_counter",
+        "wainscot_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_west_to_behind_bar_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "mahogany_bar_counter",
+        "whiskey_bottle",
+        "whiskey_glass_daniel"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bar_stool_west_to_tavern_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_louvered_shutter",
+        "south_street_exit_door",
+        "wainscot_south_east",
+        "wainscot_south_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_behind_bar_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_pilaster_capitals",
+        "backbar_unit"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_behind_bar_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "bar_tab_slip",
+        "mahogany_bar_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_behind_bar_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "backbar_unit",
+        "brass_draft_tap_tower",
+        "mahogany_bar_counter",
+        "wainscot_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_behind_bar_to_bar_counter_center_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "mahogany_bar_counter",
+        "south_street_exit_door",
+        "south_tavern_sideboard",
+        "wainscot_south_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_behind_bar_to_bar_stool_east_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "mahogany_bar_counter",
+        "south_street_exit_door",
+        "tavern_liquor_license",
+        "wainscot_south_east",
+        "whiskey_glass_nora"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_behind_bar_to_bar_stool_west_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "mahogany_bar_counter",
+        "wainscot_south_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "mahogany_bar_counter",
+        "west_closing_booths"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "booth_1_upturnedchair",
+        "mahogany_bar_counter",
+        "wainscot_south_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "East",
+      "visible_features": [
+        "backbar_unit",
+        "bar_closingmug_west",
+        "mahogany_bar_counter",
+        "wainscot_east"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_tavern_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_louvered_shutter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_tavern_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_louvered_shutter",
+        "south_street_exit_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_tavern_door_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "wainscot_south_west",
+        "wainscot_west_south",
+        "west_closing_booths"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_tavern_door_to_bar_stool_east_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "barstool",
+        "brass_draft_tap_tower",
+        "mahogany_bar_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_tavern_door_to_bar_stool_west_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backbar_unit",
+        "mahogany_bar_counter",
+        "wainscot_west_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true,
+  "layout_blueprint": "after_hours_cop_tavern"
+}

@@ -1,0 +1,402 @@
+{
+  "set_id": "seattle_law_office_interview",
+  "blend_path": "blender/sets/seattle_law_office_interview.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    7.4,
+    7.4,
+    3.18
+  ],
+  "lighting_style": "cool overcast daylight with studio softbox key",
+  "lighting_preset": "cool_interview_studio",
+  "summary": "A high-floor Seattle corporate law office staged as a sleek, rain-backed documentary interview set.",
+  "description": "This modern 7.0m x 7.0m corporate law office features a cool slate-blue, brushed-steel, and dark charcoal palette, overlooking a rainy Puget Sound skyline. Staged for a tense documentary interview, the room centers on a black leather armchair lit by a 4800K LED softbox and overhead boom mic, flanked by legal documents on a foreground glass table and audio equipment atop a walnut credenza. The atmosphere is clinical, serious, and cinematic.",
+  "keywords": [
+    "law office",
+    "corporate",
+    "documentary",
+    "interview",
+    "studio",
+    "Seattle",
+    "rainy",
+    "skyline",
+    "modern",
+    "legal",
+    "slate-blue",
+    "charcoal",
+    "credenza",
+    "softbox",
+    "high-rise"
+  ],
+  "compatible_archetypes": [
+    "monologue_solo",
+    "office_desk_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "ACTOR_B_zone",
+      "blender_name": "ACTOR_B",
+      "aliases": [
+        "ACTOR_B",
+        "actor_b",
+        "interviewer_zone",
+        "desk_opposite_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "North_Seattle_Skyline_Anchor_zone",
+      "blender_name": "North_Seattle_Skyline_Anchor",
+      "aliases": [
+        "North_Seattle_Skyline_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "seattle_chair_zone",
+      "blender_name": "seattle_chair_zone",
+      "aliases": [
+        "seattle_chair_zone",
+        "armchair",
+        "interview chair",
+        "chair",
+        "desk",
+        "seat",
+        "actor_a"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "single_standing",
+        "single_dramatic",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "Studio_Corner_Baffle_Anchor_zone",
+      "blender_name": "Studio_Corner_Baffle_Anchor",
+      "aliases": [
+        "Studio_Corner_Baffle_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "espresso_cup",
+      "blender_name": "ESPRESSO_CUP",
+      "aliases": [
+        "espresso_cup",
+        "espresso cup",
+        "coffee cup",
+        "cup and saucer"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.35,
+        -0.75,
+        0.47
+      ]
+    },
+    {
+      "name": "foreclosure_notice",
+      "blender_name": "FORECLOSURE_NOTICE",
+      "aliases": [
+        "foreclosure_notice",
+        "foreclosure notice",
+        "demand letter",
+        "liquidation form"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        -0.75,
+        0.47
+      ]
+    },
+    {
+      "name": "legal_pad",
+      "blender_name": "LEGAL_PAD",
+      "aliases": [
+        "legal_pad",
+        "legal pad",
+        "yellow pad",
+        "wire authorization"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.35,
+        -0.75,
+        0.47
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "rain-streaked glass curtain wall overlooking the Puget Sound skyline",
+    "south": "brushed-steel double entry doors",
+    "east": "charcoal fabric acoustic wall panels with a corner sound baffle",
+    "west": "wall lined with a dark walnut credenza holding legal volumes, maritime charts, and audio equipment"
+  },
+  "cameras": [
+    {
+      "name": "CAM_ACTOR_B_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -0.22,
+        -0.3,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.98
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        0.25,
+        0.1,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        1.65,
+        -1.65,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_seattle_chair_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B+seattle_chair",
+      "location": [
+        -2.8,
+        -0.05,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_to_seattle_chair_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "seattle_chair",
+      "location": [
+        -0.4,
+        -2.1,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.53,
+        -0.0,
+        -0.109
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        2.4,
+        -2.1,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.456,
+        0.0,
+        0.704
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.2,
+        2.35,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.398,
+        0.0,
+        -2.442
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 21.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -3.1,
+        1.15
+      ],
+      "rotation_euler_rad": [
+        1.54,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_seattle_chair_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "seattle_chair",
+      "location": [
+        -0.22,
+        0.2,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.162
+      ]
+    },
+    {
+      "name": "CAM_seattle_chair_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "seattle_chair",
+      "location": [
+        -0.25,
+        -0.2,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_seattle_chair_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "seattle_chair",
+      "location": [
+        -1.65,
+        1.55,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_seattle_chair_to_ACTOR_B_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -0.4,
+        2.0,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.53,
+        0.0,
+        -3.032
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

@@ -1,0 +1,122 @@
+{
+  "set_id": "coffee_shop",
+  "slug": "INT. COFFEE SHOP - DAY",
+  "description": "Coffee shop / Starbucks-style cafe \u2014 12.0m \u00d7 9.0m \u00d7 3.0m.\n\nThe classic third-place coffee shop. Open layout designed to guide\ncustomers from the south entrance toward the long west-wall counter.\nCustomer flow: queue past pastry display \u2192 order at register \u2192\nmove north along counter watching baristas craft drinks at the\nespresso machines \u2192 continue to hand-off plane to pick up drink.\n\nBehind the counter sits the BARISTA WORKSPACE \u2014 a 1m-wide service\naisle between the counter back and the supply-shelf wall. Baristas\nmove freely between register, espresso bar, and hand-off plane,\nand exit to the back-of-house through a storage door on the west\nwall.\n\nThe eastern half of the room is given over to seating: a 3.5m\ncommunal table down the spine where freelancers/writers camp with\nlaptops; an armchair cluster in the SE corner where dates linger\nover flat whites; multiple small 2-seater tables for intimate\nconversations; and a window bar along the east wall with stools\nfacing out (the iconic laptop-camper position). Retail shelves on\nthe north wall display whole-bean bags and branded mugs.\n\nCINEMATIC VOCABULARY:\n  * the_freelancer_with_laptop (communal table)\n  * the_first_date_armchair_pose (SE armchair cluster)\n  * the_breakup_conversation (across 2-seater)\n  * the_job_interview (armchair cluster, suit and notepad)\n  * the_what_can_i_get_started_pose (customer at register)\n  * the_barista_crafting_pose (behind espresso machines)\n  * the_pickup_pose (at hand-off plane, watching cup arrive)\n  * the_morning_rush_blur (line of customers at register)\n  * the_screenwriter_drafts_pose (third-act crisis at communal table)\n  * the_recognition_moment (entering, locking eyes with someone)\n  * the_wifi_camper (4-hour sit, three drinks, window bar)\n  * the_laptop_open_with_headphones\n  * the_barista_supplies_run (going to back-of-house through storage)\n  * the_window_bar_solo_pose (alone at window with laptop)\n\nDISTINCT FROM:\n  - restaurant_booth: that's seated table service with food; this\n    is counter-service walk-up with drinks-focused menu\n  - tavern: alcohol-based bar venue; this is a daytime cafe\n  - office_break_room: employee-only space; this is customer-facing\n    retail with register and queue\n  - diner: that has counter-seating and table service; this has\n    a queue-and-pickup counter with no seating AT the counter",
+  "dimensions_m": [
+    12.0,
+    9.0,
+    3.0
+  ],
+  "walls": {
+    "north": "Warm wood paneling with atmospheric cafe lighting with display shelving behind counter",
+    "south": "Warm wood paneling with atmospheric cafe lighting with store entrance door",
+    "east": "Warm wood paneling with atmospheric cafe lighting with curio cases",
+    "west": "Warm wood paneling with atmospheric cafe lighting with curio cases"
+  },
+  "zones": [
+    {
+      "id": "clerk_behind_counter_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "clerk",
+      "description": "Standing behind the counter inspecting items or ringing register."
+    },
+    {
+      "id": "customer_at_counter_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "customer",
+      "description": "Standing in front of the counter presenting item to clerk."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering shop from street doorway."
+    },
+    {
+      "id": "customer_at_register_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "barista_at_register_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "customer_at_handoff_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "barista_at_espresso_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "at_storage_door_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$TABLE_CANDLE",
+      "placement_type": "surface",
+      "zone": "host_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "Glass votive candle casting flickering golden reflection on polished table",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$CERAMIC_MUG",
+      "placement_type": "surface",
+      "zone": "guest_seated_zone",
+      "surface": "dining_table",
+      "character": null,
+      "prompt": "White ceramic diner coffee mug with rising steam",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "bar_counter_2p",
+    "restaurant_2p_table",
+    "across_a_counter_2p"
+  ],
+  "cinematic_trope": "retail_counter",
+  "lighting_preset": "coffee_shop",
+  "dressing_kits": [
+    "coffee_shop_kit",
+    "architectural_trim"
+  ]
+}

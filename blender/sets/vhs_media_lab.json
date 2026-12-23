@@ -1,0 +1,932 @@
+{
+  "set_id": "vhs_media_lab",
+  "blend_path": "blender/sets/vhs_media_lab.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    6.9,
+    7.9,
+    3.4
+  ],
+  "lighting_style": "cold institutional fluorescent with crt glow",
+  "lighting_preset": "cold_industrial",
+  "summary": "A subterranean brutalist forensic media archival lab lit by suspended industrial fluorescents and glowing CRT monitors.",
+  "description": "Constructed with a utilitarian government aesthetic, this underground forensic facility features painted cinderblock walls, exposed utility ceilings, and dark epoxy floors with yellow hazard striping. A central playback console is surrounded by analog inspection workbenches and dense magnetic tape archives. The sterile, claustrophobic atmosphere is accentuated by the cold buzz of fluorescent fixtures and flickering phosphor displays.",
+  "keywords": [
+    "brutalist",
+    "forensic",
+    "subterranean",
+    "analog",
+    "crt monitors",
+    "magnetic tape",
+    "cinderblock",
+    "archive",
+    "government",
+    "industrial",
+    "hazard striping",
+    "workbench"
+  ],
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "anchor_cam_diagonal_zone",
+      "blender_name": "anchor_cam_diagonal",
+      "aliases": [
+        "anchor_cam_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_reverse_zone",
+      "blender_name": "anchor_cam_reverse",
+      "aliases": [
+        "anchor_cam_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_wide_zone",
+      "blender_name": "anchor_cam_wide",
+      "aliases": [
+        "anchor_cam_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_diagonal_zone",
+      "blender_name": "anchor_target_diagonal",
+      "aliases": [
+        "anchor_target_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_reverse_zone",
+      "blender_name": "anchor_target_reverse",
+      "aliases": [
+        "anchor_target_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_wide_zone",
+      "blender_name": "anchor_target_wide",
+      "aliases": [
+        "anchor_target_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "colleague_desk_zone",
+      "blender_name": "colleague_desk_zone",
+      "aliases": [
+        "colleague",
+        "visitor",
+        "ACTOR_B",
+        "actor_b",
+        "desk_b",
+        "colleague_desk_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "Desk_To_Rack_Floor_Umbilical_Anchor_zone",
+      "blender_name": "Desk_To_Rack_Floor_Umbilical_Anchor",
+      "aliases": [
+        "Desk_To_Rack_Floor_Umbilical_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "lab_entrance_zone",
+      "blender_name": "lab_entrance_zone",
+      "aliases": [
+        "lab_entrance_zone",
+        "entrance",
+        "door",
+        "doorway",
+        "ACTOR_A",
+        "actor_a",
+        "threshold_a"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "MachineRoom_Observation_Backdrop_Anchor_zone",
+      "blender_name": "MachineRoom_Observation_Backdrop_Anchor",
+      "aliases": [
+        "MachineRoom_Observation_Backdrop_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "monitor_wall_zone",
+      "blender_name": "monitor_wall_zone",
+      "aliases": [
+        "monitor_wall_zone",
+        "operator",
+        "monitor_wall",
+        "ACTOR_A",
+        "actor_a",
+        "monologue"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "single_dramatic",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "Observation_Venetian_Blinds_Anchor_zone",
+      "blender_name": "Observation_Venetian_Blinds_Anchor",
+      "aliases": [
+        "Observation_Venetian_Blinds_Anchor"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "rewind_station_zone",
+      "blender_name": "rewind_station_zone",
+      "aliases": [
+        "rewind_station_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "tape_shelf_zone",
+      "blender_name": "tape_shelf_zone",
+      "aliases": [
+        "tape_shelf_zone",
+        "archivist",
+        "tape_shelf",
+        "shelf_aisle"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "technician_desk_zone",
+      "blender_name": "technician_desk_zone",
+      "aliases": [
+        "technician",
+        "ACTOR_A",
+        "actor_a",
+        "desk_a",
+        "technician_desk_zone"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "threshold_partner_zone",
+      "blender_name": "threshold_partner_zone",
+      "aliases": [
+        "threshold_partner_zone",
+        "threshold_b",
+        "door_partner",
+        "ACTOR_B",
+        "actor_b",
+        "doorway_partner"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "doorway_threshold",
+        "interior_standing"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "microfiber_cleaner",
+      "blender_name": "$MICROFIBER_CLEANER",
+      "aliases": [
+        "microfiber_cleaner",
+        "cleaner",
+        "solvent_bottle",
+        "swab"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.65,
+        -0.02,
+        0.75
+      ]
+    },
+    {
+      "name": "timecode_controller",
+      "blender_name": "$TIMECODE_CONTROLLER",
+      "aliases": [
+        "timecode_controller",
+        "jog_shuttle",
+        "controller",
+        "wheel"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.15,
+        0.12,
+        0.75
+      ]
+    },
+    {
+      "name": "training_tape",
+      "blender_name": "$TRAINING_TAPE",
+      "aliases": [
+        "vhs_tape",
+        "cassette",
+        "training_tape"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.25,
+        0.25,
+        0.75
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "multi-screen CRT vector display bank set against painted cinderblock",
+    "south": "reinforced industrial fire door entrance with emergency hardware",
+    "east": "floor-to-ceiling magnetic tape reel shelving",
+    "west": "tape inspection and rewind workbench equipped with analog forensic tools"
+  },
+  "cameras": [
+    {
+      "name": "CAM_colleague_desk_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "colleague_desk",
+      "location": [
+        0.235,
+        2.035,
+        1.184
+      ],
+      "rotation_euler_rad": [
+        1.166,
+        -0.0,
+        2.907
+      ]
+    },
+    {
+      "name": "CAM_colleague_desk_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "colleague_desk",
+      "location": [
+        0.235,
+        2.035,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.907
+      ]
+    },
+    {
+      "name": "CAM_colleague_desk_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "colleague_desk",
+      "location": [
+        0.235,
+        2.035,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.907
+      ]
+    },
+    {
+      "name": "CAM_colleague_desk_rewind_station_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "colleague_desk+rewind_station",
+      "location": [
+        0.235,
+        2.035,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.303,
+        -0.0,
+        2.468
+      ]
+    },
+    {
+      "name": "CAM_colleague_desk_to_rewind_station_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "rewind_station",
+      "location": [
+        0.235,
+        2.035,
+        0.655
+      ],
+      "rotation_euler_rad": [
+        1.821,
+        0.0,
+        2.334
+      ]
+    },
+    {
+      "name": "CAM_lab_entrance_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lab_entrance",
+      "location": [
+        0.235,
+        2.035,
+        1.123
+      ],
+      "rotation_euler_rad": [
+        -1.482,
+        -3.142,
+        -0.046
+      ]
+    },
+    {
+      "name": "CAM_lab_entrance_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lab_entrance",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.096
+      ]
+    },
+    {
+      "name": "CAM_lab_entrance_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lab_entrance",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.096
+      ]
+    },
+    {
+      "name": "CAM_lab_entrance_technician_desk_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lab_entrance+technician_desk",
+      "location": [
+        0.235,
+        2.035,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.431,
+        -0.0,
+        3.083
+      ]
+    },
+    {
+      "name": "CAM_lab_entrance_to_technician_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "technician_desk",
+      "location": [
+        0.235,
+        2.035,
+        1.784
+      ],
+      "rotation_euler_rad": [
+        1.194,
+        -0.0,
+        3.059
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.15,
+        -2.5,
+        1.7
+      ],
+      "rotation_euler_rad": [
+        1.462,
+        -0.0,
+        -0.682
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 26.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.9,
+        2.35,
+        1.65
+      ],
+      "rotation_euler_rad": [
+        1.412,
+        -0.0,
+        2.498
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 23.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -2.85,
+        1.76
+      ],
+      "rotation_euler_rad": [
+        1.423,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_monitor_wall_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "monitor_wall",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.959
+      ]
+    },
+    {
+      "name": "CAM_monitor_wall_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "monitor_wall",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.959
+      ]
+    },
+    {
+      "name": "CAM_monitor_wall_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "monitor_wall",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.959
+      ]
+    },
+    {
+      "name": "CAM_rewind_station_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "rewind_station",
+      "location": [
+        0.235,
+        2.035,
+        1.146
+      ],
+      "rotation_euler_rad": [
+        1.704,
+        -0.0,
+        2.334
+      ]
+    },
+    {
+      "name": "CAM_rewind_station_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "rewind_station",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.334
+      ]
+    },
+    {
+      "name": "CAM_rewind_station_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "rewind_station",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.334
+      ]
+    },
+    {
+      "name": "CAM_rewind_station_to_colleague_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "colleague_desk",
+      "location": [
+        0.235,
+        2.035,
+        1.775
+      ],
+      "rotation_euler_rad": [
+        0.733,
+        -0.0,
+        2.907
+      ]
+    },
+    {
+      "name": "CAM_tape_shelf_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tape_shelf",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.4
+      ]
+    },
+    {
+      "name": "CAM_tape_shelf_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tape_shelf",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.4
+      ]
+    },
+    {
+      "name": "CAM_tape_shelf_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "tape_shelf",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.4
+      ]
+    },
+    {
+      "name": "CAM_technician_desk_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "technician_desk",
+      "location": [
+        0.235,
+        2.035,
+        1.207
+      ],
+      "rotation_euler_rad": [
+        1.413,
+        -0.0,
+        3.059
+      ]
+    },
+    {
+      "name": "CAM_technician_desk_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "technician_desk",
+      "location": [
+        0.235,
+        2.035,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.059
+      ]
+    },
+    {
+      "name": "CAM_technician_desk_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "technician_desk",
+      "location": [
+        0.235,
+        2.035,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.059
+      ]
+    },
+    {
+      "name": "CAM_technician_desk_to_lab_entrance_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lab_entrance",
+      "location": [
+        0.235,
+        2.035,
+        0.646
+      ],
+      "rotation_euler_rad": [
+        -1.41,
+        -3.142,
+        -0.046
+      ]
+    },
+    {
+      "name": "CAM_threshold_partner_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "threshold_partner",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.971
+      ]
+    },
+    {
+      "name": "CAM_threshold_partner_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "threshold_partner",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.971
+      ]
+    },
+    {
+      "name": "CAM_threshold_partner_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "threshold_partner",
+      "location": [
+        0.235,
+        2.035,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.971
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

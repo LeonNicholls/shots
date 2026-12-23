@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "harness": "blender/sets/generator",
+  "harness_files": [
+    "blender/sets/generator/blueprint_schema.py",
+    "blender/sets/generator/solver.py",
+    "blender/sets/generator/compiler.py",
+    "blender/sets/generator/reviewer.py",
+    "blender/sets/generator/scene_lib.py",
+    "blender/sets/generator/catalog_lint.py"
+  ],
+  "problems": [
+    {
+      "problem_id": "CATALOG_DUPLICATE_PRIMITIVES",
+      "diagnostic_codes": [
+        "CATALOG_DUPLICATE_ERROR",
+        "CATALOG_PRIMITIVE_ERROR"
+      ],
+      "symptom": "Generated scene_builder.py constructs crude primitive blockouts for desks, chairs, doors, windows, or props that overlap with or duplicate existing GLB assets in asset_catalog.json.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_01",
+          "status": "active",
+          "target_files": [
+            "blender/sets/generator/catalog_lint.py",
+            "blender/sets/generator/system_prompt.py"
+          ],
+          "git_commit": "1bb0278",
+          "modification": "Enforced AST-based catalog_lint.py gate on write_blender_script, patch_blender_script, and Phase 2->3 transitions, rejecting primitive duplicates with CATALOG_DUPLICATE_ERROR.",
+          "rationale": "Builder models frequently fell back to bmesh/cube approximations even after querying GLB catalog items, degrading photoreal set quality.",
+          "predicted_outcome": "Force GLB asset reuse for all cataloged furniture and props while keeping wall-fixture primitives exempt when appropriate.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "AST lint gate verified by blender/doctor.py Check 10."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "planner": "gemini-4-neon",
+              "builder": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "planner": "high",
+              "builder": "medium"
+            },
+            "benchmark": "overlord:golden",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "DESK_CHAIR_ERGONOMICS",
+      "diagnostic_codes": [
+        "DESK_CHAIR_FACING_WARNING",
+        "CHAIR_FACING_WARNING",
+        "VISITOR_SEATING_FLANK_WARNING",
+        "COMMAND_POSITION_WARNING"
+      ],
+      "symptom": "Desks face away from operator chairs (modesty panel blocking kneehole), chairs face away from desks, executive desks face walls instead of doors, or visitor chairs flank desk sides.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_02",
+          "status": "active",
+          "target_files": [
+            "blender/sets/generator/scene_lib.py",
+            "blender/sets/generator/location_layouts.py",
+            "blender/sets/generator/system_prompt.py"
+          ],
+          "git_commit": "1bb0278",
+          "modification": "Added validate_desk_chair_facing(), canonical location_layouts.json Command Position mandates, and cardinal=True snapping on orient_to_face().",
+          "rationale": "Lateral offsets between chair and desk caused diagonal furniture rotations and backwards kneeholes; deterministic layout audit + cardinal snapping prevents orientation drift.",
+          "predicted_outcome": "Zero backwards desks or flanking visitor chairs in executive_office and interrogation sets.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Covered offline by test_desk_chair_validator.py and test_location_layouts.py."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "planner": "gemini-4-neon",
+              "builder": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "planner": "high",
+              "builder": "medium"
+            },
+            "benchmark": "overlord:golden",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "SURFACE_GROUNDING_OVERHANG",
+      "diagnostic_codes": [
+        "FLOATING_PROP_WARNING",
+        "PROP_OVERHANG_WARNING",
+        "HERO_PROP_SLOT_WARNING"
+      ],
+      "symptom": "Desktop/shelf props float above surfaces, overhang desk edges, or land on the wrong side of an operator zone's prop cluster.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_03",
+          "status": "active",
+          "target_files": [
+            "blender/sets/generator/scene_lib.py",
+            "blender/sets/generator/hero_prop_slots.py",
+            "blender/sets/generator/verify_scene.py"
+          ],
+          "git_commit": "978e873",
+          "modification": "Promoted FLOATING_PROP_WARNING, PROP_OVERHANG_WARNING, and HERO_PROP_SLOT_WARNING to BLOCKING_SCENE_WARNING_CODES in verify_scene.py and enforced place_on_surface().",
+          "rationale": "Image-only verification repeatedly passed phases while noting floating props as minor; deterministic blocking warnings force repair before advancing.",
+          "predicted_outcome": "Eliminate floating props and misplaced hero prop slots across Phase 1b-5.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Paired with surface-aware get_object_top_z() grounding helpers."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "planner": "gemini-4-neon",
+              "builder": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "planner": "high",
+              "builder": "medium"
+            },
+            "benchmark": "overlord:golden",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "LIGHTING_FACE_AND_BLOWOUT",
+      "diagnostic_codes": [
+        "LIGHT_PROXIMITY_BLOWOUT_WARNING",
+        "ACTION_ZONE_DARK_FACE_WARNING",
+        "ACTION_ZONE_TOPDOWN_SHADOW_WARNING"
+      ],
+      "symptom": "Point/spot lights clip surfaces to solid white, or actor action zones have unlit faces / harsh raccoon eye shadows from overhead-only spots.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_04",
+          "status": "active",
+          "target_files": [
+            "blender/sets/generator/main.py",
+            "blender/sets/generator/verify_scene.py",
+            "blender/sets/generator/system_prompt.py"
+          ],
+          "git_commit": "978e873",
+          "modification": "Mandated add_motivated_zone_fill (25-55 deg angled fill at face height Z=1.20-1.65m) in Phase 3 advance prompt and promoted blowout/dark-face warnings to blocking gates.",
+          "rationale": "Builder placed bare high-watt point bulbs near walls or relied solely on overhead downlights, breaking downstream MannequinEditor relighting.",
+          "predicted_outcome": "Preserve 3:1-5:1 moody contrast without dark actor faces or blown-out walls.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Works alongside Lighting_State_<id> day/night preset collections."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "planner": "gemini-4-neon",
+              "builder": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "planner": "high",
+              "builder": "medium"
+            },
+            "benchmark": "overlord:golden",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "CAMERA_BACKGROUND_DEPTH",
+      "diagnostic_codes": [
+        "CAMERA_BACKGROUND_DEPTH_OK",
+        "ACTIVE_CLUTTER_OK",
+        "MICRO_INFRASTRUCTURE_OK"
+      ],
+      "symptom": "Camera views show sterile showroom symmetry or bare solid-color walls lacking outlets, switches, perimeter furniture, or lived-in mid-task clutter.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_05",
+          "status": "active",
+          "target_files": [
+            "blender/sets/generator/main.py",
+            "blender/sets/generator/verify_scene.py",
+            "blender/sets/generator/scene_lib.py"
+          ],
+          "git_commit": "978e873",
+          "modification": "Dedicated Phase 3b Realism & Environmental Stratification pass with 7 explicit principles plus Tier-0 decision checks CAMERA_BACKGROUND_DEPTH_OK, ACTIVE_CLUTTER_OK, and MICRO_INFRASTRUCTURE_OK.",
+          "rationale": "Flat empty backgrounds behind actors cause downstream image diffusion models to hallucinate windows or inconsistent rooms.",
+          "predicted_outcome": "Ensure every primary camera view has layered depth, micro-infrastructure, and natural clutter before Phase 5 finalization.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Decision pre-gate short-circuits clean Phase 3b renders at 0.80 confidence threshold."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "planner": "gemini-4-neon",
+              "builder": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "planner": "high",
+              "builder": "medium"
+            },
+            "benchmark": "overlord:golden",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "PROP_ORIENTATION_AND_WALL_FIXTURES",
+      "diagnostic_codes": [
+        "PROP_ORIENTATION_WARNING",
+        "WALL_COLLISION_WARNING",
+        "DOOR_ELEVATION_WARNING"
+      ],
+      "symptom": "Monitors/telephones face away from operators, wall fixtures are imported onto desk surfaces, or doors float/penetrate perimeter walls.",
+      "entries": [
+        {
+          "entry_id": "sim_20261126_06",
+          "status": "active",
+          "target_files": [
+            "blender/sets/generator/scene_lib.py",
+            "blender/sets/generator/main.py"
+          ],
+          "git_commit": "1bb0278",
+          "modification": "Added validate_interactive_prop_facing(), directional front_axis metadata caching, add_door() auto-grounding, and wall-fixture exclusion in desk prop prompts.",
+          "rationale": "Catalog GLBs had inconsistent forward axes and wall-tagged fixtures occasionally matched generic 'switch' or 'panel' queries.",
+          "predicted_outcome": "Orient all interactive tabletop screens/phones toward operator chairs and keep doors flush at Z=0.0m.",
+          "observed_outcome": {
+            "verdict": "historical",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Deterministic entity_kind tagging prevents fragile name-substring matching."
+          },
+          "provenance": {
+            "timestamp": "2026-11-26T12:00:00Z",
+            "models": {
+              "planner": "gemini-4-neon",
+              "builder": "gemini-helium",
+              "decision": "gemini-decision-2"
+            },
+            "thinking_levels": {
+              "planner": "high",
+              "builder": "medium"
+            },
+            "benchmark": "overlord:golden",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "BLUEPRINT_COMPLETENESS_AND_ANCHORS",
+      "diagnostic_codes": [
+        "HERO_PROP_SLOT_WARNING",
+        "WALL_MODULE_OVERFLOW_WARNING"
+      ],
+      "symptom": "Stage 1 SetBlueprint emits empty placements, dangling chair_id/surface_id/target_id references, or duplicate proxy+catalog entries for the same object.",
+      "entries": [
+        {
+          "entry_id": "sim_20261217_07",
+          "status": "active",
+          "target_files": [
+            "blender/sets/generator/blueprint_schema.py",
+            "blender/sets/generator/main.py"
+          ],
+          "git_commit": "overlord_v2",
+          "modification": "Enforced non-empty placements, complete chair_id/surface_id/parent_id reference integrity, semantic singletons, and one placement per physical object in validate_blueprint_completeness().",
+          "rationale": "Open-weight planners occasionally omitted furniture or left dangling zone references when synthesizing JSON in one pass.",
+          "predicted_outcome": "Guarantee complete, referentially valid SetBlueprint outputs across Gemini and Ollama models.",
+          "observed_outcome": {
+            "verdict": "improved",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Verified across tests_v2 and live Ollama runs."
+          },
+          "provenance": {
+            "timestamp": "2026-12-17T10:00:00Z",
+            "models": {
+              "planner": "ollama:qwen4:35b-a3b-q4_K_M",
+              "verifier": "ollama:gemma4:26b"
+            },
+            "thinking_levels": {
+              "planner": "high"
+            },
+            "benchmark": "overlord:golden",
+            "paired_runs": 1
+          }
+        }
+      ]
+    },
+    {
+      "problem_id": "HULL_ENCLOSURE_AND_WINGS",
+      "diagnostic_codes": [
+        "OPEN_AIR_HULL_OK",
+        "VEHICLE_TUBE_HULL_OK"
+      ],
+      "symptom": "Outdoor rooftops/porches, transit cabins, or L-shaped multi-room suites are forced into sealed 4-wall boxes instead of open_walls/open_sky, vaulted_tube, or room.wings.",
+      "entries": [
+        {
+          "entry_id": "sim_20261217_08",
+          "status": "active",
+          "target_files": [
+            "blender/sets/generator/blueprint_schema.py",
+            "blender/sets/generator/solver.py",
+            "blender/sets/generator/compiler.py"
+          ],
+          "git_commit": "overlord_v2",
+          "modification": "Added enclosure_type (interior/open_air/l_shape/vehicle_tube), open_walls, parapet_height_m, and room.wings with doorway partitions and vaulted vehicle shells.",
+          "rationale": "Explicit hull typing lets SetSpec exteriors, vehicles, and L-shaped suites compile cleanly without fake enclosing walls.",
+          "predicted_outcome": "Accurate silhouettes across exterior, cabin, and multi-room standing sets.",
+          "observed_outcome": {
+            "verdict": "improved",
+            "baseline_eval": null,
+            "candidate_eval": null,
+            "metric_deltas": {},
+            "regressions": [],
+            "notes": "Verified via tests_v2 and headless Blender compilation."
+          },
+          "provenance": {
+            "timestamp": "2026-12-17T10:00:00Z",
+            "models": {
+              "planner": "ollama:qwen4:35b-a3b-q4_K_M",
+              "verifier": "ollama:gemma4:26b"
+            },
+            "thinking_levels": {
+              "planner": "high"
+            },
+            "benchmark": "overlord:golden",
+            "paired_runs": 1
+          }
+        }
+      ]
+    }
+  ]
+}

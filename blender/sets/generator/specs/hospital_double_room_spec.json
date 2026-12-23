@@ -1,0 +1,123 @@
+{
+  "set_id": "hospital_double_room",
+  "slug": "INT. HOSPITAL DOUBLE ROOM - DAY",
+  "description": "Hospital double patient room \u2014 5.5m \u00d7 4.5m \u00d7 2.7m. The\ntwo-bed semi-private hospital room: two beds parallel to each\nother against the headwall, separated by a privacy curtain\nhanging from a ceiling track.\n\nThe defining feature is the privacy curtain \u2014 the fabric panel\nthat anchors this set as \"double room\" rather than \"single room\nwith extra bed.\" It enables the cinematic vocabulary of the\nsemi-private space: divergent storylines side-by-side, the\ncurtain-pulled-back reveal, the family of one patient receiving\nnews while another patient's family is right there, the\npatient-A-recovers-while-patient-B-declines parallel structure.\n\nLayout (origin at floor center, long axis east-west):\n  - Both beds along NORTH wall (heads against headwall),\n    feet pointing south (the standard hospital semi-private\n    layout)\n  - Bed A on west (x=-0.975), Bed B on east (x=+0.975),\n    with 1.0m gap between them for the curtain corridor\n  - Privacy curtain at x=0, spanning the full 2m bed length,\n    drawn CLOSED (hanging from track at z=2.30 to floor at\n    z=0.10) \u2014 NB2 paints the fabric texture / pleats / hooks\n  - Door on WEST wall (perpendicular to bed orientation, at\n    y=-1.0): visitor enters near foot of bed A, walks east\n    through the room past the curtain to reach bed B\n  - Window on SOUTH wall (centered, the foot-of-bed view)\n    with daylight backdrop\n  - Per bed: vitals monitor wall-mounted on N wall above\n    headboard, IV pole beside bed near head (outside the bed,\n    away from the curtain), visitor chair beside bed near\n    chest level (outside, between bed and side wall)\n\nMaterials \u2014 institutional but warmer than the holding cell:\n  - Floor: LINOLEUM_PALE\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Bed frame: METAL_BRUSHED_STEEL (the institutional adjustable-\n    bed feel)\n  - Mattress + pillow: PAPER_WHITE\n  - Headboard: WOOD_MEDIUM (introduces warmth \u2014 distinguishes\n    this from a hospital corridor)\n  - Privacy curtain: FABRIC_NEUTRAL (NB2 paints pleats, light\n    diffusion, slight transparency feel)\n  - Curtain track: METAL_BRUSHED_STEEL\n  - Visitor chairs: WOOD_MEDIUM frame + FABRIC_NEUTRAL seat\n  - Lighting: 2 ceiling fluorescents (one per bed area, energy\n    250) + south window daylight shaft\n\nAction zones (6) \u2014 the cinematic vocabulary of two-bed beats:\n  patient_A_in_bed_zone     \u2014 west bed, head on pillow\n  patient_B_in_bed_zone     \u2014 east bed, head on pillow\n  visitor_A_chair_zone      \u2014 west of bed A, facing east\n  visitor_B_chair_zone      \u2014 east of bed B, facing west\n  doorway_zone              \u2014 at west door, just entered\n  at_curtain_zone           \u2014 south end of curtain, the\n                              \"pulling the curtain back\" beat,\n                              \"doctor moving between patients\"\n\nThe mirror pairing of patient_A/patient_B and visitor_A/visitor_B\nsupports the canonical two-parallel-storylines composition. The\nat_curtain_zone enables the dramatic \"curtain pulled back to reveal\nthe other patient's situation\" reveal \u2014 a classic hospital-drama\nbeat.\n\nIconic shots this set is built for:\n  - Two-bed wide: camera at the foot of beds looking north,\n    both beds visible flanking the curtain center\n  - Through-curtain shadow: camera on bed A side, curtain\n    translucent, silhouette of activity on bed B side\n  - The reveal: camera tracks with curtain being pulled back,\n    bed B and its situation revealed\n  - Bedside vigil two-shot: tight on visitor + patient at\n    bed A, curtain visible in periphery, bed B implied\n    beyond\n  - Doctor making rounds: walking from bed A to bed B,\n    curtain being parted as the actor moves",
+  "dimensions_m": [
+    5.5,
+    4.5,
+    2.8
+  ],
+  "walls": {
+    "north": "Solid; headboards mount against it with window daylight",
+    "south": "With window with solid wall",
+    "east": "Solid with wide hospital door",
+    "west": "With door with headwall with monitor"
+  },
+  "zones": [
+    {
+      "id": "patient_in_bed_zone",
+      "posture": "lying",
+      "furniture": "bed",
+      "facing": "east",
+      "wall": "west",
+      "role": "patient",
+      "description": "Patient supine in hospital bed with head toward west headwall."
+    },
+    {
+      "id": "visitor_chair_zone",
+      "posture": "seated",
+      "furniture": "bed chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated in the bedside visitor chair, close to patient's hand."
+    },
+    {
+      "id": "bedside_standing_zone",
+      "posture": "standing",
+      "furniture": "bed",
+      "facing": "south",
+      "wall": "north",
+      "role": "doctor",
+      "description": "Standing on the opposite side of the bed, reviewing chart or vitals."
+    },
+    {
+      "id": "doorway_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "west",
+      "wall": "east",
+      "role": "entrance",
+      "description": "At the entrance door, entering with chart or delivering news."
+    },
+    {
+      "id": "patient_A_in_bed_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "patient_B_in_bed_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "visitor_A_chair_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "visitor_B_chair_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$VITALS_MONITOR",
+      "placement_type": "surface",
+      "zone": "patient_in_bed_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Digital hospital vitals telemetry monitor with glowing green EKG pulse",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$MEDICAL_CLIPBOARD",
+      "placement_type": "surface",
+      "zone": "bedside_standing_zone",
+      "surface": "bedside_table",
+      "character": null,
+      "prompt": "Stainless steel medical clipboard with diagnostic charts",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "hospital_room_3p",
+    "bedside_visitor",
+    "bedside_intimate"
+  ],
+  "cinematic_trope": "hospital_patient_room",
+  "lighting_preset": "hospital_double_room",
+  "dressing_kits": [
+    "hospital_double_room_kit",
+    "architectural_trim"
+  ]
+}

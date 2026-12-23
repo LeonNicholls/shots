@@ -1,0 +1,134 @@
+{
+    "genre_id": "heist_reconstruction",
+    "display_name": "The Reconstruction",
+    "description": "An Ocean's-style walkthrough of how the job was done: a narrator in a frame/debrief set reconstructs the heist face-to-face for a listener, intercutting with heist flashback sets showing the plan — then RECALL showing what actually happened at each step. The double-timeline genre: every key beat exists twice (as planned / as it went), and the final delta reveals the narrator's or listener's real role. Insert-driven, multi-set intercut, structurally noir_confession's two-hander sibling. Designed as a 4-part short-form drama. SPEC-ONLY: no golden example; generate from this specification and the shared NSS conventions.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Score",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Frame/debrief set established: narrator and listener face-to-face. The target introduced with relish — what it was, where it sat, why it was 'impossible.' The crew sketched in flashback/montage, each member one trait and one motif. Plant the tell: one detail of the plan described slightly differently than it will later be shown (Fair Play). End on 'and here's how we did it.'"
+            },
+            {
+                "id": "part_2",
+                "name": "The Plan",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The heist as designed, step by numbered step (intercut with heist flashback set / montage, veracity: embellished — plans are always told clean): entry, obstacle, bypass, grab, exit. Each step anchored by an insert of its instrument (the copied key, the timed loop, the swapped case). The listener interrupts once with a pointed question, and the narrator's answer is a beat too smooth. End at the step where 'everything went exactly right.'"
+            },
+            {
+                "id": "part_3",
+                "name": "The Night Itself",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The double timeline: RECALL replays Part 2's key steps with truth deltas (veracity: true) across the heist location — the guard who wasn't supposed to be there, the case already empty, the crew member who zigged. The narrator keeps narrating the clean version over increasingly contradicting imagery. End on the listener's question the reconstruction was always heading toward: 'Then who has it?'"
+            },
+            {
+                "id": "part_4",
+                "name": "The Split",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "The last delta lands: the Part 1 tell pays off, revealing the narrator's or listener's true role — inside man, double-crosser, the one who was robbed, or the one holding the real leverage. Final insert connects a frame-set prop to the heist imagery (the instrument is in the room). The frame set, not the flashback, delivers the checkmate — who the listener is recontextualizes the entire telling."
+            }
+        ],
+        "rules": [
+            "2–3 on-camera characters: narrator and listener face-to-face in the frame set (both speak in every part), plus optional on-screen crew in flashback sets (additional crew may be presence: flashback_only, 3 crew members maximum)",
+            "Multi-set intercutting (2–3 distinct sets: the primary frame/debrief set plus 1–2 heist/target flashback sets); every part intercuts between at least 2 sets while spoken (V.O.) narration clashes with what actually happened",
+            "Every key heist step exists TWICE: as planned (veracity: embellished, Part 2) and as it went (veracity: true via >RECALL: with authored delta, Part 3); the deltas ARE the story and must be enumerable",
+            "Each plan step is anchored by an insert/ECU of its instrument; instruments referenced in flashbacks/montage that also exist in the frame set MUST be declared $PROPS (the bridge prop carries role: solving_clue and is visible in the frame set from Part 1 — Fair Play rule)",
+            "The Part 1 tell — the detail told differently than later shown — must be present in the narration's exact wording and contradicted by a specific Part 3 RECALL delta",
+            "MOTIFS bind crew members and locations across flashbacks/montage (the driver's gloves, the vault's brass dial); each motif appears in both the plan and truth timelines",
+            "Narration is continuous and confident; it may NOT acknowledge the contradicting imagery until Part 4 — the gap between voice and image is the suspense instrument",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If any set does not exist in the standing set catalog, generate detailed 3D set specifications for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "reuses": "Composes noir_confession's kit (frame set + mode: montage + veracity + MOTIFS + >RECALL: + flashback_only) with multi-set intercutting (2–3 sets, two-hander narrator + listener on-camera) and a doubled structure: RECALL is used systematically across every key step."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "crew faces in the frame set"
+        ],
+        "required_per_part": [
+            "At least one insert/ECU of a heist instrument or the bridge prop",
+            "At least one frame-set beat and one montage beat",
+            "Part 3 must contain at least two >RECALL: beats with authored deltas"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "heist_safehouse_planning_room",
+        "supported": [
+            {
+                "trope_id": "heist_safehouse_planning_room",
+                "display_name": "Gritty Industrial Heist Safehouse",
+                "description": "Dimly lit industrial warehouse safehouse with raw brick walls, large central plywood trestle planning table spread with architectural floorplans and building blueprints, magnetic whiteboard with target schedules, surveillance polaroids with red string, hanging industrial cage work lights, and duffel bags on floor.",
+                "lighting_preset": "safehouse_planning",
+                "dressing_kits": [
+                    "blueprint_planning_table",
+                    "surveillance_corkboard",
+                    "caged_hanging_worklight",
+                    "duffel_bag_cluster"
+                ],
+                "compatible_archetypes": [
+                    "table_seated_3_to_6p",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "MS",
+            "VO"
+        ],
+        "secondary_axes": [
+            "C2",
+            "PR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 3,
+            "all_on_camera_speak_per_part": true,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 2
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 2,
+            "max_sets": 3,
+            "min_sets_per_part": 2
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 9,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Multi-Set Intercutting (MS) + Unreliable Voice-Over (VO): Define 2 to 3 distinct locations (e.g., the planning/debrief room and the target vault/corridor) and intercut so every part visits at least 2 sets while spoken `(V.O.)` narration clashes with what actually happens on screen."
+        ]
+    }
+}

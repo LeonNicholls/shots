@@ -1,0 +1,115 @@
+{
+  "set_id": "apartment_loft",
+  "slug": "INT. APARTMENT LOFT - DAY",
+  "description": "Apartment loft \u2014 8.0m \u00d7 9.0m \u00d7 3.5m. Single open-plan urban\nloft: hardwood floor, exposed brick on north wall, large\nindustrial window with fire escape platform outside, kitchen\nalong east wall, living area in south-center, bedroom alcove\nin northwest corner separated by a 1.4m half-wall divider.\n\nThe first set with: open-plan single-room (kitchen + living +\nbed all in one), exposed brick wall, fire escape, bedroom alcove\nwith half-wall divider, and high ceiling (3.5m vs typical 2.7m).\n\nCinematic vocabulary:\n  - The artist's loft, the writer's loft, the detective's\n    apartment \u2014 the iconic urban-creative space\n  - The case board on the brick wall (mystery/thriller)\n  - The lonely city dweller looking out at the skyline\n  - Morning routine: coffee at counter, light through\n    industrial windows, jazz on the radio\n  - The breakup conversation \u2014 open plan means no escape,\n    characters cannot retreat to another room\n  - The friend stops by, sits at the counter while host\n    cooks \u2014 the casual urban hospitality beat\n  - Dancing in the living room, music playing\n  - Reading on the couch, late-night work at desk\n  - Climbing out the fire escape \u2014 smoke break, getting\n    air, watching the city from above\n  - The fire escape as a private exterior \u2014 an escape\n    from inside, but still anchored to the building\n  - The bedroom alcove as a SEMI-PRIVATE intimate space \u2014\n    actor calls out from bed, partially visible from main\n    space; the morning waking-up beat\n  - The \"I made it in the city\" beat (looking at the\n    cityscape through industrial window)\n\nDistinguished from existing sets:\n  - vs house_living_room: SINGLE OPEN-PLAN ROOM (not\n    separated rooms), urban industrial vs suburban\n    residential, hardwood floor + brick + steel vs\n    carpet + drywall + wood trim\n  - vs hotel_room: lived-in personal space with kitchen\n    and bedroom, not transient lodging\n  - vs office: residential, has bed + sofa + kitchen\n  - vs warehouse: smaller, residential, much more\n    furniture and finished surfaces\n  - First set with a HALF-WALL room divider and\n    first set with a FIRE ESCAPE exterior platform\n\nLayout (origin at floor center, door on SOUTH wall east):\n  - Floor: WOOD_MEDIUM (iconic loft hardwood, warm tone)\n  - North wall (entire wall): RUSTED_METAL_WARM\n    (representing exposed brick \u2014 warm orange-brown\n    reads as old brick; NB2 paints brick texture\n    from prompt context). One large 3.0m \u00d7 2.0m\n    industrial multi-pane window centered on this wall.\n  - East, west, south walls: WALL_PAINT_OFF_WHITE\n  - Ceiling: WALL_PAINT_OFF_WHITE (3.5m high \u2014 loft scale)\n  - BEDROOM ALCOVE in NW corner:\n    * Half-wall divider at y=+1.0, from WALL_W to x=-1.0\n      (3.0m long, 1.4m tall) \u2014 separates alcove from main\n      space without isolating it; actor in bed can be\n      partially visible from main space\n    * Queen bed with headboard against WALL_W, foot\n      extending east; pivot at (-3.95, +2.75)\n    * 2 side tables flanking the bed (north and south\n      sides of mattress)\n  - LIVING AREA in south-center of main space:\n    * 3-seat sofa at (-1.5, -2.0) facing north (sitter\n      looks toward window/brick wall \u2014 the iconic\n      \"watching the city through industrial window\" beat)\n    * Coffee table at (-1.5, -0.30), 1.20m \u00d7 0.60m\n    * Armchair at (0, -0.30) facing west (toward sofa\n      group across coffee table \u2014 completes conversation\n      pit)\n  - KITCHEN along east wall:\n    * Counter from y=-1.0 to +3.0 (4m long \u00d7 0.5m deep,\n      0.92m tall) with STONE_COUNTER_LIGHT top\n      (Formica/laminate) and WOOD_DARK front cabinets\n    * Sink at (+3.75, +0.5) \u2014 kitchen_sink_basin\n    * Stove top at (+3.75, +1.5) \u2014 STEEL_GREY_DARK\n    * Refrigerator at NE corner (+3.675, +3.40),\n      0.65m \u00d7 0.80m \u00d7 1.80m, METAL_BRUSHED_STEEL\n  - DOOR on south wall offset east at x=+2.5 (the\n    loft's front door)\n  - LARGE NORTH WINDOW: 3.0m wide \u00d7 2.0m tall industrial\n    multi-pane (with mullion crosses), at x=-1 to +2,\n    z=1.0 to 3.0, GLASS_CLEAR with STEEL_GREY_DARK frame\n  - FIRE ESCAPE platform outside north window:\n    * 1.5m \u00d7 0.8m metal grate platform at z=0.05\n      (simulating second-story fire escape)\n    * Railing on north, east, west sides at z=1.05\n    * Material: RUSTED_METAL_WARM (old urban iron)\n\nMaterials \u2014 urban industrial loft vocabulary:\n  - Floor: WOOD_MEDIUM (warm hardwood)\n  - North brick wall: RUSTED_METAL_WARM (exposed brick)\n  - Other walls: WALL_PAINT_OFF_WHITE\n  - Ceiling: WALL_PAINT_OFF_WHITE\n  - Half-wall divider: WALL_PAINT_OFF_WHITE\n  - Door: WOOD_DARK with STEEL_GREY_DARK trim\n  - Window glass: GLASS_CLEAR\n  - Window frame & mullions: STEEL_GREY_DARK\n  - Fire escape (platform + rails): RUSTED_METAL_WARM\n  - Sofa: FABRIC_NEUTRAL (NB2 paints upholstery color)\n  - Armchair: FABRIC_NEUTRAL\n  - Coffee table: WOOD_DARK\n  - Bed frame: WOOD_DARK\n  - Bed soft (mattress, pillows, comforter): FABRIC_NEUTRAL\n  - Side tables: WOOD_DARK\n  - Kitchen counter top: STONE_COUNTER_LIGHT\n  - Kitchen counter front: WOOD_DARK\n  - Stove top: STEEL_GREY_DARK\n  - Refrigerator: METAL_BRUSHED_STEEL\n  - Sink basin: METAL_BRUSHED_STEEL\n  - Pendant fixtures: STEEL_GREY_DARK base +\n    EMISSIVE_WARM_PRACTICAL shade\n\nAction zones (7):\n  sofa_zone               \u2014 actor seated on 3-seat sofa,\n                            facing north (toward window \u2014\n                            the watching-the-city pose)\n  armchair_zone           \u2014 actor seated in armchair,\n                            facing west (toward sofa for\n                            conversation)\n  kitchen_counter_zone    \u2014 actor at kitchen counter facing\n                            east (cooking, washing dishes,\n                            making coffee)\n  bed_zone                \u2014 actor sitting on south edge of\n                            bed in alcove, facing south\n                            (waking up / late night thinking)\n  window_zone             \u2014 actor at large industrial window\n                            facing north (looking out at city\n                            \u2014 the lonely city dweller pose)\n  fire_escape_zone        \u2014 actor on fire escape platform\n                            outside window (smoke break,\n                            watching city, climbed out for\n                            air \u2014 the iconic loft beat)\n  door_zone               \u2014 actor at front door (arriving\n                            home, friend dropping by)\n\nIconic shots:\n  - Wide establishing: camera at SE corner, looking NW\n    across living area to brick wall and bedroom alcove,\n    showing open plan + alcove + window\n  - Watching the city: camera behind sofa (south side),\n    actor on sofa looking out window through industrial\n    glass at the (NB2-painted) skyline\n  - The fire escape silhouette: camera inside loft, low\n    angle through window, actor silhouetted on fire escape\n    platform against (NB2-painted) sky\n  - Across the half-wall: actor in bed alcove visible\n    over half-wall from main space \u2014 the partial-privacy\n    framing\n  - Kitchen morning: tight on actor at counter making\n    coffee, window in background\n  - At the door: medium of actor at front door (arrival\n    or departure beat)\n  - The conversation pit: 2-shot sofa + armchair, coffee\n    table between them",
+  "dimensions_m": [
+    8.0,
+    9.0,
+    3.5
+  ],
+  "walls": {
+    "north": "Rusted_metal_warm with fireplace or window",
+    "south": "With door with entrance door",
+    "east": "Exposed brick wall and large loft window frames with bookshelves",
+    "west": "Exposed brick wall and large loft window frames with credenza"
+  },
+  "zones": [
+    {
+      "id": "sofa_center_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "occupant",
+      "description": "Seated in the center of the sofa facing into the room."
+    },
+    {
+      "id": "armchair_w_zone",
+      "posture": "seated",
+      "furniture": "sofa chair",
+      "facing": "east",
+      "wall": "west",
+      "role": "visitor",
+      "description": "Seated in armchair facing toward the sofa."
+    },
+    {
+      "id": "coffee_table_zone",
+      "posture": "standing",
+      "furniture": "sofa",
+      "facing": "south",
+      "wall": "north",
+      "role": "center",
+      "description": "Standing over coffee table picking up items."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering through living room doorway."
+    },
+    {
+      "id": "sofa_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "armchair_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "east",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "kitchen_counter_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "bed_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching pendant warm practical"
+  },
+  "compatible_archetypes": [
+    "living_room_2p_seated_facing",
+    "living_room_couch_2p_adjacent",
+    "kitchen_counter_2p",
+    "monologue_solo"
+  ],
+  "cinematic_trope": "living_room",
+  "lighting_preset": "apartment_loft",
+  "dressing_kits": [
+    "apartment_loft_kit",
+    "architectural_trim"
+  ]
+}

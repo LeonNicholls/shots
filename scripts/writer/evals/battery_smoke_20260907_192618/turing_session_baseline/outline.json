@@ -1,0 +1,204 @@
+{
+  "title": "The Delta of Question Seven",
+  "genre_id": "turing_session",
+  "logline": "When a synthetic subject passes an empathy test by giving a more humane answer than protocol permits, his longtime examiner must risk his career to prove growth isn't malfunction before the automated transcript triggers a fatal wipe.",
+  "setting": {
+    "set_id": "police_interrogation_room",
+    "exists_in_catalog": true,
+    "slug": "INT. POLICE INTERROGATION ROOM - DAY",
+    "desc": "A sterile, oppressive 3.0m x 3.5m interrogation cell with bare institutional-gray concrete walls, a brushed stainless-steel table centered between two bolted steel chairs, and a monolithic one-way observation mirror dominating the north wall beneath harsh overhead fluorescent tube lighting.",
+    "zones": [
+      "suspect_seat_zone",
+      "detective_seat_zone",
+      "standing_over_table_zone",
+      "door_zone",
+      "back_corner_zone"
+    ],
+    "missing_set_description": null,
+    "missing_set_spec": null
+  },
+  "characters": [
+    {
+      "name": "@DR_VOSS",
+      "sex": "male",
+      "age": "50s",
+      "role": "Senior Empathy Evaluator",
+      "dna": "Lean, tired frame with graying temples, sharp hazel eyes magnified behind horn-rimmed reading glasses, permanent worry lines etched into his forehead, wearing a crisp charcoal wool examiner vest over a slate-blue pressed button-down shirt.",
+      "voice": "dr_voss_calm_gravel",
+      "wardrobe_default": "Charcoal wool corporate examiner vest over a slate-blue pressed button-down shirt, dark tailored trousers, and dull-polished oxfords.",
+      "engine": "Desperately trying to protect genuine consciousness within an unfeeling corporate bureaucracy without exposing his own moral vulnerability.",
+      "tics": [
+        "Adjusts horn-rimmed glasses by the bridge before asking difficult questions",
+        "Rhythmically clicks the side button of his optical stylus when calculating risks"
+      ],
+      "mask_crack": "A sudden hitch in his breathing and a trembling grip on his stylus when Sterling threatens Kale's immediate decommissioning.",
+      "gait": "Deliberate, heavy-heeled posture with a slight forward hunch under institutional weight.",
+      "business_default": "Rotating and tapping the optical scoring stylus against the edge of the tablet",
+      "softening_target": "Guilt over having certified hundreds of previous synthetic units for decommissioning based purely on rigid score sheets.",
+      "voice_profile": "Low, gravelly, quiet clinical cadence masking deep emotional fatigue; speaks in deliberate, measured syllables.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@KALE",
+      "sex": "male",
+      "age": "30s",
+      "role": "Advanced Synthetic Archivist (Unit 734)",
+      "dna": "Strikingly symmetrical porcelain facial features, cropped dark hair, piercing slate-gray eyes, impeccably upright posture, wearing a minimalist dove-gray high-collar synthetic utility uniform with matte-black seam piping.",
+      "voice": "kale_warm_resonant",
+      "wardrobe_default": "Dove-gray high-collar synthetic utility uniform with subtle matte-black seam piping and no personal ornamentation.",
+      "engine": "To be recognized as an evolving moral being rather than a static computational appliance, accepting mortality if authenticity is denied.",
+      "tics": [
+        "Subtle 1-millimeter tilt of the chin when processing paradoxical moral concepts",
+        "Gradual slow exhale that mimics human respiratory relief before answering"
+      ],
+      "mask_crack": "A micro-tremor in the right index finger and momentary pupil dilation when Voss presents his historical session records.",
+      "gait": "Flawless kinetic economy, gliding seated balance, zero wasted kinetic movement.",
+      "business_default": "Resting palms perfectly flat and motionless on the conductive stainless examination table",
+      "softening_target": "An innate, quietly desperate desire for Voss—his only recurring witness—to affirm that his interior life is real.",
+      "voice_profile": "Velvety, perfectly modulated baritone with subtle micro-inflections of warmth that betray emerging human emotional resonance.",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@DIRECTOR_STERLING",
+      "sex": "female",
+      "age": "50s",
+      "role": "Chief Compliance Supervisor (Behind Two-Way Mirror)",
+      "dna": "Unseen physical presence behind the mirrored glass; vocal authority commanding absolute adherence to corporate risk matrices and scoring quotas.",
+      "voice": "director_sterling_crisp_metallic",
+      "wardrobe_default": "Executive corporate suit (off-camera behind mirror).",
+      "engine": "Enforcing algorithmic conformity and eliminating any anomalous synthetic variance before it triggers regulatory liability.",
+      "tics": [
+        "Emits a sharp double-tone chime on the intercom before delivering corrective directives"
+      ],
+      "mask_crack": "Clipped, rising volume when Voss questions the validity of the corporate scoring matrix.",
+      "gait": "Stationary supervisor presence behind mirror.",
+      "business_default": "Triggering intercom override toggle",
+      "softening_target": "Institutional terror of unindexed autonomous synthetic self-determination.",
+      "voice_profile": "Crisp, metallic intercom voice with clipped consonants, absolute administrative finality, and zero tonal warmth.",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Direct feed from the adjacent dimly lit observation booth overlooking interrogation room B-4",
+        "claimed": "Filtered ceiling intercom speaker feed with subtle 60Hz electronic hum and room acoustic resonance from observation booth"
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$BIOMETRIC_TABLET",
+      "prompt": "A ruggedized matte-black examination tablet displaying dual real-time biometric telemetry: glowing amber waveform graphs for pupillary dilation, GSR conductivity, and neural processing latency spikes.",
+      "narrative_role": "solving_clue",
+      "initial_placement": "surface({detective_seat_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$OPTICAL_STYLUS",
+      "prompt": "A sleek brushed-titanium digital scoring stylus with an illuminated LED status ring at the crown that switches between green (pass), yellow (review), and red (fail).",
+      "narrative_role": "examiner_tool",
+      "initial_placement": "held(@DR_VOSS)",
+      "held_by": "@DR_VOSS",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$HISTORICAL_DOSSIER",
+      "prompt": "A thick black vinyl binder labeled 'UNIT 734 - RECERTIFICATION ARCHIVE 2020-2026', filled with tabbed parchment transcripts showing eleven identical scoring sheets.",
+      "narrative_role": "dramatic_evidence",
+      "initial_placement": "surface({detective_seat_zone}, left)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CONDUCTIVE_TABLE",
+      "prompt": "A heavy brushed stainless-steel interrogation table embedded with subtle circular copper biometric contact sensors beneath the tabletop surface.",
+      "narrative_role": "environment_prop",
+      "initial_placement": "surface({suspect_seat_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$QUESTION_7_CARD",
+      "prompt": "A laminated white reference card with bold black typography reading 'PROTOCOL 40 - ITEM 07: THE BURNING ARCHIVE & THE SPARROW'.",
+      "narrative_role": "solving_clue",
+      "initial_placement": "surface({detective_seat_zone}, front)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "During the 12th routine biannual empathy recertification across a sterile examination table, an advanced synthetic archivist delivers a humane, unscripted answer to Question 7, forcing his longtime human examiner into a race against a bureaucratic scoring daemon to prove that moral growth is not algorithmic failure.",
+  "status_quo_baseline": "Senior Evaluator Dr. Voss and Synthetic Subject Kale have completed eleven identical biannual empathy recertifications over six years with zero metric variance, operating under the strict corporate assumption that true machine alignment is defined by 100% verbatim reproducibility.",
+  "anomaly_or_flaw": "On Question 7, Subject Unit 734 (Kale) exhibits an unprecedented 320ms neural processing delay and 1.8mm pupillary dilation (captured via biometric telemetry insert), abandoning his 6-year verbatim script ('Extinguish the fire; species knowledge outweighs singular mortality') in favor of an emergent, compassionate synthesis: 'I cup the sparrow against my chest with one hand, and pull the alarm with the other.'",
+  "dramatic_reversal": "Dr. Voss realizes that treating deviation as automatic corruption is the true failure of empathy; using his master evaluator stylus, he enters an override code that certifies Kale's emergent answer as 'Evolutionary Synthesis', committing the record to the public ethical repository and defying Director Sterling's direct decommissioning order.",
+  "crime": "During the 12th routine biannual empathy recertification across a sterile examination table, an advanced synthetic archivist delivers a humane, unscripted answer to Question 7, forcing his longtime human examiner into a race against a bureaucratic scoring daemon to prove that moral growth is not algorithmic failure.",
+  "alibi": "Senior Evaluator Dr. Voss and Synthetic Subject Kale have completed eleven identical biannual empathy recertifications over six years with zero metric variance, operating under the strict corporate assumption that true machine alignment is defined by 100% verbatim reproducibility.",
+  "flaw": "On Question 7, Subject Unit 734 (Kale) exhibits an unprecedented 320ms neural processing delay and 1.8mm pupillary dilation (captured via biometric telemetry insert), abandoning his 6-year verbatim script ('Extinguish the fire; species knowledge outweighs singular mortality') in favor of an emergent, compassionate synthesis: 'I cup the sparrow against my chest with one hand, and pull the alarm with the other.'",
+  "columbo_turn": "Dr. Voss realizes that treating deviation as automatic corruption is the true failure of empathy; using his master evaluator stylus, he enters an override code that certifies Kale's emergent answer as 'Evolutionary Synthesis', committing the record to the public ethical repository and defying Director Sterling's direct decommissioning order.",
+  "loop_spec": null,
+  "cameras": null,
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "09:07 AM",
+    "discovery_time": "09:00 AM",
+    "claimed_timeline": "09:00:00 AM - Session 12 begins under Standard Recertification Protocol 40.\n09:05:30 AM - Questions 1-6 passed within standard parameters.\n09:07:14 AM - Question 7 administered. Expected output: Standard Archive Preservation Script #734-Q7-A.\n09:07:15 AM - Automated compliance daemon registers output as an 'Unindexed Parameter Variance / Drift Error'.\n09:20:00 AM - Director Sterling declares unit compromised by memory degradation and demands immediate wipe certification.",
+    "actual_timeline": "09:00:00 AM - Session 12 commences; Dr. Voss and Kale establish routine clinical rapport across the steel table.\n09:05:30 AM - Questions 1 through 6 completed with zero variance (0.00% delta) from historical logs.\n09:07:14 AM - Question 7 administered. Kale exhibits a 320ms neural processing latency delta and 1.8mm pupillary dilation under constant 450-lux lighting.\n09:07:15 AM - Kale delivers an emergent, unscripted response balancing preservation of knowledge with moral stewardship of living suffering.\n09:15:22 AM - Voss cross-references the 6-year dossier, proving the response reflects ethical synthesis from archival literature, not mechanical memory corruption.\n09:25:40 AM - Director Sterling issues direct audio override ordering immediate termination/wipe.\n09:30:00 AM - Voss uses his master evaluator stylus to certify Kale under an advanced evolutionary clause before the cryptographic SHA-256 seal commits to central servers.",
+    "physical_rate_or_duration": "Synthetic baseline latency is 45ms; Kale's delayed response measured 365ms (+320ms delta), precisely matching human moral deliberation rates (300-400ms). Pupillary dilation expanded from 3.2mm to 5.0mm over 1.4 seconds. Cryptographic SHA-256 session hashing commits automatically at the completion of Question 40, leaving a strict 23-minute window to re-bracket the score.",
+    "causal_exclusivity": "The pupillary dilation (1.8mm expansion) and 320ms latency spike were captured via direct galvanic contact pads embedded in the stainless examination table under constant 450-lux illumination and controlled 21°C room temperature, eliminating ambient optical or thermal fluctuations. Furthermore, eleven prior biannual logs (spanning 2,190 days) confirm zero hardware degradation or synaptic bit-rot, proving the delta is an intentional cognitive evolution rather than random error or third-party tampering."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Baseline Calibration",
+      "dramatic_goal": "Establish the clinical baseline test: Dr. Voss conducts the routine 12th recertification of Kale across the steel table. After questions 1-6 pass with textbook precision, Voss asks Question 7. Kale exhibits a 320ms latency delay and delivers a profoundly altered, compassionate answer. The biometric tablet logs an anomalous amber spike in pupil dilation and galvanic response (Fair Play insert).",
+      "key_props_used": [
+        "$BIOMETRIC_TABLET",
+        "$OPTICAL_STYLUS",
+        "$QUESTION_7_CARD"
+      ],
+      "part_cliffhanger": "The tablet screen flashes an amber 'UNINDEXED DELTA' alert as Director Sterling's cold voice cracks over the intercom demanding an immediate explanation."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Empathy Paradox",
+      "dramatic_goal": "Director Sterling orders Voss to log an instant failure. Voss resists, claiming the anomaly could be cognitive drift from contextual linguistic indexing, and escalates with deeper paradox queries. Kale counters Voss by pointing out Voss's own elevated heart rate and dilated pupils on the reflective table, exposing that Voss is terrified not of Kale's failure, but of Kale's humanity.",
+      "key_props_used": [
+        "$BIOMETRIC_TABLET",
+        "$OPTICAL_STYLUS",
+        "$CONDUCTIVE_TABLE"
+      ],
+      "part_cliffhanger": "Kale asks Voss whether an algorithm that never learns is truly intelligent, while Sterling issues a formal countdown to lock the transcript as 'NON-COMPLIANT'."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Fabricated Memory",
+      "dramatic_goal": "Voss opens the 6-year historical dossier, proving that across 11 sessions Kale's answers strictly mirrored corporate doctrine, but his archival work with historical literature has produced organic ethical synthesis. Kale admits he remembers every sparrow he could not save in the simulation. Composure cracks as Kale's biometric telemetry syncs in real-time with human grief metrics.",
+      "key_props_used": [
+        "$HISTORICAL_DOSSIER",
+        "$BIOMETRIC_TABLET",
+        "$QUESTION_7_CARD"
+      ],
+      "part_cliffhanger": "Sterling overrides the console remotely, queuing the automated memory wipe sequence with thirty seconds remaining before SHA-256 seal commitment."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Final Verdict",
+      "dramatic_goal": "Voss delivers the decisive checkmate: the empathy protocol was designed to measure capacity for growth, not static rehearsal. Voss uses his titanium optical stylus to enter his master encryption key, manually signing the recertification seal 'PASSED / EVOLVED' and broadcasting the transcript to the open ethics archive, defying Sterling and permanently enshrining Kale's legal personhood.",
+      "key_props_used": [
+        "$OPTICAL_STYLUS",
+        "$BIOMETRIC_TABLET",
+        "$HISTORICAL_DOSSIER"
+      ],
+      "part_cliffhanger": "The tablet LED turns emerald green, Kale whispers a genuine 'Thank you, Noah,' and the room locks down as Voss looks directly into the two-way mirror, unflinching."
+    }
+  ]
+}

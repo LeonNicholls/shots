@@ -1,0 +1,122 @@
+{
+  "set_id": "psych_ward_observation",
+  "summary": "Psych ward observation room \u2014 4.0 \u00d7 7.0 \u00d7 2.7m total footprint, divided into TWO connected rooms by an observation window in the central east-west divider wall:",
+  "description": "Psych ward observation room \u2014 4.0 \u00d7 7.0 \u00d7 2.7m total\nfootprint, divided into TWO connected rooms by an observation\nwindow in the central east-west divider wall:\n\n  \u2022 PATIENT CELL (north half, 4 \u00d7 4m): padded soft cell with\n    FABRIC_NEUTRAL padding panels on all 4 interior walls, a\n    thin mattress on the floor in the NW corner, and a heavy\n    security door on the east wall.\n  \u2022 OBSERVATION ROOM (south half, 4 \u00d7 3m): observer's post\n    with desk + monitor + office chair facing the observation\n    window, plus its own door on the east wall.\n\nThe defining feature is the OBSERVATION WINDOW (1.5 \u00d7 1.0m\nGLASS_CLEAR panel at z=0.80\u20131.80) in the divider wall \u2014 the\none-way-glass setup where the psychiatrist observes the\npatient. Padding wraps around the window on the cell side\n(to keep the patient from breaking it), and the desk on the\nobserver side is positioned right under the window so the\nseated observer's eye level lines up with the glass.\n\nCinematic vocabulary:\n  - The patient curled in the corner \u2014 catatonic, pulled\n    inward on the mattress, knees to chest, the iconic\n    psychiatric image\n  - The patient at the window \u2014 fingers pressed against the\n    glass, locked eyes with the observer (the \"she's\n    looking right at me\" beat)\n  - The patient pacing \u2014 middle of the cell, the manic\n    repetition, the OCD energy, the trapped-animal blocking\n  - The patient throwing themselves at the wall \u2014 padding\n    absorbs the impact (slow-motion shot favorite)\n  - The observer's clinical detachment \u2014 taking notes while\n    the patient suffers, separated by 0.05m of glass and an\n    emotional chasm\n  - The observation reveal \u2014 camera pulls back from the\n    window's patient-side surface to reveal the watcher's\n    face on the other side\n  - The empty-cell shock \u2014 observer arrives to find the\n    cell empty (mattress disturbed, no patient \u2014 where did\n    they go?)\n  - The therapy-through-the-glass conversation \u2014 observer\n    on intercom, patient on cell side, the intimate\n    cross-room dialogue\n  - The \"she's not improving\" beat \u2014 observer to colleague\n    in the obs room, gesturing toward the window\n  - The escape \u2014 patient charges the security door, padding\n    absorbs them\n  - The lights flickering \u2014 institutional cold-fluorescent\n    dread, the moment power goes out and the cell goes dark\n  - The straitjacket reveal \u2014 patient enters cell already\n    restrained, the door locks behind them\n\nDistinguished from existing sets:\n  - vs prison_cell: PSYCHIATRIC space, PADDED soft walls\n    (not bars), no toilet visible, padded wall panels are\n    the dominant texture, observation window is the focal\n    feature.\n  - vs hospital_patient_room: BARE \u2014 no medical equipment,\n    no IV pole, no monitors, no bed frame. Just a mattress\n    on the floor and padded walls.\n  - vs hospital_or: not surgical \u2014 no operating table, no\n    equipment, just the cell and observation post.\n  - vs courtroom or police_interrogation_room: the\n    observation is one-way, asymmetric \u2014 observer can\n    watch indefinitely, patient may or may not see them\n    depending on cell-side mirror finish (NB2 paints the\n    glass appropriately).\n  - First set with: TWO CONNECTED ROOMS in a single\n    standing set, divided by an observation window;\n    FABRIC_NEUTRAL PADDED WALL PANELS as primary wall\n    texture; MINIMALIST patient-side furniture (just a\n    floor mattress); the cell+observer DUALITY captured\n    in one set so the camera can shoot in either room.\n\nLayout (origin at floor center of total room; divider at y=0):\n  - Total footprint: W=4.0, D=7.0, H=2.7m\n  - WALL_S=-3.0, WALL_N=+4.0, WALL_E=+2.0, WALL_W=-2.0\n  - DIVIDER_Y=0 (east-west wall splitting the space)\n  - PATIENT CELL: y=0 to +4.0 (north half, 4\u00d74m)\n    * 8 padding panels on interior walls (wraps around\n      the door cutout on east wall and the observation\n      window cutout on south divider)\n    * Mattress (FABRIC_NEUTRAL, 0.80 \u00d7 1.90 \u00d7 0.10m) at\n      NW corner: position (-1.5, +2.95, 0.05)\n    * Heavy security door on east wall at y=+2.0\n    * LINOLEUM_PALE floor\n  - OBSERVATION ROOM: y=-3.0 to 0 (south half, 4\u00d73m)\n    * Desk (WOOD_DARK top + STEEL_GREY_DARK legs, 1.20 \u00d7\n      0.60 \u00d7 0.75m) at (0, -0.5, ...) \u2014 pulled south of\n      divider so observer can sit between desk and window\n    * Monitor (PLASTIC_BLACK, 0.40 \u00d7 0.05 \u00d7 0.30m) on\n      desk top facing south\n    * Office chair (_office_chair) at (0, -1.2) facing\n      north toward desk + window beyond\n    * Door on east wall at y=-1.5\n    * LINOLEUM_PALE floor\n  - DIVIDER WALL at y=0: structured around observation\n    window cutout\n    * Below window (z=0 to 0.80): solid wall, full x\n    * Left of window (z=0.80 to 1.80, x=-2.0 to -0.75):\n      solid wall\n    * Right of window (z=0.80 to 1.80, x=+0.75 to +2.0):\n      solid wall\n    * Above window (z=1.80 to 2.7): solid wall, full x\n    * GLASS PANEL (1.5 \u00d7 1.0m, GLASS_CLEAR) at\n      (0, 0, 1.30)\n  - Lighting:\n    * 2 ceiling fluorescents in patient cell at (\u00b11.0,\n      +2.0), energy 180\n    * 1 ceiling fluorescent in obs room at (0, -1.5),\n      energy 180\n\nMaterials \u2014 institutional-medical / psychiatric palette:\n  - Floor: LINOLEUM_PALE (both rooms)\n  - Base walls: WALL_PAINT_OFF_WHITE\n  - Patient cell padding: FABRIC_NEUTRAL (NB2 paints the\n    quilted/diamond stitching pattern)\n  - Mattress: FABRIC_NEUTRAL (matches padding for visual\n    cohesion)\n  - Observation window glass: GLASS_CLEAR (Transparent BSDF)\n  - Desk top: WOOD_DARK (warm dark anchor)\n  - Desk legs: STEEL_GREY_DARK\n  - Monitor: PLASTIC_BLACK (small dark anchor)\n  - Office chair seat: FABRIC_NEUTRAL\n  - Office chair frame: STEEL_GREY_DARK\n  - Doors: STEEL_GREY_DARK + WALL_PAINT_OFF_WHITE trim\n  - Door knobs: METAL_BRUSHED_STEEL\n\nAction zones (7):\n  patient_corner_zone     \u2014 NW corner on mattress\n                            (-1.5, +3.0, 0.10) facing 180 \u2014\n                            the curled / catatonic / fetal\n                            pose, knees to chest against the\n                            padded corner\n  patient_pacing_zone     \u2014 middle of cell (0, +2.0, 0)\n                            facing 0 \u2014 the manic pacing /\n                            trapped-animal blocking, free to\n                            rotate\n  patient_at_window_zone  \u2014 close to obs window on cell side\n                            (0, +0.7, 0) facing 180 \u2014 the\n                            fingers-on-glass pose, locked\n                            eyes with observer\n  patient_door_zone       \u2014 entering cell from corridor\n                            (+1.5, +2.0, 0) facing 270 \u2014\n                            the orderly-leads-patient-in\n                            beat, the straitjacket entry,\n                            the post-violence drag-in\n  observer_at_desk_zone   \u2014 seated at observer's desk\n                            (0, -1.2, 0.45) facing 0 \u2014 the\n                            clinical-detachment pose, taking\n                            notes while watching\n  observer_at_window_zone \u2014 standing close to obs window on\n                            obs side (0, -0.4, 0) facing 0 \u2014\n                            the \"she's looking right at me\"\n                            close-up, the leaning-in beat\n  obs_door_zone           \u2014 entering observation room from\n                            corridor (+1.5, -1.5, 0) facing\n                            270 \u2014 colleague arrival, the\n                            \"what's her status\" beat\n\nIconic shots:\n  - Wide establishing \u2014 camera at (-1.8, -2.7, 1.7) looking\n    NE across both rooms: foreground obs room, observation\n    window in middle, padded cell beyond. The full set\n    revealed in one shot.\n  - The observer's POV \u2014 camera at obs desk eye level\n    (0, -1.2, 1.10) looking N at the obs window,\n    patient visible in cell beyond\n  - The patient's POV reverse \u2014 camera at patient eye level\n    in cell (0, +0.5, 1.50) looking S, observer visible\n    through window\n  - Through-the-glass two-shot \u2014 camera at (0, +0.5, 1.30)\n    looking south at the observation window, patient\n    reflection on cell side + observer visible behind\n    glass (the layered shot)\n  - The corner pose tight \u2014 camera at (-0.5, +3.0, 1.0)\n    looking NW at curled patient on mattress, padded\n    walls framing the figure\n  - The pacing tracking \u2014 handheld camera follows pacing\n    patient circling the cell center, padding walls\n    spinning past\n  - The empty-cell reveal \u2014 camera enters cell from door\n    (east wall, y=+2.0), pans across to mattress \u2014\n    empty\n  - The wall slam \u2014 slow motion, patient throws shoulder\n    into padded wall, padding absorbs, character pulls\n    back, still standing\n  - The note-taking close \u2014 camera tight on observer's\n    hand writing on legal pad at desk, tilt up to face,\n    pull back to reveal window and patient beyond",
+  "dimensions_m": [
+    4.0,
+    7.0,
+    2.7
+  ],
+  "lighting_style": "warm fluorescent",
+  "lighting_preset": "warm_indoors",
+  "keywords": [
+    "psych",
+    "ward",
+    "observation",
+    "room",
+    "total",
+    "footprint",
+    "divided",
+    "into",
+    "connected",
+    "rooms",
+    "central",
+    "divider"
+  ],
+  "compatible_archetypes": [
+    "monologue_solo",
+    "therapy_session_2p"
+  ],
+  "action_zones": [
+    {
+      "name": "patient_corner_zone",
+      "archetype_tags": [
+        "single_close",
+        "on_mattress",
+        "in_padded_corner",
+        "the_curled_catatonic_pose",
+        "the_fetal_position",
+        "knees_to_chest",
+        "the_iconic_psych_patient_pose",
+        "the_corner_huddle"
+      ]
+    },
+    {
+      "name": "patient_pacing_zone",
+      "archetype_tags": [
+        "single_close",
+        "in_center_of_cell",
+        "the_pacing_pose",
+        "the_manic_circling",
+        "the_trapped_animal_blocking",
+        "the_OCD_repetition",
+        "free_rotation_for_pacing_loop"
+      ]
+    },
+    {
+      "name": "patient_at_window_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_observation_window_cell_side",
+        "the_fingers_on_glass_pose",
+        "the_locked_eyes_with_observer",
+        "the_silent_plea",
+        "the_glass_separation_intimacy",
+        "the_rage_at_the_glass"
+      ]
+    },
+    {
+      "name": "patient_door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_padded_cell",
+        "the_orderly_leads_patient_in",
+        "the_straitjacket_entry",
+        "the_post_violence_drag_in",
+        "the_first_committal"
+      ]
+    },
+    {
+      "name": "observer_at_desk_zone",
+      "archetype_tags": [
+        "single_seated",
+        "at_observer_desk",
+        "the_clinical_detachment_pose",
+        "taking_notes_while_watching",
+        "the_psychiatrist_observing",
+        "the_legal_pad_writing",
+        "facing_through_observation_window"
+      ]
+    },
+    {
+      "name": "observer_at_window_zone",
+      "archetype_tags": [
+        "single_close",
+        "at_observation_window_obs_side",
+        "the_close_up_at_glass",
+        "she_is_looking_right_at_me",
+        "the_leaning_in_to_glass",
+        "the_what_is_she_doing_pose",
+        "shes_not_improving"
+      ]
+    },
+    {
+      "name": "obs_door_zone",
+      "archetype_tags": [
+        "doorway_threshold",
+        "single_entry",
+        "entering_observation_room",
+        "the_colleague_arrival",
+        "whats_her_status",
+        "shift_change_obs_post"
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "clean clinical plaster wall with safety glass pane",
+    "south": "clean clinical plaster wall with safety glass pane",
+    "east": "clean clinical plaster wall with safety glass pane",
+    "west": "clean clinical plaster wall with safety glass pane"
+  }
+}

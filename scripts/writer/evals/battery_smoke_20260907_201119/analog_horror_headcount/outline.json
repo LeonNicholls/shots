@@ -1,0 +1,352 @@
+{
+  "title": "DPWS MODULE 04: WATER SAFETY & HEADCOUNT INTEGRITY (1984)",
+  "genre_id": "analog_horror",
+  "logline": "A 1984 municipal lifeguard training film delivers standard pool rules alongside an ominous mandate—'Perform the headcount once; do not perform the headcount twice'—as each recurring tally of the demonstration pool conjures another silent swimmer from the water.",
+  "setting": {
+    "set_id": "municipal_indoor_pool",
+    "exists_in_catalog": false,
+    "slug": "INT. MUNICIPAL INDOOR POOL - DAY",
+    "desc": "A 1980s municipal indoor natatorium. Pale blue rectangular 25-meter tile pool with black lane markers, bordered by wet ceramic perimeter deck. High ceiling with industrial ventilation ducts and suspended mercury-vapor lamps casting harsh greenish-blue reflections on churning water. West wall features frosted glass block windows; north wall has elevated metal lifeguard chair; south wall has white tiled entryway to locker rooms; east wall has rescue equipment racks.",
+    "zones": [
+      "pool_deck",
+      "lifeguard_chair_zone",
+      "deep_end_surface",
+      "shallow_end_surface",
+      "equipment_rack_zone"
+    ],
+    "missing_set_description": "A complete 18m x 30m municipal indoor natatorium facility featuring a 25-meter chlorinated tile basin, elevated lifeguard observation tower, wet perimeter patrol deck, wall-mounted rescue equipment rack, and frosted glass-block daylight fenestration. Built to support 1980s institutional safety and emergency broadcast scenarios.",
+    "missing_set_spec": {
+      "set_id": "municipal_indoor_pool",
+      "slug": "INT. MUNICIPAL INDOOR POOL - DAY",
+      "description": "A 1980s municipal indoor natatorium. Pale blue rectangular 25-meter tile pool with black lane markers, bordered by wet ceramic perimeter deck. High ceiling with industrial ventilation ducts and suspended mercury-vapor lamps casting harsh greenish-blue reflections on churning water. West wall features frosted glass block windows; north wall has elevated metal lifeguard chair; south wall has white tiled entryway to locker rooms; east wall has rescue equipment racks.",
+      "dimensions_m": [
+        18.0,
+        30.0,
+        6.0
+      ],
+      "walls": {
+        "east": "Wall-mounted ring buoys, shepherd's crooks, pool rules placard ('NO RUNNING', 'NO DIVING').",
+        "north": "Elevated white metal lifeguard high-chair stationed at deep end, rescue board rack, clock at 9:00.",
+        "south": "Double swinging doors to locker rooms, emergency exit sign, ceramic tiled footbath.",
+        "west": "Full-height grid of frosted glass block windows diffusing flat grey daylight."
+      },
+      "zones": [
+        {
+          "id": "pool_deck",
+          "posture": "standing",
+          "furniture": "Lifeguard patrol tile perimeter",
+          "facing": "north",
+          "wall": "south",
+          "role": "primary_demonstration"
+        },
+        {
+          "id": "lifeguard_chair_zone",
+          "posture": "seated",
+          "furniture": "Elevated tubular steel lifeguard tower",
+          "facing": "south",
+          "wall": "north",
+          "role": "observation_vantage"
+        },
+        {
+          "id": "deep_end_surface",
+          "posture": "standing",
+          "furniture": "25m chlorinated pool lane 1-6 deep area",
+          "facing": "south",
+          "wall": "north",
+          "role": "swimmer_zone"
+        },
+        {
+          "id": "shallow_end_surface",
+          "posture": "standing",
+          "furniture": "Shallow wading area",
+          "facing": "north",
+          "wall": "south",
+          "role": "swimmer_zone"
+        },
+        {
+          "id": "equipment_rack_zone",
+          "posture": "standing",
+          "furniture": "Rescue hook and spineboard wall mount",
+          "facing": "west",
+          "wall": "east",
+          "role": "utility"
+        }
+      ],
+      "hero_props": [
+        {
+          "id": "$CHLORINE_TEST_KIT",
+          "placement_type": "surface",
+          "zone": "pool_deck",
+          "surface": "tile_deck",
+          "character": null,
+          "prompt": "Blue plastic pool water chemistry test kit with comparator vials",
+          "role": "hero"
+        },
+        {
+          "id": "$RESCUE_HOOK",
+          "placement_type": "wall",
+          "zone": "equipment_rack_zone",
+          "surface": "east_wall",
+          "character": null,
+          "prompt": "Long aluminum shepherd's crook pole mounted on brackets",
+          "role": "hero"
+        },
+        {
+          "id": "$LIFE_RING",
+          "placement_type": "surface",
+          "zone": "pool_deck",
+          "surface": "tile_deck",
+          "character": null,
+          "prompt": "White vinyl lifebuoy ring stenciled DPWS POOL 4",
+          "role": "hero"
+        }
+      ],
+      "lighting": {
+        "contrast": "High specular reflection on chlorinated water ripples, deep murky shadows beneath surface",
+        "fill": "Diffuse flat daylight through frosted glass block windows",
+        "key": "Suspended mercury-vapor industrial overheads, harsh greenish cast (5200K) with fluorescent flicker",
+        "palette": "Chlorine turquoise, dull institutional beige, safety red, aged tile white"
+      },
+      "compatible_archetypes": [
+        "interior_standing_1p",
+        "institutional_facility"
+      ]
+    }
+  },
+  "characters": [
+    {
+      "name": "@NARRATOR",
+      "sex": "male",
+      "age": "40s",
+      "role": "Institutional Narrator",
+      "dna": "Unseen institutional narrator; voice of bureaucratic authority with crisp midwestern cadence, polite and unnervingly steady even as onscreen reality fractures.",
+      "voice": "institutional_male_1980s",
+      "wardrobe_default": "Not visible (voiceover narration only)",
+      "engine": "Rigid enforcement of institutional procedure with zero emotional variance or contextual deviation.",
+      "tics": [
+        "Rhythmic syllable stress on procedural verbs",
+        "Dry inhalation click before card transitions"
+      ],
+      "mask_crack": "Micro-pause hesitation of 0.3 seconds before pronouncing specific numerical digits in Part 3.",
+      "gait": "Stationary vocal delivery",
+      "business_default": "Reading from printed department orientation script",
+      "softening_target": "Bland corporate cheerfulness that normalizes severe procedural anomalies.",
+      "voice_profile": "Crisp 1984 instructional voiceover, bright mid-range projection, analog tape flutter",
+      "presence": "voice_only",
+      "audio_bed": null,
+      "render_fidelity": null
+    },
+    {
+      "name": "@LIFEGUARD_DEMO",
+      "sex": "male",
+      "age": "20s",
+      "role": "Demonstrator",
+      "dna": "Faceless municipal lifeguard filmed from neck down or from high vantage distance; lean athletic build, zinc ointment on nose visible only in silhouette, rigid mechanical posture.",
+      "voice": null,
+      "wardrobe_default": "Red nylon 1984 municipal swim trunks, white lanyard with silver pea-whistle, white canvas sun visor.",
+      "engine": "Robotic compliance with physical drill commands regardless of surrounding environmental anomalies.",
+      "tics": [
+        "Periodic automatic head-sweep across empty water lanes",
+        "Thumb tapping against metal pea-whistle on chest"
+      ],
+      "mask_crack": "Right index finger trembles against the wooden clipboard while tallying headcounts in Part 2.",
+      "gait": "Stiff, measured heel-to-toe patrol pace along wet perimeter tile.",
+      "business_default": "Holding clipboard and HB pencil at chest height while scanning water",
+      "softening_target": "Youthful athletic vulnerability contrasted with rigid, unblinking obedience.",
+      "voice_profile": "Silent on-camera demonstrator",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": "below_noise_floor"
+    },
+    {
+      "name": "@SWIMMER_ENTITIES",
+      "sex": "female",
+      "age": "teens",
+      "role": "Demonstration Swimmers",
+      "dna": "Group of identical silhouette swimmers submerged to collarbones in lane 3, faces blurred into featureless grain by tape generation loss, synchronized mechanical treading motion.",
+      "voice": null,
+      "wardrobe_default": "Dark navy municipal swim caps and standard issue dark swimsuits.",
+      "engine": "Continuous synchronized water-treading without breaking surface or showing physical fatigue.",
+      "tics": [
+        "Synchronized arm sculling every 1.2 seconds",
+        "Blinking in unison during card cuts"
+      ],
+      "mask_crack": "In Part 3, several heads tilt simultaneously toward the camera at unnatural 45-degree angles.",
+      "gait": "Treading water stationary in grid formation.",
+      "business_default": "Maintaining fixed floating positions within marked pool lanes",
+      "softening_target": "Apparent juvenile innocence masking non-Euclidean arithmetic multiplication.",
+      "voice_profile": "Muffled collective water splashes and submerged humming",
+      "presence": "in_frame",
+      "audio_bed": null,
+      "render_fidelity": "below_noise_floor"
+    },
+    {
+      "name": "@SPLICED_VOICE",
+      "sex": "female",
+      "age": "30s",
+      "role": "Former Lifeguard / Tape Intruder",
+      "dna": "Disembodied frantic voice spliced onto magnetic audio track; raspy, gasping cadence recorded on portable micro-cassette recorder.",
+      "voice": "distorted_cassette_female",
+      "wardrobe_default": "Unseen (audio intrusion only)",
+      "engine": "Desperate urgency to break the recursive viewing loop before the audience completes the tally.",
+      "tics": [
+        "Gasping between syllables",
+        "Rapid urgent whisper"
+      ],
+      "mask_crack": "Voice cracking into a shuddering whisper on the phrase 'they multiply when seen twice'.",
+      "gait": "Unseen",
+      "business_default": "Speaking into a handheld dictaphone in hiding",
+      "softening_target": "Raw human terror cutting through cold institutional bureaucracy.",
+      "voice_profile": "Low-fidelity micro-cassette recording, breathless, clipped, heavy tape hiss",
+      "presence": "voice_only",
+      "audio_bed": {
+        "actual": "Distorted magnetic tape splice with room tone from an empty natatorium",
+        "claimed": "Institutional instructional audio track"
+      },
+      "render_fidelity": null
+    }
+  ],
+  "props": [
+    {
+      "name": "$CLIPBOARD",
+      "prompt": "A 1984 brown Masonite clipboard with stainless steel spring clip holding yellowed DPWS headcount tally sheets.",
+      "narrative_role": "Physical document on which the demonstrator marks the pool occupant count.",
+      "initial_placement": "held(@LIFEGUARD_DEMO)",
+      "held_by": "@LIFEGUARD_DEMO",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$PENCIL",
+      "prompt": "A classic yellow No. 2 HB graphite pencil with worn pink eraser.",
+      "narrative_role": "Writing instrument paired with clipboard to mark tally boxes during zone sweeps.",
+      "initial_placement": "held(@LIFEGUARD_DEMO)",
+      "held_by": "@LIFEGUARD_DEMO",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$WHISTLE",
+      "prompt": "A nickel-plated brass Acme Thunderer pea-whistle on a braided white cotton neck lanyard.",
+      "narrative_role": "Signaling device used during whistle drill sequences (one blast: scan, two blasts: clear).",
+      "initial_placement": "held(@LIFEGUARD_DEMO)",
+      "held_by": "@LIFEGUARD_DEMO",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$CHLORINE_TEST_KIT",
+      "prompt": "A blue molded plastic water testing comparator kit with clear plastic vials and OTO reagent dropper bottles.",
+      "narrative_role": "Mundane chemical testing prop demonstrating routine pre-drill maintenance.",
+      "initial_placement": "surface({pool_deck}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$STOPWATCH",
+      "prompt": "A vintage mechanical chrome-cased stopwatch with black high-contrast dial and red sweep-second hand.",
+      "narrative_role": "Timing device for 10-second zone scans, visibly lagging during glitch segments.",
+      "initial_placement": "held(@LIFEGUARD_DEMO)",
+      "held_by": "@LIFEGUARD_DEMO",
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$RESCUE_HOOK",
+      "prompt": "An 8-foot aluminum shepherd's crook rescue pole mounted on wall brackets.",
+      "narrative_role": "Emergency retrieval tool that appears relocated between non-continuous cuts.",
+      "initial_placement": "surface({equipment_rack_zone}, center)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    },
+    {
+      "name": "$LIFE_RING",
+      "prompt": "A 24-inch white vinyl-coated foam lifebuoy with perimeter grab line and faded blue stencil 'DPWS POOL 4'.",
+      "narrative_role": "Flotation equipment resting at pool edge, displaced in later parts.",
+      "initial_placement": "surface({pool_deck}, west)",
+      "held_by": null,
+      "persists": null,
+      "cycle_states": null
+    }
+  ],
+  "incident_or_premise": "A recovered 1984 municipal water safety instructional cassette begins as a cheerful bureaucratic training video but descends into non-Euclidean arithmetic horror where the observational act of counting swimmers physically multiplies them in the basin.",
+  "status_quo_baseline": "Official 1984 Department of Parks & Water Safety curriculum for secondary pool certification, maintaining that rigorous adherence to zone scanning and chemical balance guarantees 100% facility safety.",
+  "anomaly_or_flaw": "The demonstration pool baseline of twelve swimmers increases by exactly one entity upon every successive recount card and zone sweep (12 -> 13 -> 14) while institutional narration and demonstrator behavior proceed without acknowledging the mathematical impossibility.",
+  "dramatic_reversal": "In Part 4, the training tape breaks its fourth wall and turns the compliance verification directly onto the viewer, demanding an immediate headcount of the closing wide shot—trapping the audience into executing the very recount forbidden by Instruction 6.",
+  "crime": "A recovered 1984 municipal water safety instructional cassette begins as a cheerful bureaucratic training video but descends into non-Euclidean arithmetic horror where the observational act of counting swimmers physically multiplies them in the basin.",
+  "alibi": "Official 1984 Department of Parks & Water Safety curriculum for secondary pool certification, maintaining that rigorous adherence to zone scanning and chemical balance guarantees 100% facility safety.",
+  "flaw": "The demonstration pool baseline of twelve swimmers increases by exactly one entity upon every successive recount card and zone sweep (12 -> 13 -> 14) while institutional narration and demonstrator behavior proceed without acknowledging the mathematical impossibility.",
+  "columbo_turn": "In Part 4, the training tape breaks its fourth wall and turns the compliance verification directly onto the viewer, demanding an immediate headcount of the closing wide shot—trapping the audience into executing the very recount forbidden by Instruction 6.",
+  "loop_spec": null,
+  "cameras": [
+    {
+      "id": "%TAPE",
+      "mount": "tripod({pool_deck}, height_m: 1.8)",
+      "lens": "16mm institutional prime, fixed focal length, 4:3 optical crop",
+      "mode": "color_lowlight",
+      "degradation": "1984 U-matic / Betamax 3rd-generation magnetic tape transfer; periodic horizontal tracking static, analog color chroma fringing, luminance bleeding, and tape dropouts",
+      "osd": "DPWS TRAINING 84-B // 09:00:00 AM"
+    }
+  ],
+  "graphics": null,
+  "series_spec": null,
+  "motifs": null,
+  "causal_ledger": {
+    "incident_time": "1984-06-12 09:00:00",
+    "discovery_time": "Present Playback (Continuous Run)",
+    "claimed_timeline": "00:00 - DPWS production card and module introduction; 00:30 - Chemical balance testing & whistle codes; 01:00 - Headcount protocol overview & Instruction 6; 01:30 - Zone scan demonstration (12 swimmers claimed); 02:15 - Active scan drill (13 swimmers claimed); 03:00 - Recount verification procedure (14 swimmers claimed); 03:45 - Viewer compliance certification test.",
+    "actual_timeline": "00:00 - Clean 1984 institutional footage begins; 00:55 - Load-bearing Instruction 6 delivered ('Perform headcount once; do not perform headcount twice'); 01:20 - First visual recall card alters text to 13 swimmers as physical basin manifests 13th entity; 02:15 - Second visual recall card alters text to 14 swimmers as magnetic audio track exhibits splice intrusion; 03:05 - Signal decay peaks as @SPLICED_VOICE identifies counting as the manifestation vector; 03:30 - Viewer is instructed to tally swimmers in the closing wide shot, triggering the arithmetic multiplication trap in real time.",
+    "physical_rate_or_duration": "Swimmer manifestation rate: exactly +1 biological entity per complete observational headcount cycle; visual scan duration: 10.0 seconds per 25m pool zone; video frame rate: 29.97 fps NTSC with 4-field color framing jitter; magnetic tape generation loss rate: 3dB SNR degradation per dub generation; human blink suppression latency: ~15 seconds under high stress.",
+    "causal_exclusivity": "The enclosed 18m x 30m municipal natatorium possesses a single locked double-door entrance continuously monitored by the camera field of view. There are zero submerged tunnels, side alcoves, or external ingress points in the 25m basin. The identical physical posture, synchronized arm sculling, and instantaneous appearance of additional swimmers matching existing lane density rules out unauthorized pool entry, practical hoaxes, or optical reflections, proving that the observational act of recounting is the sole causal vector for entity generation."
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Part 1: The Orientation",
+      "dramatic_goal": "The tape opens with standard 1984 municipal title cards and jaunty institutional narration introducing the 10-second zone scan and whistle codes. Demonstrator demonstrates chemical balance and scanning. Narrator delivers standard pool rules, slipping in Instruction 6 with identical chipper cadence: 'Perform the headcount once. Do not perform the headcount twice.' Wide shot shows 12 demonstration swimmers treading water in Lane 3. Ends on an orientation card held four seconds too long into silence.",
+      "key_props_used": [
+        "$CHLORINE_TEST_KIT",
+        "$WHISTLE",
+        "$CLIPBOARD",
+        "$PENCIL"
+      ],
+      "part_cliffhanger": "The title card 'INSTRUCTION 6: HEADCOUNT INTEGRITY' freezes on screen as the audio cuts to dead air, lingering just long enough for the viewer to sense the tape has jammed."
+    },
+    {
+      "part_number": 2,
+      "title": "Part 2: The Procedure",
+      "dramatic_goal": "Demonstration shifts to zone tally procedure. Whistle blast sounds. Demonstrator marks clipboard. The text card from Part 1 recurs via RECALL, but the printed text has shifted: 'ACTIVE SWIMMERS: 13'. The wide shot shows the swimmers still treading water in silence, now clearly showing thirteen distinct heads. Narrator repeats the scan protocol without acknowledging the count increase. Demonstrator's scan head-turns desync from whistle cues. Ends on a new text card addressing the viewer: 'Maintain continuous gaze upon Lane 3. Do not blink during the second sweep.'",
+      "key_props_used": [
+        "$WHISTLE",
+        "$CLIPBOARD",
+        "$PENCIL",
+        "$STOPWATCH"
+      ],
+      "part_cliffhanger": "A high-contrast card flashes on screen: 'DO NOT VERIFY THE THIRTEENTH HEAD' before cutting to a demonstrator facing away from the pool."
+    },
+    {
+      "part_number": 3,
+      "title": "Part 3: The Correction",
+      "dramatic_goal": "The tape experiences violent visual decay: horizontal sync rolls, chromatic tears, and SIGNAL LOST bursts. A RECALL card is typed over with erratic text: 'ACTIVE SWIMMERS: 14'. A second voice (@SPLICED_VOICE) cuts into the audio track over a splice cut to dark water, frantically warning that the headcount is an arithmetic attractor—every recount manifests an anomaly from beneath the drain. The narrator's audio tracks double up in dissonant harmony. Demonstrator drops pencil. Cut off mid-warning as a whistle shrills.",
+      "key_props_used": [
+        "$CLIPBOARD",
+        "$PENCIL",
+        "$RESCUE_HOOK",
+        "$LIFE_RING"
+      ],
+      "part_cliffhanger": "The spliced voice shrieks 'Count them again and you let them—' before a harsh static burst snaps the signal to black."
+    },
+    {
+      "part_number": 4,
+      "title": "Part 4: The Compliance Check",
+      "dramatic_goal": "The tape resumes in eerie, degraded calm. The narrator addresses the viewer's immediate room: 'You have observed the demonstration basin across three consecutive sweeps.' A motionless wide shot displays the pool: fourteen swimmers tread water in rigid silence, staring directly into the lens. A final prompt card appears: 'VERIFICATION CHECK: HOW MANY SWIMMERS ARE IN THE WATER? ENTER TALLY.' A cursor blinks on screen. Before any answer can be input, the screen flashes a single word: 'ONCE.' Abrupt cut to static and a mundane closing copyright card: '© 1984 DEPT. OF PARKS & WATER SAFETY — CASSETTE 04 — DO NOT REWIND.'",
+      "key_props_used": [
+        "$CLIPBOARD",
+        "$WHISTLE"
+      ],
+      "part_cliffhanger": "The final copyright card hums with low 60Hz mains hum, leaving the viewer trapped having just counted the swimmers in their own head."
+    }
+  ]
+}

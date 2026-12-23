@@ -1,0 +1,116 @@
+{
+  "set_id": "warehouse",
+  "slug": "INT. WARERESIDENCE - DAY",
+  "description": "Industrial warehouse \u2014 ~18m \u00d7 13m \u00d7 5m. Rusted corrugated metal\nwalls punctured by light shafts, suspended fluorescent fixtures\nalong the ceiling, central steel support pillar.\n\nOrigin at floor center. Long axis runs east-west (X). The roll-up\nvehicle door is on the SOUTH wall (-Y); a human-scale service door\nis on the WEST wall (-X).\n\nAction zones (queried via library.snap_world(root, name)):\n\n  center_floor       \u2014 main standoff space (face-to-face, group)\n  crate_opening_zone \u2014 graveside/crate interaction spot (face-to-face, group)\n  pillar_cover_n/s   \u2014 flanking the central pillar (cover_reveal)\n  shaft_E_zone       \u2014 caught in eastern light shaft (silhouette)\n  shaft_W_zone       \u2014 caught in western light shaft (silhouette)\n  barrel_cluster_NE  \u2014 pre-staged northeast prop area\n  barrel_cluster_SW  \u2014 pre-staged southwest prop area\n  roll_door_zone     \u2014 south entry, vehicle-scale arrival\n  service_door_zone  \u2014 west entry, human-scale arrival\n\nProp attachment snaps (where the scene builder spawns dressing):\n\n  barrel_anchor_1..6 \u2014 for steel_barrel spawns\n  pallet_anchor_1..4 \u2014 for wooden_pallet spawns (against walls)\n  tire_anchor_1..2   \u2014 for tire_stack spawns",
+  "dimensions_m": [
+    18.0,
+    13.0,
+    5.0
+  ],
+  "walls": {
+    "north": "Weathered corrugated metal wall with heavy storage racks",
+    "south": "Weathered corrugated metal wall with large roll up industrial door",
+    "east": "Weathered corrugated metal wall with concrete wall with piping",
+    "west": "Weathered corrugated metal wall with side access pedestrian door"
+  },
+  "zones": [
+    {
+      "id": "center_floor_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "staging",
+      "description": "Standing in open central floor space."
+    },
+    {
+      "id": "roll_up_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "At the roll-up industrial loading door."
+    },
+    {
+      "id": "side_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "east",
+      "wall": "west",
+      "role": "exit",
+      "description": "At the pedestrian exit door."
+    },
+    {
+      "id": "storage_racks_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "covert",
+      "description": "Concealed beside heavy storage racks."
+    },
+    {
+      "id": "center_floor",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "crate_opening_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "pillar_cover_n",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "pillar_cover_s",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "center_floor_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "exterior_parking_lot_2p",
+    "walking_corridor_2p",
+    "crowd_protagonist",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "industrial_warehouse",
+  "lighting_preset": "warehouse",
+  "dressing_kits": [
+    "warehouse_kit",
+    "architectural_trim"
+  ]
+}

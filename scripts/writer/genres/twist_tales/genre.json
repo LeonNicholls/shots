@@ -1,0 +1,153 @@
+{
+    "genre_id": "twist_tales",
+    "display_name": "The Twist Tales",
+    "description": "A Twilight Zone-style anthology: each episode is a self-contained story with its own world, cast, and twist, bookended by a recurring host who introduces and closes from a fixed limbo set. The inverse of cursed_pawn_shop: there the world persists and the guests rotate; here the host persists and the worlds are disposable — cross-episode continuity burden collapses to one face and one cheap set. The twist obeys strict Fair Play: seeded in plain sight, inevitable in hindsight. Designed as 4-part short-form vertical episodes. SPEC-ONLY: no golden example; generate from this specification and the shared NSS conventions.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Introduction",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Host bookend (addressing_lens from the limbo set): the protagonist named, their governing flaw or want stated in aphorism, the story handed over. Then the episode world: protagonist established inside an ordinary situation with exactly one wrong element — the twist's seed, shown plainly and unremarked (Fair Play). End on the protagonist's first choice driven by the stated flaw."
+            },
+            {
+                "id": "part_2",
+                "name": "The Bargain",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The premise's rule engages: the protagonist gets what they wanted, or commits to the path, and the world cooperates suspiciously well. The seed recurs, still unremarked. Costs are visible to the audience before the protagonist. End on the first consequence the protagonist explains away."
+            },
+            {
+                "id": "part_3",
+                "name": "The Tightening",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Consequences compound; the protagonist tries to reverse or renegotiate and discovers the rule only runs forward. Every escape attempt uses the flaw and therefore feeds the trap. The seed appears a third time, now impossible to unsee. End at the door of the reveal — the protagonist one action from understanding."
+            },
+            {
+                "id": "part_4",
+                "name": "The Turn and the Epitaph",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "The twist lands in the episode world — one image or line that recontextualizes everything, honoring the seed exactly. Then the host bookend closes it: the aphorism from Part 1 returned with its meaning inverted, delivered addressing_lens, dry as a coroner. The limbo set is unchanged, as it will be next episode, as it always is."
+            }
+        ],
+        "rules": [
+            "The SERIES block declares the host (scope: series) and the host's limbo set as standing_set; the host appears ONLY in bookend beats and NEVER inside the episode world",
+            "Host bookends use addressing_lens from the limbo set (the only direct address in the genre); episode-world characters never address the lens",
+            "Each episode's world is a FRESH set (or two at most) registered per episode — episode sets carry no cross-episode anchor burden; the only series_anchors are the limbo set and the host",
+            "Episode cast is scope: episode, 1–2 on-camera characters maximum; voice_only, flashback_only, and below_noise_floor presences available as needed",
+            "The twist's seed MUST be a concrete on-screen element (a $PROP, a &MOTIF, a graphics text, a line of dialogue) shown in Part 1 and recurring in Parts 2 and 3, unremarked each time (Fair Play rule); it carries role: solving_clue for the audit",
+            "The twist must be a RULE consequence, not new information: everything needed to predict it is on screen by end of Part 3 — the reveal may not introduce facts, only arrangement",
+            "The host's opening aphorism and closing epitaph must share exact key wording, meaning inverted by the story between them",
+            "Episode worlds may borrow any machinery from any genre in the battery (montage, cameras, graphics, loops) — the anthology is the composition sandbox",
+            "Each part MUST end on a dramatic hook/cliffhanger; Part 4's epitaph doubles as the series' recurring signature",
+            "New episode sets require detailed 3D set specifications registered to the catalog for Project Overlord; the limbo set is registered once at series creation"
+        ]
+    },
+    "schema_extensions": {
+        "series.host_frame_set": "Convention within the existing SERIES block: standing_set names the host's limbo set (registered once, reused every episode — the cheapest recurring asset possible: one set, one face, minutes of total screen time per episode); episode sets are registered per episode and carry no series_anchors. This inverts cursed_pawn_shop's continuity distribution and, together with it, brackets the two ends of the episodic-state design space.",
+        "reuses": "SERIES block + scope from cursed_pawn_shop; addressing_lens from emergency_broadcast (host bookends only); role: solving_clue + part: for the seed audit; the full battery's machinery available inside episode worlds by rule."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "the host inside the episode world",
+            "episode characters in the limbo set",
+            "addressing_lens outside host bookends"
+        ],
+        "required_per_part": [
+            "Parts 1 and 4: exactly one host bookend beat each; Parts 2 and 3: none",
+            "At least one appearance of the twist's seed in each of Parts 1–3",
+            "At least one insert/ECU per part"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "suburban_parlor_den",
+        "supported": [
+            {
+                "trope_id": "suburban_parlor_den",
+                "display_name": "Mid-Century Suburban Living Room & Parlor",
+                "description": "Suburban residential parlor: wood-paneled walls, low-profile mid-century sofa and coffee table, standing pole lamp, analog tube television on console table, and sheer window curtains.",
+                "lighting_preset": "suburban_warm_interior",
+                "dressing_kits": [
+                    "suburban_sofa_suite",
+                    "mid_century_coffee_table",
+                    "pole_lamp",
+                    "console_crt_tv"
+                ],
+                "compatible_archetypes": [
+                    "table_seated_3_to_6p",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            },
+            {
+                "trope_id": "twilight_limbo_void",
+                "display_name": "Twilight Limbo Host Studio",
+                "description": "A stark, theatrical black limbo stage isolated in pool of dramatic top-down Fresnel spotlighting, featuring a single leather wingback armchair, small mahogany side table with an antique rotary phone or ticking pendulum clock, and hazy atmospheric haze.",
+                "lighting_preset": "limbo_fresnel_spotlight",
+                "dressing_kits": [
+                    "host_wingback_suite",
+                    "antique_side_table",
+                    "theatrical_spotlight"
+                ],
+                "compatible_archetypes": [
+                    "monologue_solo",
+                    "office_desk_2p",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "SR",
+            "PR"
+        ],
+        "secondary_axes": [
+            "C2",
+            "PS"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 2,
+            "max_on_camera": 3,
+            "visual_contrast_dna": true
+        },
+        "blocking_constraints": {
+            "min_zones": 2
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 2,
+            "max_sets": 3
+        },
+        "coverage_defaults": {
+            "subject": "ENSEMBLE",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ],
+            "min_inserts_per_part": 1
+        },
+        "constraint_directives": [
+            "Host Limbo Bookends & Clue Prop Inserts (SR/PR): Open and close from the host's standing limbo set (Parts 1 and 4 only) while keeping the episode story inside 1–2 fresh sets, planting physical twist-seed props in Parts 1–3 with dedicated `INSERT` shots that pay off in the Part 4 turn."
+        ]
+    }
+}

@@ -1,0 +1,111 @@
+{
+  "set_id": "vhs_media_lab",
+  "slug": "INT. VHS MEDIA ARCHIVAL LAB - NIGHT",
+  "description": "Subterranean analog media forensic and archival research lab: cinderblock walls, heavy steel shelving units holding thousands of labeled VHS cassettes and magnetic tape reels, bank of stacked CRT broadcast video monitors displaying static and vector waveforms, industrial video deck playback consoles, and flickering fluorescent tube lighting.",
+  "dimensions_m": [
+    6.5,
+    7.5,
+    3.2
+  ],
+  "walls": {
+    "north": "Bank of industrial rack-mounted CRT broadcast monitors, timecode generators, and analog video waveform vector monitors",
+    "south": "Heavy fire-rated metal laboratory door with wire-mesh reinforced vision panel and magnetic keycard access lock",
+    "east": "Heavy industrial steel shelving racks stacked high with alphabetized VHS tape library boxes and labeled cassette spines",
+    "west": "Exposed painted cinderblock wall with electrical conduit runs, analog audio patching bays, and institutional bulletin board"
+  },
+  "zones": [
+    {
+      "id": "technician_desk_zone",
+      "posture": "seated",
+      "furniture": "metal laboratory console desk with swivel chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "technician",
+      "description": "Seated at the primary tape playback and analysis console facing CRT monitors."
+    },
+    {
+      "id": "monitor_wall_zone",
+      "posture": "standing",
+      "furniture": "CRT monitor console rack",
+      "facing": "north",
+      "wall": "south",
+      "role": "operator",
+      "description": "Standing before the multi-screen CRT vector display wall inspecting scan lines."
+    },
+    {
+      "id": "tape_shelf_zone",
+      "posture": "standing",
+      "furniture": "industrial VHS shelving aisle",
+      "facing": "west",
+      "wall": "east",
+      "role": "archivist",
+      "description": "In the tape archive aisles retrieving cataloged magnetic recordings."
+    },
+    {
+      "id": "lab_entrance_zone",
+      "posture": "standing",
+      "furniture": "fire-rated door threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering through the security laboratory door."
+    },
+    {
+      "id": "rewind_station_zone",
+      "posture": "standing",
+      "furniture": "commercial tape rewind deck counter",
+      "facing": "east",
+      "wall": "west",
+      "role": "inspection",
+      "description": "Operating the high-speed motorized tape winder and tension checker."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$TRAINING_TAPE",
+      "placement_type": "surface",
+      "zone": "technician_desk_zone",
+      "surface": "laboratory_desk",
+      "character": null,
+      "prompt": "Black VHS cassette tape with peeling white adhesive label reading PROJECT MANDATE 1987",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$TIMECODE_CONTROLLER",
+      "placement_type": "surface",
+      "zone": "technician_desk_zone",
+      "surface": "laboratory_desk",
+      "character": null,
+      "prompt": "Industrial jog-shuttle editing wheel controller with illuminated numeric LED timecode display",
+      "role": "tool"
+    },
+    {
+      "id": "$MICROFIBER_CLEANER",
+      "placement_type": "surface",
+      "zone": "technician_desk_zone",
+      "surface": "laboratory_desk",
+      "character": null,
+      "prompt": "Precision magnetic tape head cleaning wand and isopropyl solvent dropper bottle",
+      "role": "tool"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.15 lux cool subterranean concrete fill",
+    "key": "0.8 lux phosphorescent cyan/green CRT screen monitor flicker",
+    "fill": "0.3 lux indirect ceiling bounce",
+    "practical": "Motivated practical lighting matching overhead institutional fluorescent fixtures with subtle 60Hz hum"
+  },
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "monologue_solo",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "laboratory",
+  "lighting_preset": "vhs_media_archival_lab",
+  "dressing_kits": [
+    "records_room_kit",
+    "architectural_trim",
+    "cable_run_bundle"
+  ]
+}
+

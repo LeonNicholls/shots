@@ -1,0 +1,1105 @@
+{
+  "set_id": "deep_sea_bathysphere",
+  "blend_path": "blender/sets/deep_sea_bathysphere.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    6.44,
+    7.44,
+    3.28
+  ],
+  "lighting_style": "moody deep-sea interior with phosphor instrument glow",
+  "lighting_preset": "deep_sea_abyss",
+  "summary": "A cramped, retro-analog deep-sea bathysphere cockpit peering into the benthic ocean abyss.",
+  "description": "Encased in a heavily riveted steel pressure hull, this claustrophobic bathysphere hums with mechanical switches and the phosphor-green glow of analog telemetry. An oversized circular quartz porthole reveals the ink-black depths outside, cultivating a tense atmosphere of isolation and crushing hydrostatic pressure. Exposed ring ribs, brass valves, and rugged diamond-plate flooring reinforce the purely utilitarian and vintage industrial aesthetic.",
+  "keywords": [
+    "bathysphere",
+    "submarine",
+    "deep sea",
+    "cockpit",
+    "underwater",
+    "porthole",
+    "claustrophobic",
+    "analog",
+    "brass valves",
+    "sonar station",
+    "pressure hull",
+    "benthic"
+  ],
+  "compatible_archetypes": [
+    "monologue_solo",
+    "office_desk_2p",
+    "threshold_2p",
+    "elevator_confined_tension"
+  ],
+  "action_zones": [
+    {
+      "name": "anchor_cam_CAM_master_diagonal_zone",
+      "blender_name": "anchor_cam_CAM_master_diagonal",
+      "aliases": [
+        "anchor_cam_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_reverse_zone",
+      "blender_name": "anchor_cam_CAM_master_reverse",
+      "aliases": [
+        "anchor_cam_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_cam_CAM_master_wide_zone",
+      "blender_name": "anchor_cam_CAM_master_wide",
+      "aliases": [
+        "anchor_cam_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_diagonal_zone",
+      "blender_name": "anchor_target_CAM_master_diagonal",
+      "aliases": [
+        "anchor_target_CAM_master_diagonal"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_reverse_zone",
+      "blender_name": "anchor_target_CAM_master_reverse",
+      "aliases": [
+        "anchor_target_CAM_master_reverse"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "anchor_target_CAM_master_wide_zone",
+      "blender_name": "anchor_target_CAM_master_wide",
+      "aliases": [
+        "anchor_target_CAM_master_wide"
+      ],
+      "archetype_tags": [
+        "standing_actor"
+      ]
+    },
+    {
+      "name": "ballast_valve_zone",
+      "blender_name": "ballast_valve_zone",
+      "aliases": [
+        "ballast_valve_zone",
+        "ballast_manifold",
+        "blow_valves"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "confined_space"
+      ]
+    },
+    {
+      "name": "confined_capsule_zone_d_zone",
+      "blender_name": "confined_capsule_zone_d",
+      "aliases": [
+        "confined_capsule_zone_d"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "confined_space"
+      ]
+    },
+    {
+      "name": "confined_capsule_zone_e_zone",
+      "blender_name": "confined_capsule_zone_e",
+      "aliases": [
+        "confined_capsule_zone_e"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "confined_space"
+      ]
+    },
+    {
+      "name": "door_threshold_zone_a_zone",
+      "blender_name": "door_threshold_zone_a",
+      "aliases": [
+        "door_threshold_zone_a"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "confined_space",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "door_threshold_zone_b_zone",
+      "blender_name": "door_threshold_zone_b",
+      "aliases": [
+        "door_threshold_zone_b"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "confined_space",
+        "doorway_threshold"
+      ]
+    },
+    {
+      "name": "pilot_seat_zone",
+      "blender_name": "pilot_seat_zone",
+      "aliases": [
+        "pilot_seat_zone",
+        "pilot_station",
+        "pilot_chair"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "porthole_view_zone",
+      "blender_name": "porthole_view_zone",
+      "aliases": [
+        "porthole_view_zone",
+        "abyss_porthole",
+        "observation_window"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "confined_space",
+        "single_dramatic"
+      ]
+    },
+    {
+      "name": "researcher_seat_zone",
+      "blender_name": "researcher_seat_zone",
+      "aliases": [
+        "researcher_seat_zone",
+        "researcher_station",
+        "acoustic_seat"
+      ],
+      "archetype_tags": [
+        "single_seated",
+        "two_shot_seated",
+        "at_desk",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ]
+    },
+    {
+      "name": "sonar_station_zone",
+      "blender_name": "sonar_station_zone",
+      "aliases": [
+        "sonar_station_zone",
+        "sonar_console",
+        "acoustic_rack"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing",
+        "confined_space"
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$ballast_wrench",
+      "blender_name": "$BALLAST_WRENCH",
+      "aliases": [
+        "$ballast_wrench",
+        "ballast_wrench",
+        "valve_tool"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -2.52,
+        0.45,
+        0.82
+      ]
+    },
+    {
+      "name": "$depth_gauge",
+      "blender_name": "$DEPTH_GAUGE",
+      "aliases": [
+        "$depth_gauge",
+        "depth_gauge",
+        "pressure_barometer"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -1.05,
+        2.1,
+        1.38
+      ]
+    },
+    {
+      "name": "$sonar_headphones",
+      "blender_name": "$SONAR_HEADPHONES",
+      "aliases": [
+        "$sonar_headphones",
+        "sonar_headphones",
+        "operator_headset"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.6,
+        1.55,
+        0.76
+      ]
+    }
+  ],
+  "wall_features": {
+    "north": "Oversized circular quartz porthole looking out into the abyss, integrated with a central analog pilot control console.",
+    "south": "Curved reinforced steel bulkhead with heavy transverse ring ribs and an airtight mechanical access hatch.",
+    "east": "Starboard acoustic sonar station fitted with analog dials, mechanical switches, and cathode-ray tube readouts.",
+    "west": "Port-side bank of high-pressure brass emergency ballast blow valves and an upright pedestal depth gauge."
+  },
+  "cameras": [
+    {
+      "name": "CAM_ballast_valve_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ballast_valve",
+      "location": [
+        -2.6,
+        1.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.7
+      ]
+    },
+    {
+      "name": "CAM_ballast_valve_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ballast_valve",
+      "location": [
+        -2.75,
+        1.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.761
+      ]
+    },
+    {
+      "name": "CAM_ballast_valve_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ballast_valve",
+      "location": [
+        -1.45,
+        2.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_confined_capsule_zone_d_confined_capsule_zone_e_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "confined_capsule_zone_d+confined_capsule_zone_e",
+      "location": [
+        1.7,
+        0.4,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.504,
+        -0.0,
+        2.02
+      ]
+    },
+    {
+      "name": "CAM_confined_capsule_zone_d_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "confined_capsule_zone_d",
+      "location": [
+        -0.04,
+        -0.661,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.676
+      ]
+    },
+    {
+      "name": "CAM_confined_capsule_zone_d_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "confined_capsule_zone_d",
+      "location": [
+        1.1,
+        -0.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_confined_capsule_zone_d_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "confined_capsule_zone_d",
+      "location": [
+        -0.65,
+        -1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_confined_capsule_zone_d_to_confined_capsule_zone_e_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "confined_capsule_zone_e",
+      "location": [
+        -0.485,
+        0.679,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.496,
+        0.0,
+        -2.895
+      ]
+    },
+    {
+      "name": "CAM_confined_capsule_zone_e_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "confined_capsule_zone_e",
+      "location": [
+        -0.214,
+        -0.299,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.92
+      ]
+    },
+    {
+      "name": "CAM_confined_capsule_zone_e_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "confined_capsule_zone_e",
+      "location": [
+        0.25,
+        0.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_confined_capsule_zone_e_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "confined_capsule_zone_e",
+      "location": [
+        1.65,
+        -1.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_confined_capsule_zone_e_to_confined_capsule_zone_d_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "confined_capsule_zone_d",
+      "location": [
+        0.556,
+        -1.482,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.496,
+        0.0,
+        0.651
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_zone_a_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold_zone_a",
+      "location": [
+        -0.5,
+        -3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.359
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_zone_a_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold_zone_a",
+      "location": [
+        -0.6,
+        -3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.559
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_zone_a_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold_zone_a",
+      "location": [
+        -2.0,
+        -2.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_zone_b_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold_zone_b",
+      "location": [
+        0.5,
+        -1.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_zone_b_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold_zone_b",
+      "location": [
+        0.6,
+        -1.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_zone_b_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold_zone_b",
+      "location": [
+        2.0,
+        -2.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_diagonal",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.85,
+        -1.65,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.495,
+        0.0,
+        -0.75
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        2.35,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.526,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [],
+      "lens_mm": 22.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.0,
+        -2.55,
+        1.42
+      ],
+      "rotation_euler_rad": [
+        1.578,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_pilot_seat_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pilot_seat",
+      "location": [
+        0.122,
+        1.561,
+        1.241
+      ],
+      "rotation_euler_rad": [
+        1.043,
+        0.0,
+        -2.299
+      ]
+    },
+    {
+      "name": "CAM_pilot_seat_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pilot_seat",
+      "location": [
+        1.0,
+        2.75,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_pilot_seat_porthole_view_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pilot_seat+porthole_view",
+      "location": [
+        -1.641,
+        0.26,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.34,
+        -0.0,
+        -0.993
+      ]
+    },
+    {
+      "name": "CAM_pilot_seat_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pilot_seat",
+      "location": [
+        2.4,
+        1.0,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_pilot_seat_to_porthole_view_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porthole_view",
+      "location": [
+        0.625,
+        0.459,
+        0.567
+      ],
+      "rotation_euler_rad": [
+        2.039,
+        0.0,
+        0.354
+      ]
+    },
+    {
+      "name": "CAM_porthole_view_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porthole_view",
+      "location": [
+        0.26,
+        1.349,
+        1.089
+      ],
+      "rotation_euler_rad": [
+        2.099,
+        0.0,
+        0.314
+      ]
+    },
+    {
+      "name": "CAM_porthole_view_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porthole_view",
+      "location": [
+        0.25,
+        3.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.918
+      ]
+    },
+    {
+      "name": "CAM_porthole_view_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "porthole_view",
+      "location": [
+        1.65,
+        2.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_porthole_view_to_pilot_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pilot_seat",
+      "location": [
+        -0.545,
+        2.254,
+        1.863
+      ],
+      "rotation_euler_rad": [
+        0.979,
+        0.0,
+        -2.34
+      ]
+    },
+    {
+      "name": "CAM_researcher_seat_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "researcher_seat",
+      "location": [
+        1.566,
+        0.638,
+        1.289
+      ],
+      "rotation_euler_rad": [
+        0.985,
+        -0.0,
+        -2.141
+      ]
+    },
+    {
+      "name": "CAM_researcher_seat_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "researcher_seat",
+      "location": [
+        0.5,
+        0.45,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_researcher_seat_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "researcher_seat",
+      "location": [
+        2.25,
+        1.85,
+        0.75
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.142
+      ]
+    },
+    {
+      "name": "CAM_researcher_seat_sonar_station_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "researcher_seat+sonar_station",
+      "location": [
+        0.21,
+        -0.807,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.319,
+        -0.0,
+        -0.844
+      ]
+    },
+    {
+      "name": "CAM_researcher_seat_to_sonar_station_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sonar_station",
+      "location": [
+        2.197,
+        -0.343,
+        0.545
+      ],
+      "rotation_euler_rad": [
+        2.093,
+        0.0,
+        0.478
+      ]
+    },
+    {
+      "name": "CAM_sonar_station_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sonar_station",
+      "location": [
+        1.805,
+        0.369,
+        1.041
+      ],
+      "rotation_euler_rad": [
+        2.157,
+        0.0,
+        0.452
+      ]
+    },
+    {
+      "name": "CAM_sonar_station_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sonar_station",
+      "location": [
+        2.75,
+        0.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.381
+      ]
+    },
+    {
+      "name": "CAM_sonar_station_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sonar_station",
+      "location": [
+        1.45,
+        -0.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_sonar_station_to_researcher_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "researcher_seat",
+      "location": [
+        0.905,
+        1.111,
+        1.885
+      ],
+      "rotation_euler_rad": [
+        0.921,
+        0.0,
+        -2.166
+      ]
+    }
+  ],
+  "camera_backdrops": {}
+}

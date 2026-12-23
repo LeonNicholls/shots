@@ -1,0 +1,113 @@
+{
+  "set_id": "police_holding_cell",
+  "slug": "INT. POLICE PRECINCT HOLDING CELL - DAY",
+  "description": "Police holding cell + corridor \u2014 5.0m \u00d7 3.5m \u00d7 2.7m. The\n\"thrown in the cell\" set: small cell with concrete bench and\nstainless steel toilet/sink combo, separated from a narrow\ncorridor by vertical iron bars. Distinct vocabulary from prison\ncells (which are longer-stay, more residential) \u2014 holding cells\nare temporary, harsh, dehumanizing by design.\n\nLayout (origin at floor center, long axis east-west):\n  - Cell occupies the EAST 3m (x=-0.5..+2.5)\n  - Corridor occupies the WEST 2m (x=-2.5..-0.5)\n  - Vertical iron bars at x=-0.5 separate cell from corridor;\n    bars run the full 3.5m N-S extent of the room\n  - Concrete wall ABOVE bars (z=2.30..H) closes the cell at top\n  - Concrete bench along the cell's north wall (2.0m long,\n    suitable for sitting or curled-up lying)\n  - Stainless steel toilet/sink combo unit in the cell's SE corner\n    (the iconic open-plan jail fixture; NB2 paints toilet + sink\n    + plumbing details from the unified silver block)\n  - Officer entry door on south wall in corridor portion at\n    x=-1.5 \u2014 for \"officer enters corridor, walks to cell\"\n    sequences\n\nMaterials \u2014 fully institutional, no warmth:\n  - Floor: CONCRETE_FLOOR (raw concrete, no covering)\n  - Walls: WALL_PAINT_INSTITUTIONAL_GREEN (the same paint as\n    the interrogation room \u2014 same color signaling the same\n    bureaucratic chain of custody, but no soft furnishings to\n    absorb it)\n  - Bars + bench: STEEL_GREY_DARK and CONCRETE_FLOOR\n    respectively\n  - Toilet combo: METAL_BRUSHED_STEEL\n  - Lighting: 2 caged ceiling fluorescents (cell + corridor),\n    energy 300 \u2014 harsh, cold, no daylight (basement of the\n    precinct, no windows)\n\nAction zones (5) \u2014 the cinematic vocabulary of holding-cell beats:\n  prisoner_at_bars_zone     \u2014 inside cell, gripping bars,\n                              \"let me out!\", talking through bars\n  prisoner_on_bench_zone    \u2014 sitting on bench: head in hands,\n                              slouched, curled-up lying down,\n                              thinking\n  prisoner_pacing_zone      \u2014 middle of cell, pacing, thinking\n  officer_at_bars_zone      \u2014 corridor side at bars: interrogating\n                              through bars, lawyer consulting,\n                              delivering news\n  officer_in_corridor_zone  \u2014 mid-corridor, \"officer walking past\n                              cells\", arriving at the cell\n\nThe mirror pairing of prisoner_at_bars_zone and officer_at_bars_zone\nenables the canonical \"two-shot through bars\" composition: one\nactor inside cell at bars, one in corridor at bars, both at the\nsame Y position. Camera positioned to one side of the bars frames\nboth characters with the iron bars visually between them.\n\nCinematic shots this set is built for:\n  - Two-shot through bars: camera at (+1.50, 0, 1.50) looking\n    west, prisoner gripping bars in foreground (inside), officer\n    beyond bars in corridor, the bars cutting the frame vertically\n  - Wide cell interior: camera at the bars looking east into\n    the cell, prisoner on bench, toilet visible in corner, the\n    full cramped horror of confinement\n  - Corridor shot: camera at the south door looking north up\n    corridor, cell visible to the right through bars\n  - Claustrophobic POV: camera inside cell at prisoner-eye-height,\n    bars filling foreground, suggestion of corridor beyond\n  - Top-down isolation: camera high in cell looking down at\n    prisoner alone on bench, bench taking up tiny portion of frame",
+  "dimensions_m": [
+    5.0,
+    3.5,
+    2.8
+  ],
+  "walls": {
+    "north": "Solid, full extent with cell bars and sliding door",
+    "south": "Reinforced concrete wall with iron bars with solid cinderblock wall",
+    "east": "Back of cell, solid with solid wall with bunk",
+    "west": "Back of corridor, solid with solid wall"
+  },
+  "zones": [
+    {
+      "id": "bunk_seated_zone",
+      "posture": "seated",
+      "furniture": "bunk chair",
+      "facing": "west",
+      "wall": "east",
+      "role": "inmate",
+      "description": "Seated on the concrete or metal bunk cot."
+    },
+    {
+      "id": "at_bars_standing_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "inmate",
+      "description": "Standing at the steel bars, hands gripping the metal looking into corridor."
+    },
+    {
+      "id": "cell_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "south",
+      "wall": "north",
+      "role": "guard",
+      "description": "Outside the cell door in the corridor looking in."
+    },
+    {
+      "id": "prisoner_at_bars_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "prisoner_on_bench_zone",
+      "posture": "seated",
+      "furniture": "specialized area",
+      "facing": "south",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "prisoner_pacing_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "officer_at_bars_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "officer_in_corridor_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$HERO_ITEM",
+      "placement_type": "surface",
+      "zone": "primary_station_zone",
+      "surface": "primary_surface",
+      "character": null,
+      "prompt": "Motivated location prop with dramatic visual presence",
+      "role": "hero"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "monologue_solo",
+    "vertical_separation_2p",
+    "threshold_2p"
+  ],
+  "cinematic_trope": "detention_cell",
+  "lighting_preset": "police_holding_cell",
+  "dressing_kits": [
+    "police_holding_cell_kit",
+    "architectural_trim"
+  ]
+}

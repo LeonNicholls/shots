@@ -1,0 +1,123 @@
+{
+  "set_id": "office_break_room",
+  "slug": "INT. OFFICE BREAK ROOM - DAY",
+  "description": "Office Break Room / Kitchenette \u2014 5.5m \u00d7 4.5m \u00d7 2.7m. The\nworkplace counterpart to house_kitchen \u2014 the SHARED utility\nspace where the office's social life happens. Where the chance\nencounter occurs (\"oh, I didn't see you there\"), where gossip\nspreads (\"did you hear about...\"), where the lunch interrupt\ndrops major news on someone heating leftovers, where the\nawkward Friday birthday cake gathering is held, where two\nemployees step in to \"talk privately\" (escaping the open\nfloor), where stress-eating happens after a hard meeting,\nwhere new employees nervously try to figure out the coffee\nmaker.\n\nCinematic complement to office_open_floor and executive_office:\n  - Open floor is the WORK space (heads down, fluorescents,\n    sterile)\n  - Exec office is the AUTHORITY space (alone, opulent,\n    decisive)\n  - Break room is the SOCIAL space (informal, off-stage,\n    where actual people-talking happens)\n\nDistinguished from house_kitchen and restaurant_booth:\n  - House kitchen is residential (dishwasher, gas range,\n    warm wood). Break room has institutional appliances\n    (microwave + coffee maker only \u2014 no real cooking),\n    linoleum floor, fluorescent lighting.\n  - Restaurant booth is a CUSTOMER-FACING dining space\n    (booths, server access). Break room is EMPLOYEE-ONLY\n    utility space (small square tables, no waitstaff).\n\nLayout (origin at floor center, kitchen counter on NORTH wall):\n  - North wall: counter cabinet with sink + microwave +\n    coffee maker on top, upper cabinets above, fridge at\n    east end of counter\n  - East wall: vending machine in southern portion\n  - West wall: bulletin board (north portion) + water\n    cooler (south portion) \u2014 the iconic \"watercooler chat\"\n    position\n  - South-center: 2 small square tables (0.90\u00d70.90m), each\n    with 2 chairs (north and south sides), allowing 2\n    independent conversations\n  - South wall: door (centered) \u2014 entry from main office\n\nThe two-table layout supports the classic break-room beat\nof \"table A is having one conversation; table B is having a\ndifferent conversation; the two groups occasionally glance\nat each other.\" Cinematically, this allows shot/reverse-\nshot intercutting between tables.\n\nMaterials \u2014 institutional break room vocabulary:\n  - Floor: LINOLEUM_PALE (easy-clean institutional)\n  - Walls + ceiling: WALL_PAINT_OFF_WHITE\n  - Counter cabinets: WOOD_MEDIUM (basic functional)\n  - Counter top: STONE_COUNTER_LIGHT (laminate/formica feel)\n  - Sink: STEEL_BLUE_DRUM (stainless steel basin)\n  - Faucet: METAL_BRUSHED_STEEL\n  - Microwave + coffee maker + vending body: PLASTIC_BLACK\n  - Fridge: METAL_BRUSHED_STEEL\n  - Vending glass + water cooler bottle: GLASS_CLEAR\n  - Vending display: EMISSIVE_SCREEN\n  - Tables: WOOD_MEDIUM top + STEEL_GREY_DARK legs\n  - Chairs: STEEL_GREY_DARK frame + PLASTIC_BLACK seat\n    (cafeteria-style)\n  - Bulletin board: WOOD_DARK (cork board)\n  - Lighting: 4 ceiling fluorescents in 2\u00d72 grid (energy\n    350 \u2014 bright office lighting)\n\nAction zones (10) \u2014 full break-room cinematic vocabulary:\n  coffee_station_zone     \u2014 at coffee maker, the \"morning\n                            coffee\" beat, the \"first one in\"\n                            moment, the chance encounter\n  microwave_zone          \u2014 at microwave, \"heating lunch,\"\n                            the lunch-interrupt beat\n  fridge_zone             \u2014 at fridge, rummaging, the\n                            \"whose lunch is this\" beat\n  vending_machine_zone    \u2014 at vending machine, the \"stuck\n                            snack\" physical-comedy beat\n  water_cooler_zone       \u2014 at water cooler, the iconic\n                            gossip / watercooler-chat beat\n  table_W_N_seat          \u2014 north chair at west table\n  table_W_S_seat          \u2014 south chair at west table\n  table_E_N_seat          \u2014 north chair at east table\n  table_E_S_seat          \u2014 south chair at east table\n  door_zone               \u2014 at south door, entry/exit\n\nIconic shots:\n  - Wide establishing: from doorway looking N, the counter\n    and fridge dominating the back wall, two tables in\n    foreground, vending machine on right\n  - Coffee station two-shot: medium of two characters at\n    coffee maker, the chance encounter\n  - Watercooler gossip: two characters at water cooler,\n    west wall, leaning in conspiratorially\n  - The lunch interrupt: medium of character heating lunch,\n    someone enters with bad news\n  - Across-the-table conversation: shot/reverse-shot at\n    one table, the \"private chat\" beat\n  - Vending machine fail: low angle on character thumping\n    vending machine, snack stuck in spiral",
+  "dimensions_m": [
+    5.5,
+    5.0,
+    2.8
+  ],
+  "walls": {
+    "north": "Counter cabinet with sink + microwave + with cabinetry and window",
+    "south": "Door (centered) \u2014 entry from main office with dining or hallway threshold",
+    "east": "Vending machine in southern portion with refrigerator and pantry",
+    "west": "Bulletin board (north portion) + water; medium of character heating lunch with sink and prep counter"
+  },
+  "zones": [
+    {
+      "id": "cook_prep_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "cook",
+      "description": "Standing behind the counter preparing food/drinks, commanding the room."
+    },
+    {
+      "id": "counter_stools_zone",
+      "posture": "seated",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated on stool at counter facing the cook."
+    },
+    {
+      "id": "refrigerator_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "east",
+      "wall": "west",
+      "role": "prep",
+      "description": "At the refrigerator retrieving ingredients."
+    },
+    {
+      "id": "entry_threshold_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Entering through the kitchen doorway threshold."
+    },
+    {
+      "id": "coffee_station_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "microwave_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "fridge_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    },
+    {
+      "id": "vending_machine_zone",
+      "posture": "standing",
+      "furniture": "specialized area",
+      "facing": "north",
+      "wall": "center",
+      "role": "coverage"
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$CASE_DOSSIER",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$DESK_LAMP",
+      "placement_type": "surface",
+      "zone": "captain_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.2 lux cool ambient fill",
+    "key": "0.85 lux motivated primary source",
+    "fill": "0.4 lux soft indirect bounce",
+    "practical": "Motivated practical lighting matching warm fluorescent"
+  },
+  "compatible_archetypes": [
+    "kitchen_counter_2p",
+    "table_seated_3_to_6p",
+    "across_a_counter_2p"
+  ],
+  "cinematic_trope": "residential_kitchen",
+  "lighting_preset": "office_break_room",
+  "dressing_kits": [
+    "office_break_room_kit",
+    "cable_run_bundle"
+  ]
+}

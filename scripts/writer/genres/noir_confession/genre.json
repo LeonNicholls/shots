@@ -1,0 +1,143 @@
+{
+    "genre_id": "noir_confession",
+    "display_name": "The Noir Confession",
+    "description": "An unreliable-narrator piece: one character in a fixed frame set (diner booth, interview room, bar) confesses a past event while montage imagery illustrates — and gradually betrays — their account. The genre that opens the narration/montage dimension: beats with no blocking, driven by a voiceover track and free-floating imagery anchored by declared motifs. Divergence between what is said and what is shown is the plot; artifacts read as memory. Designed as a 4-part short-form vertical drama.",
+    "structure": {
+        "parts": [
+            {
+                "id": "part_1",
+                "name": "The Version",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Establish the frame set, the narrator, and their polished account via a montage tagged veracity: embellished. Plant every motif, and plant the contradicting object IN THE FRAME SET in plain sight (Fair Play — the truth is on the table from minute one). End on a detail in the narration delivered a little too smoothly."
+            },
+            {
+                "id": "part_2",
+                "name": "The Cracks",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "Narration and imagery begin to diverge: montage shots contradict small claims (an object on the wrong side, a door already locked, weather that doesn't match). The off-screen questioner probes one inconsistency; the narrator smooths it over. At least one motif appears somewhere the story says it cannot be. End on the narrator's first hesitation."
+            },
+            {
+                "id": "part_3",
+                "name": "The Slip",
+                "target_seconds": 60,
+                "max_words": 140,
+                "dramatic_goal": "The turn: a RECALL directive replays a Part 1 montage shot with its truth delta — same composition, the lie removed (veracity: false superseded by veracity: true). The narrator talks past it, but the audience has now seen both versions. End on the questioner's quiet, lethal follow-up naming the contradiction."
+            },
+            {
+                "id": "part_4",
+                "name": "The Truth",
+                "target_seconds": 45,
+                "max_words": 100,
+                "dramatic_goal": "Checkmate in the frame set, not the montage: the contradicting object planted in Part 1 is acknowledged — by the questioner, or by the narrator's own hands. Final RECALL plays the event as it happened, veracity: true, narration silent or reduced to a single admission. Mask-crack close on the narrator. No arrest needed; the record is enough."
+            }
+        ],
+        "rules": [
+            "Exactly ONE on-camera character (the narrator) in the frame set; the questioner, if any, is presence: voice_only; figures in montage are presence: flashback_only and NEVER appear in the frame set",
+            "Exactly ONE set declared in the SETS block — the frame set; montage imagery is set-free and declared inline within montage beats",
+            "Every montage beat MUST declare veracity: true | embellished | false — the delta between narration and image is authored, never accidental",
+            "Recurring montage imagery MUST be declared as motifs (&NAME); each motif appears in at least TWO montage beats, and motifs are the continuity anchors of the set-free imagery",
+            "The contradicting object MUST exist as a declared $PROP physically present in the frame set and shown via insert in Part 1, before any montage contradicts the narration (Fair Play rule)",
+            "A RECALL directive replays a named earlier montage shot: identical composition with an authored truth delta — compiles to conditioning reuse of the original shot, never a from-scratch generation",
+            "Narration is dialogue tagged (V.O.) from the narrator; montage beats carry narration but no blocking; frame-set beats use standard blocking",
+            "The final part's decisive beat MUST occur in the frame set — the montage convicts, the room sentences",
+            "Dream-logic continuity is licensed ONLY inside veracity: embellished or false beats; veracity: true beats obey strict continuity",
+            "Each part MUST end on a dramatic hook/cliffhanger to drive video retention",
+            "If the chosen frame set does not exist in the standing set catalog, generate a detailed 3D set specification for Project Overlord"
+        ]
+    },
+    "schema_extensions": {
+        "beat.mode": "New beat parameter: mode: scene (default) | montage. Montage beats carry NO blocking block; instead they carry a shots: list of free imagery lines. Scene beats behave exactly as in existing genres.",
+        "beat.veracity": "Required on montage beats: true | embellished | false. Declares the relationship between this imagery and the actual past event. Downstream: embellished/false beats may relax continuity and lean into stylization; true beats are rendered with strict continuity.",
+        "beat.shots_list": "Inside a montage beat, 'shots:' introduces dash-prefixed imagery lines. Each line is a single generated shot description; it may reference &MOTIF, @flashback characters, and $props, but no {zones} — montage is unbound from the frame set's geography.",
+        "header.MOTIFS_block": "New top-level header block '== MOTIFS =='. Declares &NAME recurring visual anchors with a dna line — objects, garments, or images that recur across set-free montage shots and must stay visually consistent. Motifs are the montage's substitute for zone/placement continuity; they are reference-image candidates for the renderer.",
+        "cast.presence.flashback_only": "New presence value. The character has full visual dna (rendered in montage) but may never appear in the frame set and is never assigned to a zone. Complements existing on_camera, voice_only, voiceover.",
+        "directive.RECALL": "New directive '>RECALL: beat_name/shot_index [delta: description]'. Replays a previously generated montage shot with an authored truth delta. Compiles to asset_mode: reuse of the source shot's conditioning (composition, camera, motif references) with only the delta regenerated or edited — the visual grammar of memory revision at minimal cost."
+    },
+    "vertical_format": {
+        "aspect_ratio": "16:9",
+        "z_axis_staging": true,
+        "forbidden_shots": [
+            "any shot of the questioner",
+            "flashback characters inside the frame set"
+        ],
+        "required_per_part": [
+            "At least one frame-set beat and at least one montage beat (the film breathes between room and memory)",
+            "At least one insert/ECU of a motif or the contradicting prop",
+            "Clear Z-axis spatial blocking in frame-set beats; montage shots favor centered, symmetrical, memory-stylized compositions"
+        ]
+    },
+    "cinematic_tropes": {
+        "default": "noir_diner_booth",
+        "supported": [
+            {
+                "trope_id": "noir_diner_booth",
+                "display_name": "Late-Night Rain-Slicked Noir Diner Booth",
+                "description": "High-contrast classic film noir diner booth at 2 AM: cracked red vinyl booth bench seating, chrome-rimmed formica table, rain streaking down the exterior glass window, flickering exterior neon sign (red/amber) casting saturated practical slashes across the table, vintage tabletop jukebox, and glass sugar pourer.",
+                "lighting_preset": "noir_diner",
+                "dressing_kits": [
+                    "diner_booth_suite",
+                    "tabletop_jukebox",
+                    "window_rain_streaks",
+                    "neon_sign_backdrop"
+                ],
+                "compatible_archetypes": [
+                    "face_to_face_OTS_2P",
+                    "two_shot_seated",
+                    "threshold_2p"
+                ]
+            }
+        ]
+    },
+    "capability_profile": {
+        "primary_axes": [
+            "DK",
+            "VO",
+            "C1"
+        ],
+        "secondary_axes": [
+            "LT",
+            "PR"
+        ],
+        "cast_constraints": {
+            "min_on_camera": 1,
+            "max_on_camera": 1,
+            "off_screen_voices_allowed": true
+        },
+        "blocking_constraints": {
+            "min_zones": 2
+        },
+        "set_and_lighting_constraints": {
+            "min_sets": 1,
+            "max_sets": 1,
+            "single_room_lock": true,
+            "motivated_lighting_only": true
+        },
+        "coverage_defaults": {
+            "subject": "PROTAGONIST",
+            "min_shots": 8,
+            "shot_sizes": [
+                "WS",
+                "MS",
+                "MCU",
+                "CU",
+                "OTS",
+                "INSERT"
+            ],
+            "heights": [
+                "eye_level",
+                "low",
+                "high"
+            ],
+            "orientations": [
+                "frontal",
+                "three_quarter_front",
+                "profile"
+            ]
+        },
+        "constraint_directives": [
+            "Chiaroscuro Motivated Low-Key Lighting (DK) & Confessional Voice-Over (VO): Light the room strictly through high-contrast practical sources (neon sign through venetian blinds, desk lamp, match flare) while hardboiled `(V.O.)` confession plays against present-tense table action."
+        ]
+    }
+}
