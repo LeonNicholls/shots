@@ -1,157 +1,1194 @@
 {
   "set_id": "warehouse",
-  "summary": "Industrial warehouse \u2014 ~18m \u00d7 13m \u00d7 5m. Rusted corrugated metal walls punctured by light shafts, suspended fluorescent fixtures along the ceiling, central steel support pillar.",
-  "description": "Industrial warehouse \u2014 ~18m \u00d7 13m \u00d7 5m. Rusted corrugated metal\nwalls punctured by light shafts, suspended fluorescent fixtures\nalong the ceiling, central steel support pillar.\n\nOrigin at floor center. Long axis runs east-west (X). The roll-up\nvehicle door is on the SOUTH wall (-Y); a human-scale service door\nis on the WEST wall (-X).\n\nAction zones (queried via library.snap_world(root, name)):\n\n  center_floor       \u2014 main standoff space (face-to-face, group)\n  crate_opening_zone \u2014 graveside/crate interaction spot (face-to-face, group)\n  pillar_cover_n/s   \u2014 flanking the central pillar (cover_reveal)\n  shaft_E_zone       \u2014 caught in eastern light shaft (silhouette)\n  shaft_W_zone       \u2014 caught in western light shaft (silhouette)\n  barrel_cluster_NE  \u2014 pre-staged northeast prop area\n  barrel_cluster_SW  \u2014 pre-staged southwest prop area\n  roll_door_zone     \u2014 south entry, vehicle-scale arrival\n  service_door_zone  \u2014 west entry, human-scale arrival\n\nProp attachment snaps (where the scene builder spawns dressing):\n\n  barrel_anchor_1..6 \u2014 for steel_barrel spawns\n  pallet_anchor_1..4 \u2014 for wooden_pallet spawns (against walls)\n  tire_anchor_1..2   \u2014 for tire_stack spawns",
+  "blend_path": "blender/sets/warehouse.blend",
+  "collection_name": "Collection",
   "dimensions_m": [
-    18.0,
-    13.0,
-    5.0
+    18.33,
+    13.3,
+    5.3
   ],
-  "lighting_style": "warm fluorescent",
-  "lighting_preset": "warm_indoors",
+  "lighting_style": "industrial warehouse",
+  "lighting_preset": "warehouse_industrial",
+  "summary": "A vast, weathered corrugated-metal warehouse with overhead fluorescent fixtures, light shafts from clerestory windows, and stacked industrial storage.",
+  "description": "An 18m \u00d7 13m \u00d7 5m industrial warehouse defined by rusted corrugated steel walls, exposed vertical piping, and a central steel support pillar. Suspended fluorescent fixtures cast a harsh overhead glow while high clerestory windows on the east wall slice dust-shaft light into the space. A large roll-up loading bay door on the south wall and a pedestrian service entrance on the west wall frame natural vehicle and human-scale entries, creating a gritty, tense atmosphere suited to confrontations and covert meetups.",
   "keywords": [
     "warehouse",
     "industrial",
-    "rusted",
-    "corrugated",
-    "metal",
-    "walls",
-    "punctured",
-    "light",
-    "shafts",
-    "suspended",
+    "corrugated metal",
+    "concrete",
+    "loading dock",
+    "roll-up door",
+    "light shafts",
     "fluorescent",
-    "fixtures",
-    "along",
-    "central",
-    "steel",
-    "support",
-    "pillar"
+    "steel pillar",
+    "rusted",
+    "crates",
+    "barrels",
+    "pallets",
+    "gritty",
+    "moody",
+    "large interior",
+    "silhouette",
+    "clerestory",
+    "piping",
+    "storage racks"
   ],
-  "compatible_archetypes": [],
+  "compatible_archetypes": [
+    "walking_corridor_2p",
+    "crowd_protagonist",
+    "monologue_solo",
+    "threshold_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
   "action_zones": [
     {
-      "name": "center_floor",
+      "name": "center_floor_zone",
+      "blender_name": "center_floor_zone",
+      "aliases": [
+        "center_floor_zone",
+        "center_floor"
+      ],
       "archetype_tags": [
-        "face_to_face_OTS_2P",
-        "standoff_3P",
-        "group_around_object",
-        "single_standing"
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "crowd_protagonist",
+        "monologue_solo",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -2.2,
+        -0.2,
+        0.0
       ]
     },
     {
       "name": "crate_opening_zone",
+      "blender_name": "crate_opening_zone",
+      "aliases": [
+        "crate_opening_zone",
+        "crate_inspection"
+      ],
       "archetype_tags": [
-        "face_to_face_OTS_2P",
-        "group_around_object",
-        "single_standing"
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "monologue_solo",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -3.1,
+        0.0
+      ],
+      "surface_object": "work_table"
+    },
+    {
+      "name": "pillar_cover_n_zone",
+      "blender_name": "pillar_cover_n_zone",
+      "aliases": [
+        "pillar_cover_n_zone",
+        "pillar_cover_n"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "monologue_solo",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.75,
+        1.35,
+        0.0
       ]
     },
     {
-      "name": "pillar_cover_n",
+      "name": "roll_up_door_zone",
+      "blender_name": "roll_up_door_zone",
+      "aliases": [
+        "roll_up_door_zone",
+        "roll_door_zone"
+      ],
       "archetype_tags": [
-        "cover_reveal",
-        "single_close"
+        "threshold_2p",
+        "walking_corridor_2p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -5.4,
+        0.0
       ]
     },
     {
-      "name": "pillar_cover_s",
+      "name": "side_door_zone",
+      "blender_name": "side_door_zone",
+      "aliases": [
+        "side_door_zone",
+        "service_door_zone"
+      ],
       "archetype_tags": [
-        "cover_reveal",
-        "single_close"
+        "threshold_2p",
+        "walking_corridor_2p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -7.9,
+        -1.5,
+        0.0
       ]
     },
     {
-      "name": "shaft_E_zone",
+      "name": "storage_racks_zone",
+      "blender_name": "storage_racks_zone",
+      "aliases": [
+        "storage_racks_zone",
+        "north_racks"
+      ],
       "archetype_tags": [
-        "backlit_silhouette",
-        "single_dramatic"
-      ]
-    },
-    {
-      "name": "shaft_W_zone",
-      "archetype_tags": [
-        "backlit_silhouette",
-        "single_dramatic"
-      ]
-    },
-    {
-      "name": "barrel_cluster_NE",
-      "archetype_tags": [
-        "face_to_face_OTS_2P",
-        "standing_over_seated",
-        "group_around_object",
-        "single_standing"
-      ]
-    },
-    {
-      "name": "barrel_cluster_SW",
-      "archetype_tags": [
-        "face_to_face_OTS_2P",
-        "standing_over_seated",
-        "group_around_object",
-        "single_standing"
-      ]
-    },
-    {
-      "name": "roll_door_zone",
-      "archetype_tags": [
-        "arrival_wide",
-        "entrance_reveal",
-        "doorway_threshold"
-      ]
-    },
-    {
-      "name": "service_door_zone",
-      "archetype_tags": [
-        "single_entry",
-        "arrival_close",
-        "doorway_threshold"
+        "interior_standing_2p",
+        "monologue_solo",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -3.2,
+        3.559,
+        0.0
       ]
     }
   ],
-  "wall_features": {
-    "north": "weathered corrugated metal wall",
-    "south": "weathered corrugated metal wall",
-    "east": "weathered corrugated metal wall",
-    "west": "weathered corrugated metal wall"
-  },
-  "master_cameras": [
+  "hero_props": [
     {
-      "name": "CAM_master",
-      "type": "WIDE",
-      "use_for": [
-        "establishing",
-        "scene_master"
+      "name": "$contraband_case",
+      "blender_name": "$CONTRABAND_CASE",
+      "aliases": [
+        "$contraband_case"
       ],
-      "lens_mm": 32.6
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
     },
     {
-      "name": "CAM_master_nw_high",
-      "type": "WIDE",
-      "use_for": [
-        "establishing",
-        "scene_master"
+      "name": "$freight_manifest",
+      "blender_name": "$FREIGHT_MANIFEST",
+      "aliases": [
+        "$freight_manifest"
       ],
-      "lens_mm": 30.3
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
     },
     {
-      "name": "CAM_master_sw_high",
-      "type": "WIDE",
-      "use_for": [
-        "establishing",
-        "scene_master"
+      "name": "contraband_case",
+      "blender_name": "HERO_PROP_contraband_case",
+      "aliases": [
+        "contraband_case",
+        "Padlocked Brushed-Aluminum Contraband Case"
       ],
-      "lens_mm": 30.82
+      "facing_deg": 0.0,
+      "location": [
+        -0.63,
+        -1.78,
+        0.851
+      ],
+      "prop_id": "$CONTRABAND_CASE"
     },
     {
-      "name": "CAM_master_ne",
-      "type": "WIDE",
-      "use_for": [
-        "establishing",
-        "scene_master"
+      "name": "crate_walkie_talkie",
+      "blender_name": "HERO_PROP_crate_walkie_talkie",
+      "aliases": [
+        "crate_walkie_talkie",
+        "Warehouse Tactical Walkie Talkie"
       ],
-      "lens_mm": 30.82
+      "facing_deg": 0.0,
+      "location": [
+        0.5,
+        -0.66,
+        1.052
+      ],
+      "prop_id": "crate_walkie_talkie"
+    },
+    {
+      "name": "freight_manifest",
+      "blender_name": "HERO_PROP_freight_manifest",
+      "aliases": [
+        "freight_manifest",
+        "Stamped Freight Shipping Manifest Clipboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.05,
+        -1.871,
+        0.852
+      ],
+      "prop_id": "$FREIGHT_MANIFEST"
+    },
+    {
+      "name": "secondary_manifest_sheet",
+      "blender_name": "HERO_PROP_secondary_manifest_sheet",
+      "aliases": [
+        "secondary_manifest_sheet",
+        "Secondary Freight Manifest Document"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.735,
+        -1.866,
+        0.853
+      ],
+      "prop_id": "secondary_manifest_sheet"
+    },
+    {
+      "name": "worktable_flashlight",
+      "blender_name": "HERO_PROP_worktable_flashlight",
+      "aliases": [
+        "worktable_flashlight",
+        "Matte-Black Metal Flashlight"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.726,
+        -1.634,
+        0.851
+      ],
+      "prop_id": "worktable_flashlight"
     }
-  ]
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "CONTRABAND_CASE",
+      "blender_name": "Prop_CONTRABAND_CASE",
+      "location": [
+        -0.63,
+        -1.78,
+        0.851
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "CRATE_WALKIE_TALKIE",
+      "blender_name": "Prop_CRATE_WALKIE_TALKIE",
+      "location": [
+        0.5,
+        -0.66,
+        1.052
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "FREIGHT_MANIFEST",
+      "blender_name": "Prop_FREIGHT_MANIFEST",
+      "location": [
+        0.05,
+        -1.871,
+        0.852
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "SECONDARY_MANIFEST_SHEET",
+      "blender_name": "Prop_SECONDARY_MANIFEST_SHEET",
+      "location": [
+        0.735,
+        -1.866,
+        0.853
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "WORKTABLE_FLASHLIGHT",
+      "blender_name": "Prop_WORKTABLE_FLASHLIGHT",
+      "location": [
+        0.726,
+        -1.634,
+        0.851
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Weathered corrugated steel and concrete wall lined with heavy steel pallet storage racks and stacked wooden crates",
+    "south": "Weathered corrugated metal wall featuring a large corrugated steel roll-up loading bay door",
+    "east": "Dark poured-concrete industrial wall with high clerestory windows casting dust-shaft sidelight and exposed vertical piping",
+    "west": "Corrugated metal wall with a steel pedestrian service entrance door and wall electrical breaker panel"
+  },
+  "cameras": [
+    {
+      "name": "CAM_center_floor_crate_opening_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "center_floor+crate_opening",
+      "location": [
+        1.131,
+        0.042,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        2.22
+      ]
+    },
+    {
+      "name": "CAM_center_floor_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "center_floor",
+      "location": [
+        -1.209,
+        -1.143,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.811
+      ]
+    },
+    {
+      "name": "CAM_center_floor_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "center_floor",
+      "location": [
+        -2.45,
+        -1.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_center_floor_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "center_floor",
+      "location": [
+        -3.85,
+        -0.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_center_floor_to_crate_opening_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "crate_opening",
+      "location": [
+        -2.153,
+        0.4,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.534,
+        0.0,
+        -2.59
+      ]
+    },
+    {
+      "name": "CAM_crate_opening_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "crate_opening",
+      "location": [
+        -0.641,
+        -1.892,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.654
+      ]
+    },
+    {
+      "name": "CAM_crate_opening_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "crate_opening",
+      "location": [
+        0.25,
+        -1.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_crate_opening_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "crate_opening",
+      "location": [
+        1.65,
+        -3.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_crate_opening_to_center_floor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "center_floor",
+      "location": [
+        0.591,
+        -3.217,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.534,
+        0.0,
+        0.746
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        7.56,
+        5.46,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.512,
+        0.0,
+        2.205
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -7.56,
+        -5.46,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.512,
+        0.0,
+        -0.937
+      ]
+    },
+    {
+      "name": "CAM_pillar_cover_n_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pillar_cover_n",
+      "location": [
+        0.6,
+        0.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_pillar_cover_n_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pillar_cover_n",
+      "location": [
+        0.5,
+        -0.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_pillar_cover_n_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "pillar_cover_n",
+      "location": [
+        -0.9,
+        1.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_roll_up_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "roll_up_door",
+      "location": [
+        0.15,
+        -4.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_roll_up_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "roll_up_door",
+      "location": [
+        0.25,
+        -3.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_roll_up_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "roll_up_door",
+      "location": [
+        1.65,
+        -5.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_side_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "side_door",
+      "location": [
+        -6.75,
+        -1.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.441
+      ]
+    },
+    {
+      "name": "CAM_side_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "side_door",
+      "location": [
+        -6.15,
+        -1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_side_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "side_door",
+      "location": [
+        -7.9,
+        -3.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_storage_racks_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "storage_racks",
+      "location": [
+        -3.35,
+        2.409,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_storage_racks_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "storage_racks",
+      "location": [
+        -3.45,
+        1.809,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_storage_racks_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "storage_racks",
+      "location": [
+        -4.85,
+        3.559,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_center_floor_crate_opening_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier",
+        "west_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_center_floor_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_concrete_dado",
+        "north_pier_end",
+        "west_pier_end",
+        "west_storage_rack_nw"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_center_floor_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_concrete_dado",
+        "north_pier_end",
+        "north_storage_rack_east",
+        "north_storage_rack_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_center_floor_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "central_shipping_crate",
+        "central_steel_pillar",
+        "east_sill",
+        "tire_stack_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_center_floor_to_crate_opening_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roll_up_loading_door",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_crate_opening_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roll_up_loading_door",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_crate_opening_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roll_up_loading_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_crate_opening_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "steel_barrel_sw",
+        "west_breaker",
+        "west_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_crate_opening_to_center_floor_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "north_pier_end",
+        "north_storage_rack_west",
+        "west_baseboard_end",
+        "west_pier_end",
+        "west_storage_rack_nw"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_shipping_crate",
+        "door_roll_up_loading_door",
+        "north_storage_rack_east",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "East",
+      "visible_features": [
+        "central_shipping_crate",
+        "north_pier_end",
+        "north_storage_rack_west",
+        "tire_stack_e",
+        "window_east_clerestory_center"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_pillar_cover_n_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_concrete_dado",
+        "north_pier_end",
+        "north_storage_rack_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_pillar_cover_n_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_concrete_dado",
+        "north_pier_end",
+        "north_storage_rack_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_pillar_cover_n_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_concrete_dado",
+        "east_pier",
+        "east_sill",
+        "wooden_pallet_stack_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_roll_up_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roll_up_loading_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_roll_up_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roll_up_loading_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_roll_up_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "crate_sw_southwall",
+        "south_pier",
+        "west_breaker",
+        "west_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_side_door_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_west_service_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_side_door_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_west_service_door",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_side_door_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_concrete_dado",
+        "north_pier_end",
+        "west_fire_extinguisher_cabinet",
+        "west_pier_end",
+        "west_storage_rack_nw"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_storage_racks_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_storage_rack_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_storage_racks_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_storage_rack_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_storage_racks_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_sill",
+        "north_pier_end",
+        "north_storage_rack_east",
+        "window_east_clerestory_north",
+        "wooden_pallet_stack_e"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    }
+  },
+  "explicit_dimensions": true
 }

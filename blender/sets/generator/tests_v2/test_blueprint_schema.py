@@ -122,6 +122,8 @@ class TestBlueprintSchema(unittest.TestCase):
             schema = schema_fn()
             self.assertEqual(schema["type"], "object")
             self.assertFalse(_has_ref(schema))
+        bp_schema = blueprint_json_schema()
+        self.assertEqual(bp_schema["properties"]["placements"]["minItems"], 1)
         rev_schema = review_verdict_json_schema()
         val_props = rev_schema["properties"]["patches"]["items"]["properties"]["value"]["properties"]
         self.assertIn("kind", val_props)

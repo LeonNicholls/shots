@@ -7,98 +7,103 @@
     7.0,
     3.0
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "With staff door with back office doors and records",
-    "south": "Officer's desk with main building entrance",
-    "east": "Solid with waiting lounge seating",
-    "west": "Solid with service counter and desks"
+    "north": "Institutional wall with precinct desk reception counter behind glass-top window/divider and a staff door offset east",
+    "south": "Institutional painted wall with public main entrance door offset west and cork WANTED/public-notice bulletin board offset east",
+    "east": "Off-white painted wall lined with three linked institutional waiting chairs facing west and a wall clock",
+    "west": "Off-white painted wall lined with three linked institutional waiting chairs facing east and a standing brochure rack"
   },
   "zones": [
     {
-      "id": "staff_behind_counter_zone",
+      "id": "officer_at_desk_zone",
       "posture": "seated",
-      "furniture": "floor area",
+      "furniture": "office chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "staff",
+      "description": "Desk officer seated behind the north reception counter facing incoming civilians."
+    },
+    {
+      "id": "public_at_counter_zone",
+      "posture": "standing",
+      "furniture": "reception counter",
+      "facing": "north",
+      "wall": "center",
+      "role": "visitor",
+      "description": "Civilian standing at the front of the precinct counter talking to the desk officer."
+    },
+    {
+      "id": "waiting_chair_w_zone",
+      "posture": "seated",
+      "furniture": "waiting chair",
       "facing": "east",
       "wall": "west",
-      "role": "staff",
-      "description": "Staff seated behind the reception counter facing incoming public."
+      "role": "visitor",
+      "description": "Seated in the west row of institutional waiting chairs facing east."
     },
     {
-      "id": "visitor_at_counter_zone",
+      "id": "waiting_chair_e_zone",
+      "posture": "seated",
+      "furniture": "waiting chair",
+      "facing": "west",
+      "wall": "east",
+      "role": "visitor",
+      "description": "Seated in the east row of institutional waiting chairs facing west."
+    },
+    {
+      "id": "anxious_pacing_zone",
       "posture": "standing",
       "furniture": "floor area",
-      "facing": "west",
-      "wall": "east",
-      "role": "visitor",
-      "description": "Visitor standing at the counter interacting with staff."
+      "facing": "north",
+      "wall": "center",
+      "role": "staging",
+      "description": "Standing in the middle of the waiting room nervously checking the clock and counter."
     },
     {
-      "id": "waiting_bench_zone",
-      "posture": "seated",
-      "furniture": "floor area",
-      "facing": "west",
-      "wall": "east",
-      "role": "visitor",
-      "description": "Seated in the waiting lounge chairs."
-    },
-    {
-      "id": "entrance_threshold_zone",
+      "id": "entry_door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "Entering through the main lobby doors."
-    },
-    {
-      "id": "officer_at_desk_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "public_at_counter_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "waiting_chair_W_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "waiting_chair_E_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the south public precinct entrance door."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$INCIDENT_FORM_CLIPBOARD",
       "placement_type": "surface",
-      "zone": "primary_station_zone",
-      "surface": "primary_surface",
+      "zone": "public_at_counter_zone",
+      "surface": "reception_counter",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Worn hardboard clipboard holding blank municipal police incident report forms and a chained pen",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$DESK_PHONE",
+      "placement_type": "surface",
+      "zone": "officer_at_desk_zone",
+      "surface": "reception_counter",
+      "character": null,
+      "prompt": "Matte-black multi-line precinct desk telephone behind the counter glass",
+      "role": "plot_device"
+    },
+    {
+      "id": "$BROCHURE_STAND",
+      "placement_type": "surface",
+      "zone": "public_at_counter_zone",
+      "surface": "reception_counter",
+      "character": null,
+      "prompt": "Clear acrylic countertop holder stacked with civic safety pamphlets",
+      "role": "atmosphere"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching cool fluorescent"
+    "ambient": "0.32 lux cool municipal fill",
+    "key": "0.88 lux four recessed overhead fluorescent panels",
+    "fill": "0.4 lux pale waxed linoleum floor bounce",
+    "practical": "Overhead institutional fluorescent ceiling troffers"
   },
   "compatible_archetypes": [
     "waiting_room_2p",
@@ -108,7 +113,7 @@
     "threshold_2p"
   ],
   "cinematic_trope": "reception_lobby",
-  "lighting_preset": "police_waiting_room",
+  "lighting_preset": "fluorescent_office",
   "dressing_kits": [
     "police_waiting_room_kit",
     "architectural_trim"

@@ -7,57 +7,58 @@
     6.5,
     3.0
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Solid; bookshelves stand against it with window or credenza backdrop",
-    "south": "With door with entrance door",
-    "east": "With window with side wall storage",
-    "west": "Solid; robe hangs against it with side wall storage"
+    "north": "Aged off-white plaster flanked by two tall dark wood bookshelves packed with leather-bound legal volumes behind the judge's desk",
+    "south": "Solid paneled wall with a heavy dark oak corridor entrance door offset west",
+    "east": "Centered tall civic window (1.5m wide) with wood trim overlooking overcast daylight courtyard",
+    "west": "Wood-wainscoted wall with a low dark credenza and wall-mounted coat hook holding the judge's black robe"
   },
   "zones": [
     {
-      "id": "captain_at_desk_zone",
+      "id": "judge_at_desk_zone",
       "posture": "seated",
-      "furniture": "desk",
+      "furniture": "executive desk",
       "facing": "south",
       "wall": "north",
       "role": "host",
-      "description": "Seated behind the desk in the authority command position facing visitors and the entrance door."
+      "description": "Seated behind the dark oak executive desk facing south toward attorneys and the entrance door."
     },
     {
-      "id": "captain_standing_zone",
+      "id": "judge_standing_zone",
       "posture": "standing",
       "furniture": "floor area",
       "facing": "south",
       "wall": "north",
       "role": "host",
-      "description": "Standing behind the desk leaning over or rising, facing the visitor across the desk."
+      "description": "Standing behind the judge's desk leaning over case files."
     },
     {
       "id": "visitor_chair_w_zone",
       "posture": "seated",
-      "furniture": "desk chair",
+      "furniture": "visitor chair",
       "facing": "north",
       "wall": "south",
       "role": "visitor",
-      "description": "Seated in the west visitor chair in front of the desk, facing the host."
+      "description": "Seated in the west visitor chair in front of the judge's desk facing north."
     },
     {
       "id": "visitor_chair_e_zone",
       "posture": "seated",
-      "furniture": "desk chair",
+      "furniture": "visitor chair",
       "facing": "north",
       "wall": "south",
       "role": "visitor",
-      "description": "Seated in the east visitor chair in front of the desk, facing the host."
+      "description": "Seated in the east visitor chair in front of the judge's desk facing north."
     },
     {
       "id": "before_desk_standing_zone",
       "posture": "standing",
-      "furniture": "desk",
+      "furniture": "floor area",
       "facing": "north",
       "wall": "south",
       "role": "visitor",
-      "description": "Standing defiantly in front of the desk, eye-level with the seated host."
+      "description": "Standing firmly in front of the judge's desk addressing the court privately."
     },
     {
       "id": "door_threshold_zone",
@@ -66,51 +67,52 @@
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "At the entrance door, entering or dramatically exiting the room."
+      "description": "Standing at the south-west corridor door entering or exiting chambers."
     },
     {
       "id": "at_window_zone",
       "posture": "standing",
       "furniture": "window sill area",
-      "facing": "south",
-      "wall": "north",
+      "facing": "west",
+      "wall": "east",
       "role": "observer",
-      "description": "At the window behind the desk, looking out over the city or turning toward the room."
-    },
-    {
-      "id": "judge_at_desk_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing beside the east window in afternoon light."
     }
   ],
   "hero_props": [
     {
       "id": "$CASE_DOSSIER",
       "placement_type": "surface",
-      "zone": "captain_at_desk_zone",
+      "zone": "judge_at_desk_zone",
       "surface": "executive_desk",
       "character": null,
-      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "prompt": "Thick manila court ruling dossier stamped SEALED beside a black fountain pen",
       "role": "solving_clue"
     },
     {
       "id": "$DESK_LAMP",
       "placement_type": "surface",
-      "zone": "captain_at_desk_zone",
+      "zone": "judge_at_desk_zone",
       "surface": "executive_desk",
       "character": null,
-      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "prompt": "Vintage green-glass brass banker lamp casting a warm reading pool on the dark wood desk",
       "role": "atmosphere"
+    },
+    {
+      "id": "$GAVEL_BLOCK",
+      "placement_type": "surface",
+      "zone": "judge_at_desk_zone",
+      "surface": "executive_desk",
+      "character": null,
+      "prompt": "Polished walnut judicial gavel resting on its round wooden sounding block",
+      "role": "plot_device"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching warm fluorescent"
+    "ambient": "0.22 lux subdued dignified ambient fill",
+    "key": "0.82 lux soft afternoon daylight from east window",
+    "fill": "0.38 lux warm banker desk lamp pool across executive desk",
+    "practical": "Brass banker desk lamp and dim institutional overhead ceiling fixture"
   },
   "compatible_archetypes": [
     "office_executive_desk",
@@ -119,7 +121,7 @@
     "monologue_solo"
   ],
   "cinematic_trope": "executive_office",
-  "lighting_preset": "judges_chambers",
+  "lighting_preset": "moody_desk_lamp",
   "dressing_kits": [
     "judges_chambers_kit",
     "architectural_trim"

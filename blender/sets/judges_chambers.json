@@ -1,132 +1,1995 @@
 {
   "set_id": "judges_chambers",
-  "summary": "Judge's chambers \u2014 5.5m \u00d7 6.5m \u00d7 3.0m. The PRIVATE office behind the public courtroom, the natural cinematic complement to courtroom_main. Where: - The judge prepares opinions, drafts rulings, reads files - Attorneys are summoned for off-the-record conversations (\"counselors, in my chambers\") - Plea deals are negotiated in confidence - The judge takes off the robe and is just a person - Sentencing is discussed before formal pronouncement - Witnesses meet the judge for protective conversations - The judge's authority shifts from institutional (the elevated bench in a courtroom of strangers) to personal (across a desk, looking someone in the eye)",
-  "description": "Judge's chambers \u2014 5.5m \u00d7 6.5m \u00d7 3.0m. The PRIVATE office\nbehind the public courtroom, the natural cinematic complement\nto courtroom_main. Where:\n  - The judge prepares opinions, drafts rulings, reads files\n  - Attorneys are summoned for off-the-record conversations\n    (\"counselors, in my chambers\")\n  - Plea deals are negotiated in confidence\n  - The judge takes off the robe and is just a person\n  - Sentencing is discussed before formal pronouncement\n  - Witnesses meet the judge for protective conversations\n  - The judge's authority shifts from institutional (the\n    elevated bench in a courtroom of strangers) to personal\n    (across a desk, looking someone in the eye)\n\nThe cinematic contract: same authority figure as courtroom,\nvastly different power dynamic. The chambers is where the\nJUDGE BECOMES A HUMAN \u2014 and that transition is the dramatic\npurpose of the set.\n\nLayout (origin at floor center, long axis north-south, judge's\ndesk at NORTH end facing south):\n  - Executive desk centered N-S, 1.80\u00d70.80\u00d70.75m, with slight\n    top overhang\n  - Judge's high-back executive chair behind desk (same chair\n    construction as courtroom but at FLOOR LEVEL \u2014 no platform;\n    this is a private office, not a public stage)\n  - 2 visitor chairs south of desk facing north (toward\n    judge), the \"summoned attorneys\" position\n  - 2 large bookshelves on NORTH wall flanking the judge's\n    chair \u2014 the iconic \"wall of legal volumes behind the\n    imposing figure\"\n  - Window on EAST wall (centered, 1.50m wide, sill 0.85m)\n    with daylight backdrop \u2014 the dignified afternoon light\n  - Door on SOUTH wall offset west at x=-1.50 (entry from\n    corridor or directly from courtroom)\n  - JUDGE'S ROBE hanging on west wall \u2014 the iconic chambers\n    prop, the literal symbol of authority that COMES OFF in\n    private; renders as a black panel that NB2 paints as\n    the robe\n  - Desk lamp on desk top for the warmer atmospheric light\n    that distinguishes chambers from courtroom\n\nMaterials \u2014 chambers vocabulary distinct from courtroom:\n  - Floor: CARPET_DARK (real chambers have CARPET, often\n    dark green or red \u2014 softens the space, distinguishes\n    from the courtroom's wood floor)\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Desk + bookshelves + chair frames: WOOD_DARK\n  - Bookshelf books: WOOD_MEDIUM (NB2 paints book spines,\n    gold lettering, varied sizes)\n  - Visitor chairs: WOOD_DARK frame + FABRIC_NEUTRAL seat\n    (matches courtroom counsel chairs \u2014 visual continuity\n    between the two sets)\n  - Robe: PLASTIC_BLACK (immediate visual reading: \"this is\n    the robe\"; NB2 paints fabric texture, judicial cut)\n  - Lighting: 2 ceiling fluorescents (energy 250 \u2014 softer\n    than courtroom's 400) + table lamp on desk +\n    east-window daylight shaft\n\nAction zones (7) \u2014 chambers cinematic vocabulary:\n  judge_at_desk_zone         \u2014 judge in chair behind desk,\n                               reading file, signing order,\n                               delivering verdict-in-private\n  visitor_chair_W_zone       \u2014 west visitor chair (summoned\n                               attorney, plaintiff in plea\n                               talks, witness in protective\n                               conversation)\n  visitor_chair_E_zone       \u2014 east visitor chair (opposing\n                               counsel, second attorney,\n                               second party)\n  door_zone                  \u2014 at south door, \"Come in\" /\n                               \"You wanted to see me\"\n  window_zone                \u2014 at east window, judge\n                               contemplating, looking out at\n                               the city, the moment of\n                               moral consideration\n  bookshelf_zone             \u2014 at north bookshelf, consulting\n                               precedent, \"let me check Smith\n                               v. Jones\", the research beat\n  standing_at_desk_zone      \u2014 attorney standing in front of\n                               desk, the confrontational\n                               position, \"Your Honor, with\n                               all due respect...\"\n\nIconic shots this set is built for:\n  - The summons: medium of attorney entering through door,\n    judge at desk in deep background, the long approach\n  - Across the desk: shot/reverse-shot between judge and\n    attorney(s), the desk dominating mid-frame\n  - Behind the bookshelf: low angle from behind judge's\n    chair looking south, books visible on either side of\n    judge's silhouette, attorneys small in foreground \u2014\n    the imposing-figure-of-authority composition\n  - Window contemplation: profile shot, judge by window\n    with afternoon light raking across face, decision\n    weighing\n  - Robe reveal: tight on the hanging robe on west wall,\n    rack focus to judge in chair beyond \u2014 the iconic\n    \"judge as person, robe as institution\" shot\n  - The standing-at-desk plea: medium of attorney standing\n    firm before desk, judge listening, high stakes\n    compressed into the still composition",
+  "blend_path": "blender/sets/judges_chambers.blend",
+  "collection_name": "Collection",
   "dimensions_m": [
-    5.5,
-    6.5,
-    3.0
+    5.84,
+    6.8,
+    3.49
   ],
-  "lighting_style": "warm fluorescent",
-  "lighting_preset": "warm_indoors",
+  "lighting_style": "interior warm institutional private",
+  "lighting_preset": "moody_desk_lamp",
+  "summary": "A judge's private chambers \u2014 an intimate, wood-rich office where institutional authority becomes personal confrontation.",
+  "description": "A 5.5m \u00d7 6.5m executive office behind the courtroom, defined by dark carpet, heavy wood bookshelves crammed with leather-bound legal volumes, and a single dignified east window casting afternoon daylight across the judge's desk. The mood is one of contained authority softened by privacy \u2014 the desk lamp adds warmth that distinguishes this space from the stark institutional courtroom, while the hanging black robe on the west wall serves as the visual ghost of the judge's public persona. This is where power dynamics shift from spectacle to intimacy: plea deals, off-the-record conversations, and moral contemplation unfold across a desk that both connects and separates.",
   "keywords": [
-    "judges",
-    "chambers",
     "judge",
-    "private",
-    "office",
-    "behind",
-    "public",
-    "courtroom",
-    "natural",
-    "cinematic",
-    "complement",
-    "main",
-    "prepares",
-    "opinions",
-    "drafts",
-    "rulings",
-    "reads",
-    "files",
-    "attorneys",
-    "summoned"
+    "chambers",
+    "private office",
+    "legal",
+    "courtroom companion",
+    "authority",
+    "robe",
+    "bookshelves",
+    "plea deal",
+    " plea negotiation",
+    "interview",
+    "desklamp",
+    "window daylight",
+    "wood paneling",
+    "carpet",
+    "dark wood",
+    "executive chair",
+    "visitor chairs",
+    "contemplation",
+    "personal power",
+    "legal drama",
+    "shot-reverse-shot",
+    "overcast courtyard"
   ],
   "compatible_archetypes": [
     "office_executive_desk",
-    "interview_table_2p"
+    "interview_table_2p",
+    "office_desk_2p",
+    "monologue_solo"
   ],
   "action_zones": [
     {
+      "name": "at_window_zone",
+      "blender_name": "at_window_zone",
+      "aliases": [
+        "at_window_zone",
+        "window_zone"
+      ],
+      "archetype_tags": [
+        "monologue_solo",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        2.03,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "before_desk_standing_zone",
+      "blender_name": "before_desk_standing_zone",
+      "aliases": [
+        "before_desk_standing_zone"
+      ],
+      "archetype_tags": [
+        "office_executive_desk",
+        "monologue_solo",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -0.53,
+        0.0
+      ],
+      "surface_object": "executive_desk"
+    },
+    {
+      "name": "door_threshold_zone",
+      "blender_name": "door_threshold_zone",
+      "aliases": [
+        "door_threshold_zone",
+        "door_zone"
+      ],
+      "archetype_tags": [
+        "office_executive_desk",
+        "monologue_solo",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.5,
+        -2.7,
+        0.0
+      ]
+    },
+    {
       "name": "judge_at_desk_zone",
+      "blender_name": "judge_at_desk_zone",
+      "aliases": [
+        "judge_at_desk_zone"
+      ],
       "archetype_tags": [
+        "office_executive_desk",
+        "interview_table_2p",
+        "office_desk_2p",
+        "monologue_solo",
         "single_seated",
-        "judge_position",
-        "behind_desk",
-        "presiding_in_chambers",
-        "reading_file",
-        "signing_order",
-        "delivering_private_ruling",
-        "high_back_chair",
-        "the_authority_in_private"
-      ]
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        2.147,
+        0.0
+      ],
+      "chair_object": "judge_chair",
+      "surface_object": "executive_desk",
+      "seat_pan_z": 0.468
     },
     {
-      "name": "visitor_chair_W_zone",
+      "name": "judge_standing_zone",
+      "blender_name": "judge_standing_zone",
+      "aliases": [
+        "judge_standing_zone",
+        "bookshelf_zone"
+      ],
       "archetype_tags": [
+        "office_executive_desk",
+        "monologue_solo",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        2.736,
+        0.0
+      ],
+      "surface_object": "executive_desk"
+    },
+    {
+      "name": "visitor_chair_e_zone",
+      "blender_name": "visitor_chair_e_zone",
+      "aliases": [
+        "visitor_chair_e_zone"
+      ],
+      "archetype_tags": [
+        "office_executive_desk",
+        "office_desk_2p",
         "single_seated",
-        "summoned_attorney",
-        "across_desk_from_judge",
-        "in_visitor_chair",
-        "anxious_attorney",
-        "stoic_lawyer",
-        "in_plea_negotiation",
-        "across_from_authority"
-      ]
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.55,
+        0.21,
+        0.0
+      ],
+      "chair_object": "visitor_chair_e",
+      "surface_object": "executive_desk",
+      "seat_pan_z": 0.458
     },
     {
-      "name": "visitor_chair_E_zone",
+      "name": "visitor_chair_w_zone",
+      "blender_name": "visitor_chair_w_zone",
+      "aliases": [
+        "visitor_chair_w_zone"
+      ],
       "archetype_tags": [
+        "office_executive_desk",
+        "interview_table_2p",
+        "office_desk_2p",
         "single_seated",
-        "summoned_attorney",
-        "across_desk_from_judge",
-        "in_visitor_chair",
-        "opposing_counsel",
-        "co_counsel",
-        "second_party_in_negotiation"
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.55,
+        0.21,
+        0.0
+      ],
+      "chair_object": "visitor_chair_w",
+      "surface_object": "executive_desk",
+      "seat_pan_z": 0.458
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$case_dossier",
+      "blender_name": "$CASE_DOSSIER",
+      "aliases": [
+        "$case_dossier"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
       ]
     },
     {
-      "name": "door_zone",
-      "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "entering_chambers",
-        "leaving_chambers",
-        "summoned_attorney_arriving",
-        "judge_clerk_announcing"
+      "name": "$desk_lamp",
+      "blender_name": "$DESK_LAMP",
+      "aliases": [
+        "$desk_lamp"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
       ]
     },
     {
-      "name": "window_zone",
-      "archetype_tags": [
-        "single_close",
-        "at_window",
-        "looking_out_window",
-        "contemplating",
-        "judge_alone_thinking",
-        "decision_weighing",
-        "back_to_room"
+      "name": "$gavel_block",
+      "blender_name": "$GAVEL_BLOCK",
+      "aliases": [
+        "$gavel_block"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
       ]
     },
     {
-      "name": "bookshelf_zone",
-      "archetype_tags": [
-        "single_close",
-        "at_bookshelf",
-        "consulting_law_book",
-        "researching_precedent",
-        "pulling_volume_from_shelf",
-        "reading_standing",
-        "reaching_for_book"
-      ]
+      "name": "attorney_briefcase",
+      "blender_name": "HERO_PROP_attorney_briefcase",
+      "aliases": [
+        "attorney_briefcase",
+        "Leather Executive Briefcase by West Credenza"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.445,
+        -0.45,
+        -0.0
+      ],
+      "prop_id": "attorney_briefcase"
     },
     {
-      "name": "standing_at_desk_zone",
-      "archetype_tags": [
-        "single_close",
-        "in_front_of_desk",
-        "standing_before_judge",
-        "the_confrontational_position",
-        "Your_Honor_with_all_due_respect",
-        "delivering_argument_in_chambers",
-        "attorney_pleading_case"
-      ]
+      "name": "case_dossier",
+      "blender_name": "HERO_PROP_case_dossier",
+      "aliases": [
+        "case_dossier",
+        "Sealed Manila Court Ruling Dossier"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.079,
+        1.403,
+        0.755
+      ],
+      "prop_id": "$CASE_DOSSIER"
+    },
+    {
+      "name": "credenza_book_stack",
+      "blender_name": "HERO_PROP_credenza_book_stack",
+      "aliases": [
+        "credenza_book_stack",
+        "Legal Volumes Stack on West Credenza"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.435,
+        0.671,
+        0.604
+      ],
+      "prop_id": "credenza_book_stack"
+    },
+    {
+      "name": "credenza_ring_binder",
+      "blender_name": "HERO_PROP_credenza_ring_binder",
+      "aliases": [
+        "credenza_ring_binder",
+        "Black Legal Case Binder on Credenza"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.52,
+        0.949,
+        0.605
+      ],
+      "prop_id": "credenza_ring_binder"
+    },
+    {
+      "name": "desk_case_documents",
+      "blender_name": "HERO_PROP_desk_case_documents",
+      "aliases": [
+        "desk_case_documents",
+        "Loose Court Briefs and Papers"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.269,
+        1.11,
+        0.753
+      ],
+      "prop_id": "desk_case_documents"
+    },
+    {
+      "name": "desk_law_book_stack",
+      "blender_name": "HERO_PROP_desk_law_book_stack",
+      "aliases": [
+        "desk_law_book_stack",
+        "Stack of Case Folders and Legal Volumes on Desk"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.441,
+        1.386,
+        0.752
+      ],
+      "prop_id": "desk_law_book_stack"
+    },
+    {
+      "name": "desk_phone",
+      "blender_name": "HERO_PROP_desk_phone",
+      "aliases": [
+        "desk_phone",
+        "Chambers Desk Telephone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.348,
+        1.125,
+        0.752
+      ],
+      "prop_id": "desk_phone"
+    },
+    {
+      "name": "fountain_pen",
+      "blender_name": "HERO_PROP_fountain_pen",
+      "aliases": [
+        "fountain_pen",
+        "Black Executive Fountain Pen"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.207,
+        1.37,
+        0.767
+      ],
+      "prop_id": "fountain_pen"
+    },
+    {
+      "name": "gavel_block",
+      "blender_name": "HERO_PROP_gavel_block",
+      "aliases": [
+        "gavel_block",
+        "Walnut Judicial Gavel and Sounding Block"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.374,
+        1.38,
+        0.772
+      ],
+      "prop_id": "$GAVEL_BLOCK"
+    },
+    {
+      "name": "judges_robe",
+      "blender_name": "HERO_PROP_judges_robe",
+      "aliases": [
+        "judges_robe",
+        "Hanging Black Judicial Robe"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.63,
+        0.8,
+        0.88
+      ],
+      "prop_id": "judges_robe"
+    },
+    {
+      "name": "waste_bin",
+      "blender_name": "HERO_PROP_waste_bin",
+      "aliases": [
+        "waste_bin",
+        "Chambers Waste Bin"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.18,
+        1.35,
+        -0.0
+      ],
+      "prop_id": "waste_bin"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "ATTORNEY_BRIEFCASE",
+      "blender_name": "Prop_ATTORNEY_BRIEFCASE",
+      "location": [
+        -2.445,
+        -0.45,
+        -0.0
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "CASE_DOSSIER",
+      "blender_name": "Prop_CASE_DOSSIER",
+      "location": [
+        0.079,
+        1.403,
+        0.755
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "FOUNTAIN_PEN",
+      "blender_name": "Prop_FOUNTAIN_PEN",
+      "location": [
+        -0.207,
+        1.37,
+        0.767
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "GAVEL_BLOCK",
+      "blender_name": "Prop_GAVEL_BLOCK",
+      "location": [
+        -0.374,
+        1.38,
+        0.772
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "JUDGES_ROBE",
+      "blender_name": "Prop_JUDGES_ROBE",
+      "location": [
+        -2.63,
+        0.8,
+        0.88
+      ],
+      "default_hidden": false
     }
   ],
   "wall_features": {
-    "south": "with door",
-    "north": "solid; bookshelves stand against it",
-    "west": "solid; robe hangs against it",
-    "east": "with window"
-  }
+    "north": "Aged off-white plaster flanked by two tall dark wood bookshelves packed with leather-bound legal volumes; judge's desk positioned against this wall",
+    "south": "Solid paneled wall with heavy dark oak corridor entrance door offset west of center",
+    "east": "Centered tall civic window (1.5m wide) with wood trim overlooking overcast daylight courtyard",
+    "west": "Wood-wainscoted wall with low dark credenza and wall-mounted coat hook holding the judge's black robe"
+  },
+  "cameras": [
+    {
+      "name": "CAM_at_window_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_window",
+      "location": [
+        1.88,
+        -1.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_at_window_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_window",
+      "location": [
+        1.78,
+        -1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_at_window_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_window",
+      "location": [
+        0.38,
+        -0.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_before_desk_standing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "before_desk_standing",
+      "location": [
+        -0.22,
+        0.811,
+        1.356
+      ],
+      "rotation_euler_rad": [
+        1.456,
+        0.0,
+        -2.979
+      ]
+    },
+    {
+      "name": "CAM_before_desk_standing_judge_at_desk_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "before_desk_standing+judge_at_desk",
+      "location": [
+        -2.55,
+        0.809,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.512,
+        0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_before_desk_standing_judge_standing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "before_desk_standing+judge_standing",
+      "location": [
+        -2.55,
+        1.103,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.438,
+        0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_before_desk_standing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "before_desk_standing",
+      "location": [
+        0.25,
+        1.22,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_before_desk_standing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "before_desk_standing",
+      "location": [
+        1.65,
+        -0.53,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_before_desk_standing_to_judge_at_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_at_desk",
+      "location": [
+        -0.4,
+        -0.98,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.523,
+        0.0,
+        -0.127
+      ]
+    },
+    {
+      "name": "CAM_before_desk_standing_to_judge_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_standing",
+      "location": [
+        -0.4,
+        -0.977,
+        1.198
+      ],
+      "rotation_euler_rad": [
+        1.646,
+        -0.0,
+        -0.107
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        -1.35,
+        -1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        -1.25,
+        -0.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_threshold_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_threshold",
+      "location": [
+        0.15,
+        -2.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_judge_at_desk_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_at_desk",
+      "location": [
+        -0.091,
+        1.022,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.081
+      ]
+    },
+    {
+      "name": "CAM_judge_at_desk_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_at_desk",
+      "location": [
+        -0.25,
+        0.397,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_judge_at_desk_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_at_desk",
+      "location": [
+        -1.65,
+        2.147,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_judge_at_desk_to_before_desk_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "before_desk_standing",
+      "location": [
+        -0.4,
+        2.597,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.523,
+        -0.0,
+        -3.014
+      ]
+    },
+    {
+      "name": "CAM_judge_at_desk_to_visitor_chair_e_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_e",
+      "location": [
+        0.262,
+        2.689,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        0.0,
+        -3.026
+      ]
+    },
+    {
+      "name": "CAM_judge_at_desk_to_visitor_chair_w_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_w",
+      "location": [
+        0.508,
+        2.471,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        -0.0,
+        2.704
+      ]
+    },
+    {
+      "name": "CAM_judge_at_desk_visitor_chair_e_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_at_desk+visitor_chair_e",
+      "location": [
+        2.55,
+        1.943,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.508,
+        -0.0,
+        1.895
+      ]
+    },
+    {
+      "name": "CAM_judge_at_desk_visitor_chair_w_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_at_desk+visitor_chair_w",
+      "location": [
+        2.419,
+        0.414,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        1.294
+      ]
+    },
+    {
+      "name": "CAM_judge_standing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_standing",
+      "location": [
+        -0.069,
+        1.384,
+        1.384
+      ],
+      "rotation_euler_rad": [
+        1.715,
+        0.0,
+        -0.051
+      ]
+    },
+    {
+      "name": "CAM_judge_standing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_standing",
+      "location": [
+        -0.25,
+        0.986,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_judge_standing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_standing",
+      "location": [
+        -1.65,
+        2.736,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_judge_standing_to_before_desk_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "before_desk_standing",
+      "location": [
+        -0.4,
+        3.05,
+        1.682
+      ],
+      "rotation_euler_rad": [
+        1.411,
+        0.0,
+        -3.03
+      ]
+    },
+    {
+      "name": "CAM_judge_standing_to_visitor_chair_e_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_e",
+      "location": [
+        0.296,
+        3.05,
+        1.695
+      ],
+      "rotation_euler_rad": [
+        1.365,
+        -0.0,
+        -3.052
+      ]
+    },
+    {
+      "name": "CAM_judge_standing_to_visitor_chair_w_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_w",
+      "location": [
+        0.486,
+        3.05,
+        1.695
+      ],
+      "rotation_euler_rad": [
+        1.376,
+        -0.0,
+        2.792
+      ]
+    },
+    {
+      "name": "CAM_judge_standing_visitor_chair_e_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_standing+visitor_chair_e",
+      "location": [
+        2.55,
+        2.069,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.427,
+        -0.0,
+        1.827
+      ]
+    },
+    {
+      "name": "CAM_judge_standing_visitor_chair_w_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_standing+visitor_chair_w",
+      "location": [
+        2.461,
+        0.877,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        1.356
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.55,
+        2.73,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.382,
+        -0.0,
+        2.95
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.31,
+        -2.73,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.421,
+        0.0,
+        -0.685
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_e_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_e",
+      "location": [
+        0.481,
+        1.562,
+        1.396
+      ],
+      "rotation_euler_rad": [
+        1.427,
+        -0.0,
+        -3.09
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_e_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_e",
+      "location": [
+        0.8,
+        1.96,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_e_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_e",
+      "location": [
+        2.2,
+        0.21,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_e_to_judge_at_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_at_desk",
+      "location": [
+        1.058,
+        -0.114,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        -0.0,
+        0.438
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_e_to_judge_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_standing",
+      "location": [
+        1.036,
+        -0.14,
+        1.185
+      ],
+      "rotation_euler_rad": [
+        1.667,
+        -0.0,
+        0.346
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_w_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_w",
+      "location": [
+        -0.051,
+        1.468,
+        1.396
+      ],
+      "rotation_euler_rad": [
+        1.427,
+        -0.0,
+        2.764
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_w_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_w",
+      "location": [
+        -0.3,
+        1.96,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_w_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_chair_w",
+      "location": [
+        1.1,
+        0.21,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_w_to_judge_at_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_at_desk",
+      "location": [
+        -0.288,
+        -0.332,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        -0.0,
+        -0.116
+      ]
+    },
+    {
+      "name": "CAM_visitor_chair_w_to_judge_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_standing",
+      "location": [
+        -0.254,
+        -0.31,
+        1.185
+      ],
+      "rotation_euler_rad": [
+        1.667,
+        -0.0,
+        -0.083
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_at_window_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "bookshelf_north_e",
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_at_window_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_window_blinds",
+        "north_pier_end",
+        "window_east_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_at_window_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "window_east_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_before_desk_standing_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_picture_frame",
+        "south_pier_end",
+        "wainscot_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_before_desk_standing_judge_at_desk_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier",
+        "east_pier_end",
+        "wainscot_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_before_desk_standing_judge_standing_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier",
+        "east_pier_end",
+        "east_window_blinds",
+        "executive_desk",
+        "visitor_chair_e",
+        "wainscot_east"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_before_desk_standing_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_south_door",
+        "south_pier_end",
+        "wainscot_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_before_desk_standing_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "judges_robe",
+        "wainscot_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_before_desk_standing_to_judge_at_desk_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "desk_law_book_stack",
+        "judge_chair",
+        "north_pier_end",
+        "wainscot_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_before_desk_standing_to_judge_standing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_door_threshold_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_south_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_door_threshold_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_south_door",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_door_threshold_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_south_door",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_judge_at_desk_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_judge_at_desk_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_judge_at_desk_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "bookshelf_north_e",
+        "east_pier_end",
+        "wainscot_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_judge_at_desk_to_before_desk_standing_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "desk_lamp",
+        "door_south_door",
+        "south_pier_end",
+        "visitor_chair_e",
+        "wainscot_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_judge_at_desk_to_visitor_chair_e_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier_end",
+        "wainscot_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_judge_at_desk_to_visitor_chair_w_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier",
+        "south_pier_end",
+        "wainscot_south",
+        "wainscot_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_judge_at_desk_visitor_chair_e_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "desk_case_documents",
+        "wainscot_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_judge_at_desk_visitor_chair_w_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "bookshelf_north_w",
+        "executive_desk",
+        "wainscot_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_judge_standing_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_judge_standing_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_judge_standing_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_judge_standing_to_before_desk_standing_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_south_door",
+        "south_pier_end",
+        "visitor_chair_e",
+        "visitor_chair_w",
+        "wainscot_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_judge_standing_to_visitor_chair_e_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier_end",
+        "wainscot_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_judge_standing_to_visitor_chair_w_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "desk_lamp",
+        "door_south_door",
+        "south_pier_end",
+        "visitor_chair_w",
+        "wainscot_south",
+        "wainscot_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_judge_standing_visitor_chair_e_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "executive_desk",
+        "judges_robe",
+        "wainscot_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_judge_standing_visitor_chair_w_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "bookshelf_north_w",
+        "executive_desk",
+        "north_pier_end",
+        "wainscot_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier_end",
+        "wainscot_south",
+        "wainscot_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end",
+        "wainscot_north",
+        "window_east_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_visitor_chair_e_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier_end",
+        "wainscot_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_visitor_chair_e_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_south_door",
+        "south_diploma_frame",
+        "south_picture_frame",
+        "south_pier_end",
+        "wainscot_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_visitor_chair_e_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "wainscot_west",
+        "west_credenza",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_visitor_chair_e_to_judge_at_desk_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bookshelf_north_w",
+        "judge_chair",
+        "north_pier_end",
+        "wainscot_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_visitor_chair_e_to_judge_standing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_visitor_chair_w_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_south_door",
+        "south_pier_end",
+        "wainscot_south",
+        "wainscot_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_visitor_chair_w_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_south_door",
+        "south_pier",
+        "south_pier_end",
+        "wainscot_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_visitor_chair_w_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "judges_robe",
+        "wainscot_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_visitor_chair_w_to_judge_at_desk_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_chair",
+        "north_pier_end",
+        "wainscot_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_visitor_chair_w_to_judge_standing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    }
+  },
+  "explicit_dimensions": true
 }

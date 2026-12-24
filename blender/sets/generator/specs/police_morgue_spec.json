@@ -7,97 +7,103 @@
     8.0,
     3.0
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Sterile, cold tile wall with stainless drawer fronts with observation or terminal wall",
-    "south": "Sterile, cold tile wall with stainless drawer fronts with airlock door",
-    "east": "Sterile, cold tile wall with stainless drawer fronts with equipment racks",
-    "west": "Sterile, cold tile wall with stainless drawer fronts with specimen bench"
+    "north": "Sterile cold off-white tile wall with wall clock and forensic charts",
+    "south": "Sterile cold tile wall with centered double stainless-steel morgue corridor entry doors",
+    "east": "Wall of 12 brushed stainless-steel refrigerated body-storage drawers in a 6x2 grid with black handles",
+    "west": "Cold tiled wall lined with stainless utility counter, deep recessed wash sink, and forensic records desk"
   },
   "zones": [
     {
-      "id": "subject_zone",
-      "posture": "seated",
-      "furniture": "floor area",
+      "id": "me_at_table_zone",
+      "posture": "standing",
+      "furniture": "autopsy table",
       "facing": "south",
-      "wall": "north",
-      "role": "subject",
-      "description": "Seated in evaluation chair facing evaluator across glass partition."
+      "wall": "center",
+      "role": "examiner",
+      "description": "Medical examiner standing on the north side of the central stainless autopsy table facing south."
     },
     {
-      "id": "evaluator_zone",
-      "posture": "seated",
-      "furniture": "floor area",
+      "id": "detective_at_table_zone",
+      "posture": "standing",
+      "furniture": "autopsy table",
       "facing": "north",
-      "wall": "south",
-      "role": "evaluator",
-      "description": "Seated at evaluation terminal recording telemetry."
+      "wall": "center",
+      "role": "visitor",
+      "description": "Detective standing on the south side of the central autopsy table across from the examiner."
     },
     {
-      "id": "airlock_door_zone",
+      "id": "desk_records_w_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "west",
+      "wall": "west",
+      "role": "examiner",
+      "description": "Seated at the west forensic documentation desk facing reports."
+    },
+    {
+      "id": "desk_records_e_zone",
+      "posture": "seated",
+      "furniture": "visitor chair",
+      "facing": "east",
+      "wall": "west",
+      "role": "visitor",
+      "description": "Seated opposite the examiner at the small forensic documentation desk."
+    },
+    {
+      "id": "drawer_wall_zone",
+      "posture": "standing",
+      "furniture": "body storage drawers",
+      "facing": "east",
+      "wall": "east",
+      "role": "examiner",
+      "description": "Standing before the east wall of brushed stainless refrigerated body drawers."
+    },
+    {
+      "id": "door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "At the pressurized airlock door."
-    },
-    {
-      "id": "ME_at_table_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "detective_at_table_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "ID_view_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "at_drawer_wall_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "at_counter_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the centered south steel morgue entrance doors."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$AUTOPSY_CLIPBOARD",
       "placement_type": "surface",
-      "zone": "primary_station_zone",
-      "surface": "primary_surface",
+      "zone": "me_at_table_zone",
+      "surface": "instrument_cart",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Stainless steel forensic clipboard holding an autopsy intake body diagram sheet",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$SPECIMEN_JAR",
+      "placement_type": "surface",
+      "zone": "desk_records_w_zone",
+      "surface": "utility_counter",
+      "character": null,
+      "prompt": "Sealed clear toxicology specimen jar with labeled evidence sticker cap",
+      "role": "plot_device"
+    },
+    {
+      "id": "$INSTRUMENT_TRAY",
+      "placement_type": "surface",
+      "zone": "me_at_table_zone",
+      "surface": "instrument_cart",
+      "character": null,
+      "prompt": "Polished brushed stainless surgical instrument tray on the rolling cart beside the slab",
+      "role": "atmosphere"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching cool fluorescent"
+    "ambient": "0.32 lux cold clinical ambient",
+    "key": "0.9 lux suspended cool-white examination lamp directly over central autopsy slab",
+    "fill": "0.42 lux cold overhead fluorescent ceiling troffers",
+    "practical": "Suspended surgical exam light over autopsy table and recessed fluorescent ceiling panels"
   },
   "compatible_archetypes": [
     "group_around_object",
@@ -106,7 +112,7 @@
     "interview_table_2p"
   ],
   "cinematic_trope": "laboratory",
-  "lighting_preset": "police_morgue",
+  "lighting_preset": "hospital_clinical",
   "dressing_kits": [
     "police_morgue_kit",
     "architectural_trim"

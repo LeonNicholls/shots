@@ -52,6 +52,8 @@ SUPERSEDES_MAP: dict[str, list[str]] = {
     "customs_holding_room": ["police_holding_cell"],
     "municipal_police_briefing_room": ["briefing_room"],
     "subterranean_archival_media_lab": ["vhs_media_lab"],
+    "orbital_command_capsule": ["orbital_space_capsule"],
+    "vintage_brass_and_cherrywood_elevator_cabin": ["elevator"],
 }
 
 _EXTERIOR_SET_IDS = {"front_porch_driveway", "bankrupt_gym_rooftop", "hillside_park_overlook"}

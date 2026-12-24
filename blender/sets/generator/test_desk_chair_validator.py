@@ -44,7 +44,7 @@ if lib_dir not in sys.path:
 from scene_lib import (
     reset_scene, setup_collections, add_executive_desk,
     import_glb_asset, validate_desk_chair_facing, validate_scene_integrity,
-    validate_office_layout, add_empty
+    validate_office_layout, add_empty, cube, get_object_bottom_z
 )
 
 # -------------------------------------------------------------------------
@@ -203,7 +203,7 @@ print("TEST 7 PASSED: Flanking visitor chairs detected and auto-corrected to fro
 reset_scene()
 cols = setup_collections()
 # Entrance door marker on South wall
-door = add_empty("Entrance_Door_Marker", (0.0, -2.5, 0.0), coll=cols["02_Architecture"])
+door = add_empty("Door_Entrance", (0.0, -2.5, 0.0), coll=cols["02_Architecture"])
 
 # Desk at Y=0, Captain chair at Y=0.8 (North) facing away from door (facing North = 180 deg)
 desk_8 = add_executive_desk("Test_Desk_8", (0.0, 0.0, 0.0), rotation_z=0.0, coll=cols["04_Furniture"])
@@ -244,6 +244,57 @@ assert not any("Desk 'desk_operator_chair'" in w for w in warns_9), f"Chair misc
 new_chair_yaw = round(math.degrees(chair_9.rotation_euler.z) % 360.0, 1)
 assert new_chair_yaw == orig_chair_yaw, f"desk_operator_chair yaw changed from {orig_chair_yaw} to {new_chair_yaw}"
 print("TEST 9 PASSED: desk_operator_chair is treated as a chair, not a desk.")
+
+# -------------------------------------------------------------------------
+# Test 10: Wall-backed executive desk skips COMMAND_POSITION_WARNING
+# -------------------------------------------------------------------------
+reset_scene()
+cols = setup_collections()
+cube("Floor", (0.0, 0.0, -0.05), (6.0, 6.0, 0.1), coll=cols["01_Shell"])
+add_empty("Door_Entrance", (0.0, 2.5, 0.0), coll=cols["02_Architecture"])
+add_executive_desk("exec_desk_wall", (0.0, -2.0, 0.0), rotation_z=0.0, coll=cols["04_Furniture"])
+import_glb_asset("office_chair.glb", "exec_chair_wall", (0.0, -1.2, 0.0), rotation_z=0.0, collection_name="04_Furniture")
+bpy.context.view_layer.update()
+warns_10 = validate_desk_chair_facing(auto_correct=False)
+assert not any("COMMAND_POSITION_WARNING" in w for w in warns_10), f"Wall-backed desk should skip command position: {warns_10}"
+print("TEST 10 PASSED: Wall-backed executive desk skips COMMAND_POSITION_WARNING.")
+
+# -------------------------------------------------------------------------
+# Test 11: Vanity / makeup counter skips COMMAND_POSITION_WARNING
+# -------------------------------------------------------------------------
+reset_scene()
+cols = setup_collections()
+add_empty("Door_Entrance", (0.0, -2.5, 0.0), coll=cols["02_Architecture"])
+add_executive_desk("makeup_counter", (0.0, 0.0, 0.0), rotation_z=0.0, coll=cols["04_Furniture"])
+import_glb_asset("office_chair.glb", "vanity_stool", (0.0, 0.8, 0.0), rotation_z=180.0, collection_name="04_Furniture")
+bpy.context.view_layer.update()
+warns_11 = validate_desk_chair_facing(auto_correct=False)
+assert not any("COMMAND_POSITION_WARNING" in w for w in warns_11), f"Vanity counter should skip command position: {warns_11}"
+print("TEST 11 PASSED: Vanity counter skips COMMAND_POSITION_WARNING.")
+
+# -------------------------------------------------------------------------
+# Test 12: Vertex-accurate grounding for range_gas_oven.glb
+# -------------------------------------------------------------------------
+reset_scene()
+cols = setup_collections()
+range_obj = import_glb_asset("range_gas_oven.glb", "commercial_range_test", (0.0, 0.0, 0.0), rotation_z=0.0, scale=(1.0, 1.0, 1.0), collection_name="04_Furniture")
+bpy.context.view_layer.update()
+range_bot_z = get_object_bottom_z(range_obj)
+assert abs(range_bot_z) < 0.02, f"Expected range_gas_oven.glb bottom_z near 0.0, got {range_bot_z:.4f}"
+print(f"TEST 12 PASSED: range_gas_oven.glb grounded accurately (bottom_z={range_bot_z:.4f}).")
+
+# -------------------------------------------------------------------------
+# Test 13: desk_stapler_p2s must NOT be misclassified as a desk
+# -------------------------------------------------------------------------
+reset_scene()
+cols = setup_collections()
+add_empty("Door_Entrance", (0.0, -2.5, 0.0), coll=cols["02_Architecture"])
+stapler_13 = import_glb_asset("stapler.glb", "desk_stapler_p2s", (0.0, 0.0, 0.74), rotation_z=0.0, collection_name="04_Furniture")
+chair_13 = import_glb_asset("office_chair.glb", "chair_pair2_s", (0.0, -0.8, 0.0), rotation_z=180.0, collection_name="04_Furniture")
+bpy.context.view_layer.update()
+warns_13 = validate_desk_chair_facing(auto_correct=False)
+assert not any("desk_stapler_p2s" in w for w in warns_13), f"Stapler misclassified as desk: {warns_13}"
+print("TEST 13 PASSED: desk_stapler_p2s is ignored and not treated as a desk.")
 """
         import tempfile
         test_script_path = os.path.join(GENERATOR_DIR, "_tmp_test_desk_chair_validator.py")

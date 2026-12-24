@@ -1,0 +1,1950 @@
+{
+  "set_id": "commercial_restaurant_kitchen",
+  "blend_path": "blender/sets/commercial_restaurant_kitchen.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    7.8,
+    7.8,
+    3.47
+  ],
+  "lighting_style": "institutional overhead with warm amber accents",
+  "lighting_preset": "fluorescent_office",
+  "summary": "A high-pressure commercial restaurant kitchen defined by brushed stainless steel surfaces, terracotta quarry tile flooring, and warm amber heat-lamp accents over a central prep island.",
+  "description": "This 7.5m square back-of-house kitchen features a full stainless-steel cookline beneath a wide exhaust hood, a central prep island, and a service pass with brass heat lamps casting a warm amber glow against cool metallic surfaces. The dark exposed institutional ceiling grid and bright overhead utility fixtures create a harsh functional atmosphere contrasted by the rich terracotta quarry tile floor. The space evokes the tension and controlled chaos of a professional kitchen during service, equally suited to chef confrontations, late-night supplier disputes, or health-inspection drama.",
+  "keywords": [
+    "commercial kitchen",
+    "restaurant kitchen",
+    "stainless steel",
+    "back of house",
+    "chef",
+    "cookline",
+    "prep island",
+    "service pass",
+    "subway tile",
+    "quarry tile",
+    "industrial",
+    "food service",
+    "reach-in refrigerator",
+    "exhaust hood",
+    "heat lamps",
+    "brick kitchen",
+    "bistro",
+    "fine dining"
+  ],
+  "compatible_archetypes": [
+    "kitchen_counter_2p",
+    "across_a_counter_2p",
+    "group_around_object",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "action_zones": [
+    {
+      "name": "chef_expedite_zone",
+      "blender_name": "chef_expedite_zone",
+      "aliases": [
+        "chef_expedite_zone"
+      ],
+      "archetype_tags": [
+        "kitchen_counter_2p",
+        "across_a_counter_2p",
+        "group_around_object",
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -1.15,
+        0.0
+      ],
+      "surface_object": "prep_island"
+    },
+    {
+      "name": "cookline_grill_zone",
+      "blender_name": "cookline_grill_zone",
+      "aliases": [
+        "cookline_grill_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.25,
+        2.15,
+        0.0
+      ],
+      "surface_object": "commercial_range"
+    },
+    {
+      "name": "service_door_zone",
+      "blender_name": "service_door_zone",
+      "aliases": [
+        "service_door_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.0,
+        -2.95,
+        0.0
+      ]
+    },
+    {
+      "name": "sink_dish_zone",
+      "blender_name": "sink_dish_zone",
+      "aliases": [
+        "sink_dish_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -2.35,
+        0.35,
+        0.0
+      ],
+      "surface_object": "commercial_sink"
+    },
+    {
+      "name": "sous_prep_zone",
+      "blender_name": "sous_prep_zone",
+      "aliases": [
+        "sous_prep_zone"
+      ],
+      "archetype_tags": [
+        "kitchen_counter_2p",
+        "across_a_counter_2p",
+        "group_around_object",
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "surface_object": "prep_island"
+    },
+    {
+      "name": "walkin_fridge_zone",
+      "blender_name": "walkin_fridge_zone",
+      "aliases": [
+        "walkin_fridge_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        2.25,
+        0.48,
+        0.0
+      ],
+      "surface_object": "reach_in_fridge_south"
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$chef_prep_board",
+      "blender_name": "$CHEF_PREP_BOARD",
+      "aliases": [
+        "$chef_prep_board"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$order_ticket_rail",
+      "blender_name": "$ORDER_TICKET_RAIL",
+      "aliases": [
+        "$order_ticket_rail"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$stock_pot",
+      "blender_name": "$STOCK_POT",
+      "aliases": [
+        "$stock_pot"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "chef_prep_board",
+      "blender_name": "HERO_PROP_chef_prep_board",
+      "aliases": [
+        "chef_prep_board",
+        "Thick scarred end-grain butcher cutting board with a forged steel chef knife and folded kitchen towel"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.35,
+        -0.067,
+        0.927
+      ],
+      "prop_id": "$CHEF_PREP_BOARD"
+    },
+    {
+      "name": "counter_thermos",
+      "blender_name": "HERO_PROP_counter_thermos",
+      "aliases": [
+        "counter_thermos",
+        "Brushed stainless insulated commercial carafe on west cookline counter"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.035,
+        3.37,
+        0.902
+      ],
+      "prop_id": "counter_thermos"
+    },
+    {
+      "name": "counter_toaster",
+      "blender_name": "HERO_PROP_counter_toaster",
+      "aliases": [
+        "counter_toaster",
+        "Stainless commercial conveyor toaster sitting on east cookline side counter"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.7,
+        3.32,
+        1.042
+      ],
+      "prop_id": "counter_toaster"
+    },
+    {
+      "name": "order_ticket_rail",
+      "blender_name": "HERO_PROP_order_ticket_rail",
+      "aliases": [
+        "order_ticket_rail",
+        "Brushed aluminum restaurant order ticket rail clipped with five crumpled thermal kitchen tickets"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.65,
+        -3.444,
+        0.873
+      ],
+      "prop_id": "$ORDER_TICKET_RAIL"
+    },
+    {
+      "name": "pass_ticket_clipboard",
+      "blender_name": "HERO_PROP_pass_ticket_clipboard",
+      "aliases": [
+        "pass_ticket_clipboard",
+        "Expedite clipboard holding service cover sheet on pass counter"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.002,
+        -3.408,
+        0.902
+      ],
+      "prop_id": "pass_ticket_clipboard"
+    },
+    {
+      "name": "prep_clipboard",
+      "blender_name": "HERO_PROP_prep_clipboard",
+      "aliases": [
+        "prep_clipboard",
+        "Prep line inventory clipboard resting on the north-west corner of the island"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.432,
+        0.111,
+        0.902
+      ],
+      "prop_id": "prep_clipboard"
+    },
+    {
+      "name": "prep_island_towels",
+      "blender_name": "HERO_PROP_prep_island_towels",
+      "aliases": [
+        "prep_island_towels",
+        "Stack of crisp folded white kitchen towels on west end of prep island"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.681,
+        -0.236,
+        0.904
+      ],
+      "prop_id": "prep_island_towels"
+    },
+    {
+      "name": "prep_sheet_pan",
+      "blender_name": "HERO_PROP_prep_sheet_pan",
+      "aliases": [
+        "prep_sheet_pan",
+        "Brushed aluminum half-sheet prep pan on north-east corner of prep island"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.551,
+        0.265,
+        0.903
+      ],
+      "prop_id": "prep_sheet_pan"
+    },
+    {
+      "name": "range_saute_pan",
+      "blender_name": "HERO_PROP_range_saute_pan",
+      "aliases": [
+        "range_saute_pan",
+        "Heavy cast-iron commercial saute pan on left range burner"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.65,
+        3.05,
+        1.053
+      ],
+      "prop_id": "range_saute_pan"
+    },
+    {
+      "name": "service_bell",
+      "blender_name": "HERO_PROP_service_bell",
+      "aliases": [
+        "service_bell",
+        "Polished domed brass-and-chrome restaurant order call bell on pass counter"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.98,
+        -3.509,
+        0.902
+      ],
+      "prop_id": "service_bell"
+    },
+    {
+      "name": "shelf_bulk_tins",
+      "blender_name": "HERO_PROP_shelf_bulk_tins",
+      "aliases": [
+        "shelf_bulk_tins",
+        "Bulk dry-goods storage tin canisters on top tier of wire shelving"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.35,
+        -1.548,
+        2.132
+      ],
+      "prop_id": "shelf_bulk_tins"
+    },
+    {
+      "name": "shelf_hotel_pans",
+      "blender_name": "HERO_PROP_shelf_hotel_pans",
+      "aliases": [
+        "shelf_hotel_pans",
+        "Stacked brushed stainless hotel pans on top tier of wire dry-goods shelving"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.55,
+        -1.152,
+        2.102
+      ],
+      "prop_id": "shelf_hotel_pans"
+    },
+    {
+      "name": "stock_pot",
+      "blender_name": "HERO_PROP_stock_pot",
+      "aliases": [
+        "stock_pot",
+        "Large heavy brushed stainless-steel commercial stock pot with loop handles sitting on a cast-iron burner grate"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.979,
+        2.921,
+        1.052
+      ],
+      "prop_id": "$STOCK_POT"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "CHEF_PREP_BOARD",
+      "blender_name": "Prop_CHEF_PREP_BOARD",
+      "location": [
+        0.35,
+        -0.067,
+        0.927
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "COUNTER_THERMOS",
+      "blender_name": "Prop_COUNTER_THERMOS",
+      "location": [
+        -2.035,
+        3.37,
+        0.902
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "ORDER_TICKET_RAIL",
+      "blender_name": "Prop_ORDER_TICKET_RAIL",
+      "location": [
+        -1.65,
+        -3.444,
+        0.873
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "PASS_TICKET_CLIPBOARD",
+      "blender_name": "Prop_PASS_TICKET_CLIPBOARD",
+      "location": [
+        -2.002,
+        -3.408,
+        0.902
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "PREP_CLIPBOARD",
+      "blender_name": "Prop_PREP_CLIPBOARD",
+      "location": [
+        -0.432,
+        0.111,
+        0.902
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "PREP_ISLAND_TOWELS",
+      "blender_name": "Prop_PREP_ISLAND_TOWELS",
+      "location": [
+        -0.681,
+        -0.236,
+        0.904
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "PREP_SHEET_PAN",
+      "blender_name": "Prop_PREP_SHEET_PAN",
+      "location": [
+        0.551,
+        0.265,
+        0.903
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "RANGE_SAUTE_PAN",
+      "blender_name": "Prop_RANGE_SAUTE_PAN",
+      "location": [
+        -0.65,
+        3.05,
+        1.053
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "SERVICE_BELL",
+      "blender_name": "Prop_SERVICE_BELL",
+      "location": [
+        -0.98,
+        -3.509,
+        0.902
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "STOCK_POT",
+      "blender_name": "Prop_STOCK_POT",
+      "location": [
+        -0.979,
+        2.921,
+        1.052
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "White commercial subway tile backsplash with stainless gas range cookline beneath a wide sloped stainless exhaust hood vent",
+    "south": "Swinging stainless double service doors with portholes offset east and stainless service pass-through counter with ticket rail offset west",
+    "east": "Double stainless reach-in commercial refrigerators beside wire dry-goods shelving stocked with pans and containers",
+    "west": "Stainless commercial prep sink and dish station with overhead spray faucet beside a wall-mounted order board"
+  },
+  "cameras": [
+    {
+      "name": "CAM_chef_expedite_cookline_grill_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite+cookline_grill",
+      "location": [
+        -2.917,
+        0.288,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.495
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite",
+      "location": [
+        0.964,
+        -0.18,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.359
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite",
+      "location": [
+        0.25,
+        0.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite",
+      "location": [
+        1.65,
+        -1.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_sink_dish_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite+sink_dish",
+      "location": [
+        -2.681,
+        -2.76,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -0.568
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_sous_prep_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite+sous_prep",
+      "location": [
+        -2.8,
+        0.0,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_to_cookline_grill_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cookline_grill",
+      "location": [
+        -0.365,
+        -1.629,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        -0.0,
+        -0.03
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_to_sink_dish_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink_dish",
+      "location": [
+        0.164,
+        -1.729,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        -0.0,
+        0.88
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_to_sous_prep_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sous_prep",
+      "location": [
+        -0.4,
+        -1.6,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -0.144
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_to_walkin_fridge_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "walkin_fridge",
+      "location": [
+        -0.599,
+        -1.09,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        0.0,
+        -1.067
+      ]
+    },
+    {
+      "name": "CAM_chef_expedite_walkin_fridge_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite+walkin_fridge",
+      "location": [
+        -0.518,
+        1.933,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -2.515
+      ]
+    },
+    {
+      "name": "CAM_cookline_grill_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cookline_grill",
+      "location": [
+        0.995,
+        1.583,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.143
+      ]
+    },
+    {
+      "name": "CAM_cookline_grill_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cookline_grill",
+      "location": [
+        -0.5,
+        0.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_cookline_grill_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cookline_grill",
+      "location": [
+        -1.9,
+        2.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_cookline_grill_sink_dish_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cookline_grill+sink_dish",
+      "location": [
+        0.522,
+        -0.876,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        0.709
+      ]
+    },
+    {
+      "name": "CAM_cookline_grill_to_chef_expedite_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite",
+      "location": [
+        -0.683,
+        2.568,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        0.0,
+        -2.96
+      ]
+    },
+    {
+      "name": "CAM_cookline_grill_to_sink_dish_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink_dish",
+      "location": [
+        0.352,
+        2.139,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        -0.0,
+        2.156
+      ]
+    },
+    {
+      "name": "CAM_cookline_grill_to_walkin_fridge_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "walkin_fridge",
+      "location": [
+        -0.402,
+        2.733,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.528,
+        0.0,
+        -2.275
+      ]
+    },
+    {
+      "name": "CAM_cookline_grill_walkin_fridge_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cookline_grill+walkin_fridge",
+      "location": [
+        2.555,
+        3.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        0.0,
+        2.534
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        3.15,
+        3.15,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        2.372
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -3.15,
+        -3.15,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -0.77
+      ]
+    },
+    {
+      "name": "CAM_service_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "service_door",
+      "location": [
+        2.15,
+        -1.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_service_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "service_door",
+      "location": [
+        2.25,
+        -1.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_service_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "service_door",
+      "location": [
+        3.55,
+        -2.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_sink_dish_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink_dish",
+      "location": [
+        -1.182,
+        1.062,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.118
+      ]
+    },
+    {
+      "name": "CAM_sink_dish_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink_dish",
+      "location": [
+        -0.6,
+        0.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_sink_dish_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink_dish",
+      "location": [
+        -2.35,
+        -1.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_sink_dish_to_chef_expedite_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite",
+      "location": [
+        -2.945,
+        0.255,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        -0.0,
+        -2.016
+      ]
+    },
+    {
+      "name": "CAM_sink_dish_to_cookline_grill_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cookline_grill",
+      "location": [
+        -2.431,
+        -0.247,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        -0.0,
+        -0.738
+      ]
+    },
+    {
+      "name": "CAM_sous_prep_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sous_prep",
+      "location": [
+        -0.22,
+        -0.115,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.172
+      ]
+    },
+    {
+      "name": "CAM_sous_prep_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sous_prep",
+      "location": [
+        -0.25,
+        -0.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_sous_prep_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sous_prep",
+      "location": [
+        -1.65,
+        1.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_sous_prep_to_chef_expedite_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite",
+      "location": [
+        -0.4,
+        1.6,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -2.997
+      ]
+    },
+    {
+      "name": "CAM_walkin_fridge_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "walkin_fridge",
+      "location": [
+        1.25,
+        1.413,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.321
+      ]
+    },
+    {
+      "name": "CAM_walkin_fridge_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "walkin_fridge",
+      "location": [
+        0.5,
+        0.73,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_walkin_fridge_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "walkin_fridge",
+      "location": [
+        2.25,
+        2.13,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_walkin_fridge_to_chef_expedite_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "chef_expedite",
+      "location": [
+        2.38,
+        1.068,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.525,
+        -0.0,
+        2.321
+      ]
+    },
+    {
+      "name": "CAM_walkin_fridge_to_cookline_grill_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cookline_grill",
+      "location": [
+        2.846,
+        0.563,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.528,
+        0.0,
+        1.097
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_chef_expedite_cookline_grill_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "dry_goods_shelving",
+        "east_pier_end",
+        "prep_island",
+        "reach_in_fridge_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_chef_expedite_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_chef_expedite_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_chef_expedite_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "commercial_sink",
+        "order_board",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_chef_expedite_sink_dish_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "chef_prep_board",
+        "commercial_range",
+        "east_pier_end",
+        "exhaust_hood",
+        "north_pier_end",
+        "prep_island"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_chef_expedite_sous_prep_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "dry_goods_shelving",
+        "east_pier_end",
+        "prep_island",
+        "reach_in_fridge_north",
+        "reach_in_fridge_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_chef_expedite_to_cookline_grill_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "commercial_griddle_range",
+        "commercial_range",
+        "exhaust_hood",
+        "north_backsplash_flashing",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_chef_expedite_to_sink_dish_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "commercial_sink",
+        "dish_return_counter",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_chef_expedite_to_sous_prep_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "commercial_griddle_range",
+        "commercial_range",
+        "exhaust_hood",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_chef_expedite_to_walkin_fridge_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "reach_in_fridge_north",
+        "reach_in_fridge_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_chef_expedite_walkin_fridge_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_service_double_doors",
+        "dry_goods_shelving",
+        "shelf_hotel_pans",
+        "south_baseboard_end",
+        "south_lintel",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cookline_grill_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "north_pier_end",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cookline_grill_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "exhaust_hood",
+        "north_backsplash_flashing",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_cookline_grill_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "counter_toaster",
+        "east_pier_end",
+        "exhaust_hood",
+        "reach_in_fridge_north",
+        "reach_in_fridge_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cookline_grill_sink_dish_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "commercial_range",
+        "commercial_sink",
+        "exhaust_hood",
+        "north_pier_end",
+        "north_side_counter_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cookline_grill_to_chef_expedite_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_service_double_doors",
+        "service_pass_counter",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cookline_grill_to_sink_dish_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "commercial_sink",
+        "order_board",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cookline_grill_to_walkin_fridge_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "dry_goods_shelving",
+        "reach_in_fridge_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cookline_grill_walkin_fridge_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "prep_island",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "commercial_sink",
+        "prep_island",
+        "reach_in_fridge_north",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "commercial_range",
+        "dry_goods_shelving",
+        "east_pier_end",
+        "exhaust_hood",
+        "north_pier_end",
+        "north_side_counter_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_service_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_service_double_doors"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_service_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_service_double_doors",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_service_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "order_board",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_dish_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "order_board",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_dish_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "commercial_sink",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_dish_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "exhaust_hood",
+        "north_backsplash_flashing",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_dish_to_chef_expedite_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "door_service_double_doors",
+        "dry_goods_shelving",
+        "east_pier_end",
+        "fire_extinguisher_box"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_dish_to_cookline_grill_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "commercial_griddle_range",
+        "exhaust_hood",
+        "north_pier_end",
+        "north_side_counter_east",
+        "range_saute_pan"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sous_prep_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sous_prep_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "exhaust_hood",
+        "north_backsplash_flashing",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sous_prep_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "reach_in_fridge_north",
+        "reach_in_fridge_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sous_prep_to_chef_expedite_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_service_double_doors",
+        "service_pass_counter",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_walkin_fridge_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "dry_goods_shelving",
+        "reach_in_fridge_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_walkin_fridge_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "dry_goods_shelving",
+        "east_pier_end",
+        "reach_in_fridge_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_walkin_fridge_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_service_double_doors",
+        "dry_goods_shelving",
+        "south_lintel",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_walkin_fridge_to_chef_expedite_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "service_pass_counter",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_walkin_fridge_to_cookline_grill_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "commercial_range",
+        "dish_return_counter",
+        "exhaust_hood",
+        "north_pier_end",
+        "north_side_counter_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true
+}

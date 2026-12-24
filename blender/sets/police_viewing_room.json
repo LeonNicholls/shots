@@ -1,92 +1,853 @@
 {
   "set_id": "police_viewing_room",
-  "summary": "Police viewing room (observation room) \u2014 3.0m \u00d7 2.5m \u00d7 2.7m. The dim closet-sized space adjacent to an interrogation room where other detectives, attorneys, parents, etc. observe through the one-way mirror. Pairs cinematically with police_interrogation_room as a SEPARATE self-contained set (scripts pick one per shot; cross-room sequences cut between the two at edit time).",
-  "description": "Police viewing room (observation room) \u2014 3.0m \u00d7 2.5m \u00d7 2.7m.\nThe dim closet-sized space adjacent to an interrogation room\nwhere other detectives, attorneys, parents, etc. observe through\nthe one-way mirror. Pairs cinematically with police_interrogation_room\nas a SEPARATE self-contained set (scripts pick one per shot;\ncross-room sequences cut between the two at edit time).\n\nLayout (origin at floor center, looking south toward mirror):\n  - Mirror window: south wall, 2.0m \u00d7 1.4m (matches interrogation\n    mirror geometry exactly so the two sets read as the same\n    physical mirror). Sill 0.85, head 2.25, centered.\n  - 2 observer chairs side-by-side facing south at y=+0.5,\n    x=\u00b10.5. The canonical \"two observers watching\" composition.\n  - Door: north wall, centered. Observers enter with their back\n    to the mirror, walk south to chairs.\n  - Single dim ceiling can (energy 50) \u2014 viewing rooms are kept\n    DARK to minimize reflections in the glass that could alert\n    the suspect on the other side.\n  - Carpeted floor (sound-dampening, light-absorbing).\n\nMirror handling \u2014 INVERTED from interrogation_room:\n  The interrogation room uses a METAL_BRUSHED_STEEL panel which\n  NB2 paints as a mirror surface. Here the SAME wall is a\n  TRANSPARENT WINDOW from the observer side, so the model is:\n    - Wall opening (no panel) at the same x/z extent as the\n      interrogation room mirror\n    - STEEL_GREY_DARK frame around the opening\n    - EMISSIVE_FLUORESCENT backdrop south of the wall, providing\n      the \"bright interrogation room beyond\" glow\n  NB2 paints the actual transparent glass + suspect/table scene\n  visible through the window from prompt context. The structural\n  cue is \"glass window into a bright lit room\" \u2014 different from\n  the \"metal panel\" cue on the interrogation side.\n\nAction zones (4):\n  observer_seat_W_zone \u2014 west chair, watching through glass\n  observer_seat_E_zone \u2014 east chair, watching through glass\n  at_mirror_zone       \u2014 standing close to glass, hand-on-glass,\n                         intent gaze; the \"studying the suspect\"\n                         pose\n  door_zone            \u2014 entering/leaving the observation room",
+  "blend_path": "blender/sets/police_viewing_room.blend",
+  "collection_name": "Collection",
   "dimensions_m": [
-    3.0,
-    2.5,
-    2.7
+    3.8,
+    4.84,
+    2.93
   ],
-  "lighting_style": "warm fluorescent",
-  "lighting_preset": "warm_indoors",
+  "lighting_style": "dark institutional observation",
+  "lighting_preset": "fbi_listening_post",
+  "summary": "A dim police observation room with two chairs facing a one-way mirror window glowing with bright light from the adjacent interrogation room.",
+  "description": "A small, dark closet-sized viewing room designed for surveillance, featuring sound-dampening acoustic panels on all walls and a low-energy ceiling fixture that minimizes reflections. The dominant visual element is a wide one-way mirror window revealing the brightly lit interrogation room beyond, creating a stark contrast between the dim observer space and the illuminated room it overlooks. The mood is tense and clinical, built for quiet observation and the psychological weight of watching without being seen.",
   "keywords": [
     "police",
-    "viewing",
-    "room",
-    "observation",
-    "dim",
-    "closet",
-    "sized",
-    "space",
-    "adjacent",
+    "observation room",
+    "one-way mirror",
     "interrogation",
-    "other",
-    "detectives",
-    "attorneys",
-    "parents",
-    "etc",
-    "observe",
-    "through",
-    "way",
-    "mirror",
-    "pairs"
+    "surveillance",
+    "detective",
+    "dark",
+    "acoustic panels",
+    "institutional",
+    "glass window",
+    "two observers",
+    "cinematic",
+    "tense",
+    "clinical",
+    "law enforcement"
   ],
   "compatible_archetypes": [
     "monologue_solo",
-    "group_around_object"
+    "group_around_object",
+    "threshold_2p"
   ],
   "action_zones": [
     {
-      "name": "observer_seat_W_zone",
-      "archetype_tags": [
-        "single_seated",
-        "watching_through_glass",
-        "observer_position",
-        "captain_observing",
-        "DA_observing",
-        "parent_watching_child",
-        "two_shot_seated_observers"
-      ]
-    },
-    {
-      "name": "observer_seat_E_zone",
-      "archetype_tags": [
-        "single_seated",
-        "watching_through_glass",
-        "observer_position",
-        "second_observer",
-        "two_shot_seated_observers"
-      ]
-    },
-    {
       "name": "at_mirror_zone",
+      "blender_name": "at_mirror_zone",
+      "aliases": [
+        "at_mirror_zone"
+      ],
       "archetype_tags": [
-        "single_close",
-        "intently_watching",
-        "hand_on_glass",
-        "leaning_into_mirror",
+        "observer",
         "studying_suspect",
-        "back_to_observers",
-        "between_observer_chairs"
+        "close_to_glass",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        1.777,
+        0.0
       ]
     },
     {
       "name": "door_zone",
+      "blender_name": "door_zone",
+      "aliases": [
+        "door_zone"
+      ],
       "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "entering_observation",
-        "leaving_observation",
-        "summoned_to_viewing",
-        "interrupting_meeting",
-        "behind_observers"
+        "entrance",
+        "threshold",
+        "exit",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -1.65,
+        0.0
       ]
+    },
+    {
+      "name": "observer_seat_e_zone",
+      "blender_name": "observer_seat_e_zone",
+      "aliases": [
+        "observer_seat_e_zone",
+        "observer_seat_E_zone"
+      ],
+      "archetype_tags": [
+        "observer",
+        "listening_post",
+        "watching",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.52,
+        1.05,
+        0.0
+      ],
+      "chair_object": "observer_chair_e",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "observer_seat_w_zone",
+      "blender_name": "observer_seat_w_zone",
+      "aliases": [
+        "observer_seat_w_zone",
+        "observer_seat_W_zone"
+      ],
+      "archetype_tags": [
+        "observer",
+        "listening_post",
+        "watching",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.52,
+        1.05,
+        0.0
+      ],
+      "chair_object": "observer_chair_w",
+      "seat_pan_z": 0.5
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$audio_mixer_deck",
+      "blender_name": "$AUDIO_MIXER_DECK",
+      "aliases": [
+        "$audio_mixer_deck"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$case_notes_pad",
+      "blender_name": "$CASE_NOTES_PAD",
+      "aliases": [
+        "$case_notes_pad"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$coffee_cup",
+      "blender_name": "$COFFEE_CUP",
+      "aliases": [
+        "$coffee_cup"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "audio_mixer_deck",
+      "blender_name": "HERO_PROP_audio_mixer_deck",
+      "aliases": [
+        "audio_mixer_deck",
+        "Interrogation Audio Mixer and Recorder Deck"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.516,
+        1.247,
+        0.822
+      ],
+      "prop_id": "$AUDIO_MIXER_DECK"
+    },
+    {
+      "name": "case_notes_pad",
+      "blender_name": "HERO_PROP_case_notes_pad",
+      "aliases": [
+        "case_notes_pad",
+        "Spiral Detective Steno Pad"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.4,
+        1.651,
+        0.841
+      ],
+      "prop_id": "$CASE_NOTES_PAD"
+    },
+    {
+      "name": "case_notes_pen",
+      "blender_name": "HERO_PROP_case_notes_pen",
+      "aliases": [
+        "case_notes_pen",
+        "Black Tactical Ballpoint Pen"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.347,
+        1.427,
+        0.822
+      ],
+      "prop_id": "case_notes_pen"
+    },
+    {
+      "name": "coffee_cup",
+      "blender_name": "HERO_PROP_coffee_cup",
+      "aliases": [
+        "coffee_cup",
+        "Precinct Paper Coffee Cup"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.292,
+        1.135,
+        0.847
+      ],
+      "prop_id": "$COFFEE_CUP"
+    },
+    {
+      "name": "rack_binder_1",
+      "blender_name": "HERO_PROP_rack_binder_1",
+      "aliases": [
+        "rack_binder_1",
+        "Black Interrogation Log Ring Binder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.465,
+        0.588,
+        0.74
+      ],
+      "prop_id": "rack_binder_1"
+    },
+    {
+      "name": "rack_clipboard",
+      "blender_name": "HERO_PROP_rack_clipboard",
+      "aliases": [
+        "rack_clipboard",
+        "Observation Log Clipboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.5,
+        0.4,
+        0.74
+      ],
+      "prop_id": "rack_clipboard"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "AUDIO_MIXER_DECK",
+      "blender_name": "Prop_AUDIO_MIXER_DECK",
+      "location": [
+        1.516,
+        1.247,
+        0.822
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "CASE_NOTES_PAD",
+      "blender_name": "Prop_CASE_NOTES_PAD",
+      "location": [
+        1.4,
+        1.651,
+        0.841
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "CASE_NOTES_PEN",
+      "blender_name": "Prop_CASE_NOTES_PEN",
+      "location": [
+        1.347,
+        1.427,
+        0.822
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "COFFEE_CUP",
+      "blender_name": "Prop_COFFEE_CUP",
+      "location": [
+        1.292,
+        1.135,
+        0.847
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "RACK_BINDER_1",
+      "blender_name": "Prop_RACK_BINDER_1",
+      "location": [
+        1.465,
+        0.588,
+        0.74
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "RACK_CLIPBOARD",
+      "blender_name": "Prop_RACK_CLIPBOARD",
+      "location": [
+        1.5,
+        0.4,
+        0.74
+      ],
+      "default_hidden": false
     }
   ],
   "wall_features": {
-    "south": "with mirror window opening",
-    "north": "door at center",
-    "east": "solid",
-    "west": "solid"
-  }
+    "north": "Windowless dark painted wall with a centered steel observation-room entrance door",
+    "south": "Dark acoustic wall featuring a wide one-way mirror observation window (2.0m x 1.4m, sill 0.85m) looking into the bright interrogation room beyond",
+    "east": "Dark acoustic wall holding a compact dark steel audio/video recording equipment rack and narrow console shelf",
+    "west": "Solid dark sound-dampening acoustic paneled wall"
+  },
+  "cameras": [
+    {
+      "name": "CAM_at_mirror_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_mirror",
+      "location": [
+        0.15,
+        2.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.639
+      ]
+    },
+    {
+      "name": "CAM_at_mirror_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_mirror",
+      "location": [
+        0.25,
+        2.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.4
+      ]
+    },
+    {
+      "name": "CAM_at_mirror_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "at_mirror",
+      "location": [
+        1.55,
+        1.777,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        0.15,
+        -0.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        0.25,
+        0.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        1.55,
+        -1.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.47,
+        1.89,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.352,
+        0.0,
+        2.505
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.47,
+        -1.89,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.352,
+        -0.0,
+        -0.636
+      ]
+    },
+    {
+      "name": "CAM_observer_seat_e_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_seat_e",
+      "location": [
+        0.67,
+        2.05,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.993
+      ]
+    },
+    {
+      "name": "CAM_observer_seat_e_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_seat_e",
+      "location": [
+        0.77,
+        2.05,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.897
+      ]
+    },
+    {
+      "name": "CAM_observer_seat_e_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_seat_e",
+      "location": [
+        1.55,
+        1.05,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_observer_seat_w_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_seat_w",
+      "location": [
+        -0.37,
+        2.05,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.993
+      ]
+    },
+    {
+      "name": "CAM_observer_seat_w_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_seat_w",
+      "location": [
+        -0.27,
+        2.05,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.897
+      ]
+    },
+    {
+      "name": "CAM_observer_seat_w_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_seat_w",
+      "location": [
+        1.13,
+        1.05,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_at_mirror_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_at_mirror_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_at_mirror_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_entrance_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_entrance_door",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "observer_chair_e",
+        "observer_chair_w",
+        "south_pier",
+        "south_pier_end",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_pier_end",
+        "north_pier_end",
+        "north_sill",
+        "observer_chair_e",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_seat_e_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_entrance_door",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_seat_e_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_entrance_door",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_seat_e_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_seat_w_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_entrance_door",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_seat_w_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_entrance_door",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_seat_w_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true
 }

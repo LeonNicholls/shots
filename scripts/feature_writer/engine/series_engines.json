@@ -16,7 +16,9 @@
             "records_room",
             "municipal_records_archive",
             "covert_negotiation_listening_post",
-            "fbi_wiretap_bunker_window"
+            "fbi_wiretap_bunker_window",
+            "biotech_cleanroom",
+            "security_control_room"
           ],
           "voice_only_roles": ["facility PA announcer", "intercom supervisor", "remote oversight handler"],
           "props": ["keycard badge", "redacted dossier", "magnetic tape reel", "oscilloscope printout"],
@@ -31,7 +33,9 @@
             "briefing_room",
             "office_open_floor",
             "subterranean_archival_media_lab",
-            "municipal_police_briefing_room"
+            "municipal_police_briefing_room",
+            "biotech_cleanroom",
+            "security_control_room"
           ],
           "voice_only_roles": ["archived voice recording", "facility PA announcer", "remote oversight handler"],
           "props": ["magnetic tape reel", "sealed locker envelope", "calibration manual", "punch-card manifest"],
@@ -62,7 +66,9 @@
         "subterranean_archival_media_lab",
         "municipal_police_briefing_room",
         "covert_negotiation_listening_post",
-        "fbi_wiretap_bunker_window"
+        "fbi_wiretap_bunker_window",
+        "biotech_cleanroom",
+        "security_control_room"
       ],
       "natural_voice_only_roles": [
         "facility PA announcer",
@@ -90,45 +96,56 @@
         {
           "arena_id": "hospital_overnight_shift",
           "label": "Hospital Overnight Crisis Floor",
-          "catalog_sets": ["hospital_er_waiting", "hospital_nurses_station", "hospital_or"],
+          "catalog_sets": ["hospital_er_waiting", "hospital_nurses_station", "hospital_or", "conference_boardroom", "biotech_cleanroom"],
           "voice_only_roles": ["emergency dispatcher", "on-call chief of surgery", "hospital risk counsel"],
           "props": ["patient chart", "surgical consent tablet", "shift roster", "triage board"],
-          "bespoke_hero_set_ideas": ["biotech_cleanroom", "hospital_morbidity_conference_room"],
+          "bespoke_hero_set_ideas": ["hospital_pharmacy_vault"],
           "containment_rule": "Lock action strictly inside the hospital wing during one overnight crisis shift."
         },
         {
           "arena_id": "corporate_tower_after_hours",
           "label": "Corporate Executive Suite & Floor",
-          "catalog_sets": ["executive_office", "office_break_room", "office_open_floor", "office_reception", "elevator_lobby", "authority_hq_audit_floor"],
+          "catalog_sets": ["executive_office", "conference_boardroom", "office_break_room", "office_open_floor", "office_reception", "elevator_lobby", "authority_hq_audit_floor"],
           "voice_only_roles": ["off-site chief counsel", "corporate compliance hotline", "board chair on speakerphone"],
           "props": ["audit ledger", "NDA packet", "board proxy ballot", "badge access log"],
-          "bespoke_hero_set_ideas": ["boardroom_war_room", "server_cage_closet"],
+          "bespoke_hero_set_ideas": ["server_cage_closet"],
           "containment_rule": "Confine the crisis to <=3 rooms on one locked corporate floor across an overnight deadline."
         },
         {
           "arena_id": "precinct_and_court_bench",
           "label": "Courthouse & Precinct Crisis Wing",
-          "catalog_sets": ["courtroom_main", "judges_chambers", "police_bullpen", "municipal_police_briefing_room"],
+          "catalog_sets": ["courtroom_main", "judges_chambers", "jury_deliberation_room", "police_bullpen", "municipal_police_briefing_room"],
           "voice_only_roles": ["emergency dispatcher", "appeals clerk on phone", "off-site chief counsel"],
           "props": ["subpoena folder", "sealed motion", "docket sheet"],
-          "bespoke_hero_set_ideas": ["jury_deliberation_room"],
+          "bespoke_hero_set_ideas": ["court_clerk_evidence_vault"],
           "containment_rule": "Stage inside the courtroom, chambers, or bullpen during a single judicial or precinct emergency."
         },
         {
           "arena_id": "live_newsroom_control",
           "label": "Live Broadcast Studio & Office",
-          "catalog_sets": ["broadcast_news_studio", "executive_office", "office_break_room"],
+          "catalog_sets": ["broadcast_news_studio", "backstage_green_room", "executive_office", "office_break_room"],
           "voice_only_roles": ["control-room producer", "network legal counsel", "live field correspondent"],
           "props": ["live teleprompter script", "kill-switch memo", "broadcast rundown"],
-          "bespoke_hero_set_ideas": ["broadcast_control_booth", "backstage_green_room"],
+          "bespoke_hero_set_ideas": ["broadcast_control_booth"],
           "containment_rule": "Lock action inside the studio, break room, and executive suite during a live broadcast crisis."
+        },
+        {
+          "arena_id": "fine_dining_service_line",
+          "label": "Fine Dining Kitchen & Service Line",
+          "catalog_sets": ["commercial_restaurant_kitchen", "restaurant_main", "the_oak_room_private_alcove_booth", "diner"],
+          "voice_only_roles": ["maitre d' on headset", "health inspector on phone", "restaurant investor on speakerphone"],
+          "props": ["order ticket rail", "supplier invoice", "tasting menu"],
+          "bespoke_hero_set_ideas": ["walk_in_freezer_locker", "chef_back_office"],
+          "containment_rule": "Lock the service-night meltdown inside <=3 back-of-house kitchen and dining rooms."
         }
       ],
       "recommended_catalog_sets": [
         "hospital_er_waiting",
         "hospital_nurses_station",
         "hospital_or",
+        "biotech_cleanroom",
         "executive_office",
+        "conference_boardroom",
         "authority_hq_audit_floor",
         "office_break_room",
         "office_open_floor",
@@ -138,7 +155,10 @@
         "municipal_police_briefing_room",
         "courtroom_main",
         "judges_chambers",
-        "broadcast_news_studio"
+        "jury_deliberation_room",
+        "broadcast_news_studio",
+        "backstage_green_room",
+        "commercial_restaurant_kitchen"
       ],
       "natural_voice_only_roles": [
         "emergency dispatcher",
@@ -220,7 +240,7 @@
         {
           "arena_id": "apartment_building_caper",
           "label": "Urban Building & Booth Caper",
-          "catalog_sets": ["apartment_loft", "elevator", "elevator_lobby", "radio_broadcast_booth"],
+          "catalog_sets": ["apartment_loft", "elevator", "elevator_lobby", "radio_broadcast_booth", "vintage_brass_and_cherrywood_elevator_cabin"],
           "voice_only_roles": ["building intercom super", "live podcast call-in tipster", "true-crime rival host"],
           "props": ["murder-board index cards", "condenser microphone", "master key ring"],
           "bespoke_hero_set_ideas": ["rooftop_greenhouse", "building_basement_laundry"],
@@ -229,10 +249,10 @@
         {
           "arena_id": "neighborhood_main_street",
           "label": "Neighborhood Cafe, Pawn Shop & Diner",
-          "catalog_sets": ["antique_pawn_shop", "coffee_shop", "diner", "hotel_room", "house_dining_room"],
+          "catalog_sets": ["antique_pawn_shop", "coffee_shop", "diner", "hotel_room", "house_dining_room", "backstage_green_room"],
           "voice_only_roles": ["anonymous tip voicemail", "live podcast call-in tipster", "precinct desk sergeant"],
           "props": ["pawned heirloom", "guest ledger", "voice recorder", "receipt spindle"],
-          "bespoke_hero_set_ideas": ["backstage_green_room", "rare_book_backroom"],
+          "bespoke_hero_set_ideas": ["rare_book_backroom"],
           "containment_rule": "Confine the amateur investigation to <=3 neighborhood interior hangouts."
         }
       ],
@@ -244,8 +264,10 @@
         "diner",
         "hotel_room",
         "elevator",
+        "vintage_brass_and_cherrywood_elevator_cabin",
         "elevator_lobby",
-        "house_dining_room"
+        "house_dining_room",
+        "backstage_green_room"
       ],
       "natural_voice_only_roles": [
         "live podcast call-in tipster",
@@ -282,7 +304,7 @@
         {
           "arena_id": "affair_hotel_and_office",
           "label": "Hotel Suite, Restaurant Booth & Office",
-          "catalog_sets": ["hotel_room", "restaurant_booth", "korean_bbq_booth", "executive_office"],
+          "catalog_sets": ["hotel_room", "restaurant_booth", "korean_bbq_booth", "executive_office", "penthouse_suite_1010_anniversary_salon", "the_oak_room_private_alcove_booth", "concierge_night_manager_back_office"],
           "voice_only_roles": ["blackmailer on speakerphone", "family lawyer on line", "private concierge"],
           "props": ["hidden keycard", "burnished wine glass", "NDA agreement", "wire receipt"],
           "bespoke_hero_set_ideas": ["penthouse_terrace_bar"],
@@ -300,8 +322,11 @@
         "front_porch_driveway",
         "executive_office",
         "hotel_room",
+        "penthouse_suite_1010_anniversary_salon",
+        "concierge_night_manager_back_office",
         "restaurant_booth",
-        "korean_bbq_booth"
+        "korean_bbq_booth",
+        "the_oak_room_private_alcove_booth"
       ],
       "natural_voice_only_roles": [
         "blackmailer on speakerphone",
@@ -329,7 +354,7 @@
         {
           "arena_id": "precinct_and_diner_hub",
           "label": "Precinct Office, Records & Town Diner",
-          "catalog_sets": ["police_captain_office", "records_room", "diner", "tavern", "the_precinct_tap_tavern", "police_waiting_room"],
+          "catalog_sets": ["police_captain_office", "records_room", "diner", "tavern", "the_precinct_tap_tavern", "police_waiting_room", "conference_boardroom"],
           "voice_only_roles": ["county sheriff radio", "forensics lab tech on phone", "local radio announcer"],
           "props": ["cold-case file box", "county plat map", "coroner Polaroid"],
           "bespoke_hero_set_ideas": ["town_council_chamber"],
@@ -357,7 +382,8 @@
         "the_precinct_tap_tavern",
         "records_room",
         "police_morgue",
-        "hotel_room"
+        "hotel_room",
+        "conference_boardroom"
       ],
       "natural_voice_only_roles": [
         "county sheriff radio",
@@ -385,7 +411,7 @@
         {
           "arena_id": "luxury_hotel_and_dining",
           "label": "Luxury Hotel, Fine Dining & Executive Wing",
-          "catalog_sets": ["hotel_room", "restaurant_main", "restaurant_booth", "korean_bbq_booth", "executive_office"],
+          "catalog_sets": ["hotel_room", "restaurant_main", "commercial_restaurant_kitchen", "restaurant_booth", "korean_bbq_booth", "executive_office", "penthouse_suite_1010_anniversary_salon", "the_oak_room_private_alcove_booth", "concierge_night_manager_back_office", "vintage_brass_and_cherrywood_elevator_cabin"],
           "voice_only_roles": ["wealth manager on speakerphone", "private concierge intercom", "crisis-PR fixer on phone", "estate attorney"],
           "props": ["offshore wire manifest", "guest folio", "will codicil", "NDA contract"],
           "bespoke_hero_set_ideas": ["luxury_penthouse_terrace", "private_wine_cellar"],
@@ -403,7 +429,7 @@
         {
           "arena_id": "private_residence_dinner_party",
           "label": "Loft & Formal Dining Enclave",
-          "catalog_sets": ["apartment_loft", "house_dining_room", "executive_office", "botanical_glasshouse_study"],
+          "catalog_sets": ["apartment_loft", "house_dining_room", "executive_office", "botanical_glasshouse_study", "penthouse_suite_1010_anniversary_salon"],
           "voice_only_roles": ["wealth manager on speakerphone", "estate attorney", "security-gate intercom"],
           "props": ["trust amendment", "counterfeit watch", "itemized caterer invoice"],
           "bespoke_hero_set_ideas": ["private_art_gallery_vault"],
@@ -413,13 +439,18 @@
       "recommended_catalog_sets": [
         "executive_office",
         "hotel_room",
+        "penthouse_suite_1010_anniversary_salon",
+        "concierge_night_manager_back_office",
         "restaurant_main",
+        "commercial_restaurant_kitchen",
         "restaurant_booth",
         "korean_bbq_booth",
+        "the_oak_room_private_alcove_booth",
         "apartment_loft",
         "botanical_glasshouse_study",
         "airplane_cabin",
         "elevator_lobby",
+        "vintage_brass_and_cherrywood_elevator_cabin",
         "house_dining_room"
       ],
       "natural_voice_only_roles": [
@@ -448,10 +479,10 @@
         {
           "arena_id": "court_and_chambers_hearing",
           "label": "Courtroom, Chambers & Viewing Wing",
-          "catalog_sets": ["courtroom_main", "judges_chambers", "executive_office", "seattle_law_office_interview"],
+          "catalog_sets": ["courtroom_main", "judges_chambers", "jury_deliberation_room", "executive_office", "seattle_law_office_interview"],
           "voice_only_roles": ["off-screen deposition counsel", "leaked wiretap recording", "clerk intercom"],
           "props": ["exhibit binder", "deposition transcript", "signed affidavit"],
-          "bespoke_hero_set_ideas": ["jury_deliberation_room"],
+          "bespoke_hero_set_ideas": ["court_reporter_transcript_room"],
           "containment_rule": "Re-litigate one scandal through conflicting testimonies inside <=3 legal/executive rooms."
         },
         {
@@ -466,20 +497,22 @@
         {
           "arena_id": "media_spin_trial",
           "label": "Broadcast Studio & Executive Crisis Room",
-          "catalog_sets": ["broadcast_news_studio", "executive_office", "office_reception"],
+          "catalog_sets": ["broadcast_news_studio", "backstage_green_room", "executive_office", "office_reception"],
           "voice_only_roles": ["live studio earpiece producer", "network general counsel", "leaked wiretap recording"],
           "props": ["press embargo memo", "exhibit binder", "raw interview transcript"],
-          "bespoke_hero_set_ideas": ["backstage_green_room"],
+          "bespoke_hero_set_ideas": ["broadcast_control_booth"],
           "containment_rule": "Stage the competing narratives strictly inside the broadcast studio, reception, and executive office."
         }
       ],
       "recommended_catalog_sets": [
         "courtroom_main",
         "judges_chambers",
+        "jury_deliberation_room",
         "seattle_law_office_interview",
         "police_interrogation_room",
         "police_viewing_room",
         "broadcast_news_studio",
+        "backstage_green_room",
         "executive_office",
         "office_reception",
         "prison_visiting",
@@ -511,7 +544,7 @@
         {
           "arena_id": "transit_car_standoff",
           "label": "Subway Car & Station Concourse Standoff",
-          "catalog_sets": ["subway_car", "elevator_lobby", "police_waiting_room"],
+          "catalog_sets": ["subway_car", "elevator_lobby", "police_waiting_room", "security_control_room"],
           "voice_only_roles": ["lead hostage negotiator on radio", "transit control dispatcher", "tactical commander on intercom"],
           "props": ["burner radio", "passenger manifest", "emergency brake override key"],
           "bespoke_hero_set_ideas": ["subway_signal_control_booth"],
@@ -520,7 +553,7 @@
         {
           "arena_id": "late_night_store_siege",
           "label": "Corner Store & Garage Perimeter",
-          "catalog_sets": ["convenience_store", "parking_garage", "police_holding_cell"],
+          "catalog_sets": ["convenience_store", "parking_garage", "police_holding_cell", "security_control_room"],
           "voice_only_roles": ["lead hostage negotiator on phone", "911 dispatch operator", "outside accomplice on burner"],
           "props": ["store register till", "security shutter key", "cashier panic button"],
           "bespoke_hero_set_ideas": ["armored_negotiation_van"],
@@ -529,7 +562,7 @@
         {
           "arena_id": "cellblock_and_visiting_standoff",
           "label": "Prison Visiting & Cellblock Barricade",
-          "catalog_sets": ["prison_visiting", "prison_cell", "police_interrogation_room", "customs_holding_room"],
+          "catalog_sets": ["prison_visiting", "prison_cell", "police_interrogation_room", "customs_holding_room", "security_control_room"],
           "voice_only_roles": ["warden on intercom", "state negotiator on prison line", "governor's counsel"],
           "props": ["visitation phone handset", "warden key ring", "clemency fax"],
           "bespoke_hero_set_ideas": ["prison_control_tower"],
@@ -546,7 +579,8 @@
         "customs_holding_room",
         "prison_visiting",
         "prison_cell",
-        "police_interrogation_room"
+        "police_interrogation_room",
+        "security_control_room"
       ],
       "natural_voice_only_roles": [
         "lead hostage negotiator on phone",
@@ -573,7 +607,7 @@
         {
           "arena_id": "industrial_warehouse_drop",
           "label": "Warehouse, Garage & Corner Store Rendezvous",
-          "catalog_sets": ["warehouse", "parking_garage", "convenience_store"],
+          "catalog_sets": ["warehouse", "parking_garage", "convenience_store", "security_control_room"],
           "voice_only_roles": ["missing getaway driver on burner", "police scanner dispatch", "crime boss on speakerphone"],
           "props": ["padlocked aluminum case", "burner phone", "bloodstained duffel"],
           "bespoke_hero_set_ideas": ["safe_house_vault", "freight_loading_office"],
@@ -596,7 +630,8 @@
         "antique_pawn_shop",
         "tavern",
         "the_precinct_tap_tavern",
-        "apartment_loft"
+        "apartment_loft",
+        "security_control_room"
       ],
       "natural_voice_only_roles": [
         "missing getaway driver on burner",
@@ -623,16 +658,16 @@
         {
           "arena_id": "hospital_bedside_ethics",
           "label": "Hospital Patient Suite & Nurses' Station",
-          "catalog_sets": ["hospital_patient_room", "hospital_double_room", "hospital_nurses_station"],
+          "catalog_sets": ["hospital_patient_room", "hospital_double_room", "hospital_nurses_station", "conference_boardroom", "biotech_cleanroom"],
           "voice_only_roles": ["organ network coordinator on phone", "hospital ethics chair on speaker", "family member overseas on phone"],
           "props": ["advance directive form", "donor match dossier", "ventilator chart"],
-          "bespoke_hero_set_ideas": ["hospital_ethics_boardroom", "biotech_cleanroom"],
+          "bespoke_hero_set_ideas": ["hospital_morgue_consult_room"],
           "containment_rule": "Stage the entire ethical crisis inside the patient rooms and nurses' station."
         },
         {
           "arena_id": "athletics_and_executive_tribunal",
           "label": "Locker Room & Front Office Tribunal",
-          "catalog_sets": ["locker_room", "executive_office", "office_reception"],
+          "catalog_sets": ["locker_room", "executive_office", "conference_boardroom", "office_reception"],
           "voice_only_roles": ["league commissioner on speakerphone", "team physician on phone", "reporter waiting outside"],
           "props": ["signed waiver", "toxicity report", "captain's jersey"],
           "bespoke_hero_set_ideas": ["team_video_review_room"],
@@ -641,10 +676,10 @@
         {
           "arena_id": "judicial_and_chambers_deadlock",
           "label": "Chambers & Courtroom Deadlock",
-          "catalog_sets": ["judges_chambers", "courtroom_main", "office_break_room"],
+          "catalog_sets": ["judges_chambers", "jury_deliberation_room", "courtroom_main", "office_break_room"],
           "voice_only_roles": ["bailiff at door intercom", "appellate clerk on phone", "court reporter"],
           "props": ["verdict slip", "sealed exhibit", "handwritten dissent"],
-          "bespoke_hero_set_ideas": ["jury_deliberation_room"],
+          "bespoke_hero_set_ideas": ["sequestered_juror_lounge"],
           "containment_rule": "Lock four decision-makers inside chambers, courtroom, and break room until a unanimous vote is cast."
         }
       ],
@@ -652,10 +687,13 @@
         "hospital_patient_room",
         "hospital_double_room",
         "hospital_nurses_station",
+        "biotech_cleanroom",
         "locker_room",
         "executive_office",
+        "conference_boardroom",
         "office_reception",
         "judges_chambers",
+        "jury_deliberation_room",
         "courtroom_main",
         "office_break_room"
       ],
@@ -693,10 +731,10 @@
         {
           "arena_id": "dinner_and_coffee_faultline",
           "label": "Formal Dining Room, Cafe & Loft",
-          "catalog_sets": ["house_dining_room", "coffee_shop", "apartment_loft", "house_living_room"],
+          "catalog_sets": ["house_dining_room", "coffee_shop", "apartment_loft", "house_living_room", "backstage_green_room", "commercial_restaurant_kitchen"],
           "voice_only_roles": ["estate attorney on speakerphone", "ex-partner voicemail", "caterer at intercom"],
           "props": ["separation term sheet", "heirloom ring", "joint lease"],
-          "bespoke_hero_set_ideas": ["backstage_green_room"],
+          "bespoke_hero_set_ideas": ["private_rehearsal_studio"],
           "containment_rule": "Stage the breakup, estate split, or reunion across <=3 intimate domestic/cafe rooms."
         },
         {
@@ -719,7 +757,9 @@
         "apartment_loft",
         "house_living_room",
         "maine_cottage_sunroom_interview",
-        "maine_boatshed_interview"
+        "maine_boatshed_interview",
+        "backstage_green_room",
+        "commercial_restaurant_kitchen"
       ],
       "natural_voice_only_roles": [
         "absent sibling on speakerphone",

@@ -1,100 +1,1127 @@
 {
   "set_id": "house_hallway_foyer",
-  "summary": "Residential hallway + foyer \u2014 3.0m \u00d7 4.5m \u00d7 2.7m, long axis north-south. Combines the entry foyer (south) with a corridor leading deeper into the house (north), plus a stair flight ascending to an implied second floor.",
-  "description": "Residential hallway + foyer \u2014 3.0m \u00d7 4.5m \u00d7 2.7m, long axis\nnorth-south. Combines the entry foyer (south) with a corridor\nleading deeper into the house (north), plus a stair flight\nascending to an implied second floor.\n\nThe set is the canonical TRANSITIONAL space \u2014 it exists for\narrivals, departures, threshold confrontations, ascents and\ndescents, and the iconic \"sitting on the stairs\" intimate beat.\nTwo interior closed doors imply \"rest of the house\" without\nneeding those rooms modeled here.\n\nLayout (origin at floor center, looking north along +Y):\n  - South wall: front entry door (slightly east of center) plus\n    narrow vertical sidelight to its east\n  - West wall: 10-step stair flight ascending from y=-1.5 to\n    y=+1.0, rising z=0 to z=2.0; CEILING IS CUT OUT above the\n    stair zone to suggest the stairwell continuing to the\n    second floor\n  - East wall: console table + wall mirror in the foyer area;\n    secondary closed door at y=+0.5 (mid-hallway)\n  - North wall: secondary closed door at end of hallway\n  - Lighting: foyer pendant + 2 hallway recessed cans + 1 wall\n    sconce + daylight shaft from sidelight\n\nAction zones:\n  front_door_zone    \u2014 at the threshold, just inside the front door\n  stairs_bottom_zone \u2014 at the foot of the stairs\n  stairs_seated_zone \u2014 sitting mid-flight (on step 4, z=0.80)\n  hallway_mid_zone   \u2014 middle of the hallway\n  console_zone       \u2014 at the console table\n\nThe front door uses the same _interior_door_closed helper as\nother doors; \"exterior door\" character emerges from prompt\ncontext (heavier panel, weather stripping, door window).",
+  "blend_path": "blender/sets/house_hallway_foyer.blend",
+  "collection_name": "Collection",
   "dimensions_m": [
-    3.0,
-    4.5,
-    2.7
+    3.3,
+    6.34,
+    3.1
   ],
-  "lighting_style": "pendant warm practical",
-  "lighting_preset": "warm_indoors",
+  "lighting_style": "residential warm transitional with mixed practicals",
+  "lighting_preset": "domestic_warm",
+  "summary": "A residential hallway and foyer connecting the front entry to the interior of a house, featuring a prominent west-wall staircase, console table with mirror, and multiple doors implying adjacent rooms.",
+  "description": "A 3.0m \u00d7 4.5m transitional residential set combining a south-side entry foyer with a north-south corridor leading deeper into the home. The space is defined by a ten-step wooden staircase ascending along the west wall, a console table beneath a framed mirror on the east wall, and a front entry door with a frosted glass sidelight on the south wall. Warm pendant, recessed, and sconce lighting blends with a narrow daylight shaft from the sidelight to create a lived-in, domestic atmosphere suited for arrivals, departures, and intimate stair-seated conversations.",
   "keywords": [
-    "house",
+    "residential",
     "hallway",
     "foyer",
-    "residential",
-    "long",
-    "axis",
-    "combines",
     "entry",
+    "staircase",
+    "domestic",
+    "transitional",
+    "threshold",
     "corridor",
-    "leading",
-    "deeper",
-    "into",
-    "plus",
-    "stair",
-    "flight",
-    "ascending",
-    "implied",
-    "second"
+    "interior door",
+    "sidelight",
+    "mirror",
+    "console table",
+    "stairwell",
+    "ascending stairs",
+    "warm lighting",
+    "pendant",
+    "recessed cans",
+    "wall sconce",
+    "home interior"
   ],
   "compatible_archetypes": [
     "threshold_2p",
-    "walking_corridor_2p"
+    "walking_corridor_2p",
+    "interior_standing_2p"
   ],
   "action_zones": [
     {
+      "name": "console_zone",
+      "blender_name": "console_zone",
+      "aliases": [
+        "console_zone",
+        "foyer_console",
+        "mirror_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "observer",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        0.48,
+        -1.15,
+        0.0
+      ],
+      "surface_object": "console_table"
+    },
+    {
       "name": "front_door_zone",
+      "blender_name": "front_door_zone",
+      "aliases": [
+        "front_door_zone",
+        "entry_threshold",
+        "front_door"
+      ],
       "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "answering_door",
-        "leaving",
-        "arriving",
-        "embrace_at_door",
-        "interrupting_threshold",
-        "threshold_refusal"
-      ]
-    },
-    {
-      "name": "stairs_bottom_zone",
-      "archetype_tags": [
-        "stair_base",
-        "single_pause",
-        "ascending",
-        "looking_up",
-        "starting_climb",
-        "calling_upstairs"
-      ]
-    },
-    {
-      "name": "stairs_seated_zone",
-      "archetype_tags": [
-        "single_seated",
-        "stair_seated",
-        "intimate_pause",
-        "phone_call_seated",
-        "thinking_alone",
-        "crying_alone_stair",
-        "child_listening_secretly"
+        "threshold_2p",
+        "interior_standing_2p",
+        "entrance",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.25,
+        -2.25,
+        0.0
       ]
     },
     {
       "name": "hallway_mid_zone",
+      "blender_name": "hallway_mid_zone",
+      "aliases": [
+        "hallway_mid_zone",
+        "mid_hallway",
+        "corridor_center"
+      ],
       "archetype_tags": [
-        "single_traversing",
-        "corridor_walk",
-        "passing_through",
-        "decision_point",
-        "overhearing_through_door"
+        "walking_corridor_2p",
+        "interior_standing_2p",
+        "resident",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.25,
+        0.3,
+        0.0
       ]
     },
     {
-      "name": "console_zone",
+      "name": "inner_door_zone",
+      "blender_name": "inner_door_zone",
+      "aliases": [
+        "inner_door_zone",
+        "north_door",
+        "inner_hallway_threshold"
+      ],
       "archetype_tags": [
-        "single_close",
-        "putting_down_keys",
-        "checking_mail",
-        "looking_in_mirror_oblique",
-        "self_examination_oblique"
+        "threshold_2p",
+        "walking_corridor_2p",
+        "exit",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        2.25,
+        0.0
+      ]
+    },
+    {
+      "name": "stairs_bottom_zone",
+      "blender_name": "stairs_bottom_zone",
+      "aliases": [
+        "stairs_bottom_zone",
+        "foot_of_stairs",
+        "stair_base"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "threshold_2p",
+        "resident",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -0.15,
+        -1.55,
+        0.0
       ]
     }
   ],
+  "hero_props": [
+    {
+      "name": "$key_bowl",
+      "blender_name": "$KEY_BOWL",
+      "aliases": [
+        "$key_bowl"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$mail_stack",
+      "blender_name": "$MAIL_STACK",
+      "aliases": [
+        "$mail_stack"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "house_keys",
+      "blender_name": "HERO_PROP_house_keys",
+      "aliases": [
+        "house_keys",
+        "Brass house keys inside catch-all bowl"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.2,
+        -1.032,
+        0.76
+      ],
+      "prop_id": "house_keys"
+    },
+    {
+      "name": "key_bowl",
+      "blender_name": "HERO_PROP_key_bowl",
+      "aliases": [
+        "key_bowl",
+        "Shallow ceramic catch-all bowl holding house keys"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.2,
+        -1.023,
+        0.728
+      ],
+      "prop_id": "$KEY_BOWL"
+    },
+    {
+      "name": "mail_stack",
+      "blender_name": "HERO_PROP_mail_stack",
+      "aliases": [
+        "mail_stack",
+        "Neat stack of sealed envelopes with opened notice on top"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.335,
+        -1.255,
+        0.699
+      ],
+      "prop_id": "$MAIL_STACK"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "HOUSE_KEYS",
+      "blender_name": "Prop_HOUSE_KEYS",
+      "location": [
+        1.2,
+        -1.032,
+        0.76
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "KEY_BOWL",
+      "blender_name": "Prop_KEY_BOWL",
+      "location": [
+        1.2,
+        -1.023,
+        0.728
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "MAIL_STACK",
+      "blender_name": "Prop_MAIL_STACK",
+      "location": [
+        1.335,
+        -1.255,
+        0.699
+      ],
+      "default_hidden": false
+    }
+  ],
   "wall_features": {
-    "south": "front entry door (slightly east of center) plus",
-    "east": "console table + wall mirror in the foyer area",
-    "north": "secondary closed door at end of hallway",
-    "west": "full, no openings \u2014 stair backs against it"
-  }
+    "north": "Painted residential drywall with a single closed paneled interior door centered on the wall, leading deeper into the house",
+    "south": "Exterior residential front entry door slightly east of center with a narrow vertical frosted glass sidelight to its east providing a shaft of daylight",
+    "east": "Painted residential drywall with a narrow wooden console table beneath a framed wall mirror in the foyer area and a closed mid-hallway interior door at approximately y=+0.5",
+    "west": "Full-height stair wall with a ten-step wooden staircase ascending northward from floor level to z=2.0, with a ceiling cutout above the stair zone suggesting continuation to a second floor"
+  },
+  "cameras": [
+    {
+      "name": "CAM_console_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "console",
+      "location": [
+        1.3,
+        -1.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.39
+      ]
+    },
+    {
+      "name": "CAM_console_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "console",
+      "location": [
+        1.3,
+        -1.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.275
+      ]
+    },
+    {
+      "name": "CAM_console_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "console",
+      "location": [
+        0.48,
+        -2.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_front_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "front_door",
+      "location": [
+        -0.412,
+        -1.534,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.395
+      ]
+    },
+    {
+      "name": "CAM_front_door_hallway_mid_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "front_door+hallway_mid",
+      "location": [
+        -1.3,
+        -0.975,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.474,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_front_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "front_door",
+      "location": [
+        0.5,
+        -0.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_front_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "front_door",
+      "location": [
+        1.3,
+        -2.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_front_door_stairs_bottom_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "front_door+stairs_bottom",
+      "location": [
+        -1.3,
+        -2.793,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.478,
+        -0.0,
+        -0.986
+      ]
+    },
+    {
+      "name": "CAM_front_door_to_hallway_mid_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "hallway_mid",
+      "location": [
+        -0.15,
+        -2.7,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.521,
+        -0.0,
+        -0.133
+      ]
+    },
+    {
+      "name": "CAM_front_door_to_stairs_bottom_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stairs_bottom",
+      "location": [
+        0.126,
+        -2.8,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.454,
+        -0.0,
+        0.217
+      ]
+    },
+    {
+      "name": "CAM_hallway_mid_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "hallway_mid",
+      "location": [
+        0.03,
+        -1.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.162
+      ]
+    },
+    {
+      "name": "CAM_hallway_mid_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "hallway_mid",
+      "location": [
+        0.0,
+        -1.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_hallway_mid_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "hallway_mid",
+      "location": [
+        -1.3,
+        0.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_hallway_mid_to_front_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "front_door",
+      "location": [
+        -0.15,
+        0.75,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.521,
+        -0.0,
+        -3.009
+      ]
+    },
+    {
+      "name": "CAM_inner_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "inner_door",
+      "location": [
+        -0.15,
+        1.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.13
+      ]
+    },
+    {
+      "name": "CAM_inner_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "inner_door",
+      "location": [
+        -0.25,
+        0.5,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_inner_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "inner_door",
+      "location": [
+        -1.3,
+        2.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.26,
+        2.52,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.384,
+        0.0,
+        2.693
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.26,
+        -2.52,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.384,
+        -0.0,
+        -0.448
+      ]
+    },
+    {
+      "name": "CAM_stairs_bottom_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stairs_bottom",
+      "location": [
+        0.13,
+        -2.484,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.292
+      ]
+    },
+    {
+      "name": "CAM_stairs_bottom_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stairs_bottom",
+      "location": [
+        1.3,
+        -1.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.4
+      ]
+    },
+    {
+      "name": "CAM_stairs_bottom_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stairs_bottom",
+      "location": [
+        -0.15,
+        -2.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_stairs_bottom_to_front_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "front_door",
+      "location": [
+        -0.721,
+        -1.358,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.458,
+        -0.0,
+        -2.314
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_console_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_console_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "stair_step",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_console_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_east_hallway_door",
+        "east_pier_end",
+        "north_pier",
+        "north_pier_end",
+        "stair_step"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_front_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_front_entry_door",
+        "east_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_front_door_hallway_mid_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier",
+        "foyer_wall_mirror"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_front_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_front_entry_door",
+        "south_pier_end",
+        "window_front_sidelight"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_front_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_front_door_stairs_bottom_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "door_east_hallway_door",
+        "east_pier",
+        "foyer_wall_mirror"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_front_door_to_hallway_mid_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_pier_end",
+        "north_pier_end",
+        "stair_step"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_front_door_to_stairs_bottom_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_north_interior_door",
+        "stair_step"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_hallway_mid_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_north_interior_door",
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_hallway_mid_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_north_interior_door",
+        "east_pier_end",
+        "north_pier",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_hallway_mid_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "door_east_hallway_door",
+        "east_pier",
+        "mirror_wall_sconce",
+        "stair_step"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_hallway_mid_to_front_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_front_entry_door",
+        "south_pier_end",
+        "window_front_sidelight"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_inner_door_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_north_interior_door",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_inner_door_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_north_interior_door",
+        "north_pier",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_inner_door_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "console_table",
+        "south_pier",
+        "south_pier_end",
+        "stair_step"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "console_table",
+        "east_pier",
+        "mirror_wall_sconce",
+        "north_pier_end",
+        "stair_step"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_stairs_bottom_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_north_interior_door",
+        "stair_step",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_stairs_bottom_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stairs_bottom_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_north_interior_door",
+        "north_lintel",
+        "north_pier",
+        "north_pier_end",
+        "stair_step"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_stairs_bottom_to_front_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_front_entry_door",
+        "east_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    }
+  },
+  "explicit_dimensions": true
 }

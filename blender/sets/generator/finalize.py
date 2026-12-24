@@ -936,6 +936,13 @@ def finalize_set(
     if skip_llm_metadata:
         cinematic_meta = get_fallback_cinematic_metadata(scene_description, spec_walls=spec_walls)
     else:
+        if (provider or "").strip().lower() == "ollama":
+            try:
+                from ollama_adapter import prepare_gpu_for_ollama
+
+                prepare_gpu_for_ollama(model_name or "", local_ollama_models)
+            except Exception:
+                pass
         cinematic_meta = generate_cinematic_metadata(
             scene_description,
             api_key,

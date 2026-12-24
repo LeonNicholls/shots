@@ -1,150 +1,1973 @@
 {
   "set_id": "police_waiting_room",
-  "summary": "Police waiting room \u2014 5.5m \u00d7 5.0m \u00d7 2.7m. The public-facing reception of a police station: civilians come here to file reports, wait for news, witnesses get summoned, lawyers arrive, families confront, reporters camp out. Distinct from hospital waiting rooms by the bulletproof glass partition between public and officer \u2014 the structural feature that visually defines this set as \"police\" rather than generic public reception.",
-  "description": "Police waiting room \u2014 5.5m \u00d7 5.0m \u00d7 2.7m. The public-facing\nreception of a police station: civilians come here to file\nreports, wait for news, witnesses get summoned, lawyers arrive,\nfamilies confront, reporters camp out. Distinct from hospital\nwaiting rooms by the bulletproof glass partition between public\nand officer \u2014 the structural feature that visually defines this\nset as \"police\" rather than generic public reception.\n\nLayout (origin at floor center, long axis east-west):\n  - WAITING AREA on south half (y < 0): 6 chairs along east and\n    west walls (3 per side, facing inward), bulletin board on\n    south wall, public entry door on south wall\n  - RECEPTION AREA on north half (y > +0.50): officer's desk\n    and chair, computer monitor, filing cabinets along east wall,\n    staff door on north wall leading deeper into station\n  - COUNTER at the boundary (y=0 to +0.50):\n      * Counter front (public-facing, WOOD_DARK, z=0..1.10)\n      * Bulletproof GLASS partition (z=1.10..2.20) \u2014 the\n        iconic \"talk to the cop through the glass\" feature\n      * Solid wall header above glass (z=2.20..H)\n      * Lower work surface behind for the officer (z=0..0.75)\n  - Side partitions east and west of counter (full height,\n    WALL_PAINT_OFF_WHITE) close off the waiting area from the\n    reception area\n\nMaterials \u2014 institutional but less harsh than holding cell:\n  - Floor: LINOLEUM_PALE (waxed institutional flooring)\n  - Walls: WALL_PAINT_OFF_WHITE\n  - Counter front: WOOD_DARK (laminated wood, common in older\n    precincts)\n  - Counter top: STONE_COUNTER_LIGHT\n  - Glass partition: GLASS_CLEAR (NB2 paints tinting, scratches,\n    fingerprints, the speak-through grille and paper slot)\n  - Bulletin board: FABRIC_NEUTRAL surface (cork-like) +\n    WOOD_DARK frame\n  - Chairs: STEEL_GREY_DARK frame + FABRIC_NEUTRAL seat\n  - Lighting: 4 ceiling fluorescents in 2x2 grid, energy 350\n\nAction zones (8) \u2014 the cinematic vocabulary of police-waiting-\nroom scenes:\n  officer_at_desk_zone        \u2014 behind counter, working at monitor\n  public_at_counter_zone      \u2014 civilian at counter front, talking\n                                through glass (filing report,\n                                asking for someone, demanding\n                                answers)\n  waiting_chair_W_zone        \u2014 sitting in west row, facing east\n  waiting_chair_E_zone        \u2014 sitting in east row, facing west\n  anxious_pacing_zone         \u2014 middle of waiting area, the nervous\n                                family-member-pacing beat\n  bulletin_board_zone         \u2014 at south wall, reading WANTED\n                                posters / missing persons / public\n                                notices\n  entry_door_zone             \u2014 at public entry door, just walked in\n  staff_door_zone             \u2014 at staff door, officer arriving\n                                or departing\n\nIconic shots this set is built for:\n  - The arrival: camera at low angle from waiting area looking\n    north toward the counter, civilian walking up to the glass,\n    officer behind glass dimly visible, bulletproof glass with\n    slight tint cutting the frame horizontally\n  - Through-glass two-shot: camera at the counter, civilian on\n    one side, officer on other, glass between them \u2014 the police-\n    procedural staple\n  - Wide establishing: from entry door looking in, full waiting\n    area visible, chairs along walls, counter ahead, bulletin\n    board peripheral\n  - Anxious-family beat: tight on character pacing in waiting\n    area, glance at counter, glance at clock, glance at door\n  - WANTED poster moment: camera near south wall, character\n    recognizing someone on the bulletin board (the \"wait, that's\n    him...\" reveal)",
+  "blend_path": "blender/sets/police_waiting_room.blend",
+  "collection_name": "Collection",
   "dimensions_m": [
-    5.5,
-    5.0,
-    2.7
+    6.3,
+    7.3,
+    3.23
   ],
-  "lighting_style": "cool fluorescent",
-  "lighting_preset": "warm_indoors",
+  "lighting_style": "institutional fluorescent with cold-neutral overhead wash, minimal warmth, slight greenish cast typical of older municipal buildings",
+  "lighting_preset": "fluorescent_office",
+  "summary": "A police station public waiting room divided by a bulletproof glass reception counter separating civilians from the officer's side.",
+  "description": "A 5.5m \u00d7 5.0m institutional waiting room defined by its dark-wood and clear-glass reception counter running the full east-west width at the room's center, with the public waiting area to the south and the officer's workspace to the north. Four fluorescent ceiling fixtures in a 2\u00d72 grid cast a flat, unflattering top-down light across pale linoleum and off-white painted walls, creating the drained, fluorescent-lit atmosphere of bureaucratic confrontation. Rows of steel-framed waiting chairs line the east and west walls facing each other, while a cork bulletin board bearing WANTED notices and a public entry door occupy the south wall, grounding the room in its law-enforcement function.",
   "keywords": [
-    "police",
-    "waiting",
-    "room",
-    "public",
+    "police station",
+    "waiting room",
     "reception",
-    "station",
-    "civilians",
-    "come",
-    "here",
-    "file",
-    "reports",
-    "wait",
-    "news",
-    "witnesses",
-    "get",
-    "summoned",
-    "lawyers",
-    "arrive",
-    "families",
-    "confront"
+    "bulletproof glass",
+    "counter",
+    "institutional",
+    "fluorescent",
+    "procedural",
+    "bulletin board",
+    "WANTED poster",
+    "waiting chairs",
+    "linoleum",
+    "public entry",
+    "staff door",
+    "precinct",
+    "file a report",
+    "glass partition",
+    "officer desk",
+    "civic",
+    "sterile",
+    "authority"
   ],
   "compatible_archetypes": [
     "waiting_room_2p",
-    "bench_park_2p"
+    "bench_park_2p",
+    "across_a_counter_2p",
+    "crowd_protagonist",
+    "threshold_2p"
   ],
   "action_zones": [
     {
-      "name": "officer_at_desk_zone",
-      "archetype_tags": [
-        "single_seated",
-        "at_desk",
-        "officer_position",
-        "behind_glass",
-        "looking_at_monitor",
-        "filing_paperwork",
-        "phone_call_seated",
-        "stamping_documents"
-      ]
-    },
-    {
-      "name": "public_at_counter_zone",
-      "archetype_tags": [
-        "single_close",
-        "at_counter",
-        "public_position",
-        "talking_through_glass",
-        "filing_report",
-        "asking_for_someone",
-        "demanding_answers",
-        "leaning_on_counter",
-        "showing_id",
-        "handing_paperwork_through_slot"
-      ]
-    },
-    {
-      "name": "waiting_chair_W_zone",
-      "archetype_tags": [
-        "single_seated",
-        "in_waiting_chair",
-        "public_position",
-        "anxious_waiting",
-        "head_in_hands",
-        "checking_phone",
-        "head_against_wall",
-        "talking_to_other_person_seated"
-      ]
-    },
-    {
-      "name": "waiting_chair_E_zone",
-      "archetype_tags": [
-        "single_seated",
-        "in_waiting_chair",
-        "public_position",
-        "anxious_waiting",
-        "head_in_hands",
-        "checking_phone",
-        "talking_to_other_person_seated"
-      ]
-    },
-    {
       "name": "anxious_pacing_zone",
+      "blender_name": "anxious_pacing_zone",
+      "aliases": [
+        "anxious_pacing_zone"
+      ],
       "archetype_tags": [
+        "crowd_protagonist",
         "single_standing",
-        "pacing",
-        "public_position",
-        "anxious_family_member",
-        "checking_door",
-        "checking_clock",
-        "looking_at_counter",
-        "frustrated_waiting",
-        "phone_call_standing"
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.1,
+        -1.75,
+        0.0
       ]
     },
     {
       "name": "bulletin_board_zone",
+      "blender_name": "bulletin_board_zone",
+      "aliases": [
+        "bulletin_board_zone"
+      ],
       "archetype_tags": [
-        "single_close",
-        "at_bulletin_board",
-        "public_position",
-        "reading_wanted_posters",
-        "scanning_missing_persons",
-        "recognition_moment",
-        "thats_him_realization"
+        "crowd_protagonist"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        1.15,
+        -2.8,
+        0.0
       ]
     },
     {
       "name": "entry_door_zone",
+      "blender_name": "entry_door_zone",
+      "aliases": [
+        "entry_door_zone"
+      ],
       "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "public_position",
-        "entering_station",
-        "leaving_station",
-        "first_arrival",
-        "uncertain_walking_in",
-        "dramatic_exit"
+        "threshold_2p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.6,
+        -2.85,
+        0.0
       ]
     },
     {
-      "name": "staff_door_zone",
+      "name": "officer_at_desk_zone",
+      "blender_name": "officer_at_desk_zone",
+      "aliases": [
+        "officer_at_desk_zone"
+      ],
       "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "officer_position",
-        "officer_arriving",
-        "officer_departing",
-        "summoning_witness",
-        "calling_next_person"
+        "across_a_counter_2p",
+        "reception_lobby",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.7,
+        2.02,
+        0.0
+      ],
+      "chair_object": "officer_chair",
+      "surface_object": "officer_desk",
+      "seat_pan_z": 0.468
+    },
+    {
+      "name": "public_at_counter_zone",
+      "blender_name": "public_at_counter_zone",
+      "aliases": [
+        "public_at_counter_zone"
+      ],
+      "archetype_tags": [
+        "across_a_counter_2p",
+        "reception_lobby",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.25,
+        -0.35,
+        0.0
+      ],
+      "surface_object": "reception_counter"
+    },
+    {
+      "name": "staff_door_zone",
+      "blender_name": "staff_door_zone",
+      "aliases": [
+        "staff_door_zone"
+      ],
+      "archetype_tags": [
+        "threshold_2p"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        1.25,
+        2.75,
+        0.0
       ]
+    },
+    {
+      "name": "waiting_chair_e_zone",
+      "blender_name": "waiting_chair_e_zone",
+      "aliases": [
+        "waiting_chair_e_zone"
+      ],
+      "archetype_tags": [
+        "waiting_room_2p",
+        "bench_park_2p",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        2.475,
+        -1.7,
+        0.0
+      ],
+      "chair_object": "waiting_chair_e2",
+      "seat_pan_z": 0.437
+    },
+    {
+      "name": "waiting_chair_w_zone",
+      "blender_name": "waiting_chair_w_zone",
+      "aliases": [
+        "waiting_chair_w_zone"
+      ],
+      "archetype_tags": [
+        "waiting_room_2p",
+        "bench_park_2p",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -2.475,
+        -1.7,
+        0.0
+      ],
+      "chair_object": "waiting_chair_w2",
+      "seat_pan_z": 0.437
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$brochure_stand",
+      "blender_name": "$BROCHURE_STAND",
+      "aliases": [
+        "$brochure_stand"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$desk_phone",
+      "blender_name": "$DESK_PHONE",
+      "aliases": [
+        "$desk_phone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$incident_form_clipboard",
+      "blender_name": "$INCIDENT_FORM_CLIPBOARD",
+      "aliases": [
+        "$incident_form_clipboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "brochure_stand",
+      "blender_name": "HERO_PROP_brochure_stand",
+      "aliases": [
+        "brochure_stand",
+        "Acrylic countertop brochure holder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.053,
+        0.283,
+        1.103
+      ],
+      "prop_id": "$BROCHURE_STAND"
+    },
+    {
+      "name": "counter_pass_tray",
+      "blender_name": "HERO_PROP_counter_pass_tray",
+      "aliases": [
+        "counter_pass_tray",
+        "Dark pass-through counter tray"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.27,
+        1.102
+      ],
+      "prop_id": "counter_pass_tray"
+    },
+    {
+      "name": "desk_phone",
+      "blender_name": "HERO_PROP_desk_phone",
+      "aliases": [
+        "desk_phone",
+        "Matte-black multi-line precinct desk phone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.968,
+        0.604,
+        1.102
+      ],
+      "prop_id": "$DESK_PHONE"
+    },
+    {
+      "name": "incident_form_clipboard",
+      "blender_name": "HERO_PROP_incident_form_clipboard",
+      "aliases": [
+        "incident_form_clipboard",
+        "Incident report clipboard with chained pen"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.571,
+        0.269,
+        1.102
+      ],
+      "prop_id": "$INCIDENT_FORM_CLIPBOARD"
+    },
+    {
+      "name": "officer_bin",
+      "blender_name": "HERO_PROP_officer_bin",
+      "aliases": [
+        "officer_bin",
+        "Office wastebasket behind counter"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.85,
+        1.25,
+        -0.0
+      ],
+      "prop_id": "officer_bin"
+    },
+    {
+      "name": "officer_document_tray",
+      "blender_name": "HERO_PROP_officer_document_tray",
+      "aliases": [
+        "officer_document_tray",
+        "Desk inbox document tray"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.24,
+        1.28,
+        0.742
+      ],
+      "prop_id": "officer_document_tray"
+    },
+    {
+      "name": "officer_file_folder",
+      "blender_name": "HERO_PROP_officer_file_folder",
+      "aliases": [
+        "officer_file_folder",
+        "Manila case dossier folder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.695,
+        1.424,
+        0.745
+      ],
+      "prop_id": "officer_file_folder"
+    },
+    {
+      "name": "officer_monitor_main",
+      "blender_name": "HERO_PROP_officer_monitor_main",
+      "aliases": [
+        "officer_monitor_main",
+        "Primary desktop LCD monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.025,
+        1.14,
+        0.742
+      ],
+      "prop_id": "officer_monitor_main"
+    },
+    {
+      "name": "officer_monitor_secondary",
+      "blender_name": "HERO_PROP_officer_monitor_secondary",
+      "aliases": [
+        "officer_monitor_secondary",
+        "Secondary desktop LCD monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.92,
+        1.185,
+        0.742
+      ],
+      "prop_id": "officer_monitor_secondary"
+    },
+    {
+      "name": "waiting_trash_bin",
+      "blender_name": "HERO_PROP_waiting_trash_bin",
+      "aliases": [
+        "waiting_trash_bin",
+        "Waiting room trash bin"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.35,
+        -3.21,
+        -0.0
+      ],
+      "prop_id": "waiting_trash_bin"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "BROCHURE_STAND",
+      "blender_name": "Prop_BROCHURE_STAND",
+      "location": [
+        -1.053,
+        0.283,
+        1.103
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "DESK_PHONE",
+      "blender_name": "Prop_DESK_PHONE",
+      "location": [
+        1.968,
+        0.604,
+        1.102
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "INCIDENT_FORM_CLIPBOARD",
+      "blender_name": "Prop_INCIDENT_FORM_CLIPBOARD",
+      "location": [
+        -1.571,
+        0.269,
+        1.102
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "OFFICER_FILE_FOLDER",
+      "blender_name": "Prop_OFFICER_FILE_FOLDER",
+      "location": [
+        -0.695,
+        1.424,
+        0.745
+      ],
+      "default_hidden": false
     }
   ],
   "wall_features": {
-    "south": "officer's desk",
-    "north": "with staff door",
-    "east": "solid",
-    "west": "solid"
-  }
+    "north": "Institutional painted wall housing the precinct desk reception counter behind bulletproof glass-top window/divider, with a staff door offset east leading deeper into the station",
+    "south": "Institutional painted wall with the public main entrance door offset west and a cork WANTED/public-notice bulletin board offset east",
+    "east": "Off-white painted wall lined with three linked steel-framed institutional waiting chairs facing west, plus a wall clock",
+    "west": "Off-white painted wall lined with three linked steel-framed institutional waiting chairs facing east, plus a standing brochure rack"
+  },
+  "cameras": [
+    {
+      "name": "CAM_anxious_pacing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anxious_pacing",
+      "location": [
+        0.036,
+        -0.39,
+        1.448
+      ],
+      "rotation_euler_rad": [
+        -1.474,
+        3.142,
+        0.047
+      ]
+    },
+    {
+      "name": "CAM_anxious_pacing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anxious_pacing",
+      "location": [
+        0.35,
+        0.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_anxious_pacing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anxious_pacing",
+      "location": [
+        1.75,
+        -1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_anxious_pacing_to_officer_at_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "officer_at_desk",
+      "location": [
+        0.584,
+        -2.105,
+        1.674
+      ],
+      "rotation_euler_rad": [
+        1.439,
+        -0.0,
+        0.302
+      ]
+    },
+    {
+      "name": "CAM_bulletin_board_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bulletin_board",
+      "location": [
+        1.0,
+        -3.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.291
+      ]
+    },
+    {
+      "name": "CAM_bulletin_board_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bulletin_board",
+      "location": [
+        0.9,
+        -3.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.464
+      ]
+    },
+    {
+      "name": "CAM_bulletin_board_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bulletin_board",
+      "location": [
+        -0.5,
+        -2.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_entry_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door",
+      "location": [
+        -2.331,
+        -2.252,
+        1.338
+      ],
+      "rotation_euler_rad": [
+        1.821,
+        -0.0,
+        -2.256
+      ]
+    },
+    {
+      "name": "CAM_entry_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door",
+      "location": [
+        -1.35,
+        -1.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_entry_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door",
+      "location": [
+        0.05,
+        -2.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_entry_door_to_waiting_chair_w_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_w",
+      "location": [
+        -1.655,
+        -3.3,
+        1.744
+      ],
+      "rotation_euler_rad": [
+        1.227,
+        0.0,
+        0.474
+      ]
+    },
+    {
+      "name": "CAM_entry_door_waiting_chair_w_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door+waiting_chair_w",
+      "location": [
+        -2.8,
+        -3.3,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.311,
+        -0.0,
+        -0.64
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        2.52,
+        2.94,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.432,
+        0.0,
+        2.449
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.52,
+        -2.94,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.432,
+        -0.0,
+        -0.692
+      ]
+    },
+    {
+      "name": "CAM_officer_at_desk_anxious_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "officer_at_desk+anxious_pacing",
+      "location": [
+        2.439,
+        0.716,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        1.78
+      ]
+    },
+    {
+      "name": "CAM_officer_at_desk_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "officer_at_desk",
+      "location": [
+        -1.083,
+        0.707,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.284
+      ]
+    },
+    {
+      "name": "CAM_officer_at_desk_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "officer_at_desk",
+      "location": [
+        -0.95,
+        0.27,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_officer_at_desk_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "officer_at_desk",
+      "location": [
+        -2.35,
+        2.02,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_officer_at_desk_public_at_counter_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "officer_at_desk+public_at_counter",
+      "location": [
+        2.276,
+        1.357,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        1.758
+      ]
+    },
+    {
+      "name": "CAM_officer_at_desk_to_anxious_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anxious_pacing",
+      "location": [
+        -0.402,
+        2.541,
+        1.206
+      ],
+      "rotation_euler_rad": [
+        1.634,
+        0.0,
+        -3.025
+      ]
+    },
+    {
+      "name": "CAM_officer_at_desk_to_public_at_counter_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "public_at_counter",
+      "location": [
+        -0.39,
+        2.531,
+        1.18
+      ],
+      "rotation_euler_rad": [
+        -1.467,
+        3.142,
+        0.049
+      ]
+    },
+    {
+      "name": "CAM_officer_at_desk_to_waiting_chair_w_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_w",
+      "location": [
+        -0.145,
+        2.254,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.538,
+        0.0,
+        2.609
+      ]
+    },
+    {
+      "name": "CAM_officer_at_desk_waiting_chair_w_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "officer_at_desk+waiting_chair_w",
+      "location": [
+        0.94,
+        -1.046,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        1.126
+      ]
+    },
+    {
+      "name": "CAM_public_at_counter_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "public_at_counter",
+      "location": [
+        0.14,
+        0.961,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.852
+      ]
+    },
+    {
+      "name": "CAM_public_at_counter_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "public_at_counter",
+      "location": [
+        0.0,
+        1.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_public_at_counter_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "public_at_counter",
+      "location": [
+        1.4,
+        -0.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_public_at_counter_staff_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "public_at_counter+staff_door",
+      "location": [
+        -2.02,
+        2.42,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -2.021
+      ]
+    },
+    {
+      "name": "CAM_public_at_counter_to_officer_at_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "officer_at_desk",
+      "location": [
+        0.226,
+        -0.712,
+        1.7
+      ],
+      "rotation_euler_rad": [
+        1.366,
+        -0.0,
+        0.327
+      ]
+    },
+    {
+      "name": "CAM_public_at_counter_to_staff_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "staff_door",
+      "location": [
+        -0.806,
+        -0.581,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.532,
+        -0.0,
+        -0.553
+      ]
+    },
+    {
+      "name": "CAM_staff_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "staff_door",
+      "location": [
+        0.464,
+        1.631,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.612
+      ]
+    },
+    {
+      "name": "CAM_staff_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "staff_door",
+      "location": [
+        1.0,
+        1.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_staff_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "staff_door",
+      "location": [
+        -0.4,
+        2.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_staff_door_to_public_at_counter_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "public_at_counter",
+      "location": [
+        1.086,
+        3.3,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.532,
+        0.0,
+        2.791
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_e_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_e",
+      "location": [
+        1.325,
+        -1.55,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.7
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_e_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_e",
+      "location": [
+        0.725,
+        -1.45,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_e_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_e",
+      "location": [
+        2.475,
+        -0.05,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_w_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_w",
+      "location": [
+        -1.695,
+        -0.576,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.535
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_w_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_w",
+      "location": [
+        -0.725,
+        -1.95,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_w_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "waiting_chair_w",
+      "location": [
+        -2.475,
+        -3.3,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_w_to_entry_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_door",
+      "location": [
+        -2.8,
+        -1.596,
+        1.136
+      ],
+      "rotation_euler_rad": [
+        1.767,
+        0.0,
+        -2.378
+      ]
+    },
+    {
+      "name": "CAM_waiting_chair_w_to_officer_at_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "officer_at_desk",
+      "location": [
+        -2.308,
+        -2.278,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.538,
+        0.0,
+        -0.358
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_anxious_pacing_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_anxious_pacing_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_anxious_pacing_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_anxious_pacing_to_officer_at_desk_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "filing_cabinet_east",
+        "north_pier",
+        "reception_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bulletin_board_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "door_staff_door",
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bulletin_board_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "north_pier_end",
+        "reception_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bulletin_board_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_entry_door",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_entry_door",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_door_to_waiting_chair_w_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "reception_counter",
+        "waiting_chair_w1",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_door_waiting_chair_w_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "filing_cabinet_east",
+        "north_pier_end",
+        "reception_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "bulletin_board",
+        "officer_desk",
+        "reception_counter",
+        "secondary_desk",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_pier_end",
+        "north_pier",
+        "north_pier_end",
+        "reception_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_officer_at_desk_anxious_pacing_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "officer_desk",
+        "reception_counter",
+        "standing_brochure_rack",
+        "waiting_chair_w3",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_officer_at_desk_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "filing_cabinet_east",
+        "north_pier",
+        "officer_monitor_main"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_officer_at_desk_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "filing_cabinet_east",
+        "north_pier",
+        "officer_monitor_main"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_officer_at_desk_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "officer_monitor_secondary"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_officer_at_desk_public_at_counter_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "reception_counter",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_officer_at_desk_to_anxious_pacing_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_entry_door",
+        "reception_counter",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_officer_at_desk_to_public_at_counter_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_entry_door",
+        "south_lintel",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_officer_at_desk_to_waiting_chair_w_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_entry_door",
+        "officer_monitor_main",
+        "reception_counter",
+        "standing_brochure_rack",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_officer_at_desk_waiting_chair_w_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "reception_counter",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_public_at_counter_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_entry_door",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_public_at_counter_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_entry_door",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_public_at_counter_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "standing_brochure_rack",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_public_at_counter_staff_door_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "counter_pass_tray",
+        "east_pier_end",
+        "partition_pier_east",
+        "reception_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_public_at_counter_to_officer_at_desk_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "filing_cabinet_east",
+        "filing_cabinet_west",
+        "north_pier",
+        "officer_chair",
+        "officer_monitor_main"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_public_at_counter_to_staff_door_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "door_staff_door",
+        "east_pier_end",
+        "north_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_staff_door_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_staff_door",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_staff_door_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_staff_door",
+        "north_pier",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_staff_door_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_staff_door_to_public_at_counter_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "counter_pass_tray",
+        "door_public_entry_door",
+        "reception_counter",
+        "south_lintel",
+        "south_pier_end",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_waiting_chair_e_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_waiting_chair_e_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_waiting_chair_e_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "bulletin_board",
+        "east_pier_end",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_waiting_chair_w_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_waiting_chair_w_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_waiting_chair_w_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "filing_cabinet_east",
+        "north_pier",
+        "reception_counter",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_waiting_chair_w_to_entry_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_entry_door",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_waiting_chair_w_to_officer_at_desk_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_staff_door",
+        "filing_cabinet_west",
+        "north_pier",
+        "officer_monitor_main",
+        "reception_counter"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    }
+  },
+  "explicit_dimensions": true
 }

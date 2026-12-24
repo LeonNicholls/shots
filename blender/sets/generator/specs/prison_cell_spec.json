@@ -7,97 +7,85 @@
     3.5,
     2.8
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "1.15m (sit-up clearance on top) with cell bars and sliding door",
-    "south": "Solid steel-reinforced concrete cell wall with solid cinderblock wall",
-    "east": "Solid steel-reinforced concrete cell wall with solid wall with bunk",
-    "west": "Solid steel-reinforced concrete cell wall with solid wall"
+    "north": "Solid painted institutional green cinderblock cell wall with welded steel toilet-sink fixture in the northwest corner",
+    "south": "Vertical dark steel prison cell bars spanning the south front wall as a single full-width barred archway opening (south_bars_opening, which renders the vertical steel bars automatically \u2014 do not place separate loose floor bar or rail proxies)",
+    "east": "Solid institutional green cinderblock cell wall with a single welded steel double bunk bed unit (bunk_bed, mounted lengthwise along east wall with integrated mattresses, pillows, and side ladder \u2014 do not emit separate mattress or ladder placements)",
+    "west": "Solid painted institutional green cinderblock cell wall with small bolted metal shelf"
   },
   "zones": [
     {
-      "id": "bunk_seated_zone",
+      "id": "bottom_bunk_sitting_zone",
       "posture": "seated",
-      "furniture": "bunk chair",
+      "furniture": "bunk bed",
       "facing": "west",
       "wall": "east",
       "role": "inmate",
-      "description": "Seated on the concrete or metal bunk cot."
+      "description": "Seated on the edge of the lower steel bunk bed facing west across the narrow cell."
     },
     {
-      "id": "at_bars_standing_zone",
+      "id": "bars_zone",
       "posture": "standing",
-      "furniture": "floor area",
-      "facing": "north",
+      "furniture": "cell bars",
+      "facing": "south",
       "wall": "south",
       "role": "inmate",
-      "description": "Standing at the steel bars, hands gripping the metal looking into corridor."
+      "description": "Standing inside the cell gripping the south vertical steel bars looking out."
+    },
+    {
+      "id": "toilet_zone",
+      "posture": "standing",
+      "furniture": "toilet sink combo",
+      "facing": "north",
+      "wall": "north",
+      "role": "inmate",
+      "description": "Standing at the stainless steel toilet-sink combo in the northwest corner."
+    },
+    {
+      "id": "center_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "center",
+      "role": "inmate",
+      "description": "Standing in the narrow concrete center of the cell pacing or surveying the room."
     },
     {
       "id": "cell_door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
-      "facing": "south",
-      "wall": "north",
+      "facing": "north",
+      "wall": "south",
       "role": "guard",
-      "description": "Outside the cell door in the corridor looking in."
-    },
-    {
-      "id": "bottom_bunk_lying_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "bottom_bunk_sitting_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "top_bunk_lying_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "bars_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "toilet_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the sliding barred cell door threshold looking into the cell."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$METAL_FOOD_TRAY",
       "placement_type": "surface",
-      "zone": "primary_station_zone",
-      "surface": "primary_surface",
+      "zone": "bottom_bunk_sitting_zone",
+      "surface": "metal_shelf",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Stamped compartmentalized brushed aluminum prison meal tray resting on the small wall shelf",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$PAPERBACK_BOOK",
+      "placement_type": "surface",
+      "zone": "bottom_bunk_sitting_zone",
+      "surface": "bunk_bed",
+      "character": null,
+      "prompt": "Creased worn paperback novel with folded corner bookmark lying on the grey mattress",
+      "role": "solving_clue"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching cool fluorescent"
+    "ambient": "0.18 lux dim cold concrete shadow",
+    "key": "0.78 lux single overhead caged fluorescent strip fixture centered on ceiling",
+    "fill": "0.28 lux faint cool corridor spill through south vertical steel bars",
+    "practical": "Overhead institutional caged fluorescent ceiling lamp"
   },
   "compatible_archetypes": [
     "monologue_solo",
@@ -105,7 +93,7 @@
     "threshold_2p"
   ],
   "cinematic_trope": "detention_cell",
-  "lighting_preset": "prison_cell",
+  "lighting_preset": "interrogation_box",
   "dressing_kits": [
     "prison_cell_kit",
     "architectural_trim"

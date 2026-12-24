@@ -1,0 +1,121 @@
+{
+  "set_id": "security_control_room",
+  "slug": "INT. SECURITY CONTROL ROOM - NIGHT",
+  "description": "Security Control Room — 7.0m × 7.5m × 3.0m. Compact dark surveillance and facility monitoring hub for footage-scrubbing reveals, erased-timestamp conspiracies, building lockdowns, and overnight guard standoffs.\n\nLayout (origin at floor center, CCTV wall north, door south):\n  - Floor: dark charcoal anti-static modular tile (grounded dark anchor)\n  - North wall: matte dark-charcoal acoustic wall featuring a multi-monitor CCTV screen wall (grid of dark bezels showing blue-grey surveillance feeds) positioned above a wide dark operator console desk (2.8m × 0.9m × 0.75m) with two matte-black rolling mesh operator chairs facing north\n  - South wall: heavy reinforced commercial steel security door with electronic keypad lock offset east, paired with a wall-mounted locked key cabinet and a dark steel two-drawer filing cabinet\n  - East wall: bare dark poured concrete wall lined with two tall matte-black steel server/DVR equipment racks showing subtle amber/green/red indicator dots\n  - West wall: dark poured concrete wall featuring a wired-glass interior observation window with half-open venetian blinds, and a secondary compact dark review desk/table (1.5m × 0.75m × 0.75m) with one rolling chair and a small coffee maker\n  - Ceiling: dark exposed acoustic utility ceiling with recessed cool-navy directional downlights over the consoles\n\nMaterials:\n  - Floor: dark charcoal anti-static raised floor tiles\n  - Walls: matte dark-charcoal acoustic panels (north) and dark raw concrete (east/west/south)\n  - Consoles/filing cabinet/racks: matte black powder-coated steel and dark charcoal laminate\n  - Chairs: black fabric/mesh swivel operator chairs\n\nAction zones (6):\n  - operator_left_zone (seated, left rolling chair at north CCTV console facing north into screens)\n  - operator_right_zone (seated, right rolling chair at north CCTV console facing north into screens)\n  - review_table_zone (seated, west secondary review desk facing west/north-west)\n  - supervisor_overlook_zone (standing, behind the north operator console looking over shoulders at CCTV wall)\n  - server_rack_zone (standing, east black steel server/DVR racks facing west/east)\n  - door_security_zone (standing, south-east heavy reinforced steel door beside keypad lock)",
+  "dimensions_m": [
+    7.0,
+    7.5,
+    3.0
+  ],
+  "explicit_dimensions": true,
+  "walls": {
+    "north": "Matte dark-charcoal acoustic wall holding a multi-monitor CCTV screen wall above a wide dark operator console desk",
+    "south": "Heavy reinforced commercial steel security door with electronic keypad offset east, locked key cabinet, and dark filing cabinet",
+    "east": "Dark concrete wall lined with tall matte-black steel server and DVR equipment racks with small status LEDs",
+    "west": "Dark concrete wall with wired-glass observation window fitted with venetian blinds above a compact secondary review desk and coffee maker"
+  },
+  "zones": [
+    {
+      "id": "operator_left_zone",
+      "posture": "seated",
+      "furniture": "operator chair",
+      "facing": "north",
+      "wall": "north",
+      "role": "operator",
+      "description": "Seated in the left rolling chair at the north CCTV operator console facing the monitors."
+    },
+    {
+      "id": "operator_right_zone",
+      "posture": "seated",
+      "furniture": "operator chair",
+      "facing": "north",
+      "wall": "north",
+      "role": "operator",
+      "description": "Seated in the right rolling chair at the north CCTV operator console facing the monitors."
+    },
+    {
+      "id": "review_table_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "west",
+      "wall": "west",
+      "role": "reviewer",
+      "description": "Seated at the compact west review desk reviewing physical logs and footage printouts."
+    },
+    {
+      "id": "supervisor_overlook_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "north",
+      "wall": "center",
+      "role": "authority",
+      "description": "Standing directly behind the seated operators overlooking the multi-monitor CCTV screen wall."
+    },
+    {
+      "id": "server_rack_zone",
+      "posture": "standing",
+      "furniture": "server rack",
+      "facing": "east",
+      "wall": "east",
+      "role": "technician",
+      "description": "Standing at the east black steel server and DVR racks pulling or inspecting storage drives."
+    },
+    {
+      "id": "door_security_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the heavy reinforced south-east steel security door beside the keypad panel."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$CCTV_SWITCHER_CONSOLE",
+      "placement_type": "surface",
+      "zone": "operator_left_zone",
+      "surface": "operator_console",
+      "character": null,
+      "prompt": "Matte-black security PTZ camera joystick controller with backlit keypad buttons and jog shuttle wheel",
+      "role": "plot_device"
+    },
+    {
+      "id": "$ACCESS_LOG_BINDER",
+      "placement_type": "surface",
+      "zone": "review_table_zone",
+      "surface": "review_desk",
+      "character": null,
+      "prompt": "Worn black three-ring security visitor sign-in log binder opened to timestamped handwritten entries",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$HANDHELD_RADIO",
+      "placement_type": "surface",
+      "zone": "operator_right_zone",
+      "surface": "operator_console",
+      "character": null,
+      "prompt": "Rugged matte-black two-way security walkie-talkie radio seated inside a small desktop charging cradle",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.12 lux deep cool navy darkness",
+    "key": "0.65 lux cool blue-cyan bounce radiating from north multi-monitor CCTV wall",
+    "fill": "0.28 lux dim overhead directional console downlight",
+    "practical": "Subtle amber, green, and red status LED dots on east DVR server racks and south keypad"
+  },
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "office_executive_desk",
+    "interview_table_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "cinematic_trope": "observation_room",
+  "lighting_preset": "fbi_listening_post",
+  "dressing_kits": [
+    "police_viewing_room_kit",
+    "cable_run_bundle"
+  ]
+}

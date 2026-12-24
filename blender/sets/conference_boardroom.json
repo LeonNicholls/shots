@@ -1,0 +1,1768 @@
+{
+  "set_id": "conference_boardroom",
+  "blend_path": "blender/sets/conference_boardroom.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    7.87,
+    8.8,
+    3.5
+  ],
+  "lighting_style": "corporate daylight with warm interior accents",
+  "lighting_preset": "city_daylight_office",
+  "summary": "A modern high-rise executive boardroom with warm walnut paneling, a long conference table, and a dramatic tinted-glass city skyline window.",
+  "description": "This sleek corporate boardroom pairs warm walnut acoustic wall paneling with dark charcoal carpet and leather seating to create an atmosphere of executive authority and restrained luxury. A floor-to-ceiling tinted glass window floods the east side with diffused daylight city skyline light, while recessed ceiling LEDs provide even, cool-toned overhead illumination. The frosted-glass west partition and double walnut entrance doors on the south wall establish clear sightlines and circulation without compromising the room's sense of contained power.",
+  "keywords": [
+    "boardroom",
+    "conference",
+    "corporate",
+    "executive",
+    "walnut",
+    "high-rise",
+    "skyscraper",
+    "M&A",
+    "legal",
+    "negotiation",
+    "presentation",
+    "glass-walled",
+    "leather chairs",
+    "credenza",
+    "city skyline",
+    "modern",
+    "acoustic panel",
+    "board vote",
+    "whistleblower",
+    "hospital conference"
+  ],
+  "compatible_archetypes": [
+    "table_seated_3_to_6p",
+    "interview_table_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "action_zones": [
+    {
+      "name": "board_east_seat_zone",
+      "blender_name": "board_east_seat_zone",
+      "aliases": [
+        "board_east_seat_zone",
+        "east_seat",
+        "skyline_seat"
+      ],
+      "archetype_tags": [
+        "table_seated_3_to_6p",
+        "interview_table_2p",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        1.18,
+        0.95,
+        0.0
+      ],
+      "chair_object": "chair_east_1",
+      "surface_object": "conference_table",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "board_head_zone",
+      "blender_name": "board_head_zone",
+      "aliases": [
+        "board_head_zone",
+        "ceo_seat",
+        "north_head_seat"
+      ],
+      "archetype_tags": [
+        "table_seated_3_to_6p",
+        "interview_table_2p",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        2.6,
+        0.0
+      ],
+      "chair_object": "chair_north",
+      "surface_object": "conference_table",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "board_south_seat_zone",
+      "blender_name": "board_south_seat_zone",
+      "aliases": [
+        "board_south_seat_zone",
+        "south_head_seat",
+        "challenger_seat"
+      ],
+      "archetype_tags": [
+        "table_seated_3_to_6p",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -2.6,
+        0.0
+      ],
+      "chair_object": "chair_south",
+      "surface_object": "conference_table",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "board_west_seat_zone",
+      "blender_name": "board_west_seat_zone",
+      "aliases": [
+        "board_west_seat_zone",
+        "west_seat",
+        "counsel_seat"
+      ],
+      "archetype_tags": [
+        "table_seated_3_to_6p",
+        "interview_table_2p",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -1.18,
+        0.95,
+        0.0
+      ],
+      "chair_object": "chair_west_1",
+      "surface_object": "conference_table",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "door_zone",
+      "blender_name": "door_zone",
+      "aliases": [
+        "door_zone",
+        "entrance_zone",
+        "double_doors"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.8,
+        -3.3,
+        0.0
+      ]
+    },
+    {
+      "name": "presenter_screen_zone",
+      "blender_name": "presenter_screen_zone",
+      "aliases": [
+        "presenter_screen_zone",
+        "screen_zone",
+        "presenter_mark"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.65,
+        3.3,
+        0.0
+      ]
+    },
+    {
+      "name": "window_overlook_zone",
+      "blender_name": "window_overlook_zone",
+      "aliases": [
+        "window_overlook_zone",
+        "window_zone",
+        "skyline_view"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        3.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$audit_ledger",
+      "blender_name": "$AUDIT_LEDGER",
+      "aliases": [
+        "$audit_ledger"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$speakerphone",
+      "blender_name": "$SPEAKERPHONE",
+      "aliases": [
+        "$speakerphone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$water_carafe",
+      "blender_name": "$WATER_CARAFE",
+      "aliases": [
+        "$water_carafe"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "audit_fountain_pen",
+      "blender_name": "HERO_PROP_audit_fountain_pen",
+      "aliases": [
+        "audit_fountain_pen",
+        "Black Executive Fountain Pen"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.032,
+        -1.18,
+        0.767
+      ],
+      "prop_id": "audit_fountain_pen"
+    },
+    {
+      "name": "audit_ledger_hero",
+      "blender_name": "HERO_PROP_audit_ledger_hero",
+      "aliases": [
+        "audit_ledger_hero",
+        "Bound Financial Audit Binder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.21,
+        -0.75,
+        0.777
+      ],
+      "prop_id": "$AUDIT_LEDGER"
+    },
+    {
+      "name": "audit_legal_pad",
+      "blender_name": "HERO_PROP_audit_legal_pad",
+      "aliases": [
+        "audit_legal_pad",
+        "Yellow Lined Legal Pad"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.216,
+        -1.18,
+        0.752
+      ],
+      "prop_id": "audit_legal_pad"
+    },
+    {
+      "name": "coffee_folders",
+      "blender_name": "HERO_PROP_coffee_folders",
+      "aliases": [
+        "coffee_folders",
+        "Hospitality Menu Folder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.297,
+        -3.986,
+        0.785
+      ],
+      "prop_id": "coffee_folders"
+    },
+    {
+      "name": "coffee_machine_unit",
+      "blender_name": "HERO_PROP_coffee_machine_unit",
+      "aliases": [
+        "coffee_machine_unit",
+        "Executive Espresso Coffee Machine"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.595,
+        -4.043,
+        0.782
+      ],
+      "prop_id": "coffee_machine_unit"
+    },
+    {
+      "name": "coffee_napkins",
+      "blender_name": "HERO_PROP_coffee_napkins",
+      "aliases": [
+        "coffee_napkins",
+        "Folded Hospitality Napkins"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.899,
+        -4.015,
+        0.784
+      ],
+      "prop_id": "coffee_napkins"
+    },
+    {
+      "name": "credenza_book_stack",
+      "blender_name": "HERO_PROP_credenza_book_stack",
+      "aliases": [
+        "credenza_book_stack",
+        "North Credenza Book Stack"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.405,
+        3.955,
+        0.782
+      ],
+      "prop_id": "credenza_book_stack"
+    },
+    {
+      "name": "credenza_file_folder",
+      "blender_name": "HERO_PROP_credenza_file_folder",
+      "aliases": [
+        "credenza_file_folder",
+        "North Credenza Media Portfolio"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.416,
+        3.935,
+        0.786
+      ],
+      "prop_id": "credenza_file_folder"
+    },
+    {
+      "name": "speakerphone_hero",
+      "blender_name": "HERO_PROP_speakerphone_hero",
+      "aliases": [
+        "speakerphone_hero",
+        "Corporate Conference Speakerphone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.023,
+        0.049,
+        0.752
+      ],
+      "prop_id": "$SPEAKERPHONE"
+    },
+    {
+      "name": "table_power_box",
+      "blender_name": "HERO_PROP_table_power_box",
+      "aliases": [
+        "table_power_box",
+        "Recessed Table Cable Grommet Box"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.027,
+        -0.85,
+        0.753
+      ],
+      "prop_id": "table_power_box"
+    },
+    {
+      "name": "wastebasket",
+      "blender_name": "HERO_PROP_wastebasket",
+      "aliases": [
+        "wastebasket",
+        "Matte Dark Wastebasket"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.45,
+        -4.0,
+        -0.0
+      ],
+      "prop_id": "wastebasket"
+    },
+    {
+      "name": "water_carafe_hero",
+      "blender_name": "HERO_PROP_water_carafe_hero",
+      "aliases": [
+        "water_carafe_hero",
+        "Glass Water Carafe"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.198,
+        -0.859,
+        0.752
+      ],
+      "prop_id": "$WATER_CARAFE"
+    },
+    {
+      "name": "water_tumbler_1",
+      "blender_name": "HERO_PROP_water_tumbler_1",
+      "aliases": [
+        "water_tumbler_1",
+        "Lowball Water Tumbler 1"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.289,
+        -1.001,
+        0.752
+      ],
+      "prop_id": "water_tumbler_1"
+    },
+    {
+      "name": "water_tumbler_2",
+      "blender_name": "HERO_PROP_water_tumbler_2",
+      "aliases": [
+        "water_tumbler_2",
+        "Lowball Water Tumbler 2"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.333,
+        -0.78,
+        0.752
+      ],
+      "prop_id": "water_tumbler_2"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "AUDIT_FOUNTAIN_PEN",
+      "blender_name": "Prop_AUDIT_FOUNTAIN_PEN",
+      "location": [
+        0.032,
+        -1.18,
+        0.767
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "AUDIT_LEDGER",
+      "blender_name": "Prop_AUDIT_LEDGER",
+      "location": [
+        -0.21,
+        -0.75,
+        0.777
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "AUDIT_LEGAL_PAD",
+      "blender_name": "Prop_AUDIT_LEGAL_PAD",
+      "location": [
+        -0.216,
+        -1.18,
+        0.752
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "COFFEE_FOLDERS",
+      "blender_name": "Prop_COFFEE_FOLDERS",
+      "location": [
+        -1.297,
+        -3.986,
+        0.785
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "COFFEE_MACHINE_UNIT",
+      "blender_name": "Prop_COFFEE_MACHINE_UNIT",
+      "location": [
+        -1.595,
+        -4.043,
+        0.782
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "COFFEE_NAPKINS",
+      "blender_name": "Prop_COFFEE_NAPKINS",
+      "location": [
+        -1.899,
+        -4.015,
+        0.784
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "CREDENZA_BOOK_STACK",
+      "blender_name": "Prop_CREDENZA_BOOK_STACK",
+      "location": [
+        0.405,
+        3.955,
+        0.782
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "CREDENZA_FILE_FOLDER",
+      "blender_name": "Prop_CREDENZA_FILE_FOLDER",
+      "location": [
+        -0.416,
+        3.935,
+        0.786
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "SPEAKERPHONE",
+      "blender_name": "Prop_SPEAKERPHONE",
+      "location": [
+        -0.023,
+        0.049,
+        0.752
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "TABLE_POWER_BOX",
+      "blender_name": "Prop_TABLE_POWER_BOX",
+      "location": [
+        0.027,
+        -0.85,
+        0.753
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "WASTEBASKET",
+      "blender_name": "Prop_WASTEBASKET",
+      "location": [
+        -0.45,
+        -4.0,
+        -0.0
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "WATER_CARAFE",
+      "blender_name": "Prop_WATER_CARAFE",
+      "location": [
+        0.198,
+        -0.859,
+        0.752
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "WATER_TUMBLER_1",
+      "blender_name": "Prop_WATER_TUMBLER_1",
+      "location": [
+        0.289,
+        -1.001,
+        0.752
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "WATER_TUMBLER_2",
+      "blender_name": "Prop_WATER_TUMBLER_2",
+      "location": [
+        0.333,
+        -0.78,
+        0.752
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Warm walnut acoustic paneled wall with a wide wall-mounted flat-screen presentation display centered above a low walnut credenza",
+    "south": "Warm walnut acoustic paneled wall with double walnut-and-glass entrance doors offset east and a narrow coffee/hospitality credenza offset west",
+    "east": "Floor-to-ceiling tinted glass skyscraper window (4.5m wide) overlooking a daylight city skyline",
+    "west": "Frosted-glass interior corridor partition framed in dark bronze/black aluminum mullions"
+  },
+  "cameras": [
+    {
+      "name": "CAM_board_east_seat_board_head_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_east_seat+board_head",
+      "location": [
+        -1.688,
+        0.146,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -0.95
+      ]
+    },
+    {
+      "name": "CAM_board_east_seat_board_west_seat_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_east_seat+board_west_seat",
+      "location": [
+        0.0,
+        -1.85,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_board_east_seat_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_east_seat",
+      "location": [
+        -0.118,
+        0.73,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.403
+      ]
+    },
+    {
+      "name": "CAM_board_east_seat_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_east_seat",
+      "location": [
+        -0.57,
+        1.2,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_board_east_seat_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_east_seat",
+      "location": [
+        1.18,
+        2.6,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_board_east_seat_to_board_head_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_head",
+      "location": [
+        1.116,
+        0.351,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        -0.0,
+        0.461
+      ]
+    },
+    {
+      "name": "CAM_board_east_seat_to_board_west_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_west_seat",
+      "location": [
+        1.63,
+        0.55,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.518,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_board_head_board_west_seat_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_head+board_west_seat",
+      "location": [
+        1.688,
+        0.146,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        0.95
+      ]
+    },
+    {
+      "name": "CAM_board_head_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_head",
+      "location": [
+        -0.47,
+        1.565,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.426
+      ]
+    },
+    {
+      "name": "CAM_board_head_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_head",
+      "location": [
+        -0.25,
+        0.85,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_board_head_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_head",
+      "location": [
+        -1.65,
+        2.6,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_board_head_to_board_east_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_east_seat",
+      "location": [
+        -0.587,
+        2.733,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        0.0,
+        -2.361
+      ]
+    },
+    {
+      "name": "CAM_board_head_to_board_west_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_west_seat",
+      "location": [
+        0.587,
+        2.733,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        -0.0,
+        2.361
+      ]
+    },
+    {
+      "name": "CAM_board_south_seat_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_south_seat",
+      "location": [
+        0.15,
+        -1.45,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_board_south_seat_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_south_seat",
+      "location": [
+        0.25,
+        -0.85,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_board_south_seat_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_south_seat",
+      "location": [
+        1.65,
+        -2.6,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_board_west_seat_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_west_seat",
+      "location": [
+        -0.352,
+        1.73,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.326
+      ]
+    },
+    {
+      "name": "CAM_board_west_seat_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_west_seat",
+      "location": [
+        0.57,
+        0.7,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_board_west_seat_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_west_seat",
+      "location": [
+        -1.18,
+        -0.7,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_board_west_seat_to_board_east_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_east_seat",
+      "location": [
+        -1.63,
+        0.55,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.518,
+        -0.0,
+        -1.429
+      ]
+    },
+    {
+      "name": "CAM_board_west_seat_to_board_head_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "board_head",
+      "location": [
+        -1.116,
+        0.351,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        0.0,
+        -0.461
+      ]
+    },
+    {
+      "name": "CAM_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        1.95,
+        -2.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        2.05,
+        -1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        3.45,
+        -3.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        3.15,
+        3.57,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.458,
+        0.0,
+        2.432
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -3.15,
+        -3.57,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.458,
+        -0.0,
+        -0.709
+      ]
+    },
+    {
+      "name": "CAM_presenter_screen_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "presenter_screen",
+      "location": [
+        -1.5,
+        4.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.944
+      ]
+    },
+    {
+      "name": "CAM_presenter_screen_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "presenter_screen",
+      "location": [
+        -1.4,
+        4.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.82
+      ]
+    },
+    {
+      "name": "CAM_presenter_screen_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "presenter_screen",
+      "location": [
+        0.0,
+        3.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_window_overlook_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "window_overlook",
+      "location": [
+        3.55,
+        -0.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.305
+      ]
+    },
+    {
+      "name": "CAM_window_overlook_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "window_overlook",
+      "location": [
+        3.55,
+        -0.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.144
+      ]
+    },
+    {
+      "name": "CAM_window_overlook_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "window_overlook",
+      "location": [
+        3.0,
+        -1.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_board_east_seat_board_head_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "chair_east",
+        "chair_north",
+        "conference_table",
+        "east_pier_end",
+        "north_pier_end",
+        "presentation_display"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_east_seat_board_west_seat_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_baseboard_end",
+        "north_pier_end",
+        "presentation_display",
+        "speakerphone"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_board_east_seat_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "chair_east",
+        "window_east_skyline_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_east_seat_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "chair_east",
+        "window_east_skyline_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_east_seat_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "conference_table",
+        "door_south_entrance_doors",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_board_east_seat_to_board_head_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "chair_north",
+        "north_credenza",
+        "north_pier_end",
+        "presentation_display"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_board_east_seat_to_board_west_seat_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "chair_west",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_head_board_west_seat_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "chair_north",
+        "chair_west",
+        "conference_table",
+        "north_pier_end",
+        "presentation_display",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_board_head_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "chair_north",
+        "north_pier_end",
+        "presentation_display"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_board_head_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "chair_north",
+        "north_pier_end",
+        "presentation_display"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_board_head_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "window_east_skyline_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_head_to_board_east_seat_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "chair_east",
+        "south_pier_end",
+        "window_east_skyline_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_head_to_board_west_seat_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "chair_west",
+        "south_pier",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_south_seat_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "chair_south",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_board_south_seat_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "chair_south",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_board_south_seat_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_west_seat_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "chair_west",
+        "west_pier",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_west_seat_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "chair_west",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_west_seat_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_credenza",
+        "north_pier_end",
+        "presentation_display"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_board_west_seat_to_board_east_seat_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "chair_east",
+        "east_pier_end",
+        "window_east_skyline_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_board_west_seat_to_board_head_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "chair_north",
+        "north_credenza",
+        "north_pier_end",
+        "presentation_display"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_south_entrance_doors"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_south_entrance_doors"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "south_pier",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "West",
+      "visible_features": [
+        "chair_east",
+        "corner_plant",
+        "door_south_entrance_doors",
+        "south_pier",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "chair_west",
+        "north_pier_end",
+        "window_east_skyline_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_presenter_screen_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "coffee_machine_unit",
+        "south_framed_art",
+        "south_pier",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_presenter_screen_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "south_credenza",
+        "south_framed_art",
+        "south_pier",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_presenter_screen_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_window_overlook_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_window_overlook_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "chair_west",
+        "north_pier_end",
+        "window_west_corridor_partition"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_window_overlook_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end",
+        "window_east_skyline_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true
+}

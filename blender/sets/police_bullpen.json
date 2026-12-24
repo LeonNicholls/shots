@@ -1,125 +1,1941 @@
 {
   "set_id": "police_bullpen",
-  "summary": "Police detective bullpen \u2014 8.0m \u00d7 7.0m \u00d7 3.0m. Open-plan office with two pairs of partner desks, captain's office in the NE corner with half-glass partitions, evidence/case board on the south wall, filing cabinets along the north portion of the west wall, large daylight window on the north wall, fluorescent ceiling panels throughout, and a single entry door on the east wall. The first institutional set in the corpus.",
-  "description": "Police detective bullpen \u2014 8.0m \u00d7 7.0m \u00d7 3.0m. Open-plan office\nwith two pairs of partner desks, captain's office in the NE\ncorner with half-glass partitions, evidence/case board on the\nsouth wall, filing cabinets along the north portion of the west\nwall, large daylight window on the north wall, fluorescent\nceiling panels throughout, and a single entry door on the east\nwall. The first institutional set in the corpus.\n\nLayout (origin at floor center, looking north):\n  - Pair 1 desks: west-center (x=-2.0), two desks pushed long-\n    edge-to-long-edge forming a 1.5\u00d71.5 work island; detectives\n    face each other across it\n  - Pair 2 desks: east-center (x=+2.5), mirrors pair 1 across\n    the central aisle. Both pairs at y_center=-0.5, leaving the\n    south half of the bullpen as a clear entry foyer with room\n    to walk in from the east-wall door\n  - Captain's office: NE corner, 2.5m \u00d7 2.0m, partitioned from\n    bullpen by half-glass walls (solid kick wall below z=1.0,\n    open glass area z=1.0\u20132.40, solid top frame z=2.40\u2013H)\n  - Captain's south partition has the door (west end); west\n    partition has glass only (no door)\n  - Evidence board: 2.5m \u00d7 1.5m on south wall, centered\n  - 4 filing cabinets along west wall, north section\n  - Window: north wall, bullpen-only portion (4m wide)\n  - 5 ceiling fluorescent panels (4 in main bullpen, 1 in\n    captain's office)\n\nAction zones (7):\n  detective_pair1_N_zone \u2014 chair A (north-facing chair of pair 1)\n  detective_pair2_S_zone \u2014 chair D (south-facing chair of pair 2)\n  captain_seat_zone      \u2014 captain's chair behind captain's desk\n  captain_door_zone      \u2014 outside captain's office door, in bullpen\n  evidence_board_zone    \u2014 at the case board, presenting\n  bullpen_aisle_zone     \u2014 between desk pairs, walk-and-talk zone\n  bullpen_entry_zone     \u2014 at the entry door (east wall, south)\n\nThe captain's-office partitions use the same \"half-glass\" pattern\nthat the interrogation viewing room and hospital nurses' station\nwill use \u2014 solid kick wall below knee-height, open glass area\nabove with NB2 painting actual glass at styling time.",
+  "blend_path": "blender/sets/police_bullpen.blend",
+  "collection_name": "Collection",
   "dimensions_m": [
-    8.0,
-    7.0,
-    3.0
+    8.3,
+    8.34,
+    3.23
   ],
-  "lighting_style": "cool fluorescent",
-  "lighting_preset": "warm_indoors",
+  "lighting_style": "institutional fluorescent with natural daylight",
+  "lighting_preset": "fluorescent_office",
+  "summary": "Open-plan police detective bullpen with paired workstations, a glass-partitioned captain's office, and evidence board.",
+  "description": "A functional 8x7m precinct bullpen lit by harsh overhead fluorescent panels complemented by natural daylight from a wide north window. The space is organized into twin detective desk islands and a glass-enclosed captain's office in the northeast corner, conveying a atmosphere of busy, procedural investigative work. Institutional finishes and steel fixtures reinforce the utilitarian, high-stakes environment of modern law enforcement.",
   "keywords": [
     "police",
     "bullpen",
     "detective",
-    "open",
-    "plan",
+    "procedural",
     "office",
-    "pairs",
-    "partner",
-    "desks",
-    "captain",
-    "corner",
-    "half",
-    "glass",
-    "partitions",
+    "crime",
     "evidence",
-    "case",
-    "board",
-    "filing",
-    "cabinets",
-    "along"
+    "investigation",
+    "institutional",
+    "station",
+    "precinct"
   ],
   "compatible_archetypes": [
     "office_desk_2p",
     "crowd_protagonist",
-    "walking_corridor_2p"
+    "walking_corridor_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
   ],
   "action_zones": [
     {
-      "name": "detective_pair1_N_zone",
+      "name": "bullpen_aisle_zone",
+      "blender_name": "bullpen_aisle_zone",
+      "aliases": [
+        "bullpen_aisle_zone",
+        "central_aisle_zone"
+      ],
       "archetype_tags": [
-        "single_seated",
-        "seated_at_desk",
-        "detective_at_work",
-        "phone_call_seated",
-        "looking_at_screen",
-        "paperwork",
-        "two_shot_partner_across_desk"
+        "walking_corridor_2p",
+        "interior_standing_2p",
+        "crowd_protagonist",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.1,
+        -0.6,
+        0.0
       ]
     },
     {
-      "name": "detective_pair2_S_zone",
+      "name": "detective_pair1_n_zone",
+      "blender_name": "detective_pair1_n_zone",
+      "aliases": [
+        "detective_pair1_n_zone",
+        "detective_pair1_N_zone"
+      ],
       "archetype_tags": [
+        "office_desk_2p",
+        "detective",
         "single_seated",
-        "seated_at_desk",
-        "detective_at_work",
-        "phone_call_seated",
-        "two_shot_partner_across_desk"
-      ]
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -1.8,
+        0.93,
+        0.0
+      ],
+      "chair_object": "chair_pair1_n",
+      "surface_object": "detective_desk_west_n",
+      "seat_pan_z": 0.5
     },
     {
-      "name": "captain_seat_zone",
+      "name": "detective_pair1_s_zone",
+      "blender_name": "detective_pair1_s_zone",
+      "aliases": [
+        "detective_pair1_s_zone",
+        "detective_pair1_S_zone"
+      ],
       "archetype_tags": [
+        "office_desk_2p",
+        "detective",
         "single_seated",
-        "seated_at_desk",
-        "captain_position",
-        "authority_seat",
-        "boss_chair",
-        "delivering_orders"
-      ]
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.8,
+        -2.13,
+        0.0
+      ],
+      "chair_object": "chair_pair1_s",
+      "surface_object": "detective_desk_west",
+      "seat_pan_z": 0.5
     },
     {
-      "name": "captain_door_zone",
+      "name": "detective_pair2_n_zone",
+      "blender_name": "detective_pair2_n_zone",
+      "aliases": [
+        "detective_pair2_n_zone",
+        "detective_pair2_N_zone"
+      ],
       "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "summoned_to_captain",
-        "leaving_captain",
-        "watching_through_glass",
-        "eavesdropping_outside_office"
+        "office_desk_2p",
+        "detective",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        2.0,
+        0.93,
+        0.0
+      ],
+      "chair_object": "chair_pair2_n",
+      "surface_object": "detective_desk_east_n",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "detective_pair2_s_zone",
+      "blender_name": "detective_pair2_s_zone",
+      "aliases": [
+        "detective_pair2_s_zone",
+        "detective_pair2_S_zone"
+      ],
+      "archetype_tags": [
+        "office_desk_2p",
+        "detective",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.0,
+        -2.13,
+        0.0
+      ],
+      "chair_object": "chair_pair2_s",
+      "surface_object": "detective_desk_east",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "door_zone",
+      "blender_name": "door_zone",
+      "aliases": [
+        "door_zone",
+        "bullpen_entry_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "entrance",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.157,
+        -0.7,
+        0.0
       ]
     },
     {
       "name": "evidence_board_zone",
+      "blender_name": "evidence_board_zone",
+      "aliases": [
+        "evidence_board_zone",
+        "case_board_zone"
+      ],
       "archetype_tags": [
-        "single_close",
-        "presenting_case",
-        "explaining_to_team",
-        "examining_evidence",
-        "pinning_photo",
-        "string_theory_moment",
-        "group_at_board"
-      ]
-    },
-    {
-      "name": "bullpen_aisle_zone",
-      "archetype_tags": [
-        "single_traversing",
-        "walk_and_talk",
-        "passing_through",
-        "calling_across_room",
-        "group_meeting_standing",
-        "addressing_the_room"
-      ]
-    },
-    {
-      "name": "bullpen_entry_zone",
-      "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "entering_bullpen",
-        "leaving_bullpen",
-        "bringing_in_suspect",
-        "perp_walk"
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "presenter",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        -2.95,
+        0.0
       ]
     }
   ],
+  "hero_props": [
+    {
+      "name": "$case_dossier",
+      "blender_name": "$CASE_DOSSIER",
+      "aliases": [
+        "$case_dossier"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$coffee_mug",
+      "blender_name": "$COFFEE_MUG",
+      "aliases": [
+        "$coffee_mug"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$precinct_phone",
+      "blender_name": "$PRECINCT_PHONE",
+      "aliases": [
+        "$precinct_phone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "binder_east_n",
+      "blender_name": "HERO_PROP_binder_east_n",
+      "aliases": [
+        "binder_east_n",
+        "Case Ring Binder on East North Desk"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.454,
+        -0.159,
+        0.742
+      ],
+      "prop_id": "binder_east_n"
+    },
+    {
+      "name": "black_mug_east_n",
+      "blender_name": "HERO_PROP_black_mug_east_n",
+      "aliases": [
+        "black_mug_east_n",
+        "Black Detective Mug"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.553,
+        -0.154,
+        0.742
+      ],
+      "prop_id": "black_mug_east_n"
+    },
+    {
+      "name": "captain_clock",
+      "blender_name": "HERO_PROP_captain_clock",
+      "aliases": [
+        "captain_clock",
+        "Captain Desk Clock"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.439,
+        2.815,
+        0.762
+      ],
+      "prop_id": "captain_clock"
+    },
+    {
+      "name": "captain_files",
+      "blender_name": "HERO_PROP_captain_files",
+      "aliases": [
+        "captain_files",
+        "Captain Case Folder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.855,
+        2.67,
+        0.765
+      ],
+      "prop_id": "captain_files"
+    },
+    {
+      "name": "case_dossier",
+      "blender_name": "HERO_PROP_case_dossier",
+      "aliases": [
+        "case_dossier",
+        "Homicide Case Dossier Folder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.143,
+        -0.273,
+        0.746
+      ],
+      "prop_id": "$CASE_DOSSIER"
+    },
+    {
+      "name": "coffee_mug",
+      "blender_name": "HERO_PROP_coffee_mug",
+      "aliases": [
+        "coffee_mug",
+        "White Ceramic Precinct Coffee Mug"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.399,
+        -1.23,
+        0.742
+      ],
+      "prop_id": "$COFFEE_MUG"
+    },
+    {
+      "name": "desk_phone_west_n",
+      "blender_name": "HERO_PROP_desk_phone_west_n",
+      "aliases": [
+        "desk_phone_west_n",
+        "West North Landline Phone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.416,
+        -0.311,
+        0.742
+      ],
+      "prop_id": "desk_phone_west_n"
+    },
+    {
+      "name": "evidence_lockbox",
+      "blender_name": "HERO_PROP_evidence_lockbox",
+      "aliases": [
+        "evidence_lockbox",
+        "Evidence Security Lockbox"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -3.69,
+        2.28,
+        1.382
+      ],
+      "prop_id": "evidence_lockbox"
+    },
+    {
+      "name": "filing_cabinet_manuals",
+      "blender_name": "HERO_PROP_filing_cabinet_manuals",
+      "aliases": [
+        "filing_cabinet_manuals",
+        "Police Procedure Manuals Stack"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -3.69,
+        1.6,
+        1.382
+      ],
+      "prop_id": "filing_cabinet_manuals"
+    },
+    {
+      "name": "legal_pad_east",
+      "blender_name": "HERO_PROP_legal_pad_east",
+      "aliases": [
+        "legal_pad_east",
+        "Yellow Legal Pad on East Desk"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.616,
+        -1.173,
+        0.742
+      ],
+      "prop_id": "legal_pad_east"
+    },
+    {
+      "name": "monitor_pair1_n",
+      "blender_name": "HERO_PROP_monitor_pair1_n",
+      "aliases": [
+        "monitor_pair1_n",
+        "West North Detective Computer Monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.81,
+        0.029,
+        0.742
+      ],
+      "prop_id": "monitor_pair1_n"
+    },
+    {
+      "name": "monitor_pair1_s",
+      "blender_name": "HERO_PROP_monitor_pair1_s",
+      "aliases": [
+        "monitor_pair1_s",
+        "West South Detective Computer Monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.8,
+        -0.869,
+        0.742
+      ],
+      "prop_id": "monitor_pair1_s"
+    },
+    {
+      "name": "monitor_pair2_n",
+      "blender_name": "HERO_PROP_monitor_pair2_n",
+      "aliases": [
+        "monitor_pair2_n",
+        "East North Detective Computer Monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.993,
+        0.029,
+        0.742
+      ],
+      "prop_id": "monitor_pair2_n"
+    },
+    {
+      "name": "monitor_pair2_s",
+      "blender_name": "HERO_PROP_monitor_pair2_s",
+      "aliases": [
+        "monitor_pair2_s",
+        "East South Detective Computer Monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.0,
+        -0.869,
+        0.742
+      ],
+      "prop_id": "monitor_pair2_s"
+    },
+    {
+      "name": "precinct_phone",
+      "blender_name": "HERO_PROP_precinct_phone",
+      "aliases": [
+        "precinct_phone",
+        "Multi-Line Precinct Desk Telephone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.415,
+        -1.184,
+        0.742
+      ],
+      "prop_id": "$PRECINCT_PHONE"
+    },
+    {
+      "name": "report_stack_west",
+      "blender_name": "HERO_PROP_report_stack_west",
+      "aliases": [
+        "report_stack_west",
+        "Incident Report Stack"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.184,
+        -1.195,
+        0.743
+      ],
+      "prop_id": "report_stack_west"
+    },
+    {
+      "name": "stapler_east_n",
+      "blender_name": "HERO_PROP_stapler_east_n",
+      "aliases": [
+        "stapler_east_n",
+        "Desktop Stapler"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.59,
+        -0.341,
+        0.742
+      ],
+      "prop_id": "stapler_east_n"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "CASE_DOSSIER",
+      "blender_name": "Prop_CASE_DOSSIER",
+      "location": [
+        -2.143,
+        -0.273,
+        0.746
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "COFFEE_MUG",
+      "blender_name": "Prop_COFFEE_MUG",
+      "location": [
+        -1.399,
+        -1.23,
+        0.742
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "PRECINCT_PHONE",
+      "blender_name": "Prop_PRECINCT_PHONE",
+      "location": [
+        2.415,
+        -1.184,
+        0.742
+      ],
+      "default_hidden": false
+    }
+  ],
   "wall_features": {
-    "south": "solid, evidence board mounted on interior face",
-    "north": "window in bullpen-only portion",
-    "west": "solid; filing cabinets against it inside",
-    "east": "entry door at south part"
-  }
+    "north": "Aged institutional painted plaster wall with a wide daylight window on the west half and a glass-fronted office partition corner offset east.",
+    "south": "Institutional plaster wall featuring a wide mounted cork case/evidence board centered at eye level.",
+    "east": "Painted concrete/plaster wall with a squad-room steel entry door offset south.",
+    "west": "Painted plaster wall lined with four tall dark steel filing cabinets on the north half."
+  },
+  "cameras": [
+    {
+      "name": "CAM_bullpen_aisle_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bullpen_aisle",
+      "location": [
+        1.277,
+        0.065,
+        1.372
+      ],
+      "rotation_euler_rad": [
+        1.723,
+        -0.0,
+        2.085
+      ]
+    },
+    {
+      "name": "CAM_bullpen_aisle_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bullpen_aisle",
+      "location": [
+        0.35,
+        1.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_bullpen_aisle_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bullpen_aisle",
+      "location": [
+        1.75,
+        -0.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_bullpen_aisle_to_detective_pair1_n_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_n",
+      "location": [
+        0.697,
+        -0.567,
+        1.699
+      ],
+      "rotation_euler_rad": [
+        1.368,
+        -0.0,
+        1.031
+      ]
+    },
+    {
+      "name": "CAM_bullpen_aisle_to_detective_pair2_n_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_n",
+      "location": [
+        0.005,
+        -1.19,
+        1.699
+      ],
+      "rotation_euler_rad": [
+        1.368,
+        0.0,
+        -0.755
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_n_bullpen_aisle_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_n+bullpen_aisle",
+      "location": [
+        0.906,
+        2.346,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        2.464
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_n_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_n",
+      "location": [
+        -1.58,
+        -0.42,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.162
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_n_detective_pair1_s_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_n+detective_pair1_s",
+      "location": [
+        1.0,
+        -0.6,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_n_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_n",
+      "location": [
+        -2.05,
+        -0.82,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_n_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_n",
+      "location": [
+        -3.45,
+        0.93,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_n_to_bullpen_aisle_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bullpen_aisle",
+      "location": [
+        -1.895,
+        1.52,
+        1.181
+      ],
+      "rotation_euler_rad": [
+        1.673,
+        0.0,
+        -2.387
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_n_to_detective_pair1_s_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_s",
+      "location": [
+        -1.4,
+        1.38,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.528,
+        -0.0,
+        3.028
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_s_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_s",
+      "location": [
+        -1.58,
+        -0.78,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.98
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_s_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_s",
+      "location": [
+        -1.55,
+        -0.38,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_s_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_s",
+      "location": [
+        -0.15,
+        -2.13,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_detective_pair1_s_to_detective_pair1_n_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair1_n",
+      "location": [
+        -1.4,
+        -2.58,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.528,
+        0.0,
+        0.113
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_n_bullpen_aisle_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_n+bullpen_aisle",
+      "location": [
+        2.806,
+        -2.016,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        0.678
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_n_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_n",
+      "location": [
+        2.816,
+        0.161,
+        1.409
+      ],
+      "rotation_euler_rad": [
+        1.387,
+        0.0,
+        0.815
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_n_detective_pair2_s_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_n+detective_pair2_s",
+      "location": [
+        3.8,
+        -0.6,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.488,
+        0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_n_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_n+door",
+      "location": [
+        3.8,
+        1.736,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.405,
+        -0.0,
+        2.496
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_n_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_n",
+      "location": [
+        1.75,
+        -0.82,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_n_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_n",
+      "location": [
+        0.35,
+        0.93,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_n_to_bullpen_aisle_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bullpen_aisle",
+      "location": [
+        2.597,
+        0.897,
+        1.181
+      ],
+      "rotation_euler_rad": [
+        1.673,
+        -0.0,
+        2.111
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_n_to_detective_pair2_s_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_s",
+      "location": [
+        2.4,
+        1.38,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.528,
+        0.0,
+        3.028
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_n_to_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        2.07,
+        1.522,
+        1.166
+      ],
+      "rotation_euler_rad": [
+        1.697,
+        0.0,
+        -2.687
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_s_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_s",
+      "location": [
+        2.22,
+        -0.78,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.98
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_s_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_s",
+      "location": [
+        2.25,
+        -0.38,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_s_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_s",
+      "location": [
+        3.65,
+        -2.13,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_detective_pair2_s_to_detective_pair2_n_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_n",
+      "location": [
+        2.4,
+        -2.58,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.528,
+        0.0,
+        0.113
+      ]
+    },
+    {
+      "name": "CAM_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        2.7,
+        0.324,
+        1.371
+      ],
+      "rotation_euler_rad": [
+        1.755,
+        0.0,
+        -2.722
+      ]
+    },
+    {
+      "name": "CAM_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        3.407,
+        1.05,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        3.8,
+        -0.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_door_to_detective_pair2_n_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "detective_pair2_n",
+      "location": [
+        3.739,
+        -0.829,
+        1.714
+      ],
+      "rotation_euler_rad": [
+        1.327,
+        -0.0,
+        0.78
+      ]
+    },
+    {
+      "name": "CAM_evidence_board_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "evidence_board",
+      "location": [
+        -0.15,
+        -3.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.175
+      ]
+    },
+    {
+      "name": "CAM_evidence_board_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "evidence_board",
+      "location": [
+        -0.25,
+        -3.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.286
+      ]
+    },
+    {
+      "name": "CAM_evidence_board_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "evidence_board",
+      "location": [
+        -1.65,
+        -2.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        3.36,
+        3.36,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.457,
+        -0.0,
+        2.371
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.92,
+        -3.36,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.433,
+        0.0,
+        -0.507
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_bullpen_aisle_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "south_pier_end",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_bullpen_aisle_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "captain_partition_south",
+        "south_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bullpen_aisle_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "captain_partition_west",
+        "filing_cabinet",
+        "fire_extinguisher_box",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bullpen_aisle_to_detective_pair1_n_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "captain_partition_west",
+        "chair_pair1_n",
+        "filing_cabinet",
+        "north_pier",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_bullpen_aisle_to_detective_pair2_n_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "captain_desk",
+        "chair_pair2_n",
+        "east_pier_end",
+        "monitor_pair2_n",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_detective_pair1_n_bullpen_aisle_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "captain_partition_west",
+        "detective_desk_west_n",
+        "south_pier_end",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_detective_pair1_n_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier",
+        "north_sill",
+        "window_north_daylight_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_detective_pair1_n_detective_pair1_s_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "captain_partition_west",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_detective_pair1_n_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "monitor_pair1_n",
+        "north_sill",
+        "north_window_blinds",
+        "window_north_daylight_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_detective_pair1_n_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "captain_desk",
+        "detective_desk_east_n",
+        "door_east_entry_door",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_detective_pair1_n_to_bullpen_aisle_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "east_pier",
+        "evidence_board",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_detective_pair1_n_to_detective_pair1_s_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "captain_partition_south",
+        "monitor_pair1_n",
+        "monitor_pair1_s",
+        "south_case_bookshelf",
+        "south_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_detective_pair1_s_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_case_bookshelf",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_detective_pair1_s_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "chair_pair1_s",
+        "south_case_bookshelf",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_detective_pair1_s_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "filing_cabinet",
+        "fire_extinguisher_box",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_detective_pair1_s_to_detective_pair1_n_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "filing_cabinet",
+        "monitor_pair1_s",
+        "north_pier",
+        "north_sill",
+        "window_north_daylight_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_detective_pair2_n_bullpen_aisle_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "chair_pair1_n",
+        "corner_potted_plant",
+        "filing_cabinet",
+        "north_pier_end",
+        "north_sill",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_detective_pair2_n_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier",
+        "north_sill",
+        "north_sillbaseboard",
+        "west_baseboard_end",
+        "window_north_daylight_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_detective_pair2_n_detective_pair2_s_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "binder_east_n",
+        "captain_partition_west",
+        "filing_cabinet",
+        "precinct_map_frame",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_detective_pair2_n_door_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "binder_east_n",
+        "captain_partition_south",
+        "evidence_board",
+        "south_pier_end",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_detective_pair2_n_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "monitor_pair2_n",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_detective_pair2_n_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_notice_frame",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_detective_pair2_n_to_bullpen_aisle_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "captain_partition_west",
+        "south_case_bookshelf",
+        "south_pier_end",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_detective_pair2_n_to_detective_pair2_s_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "captain_partition_south",
+        "evidence_board",
+        "monitor_pair2_n",
+        "monitor_pair2_s",
+        "south_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_detective_pair2_n_to_door_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "door_east_entry_door",
+        "east_pier",
+        "evidence_board"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_detective_pair2_s_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "evidence_board",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_detective_pair2_s_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "captain_partition_south",
+        "chair_pair2_s",
+        "evidence_board",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_detective_pair2_s_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "captain_partition_west",
+        "detective_desk_west",
+        "fire_extinguisher_box",
+        "south_case_bookshelf",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_detective_pair2_s_to_detective_pair2_n_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "captain_desk",
+        "monitor_pair2_s",
+        "north_pier_end",
+        "north_sill",
+        "window_north_daylight_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_door_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "evidence_board",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "captain_partition_west",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_door_to_detective_pair2_n_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "chair_pair2_n",
+        "north_pier",
+        "north_pier_end",
+        "north_sill",
+        "north_sillbaseboard"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_evidence_board_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end",
+        "north_sill",
+        "north_window_blinds",
+        "window_north_daylight_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_evidence_board_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "captain_lamp",
+        "east_pier_end",
+        "north_pier_end",
+        "north_sill",
+        "north_window_blinds",
+        "window_north_daylight_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_evidence_board_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier",
+        "evidence_board"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "captain_partition_west",
+        "south_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_pier_end",
+        "monitor_pair1_s",
+        "monitor_pair2_s",
+        "north_pier_end",
+        "north_sill",
+        "north_window_blinds"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true
 }

@@ -221,8 +221,18 @@ class _WallIntervalTracker:
         self.min_gap = min_gap
         self.occupied_floor: dict[str, list[tuple[float, float, str]]] = {w: [] for w in VALID_WALLS}
         self.occupied_upper: dict[str, list[tuple[float, float, str]]] = {w: [] for w in VALID_WALLS}
+        self._z_entries: dict[str, list[tuple[float, float, float, float, str]]] = {w: [] for w in VALID_WALLS}
         # Preserve .occupied as floor-band alias for any external readers
         self.occupied = self.occupied_floor
+
+    @staticmethod
+    def _band_z_range(band: str) -> tuple[float, float]:
+        b = (band or "both").lower()
+        if b == "floor":
+            return (0.0, 1.15)
+        if b == "upper":
+            return (1.15, 10.0)
+        return (0.0, 10.0)
 
     def _bands_for(self, band: str) -> list[dict[str, list[tuple[float, float, str]]]]:
         b = (band or "both").lower()
@@ -232,7 +242,16 @@ class _WallIntervalTracker:
             return [self.occupied_upper]
         return [self.occupied_floor, self.occupied_upper]
 
-    def reserve_fixed(self, wall: str, center: float, width: float, tag: str, *, band: str = "both") -> float:
+    def reserve_fixed(
+        self,
+        wall: str,
+        center: float,
+        width: float,
+        tag: str,
+        *,
+        band: str = "both",
+        z_range: tuple[float, float] | None = None,
+    ) -> float:
         half_span = self.wall_spans[wall] / 2.0
         half_w = width / 2.0
         lo_bound = -half_span + self.margin + half_w
@@ -241,8 +260,10 @@ class _WallIntervalTracker:
             clamped = 0.0
         else:
             clamped = max(lo_bound, min(hi_bound, center))
+        z0, z1 = z_range if z_range is not None else self._band_z_range(band)
         for occ in self._bands_for(band):
             occ[wall].append((clamped - half_w, clamped + half_w, tag))
+        self._z_entries[wall].append((clamped - half_w, clamped + half_w, z0, z1, tag))
         return clamped
 
     def place_disjoint(
@@ -254,8 +275,9 @@ class _WallIntervalTracker:
         *,
         band: str = "both",
         max_slide_m: float | None = None,
+        z_range: tuple[float, float] | None = None,
     ) -> tuple[float, bool, bool]:
-        """Places [c - w/2, c + w/2] along `wall` in `band` avoiding existing intervals + min_gap.
+        """Places [c - w/2, c + w/2] along `wall` in `band` (and optional `z_range`) avoiding existing intervals + min_gap.
 
         Returns:
             (center, moved, fit_ok) where fit_ok=False means no non-overlapping slot existed.
@@ -267,13 +289,15 @@ class _WallIntervalTracker:
         if lo_bound > hi_bound:
             return 0.0, False, False
 
+        z0, z1 = z_range if z_range is not None else self._band_z_range(band)
         clamped_desired = max(lo_bound, min(hi_bound, desired_center))
         slide_limit = float(max_slide_m) if max_slide_m is not None else float("inf")
         if abs(clamped_desired - desired_center) <= slide_limit and self._is_free(
-            wall, clamped_desired - half_w, clamped_desired + half_w, band=band
+            wall, clamped_desired - half_w, clamped_desired + half_w, band=band, z_range=(z0, z1)
         ):
             for occ in self._bands_for(band):
                 occ[wall].append((clamped_desired - half_w, clamped_desired + half_w, tag))
+            self._z_entries[wall].append((clamped_desired - half_w, clamped_desired + half_w, z0, z1, tag))
             return clamped_desired, abs(clamped_desired - desired_center) > 1e-3, True
 
         # Search outward in 0.10m steps from clamped_desired
@@ -286,7 +310,7 @@ class _WallIntervalTracker:
                 if (
                     lo_bound <= cand <= hi_bound
                     and abs(cand - desired_center) <= slide_limit
-                    and self._is_free(wall, cand - half_w, cand + half_w, band=band)
+                    and self._is_free(wall, cand - half_w, cand + half_w, band=band, z_range=(z0, z1))
                 ):
                     best_c = cand
                     break
@@ -299,19 +323,36 @@ class _WallIntervalTracker:
 
         for occ in self._bands_for(band):
             occ[wall].append((best_c - half_w, best_c + half_w, tag))
+        self._z_entries[wall].append((best_c - half_w, best_c + half_w, z0, z1, tag))
         return best_c, True, True
 
-    def is_interval_free(self, wall: str, a: float, b: float, *, band: str = "both") -> bool:
+    def is_interval_free(
+        self,
+        wall: str,
+        a: float,
+        b: float,
+        *,
+        band: str = "both",
+        z_range: tuple[float, float] | None = None,
+    ) -> bool:
         half_span = self.wall_spans[wall] / 2.0
         if a < (-half_span + self.margin - 1e-4) or b > (half_span - self.margin + 1e-4):
             return False
-        return self._is_free(wall, a, b, band=band)
+        return self._is_free(wall, a, b, band=band, z_range=z_range)
 
-    def _is_free(self, wall: str, a: float, b: float, *, band: str = "both") -> bool:
-        for occ in self._bands_for(band):
-            for oa, ob, _tag in occ[wall]:
-                if a < (ob + self.min_gap) and b > (oa - self.min_gap):
-                    return False
+    def _is_free(
+        self,
+        wall: str,
+        a: float,
+        b: float,
+        *,
+        band: str = "both",
+        z_range: tuple[float, float] | None = None,
+    ) -> bool:
+        z0, z1 = z_range if z_range is not None else self._band_z_range(band)
+        for oa, ob, oz0, oz1, _tag in self._z_entries[wall]:
+            if (a < (ob + self.min_gap) and b > (oa - self.min_gap)) and (z0 < (oz1 - 0.02) and z1 > (oz0 + 0.02)):
+                return False
         return True
 
 
@@ -508,7 +549,7 @@ _SEMANTIC_MATERIAL_RULES: tuple[tuple[tuple[str, ...], tuple[list[float], float,
     (("mahogany", "walnut", "cherry", "dark wood", "ebony"), ([0.24, 0.14, 0.09], 0.42, 0.0)),
     (("oak", "wood", "teak", "timber", "wainscot", "lacquered"), ([0.46, 0.32, 0.20], 0.48, 0.0)),
     (("brass", "gold", "gilt", "bronze"), ([0.76, 0.58, 0.22], 0.26, 0.85)),
-    (("silver", "steel", "chrome", "nickel", "iron", "metal"), ([0.66, 0.68, 0.71], 0.25, 0.85)),
+    (("silver", "steel", "chrome", "nickel", "iron", "metal", "stainless", "aluminum", "aluminium", "brushed"), ([0.66, 0.68, 0.71], 0.25, 0.85)),
     (("emerald", "forest green"), ([0.08, 0.32, 0.22], 0.82, 0.0)),
     (("crimson", "burgundy"), ([0.45, 0.10, 0.12], 0.75, 0.0)),
     (("navy",), ([0.12, 0.18, 0.32], 0.75, 0.0)),
@@ -818,6 +859,8 @@ def _deduplicate_shadow_placements(
         stem_a = _base_stem(pa.id)
         for pb in work:
             if pb.id == pa.id or pb.id in dropped or pb.asset_id is None:
+                continue
+            if (pa.anchor.mode == "on_surface") != (pb.anchor.mode == "on_surface"):
                 continue
             if subtypes[pb.id] != sub:
                 # Also match candelabra vs candlestick
@@ -2563,8 +2606,14 @@ def solve_blueprint(
     # 4. Pre-resolve catalog assets & dependency graph for placements
     placements_by_id = {p.id: p for p in preprocessed_placements}
     asset_info: dict[str, tuple[CatalogAsset | None, str, tuple[float, float, float], tuple[float, float, float]]] = {}
+    swapped_90_ids: set[str] = set()
     for p in preprocessed_placements:
-        cat_hint = "seating" if any(k in f"{p.id} {p.label}".lower() for k in ("chair", "sofa", "couch", "settee", "loveseat")) else ""
+        is_on_surface = p.anchor.mode == "on_surface"
+        cat_hint = (
+            "seating"
+            if (not is_on_surface and any(k in f"{p.id} {p.label}".lower() for k in ("chair", "sofa", "couch", "settee", "loveseat")))
+            else ""
+        )
         asset, res_mode = cat.resolve_asset(
             p.asset_id,
             label=p.label if p.label.strip() else p.id,
@@ -2572,6 +2621,7 @@ def solve_blueprint(
             category_hint=cat_hint,
             role=p.role,
             allow_restaurant_table=allow_restaurant_table,
+            on_surface=is_on_surface,
         )
         if p.asset_id and res_mode == "primitive_proxy":
             auto_fixes.append(f"Asset '{p.asset_id}' for '{p.id}' missing in catalog; using primitive_proxy.")
@@ -2587,6 +2637,23 @@ def solve_blueprint(
             eff_target_dims = p.target_dims_m or (p.proxy_dims_m if res_mode in ("label_match", "curated_remap") else None)
             if eff_target_dims and len(eff_target_dims) >= 3:
                 tw, td, th = [max(0.03, float(v)) for v in eff_target_dims[:3]]
+                id_head_tbl = f"{p.id} {_strip_prepositional_tail(p.label)}".lower()
+                if (
+                    p.role == "furniture"
+                    and p.anchor.mode in ("floor", "relative_to")
+                    and asset.category == "table"
+                    and "desk" not in asset.filename.lower()
+                    and not any(k in id_head_tbl for k in ("desk", "workstation", "chair", "stool", "armchair", "sofa"))
+                    and (
+                        (aw / max(0.01, ad) > 1.25 and td / max(0.01, tw) > 1.25)
+                        or (ad / max(0.01, aw) > 1.25 and tw / max(0.01, td) > 1.25)
+                    )
+                ):
+                    tw, td = td, tw
+                    swapped_90_ids.add(p.id)
+                    auto_fixes.append(
+                        f"Rotated rectangular table '{p.id}' ({asset.filename}) by 90 deg to match long axis."
+                    )
                 sx = tw / max(0.01, aw)
                 sy = td / max(0.01, ad)
                 sz = th / max(0.01, ah)
@@ -2891,26 +2958,42 @@ def solve_blueprint(
         front_axis = asset.front_axis if asset else "-Y"
         directional = asset.directional if asset else (p.role == "furniture")
         p_blob = f"{p.id} {p.label}".lower()
-        non_desk_table = any(
-            k in p_blob
+        id_head = f"{p.id} {_strip_prepositional_tail(p.label)}".replace("_", " ").lower()
+        is_non_exec_furniture = any(
+            k in id_head
             for k in (
+                "chair",
+                "stool",
+                "armchair",
+                "sofa",
+                "bench",
+                "console",
+                "surveillance",
+                "cctv",
+                "vanity",
+                "makeup",
+                "dressing",
+                "counter",
+                "island",
+                "lab bench",
+                "workbench",
                 "credenza",
                 "sideboard",
-                "console",
+                "buffet",
                 "dining",
                 "supper",
                 "banquet",
                 "conference",
                 "coffee",
                 "side table",
-                "side_table",
                 "end table",
-                "end_table",
             )
         )
-        is_explicit_desk = ("desk" in p_blob or "workstation" in p_blob)
+        is_explicit_desk = re.search(r"\b(?:desk|workstation)\b", id_head) is not None
         is_desk = bool(
-            not (non_desk_table and not is_explicit_desk)
+            p.role == "furniture"
+            and p.anchor.mode != "on_surface"
+            and not is_non_exec_furniture
             and (
                 is_explicit_desk
                 or (asset and asset.category == "table" and "desk" in asset.tags)
@@ -2952,6 +3035,11 @@ def solve_blueprint(
         if eff_anchor_mode == "wall":
             wall = anchor.wall
             compass = WALL_INWARD_COMPASS[wall]
+            if asset is None and "bunk" in p_blob and d > w and d >= 1.4:
+                w, d = d, w
+                auto_fixes.append(
+                    f"Aligned wall-anchored bunk '{p.id}' lengthwise along {wall} wall ({w:.2f}m x {d:.2f}m)."
+                )
             ow, od = _oriented_xy_footprint(w, d, compass)
             along_span = ow if wall in ("north", "south") else od
             inward_dist = (od / 2.0 if wall in ("north", "south") else ow / 2.0) + anchor.gap_from_wall_m
@@ -3073,6 +3161,21 @@ def solve_blueprint(
                     )
                 )
                 wall_band = "upper" if is_upper_fixture else ("floor" if (anchor.z_from_floor_m + h) <= 1.15 else "both")
+                is_hood = any(
+                    k in p_blob
+                    for k in ("exhaust hood", "exhaust_hood", "range hood", "range_hood", "vent hood", "vent_hood", "hood vent", "hood_vent")
+                )
+                if anchor.z_from_floor_m > 0.10:
+                    wall_z0 = anchor.z_from_floor_m
+                elif is_sconce:
+                    wall_z0 = max(1.45, min(room_h - h - 0.15, 1.75 - h * 0.5))
+                elif is_art_mirror:
+                    wall_z0 = max(0.95, min(room_h - h - 0.15, 1.52 - h * 0.5))
+                elif is_upper_fixture:
+                    wall_z0 = 1.15
+                else:
+                    wall_z0 = 0.0
+                wall_z_range = (wall_z0, wall_z0 + max(0.05, h))
                 desired_off = paired_sconce_offsets.get(p.id, anchor.offset_along_m)
                 if is_trim:
                     off = anchor.offset_along_m
@@ -3120,7 +3223,7 @@ def solve_blueprint(
                     if recessed_alcove is None:
                         drape_max_slide = 0.50 if is_drape else None
                         off, moved, fit_ok = wall_tracker.place_disjoint(
-                            wall, desired_off, along_span, f"prop:{p.id}", band=wall_band, max_slide_m=drape_max_slide
+                            wall, desired_off, along_span, f"prop:{p.id}", band=wall_band, max_slide_m=drape_max_slide, z_range=wall_z_range
                         )
                         if not fit_ok and along_span > 0.55:
                             # Progressively shrink along-wall span (keeping >= 0.95m for built-in storage) to stay flush on wall
@@ -3133,7 +3236,7 @@ def solve_blueprint(
                                 shrunk_span = along_span * factor
                                 if shrunk_span < min_keep:
                                     continue
-                                off, moved, fit_ok = wall_tracker.place_disjoint(wall, desired_off, shrunk_span, f"prop:{p.id}", band=wall_band)
+                                off, moved, fit_ok = wall_tracker.place_disjoint(wall, desired_off, shrunk_span, f"prop:{p.id}", band=wall_band, z_range=wall_z_range)
                                 if fit_ok:
                                     if front_axis.strip().upper() in ("+X", "-X"):
                                         d *= factor
@@ -3176,7 +3279,7 @@ def solve_blueprint(
                         else:
                             # Try placing non-furniture wall item on an adjacent free wall (preserving its vertical band)
                             placed_alt = False
-                            for alt_wall in VALID_WALLS:
+                            for alt_wall in (() if is_hood else VALID_WALLS):
                                 if alt_wall == wall:
                                     continue
                                 if is_drape:
@@ -3193,12 +3296,12 @@ def solve_blueprint(
                                     for flank_sign in (-1.0, 1.0):
                                         cand_off = alt_win.offset_along_m + flank_sign * flank_dist
                                         aoff, _amoved, afit = wall_tracker.place_disjoint(
-                                            alt_wall, cand_off, aspan, f"prop:{p.id}", band=wall_band, max_slide_m=0.50
+                                            alt_wall, cand_off, aspan, f"prop:{p.id}", band=wall_band, max_slide_m=0.50, z_range=wall_z_range
                                         )
                                         if afit:
                                             break
                                 else:
-                                    aoff, _amoved, afit = wall_tracker.place_disjoint(alt_wall, 0.0, aspan, f"prop:{p.id}", band=wall_band)
+                                    aoff, _amoved, afit = wall_tracker.place_disjoint(alt_wall, 0.0, aspan, f"prop:{p.id}", band=wall_band, z_range=wall_z_range)
                                 if afit:
                                     wall = alt_wall
                                     off = aoff
@@ -3214,7 +3317,7 @@ def solve_blueprint(
                                 if is_drape:
                                     auto_fixes.append(f"Dropped excess drapery '{p.id}' (no free window flank available).")
                                     continue
-                                wall_tracker.reserve_fixed(wall, off, along_span, f"prop:{p.id}", band=wall_band)
+                                wall_tracker.reserve_fixed(wall, off, along_span, f"prop:{p.id}", band=wall_band, z_range=wall_z_range)
                                 x, y = _wall_to_world_xy(wall, off, inward_dist, room_w, room_d)
 
                 if eff_anchor_mode == "wall" and (is_upper_fixture or p.role == "wall_fixture" or anchor.z_from_floor_m > 0.0):
@@ -3347,6 +3450,8 @@ def solve_blueprint(
 
                 if is_major_furniture or directional:
                     compass = snap_cardinal_compass(compass)
+                if p.id in swapped_90_ids:
+                    compass = (compass + 90.0) % 360.0
                 ow, od = _oriented_xy_footprint(w, d, compass)
                 x, y, clamped = _clamp_box_to_interior(x, y, ow / 2.0, od / 2.0, room_w, room_d, interior_regions)
                 if clamped:
@@ -3401,6 +3506,8 @@ def solve_blueprint(
                 compass = _resolve_facing_str(anchor.facing, x, y, 180.0)
             if is_major_furniture or directional:
                 compass = snap_cardinal_compass(compass)
+            if p.id in swapped_90_ids:
+                compass = (compass + 90.0) % 360.0
             ow, od = _oriented_xy_footprint(w, d, compass)
             x, y, clamped = _clamp_box_to_interior(x, y, ow / 2.0, od / 2.0, room_w, room_d, interior_regions)
             if clamped:

@@ -7,89 +7,85 @@
     4.5,
     2.7
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Door at center with one way mirror pane",
-    "south": "With mirror window opening with entrance door",
-    "east": "Solid with recording equipment rack",
-    "west": "Solid with solid wall"
+    "north": "Dark acoustic wall featuring the wide one-way mirror observation window (2.0m x 1.4m, sill 0.85m) looking into the bright interrogation room beyond",
+    "south": "Windowless dark painted wall with centered steel observation-room entrance door",
+    "east": "Dark acoustic wall holding a compact dark steel audio/video recording equipment rack and narrow console shelf",
+    "west": "Solid dark sound-dampening acoustic paneled wall"
   },
   "zones": [
     {
-      "id": "observer_at_mirror_zone",
-      "posture": "standing",
-      "furniture": "floor area",
-      "facing": "north",
-      "wall": "south",
-      "role": "observer",
-      "description": "Standing at the one-way mirror peering into the adjacent room."
-    },
-    {
-      "id": "recording_tech_zone",
+      "id": "observer_seat_w_zone",
       "posture": "seated",
-      "furniture": "floor area",
+      "furniture": "office chair",
       "facing": "north",
-      "wall": "south",
-      "role": "operator",
-      "description": "Seated at the observation console monitoring audio/video."
+      "wall": "center",
+      "role": "observer",
+      "description": "Seated in the west observer chair facing north through the one-way glass."
     },
     {
-      "id": "door_threshold_zone",
+      "id": "observer_seat_e_zone",
+      "posture": "seated",
+      "furniture": "office chair",
+      "facing": "north",
+      "wall": "center",
+      "role": "observer",
+      "description": "Seated in the east observer chair facing north through the one-way glass."
+    },
+    {
+      "id": "at_mirror_zone",
+      "posture": "standing",
+      "furniture": "window sill area",
+      "facing": "north",
+      "wall": "north",
+      "role": "observer",
+      "description": "Standing right against the north one-way observation window studying the suspect."
+    },
+    {
+      "id": "door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "At the dark observation room door."
-    },
-    {
-      "id": "observer_seat_W_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "observer_seat_E_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "at_mirror_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "door_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the centered south steel observation-room entrance door."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$AUDIO_MIXER_DECK",
       "placement_type": "surface",
-      "zone": "primary_station_zone",
-      "surface": "primary_surface",
+      "zone": "observer_seat_e_zone",
+      "surface": "recording_console",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Compact matte-black interrogation audio mixer and recorder deck with amber VU glow",
+      "role": "plot_device"
+    },
+    {
+      "id": "$CASE_NOTES_PAD",
+      "placement_type": "surface",
+      "zone": "observer_seat_w_zone",
+      "surface": "recording_console",
+      "character": null,
+      "prompt": "Spiral detective steno pad with handwritten interrogation notes and a black ballpoint pen",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$COFFEE_CUP",
+      "placement_type": "surface",
+      "zone": "at_mirror_zone",
+      "surface": "recording_console",
+      "character": null,
+      "prompt": "Half-empty precinct paper coffee cup with black plastic lid",
+      "role": "atmosphere"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching warm fluorescent"
+    "ambient": "0.14 lux dim dark-room acoustic fill",
+    "key": "0.72 lux cool bright glow spilling through north one-way observation glass from adjacent room",
+    "fill": "0.22 lux very dim recessed overhead downlight",
+    "practical": "Subtle amber/red recording indicator LEDs on east audio equipment rack"
   },
   "compatible_archetypes": [
     "monologue_solo",
@@ -97,7 +93,7 @@
     "threshold_2p"
   ],
   "cinematic_trope": "observation_room",
-  "lighting_preset": "police_viewing_room",
+  "lighting_preset": "fbi_listening_post",
   "dressing_kits": [
     "police_viewing_room_kit",
     "architectural_trim"

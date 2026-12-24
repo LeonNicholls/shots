@@ -119,20 +119,28 @@ class TestCatalogIndex(unittest.TestCase):
         self.assertIsNotNone(mir)
         self.assertEqual(mir.filename, "mirror.glb")
 
-        # restaurant_table.glb is excluded from non-restaurant shortlists and remapped in non-restaurant rooms
+        # restaurant_table.glb / restaurant_table2.glb are ALWAYS excluded from shortlists and remapped (bundled miniature chairs)
         salon_spec = {"set_id": "penthouse_salon", "description": "Luxury salon with supper table", "zones": []}
         salon_shortlist = {a.filename for a in self.idx.shortlist_for_spec(salon_spec, max_items=55)}
         self.assertNotIn("restaurant_table.glb", salon_shortlist)
-        tbl, m_tbl = self.idx.resolve_asset("restaurant_table.glb", label="Dining table", role="furniture", allow_restaurant_table=False)
-        self.assertIsNotNone(tbl)
-        self.assertEqual(m_tbl, "curated_remap")
-        self.assertEqual(tbl.filename, "ikea_table.glb")
+        self.assertNotIn("restaurant_table2.glb", salon_shortlist)
+        diner_spec = {"set_id": "diner_check", "description": "Classic diner with booths and tables", "zones": []}
+        diner_shortlist = {a.filename for a in self.idx.shortlist_for_spec(diner_spec, max_items=55)}
+        self.assertNotIn("restaurant_table.glb", diner_shortlist)
+        self.assertNotIn("restaurant_table2.glb", diner_shortlist)
 
-        # Restaurant rooms still permit restaurant_table.glb
-        diner_tbl, m_diner = self.idx.resolve_asset("restaurant_table.glb", label="Diner booth table", role="furniture", allow_restaurant_table=True)
+        for bundled in ("restaurant_table.glb", "restaurant_table2.glb"):
+            for allow_flag in (False, True):
+                tbl, m_tbl = self.idx.resolve_asset(bundled, label="Dining table", role="furniture", allow_restaurant_table=allow_flag)
+                self.assertIsNotNone(tbl)
+                self.assertEqual(m_tbl, "curated_remap")
+                self.assertEqual(tbl.filename, "ikea_table.glb")
+
+        # Restaurant rooms still permit restaurant_table3.glb (booth table)
+        diner_tbl, m_diner = self.idx.resolve_asset("restaurant_table3.glb", label="Diner booth table", role="furniture", allow_restaurant_table=True)
         self.assertIsNotNone(diner_tbl)
         self.assertEqual(m_diner, "exact")
-        self.assertEqual(diner_tbl.filename, "restaurant_table.glb")
+        self.assertEqual(diner_tbl.filename, "restaurant_table3.glb")
 
     def test_hallucinated_furniture_asset_falls_back_to_label_match(self) -> None:
         tbl, mode = self.idx.resolve_asset(
@@ -344,6 +352,92 @@ class TestCatalogIndex(unittest.TestCase):
         shortlist_names = {a.filename for a in self.idx.shortlist_for_spec(salon_spec, max_items=55)}
         self.assertIn("wooden_table.glb", shortlist_names)
         self.assertIn("chandelier.glb", shortlist_names)
+
+    def test_on_surface_blocks_floor_furniture_and_routes_mislabeled_props(self) -> None:
+        cases = [
+            ("Desk Phone", "office_phone2.glb"),
+            ("Desk Clock", "desk_clock.glb"),
+            ("Desk Book Stack", "book_stack.glb"),
+            ("Coffee Table Books", "book_stack.glb"),
+        ]
+        for label, expected_fn in cases:
+            asset, mode = self.idx.resolve_asset(None, label=label, role="furniture", on_surface=True)
+            self.assertIsNotNone(asset, f"Expected prop match for on_surface '{label}'")
+            self.assertEqual(mode, "label_match")
+            self.assertEqual(asset.filename, expected_fn)
+
+        # Explicit floor-furniture asset_id on a surface must be rejected / rerouted
+        phone_a, phone_m = self.idx.resolve_asset("executive_desk.glb", label="Desk Phone", role="furniture", on_surface=True)
+        self.assertIsNotNone(phone_a)
+        self.assertEqual(phone_m, "label_match")
+        self.assertEqual(phone_a.filename, "office_phone2.glb")
+
+        unk_a, unk_m = self.idx.resolve_asset("coffee_table.glb", label="Mystery Brass Sculpture", role="furniture", on_surface=True)
+        self.assertIsNone(unk_a)
+        self.assertEqual(unk_m, "primitive_proxy")
+
+    def test_kitchen_security_and_broadcast_auto_match(self) -> None:
+        cases = [
+            ("Double-Door Stainless Reach-In Refrigerators", "furniture", "", "fridge.glb"),
+            ("Commercial Gas Range", "furniture", "", "range_gas_oven.glb"),
+            ("Sloped Brushed-Stainless Exhaust Hood Vent", "wall_fixture", "", "range_hood.glb"),
+            ("Tall matte-black steel server and DVR equipment rack", "furniture", "", "server_rack.glb"),
+            ("Wall-Mounted Live-Feed TV Monitor", "hero_prop", "", "tv.glb"),
+            ("Wall-Mounted Live-Feed TV Monitor", "wall_fixture", "", "tv.glb"),
+            ("Equipment Tower", "furniture", "server_rack_north", "server_rack.glb"),
+        ]
+        for label, role, placement_id, expected_fn in cases:
+            asset, mode = self.idx.resolve_asset(None, label=label, placement_id=placement_id, role=role)
+            self.assertIsNotNone(asset, f"Expected match for '{label}' ({role}, {placement_id})")
+            self.assertEqual(mode, "label_match")
+            self.assertEqual(asset.filename, expected_fn)
+
+        for spec_tokens_kw, required in [
+            ("commercial kitchen cookline restaurant chef", {"range_gas_oven.glb", "range_hood.glb", "fridge.glb", "kitchen_cabinets.glb", "kitchen_sink.glb"}),
+            ("security control cctv server surveillance", {"server_rack.glb", "tv.glb", "cctv.glb"}),
+            ("backstage broadcast green room vanity studio", {"tv.glb", "mirror.glb", "on_air_sign.glb", "blue_sofa.glb"}),
+            ("underground concrete parking garage sedans vehicles", {"car2.glb", "car4.glb"}),
+        ]:
+            names = {a.filename for a in self.idx.shortlist_for_spec({"set_id": "t", "description": spec_tokens_kw}, max_items=55)}
+            self.assertTrue(required.issubset(names), f"Missing {required - names} for '{spec_tokens_kw}'")
+
+    def test_vehicle_auto_match_and_subway_exclusion(self) -> None:
+        sedan, m1 = self.idx.resolve_asset(None, label="Parked Sedan", role="furniture")
+        self.assertIsNotNone(sedan)
+        self.assertEqual(m1, "label_match")
+        self.assertEqual(sedan.filename, "car2.glb")
+
+        suv, m2 = self.idx.resolve_asset(None, label="Black SUV", role="furniture")
+        self.assertIsNotNone(suv)
+        self.assertEqual(m2, "label_match")
+        self.assertEqual(suv.filename, "car4.glb")
+
+        bench, _m3 = self.idx.resolve_asset(None, label="Subway Car Bench", role="furniture")
+        if bench is not None:
+            self.assertNotEqual(bench.category, "vehicle")
+
+    def test_prison_and_bathroom_auto_match(self) -> None:
+        bunk, m_bunk = self.idx.resolve_asset(None, label="Steel Double Bunk Bed Frame", role="furniture")
+        self.assertIsNone(bunk)
+        self.assertEqual(m_bunk, "primitive_proxy")
+
+        cot, m_cot = self.idx.resolve_asset(None, label="Single Steel Cot", role="furniture")
+        self.assertIsNotNone(cot)
+        self.assertEqual(m_cot, "label_match")
+        self.assertEqual(cot.filename, "single_bed.glb")
+
+        toilet, m_toilet = self.idx.resolve_asset(None, label="Stainless Steel Toilet-Sink Combo Unit", role="furniture")
+        self.assertIsNotNone(toilet)
+        self.assertEqual(m_toilet, "label_match")
+        self.assertEqual(toilet.filename, "toilet.glb")
+
+        sink, m_sink = self.idx.resolve_asset(None, label="Bathroom Pedestal Sink", role="furniture")
+        self.assertIsNotNone(sink)
+        self.assertEqual(m_sink, "label_match")
+        self.assertEqual(sink.filename, "washbasin_pedestal.glb")
+
+        sl = {a.filename for a in self.idx.shortlist_for_spec({"set_id": "prison_cell", "description": "prison cell toilet"}, max_items=55)}
+        self.assertTrue({"toilet.glb", "washbasin_pedestal.glb", "mirror.glb"}.issubset(sl))
 
 
 if __name__ == "__main__":

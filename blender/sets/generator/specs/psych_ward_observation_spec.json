@@ -7,97 +7,85 @@
     7.0,
     2.7
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Clean clinical plaster wall with safety glass pane with one way mirror pane",
-    "south": "Clean clinical plaster wall with safety glass pane with entrance door",
-    "east": "Clean clinical plaster wall with safety glass pane with recording equipment rack",
-    "west": "Clean clinical plaster wall with safety glass pane with solid wall"
+    "north": "Clinical padded observation cell wall with wide safety-glass interior observation window looking onto the clinician's post",
+    "south": "Clinical painted plaster wall with reinforced steel corridor entry door",
+    "east": "Neutral quilted soft-padded wall panels with a flush institutional steel door",
+    "west": "Neutral quilted soft-padded clinical wall panels with subtle wall-mounted intercom speaker"
   },
   "zones": [
     {
-      "id": "observer_at_mirror_zone",
+      "id": "observer_at_desk_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "north",
+      "wall": "center",
+      "role": "evaluator",
+      "description": "Psychiatrist seated at the compact observation desk taking notes while watching the window."
+    },
+    {
+      "id": "patient_seated_zone",
+      "posture": "seated",
+      "furniture": "chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "patient",
+      "description": "Patient seated on the bolted institutional chair or floor mattress facing the observer."
+    },
+    {
+      "id": "observer_at_window_zone",
+      "posture": "standing",
+      "furniture": "window sill area",
+      "facing": "north",
+      "wall": "north",
+      "role": "observer",
+      "description": "Standing right against the safety-glass observation window watching closely."
+    },
+    {
+      "id": "patient_pacing_zone",
       "posture": "standing",
       "furniture": "floor area",
-      "facing": "north",
-      "wall": "south",
-      "role": "observer",
-      "description": "Standing at the one-way mirror peering into the adjacent room."
+      "facing": "south",
+      "wall": "center",
+      "role": "patient",
+      "description": "Standing in the bare padded center of the room pacing back and forth."
     },
     {
-      "id": "recording_tech_zone",
-      "posture": "seated",
-      "furniture": "floor area",
-      "facing": "north",
-      "wall": "south",
-      "role": "operator",
-      "description": "Seated at the observation console monitoring audio/video."
-    },
-    {
-      "id": "door_threshold_zone",
+      "id": "obs_door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "At the dark observation room door."
-    },
-    {
-      "id": "patient_corner_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "patient_pacing_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "patient_at_window_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "patient_door_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "observer_at_desk_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the reinforced steel corridor entrance door."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$EVALUATION_CLIPBOARD",
       "placement_type": "surface",
-      "zone": "primary_station_zone",
-      "surface": "primary_surface",
+      "zone": "observer_at_desk_zone",
+      "surface": "observation_desk",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Clinical aluminum clipboard holding psychiatric evaluation observation logs and a black pen",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$PLASTIC_WATER_CUP",
+      "placement_type": "surface",
+      "zone": "observer_at_desk_zone",
+      "surface": "observation_desk",
+      "character": null,
+      "prompt": "Translucent pale institutional plastic water cup beside a small folded paper dossier",
+      "role": "atmosphere"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching warm fluorescent"
+    "ambient": "0.28 lux sterile cool institutional fill",
+    "key": "0.85 lux harsh overhead fluorescent ceiling panels in both cell and observation post",
+    "fill": "0.35 lux pale linoleum floor bounce",
+    "practical": "Flush ceiling fluorescent fixtures and dim monitor glow at observation desk"
   },
   "compatible_archetypes": [
     "monologue_solo",
@@ -106,7 +94,7 @@
     "threshold_2p"
   ],
   "cinematic_trope": "observation_room",
-  "lighting_preset": "psych_ward_observation",
+  "lighting_preset": "hospital_clinical",
   "dressing_kits": [
     "psych_ward_observation_kit",
     "architectural_trim"

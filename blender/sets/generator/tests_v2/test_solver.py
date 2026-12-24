@@ -2286,6 +2286,231 @@ class TestSolver(unittest.TestCase):
         self.assertEqual(tray.surface_parent_id, "service_table")
         self.assertGreater(tray.location_xyz[2], 0.5)
 
+    def test_on_surface_mislabeled_furniture_props_resolve_to_prop_assets(self) -> None:
+        raw = {
+            "set_id": "exec_surface_regression",
+            "room": {"dimensions_m": [6.5, 7.0, 3.0], "ceiling_type": "flat"},
+            "openings": [{"id": "door_s", "kind": "door", "wall": "south", "offset_along_m": 0.0}],
+            "placements": [
+                {
+                    "id": "executive_desk",
+                    "label": "Executive Desk",
+                    "role": "furniture",
+                    "asset_id": "executive_desk.glb",
+                    "anchor": {"mode": "floor", "x_m": 0.0, "y_m": 1.6, "facing": "south"},
+                },
+                {
+                    "id": "coffee_table",
+                    "label": "Coffee Table",
+                    "role": "furniture",
+                    "asset_id": "coffee_table.glb",
+                    "anchor": {"mode": "floor", "x_m": 0.0, "y_m": -1.2, "facing": "north"},
+                },
+                {
+                    "id": "desk_phone",
+                    "label": "Desk Phone",
+                    "role": "furniture",
+                    "anchor": {"mode": "on_surface", "parent_id": "executive_desk", "region": "center"},
+                },
+                {
+                    "id": "desk_clock_prop",
+                    "label": "Desk Clock",
+                    "role": "furniture",
+                    "anchor": {"mode": "on_surface", "parent_id": "executive_desk", "region": "left"},
+                },
+                {
+                    "id": "coffee_table_books",
+                    "label": "Coffee Table Books",
+                    "role": "furniture",
+                    "anchor": {"mode": "on_surface", "parent_id": "coffee_table", "region": "center"},
+                },
+            ],
+            "action_zones": [],
+            "lighting": {"preset": "warm_indoors", "time_of_day": "day", "contrast_ratio": "balanced"},
+        }
+        bp, errs = parse_blueprint(raw)
+        self.assertEqual(errs, [])
+        assert bp is not None
+        res = solve_blueprint(bp, catalog=self.catalog)
+        self.assertEqual(res.hard_errors, [])
+        assert res.solved is not None
+        by_id = {p.id: p for p in res.solved.placements}
+        self.assertEqual(by_id["desk_phone"].asset_id, "office_phone2.glb")
+        self.assertEqual(by_id["desk_clock_prop"].asset_id, "desk_clock.glb")
+        self.assertEqual(by_id["coffee_table_books"].asset_id, "book_stack.glb")
+
+    def test_rectangular_table_rotates_90_to_preserve_long_axis(self) -> None:
+        raw = {
+            "set_id": "boardroom_table_orient",
+            "room": {"dimensions_m": [7.5, 8.5, 3.2], "ceiling_type": "flat"},
+            "openings": [{"id": "door_s", "kind": "door", "wall": "south", "offset_along_m": 1.8}],
+            "placements": [
+                {
+                    "id": "conference_table",
+                    "label": "Walnut Conference Table",
+                    "role": "furniture",
+                    "asset_id": "wooden_table.glb",
+                    "target_dims_m": [1.4, 4.2, 0.75],
+                    "anchor": {"mode": "floor", "x_m": 0.0, "y_m": 0.0, "facing": "south"},
+                }
+            ],
+            "action_zones": [],
+            "lighting": {"preset": "office_day", "time_of_day": "day", "contrast_ratio": "balanced"},
+        }
+        bp, errs = parse_blueprint(raw)
+        self.assertEqual(errs, [])
+        assert bp is not None
+        res = solve_blueprint(bp, catalog=self.catalog)
+        self.assertEqual(res.hard_errors, [])
+        assert res.solved is not None
+        tbl = res.solved.placements[0]
+        self.assertEqual(tbl.asset_id, "wooden_table.glb")
+        # Local dims swapped to align native X-long wooden_table.glb with N-S target, rotated +90 deg
+        self.assertAlmostEqual(tbl.dims_m[0], 4.2, places=2)
+        self.assertAlmostEqual(tbl.dims_m[1], 1.4, places=2)
+        self.assertEqual(tbl.compass_deg % 180.0, 90.0)
+        self.assertTrue(any("Rotated rectangular table 'conference_table'" in f for f in res.auto_fixes))
+
+    def test_is_desk_strict_word_boundary_and_exclusions(self) -> None:
+        raw = {
+            "set_id": "is_desk_strict_test",
+            "room": {"dimensions_m": [7.0, 7.5, 3.0], "ceiling_type": "flat"},
+            "openings": [{"id": "door_s", "kind": "door", "wall": "south", "offset_along_m": 1.8}],
+            "placements": [
+                {
+                    "id": "executive_desk",
+                    "label": "Executive Desk",
+                    "role": "furniture",
+                    "asset_id": "executive_desk.glb",
+                    "anchor": {"mode": "floor", "x_m": 0.0, "y_m": 1.8, "facing": "south"},
+                },
+                {
+                    "id": "operator_console",
+                    "label": "Wide dark CCTV operator console desk",
+                    "role": "furniture",
+                    "asset_id": "computer_desk.glb",
+                    "anchor": {"mode": "floor", "x_m": -1.8, "y_m": -1.0, "facing": "south"},
+                },
+                {
+                    "id": "review_chair",
+                    "label": "Rolling mesh swivel chair at review desk",
+                    "role": "furniture",
+                    "asset_id": "office_chair.glb",
+                    "anchor": {"mode": "relative_to", "target_id": "executive_desk", "relation": "in_front_of", "distance_m": 0.45},
+                },
+                {
+                    "id": "handheld_radio",
+                    "label": "Two-way radio in small desktop charging cradle",
+                    "role": "hero_prop",
+                    "asset_id": "walkie_talkie.glb",
+                    "anchor": {"mode": "on_surface", "parent_id": "executive_desk", "region": "left"},
+                },
+                {
+                    "id": "review_monitor",
+                    "label": "Secondary desktop LCD review monitor",
+                    "role": "dynamic_prop",
+                    "asset_id": "desktop_monitor.glb",
+                    "anchor": {"mode": "on_surface", "parent_id": "executive_desk", "region": "right"},
+                },
+            ],
+            "action_zones": [],
+            "lighting": {"preset": "office_day", "time_of_day": "day", "contrast_ratio": "balanced"},
+        }
+        bp, errs = parse_blueprint(raw)
+        self.assertEqual(errs, [])
+        assert bp is not None
+        res = solve_blueprint(bp, catalog=self.catalog)
+        self.assertEqual(res.hard_errors, [])
+        assert res.solved is not None
+        by_id = {p.id: p for p in res.solved.placements}
+        self.assertTrue(by_id["executive_desk"].is_desk)
+        self.assertFalse(by_id["operator_console"].is_desk)
+        self.assertFalse(by_id["review_chair"].is_desk)
+        self.assertFalse(by_id["handheld_radio"].is_desk)
+        self.assertFalse(by_id["review_monitor"].is_desk)
+
+    def test_exhaust_hood_stays_on_cookline_wall_and_uses_stainless_material(self) -> None:
+        raw = {
+            "set_id": "kitchen_hood_z_test",
+            "room": {"dimensions_m": [7.5, 7.5, 3.2], "ceiling_type": "flat"},
+            "openings": [{"id": "service_doors", "kind": "door", "wall": "south", "offset_along_m": 2.0}],
+            "placements": [
+                {
+                    "id": "commercial_range_w",
+                    "label": "Commercial Gas Range West",
+                    "role": "furniture",
+                    "asset_id": "range_gas_oven.glb",
+                    "target_dims_m": [1.6, 0.85, 1.35],
+                    "anchor": {"mode": "wall", "wall": "north", "offset_along_m": -0.95, "z_from_floor_m": 0.0},
+                },
+                {
+                    "id": "commercial_range_e",
+                    "label": "Commercial Gas Range East",
+                    "role": "furniture",
+                    "asset_id": "range_gas_oven.glb",
+                    "target_dims_m": [1.6, 0.85, 1.35],
+                    "anchor": {"mode": "wall", "wall": "north", "offset_along_m": 0.95, "z_from_floor_m": 0.0},
+                },
+                {
+                    "id": "exhaust_hood",
+                    "label": "Wide Sloped Stainless Exhaust Hood",
+                    "role": "wall_fixture",
+                    "asset_id": None,
+                    "proxy_dims_m": [3.8, 1.1, 0.76],
+                    "anchor": {"mode": "wall", "wall": "north", "offset_along_m": 0.0, "z_from_floor_m": 1.98},
+                },
+            ],
+            "action_zones": [],
+            "lighting": {"preset": "fluorescent_office", "time_of_day": "night", "contrast_ratio": "balanced"},
+        }
+        bp, errs = parse_blueprint(raw)
+        self.assertEqual(errs, [])
+        assert bp is not None
+        res = solve_blueprint(bp, catalog=self.catalog)
+        self.assertEqual(res.hard_errors, [])
+        assert res.solved is not None
+        by_id = {p.id: p for p in res.solved.placements}
+        hood = by_id["exhaust_hood"]
+        # Must remain mounted on the north wall (+Y) directly above the ranges
+        self.assertGreater(hood.location_xyz[1], 2.5)
+        self.assertEqual(hood.compass_deg, 180.0)
+        self.assertAlmostEqual(hood.desired_bottom_z, 1.98, places=2)
+        rgb, rough, metallic = infer_semantic_material_params("", "Wide Sloped Stainless Exhaust Hood", role="wall_fixture")
+        self.assertGreaterEqual(metallic, 0.8)
+        self.assertLessEqual(rough, 0.35)
+        self.assertTrue(len(rgb) == 3)
+
+    def test_wall_anchored_bunk_bed_auto_aligned_lengthwise(self) -> None:
+        raw = {
+            "set_id": "prison_bunk_align_test",
+            "room": {"dimensions_m": [3.0, 3.5, 2.8], "ceiling_type": "flat"},
+            "openings": [{"id": "south_bars_opening", "kind": "archway", "wall": "south", "offset_along_m": 0.0, "width_m": 2.6, "height_m": 2.66}],
+            "placements": [
+                {
+                    "id": "bunk_bed",
+                    "label": "Steel Double Bunk Bed Frame",
+                    "role": "furniture",
+                    "asset_id": None,
+                    "proxy_dims_m": [0.90, 2.00, 1.72],
+                    "anchor": {"mode": "wall", "wall": "east", "offset_along_m": 0.5, "gap_from_wall_m": 0.02, "facing": "west"},
+                },
+            ],
+            "action_zones": [],
+            "lighting": {"preset": "interrogation_box", "time_of_day": "day", "contrast_ratio": "dramatic_3_to_1"},
+        }
+        bp, errs = parse_blueprint(raw)
+        self.assertEqual(errs, [])
+        assert bp is not None
+        res = solve_blueprint(bp, catalog=self.catalog)
+        self.assertEqual(res.hard_errors, [])
+        assert res.solved is not None
+        by_id = {p.id: p for p in res.solved.placements}
+        bunk = by_id["bunk_bed"]
+        self.assertEqual(bunk.dims_m[0], 2.0)
+        self.assertEqual(bunk.dims_m[1], 0.9)
+        self.assertGreater(bunk.location_xyz[0], 0.95)
+        self.assertTrue(any("Aligned wall-anchored bunk 'bunk_bed'" in f for f in res.auto_fixes))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,30 +7,49 @@
     6.0,
     2.8
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Secondary closed door at end of hallway with interior room threshold",
-    "south": "Front entry door (slightly east of center) plus with exterior entrance door",
-    "east": "Console table + wall mirror in the foyer area with solid wall with fixtures",
-    "west": "Full, no openings \u2014 stair backs against it with solid wall with doors"
+    "north": "Painted residential drywall with a closed paneled interior door leading deeper into the house",
+    "south": "Exterior residential front entry door slightly east of center with narrow frosted glass sidelight",
+    "east": "Painted residential drywall with a narrow wooden console table beneath a framed wall mirror and a closed mid-hallway interior door",
+    "west": "Full interior stair wall with a wooden staircase ascending northward along the west side"
   },
   "zones": [
     {
-      "id": "foyer_threshold_zone",
+      "id": "front_door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "Standing at the front entrance door looking down hallway."
+      "description": "Standing at the south front entry door threshold looking north down the foyer."
     },
     {
       "id": "hallway_mid_zone",
       "posture": "standing",
       "furniture": "floor area",
       "facing": "south",
-      "wall": "north",
+      "wall": "center",
       "role": "resident",
-      "description": "Mid-hallway encounter facing toward the entrance."
+      "description": "Standing mid-hallway between the staircase and east console table."
+    },
+    {
+      "id": "stairs_bottom_zone",
+      "posture": "standing",
+      "furniture": "staircase",
+      "facing": "east",
+      "wall": "west",
+      "role": "resident",
+      "description": "Standing at the foot of the wooden stairs along the west wall."
+    },
+    {
+      "id": "console_zone",
+      "posture": "standing",
+      "furniture": "console table",
+      "facing": "east",
+      "wall": "east",
+      "role": "observer",
+      "description": "Standing at the east console table beneath the framed wall mirror."
     },
     {
       "id": "inner_door_zone",
@@ -39,65 +58,42 @@
       "facing": "south",
       "wall": "north",
       "role": "exit",
-      "description": "At the interior door leading deeper into the building."
-    },
-    {
-      "id": "front_door_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "stairs_bottom_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "stairs_seated_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "console_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the closed north interior hallway door."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$KEY_BOWL",
       "placement_type": "surface",
-      "zone": "primary_station_zone",
-      "surface": "primary_surface",
+      "zone": "console_zone",
+      "surface": "console_table",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Shallow ceramic catch-all bowl holding brass house keys on the foyer console table",
+      "role": "plot_device"
+    },
+    {
+      "id": "$MAIL_STACK",
+      "placement_type": "surface",
+      "zone": "console_zone",
+      "surface": "console_table",
+      "character": null,
+      "prompt": "Neat stack of sealed envelopes with a single opened notice on top on the console table",
+      "role": "solving_clue"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching pendant warm practical"
+    "ambient": "0.28 lux warm residential fill",
+    "key": "0.82 lux warm foyer pendant and subtle daylight through south door sidelight",
+    "fill": "0.35 lux recessed hallway ceiling cans",
+    "practical": "Foyer hanging pendant light and warm brass wall sconce beside mirror"
   },
   "compatible_archetypes": [
     "threshold_2p",
     "walking_corridor_2p",
-    "alley_or_back_door_2p"
+    "interior_standing_2p"
   ],
   "cinematic_trope": "corridor_hallway",
-  "lighting_preset": "house_hallway_foyer",
+  "lighting_preset": "domestic_warm",
   "dressing_kits": [
     "house_hallway_foyer_kit",
     "architectural_trim"

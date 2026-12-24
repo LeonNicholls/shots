@@ -45,9 +45,34 @@ _FLOOR_OVERLAY_RE = re.compile(
 )
 
 
+_WALL_CARDINAL_PAT = r"(?:north|south|east|west|other|remaining|side|accent)"
+
+
 def _clean_surface_style(surface: str, style: str) -> str:
     raw = str(style or "").strip()
-    if not raw or surface != "floor":
+    if not raw:
+        return raw
+    if surface == "wall":
+        readable = raw.replace("_", " ").strip()
+        low = readable.lower()
+        if re.search(rf"\b(?:{_WALL_CARDINAL_PAT}|walls?)\b", low):
+            primary = re.split(r"[,;]", readable, maxsplit=1)[0].strip()
+            primary = re.sub(
+                rf"\s+\bon\s+(?:the\s+)?{_WALL_CARDINAL_PAT}(?:[/,\s]+(?:and\s+)?{_WALL_CARDINAL_PAT})*\s+walls?\s*$",
+                "",
+                primary,
+                flags=re.IGNORECASE,
+            ).strip()
+            primary = re.sub(
+                rf"\s+\b{_WALL_CARDINAL_PAT}(?:\s+walls?)?\s*$",
+                "",
+                primary,
+                flags=re.IGNORECASE,
+            ).strip(" ,;-")
+            if primary:
+                return primary
+        return raw
+    if surface != "floor":
         return raw
     readable = raw.replace("_", " ").strip()
     low = readable.lower()

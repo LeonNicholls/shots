@@ -575,7 +575,13 @@ def main():
     if eval_dir:
         provenance = {
             "git_sha": get_git_sha(_WORKSPACE_DIR),
-            "models": resolve_overlord_models(provider=args.provider),
+            "models": resolve_overlord_models(
+                provider=args.provider,
+                planner_model=args.thinking_model,
+                builder_model=args.model,
+                vision_model=args.vision_model,
+                fast_model=args.fast_model,
+            ),
             "tier": args.tier or args.category or "custom",
             "paired_runs": 1,
         }

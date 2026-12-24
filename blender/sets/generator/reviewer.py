@@ -19,6 +19,7 @@ Only return status="REVISE" for **macro 3D staging defects**:
 2. Missing required primary furniture or mismatched room orientation (e.g., desk facing a wall instead of the door/room, missing seating).
 3. Blocked doorways, overlapping/clipped large furniture, or floating hero pieces.
 4. Broken lighting mood or severe under/over-exposure (e.g., pitch-black interior when daylight/balanced requested, or blown-out white frame).
+5. Severe prop/furniture scale anomalies (e.g., giant tabletop props or miniature furniture), obviously wrong furniture silhouettes for the room type, or unresolved critical warnings in [COMPILE REPORT] (PROP_OVERHANG_WARNING, DESK_CHAIR_FACING_WARNING, VISITOR_SEATING_WARNING, WALKABILITY_WARNING, or primary focal items missing from focal_visibility).
 
 If layout, spatial flow, zone usability, and lighting direction match the SetSpec cleanly, return status="PASS" with an empty patches list.
 When returning status="REVISE", emit minimal targeted BlueprintPatch operations in `patches` (`add`, `update`, or `remove` on `room`, `openings`, `architecture_modules`, `placements`, `action_zones`, or `lighting`)."""
@@ -252,6 +253,13 @@ def review_rendered_set(
     }
     if low_vis_zones:
         compile_summary["partial_or_hidden_zones"] = low_vis_zones
+    focal_vis = compile_report.get("focal_visibility") or {}
+    hidden_focals = [
+        fid for fid, cams in focal_vis.items()
+        if not isinstance(cams, list) or len(cams) == 0
+    ]
+    if hidden_focals:
+        compile_summary["hidden_focals"] = hidden_focals
     compact_bp = _compact_blueprint_for_review(blueprint.to_dict())
     user_prompt = (
         "Review the attached renders (CAM_master_wide, CAM_master_reverse, and CAM_plan_topdown) "

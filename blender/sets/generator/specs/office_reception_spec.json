@@ -7,107 +7,103 @@
     7.0,
     3.0
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "With inner door with back office doors and records",
-    "south": "With main entry door with main building entrance",
-    "east": "Modern corporate painted wall with reception desk trim with waiting lounge seating",
-    "west": "Modern corporate painted wall with reception desk trim with service counter and desks"
+    "north": "Dark slate accent logo wall behind the reception desk with an inner office door offset east",
+    "south": "Modern off-white corporate wall with centered glass-and-wood main entry door",
+    "east": "Modern off-white corporate painted wall with subtle framed architectural artwork",
+    "west": "Modern off-white corporate wall lined with three upholstered waiting chairs and low side tables"
   },
   "zones": [
     {
-      "id": "staff_behind_counter_zone",
+      "id": "receptionist_at_desk_zone",
       "posture": "seated",
-      "furniture": "floor area",
+      "furniture": "office chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "staff",
+      "description": "Seated behind the reception desk facing south toward incoming visitors."
+    },
+    {
+      "id": "visitor_at_desk_zone",
+      "posture": "standing",
+      "furniture": "reception desk",
+      "facing": "north",
+      "wall": "center",
+      "role": "visitor",
+      "description": "Standing in front of the reception counter signing in."
+    },
+    {
+      "id": "waiting_chair_s_zone",
+      "posture": "seated",
+      "furniture": "lounge chair",
       "facing": "east",
       "wall": "west",
-      "role": "staff",
-      "description": "Staff seated behind the reception counter facing incoming public."
-    },
-    {
-      "id": "visitor_at_counter_zone",
-      "posture": "standing",
-      "furniture": "floor area",
-      "facing": "west",
-      "wall": "east",
       "role": "visitor",
-      "description": "Visitor standing at the counter interacting with staff."
+      "description": "Seated in the south waiting chair along the west wall facing east."
     },
     {
-      "id": "waiting_bench_zone",
+      "id": "waiting_chair_n_zone",
       "posture": "seated",
-      "furniture": "floor area",
-      "facing": "west",
-      "wall": "east",
+      "furniture": "lounge chair",
+      "facing": "east",
+      "wall": "west",
       "role": "visitor",
-      "description": "Seated in the waiting lounge chairs."
+      "description": "Seated in the north waiting chair along the west wall facing east."
     },
     {
-      "id": "entrance_threshold_zone",
+      "id": "main_door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "Entering through the main lobby doors."
+      "description": "Standing at the centered south main lobby entry door."
     },
     {
-      "id": "receptionist_at_desk_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "visitor_at_desk_zone",
+      "id": "inner_door_zone",
       "posture": "standing",
-      "furniture": "specialized area",
+      "furniture": "doorway entrance threshold",
       "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "waiting_chair_S_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "waiting_chair_M_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
+      "wall": "north",
+      "role": "exit",
+      "description": "Standing at the north-east inner office door."
     }
   ],
   "hero_props": [
     {
-      "id": "$CASE_DOSSIER",
+      "id": "$VISITOR_SIGN_IN_LOG",
       "placement_type": "surface",
-      "zone": "captain_at_desk_zone",
-      "surface": "executive_desk",
+      "zone": "visitor_at_desk_zone",
+      "surface": "reception_desk",
       "character": null,
-      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "prompt": "Open dark leather-bound corporate visitor sign-in logbook with silver ballpoint pen",
       "role": "solving_clue"
     },
     {
-      "id": "$DESK_LAMP",
+      "id": "$RECEPTION_PHONE",
       "placement_type": "surface",
-      "zone": "captain_at_desk_zone",
-      "surface": "executive_desk",
+      "zone": "receptionist_at_desk_zone",
+      "surface": "reception_desk",
       "character": null,
-      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "prompt": "Multi-line matte-black office switchboard reception telephone with coiled handset",
+      "role": "plot_device"
+    },
+    {
+      "id": "$VISITOR_BADGE_TRAY",
+      "placement_type": "surface",
+      "zone": "visitor_at_desk_zone",
+      "surface": "reception_desk",
+      "character": null,
+      "prompt": "Shallow acrylic tray containing blank clipped corporate visitor security badges",
       "role": "atmosphere"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching warm fluorescent"
+    "ambient": "0.32 lux clean corporate daylight bounce",
+    "key": "0.85 lux soft recessed hospitality ceiling downlights",
+    "fill": "0.42 lux warm bounce off dark wood floor and off-white walls",
+    "practical": "Recessed ceiling cans and subtle illuminated reception desk monitor"
   },
   "compatible_archetypes": [
     "across_a_counter_2p",
@@ -116,7 +112,7 @@
     "threshold_2p"
   ],
   "cinematic_trope": "reception_lobby",
-  "lighting_preset": "office_reception",
+  "lighting_preset": "neutral_daylight",
   "dressing_kits": [
     "office_reception_kit",
     "cable_run_bundle"

@@ -41,6 +41,12 @@
       "archetype_tags": [
         "single_standing",
         "single_dramatic"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -1.8,
+        0.0
       ]
     },
     {
@@ -54,6 +60,12 @@
       ],
       "archetype_tags": [
         "single_standing"
+      ],
+      "facing_deg": 225.0,
+      "location": [
+        0.65,
+        0.4,
+        0.0
       ]
     },
     {
@@ -68,106 +80,12 @@
       "archetype_tags": [
         "single_standing",
         "doorway_threshold"
-      ]
-    },
-    {
-      "name": "anchor_cam_CAM_master_diagonal_zone",
-      "blender_name": "anchor_cam_CAM_master_diagonal",
-      "aliases": [
-        "anchor_cam_CAM_master_diagonal"
       ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_cam_CAM_master_reverse_zone",
-      "blender_name": "anchor_cam_CAM_master_reverse",
-      "aliases": [
-        "anchor_cam_CAM_master_reverse"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_cam_CAM_master_wide_zone",
-      "blender_name": "anchor_cam_CAM_master_wide",
-      "aliases": [
-        "anchor_cam_CAM_master_wide"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_cam_CAM_overhead_birdseye_zone",
-      "blender_name": "anchor_cam_CAM_overhead_birdseye",
-      "aliases": [
-        "anchor_cam_CAM_overhead_birdseye"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_cam_CAM_south_doors_zone",
-      "blender_name": "anchor_cam_CAM_south_doors",
-      "aliases": [
-        "anchor_cam_CAM_south_doors"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_target_CAM_master_diagonal_zone",
-      "blender_name": "anchor_target_CAM_master_diagonal",
-      "aliases": [
-        "anchor_target_CAM_master_diagonal"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_target_CAM_master_reverse_zone",
-      "blender_name": "anchor_target_CAM_master_reverse",
-      "aliases": [
-        "anchor_target_CAM_master_reverse"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_target_CAM_master_wide_zone",
-      "blender_name": "anchor_target_CAM_master_wide",
-      "aliases": [
-        "anchor_target_CAM_master_wide"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_target_CAM_overhead_birdseye_zone",
-      "blender_name": "anchor_target_CAM_overhead_birdseye",
-      "aliases": [
-        "anchor_target_CAM_overhead_birdseye"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_target_CAM_south_doors_zone",
-      "blender_name": "anchor_target_CAM_south_doors",
-      "aliases": [
-        "anchor_target_CAM_south_doors"
-      ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 0.0,
+      "location": [
+        0.35,
+        -3.2,
+        0.0
       ]
     },
     {
@@ -182,6 +100,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        1.45,
+        0.0
       ]
     },
     {
@@ -195,6 +119,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -0.75,
+        0.0,
+        0.0
       ]
     },
     {
@@ -209,6 +139,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.75,
+        0.0,
+        0.0
       ]
     },
     {
@@ -223,6 +159,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.2,
+        -1.0,
+        0.0
       ]
     },
     {
@@ -238,6 +180,12 @@
         "single_standing",
         "doorway_threshold",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -3.4,
+        0.0
       ]
     },
     {
@@ -253,6 +201,12 @@
         "single_standing",
         "single_dramatic",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.75,
+        0.0,
+        0.0
       ]
     },
     {
@@ -267,6 +221,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.85
       ]
     },
     {
@@ -282,6 +242,12 @@
         "single_standing",
         "doorway_threshold",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -3.2,
+        0.0
       ]
     }
   ],
@@ -345,8 +311,50 @@
       ],
       "rotation_euler_rad": [
         1.517,
-        -0.0,
+        0.0,
         -1.858
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_anesthesiologist_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A+anesthesiologist",
+      "location": [
+        -2.8,
+        -0.175,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_assistant_surgeon_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A+assistant_surgeon",
+      "location": [
+        -2.9,
+        -1.977,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        -0.0,
+        -1.168
       ]
     },
     {
@@ -357,18 +365,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_A",
       "location": [
-        0.147,
-        -0.528,
+        0.616,
+        -0.895,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        3.027
+        -0.0,
+        2.544
       ]
     },
     {
@@ -436,6 +444,132 @@
       ]
     },
     {
+      "name": "CAM_ACTOR_A_to_anesthesiologist_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anesthesiologist",
+      "location": [
+        -0.4,
+        -2.25,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        -0.0,
+        -0.108
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_to_assistant_surgeon_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "assistant_surgeon",
+      "location": [
+        -0.196,
+        -2.369,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.509,
+        0.0,
+        0.23
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_to_lead_surgeon_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lead_surgeon",
+      "location": [
+        0.196,
+        -2.369,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.509,
+        -0.0,
+        -0.23
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_ACTOR_B_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+ACTOR_B",
+      "location": [
+        2.9,
+        -1.633,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.509,
+        -0.0,
+        1.474
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_assistant_surgeon_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+assistant_surgeon",
+      "location": [
+        0.55,
+        -1.9,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.502,
+        -0.0,
+        0.278
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_circulating_nurse_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+circulating_nurse",
+      "location": [
+        0.46,
+        -2.813,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        0.457
+      ]
+    },
+    {
       "name": "CAM_ACTOR_ACTOR_CU",
       "type": "CU",
       "use_for": [
@@ -447,14 +581,35 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_ACTOR",
       "location": [
-        0.082,
-        -0.748,
+        0.627,
+        -0.968,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
-        -0.46
+        -0.017
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+door",
+      "location": [
+        2.9,
+        -1.972,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.514,
+        0.0,
+        1.389
       ]
     },
     {
@@ -476,6 +631,27 @@
         1.571,
         0.0,
         -0.927
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_patient_table_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+patient_table",
+      "location": [
+        1.268,
+        -1.333,
+        2.58
+      ],
+      "rotation_euler_rad": [
+        1.262,
+        0.0,
+        0.552
       ]
     },
     {
@@ -501,6 +677,27 @@
       ]
     },
     {
+      "name": "CAM_ACTOR_ACTOR_scrub_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+scrub_door",
+      "location": [
+        2.9,
+        -1.898,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.514,
+        0.0,
+        1.38
+      ]
+    },
+    {
       "name": "CAM_ACTOR_ACTOR_to_ACTOR_A_OTS",
       "type": "OTS",
       "use_for": [
@@ -522,24 +719,129 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_B_assistant_surgeon_two_shot",
-      "type": "2S",
+      "name": "CAM_ACTOR_ACTOR_to_ACTOR_B_OTS",
+      "type": "OTS",
       "use_for": [
         "dialogue_exchange",
-        "establishing"
+        "confrontation"
       ],
-      "lens_mm": 35.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_B+assistant_surgeon",
+      "target_zone": "ACTOR_B",
       "location": [
-        -2.848,
-        -2.51,
-        1.73
+        1.086,
+        0.815,
+        1.63
       ],
       "rotation_euler_rad": [
-        1.517,
+        1.534,
+        0.0,
+        2.96
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_to_assistant_surgeon_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "assistant_surgeon",
+      "location": [
+        1.193,
+        0.139,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.494,
         -0.0,
-        -1.24
+        1.642
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_to_circulating_nurse_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "circulating_nurse",
+      "location": [
+        1.23,
+        0.239,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.53,
+        -0.0,
+        1.918
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_to_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        1.12,
+        0.776,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.536,
+        0.0,
+        2.88
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_to_patient_table_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_table",
+      "location": [
+        1.116,
+        0.217,
+        1.295
+      ],
+      "rotation_euler_rad": [
+        2.309,
+        0.0,
+        1.763
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_to_scrub_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "scrub_door",
+      "location": [
+        1.124,
+        0.772,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.534,
+        0.0,
+        2.866
       ]
     },
     {
@@ -554,14 +856,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_B",
       "location": [
-        -0.297,
-        -1.995,
+        0.736,
+        -1.888,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        -2.649
+        -0.0,
+        2.856
       ]
     },
     {
@@ -608,7 +910,7 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_B_to_assistant_surgeon_OTS",
+      "name": "CAM_ACTOR_B_to_ACTOR_ACTOR_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -616,16 +918,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "assistant_surgeon",
+      "target_zone": "ACTOR_ACTOR",
       "location": [
-        0.118,
-        -3.5,
+        0.711,
+        -3.4,
         1.63
       ],
       "rotation_euler_rad": [
-        1.529,
+        1.531,
         0.0,
-        0.243
+        0.016
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_to_lead_surgeon_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lead_surgeon",
+      "location": [
+        0.691,
+        -3.4,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.527,
+        -0.0,
+        -0.017
+      ]
+    },
+    {
+      "name": "CAM_anesthesiologist_assistant_surgeon_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anesthesiologist+assistant_surgeon",
+      "location": [
+        1.8,
+        -0.4,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.51,
+        0.0,
+        1.093
       ]
     },
     {
@@ -650,6 +994,27 @@
       ]
     },
     {
+      "name": "CAM_anesthesiologist_circulating_nurse_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anesthesiologist+circulating_nurse",
+      "location": [
+        0.983,
+        -1.646,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        0.839
+      ]
+    },
+    {
       "name": "CAM_anesthesiologist_CU",
       "type": "CU",
       "use_for": [
@@ -661,14 +1026,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "anesthesiologist",
       "location": [
-        -0.241,
-        0.505,
-        1.58
+        0.22,
+        0.63,
+        2.06
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        -0.25
+        1.056,
+        -0.0,
+        0.262
       ]
     },
     {
@@ -690,6 +1055,27 @@
         1.571,
         0.0,
         -0.142
+      ]
+    },
+    {
+      "name": "CAM_anesthesiologist_patient_table_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anesthesiologist+patient_table",
+      "location": [
+        2.521,
+        0.725,
+        2.58
+      ],
+      "rotation_euler_rad": [
+        1.347,
+        0.0,
+        1.571
       ]
     },
     {
@@ -715,6 +1101,27 @@
       ]
     },
     {
+      "name": "CAM_anesthesiologist_to_ACTOR_A_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        -0.4,
+        1.9,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        0.0,
+        -3.034
+      ]
+    },
+    {
       "name": "CAM_anesthesiologist_to_assistant_OTS",
       "type": "OTS",
       "use_for": [
@@ -733,6 +1140,69 @@
         1.5,
         0.0,
         2.474
+      ]
+    },
+    {
+      "name": "CAM_anesthesiologist_to_assistant_surgeon_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "assistant_surgeon",
+      "location": [
+        0.562,
+        1.666,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.5,
+        0.0,
+        2.474
+      ]
+    },
+    {
+      "name": "CAM_anesthesiologist_to_circulating_nurse_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "circulating_nurse",
+      "location": [
+        0.598,
+        1.518,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        -0.0,
+        2.303
+      ]
+    },
+    {
+      "name": "CAM_anesthesiologist_to_patient_table_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_table",
+      "location": [
+        0.4,
+        1.838,
+        1.402
+      ],
+      "rotation_euler_rad": [
+        -1.113,
+        3.142,
+        -0.214
       ]
     },
     {
@@ -808,18 +1278,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "assistant_surgeon",
       "location": [
-        -0.519,
-        -1.348,
+        -0.118,
+        0.743,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        0.17
+        -0.0,
+        2.437
       ]
     },
     {
@@ -866,7 +1336,7 @@
       ]
     },
     {
-      "name": "CAM_assistant_surgeon_to_ACTOR_B_OTS",
+      "name": "CAM_assistant_surgeon_to_ACTOR_A_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -874,16 +1344,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_B",
+      "target_zone": "ACTOR_A",
       "location": [
-        -1.275,
-        0.296,
+        -1.292,
+        0.262,
         1.63
       ],
       "rotation_euler_rad": [
-        1.532,
+        1.509,
+        -0.0,
+        -2.582
+      ]
+    },
+    {
+      "name": "CAM_assistant_surgeon_to_ACTOR_ACTOR_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        -1.073,
+        -0.508,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.494,
         0.0,
-        -2.707
+        -1.086
+      ]
+    },
+    {
+      "name": "CAM_assistant_surgeon_to_anesthesiologist_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anesthesiologist",
+      "location": [
+        -0.601,
+        -0.583,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.5,
+        -0.0,
+        -0.288
       ]
     },
     {
@@ -919,35 +1431,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "circulating_nurse",
       "location": [
-        -0.992,
-        -0.358,
+        -1.134,
+        -0.143,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
-        2.059
-      ]
-    },
-    {
-      "name": "CAM_circulating_nurse_lead_surgeon_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "circulating_nurse+lead_surgeon",
-      "location": [
-        -1.624,
-        2.152,
-        1.73
-      ],
-      "rotation_euler_rad": [
-        1.517,
-        -0.0,
-        -2.815
+        2.248
       ]
     },
     {
@@ -994,7 +1485,7 @@
       ]
     },
     {
-      "name": "CAM_circulating_nurse_to_lead_surgeon_OTS",
+      "name": "CAM_circulating_nurse_to_ACTOR_ACTOR_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1002,16 +1493,37 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "lead_surgeon",
+      "target_zone": "ACTOR_ACTOR",
       "location": [
-        -2.755,
-        -0.766,
+        -2.428,
+        -1.557,
         1.63
       ],
       "rotation_euler_rad": [
-        1.529,
+        1.53,
+        -0.0,
+        -1.004
+      ]
+    },
+    {
+      "name": "CAM_circulating_nurse_to_anesthesiologist_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anesthesiologist",
+      "location": [
+        -2.203,
+        -1.602,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
         0.0,
-        -1.356
+        -0.625
       ]
     },
     {
@@ -1026,14 +1538,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "door",
       "location": [
-        0.15,
-        -2.25,
+        0.506,
+        -2.129,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
-        3.012
+        2.763
       ]
     },
     {
@@ -1080,6 +1592,90 @@
       ]
     },
     {
+      "name": "CAM_door_to_ACTOR_ACTOR_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        0.318,
+        -3.4,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        -0.0,
+        -0.087
+      ]
+    },
+    {
+      "name": "CAM_door_to_lead_surgeon_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lead_surgeon",
+      "location": [
+        0.294,
+        -3.4,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.527,
+        0.0,
+        -0.133
+      ]
+    },
+    {
+      "name": "CAM_lead_surgeon_ACTOR_A_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lead_surgeon+ACTOR_A",
+      "location": [
+        2.9,
+        -1.977,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        0.0,
+        1.168
+      ]
+    },
+    {
+      "name": "CAM_lead_surgeon_ACTOR_B_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lead_surgeon+ACTOR_B",
+      "location": [
+        2.9,
+        -1.947,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.508,
+        0.0,
+        1.424
+      ]
+    },
+    {
       "name": "CAM_lead_surgeon_CU",
       "type": "CU",
       "use_for": [
@@ -1091,14 +1687,35 @@
       "sensor_width_mm": 36.0,
       "target_zone": "lead_surgeon",
       "location": [
-        -0.599,
-        -0.225,
+        0.656,
+        -1.365,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        -1.406
+        -0.0,
+        -0.069
+      ]
+    },
+    {
+      "name": "CAM_lead_surgeon_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lead_surgeon+door",
+      "location": [
+        2.9,
+        -2.303,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.513,
+        -0.0,
+        1.336
       ]
     },
     {
@@ -1145,7 +1762,28 @@
       ]
     },
     {
-      "name": "CAM_lead_surgeon_to_circulating_nurse_OTS",
+      "name": "CAM_lead_surgeon_scrub_door_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lead_surgeon+scrub_door",
+      "location": [
+        2.9,
+        -2.239,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.513,
+        -0.0,
+        1.323
+      ]
+    },
+    {
+      "name": "CAM_lead_surgeon_to_ACTOR_A_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1153,16 +1791,79 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "circulating_nurse",
+      "target_zone": "ACTOR_A",
       "location": [
-        1.048,
-        0.523,
+        1.292,
+        0.262,
         1.63
       ],
       "rotation_euler_rad": [
-        1.529,
+        1.509,
         0.0,
-        2.009
+        2.582
+      ]
+    },
+    {
+      "name": "CAM_lead_surgeon_to_ACTOR_B_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        1.203,
+        0.397,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.53,
+        0.0,
+        2.909
+      ]
+    },
+    {
+      "name": "CAM_lead_surgeon_to_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        1.238,
+        0.353,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.533,
+        -0.0,
+        2.823
+      ]
+    },
+    {
+      "name": "CAM_lead_surgeon_to_scrub_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "scrub_door",
+      "location": [
+        1.242,
+        0.347,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        0.0,
+        2.805
       ]
     },
     {
@@ -1261,18 +1962,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "patient_table",
       "location": [
-        0.15,
-        1.15,
-        2.43
+        0.22,
+        0.82,
+        1.95
       ],
       "rotation_euler_rad": [
-        1.571,
-        -0.0,
-        3.012
+        -1.056,
+        -3.142,
+        -0.262
       ]
     },
     {
@@ -1319,6 +2020,48 @@
       ]
     },
     {
+      "name": "CAM_patient_table_to_ACTOR_ACTOR_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        -0.046,
+        -0.498,
+        2.815
+      ],
+      "rotation_euler_rad": [
+        0.705,
+        0.0,
+        -0.66
+      ]
+    },
+    {
+      "name": "CAM_patient_table_to_anesthesiologist_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "anesthesiologist",
+      "location": [
+        0.4,
+        -0.388,
+        2.708
+      ],
+      "rotation_euler_rad": [
+        0.993,
+        -0.0,
+        0.214
+      ]
+    },
+    {
       "name": "CAM_scrub_door_CU",
       "type": "CU",
       "use_for": [
@@ -1330,14 +2073,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "scrub_door",
       "location": [
-        0.15,
-        -2.05,
+        0.522,
+        -1.936,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
-        3.012
+        2.75
       ]
     },
     {
@@ -1384,6 +2127,48 @@
       ]
     },
     {
+      "name": "CAM_scrub_door_to_ACTOR_ACTOR_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        0.314,
+        -3.4,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
+        -0.0,
+        -0.088
+      ]
+    },
+    {
+      "name": "CAM_scrub_door_to_lead_surgeon_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lead_surgeon",
+      "location": [
+        0.287,
+        -3.4,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.527,
+        0.0,
+        -0.135
+      ]
+    },
+    {
       "name": "CAM_south_doors",
       "type": "MS",
       "use_for": [
@@ -1406,5 +2191,1262 @@
       ]
     }
   ],
-  "camera_backdrops": {}
+  "camera_backdrops": {
+    "CAM_ACTOR_A_ACTOR_ACTOR_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "furniture_storagecabinet",
+        "gallery_frame_head",
+        "gallery_windowpane_n",
+        "scrubsink_basin"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_anesthesiologist_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "furniture_storagecabinet",
+        "gallery_windowpane_s",
+        "outlet_east_storage"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_assistant_surgeon_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "furniture_storagecabinet",
+        "gallery_windowpane_n",
+        "surgical_drape_pillow"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_ACTOR_A_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south",
+        "switch_south_main"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_ACTOR_A_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "supply_protocolbinder"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_A_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_A_to_anesthesiologist_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "anesthesia_screen"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_A_to_assistant_surgeon_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "anesthesia_screen"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_A_to_lead_surgeon_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "stand_post_mayo"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_ACTOR_ACTOR_B_two_shot": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_ACTOR_assistant_surgeon_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "hose_breathing_expiratory",
+        "stand_post_iv_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_ACTOR_circulating_nurse_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "cove_north",
+        "xray_lightbox_diffuser"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_ACTOR_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "$vitals_monitor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_ACTOR_door_two_shot": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "$vitals_monitor",
+        "furniture_storagecabinet",
+        "stand_post_iv_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_patient_table_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "$vitals_monitor",
+        "anesthesia_cabinet",
+        "anesthesia_flowmeterbox",
+        "crashrail_west_cushion"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_ACTOR_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "gallery_windowpane_s",
+        "stand_post_mayo"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_scrub_door_two_shot": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_to_ACTOR_A_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_ACTOR_ACTOR_to_ACTOR_B_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_ACTOR_ACTOR_to_assistant_surgeon_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "$medical_clipboard",
+        "crashrail_west_upper",
+        "supply_bench_top",
+        "xray_lightbox_diffuser"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_to_circulating_nurse_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "supply_pack"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_ACTOR_to_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_ACTOR_ACTOR_to_patient_table_OTS": {
+      "background_wall": "Ceiling",
+      "visible_features": [
+        "or_ceiling"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_to_scrub_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_ACTOR_B_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_ACTOR_B_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_ACTOR_B_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_B_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "anesthesia_flowmeterbox",
+        "or_official_wallclock",
+        "stand_post_mayo"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_B_to_lead_surgeon_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "stand_post_mayo"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_anesthesiologist_assistant_surgeon_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "hospital_safety_checklist",
+        "xray_lightbox_diffuser"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_anesthesiologist_assistant_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "hospital_safety_checklist",
+        "xray_lightbox_diffuser"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_anesthesiologist_circulating_nurse_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "anesthesia_screen",
+        "crashrail_west_upper"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_anesthesiologist_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "anesthesia_cabinet"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_anesthesiologist_MCU": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_anesthesiologist_patient_table_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "anesthesia_flowmeterbox"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_anesthesiologist_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "furniture_storagecabinet",
+        "stand_post_iv_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_anesthesiologist_to_ACTOR_A_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south",
+        "scrub_dispenser",
+        "scrubsink_basin"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_anesthesiologist_to_assistant_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "$medical_clipboard"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_anesthesiologist_to_assistant_surgeon_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "$medical_clipboard"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_anesthesiologist_to_circulating_nurse_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "supply_pack"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_anesthesiologist_to_patient_table_OTS": {
+      "background_wall": "Ceiling",
+      "visible_features": [
+        "or_ceiling"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_assistant_CU": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_assistant_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_assistant_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "xray_lightbox_diffuser"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_assistant_surgeon_CU": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_assistant_surgeon_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "xray_lightbox_diffuser"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_assistant_surgeon_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "anesthesia_screen",
+        "hospital_safety_checklist",
+        "stand_post_iv_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_assistant_surgeon_to_ACTOR_A_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south",
+        "scrubsink_basin"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_assistant_surgeon_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "furniture_storagecabinet",
+        "stand_post_iv_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_assistant_surgeon_to_anesthesiologist_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "$vitals_monitor",
+        "vitals_mount_bracket"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_assistant_to_anesthesiologist_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "$vitals_monitor",
+        "vitals_mount_bracket"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_circulating_nurse_CU": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_circulating_nurse_MCU": {
+      "background_wall": "South",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_circulating_nurse_profile": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_circulating_nurse_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "furniture_storagecabinet",
+        "vitals_mount_bracket",
+        "vitals_stand_pole"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_circulating_nurse_to_anesthesiologist_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "anesthesia_vaporizer",
+        "stand_post_iv_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_door_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "stand_post_mayo"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_door_to_lead_surgeon_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "stand_post_mayo"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_lead_surgeon_ACTOR_A_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "anesthesia_vaporizer",
+        "stand_post_mayo",
+        "surgical_drape_pillow",
+        "xray_lightbox_diffuser"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lead_surgeon_ACTOR_B_two_shot": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_lead_surgeon_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "$vitals_monitor",
+        "stand_post_iv_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_lead_surgeon_door_two_shot": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lead_surgeon_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "$vitals_monitor",
+        "stand_post_iv_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_lead_surgeon_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "furniture_storagecabinet",
+        "gallery_windowpane_n"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lead_surgeon_scrub_door_two_shot": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lead_surgeon_to_ACTOR_A_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_lead_surgeon_to_ACTOR_B_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_lead_surgeon_to_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_lead_surgeon_to_scrub_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "North",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "stand_post_iv_e",
+        "supply_bench_top",
+        "surgical_column",
+        "vitals_stand_base",
+        "xray_lightbox_body"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "North",
+      "visible_features": [
+        "anesthesia_cabinet",
+        "line_iv_west",
+        "surgical_drape_skirt_w"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "furniture_storagecabinet",
+        "surgical_column"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_overhead_birdseye": {
+      "background_wall": "Ceiling",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_table_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "or_ceiling"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_table_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_patient_table_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "xray_lightbox_diffuser"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_table_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "East",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_table_to_anesthesiologist_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "anesthesia_flowmeterbox",
+        "anesthesia_shelf"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_scrub_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_scrub_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "red_alert"
+    },
+    "CAM_scrub_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_assembly_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_scrub_door_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "stand_post_mayo"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_scrub_door_to_lead_surgeon_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "stand_post_mayo"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_south_doors": {
+      "background_wall": "South",
+      "visible_features": [
+        "scrubsink_backsplash",
+        "scrubsink_basin",
+        "surgical_drape_pillow"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "red_alert"
+    }
+  },
+  "refinalized_from_legacy": true
 }

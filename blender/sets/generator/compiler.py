@@ -501,6 +501,160 @@ def _build_window_assembly(
                             )
 
 
+_BAR_GRATE_TOKENS = (
+    "bars",
+    "cell_bar",
+    "prison_bar",
+    "jail_bar",
+    "barred",
+    "grate",
+    "grille",
+)
+
+
+def _build_steel_bar_grate(
+    parent_root: bpy.types.Object,
+    prefix: str,
+    span: float,
+    height: float,
+    perp_offset: float,
+    bar_mat,
+    arch_coll,
+    *,
+    long_x: bool = True,
+) -> list[bpy.types.Object]:
+    """Builds vertical steel prison bars with sill/mid/top rails and sliding door stile/lock."""
+    objs: list[bpy.types.Object] = []
+
+    def _p(u: float, v: float, z: float) -> tuple[float, float, float]:
+        return (u, v, z) if long_x else (v, u, z)
+
+    def _d(du: float, dv: float, dz: float) -> tuple[float, float, float]:
+        return (du, dv, dz) if long_x else (dv, du, dz)
+
+    # Bottom sill, mid tie bar, top header rail (no inward_normal so bars stay visible both ways)
+    objs.append(scene_lib.cube(f"{prefix}_RailBot", _p(0.0, perp_offset, 0.025), _d(span, 0.06, 0.05), bar_mat, parent=parent_root, coll=arch_coll, entity_kind="architecture"))
+    objs.append(scene_lib.cube(f"{prefix}_RailMid", _p(0.0, perp_offset, height * 0.45), _d(span, 0.045, 0.04), bar_mat, parent=parent_root, coll=arch_coll, entity_kind="architecture"))
+    objs.append(scene_lib.cube(f"{prefix}_RailTop", _p(0.0, perp_offset, height - 0.035), _d(span, 0.06, 0.05), bar_mat, parent=parent_root, coll=arch_coll, entity_kind="architecture"))
+
+    bar_h = max(0.2, height - 0.06)
+    bar_zc = 0.03 + bar_h * 0.5
+    u_start = -span * 0.5 + 0.09
+    u_end = span * 0.5 - 0.09
+    if u_end >= u_start:
+        count = max(2, int(round((u_end - u_start) / 0.14)) + 1)
+        for i in range(count):
+            u = u_start + (u_end - u_start) * (i / max(1, count - 1))
+            objs.append(
+                scene_lib.cylinder(
+                    f"{prefix}_Bar_{i:02d}",
+                    _p(u, perp_offset, bar_zc),
+                    0.018,
+                    bar_h,
+                    bar_mat,
+                    parent=parent_root,
+                    coll=arch_coll,
+                    entity_kind="architecture",
+                )
+            )
+
+    # Sliding-door vertical stile and lock plate
+    u_door = -span * 0.5 + span * 0.35
+    objs.append(scene_lib.cube(f"{prefix}_DoorStile", _p(u_door, perp_offset, height * 0.5), _d(0.05, 0.05, height), bar_mat, parent=parent_root, coll=arch_coll, entity_kind="architecture"))
+    objs.append(scene_lib.cube(f"{prefix}_LockPlate", _p(u_door, perp_offset, min(1.05, height * 0.55)), _d(0.12, 0.07, 0.24), bar_mat, parent=parent_root, coll=arch_coll, entity_kind="architecture"))
+    return objs
+
+
+def _build_procedural_bunk_bed(
+    pid: str,
+    loc: tuple[float, float, float],
+    dims: tuple[float, float, float],
+    yaw_deg: float,
+    ent_kind: str,
+    frame_mat,
+    target_coll,
+) -> bpy.types.Object:
+    """Builds a welded steel double bunk bed with integrated mattresses, pillows, guardrail, and flush ladder."""
+    bw, bd, bh = max(0.7, float(dims[0])), max(0.6, float(dims[1])), max(1.25, float(dims[2]))
+    base_z = float(loc[2])
+    root = scene_lib.add_empty(pid, (loc[0], loc[1], base_z), coll=target_coll)
+    root.rotation_euler = (0.0, 0.0, math.radians(yaw_deg))
+    root["entity_kind"] = ent_kind
+
+    long_x = bw >= bd
+    length = bw if long_x else bd
+    depth = bd if long_x else bw
+    post_t = 0.045
+    deck_t = 0.05
+    matt_t = 0.14
+    z_bot = min(0.40, bh * 0.24)
+    z_top = min(1.32, bh * 0.76)
+
+    def _p(u: float, v: float, z: float) -> tuple[float, float, float]:
+        return (u, v, z) if long_x else (v, u, z)
+
+    def _d(du: float, dv: float, dz: float) -> tuple[float, float, float]:
+        return (du, dv, dz) if long_x else (dv, du, dz)
+
+    def _box(suffix: str, u: float, v: float, z: float, du: float, dv: float, dz: float, mat):
+        part = _create_beveled_box(f"{pid}_{suffix}", _p(u, v, z), _d(du, dv, dz), mat, target_coll, entity_kind=ent_kind)
+        part.parent = root
+        return part
+
+    # 4 corner steel posts
+    pu = max(0.05, length * 0.5 - post_t * 0.5)
+    pv = max(0.05, depth * 0.5 - post_t * 0.5)
+    for idx, (su, sv) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
+        _box(f"Post_{idx}", su * pu, sv * pv, bh * 0.5, post_t, post_t, bh, frame_mat)
+
+    # Lower & upper steel deck frames + end rungs
+    inner_l = max(0.2, length - post_t)
+    inner_d = max(0.2, depth - post_t)
+    _box("DeckBot", 0.0, 0.0, z_bot + deck_t * 0.5, inner_l, inner_d, deck_t, frame_mat)
+    _box("DeckTop", 0.0, 0.0, z_top + deck_t * 0.5, inner_l, inner_d, deck_t, frame_mat)
+    for end_name, su in (("Foot", -1.0), ("Head", 1.0)):
+        _box(f"{end_name}RungBot", su * pu, 0.0, z_bot + 0.26, 0.03, inner_d, 0.035, frame_mat)
+        _box(f"{end_name}RungTop", su * pu, 0.0, min(bh - 0.06, z_top + 0.24), 0.03, inner_d, 0.035, frame_mat)
+
+    # Upper front (-Y) safety guardrail leaving foot-end ladder access open
+    guard_len = max(0.3, length * 0.62)
+    guard_u = length * 0.14
+    guard_z = min(bh - 0.04, z_top + deck_t + 0.28)
+    _box("GuardRail", guard_u, -pv, guard_z, guard_len, 0.032, 0.032, frame_mat)
+    stanch_h = max(0.08, guard_z - (z_top + deck_t))
+    for s_idx, su_off in enumerate((-guard_len * 0.35, guard_len * 0.35)):
+        _box(f"GuardPost_{s_idx}", guard_u + su_off, -pv, z_top + deck_t + stanch_h * 0.5, 0.03, 0.03, stanch_h, frame_mat)
+
+    # Mattresses & pillows
+    matt_mat = scene_lib.mat(f"Bunk_{pid}_MattressMat", (0.48, 0.50, 0.49, 1.0), rough=0.88)
+    pil_mat = scene_lib.mat(f"Bunk_{pid}_PillowMat", (0.78, 0.77, 0.73, 1.0), rough=0.92)
+    matt_l = max(0.2, length - post_t * 2.0 - 0.02)
+    matt_d = max(0.2, depth - post_t * 2.0 - 0.02)
+    pil_w = min(0.52, max(0.2, depth - 0.18))
+    pil_u = length * 0.5 - post_t - 0.22
+    for lvl_name, z_deck in (("Bot", z_bot), ("Top", z_top)):
+        m_zc = z_deck + deck_t + matt_t * 0.5
+        _box(f"Mattress_{lvl_name}", 0.0, 0.0, m_zc, matt_l, matt_d, matt_t, matt_mat)
+        _box(f"Pillow_{lvl_name}", pil_u, 0.0, z_deck + deck_t + matt_t + 0.05, 0.36, pil_w, 0.10, pil_mat)
+
+    # Flush integrated side ladder on front (-Y) edge near foot end (-X)
+    lad_u_c = -length * 0.5 + min(0.32, length * 0.24)
+    lad_half = min(0.17, max(0.10, length * 0.10))
+    lad_h = min(bh, z_top + deck_t + 0.06)
+    v_lad = -depth * 0.5 + 0.0225
+    _box("LadderRailL", lad_u_c - lad_half, v_lad, lad_h * 0.5, 0.032, 0.032, lad_h, frame_mat)
+    _box("LadderRailR", lad_u_c + lad_half, v_lad, lad_h * 0.5, 0.032, 0.032, lad_h, frame_mat)
+    for r_idx in range(4):
+        rz = 0.30 + (max(0.45, z_top) - 0.30) * (r_idx / 3.0)
+        _box(f"LadderRung_{r_idx}", lad_u_c, v_lad, rz, lad_half * 2.0, 0.028, 0.028, frame_mat)
+
+    bpy.context.view_layer.update()
+    bot_top = round(base_z + z_bot + deck_t + matt_t, 3)
+    root["surface_top_z"] = bot_top
+    root["seat_pan_z"] = bot_top
+    return root
+
+
 def _build_arch_module(mod: dict, room_h: float, palette: dict, arch_coll) -> bpy.types.Object:
     """Compiles a parameterized architectural module into clean reference-grade geometry."""
     mid = mod["id"]
@@ -577,6 +731,80 @@ def _build_arch_module(mod: dict, room_h: float, palette: dict, arch_coll) -> bp
         _create_beveled_box(f"{mid}_Plinth", (0.0, 0.0, plinth_h * 0.5), (w * 1.15, d * 1.15, plinth_h), trim_mat, arch_coll).parent = root
         shaft = scene_lib.cylinder(f"{mid}_Shaft", (0.0, 0.0, h * 0.5), min(w, d) * 0.45, h, primary_mat, parent=root, coll=arch_coll, entity_kind="architecture")
         shaft["entity_kind"] = "architecture"
+
+    elif kind == "partition_wall" and any(
+        k in f"{mid} {mod.get('notes', '')}".lower()
+        for k in _BAR_GRATE_TOKENS
+    ):
+        long_x = w >= d
+        span = w if long_x else d
+        bar_mat = scene_lib.mat(f"ArchBars_{mid}_Mat", (0.08, 0.09, 0.10, 1.0), rough=0.35, metal=0.85)
+        _build_steel_bar_grate(root, f"{mid}_Grate", span, h, 0.0, bar_mat, arch_coll, long_x=long_x)
+        root["surface_top_z"] = h
+
+    elif kind == "partition_wall" and any(
+        k in f"{mid} {mod.get('notes', '')}".lower()
+        for k in (
+            "glass",
+            "window",
+            "visitation",
+            "observation",
+            "half-glass",
+            "half_glass",
+            "mirror",
+            "plexiglass",
+            "acrylic",
+            "glazed",
+            "captain_partition",
+            "office_partition",
+            "booth_partition",
+        )
+    ):
+        long_x = w >= d
+        span = w if long_x else d
+        thick = max(0.06, min(d if long_x else w, 0.18))
+        kick_h = min(0.90, h * 0.45) if h >= 1.6 else 0.0
+        if kick_h > 0.0:
+            kick_dims = (span, thick, kick_h) if long_x else (thick, span, kick_h)
+            _create_beveled_box(
+                f"{mid}_KickWall",
+                (0.0, 0.0, kick_h * 0.5),
+                kick_dims,
+                primary_mat,
+                arch_coll,
+                entity_kind="architecture",
+            ).parent = root
+        ft = 0.05
+        gh = max(0.12, h - kick_h)
+        gc_z = kick_h + gh * 0.5
+        rail_dims = (span, thick + 0.02, ft) if long_x else (thick + 0.02, span, ft)
+        _create_beveled_box(f"{mid}_RailBot", (0.0, 0.0, kick_h + ft * 0.5), rail_dims, trim_mat, arch_coll, entity_kind="architecture").parent = root
+        _create_beveled_box(f"{mid}_RailTop", (0.0, 0.0, h - ft * 0.5), rail_dims, trim_mat, arch_coll, entity_kind="architecture").parent = root
+        jamb_dims = (ft, thick + 0.02, gh) if long_x else (thick + 0.02, ft, gh)
+        half_span = max(0.05, span * 0.5 - ft * 0.5)
+        jamb_p1 = (-half_span, 0.0, gc_z) if long_x else (0.0, -half_span, gc_z)
+        jamb_p2 = (half_span, 0.0, gc_z) if long_x else (0.0, half_span, gc_z)
+        _create_beveled_box(f"{mid}_JambL", jamb_p1, jamb_dims, trim_mat, arch_coll, entity_kind="architecture").parent = root
+        _create_beveled_box(f"{mid}_JambR", jamb_p2, jamb_dims, trim_mat, arch_coll, entity_kind="architecture").parent = root
+        g_mat = scene_lib.glass_mat(f"ArchGlass_{mid}_Mat")
+        glass_span = max(0.10, span - 2.0 * ft)
+        glass_h = max(0.08, gh - 0.08)
+        glass_dims = (glass_span, 0.016, glass_h) if long_x else (0.016, glass_span, glass_h)
+        glass = scene_lib.cube(
+            f"{mid}_Glass",
+            (0.0, 0.0, kick_h + 0.04 + glass_h * 0.5),
+            glass_dims,
+            g_mat,
+            parent=root,
+            coll=arch_coll,
+            entity_kind="glass_partition",
+        )
+        try:
+            glass.visible_shadow = False
+        except Exception:
+            pass
+        glass["entity_kind"] = "glass_partition"
+        root["surface_top_z"] = kick_h if kick_h > 0.0 else h
 
     else:
         # partition_wall, platform_stage, overhead_bins, wainscoting
@@ -831,7 +1059,21 @@ def _build_placement(p: dict, entity_objs: dict, colls: dict, palette: dict | No
 
         if obj is None:
             base_z = float(p["desired_bottom_z"]) if "desired_bottom_z" in p else loc[2]
-            if p.get("proxy_shape") == "cylinder":
+            if (
+                "bunk" in f"{pid} {p.get('label', '')}".lower()
+                and dims[2] >= 1.25
+                and not any(tok in pid.lower() for tok in ("pillow", "ladder", "mattress", "blanket"))
+            ):
+                obj = _build_procedural_bunk_bed(
+                    pid,
+                    (loc[0], loc[1], base_z),
+                    dims,
+                    yaw_deg,
+                    ent_kind,
+                    p_mat,
+                    target_coll,
+                )
+            elif p.get("proxy_shape") == "cylinder":
                 obj = scene_lib.cylinder(
                     pid,
                     (loc[0], loc[1], base_z + dims[2] * 0.5),
@@ -1737,6 +1979,9 @@ def compile_solved_blueprint(
             scene_lib.cube(f"Archway_{op['id']}_JambL", (-ow * 0.5, -wt * 0.5, oh * 0.5), (0.06, wt + 0.04, oh), trim_mat, parent=aroot, coll=arch_coll, entity_kind="architecture")
             scene_lib.cube(f"Archway_{op['id']}_JambR", (ow * 0.5, -wt * 0.5, oh * 0.5), (0.06, wt + 0.04, oh), trim_mat, parent=aroot, coll=arch_coll, entity_kind="architecture")
             scene_lib.cube(f"Archway_{op['id']}_Head", (0.0, -wt * 0.5, oh), (ow + 0.12, wt + 0.04, 0.07), trim_mat, parent=aroot, coll=arch_coll, entity_kind="architecture")
+            if any(k in f"{op['id']} {op.get('backdrop_description', '')}".lower() for k in _BAR_GRATE_TOKENS):
+                bar_mat = scene_lib.mat(f"ArchBars_{op['id']}_Mat", (0.08, 0.09, 0.10, 1.0), rough=0.35, metal=0.85)
+                _build_steel_bar_grate(aroot, f"Archway_{op['id']}_Grate", ow, oh, -wt * 0.5, bar_mat, arch_coll, long_x=True)
         else:
             contrast = str(lighting_cfg.get("contrast_ratio") or "balanced").lower()
             _build_window_assembly(op, wt, trim_mat, is_night, arch_coll, ext_coll, contrast=contrast)

@@ -7,98 +7,94 @@
     6.0,
     2.8
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Full, no openings with fireplace or window",
-    "south": "Full, no openings with entrance door",
-    "east": "With two windows with bookshelves",
-    "west": "With one doorway with credenza"
+    "north": "Warm off-white residential wall with low TV media console and mounted flat-screen TV facing south toward the seating area",
+    "south": "Solid residential wall with sofa centered against it facing north and low bookshelf flanking east",
+    "east": "Warm residential wall with two double-hung afternoon windows letting in natural daylight",
+    "west": "Residential wall with open interior doorway near the south corner"
   },
   "zones": [
     {
-      "id": "sofa_center_zone",
+      "id": "sofa_main_zone",
       "posture": "seated",
-      "furniture": "floor area",
+      "furniture": "sofa",
       "facing": "north",
       "wall": "south",
       "role": "occupant",
-      "description": "Seated in the center of the sofa facing into the room."
+      "description": "Seated on the main sofa facing north across the coffee table toward the TV."
+    },
+    {
+      "id": "sofa_adjacent_zone",
+      "posture": "seated",
+      "furniture": "sofa",
+      "facing": "north",
+      "wall": "south",
+      "role": "visitor",
+      "description": "Seated beside the main occupant on the sofa facing north."
     },
     {
       "id": "armchair_w_zone",
       "posture": "seated",
-      "furniture": "sofa chair",
+      "furniture": "armchair",
       "facing": "east",
       "wall": "west",
       "role": "visitor",
-      "description": "Seated in armchair facing toward the sofa."
+      "description": "Seated in the west armchair angled inward toward the coffee table."
     },
     {
-      "id": "coffee_table_zone",
+      "id": "armchair_e_zone",
+      "posture": "seated",
+      "furniture": "armchair",
+      "facing": "west",
+      "wall": "east",
+      "role": "visitor",
+      "description": "Seated in the east armchair angled inward toward the coffee table."
+    },
+    {
+      "id": "standing_center_zone",
       "posture": "standing",
-      "furniture": "sofa",
+      "furniture": "floor area",
       "facing": "south",
-      "wall": "north",
-      "role": "center",
-      "description": "Standing over coffee table picking up items."
+      "wall": "center",
+      "role": "staging",
+      "description": "Standing between the coffee table and TV console pacing or confronting someone seated."
     },
     {
       "id": "door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
-      "facing": "north",
-      "wall": "south",
+      "facing": "east",
+      "wall": "west",
       "role": "entrance",
-      "description": "Entering through living room doorway."
-    },
-    {
-      "id": "sofa_main",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "armchair_E",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "armchair_W",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "standing_center",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the west interior doorway entering the living room."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$FAMILY_ALBUM",
       "placement_type": "surface",
-      "zone": "primary_station_zone",
-      "surface": "primary_surface",
+      "zone": "sofa_main_zone",
+      "surface": "coffee_table",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Thick linen-bound family photo album opened slightly beside a pair of reading glasses on the coffee table",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$CERAMIC_MUGS",
+      "placement_type": "surface",
+      "zone": "armchair_e_zone",
+      "surface": "coffee_table",
+      "character": null,
+      "prompt": "Two ceramic tea mugs resting on cork coasters on the wooden coffee table",
+      "role": "atmosphere"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching warm practical"
+    "ambient": "0.3 lux warm domestic fill",
+    "key": "0.85 lux warm afternoon sunlight streaming from the east windows",
+    "fill": "0.38 lux warm practical floor/table lamp spill",
+    "practical": "Warm shaded table lamp on side table and soft floor lamp glow"
   },
   "compatible_archetypes": [
     "living_room_2p_seated_facing",
@@ -107,7 +103,7 @@
     "threshold_2p"
   ],
   "cinematic_trope": "living_room",
-  "lighting_preset": "house_living_room",
+  "lighting_preset": "domestic_warm",
   "dressing_kits": [
     "house_living_room_kit",
     "architectural_trim"

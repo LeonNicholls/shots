@@ -7,90 +7,85 @@
     17.0,
     4.5
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Y range -8.5 to -3.5 (cars nose-in toward with heavy storage racks",
-    "south": "With door at east end with large roll up industrial door",
-    "east": "Solid, unfinished poured concrete wall with concrete wall with piping",
-    "west": "Solid, unfinished poured concrete wall with side access pedestrian door"
+    "north": "Unfinished dark poured-concrete wall behind four painted parking bays with exposed utility pipes and yellow concrete bumpers",
+    "south": "Unfinished dark poured-concrete wall with steel stairwell exit door offset east and lit EXIT sign above it",
+    "east": "Solid poured-concrete industrial wall with mounted electrical conduit and painted stall marker signage",
+    "west": "Solid poured-concrete industrial wall with exposed standpipe and yellow safety striping"
   },
   "zones": [
     {
-      "id": "center_floor_zone",
+      "id": "center_aisle_zone",
       "posture": "standing",
       "furniture": "floor area",
       "facing": "south",
-      "wall": "north",
+      "wall": "center",
       "role": "staging",
-      "description": "Standing in open central floor space."
+      "description": "Standing in the open central driving aisle beneath the warm overhead pendant light."
     },
     {
-      "id": "roll_up_door_zone",
+      "id": "near_nw_pillar_zone",
+      "posture": "standing",
+      "furniture": "concrete pillar",
+      "facing": "east",
+      "wall": "west",
+      "role": "covert",
+      "description": "Standing beside the northwest structural concrete column facing east into the aisle."
+    },
+    {
+      "id": "near_ne_pillar_zone",
+      "posture": "standing",
+      "furniture": "concrete pillar",
+      "facing": "west",
+      "wall": "east",
+      "role": "covert",
+      "description": "Standing beside the northeast structural concrete column facing west across the aisle."
+    },
+    {
+      "id": "door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "At the roll-up industrial loading door."
+      "description": "Standing at the south-east steel stairwell exit door beneath the glowing EXIT sign."
     },
     {
-      "id": "side_door_zone",
-      "posture": "standing",
-      "furniture": "doorway entrance threshold",
-      "facing": "east",
-      "wall": "west",
-      "role": "exit",
-      "description": "At the pedestrian exit door."
-    },
-    {
-      "id": "storage_racks_zone",
+      "id": "parked_car_bay_zone",
       "posture": "standing",
       "furniture": "floor area",
       "facing": "south",
       "wall": "north",
-      "role": "covert",
-      "description": "Concealed beside heavy storage racks."
-    },
-    {
-      "id": "center_aisle_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "single_close",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "door_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
+      "role": "participant",
+      "description": "Standing between parked cars in the north parking row beside a concrete bumper."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$DROP_BRIEFCASE",
       "placement_type": "surface",
-      "zone": "primary_station_zone",
-      "surface": "primary_surface",
+      "zone": "center_aisle_zone",
+      "surface": "utility_crate",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Locked matte-black aluminum attaché briefcase resting on a low concrete/utility block in the center aisle",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$ORANGE_TRAFFIC_CONE",
+      "placement_type": "surface",
+      "zone": "near_nw_pillar_zone",
+      "surface": "concrete_floor",
+      "character": null,
+      "prompt": "Scuffed orange reflective parking cone placed beside the concrete pillar",
+      "role": "atmosphere"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching warm fluorescent"
+    "ambient": "0.18 lux cold dark concrete shadow fill",
+    "key": "0.8 lux warm overhead pendant pool over central driving aisle",
+    "fill": "0.35 lux cool sodium/fluorescent strip lights over north and south parking bays",
+    "practical": "Overhead fluorescent strips, glowing green EXIT sign over stairwell door, central warm pendant"
   },
   "compatible_archetypes": [
     "exterior_parking_lot_2p",
@@ -100,7 +95,7 @@
     "threshold_2p"
   ],
   "cinematic_trope": "industrial_warehouse",
-  "lighting_preset": "parking_garage",
+  "lighting_preset": "warehouse_industrial",
   "dressing_kits": [
     "parking_garage_kit",
     "architectural_trim"

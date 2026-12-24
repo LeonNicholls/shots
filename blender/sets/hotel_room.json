@@ -31,36 +31,6 @@
   ],
   "action_zones": [
     {
-      "name": "anchor_cam_diagonal_zone",
-      "blender_name": "anchor_cam_diagonal",
-      "aliases": [
-        "anchor_cam_diagonal"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_cam_reverse_zone",
-      "blender_name": "anchor_cam_reverse",
-      "aliases": [
-        "anchor_cam_reverse"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_cam_wide_zone",
-      "blender_name": "anchor_cam_wide",
-      "aliases": [
-        "anchor_cam_wide"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
       "name": "at_window_zone",
       "blender_name": "at_window_zone",
       "aliases": [
@@ -73,6 +43,12 @@
         "single_standing",
         "single_dramatic",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.5,
+        2.7,
+        0.0
       ]
     },
     {
@@ -87,6 +63,12 @@
         "single_standing",
         "doorway_threshold",
         "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        1.5,
+        -2.0,
+        0.0
       ]
     },
     {
@@ -104,6 +86,12 @@
         "at_bedside",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -1.95,
+        1.55,
+        0.55
       ]
     },
     {
@@ -121,6 +109,12 @@
         "at_bedside",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.95,
+        -0.75,
+        0.55
       ]
     },
     {
@@ -136,6 +130,12 @@
         "single_standing",
         "at_bedside",
         "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        -0.85,
+        1.55,
+        0.0
       ]
     },
     {
@@ -149,6 +149,12 @@
         "single_standing",
         "at_bedside",
         "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        -0.85,
+        -0.75,
+        0.0
       ]
     },
     {
@@ -166,6 +172,12 @@
         "at_bedside",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.85,
+        0.4,
+        0.0
       ]
     },
     {
@@ -182,6 +194,12 @@
         "single_standing",
         "at_bedside",
         "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        -0.85,
+        0.4,
+        0.0
       ]
     },
     {
@@ -197,6 +215,12 @@
         "interior_standing",
         "two_shot_seated",
         "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.05,
+        2.45,
+        0.5
       ]
     },
     {
@@ -213,6 +237,12 @@
         "single_standing",
         "doorway_threshold",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -3.2,
+        0.0
       ]
     },
     {
@@ -229,16 +259,12 @@
         "at_bedside",
         "face_to_face_OTS_2P",
         "interior_standing"
-      ]
-    },
-    {
-      "name": "Hotel_Window_Backdrop_Anchor_zone",
-      "blender_name": "Hotel_Window_Backdrop_Anchor",
-      "aliases": [
-        "Hotel_Window_Backdrop_Anchor"
       ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 180.0,
+      "location": [
+        -1.15,
+        1.55,
+        0.5
       ]
     },
     {
@@ -257,6 +283,12 @@
         "lying_propped",
         "in_bed",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -1.95,
+        1.55,
+        0.65
       ]
     },
     {
@@ -272,26 +304,12 @@
         "single_standing",
         "doorway_threshold",
         "interior_standing"
-      ]
-    },
-    {
-      "name": "surface_desk_zone",
-      "blender_name": "SURFACE_DESK",
-      "aliases": [
-        "surface_desk"
       ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "surface_ground_entry_zone",
-      "blender_name": "SURFACE_GROUND_ENTRY",
-      "aliases": [
-        "surface_ground_entry"
-      ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -2.4,
+        0.0
       ]
     }
   ],
@@ -350,7 +368,7 @@
   },
   "cameras": [
     {
-      "name": "CAM_at_window_bed_N_two_shot",
+      "name": "CAM_at_window_bedside_visitor_two_shot",
       "type": "2S",
       "use_for": [
         "dialogue_exchange",
@@ -358,16 +376,16 @@
       ],
       "lens_mm": 35.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "at_window+bed_N",
+      "target_zone": "at_window+bedside_visitor",
       "location": [
-        0.465,
-        -0.41,
+        2.24,
+        0.133,
         1.73
       ],
       "rotation_euler_rad": [
-        1.468,
+        1.45,
         0.0,
-        0.439
+        1.04
       ]
     },
     {
@@ -382,14 +400,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "at_window",
       "location": [
-        -0.622,
-        1.93,
-        1.441
+        0.013,
+        1.436,
+        1.39
       ],
       "rotation_euler_rad": [
-        1.673,
-        -0.0,
-        -0.97
+        1.71,
+        0.0,
+        -0.368
       ]
     },
     {
@@ -436,7 +454,7 @@
       ]
     },
     {
-      "name": "CAM_at_window_to_bed_N_OTS",
+      "name": "CAM_at_window_to_bedside_visitor_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -444,16 +462,16 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "bed_N",
+      "target_zone": "bedside_visitor",
       "location": [
-        1.075,
-        2.528,
-        1.676
+        1.07,
+        2.882,
+        1.693
       ],
       "rotation_euler_rad": [
-        1.422,
+        1.384,
         0.0,
-        1.884
+        2.483
       ]
     },
     {
@@ -489,14 +507,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "bathroom_door",
       "location": [
-        2.75,
+        2.65,
         -2.25,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
-        1.373
+        1.357
       ]
     },
     {
@@ -512,13 +530,97 @@
       "target_zone": "bathroom_door",
       "location": [
         1.5,
-        -3.25,
+        -3.15,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
         0.0
+      ]
+    },
+    {
+      "name": "CAM_bed_N_bed_S_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N+bed_S",
+      "location": [
+        0.85,
+        0.4,
+        1.45
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_bed_N_bedside_standing_S_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N+bedside_standing_S",
+      "location": [
+        1.126,
+        1.608,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.468,
+        -0.0,
+        2.017
+      ]
+    },
+    {
+      "name": "CAM_bed_N_bedside_visitor_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N+bedside_visitor",
+      "location": [
+        0.328,
+        2.628,
+        1.45
+      ],
+      "rotation_euler_rad": [
+        1.487,
+        0.0,
+        2.334
+      ]
+    },
+    {
+      "name": "CAM_bed_N_between_beds_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N+between_beds",
+      "location": [
+        0.351,
+        2.65,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.452,
+        -0.0,
+        2.334
       ]
     },
     {
@@ -529,18 +631,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "bed_N",
       "location": [
-        -0.641,
-        1.921,
-        1.439
+        -1.144,
+        1.026,
+        1.465
       ],
       "rotation_euler_rad": [
-        1.469,
-        -0.0,
-        1.847
+        1.401,
+        0.0,
+        0.994
       ]
     },
     {
@@ -576,7 +678,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "bed_N",
       "location": [
-        -2.75,
+        -2.65,
         1.55,
         1.3
       ],
@@ -587,7 +689,7 @@
       ]
     },
     {
-      "name": "CAM_bed_N_to_at_window_OTS",
+      "name": "CAM_bed_N_to_bed_S_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -595,16 +697,79 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "at_window",
+      "target_zone": "bed_S",
       "location": [
-        -2.185,
-        0.998,
-        1.304
+        -1.55,
+        2.0,
+        1.35
       ],
       "rotation_euler_rad": [
-        1.626,
+        1.517,
+        -0.0,
+        2.997
+      ]
+    },
+    {
+      "name": "CAM_bed_N_to_bedside_standing_S_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_S",
+      "location": [
+        -1.782,
+        2.126,
+        1.301
+      ],
+      "rotation_euler_rad": [
+        1.63,
         0.0,
-        -1.006
+        -2.828
+      ]
+    },
+    {
+      "name": "CAM_bed_N_to_bedside_visitor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_visitor",
+      "location": [
+        -1.971,
+        2.151,
+        1.378
+      ],
+      "rotation_euler_rad": [
+        1.438,
+        0.0,
+        -2.572
+      ]
+    },
+    {
+      "name": "CAM_bed_N_to_between_beds_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "between_beds",
+      "location": [
+        -1.967,
+        2.147,
+        1.272
+      ],
+      "rotation_euler_rad": [
+        1.671,
+        -0.0,
+        -2.573
       ]
     },
     {
@@ -618,14 +783,35 @@
       "sensor_width_mm": 36.0,
       "target_zone": "bed_S+bedside_standing_N",
       "location": [
-        -2.75,
+        -2.65,
         1.608,
         1.73
       ],
       "rotation_euler_rad": [
-        1.412,
+        1.405,
+        -0.0,
+        -2.339
+      ]
+    },
+    {
+      "name": "CAM_bed_S_between_beds_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S+between_beds",
+      "location": [
+        -2.65,
+        1.5,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.433,
         0.0,
-        -2.301
+        -2.501
       ]
     },
     {
@@ -640,14 +826,56 @@
       "sensor_width_mm": 36.0,
       "target_zone": "bed_S",
       "location": [
-        -1.569,
-        0.556,
-        1.447
+        -2.17,
+        0.515,
+        1.355
       ],
       "rotation_euler_rad": [
-        1.463,
+        1.528,
         0.0,
-        2.858
+        -2.969
+      ]
+    },
+    {
+      "name": "CAM_bed_S_edge_of_bed_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S+edge_of_bed",
+      "location": [
+        -2.65,
+        1.32,
+        1.45
+      ],
+      "rotation_euler_rad": [
+        1.449,
+        -0.0,
+        -2.267
+      ]
+    },
+    {
+      "name": "CAM_bed_S_in_bed_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S+in_bed",
+      "location": [
+        -2.65,
+        0.4,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.292,
+        0.0,
+        -1.571
       ]
     },
     {
@@ -694,6 +922,27 @@
       ]
     },
     {
+      "name": "CAM_bed_S_to_bed_N_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N",
+      "location": [
+        -1.55,
+        -1.2,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        0.144
+      ]
+    },
+    {
       "name": "CAM_bed_S_to_bedside_standing_N_OTS",
       "type": "OTS",
       "use_for": [
@@ -710,8 +959,71 @@
       ],
       "rotation_euler_rad": [
         1.63,
-        0.0,
+        -0.0,
         -0.579
+      ]
+    },
+    {
+      "name": "CAM_bed_S_to_between_beds_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "between_beds",
+      "location": [
+        -2.545,
+        -0.794,
+        1.272
+      ],
+      "rotation_euler_rad": [
+        1.671,
+        -0.0,
+        -0.957
+      ]
+    },
+    {
+      "name": "CAM_bed_S_to_edge_of_bed_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "edge_of_bed",
+      "location": [
+        -2.476,
+        -1.044,
+        1.359
+      ],
+      "rotation_euler_rad": [
+        1.499,
+        0.0,
+        -0.473
+      ]
+    },
+    {
+      "name": "CAM_bed_S_to_in_bed_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_bed",
+      "location": [
+        -2.35,
+        -1.2,
+        1.33
+      ],
+      "rotation_euler_rad": [
+        1.56,
+        0.0,
+        -0.144
       ]
     },
     {
@@ -770,13 +1082,13 @@
       "target_zone": "bedside_standing_N",
       "location": [
         -0.85,
-        3.2,
+        3.15,
         1.58
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        3.142
+        -1.571,
+        3.142,
+        -0.0
       ]
     },
     {
@@ -801,27 +1113,6 @@
       ]
     },
     {
-      "name": "CAM_bedside_standing_S_bedside_visitor_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "bedside_standing_S+bedside_visitor",
-      "location": [
-        -2.75,
-        -0.175,
-        1.73
-      ],
-      "rotation_euler_rad": [
-        1.282,
-        -0.0,
-        -1.571
-      ]
-    },
-    {
       "name": "CAM_bedside_standing_S_CU",
       "type": "CU",
       "use_for": [
@@ -829,18 +1120,39 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "bedside_standing_S",
       "location": [
-        -1.07,
-        0.02,
-        1.024
+        -1.629,
+        0.37,
+        1.485
       ],
       "rotation_euler_rad": [
-        -0.964,
-        -3.142,
-        0.278
+        1.64,
+        0.0,
+        -2.534
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_S_in_bed_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_S+in_bed",
+      "location": [
+        -2.65,
+        -0.808,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.434,
+        -0.0,
+        -0.802
       ]
     },
     {
@@ -881,13 +1193,13 @@
         1.58
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        3.142
+        -1.571,
+        3.142,
+        -0.0
       ]
     },
     {
-      "name": "CAM_bedside_standing_S_to_bedside_visitor_OTS",
+      "name": "CAM_bedside_standing_S_to_bed_N_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -895,16 +1207,37 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "bedside_visitor",
+      "target_zone": "bed_N",
       "location": [
-        -1.25,
-        -1.115,
-        1.893
+        -0.296,
+        -0.981,
+        1.679
       ],
       "rotation_euler_rad": [
-        0.9,
+        1.414,
+        -0.0,
+        0.579
+      ]
+    },
+    {
+      "name": "CAM_bedside_standing_S_to_in_bed_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_bed",
+      "location": [
+        -1.017,
+        -1.328,
+        1.662
+      ],
+      "rotation_euler_rad": [
+        1.452,
         0.0,
-        -0.258
+        0.313
       ]
     },
     {
@@ -919,14 +1252,56 @@
       "sensor_width_mm": 36.0,
       "target_zone": "bedside_visitor",
       "location": [
-        -1.07,
-        -0.37,
-        1.306
+        -1.661,
+        0.929,
+        1.318
       ],
       "rotation_euler_rad": [
-        0.964,
+        1.449,
         0.0,
-        -0.278
+        -2.149
+      ]
+    },
+    {
+      "name": "CAM_bedside_visitor_edge_of_bed_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_visitor+edge_of_bed",
+      "location": [
+        -2.65,
+        0.521,
+        1.4
+      ],
+      "rotation_euler_rad": [
+        1.469,
+        -0.0,
+        -1.302
+      ]
+    },
+    {
+      "name": "CAM_bedside_visitor_in_bed_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_visitor+in_bed",
+      "location": [
+        -2.65,
+        -0.688,
+        1.55
+      ],
+      "rotation_euler_rad": [
+        1.451,
+        0.0,
+        -0.645
       ]
     },
     {
@@ -942,7 +1317,7 @@
       "location": [
         -0.6,
         2.15,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -964,7 +1339,7 @@
       "location": [
         0.8,
         0.4,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -973,7 +1348,7 @@
       ]
     },
     {
-      "name": "CAM_bedside_visitor_to_bedside_standing_S_OTS",
+      "name": "CAM_bedside_visitor_to_at_window_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -981,16 +1356,79 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "bedside_standing_S",
+      "target_zone": "at_window",
       "location": [
-        -1.25,
-        0.765,
-        0.537
+        -0.731,
+        -0.187,
+        1.187
       ],
       "rotation_euler_rad": [
-        -1.029,
-        -3.142,
-        0.258
+        1.664,
+        -0.0,
+        -0.403
+      ]
+    },
+    {
+      "name": "CAM_bedside_visitor_to_bed_N_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_N",
+      "location": [
+        -0.251,
+        0.352,
+        1.222
+      ],
+      "rotation_euler_rad": [
+        1.56,
+        -0.0,
+        0.957
+      ]
+    },
+    {
+      "name": "CAM_bedside_visitor_to_edge_of_bed_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "edge_of_bed",
+      "location": [
+        -1.124,
+        -0.136,
+        1.231
+      ],
+      "rotation_euler_rad": [
+        1.523,
+        -0.0,
+        0.016
+      ]
+    },
+    {
+      "name": "CAM_bedside_visitor_to_in_bed_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_bed",
+      "location": [
+        -0.83,
+        -0.199,
+        1.194
+      ],
+      "rotation_euler_rad": [
+        1.622,
+        0.0,
+        0.569
       ]
     },
     {
@@ -1005,18 +1443,18 @@
       "sensor_width_mm": 36.0,
       "target_zone": "between_beds",
       "location": [
-        -1.294,
-        1.23,
-        1.326
+        -1.661,
+        0.93,
+        1.473
       ],
       "rotation_euler_rad": [
-        1.834,
-        0.0,
-        -2.651
+        1.681,
+        -0.0,
+        -2.149
       ]
     },
     {
-      "name": "CAM_between_beds_edge_of_bed_two_shot",
+      "name": "CAM_between_beds_in_bed_two_shot",
       "type": "2S",
       "use_for": [
         "dialogue_exchange",
@@ -1024,16 +1462,16 @@
       ],
       "lens_mm": 35.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "between_beds+edge_of_bed",
+      "target_zone": "between_beds+in_bed",
       "location": [
-        -2.75,
-        0.508,
+        -2.65,
+        -0.686,
         1.73
       ],
       "rotation_euler_rad": [
-        1.399,
-        0.0,
-        -1.31
+        1.456,
+        -0.0,
+        -0.645
       ]
     },
     {
@@ -1074,13 +1512,13 @@
         1.58
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        3.142
+        -1.571,
+        3.142,
+        -0.0
       ]
     },
     {
-      "name": "CAM_between_beds_to_edge_of_bed_OTS",
+      "name": "CAM_between_beds_to_bed_N_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1088,16 +1526,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "edge_of_bed",
+      "target_zone": "bed_N",
       "location": [
-        -1.128,
-        -0.121,
-        1.75
+        -0.255,
+        0.356,
+        1.708
       ],
       "rotation_euler_rad": [
-        1.226,
+        1.331,
+        -0.0,
+        0.957
+      ]
+    },
+    {
+      "name": "CAM_between_beds_to_bed_S_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S",
+      "location": [
+        -0.833,
+        0.997,
+        1.708
+      ],
+      "rotation_euler_rad": [
+        1.331,
         0.0,
-        0.013
+        2.573
+      ]
+    },
+    {
+      "name": "CAM_between_beds_to_in_bed_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "in_bed",
+      "location": [
+        -0.83,
+        -0.2,
+        1.681
+      ],
+      "rotation_euler_rad": [
+        1.39,
+        -0.0,
+        0.569
       ]
     },
     {
@@ -1113,13 +1593,13 @@
       "target_zone": "desk",
       "location": [
         1.2,
-        3.25,
+        3.15,
         1.25
       ],
       "rotation_euler_rad": [
         1.571,
         0.0,
-        2.956
+        2.93
       ]
     },
     {
@@ -1134,13 +1614,13 @@
       "target_zone": "desk",
       "location": [
         1.3,
-        3.25,
+        3.15,
         1.25
       ],
       "rotation_euler_rad": [
         1.571,
         0.0,
-        2.839
+        2.799
       ]
     },
     {
@@ -1155,7 +1635,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "desk",
       "location": [
-        2.7,
+        2.65,
         2.45,
         1.25
       ],
@@ -1221,13 +1701,13 @@
       "target_zone": "door_threshold",
       "location": [
         1.65,
-        -3.2,
+        -3.15,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
-        -0.0,
-        1.571
+        0.0,
+        1.601
       ]
     },
     {
@@ -1238,18 +1718,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "edge_of_bed",
       "location": [
-        -1.132,
-        0.609,
-        1.504
+        -0.563,
+        0.319,
+        1.358
       ],
       "rotation_euler_rad": [
-        1.307,
+        1.492,
         -0.0,
-        0.019
+        0.445
       ]
     },
     {
@@ -1285,7 +1765,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "edge_of_bed",
       "location": [
-        -2.75,
+        -2.65,
         1.55,
         1.25
       ],
@@ -1296,7 +1776,28 @@
       ]
     },
     {
-      "name": "CAM_edge_of_bed_to_between_beds_OTS",
+      "name": "CAM_edge_of_bed_room_entry_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "edge_of_bed+room_entry",
+      "location": [
+        2.113,
+        0.358,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.459,
+        -0.0,
+        1.854
+      ]
+    },
+    {
+      "name": "CAM_edge_of_bed_to_bed_S_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1304,16 +1805,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "between_beds",
+      "target_zone": "bed_S",
       "location": [
-        -1.646,
-        1.869,
-        1.18
+        -1.38,
+        2.106,
+        1.291
       ],
       "rotation_euler_rad": [
-        1.749,
+        1.54,
+        0.0,
+        2.945
+      ]
+    },
+    {
+      "name": "CAM_edge_of_bed_to_bedside_visitor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_visitor",
+      "location": [
+        -1.651,
+        1.884,
+        1.319
+      ],
+      "rotation_euler_rad": [
+        1.442,
+        0.0,
+        -2.647
+      ]
+    },
+    {
+      "name": "CAM_edge_of_bed_to_room_entry_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "room_entry",
+      "location": [
+        -0.891,
+        2.092,
+        1.264
+      ],
+      "rotation_euler_rad": [
+        1.618,
         -0.0,
-        -2.645
+        -2.946
       ]
     },
     {
@@ -1324,18 +1867,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "in_bed",
       "location": [
-        -2.1,
-        0.4,
-        1.4
+        -1.456,
+        0.716,
+        1.507
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        -0.13
+        1.461,
+        -0.0,
+        0.534
       ]
     },
     {
@@ -1371,7 +1914,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "in_bed",
       "location": [
-        -2.75,
+        -2.65,
         1.55,
         1.4
       ],
@@ -1379,6 +1922,90 @@
         1.571,
         -0.0,
         -1.571
+      ]
+    },
+    {
+      "name": "CAM_in_bed_to_bed_S_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bed_S",
+      "location": [
+        -2.35,
+        2.0,
+        1.47
+      ],
+      "rotation_euler_rad": [
+        1.474,
+        -0.0,
+        -2.997
+      ]
+    },
+    {
+      "name": "CAM_in_bed_to_bedside_standing_S_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_standing_S",
+      "location": [
+        -2.505,
+        1.782,
+        1.418
+      ],
+      "rotation_euler_rad": [
+        1.591,
+        -0.0,
+        -2.563
+      ]
+    },
+    {
+      "name": "CAM_in_bed_to_bedside_visitor_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bedside_visitor",
+      "location": [
+        -2.548,
+        1.596,
+        1.506
+      ],
+      "rotation_euler_rad": [
+        1.378,
+        -0.0,
+        -2.185
+      ]
+    },
+    {
+      "name": "CAM_in_bed_to_between_beds_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "between_beds",
+      "location": [
+        -2.548,
+        1.597,
+        1.399
+      ],
+      "rotation_euler_rad": [
+        1.61,
+        0.0,
+        -2.185
       ]
     },
     {
@@ -1447,14 +2074,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "room_entry",
       "location": [
-        0.15,
-        -1.25,
-        1.58
+        -0.165,
+        -1.046,
+        1.472
       ],
       "rotation_euler_rad": [
-        1.571,
+        1.65,
         -0.0,
-        3.012
+        -3.02
       ]
     },
     {
@@ -1499,7 +2126,1255 @@
         -0.0,
         1.571
       ]
+    },
+    {
+      "name": "CAM_room_entry_to_edge_of_bed_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "edge_of_bed",
+      "location": [
+        0.509,
+        -2.719,
+        1.666
+      ],
+      "rotation_euler_rad": [
+        1.459,
+        -0.0,
+        0.371
+      ]
     }
   ],
-  "camera_backdrops": {}
+  "camera_backdrops": {
+    "CAM_at_window_bedside_visitor_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "art_bed_north",
+        "bedrunner_north",
+        "headboard_north",
+        "ptac_top_grille",
+        "queenbed_north",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_at_window_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_at_window_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_at_window_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_at_window_to_bedside_visitor_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "bedrunner_south",
+        "corridor_west_return",
+        "headboard_south",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bathroom_door_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "art_bed_south",
+        "headboard_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bathroom_door_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "bedside_lamp",
+        "headboard_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bathroom_door_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_frame_sill",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bed_N_bed_S_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "art_bed_north",
+        "art_bed_south",
+        "bedside_nightstand",
+        "headboard_north",
+        "headboard_south",
+        "queenbed_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bed_N_bedside_standing_S_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "art_bed_north",
+        "art_bed_south",
+        "corridor_west_return",
+        "headboard_south",
+        "queenbed_north",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bed_N_bedside_visitor_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_bed_north",
+        "art_bed_south",
+        "art_corridor_vestibule",
+        "headboard_north",
+        "headboard_south",
+        "queenbed_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bed_N_between_beds_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_bed_north",
+        "art_bed_south",
+        "art_corridor_vestibule",
+        "headboard_south",
+        "queenbed_north",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bed_N_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "headboard_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bed_N_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bed_N_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_body",
+        "credenza_wood_backer_slab",
+        "hotel_television"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bed_N_to_bed_S_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_corridor_vestibule",
+        "headboard_south",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_N_to_bedside_standing_S_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_N_to_bedside_visitor_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_N_to_between_beds_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_S_bedside_standing_N_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_S_between_beds_two_shot": {
+      "background_wall": "South",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_S_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_corridor_vestibule"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_S_edge_of_bed_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_body",
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_S_in_bed_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_body"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_S_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_corridor_vestibule",
+        "corridor_west_return"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bed_S_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "art_bed_south",
+        "headboard_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bed_S_to_bed_N_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "headboard_north",
+        "queenbed_north",
+        "window_drape_left"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bed_S_to_bedside_standing_N_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_drape_left",
+        "window_drape_right",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bed_S_to_between_beds_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bed_S_to_edge_of_bed_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "desk_hotel_directory",
+        "ptac_front_louver",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bed_S_to_in_bed_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_frame_sill",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bedside_standing_N_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bedside_standing_N_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_wood_backer_slab",
+        "desk_officechair",
+        "hotel_television"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bedside_standing_N_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_corridor_vestibule"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bedside_standing_N_to_bed_S_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "corridor_west_return",
+        "headboard_south",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bedside_standing_S_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bedside_standing_S_in_bed_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "desk_hotel_directory",
+        "ptac_casing",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bedside_standing_S_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_wood_backer_slab",
+        "hotel_television"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bedside_standing_S_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bedside_standing_S_to_bed_N_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "headboard_north",
+        "queenbed_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bedside_standing_S_to_in_bed_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "headboard_north",
+        "window_drape_left"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bedside_visitor_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_body"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bedside_visitor_edge_of_bed_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_body",
+        "credenza_wood_backer_slab",
+        "hotel_workdesk",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bedside_visitor_in_bed_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_drape_left",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bedside_visitor_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_corridor_vestibule",
+        "corridor_west_casing",
+        "corridor_west_return",
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bedside_visitor_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "headboard_north",
+        "headboard_south",
+        "queenbed_north",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bedside_visitor_to_at_window_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "desk_officechair",
+        "window_drape_right",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bedside_visitor_to_bed_N_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "headboard_north",
+        "queenbed_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_bedside_visitor_to_edge_of_bed_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_drape_left",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bedside_visitor_to_in_bed_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "art_bed_north",
+        "headboard_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_between_beds_CU": {
+      "background_wall": "East",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_between_beds_in_bed_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_drape_left",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_between_beds_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_wood_backer_slab",
+        "hotel_television"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_between_beds_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_corridor_vestibule",
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_between_beds_to_bed_N_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "headboard_north",
+        "queenbed_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_between_beds_to_bed_S_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "art_corridor_vestibule",
+        "corridor_west_return",
+        "headboard_south",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_between_beds_to_in_bed_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "headboard_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_desk_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "desk_officechair",
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_desk_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_corridor_vestibule",
+        "corridor_west_casing",
+        "desk_officechair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_desk_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "art_bed_north",
+        "desk_officechair",
+        "headboard_north",
+        "window_drape_left"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_door_threshold_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_threshold_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_threshold_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "corridor_west_return",
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_edge_of_bed_CU": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_edge_of_bed_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_frame_sill",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_edge_of_bed_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_body",
+        "credenza_wood_backer_slab",
+        "hotel_television"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_edge_of_bed_room_entry_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "art_bed_south",
+        "bedside_nightstand",
+        "headboard_south",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_edge_of_bed_to_bed_S_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_corridor_vestibule",
+        "headboard_south",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_edge_of_bed_to_bedside_visitor_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_edge_of_bed_to_room_entry_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_in_bed_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "headboard_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_in_bed_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_in_bed_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_wood_backer_slab",
+        "hotel_television"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_in_bed_to_bed_S_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_corridor_vestibule",
+        "corridor_west_return",
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_in_bed_to_bedside_standing_S_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_in_bed_to_bedside_visitor_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "credenza_body"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_in_bed_to_between_beds_OTS": {
+      "background_wall": "East",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "West",
+      "visible_features": [
+        "art_bed_south",
+        "queenbed_north",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "art_bed_south",
+        "queenbed_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "art_bed_north",
+        "headboard_north",
+        "queenbed_south",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_room_entry_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_room_entry_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_roomentry"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_room_entry_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "art_bed_south",
+        "headboard_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_room_entry_to_edge_of_bed_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bedrunner_north",
+        "headboard_north",
+        "ptac_front_louver",
+        "queenbed_north",
+        "window_sheer_curtain"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    }
+  },
+  "refinalized_from_legacy": true
 }

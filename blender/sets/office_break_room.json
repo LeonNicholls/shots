@@ -1,164 +1,1349 @@
 {
   "set_id": "office_break_room",
-  "summary": "Office Break Room / Kitchenette \u2014 5.5m \u00d7 4.5m \u00d7 2.7m. The workplace counterpart to house_kitchen \u2014 the SHARED utility space where the office's social life happens. Where the chance encounter occurs (\"oh, I didn't see you there\"), where gossip spreads (\"did you hear about...\"), where the lunch interrupt drops major news on someone heating leftovers, where the awkward Friday birthday cake gathering is held, where two employees step in to \"talk privately\" (escaping the open floor), where stress-eating happens after a hard meeting, where new employees nervously try to figure out the coffee maker.",
-  "description": "Office Break Room / Kitchenette \u2014 5.5m \u00d7 4.5m \u00d7 2.7m. The\nworkplace counterpart to house_kitchen \u2014 the SHARED utility\nspace where the office's social life happens. Where the chance\nencounter occurs (\"oh, I didn't see you there\"), where gossip\nspreads (\"did you hear about...\"), where the lunch interrupt\ndrops major news on someone heating leftovers, where the\nawkward Friday birthday cake gathering is held, where two\nemployees step in to \"talk privately\" (escaping the open\nfloor), where stress-eating happens after a hard meeting,\nwhere new employees nervously try to figure out the coffee\nmaker.\n\nCinematic complement to office_open_floor and executive_office:\n  - Open floor is the WORK space (heads down, fluorescents,\n    sterile)\n  - Exec office is the AUTHORITY space (alone, opulent,\n    decisive)\n  - Break room is the SOCIAL space (informal, off-stage,\n    where actual people-talking happens)\n\nDistinguished from house_kitchen and restaurant_booth:\n  - House kitchen is residential (dishwasher, gas range,\n    warm wood). Break room has institutional appliances\n    (microwave + coffee maker only \u2014 no real cooking),\n    linoleum floor, fluorescent lighting.\n  - Restaurant booth is a CUSTOMER-FACING dining space\n    (booths, server access). Break room is EMPLOYEE-ONLY\n    utility space (small square tables, no waitstaff).\n\nLayout (origin at floor center, kitchen counter on NORTH wall):\n  - North wall: counter cabinet with sink + microwave +\n    coffee maker on top, upper cabinets above, fridge at\n    east end of counter\n  - East wall: vending machine in southern portion\n  - West wall: bulletin board (north portion) + water\n    cooler (south portion) \u2014 the iconic \"watercooler chat\"\n    position\n  - South-center: 2 small square tables (0.90\u00d70.90m), each\n    with 2 chairs (north and south sides), allowing 2\n    independent conversations\n  - South wall: door (centered) \u2014 entry from main office\n\nThe two-table layout supports the classic break-room beat\nof \"table A is having one conversation; table B is having a\ndifferent conversation; the two groups occasionally glance\nat each other.\" Cinematically, this allows shot/reverse-\nshot intercutting between tables.\n\nMaterials \u2014 institutional break room vocabulary:\n  - Floor: LINOLEUM_PALE (easy-clean institutional)\n  - Walls + ceiling: WALL_PAINT_OFF_WHITE\n  - Counter cabinets: WOOD_MEDIUM (basic functional)\n  - Counter top: STONE_COUNTER_LIGHT (laminate/formica feel)\n  - Sink: STEEL_BLUE_DRUM (stainless steel basin)\n  - Faucet: METAL_BRUSHED_STEEL\n  - Microwave + coffee maker + vending body: PLASTIC_BLACK\n  - Fridge: METAL_BRUSHED_STEEL\n  - Vending glass + water cooler bottle: GLASS_CLEAR\n  - Vending display: EMISSIVE_SCREEN\n  - Tables: WOOD_MEDIUM top + STEEL_GREY_DARK legs\n  - Chairs: STEEL_GREY_DARK frame + PLASTIC_BLACK seat\n    (cafeteria-style)\n  - Bulletin board: WOOD_DARK (cork board)\n  - Lighting: 4 ceiling fluorescents in 2\u00d72 grid (energy\n    350 \u2014 bright office lighting)\n\nAction zones (10) \u2014 full break-room cinematic vocabulary:\n  coffee_station_zone     \u2014 at coffee maker, the \"morning\n                            coffee\" beat, the \"first one in\"\n                            moment, the chance encounter\n  microwave_zone          \u2014 at microwave, \"heating lunch,\"\n                            the lunch-interrupt beat\n  fridge_zone             \u2014 at fridge, rummaging, the\n                            \"whose lunch is this\" beat\n  vending_machine_zone    \u2014 at vending machine, the \"stuck\n                            snack\" physical-comedy beat\n  water_cooler_zone       \u2014 at water cooler, the iconic\n                            gossip / watercooler-chat beat\n  table_W_N_seat          \u2014 north chair at west table\n  table_W_S_seat          \u2014 south chair at west table\n  table_E_N_seat          \u2014 north chair at east table\n  table_E_S_seat          \u2014 south chair at east table\n  door_zone               \u2014 at south door, entry/exit\n\nIconic shots:\n  - Wide establishing: from doorway looking N, the counter\n    and fridge dominating the back wall, two tables in\n    foreground, vending machine on right\n  - Coffee station two-shot: medium of two characters at\n    coffee maker, the chance encounter\n  - Watercooler gossip: two characters at water cooler,\n    west wall, leaning in conspiratorially\n  - The lunch interrupt: medium of character heating lunch,\n    someone enters with bad news\n  - Across-the-table conversation: shot/reverse-shot at\n    one table, the \"private chat\" beat\n  - Vending machine fail: low angle on character thumping\n    vending machine, snack stuck in spiral",
+  "blend_path": "blender/sets/office_break_room.blend",
+  "collection_name": "Collection",
   "dimensions_m": [
-    5.5,
-    4.5,
-    2.7
+    5.8,
+    5.3,
+    3.03
   ],
-  "lighting_style": "warm fluorescent",
-  "lighting_preset": "warm_indoors",
+  "lighting_style": "overhead fluorescent office",
+  "lighting_preset": "fluorescent_office",
+  "summary": "A small institutional office break room with kitchenette counter, two-square-table layout, and the classic fluorescent-lit social space where workplace gossip and awkward encounters unfold.",
+  "description": "A 5.5m \u00d7 4.5m utilitarian employee break room defined by pale linoleum flooring, off-white painted walls, and a 2\u00d72 grid of bright ceiling fluorescents that cast flat, shadow-minimizing light across every surface. The north wall houses a functional kitchenette counter with sink, microwave, coffee maker, and refrigerator, while the south wall offers a single entry door and the east and west walls host a vending machine and water cooler respectively \u2014 the spatial triad of workplace social rituals. Two small square tables with four chairs anchor the center of the room, supporting the cinematic grammar of parallel private conversations and overheard gossip.",
   "keywords": [
     "office",
-    "break",
-    "room",
+    "break room",
     "kitchenette",
+    "fluorescent",
+    "institutional",
     "workplace",
-    "counterpart",
-    "house",
-    "kitchen",
-    "shared",
-    "utility",
-    "space",
-    "social",
-    "life",
-    "happens",
-    "chance",
-    "encounter",
-    "occurs",
-    "didn",
-    "you",
-    "there"
+    "social space",
+    "water cooler",
+    "coffee maker",
+    "microwave",
+    "vending machine",
+    "linoleum",
+    "cafeteria",
+    "lunch",
+    "gossip",
+    "two-shot",
+    "comedy",
+    "mundane",
+    "corporate",
+    "employee-only",
+    "cafeteria-style",
+    "small tables",
+    "overhead lighting",
+    "flat lighting",
+    "sterile-warm",
+    "office social"
   ],
   "compatible_archetypes": [
     "kitchen_counter_2p",
-    "table_seated_3_to_6p"
+    "table_seated_3_to_6p",
+    "across_a_counter_2p"
   ],
   "action_zones": [
     {
       "name": "coffee_station_zone",
+      "blender_name": "coffee_station_zone",
+      "aliases": [
+        "coffee_station_zone"
+      ],
       "archetype_tags": [
-        "single_close",
-        "at_coffee_maker",
-        "morning_coffee_beat",
-        "pouring_coffee",
-        "the_first_one_in",
-        "chance_encounter_at_coffee",
-        "stirring_creamer",
-        "filling_mug",
-        "waiting_for_brew"
-      ]
+        "kitchen_counter_2p",
+        "across_a_counter_2p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.162,
+        1.43,
+        0.0
+      ],
+      "surface_object": "kitchen_counter"
     },
     {
-      "name": "microwave_zone",
+      "name": "door_zone",
+      "blender_name": "door_zone",
+      "aliases": [
+        "door_zone"
+      ],
       "archetype_tags": [
-        "single_close",
-        "at_microwave",
-        "heating_lunch",
-        "watching_microwave_count_down",
-        "pulling_lunch_from_microwave",
-        "the_lunch_interrupt_target",
-        "leaning_against_counter_waiting"
+        "entrance",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -1.95,
+        0.0
       ]
     },
     {
       "name": "fridge_zone",
+      "blender_name": "fridge_zone",
+      "aliases": [
+        "fridge_zone"
+      ],
       "archetype_tags": [
-        "single_close",
-        "at_fridge",
-        "fridge_open_searching",
-        "the_whose_lunch_is_this_beat",
-        "rummaging_for_food",
-        "checking_expiration_dates",
-        "putting_lunch_away"
-      ]
+        "kitchen_counter_2p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.98,
+        0.501,
+        0.0
+      ],
+      "surface_object": "refrigerator"
     },
     {
-      "name": "vending_machine_zone",
+      "name": "table_w_n_seat_zone",
+      "blender_name": "table_w_n_seat_zone",
+      "aliases": [
+        "table_w_n_seat_zone"
+      ],
       "archetype_tags": [
-        "single_close",
-        "at_vending_machine",
-        "the_stuck_snack_beat",
-        "thumping_machine",
-        "selecting_snack",
-        "inserting_coins",
-        "kicking_the_machine",
-        "physical_comedy_position"
-      ]
+        "table_seated_3_to_6p",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -1.3,
+        0.16,
+        0.0
+      ],
+      "chair_object": "chair_west_north",
+      "surface_object": "break_table_west",
+      "seat_pan_z": 0.426
+    },
+    {
+      "name": "table_w_s_seat_zone",
+      "blender_name": "table_w_s_seat_zone",
+      "aliases": [
+        "table_w_s_seat_zone"
+      ],
+      "archetype_tags": [
+        "table_seated_3_to_6p",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.3,
+        -1.66,
+        0.0
+      ],
+      "chair_object": "chair_west_south",
+      "surface_object": "break_table_west",
+      "seat_pan_z": 0.426
     },
     {
       "name": "water_cooler_zone",
+      "blender_name": "water_cooler_zone",
+      "aliases": [
+        "water_cooler_zone"
+      ],
       "archetype_tags": [
-        "single_close",
-        "at_water_cooler",
-        "filling_paper_cup",
-        "the_watercooler_chat",
-        "leaning_in_conspiratorially",
-        "did_you_hear_about",
-        "the_gossip_position",
-        "polite_smalltalk_beat"
-      ]
-    },
-    {
-      "name": "table_W_N_seat",
-      "archetype_tags": [
-        "single_seated",
-        "at_break_room_table",
-        "eating_lunch",
-        "private_conversation",
-        "facing_kitchen_counter",
-        "looking_up_from_lunch",
-        "scrolling_phone_at_table"
-      ]
-    },
-    {
-      "name": "table_W_S_seat",
-      "archetype_tags": [
-        "single_seated",
-        "at_break_room_table",
-        "eating_lunch",
-        "facing_door_at_table",
-        "stress_eating",
-        "across_table_conversation",
-        "looking_up_from_lunch_at_door"
-      ]
-    },
-    {
-      "name": "table_E_N_seat",
-      "archetype_tags": [
-        "single_seated",
-        "at_break_room_table",
-        "facing_kitchen_counter",
-        "second_table_conversation",
-        "stealing_glances_at_other_table"
-      ]
-    },
-    {
-      "name": "table_E_S_seat",
-      "archetype_tags": [
-        "single_seated",
-        "at_break_room_table",
-        "facing_door_at_table",
-        "second_table_conversation"
-      ]
-    },
-    {
-      "name": "door_zone",
-      "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "entering_break_room",
-        "leaving_break_room",
-        "stepping_in_for_private_chat",
-        "the_dramatic_entrance_with_news"
+        "kitchen_counter_2p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        -2.253,
+        -0.95,
+        0.0
       ]
     }
   ],
+  "hero_props": [
+    {
+      "name": "$coffee_pot",
+      "blender_name": "$COFFEE_POT",
+      "aliases": [
+        "$coffee_pot"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$lunch_tray",
+      "blender_name": "$LUNCH_TRAY",
+      "aliases": [
+        "$lunch_tray"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$memo_clipboard",
+      "blender_name": "$MEMO_CLIPBOARD",
+      "aliases": [
+        "$memo_clipboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "coffee_cup_stack",
+      "blender_name": "HERO_PROP_coffee_cup_stack",
+      "aliases": [
+        "coffee_cup_stack",
+        "Stacked Paper Coffee Cups"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.884,
+        2.17,
+        0.927
+      ],
+      "prop_id": "coffee_cup_stack"
+    },
+    {
+      "name": "coffee_maker",
+      "blender_name": "HERO_PROP_coffee_maker",
+      "aliases": [
+        "coffee_maker",
+        "Office Drip Coffee Maker"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.336,
+        2.244,
+        0.902
+      ],
+      "prop_id": "$COFFEE_POT"
+    },
+    {
+      "name": "coffee_mug_west",
+      "blender_name": "HERO_PROP_coffee_mug_west",
+      "aliases": [
+        "coffee_mug_west",
+        "Ceramic Coffee Mug"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.555,
+        -0.8,
+        0.742
+      ],
+      "prop_id": "coffee_mug_west"
+    },
+    {
+      "name": "lunch_tray",
+      "blender_name": "HERO_PROP_lunch_tray",
+      "aliases": [
+        "lunch_tray",
+        "Open Plastic Lunch Container"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.711,
+        -0.965,
+        0.772
+      ],
+      "prop_id": "$LUNCH_TRAY"
+    },
+    {
+      "name": "memo_clipboard",
+      "blender_name": "HERO_PROP_memo_clipboard",
+      "aliases": [
+        "memo_clipboard",
+        "Company Restructuring Memo Clipboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.065,
+        -0.546,
+        0.742
+      ],
+      "prop_id": "$MEMO_CLIPBOARD"
+    },
+    {
+      "name": "paper_towel_holder",
+      "blender_name": "HERO_PROP_paper_towel_holder",
+      "aliases": [
+        "paper_towel_holder",
+        "Paper Towel Roll"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.537,
+        2.15,
+        0.927
+      ],
+      "prop_id": "paper_towel_holder"
+    },
+    {
+      "name": "thermos_bottle",
+      "blender_name": "HERO_PROP_thermos_bottle",
+      "aliases": [
+        "thermos_bottle",
+        "Stainless Thermos Flask"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.589,
+        2.15,
+        0.902
+      ],
+      "prop_id": "thermos_bottle"
+    },
+    {
+      "name": "water_cooler_bottle",
+      "blender_name": "HERO_PROP_water_cooler_bottle",
+      "aliases": [
+        "water_cooler_bottle",
+        "Water Cooler Blue Jug"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.542,
+        -0.952,
+        1.002
+      ],
+      "prop_id": "water_cooler_bottle"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "COFFEE_POT",
+      "blender_name": "Prop_COFFEE_POT",
+      "location": [
+        1.336,
+        2.244,
+        0.902
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "LUNCH_TRAY",
+      "blender_name": "Prop_LUNCH_TRAY",
+      "location": [
+        -1.711,
+        -0.965,
+        0.772
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "MEMO_CLIPBOARD",
+      "blender_name": "Prop_MEMO_CLIPBOARD",
+      "location": [
+        -1.065,
+        -0.546,
+        0.742
+      ],
+      "default_hidden": false
+    }
+  ],
   "wall_features": {
-    "north": "counter cabinet with sink + microwave +",
-    "east": "vending machine in southern portion",
-    "west": "bulletin board (north portion) + water; medium of character heating lunch",
-    "south": "door (centered) \u2014 entry from main office"
-  }
+    "north": "Office kitchenette base counter with sink, countertop microwave, coffee maker, upper wall cabinets, and full-size refrigerator at the east end",
+    "south": "Off-white painted drywall with a centered wooden office entry door",
+    "east": "Painted drywall with a tall commercial snack vending machine near the south corner",
+    "west": "Painted drywall with a framed cork employee bulletin board above a small standing water cooler"
+  },
+  "cameras": [
+    {
+      "name": "CAM_coffee_station_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "coffee_station",
+      "location": [
+        1.312,
+        2.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.971
+      ]
+    },
+    {
+      "name": "CAM_coffee_station_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "coffee_station",
+      "location": [
+        1.412,
+        2.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.862
+      ]
+    },
+    {
+      "name": "CAM_coffee_station_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "coffee_station",
+      "location": [
+        2.55,
+        1.43,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -0.887,
+        -0.929,
+        1.375
+      ],
+      "rotation_euler_rad": [
+        1.721,
+        -0.0,
+        -2.426
+      ]
+    },
+    {
+      "name": "CAM_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        0.25,
+        -0.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        1.65,
+        -1.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_door_table_w_n_seat_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door+table_w_n_seat",
+      "location": [
+        -2.55,
+        -2.3,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.428,
+        -0.0,
+        -0.934
+      ]
+    },
+    {
+      "name": "CAM_door_to_table_w_n_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_n_seat",
+      "location": [
+        -0.107,
+        -2.3,
+        1.698
+      ],
+      "rotation_euler_rad": [
+        1.355,
+        0.0,
+        0.451
+      ]
+    },
+    {
+      "name": "CAM_fridge_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge",
+      "location": [
+        2.13,
+        1.651,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_fridge_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge",
+      "location": [
+        2.23,
+        2.251,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_fridge_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge",
+      "location": [
+        2.55,
+        0.501,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        2.31,
+        0.5,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.344,
+        -0.0,
+        1.825
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.31,
+        -2.1,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.4,
+        0.0,
+        -0.81
+      ]
+    },
+    {
+      "name": "CAM_table_w_n_seat_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_n_seat",
+      "location": [
+        -1.08,
+        -0.841,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.216
+      ]
+    },
+    {
+      "name": "CAM_table_w_n_seat_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_n_seat",
+      "location": [
+        -1.55,
+        -1.59,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_table_w_n_seat_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_n_seat",
+      "location": [
+        -2.55,
+        0.16,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_table_w_n_seat_table_w_s_seat_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_n_seat+table_w_s_seat",
+      "location": [
+        1.43,
+        -0.75,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_table_w_n_seat_to_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door",
+      "location": [
+        -1.874,
+        0.329,
+        1.182
+      ],
+      "rotation_euler_rad": [
+        1.672,
+        0.0,
+        -2.453
+      ]
+    },
+    {
+      "name": "CAM_table_w_n_seat_to_table_w_s_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_s_seat",
+      "location": [
+        -0.9,
+        0.61,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.506,
+        0.0,
+        2.967
+      ]
+    },
+    {
+      "name": "CAM_table_w_s_seat_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_s_seat",
+      "location": [
+        -1.08,
+        -0.659,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.925
+      ]
+    },
+    {
+      "name": "CAM_table_w_s_seat_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_s_seat",
+      "location": [
+        -1.05,
+        0.09,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_table_w_s_seat_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_s_seat",
+      "location": [
+        0.35,
+        -1.66,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_table_w_s_seat_to_table_w_n_seat_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "table_w_n_seat",
+      "location": [
+        -0.9,
+        -2.11,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.506,
+        -0.0,
+        0.174
+      ]
+    },
+    {
+      "name": "CAM_water_cooler_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "water_cooler",
+      "location": [
+        -2.55,
+        -0.8,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.038
+      ]
+    },
+    {
+      "name": "CAM_water_cooler_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "water_cooler",
+      "location": [
+        -2.55,
+        -0.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.27
+      ]
+    },
+    {
+      "name": "CAM_water_cooler_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "water_cooler",
+      "location": [
+        -2.253,
+        0.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_coffee_station_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "upper_cabinets_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_coffee_station_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "upper_cabinets_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_coffee_station_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "refrigerator"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_door_south",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_door_south",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "bulletin_board",
+        "door_door_south",
+        "water_cooler_bottle",
+        "west_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_door_table_w_n_seat_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "break_table_east",
+        "east_pier_end",
+        "kitchen_counter",
+        "north_pier_end",
+        "refrigerator",
+        "upper_cabinets_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_to_table_w_n_seat_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_door_west",
+        "kitchen_counter_center",
+        "kitchen_counter_west",
+        "north_pier_end",
+        "west_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_fridge_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "refrigerator"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_fridge_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "refrigerator"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_fridge_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "bulletin_board",
+        "door_door_west",
+        "west_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "West",
+      "visible_features": [
+        "break_table_east",
+        "break_table_west",
+        "bulletin_board",
+        "door_door_west",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_master_wide": {
+      "background_wall": "East",
+      "visible_features": [
+        "break_table_east",
+        "break_table_west",
+        "kitchen_counter_center",
+        "kitchen_sink",
+        "north_pier_end",
+        "refrigerator"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_table_w_n_seat_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "kitchen_counter_west",
+        "north_pier_end",
+        "upper_cabinets_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_table_w_n_seat_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "kitchen_counter_center",
+        "kitchen_counter_west",
+        "microwave",
+        "north_pier_end",
+        "upper_cabinets_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_table_w_n_seat_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "refrigerator",
+        "vending_machine"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_table_w_n_seat_table_w_s_seat_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "break_table_west",
+        "bulletin_board",
+        "west_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_table_w_n_seat_to_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_door_south",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_table_w_n_seat_to_table_w_s_seat_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_table_w_s_seat_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_table_w_s_seat_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_table_w_s_seat_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "bulletin_board",
+        "water_cooler",
+        "water_cooler_bottle",
+        "west_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_table_w_s_seat_to_table_w_n_seat_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "kitchen_counter_center",
+        "kitchen_counter_west",
+        "north_pier_end",
+        "upper_cabinets_north",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_water_cooler_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_door_south",
+        "east_pier_end",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_water_cooler_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_door_south",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_water_cooler_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "bulletin_board",
+        "south_pier",
+        "west_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    }
+  },
+  "explicit_dimensions": true
 }

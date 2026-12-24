@@ -1,122 +1,1365 @@
 {
   "set_id": "psych_ward_observation",
-  "summary": "Psych ward observation room \u2014 4.0 \u00d7 7.0 \u00d7 2.7m total footprint, divided into TWO connected rooms by an observation window in the central east-west divider wall:",
-  "description": "Psych ward observation room \u2014 4.0 \u00d7 7.0 \u00d7 2.7m total\nfootprint, divided into TWO connected rooms by an observation\nwindow in the central east-west divider wall:\n\n  \u2022 PATIENT CELL (north half, 4 \u00d7 4m): padded soft cell with\n    FABRIC_NEUTRAL padding panels on all 4 interior walls, a\n    thin mattress on the floor in the NW corner, and a heavy\n    security door on the east wall.\n  \u2022 OBSERVATION ROOM (south half, 4 \u00d7 3m): observer's post\n    with desk + monitor + office chair facing the observation\n    window, plus its own door on the east wall.\n\nThe defining feature is the OBSERVATION WINDOW (1.5 \u00d7 1.0m\nGLASS_CLEAR panel at z=0.80\u20131.80) in the divider wall \u2014 the\none-way-glass setup where the psychiatrist observes the\npatient. Padding wraps around the window on the cell side\n(to keep the patient from breaking it), and the desk on the\nobserver side is positioned right under the window so the\nseated observer's eye level lines up with the glass.\n\nCinematic vocabulary:\n  - The patient curled in the corner \u2014 catatonic, pulled\n    inward on the mattress, knees to chest, the iconic\n    psychiatric image\n  - The patient at the window \u2014 fingers pressed against the\n    glass, locked eyes with the observer (the \"she's\n    looking right at me\" beat)\n  - The patient pacing \u2014 middle of the cell, the manic\n    repetition, the OCD energy, the trapped-animal blocking\n  - The patient throwing themselves at the wall \u2014 padding\n    absorbs the impact (slow-motion shot favorite)\n  - The observer's clinical detachment \u2014 taking notes while\n    the patient suffers, separated by 0.05m of glass and an\n    emotional chasm\n  - The observation reveal \u2014 camera pulls back from the\n    window's patient-side surface to reveal the watcher's\n    face on the other side\n  - The empty-cell shock \u2014 observer arrives to find the\n    cell empty (mattress disturbed, no patient \u2014 where did\n    they go?)\n  - The therapy-through-the-glass conversation \u2014 observer\n    on intercom, patient on cell side, the intimate\n    cross-room dialogue\n  - The \"she's not improving\" beat \u2014 observer to colleague\n    in the obs room, gesturing toward the window\n  - The escape \u2014 patient charges the security door, padding\n    absorbs them\n  - The lights flickering \u2014 institutional cold-fluorescent\n    dread, the moment power goes out and the cell goes dark\n  - The straitjacket reveal \u2014 patient enters cell already\n    restrained, the door locks behind them\n\nDistinguished from existing sets:\n  - vs prison_cell: PSYCHIATRIC space, PADDED soft walls\n    (not bars), no toilet visible, padded wall panels are\n    the dominant texture, observation window is the focal\n    feature.\n  - vs hospital_patient_room: BARE \u2014 no medical equipment,\n    no IV pole, no monitors, no bed frame. Just a mattress\n    on the floor and padded walls.\n  - vs hospital_or: not surgical \u2014 no operating table, no\n    equipment, just the cell and observation post.\n  - vs courtroom or police_interrogation_room: the\n    observation is one-way, asymmetric \u2014 observer can\n    watch indefinitely, patient may or may not see them\n    depending on cell-side mirror finish (NB2 paints the\n    glass appropriately).\n  - First set with: TWO CONNECTED ROOMS in a single\n    standing set, divided by an observation window;\n    FABRIC_NEUTRAL PADDED WALL PANELS as primary wall\n    texture; MINIMALIST patient-side furniture (just a\n    floor mattress); the cell+observer DUALITY captured\n    in one set so the camera can shoot in either room.\n\nLayout (origin at floor center of total room; divider at y=0):\n  - Total footprint: W=4.0, D=7.0, H=2.7m\n  - WALL_S=-3.0, WALL_N=+4.0, WALL_E=+2.0, WALL_W=-2.0\n  - DIVIDER_Y=0 (east-west wall splitting the space)\n  - PATIENT CELL: y=0 to +4.0 (north half, 4\u00d74m)\n    * 8 padding panels on interior walls (wraps around\n      the door cutout on east wall and the observation\n      window cutout on south divider)\n    * Mattress (FABRIC_NEUTRAL, 0.80 \u00d7 1.90 \u00d7 0.10m) at\n      NW corner: position (-1.5, +2.95, 0.05)\n    * Heavy security door on east wall at y=+2.0\n    * LINOLEUM_PALE floor\n  - OBSERVATION ROOM: y=-3.0 to 0 (south half, 4\u00d73m)\n    * Desk (WOOD_DARK top + STEEL_GREY_DARK legs, 1.20 \u00d7\n      0.60 \u00d7 0.75m) at (0, -0.5, ...) \u2014 pulled south of\n      divider so observer can sit between desk and window\n    * Monitor (PLASTIC_BLACK, 0.40 \u00d7 0.05 \u00d7 0.30m) on\n      desk top facing south\n    * Office chair (_office_chair) at (0, -1.2) facing\n      north toward desk + window beyond\n    * Door on east wall at y=-1.5\n    * LINOLEUM_PALE floor\n  - DIVIDER WALL at y=0: structured around observation\n    window cutout\n    * Below window (z=0 to 0.80): solid wall, full x\n    * Left of window (z=0.80 to 1.80, x=-2.0 to -0.75):\n      solid wall\n    * Right of window (z=0.80 to 1.80, x=+0.75 to +2.0):\n      solid wall\n    * Above window (z=1.80 to 2.7): solid wall, full x\n    * GLASS PANEL (1.5 \u00d7 1.0m, GLASS_CLEAR) at\n      (0, 0, 1.30)\n  - Lighting:\n    * 2 ceiling fluorescents in patient cell at (\u00b11.0,\n      +2.0), energy 180\n    * 1 ceiling fluorescent in obs room at (0, -1.5),\n      energy 180\n\nMaterials \u2014 institutional-medical / psychiatric palette:\n  - Floor: LINOLEUM_PALE (both rooms)\n  - Base walls: WALL_PAINT_OFF_WHITE\n  - Patient cell padding: FABRIC_NEUTRAL (NB2 paints the\n    quilted/diamond stitching pattern)\n  - Mattress: FABRIC_NEUTRAL (matches padding for visual\n    cohesion)\n  - Observation window glass: GLASS_CLEAR (Transparent BSDF)\n  - Desk top: WOOD_DARK (warm dark anchor)\n  - Desk legs: STEEL_GREY_DARK\n  - Monitor: PLASTIC_BLACK (small dark anchor)\n  - Office chair seat: FABRIC_NEUTRAL\n  - Office chair frame: STEEL_GREY_DARK\n  - Doors: STEEL_GREY_DARK + WALL_PAINT_OFF_WHITE trim\n  - Door knobs: METAL_BRUSHED_STEEL\n\nAction zones (7):\n  patient_corner_zone     \u2014 NW corner on mattress\n                            (-1.5, +3.0, 0.10) facing 180 \u2014\n                            the curled / catatonic / fetal\n                            pose, knees to chest against the\n                            padded corner\n  patient_pacing_zone     \u2014 middle of cell (0, +2.0, 0)\n                            facing 0 \u2014 the manic pacing /\n                            trapped-animal blocking, free to\n                            rotate\n  patient_at_window_zone  \u2014 close to obs window on cell side\n                            (0, +0.7, 0) facing 180 \u2014 the\n                            fingers-on-glass pose, locked\n                            eyes with observer\n  patient_door_zone       \u2014 entering cell from corridor\n                            (+1.5, +2.0, 0) facing 270 \u2014\n                            the orderly-leads-patient-in\n                            beat, the straitjacket entry,\n                            the post-violence drag-in\n  observer_at_desk_zone   \u2014 seated at observer's desk\n                            (0, -1.2, 0.45) facing 0 \u2014 the\n                            clinical-detachment pose, taking\n                            notes while watching\n  observer_at_window_zone \u2014 standing close to obs window on\n                            obs side (0, -0.4, 0) facing 0 \u2014\n                            the \"she's looking right at me\"\n                            close-up, the leaning-in beat\n  obs_door_zone           \u2014 entering observation room from\n                            corridor (+1.5, -1.5, 0) facing\n                            270 \u2014 colleague arrival, the\n                            \"what's her status\" beat\n\nIconic shots:\n  - Wide establishing \u2014 camera at (-1.8, -2.7, 1.7) looking\n    NE across both rooms: foreground obs room, observation\n    window in middle, padded cell beyond. The full set\n    revealed in one shot.\n  - The observer's POV \u2014 camera at obs desk eye level\n    (0, -1.2, 1.10) looking N at the obs window,\n    patient visible in cell beyond\n  - The patient's POV reverse \u2014 camera at patient eye level\n    in cell (0, +0.5, 1.50) looking S, observer visible\n    through window\n  - Through-the-glass two-shot \u2014 camera at (0, +0.5, 1.30)\n    looking south at the observation window, patient\n    reflection on cell side + observer visible behind\n    glass (the layered shot)\n  - The corner pose tight \u2014 camera at (-0.5, +3.0, 1.0)\n    looking NW at curled patient on mattress, padded\n    walls framing the figure\n  - The pacing tracking \u2014 handheld camera follows pacing\n    patient circling the cell center, padding walls\n    spinning past\n  - The empty-cell reveal \u2014 camera enters cell from door\n    (east wall, y=+2.0), pans across to mattress \u2014\n    empty\n  - The wall slam \u2014 slow motion, patient throws shoulder\n    into padded wall, padding absorbs, character pulls\n    back, still standing\n  - The note-taking close \u2014 camera tight on observer's\n    hand writing on legal pad at desk, tilt up to face,\n    pull back to reveal window and patient beyond",
+  "blend_path": "blender/sets/psych_ward_observation.blend",
+  "collection_name": "Collection",
   "dimensions_m": [
-    4.0,
-    7.0,
-    2.7
+    4.3,
+    7.3,
+    2.93
   ],
-  "lighting_style": "warm fluorescent",
-  "lighting_preset": "warm_indoors",
+  "lighting_style": "clinical institutional fluorescent",
+  "lighting_preset": "hospital_clinical",
+  "summary": "A psychiatric observation suite with a padded patient cell connected to a clinician's observation post through a one-way safety-glass window, evoking institutional dread and emotional asymmetry.",
+  "description": "This dual-room psychiatric set comprises a soft-padded observation cell and a clinical observation room divided by a wide safety-glass window, creating a physically intimate yet emotionally impenetrable barrier between watcher and watched. Cold fluorescent lighting washes over neutral-toned quilted padding panels, pale linoleum floors, and dark institutional steel fixtures, producing a flattened, colorless environment where the only warmth is the observer's dark wood desk. The mood oscillates between clinical detachment and psychological horror \u2014 every surface invites either a desperate embrace or a violent impact that the padding silently absorbs.",
   "keywords": [
-    "psych",
-    "ward",
+    "psychiatric",
     "observation",
-    "room",
-    "total",
-    "footprint",
-    "divided",
-    "into",
-    "connected",
-    "rooms",
-    "central",
-    "divider"
+    "padded cell",
+    "institutional",
+    "fluorescent",
+    "clinical",
+    "one-way glass",
+    "safety glass",
+    "observation window",
+    "mental health",
+    "asylum",
+    "patient",
+    "observer",
+    "clinical detachment",
+    "cold",
+    "sterile",
+    "quilted padding",
+    "mattress",
+    "floor",
+    "security door",
+    "intercom",
+    "dual room",
+    "asymmetric",
+    "powerlessness",
+    "catatonic",
+    "manic",
+    "straitjacket",
+    "corridor",
+    "psych ward",
+    "psychiatric evaluation",
+    "one-way mirror"
   ],
   "compatible_archetypes": [
     "monologue_solo",
-    "therapy_session_2p"
+    "therapy_session_2p",
+    "group_around_object",
+    "threshold_2p"
   ],
   "action_zones": [
     {
-      "name": "patient_corner_zone",
+      "name": "obs_door_zone",
+      "blender_name": "obs_door_zone",
+      "aliases": [
+        "obs_door_zone",
+        "obs_entrance"
+      ],
       "archetype_tags": [
-        "single_close",
-        "on_mattress",
-        "in_padded_corner",
-        "the_curled_catatonic_pose",
-        "the_fetal_position",
-        "knees_to_chest",
-        "the_iconic_psych_patient_pose",
-        "the_corner_huddle"
-      ]
-    },
-    {
-      "name": "patient_pacing_zone",
-      "archetype_tags": [
-        "single_close",
-        "in_center_of_cell",
-        "the_pacing_pose",
-        "the_manic_circling",
-        "the_trapped_animal_blocking",
-        "the_OCD_repetition",
-        "free_rotation_for_pacing_loop"
-      ]
-    },
-    {
-      "name": "patient_at_window_zone",
-      "archetype_tags": [
-        "single_close",
-        "at_observation_window_cell_side",
-        "the_fingers_on_glass_pose",
-        "the_locked_eyes_with_observer",
-        "the_silent_plea",
-        "the_glass_separation_intimacy",
-        "the_rage_at_the_glass"
-      ]
-    },
-    {
-      "name": "patient_door_zone",
-      "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "entering_padded_cell",
-        "the_orderly_leads_patient_in",
-        "the_straitjacket_entry",
-        "the_post_violence_drag_in",
-        "the_first_committal"
+        "entrance",
+        "threshold",
+        "colleague",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.25,
+        -2.0,
+        0.0
       ]
     },
     {
       "name": "observer_at_desk_zone",
+      "blender_name": "observer_at_desk_zone",
+      "aliases": [
+        "observer_at_desk_zone",
+        "desk",
+        "observer_seat"
+      ],
       "archetype_tags": [
+        "evaluator",
+        "psychiatrist",
+        "observation",
         "single_seated",
-        "at_observer_desk",
-        "the_clinical_detachment_pose",
-        "taking_notes_while_watching",
-        "the_psychiatrist_observing",
-        "the_legal_pad_writing",
-        "facing_through_observation_window"
-      ]
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -2.34,
+        0.0
+      ],
+      "chair_object": "observer_chair",
+      "surface_object": "observation_desk",
+      "seat_pan_z": 0.5
     },
     {
       "name": "observer_at_window_zone",
+      "blender_name": "observer_at_window_zone",
+      "aliases": [
+        "observer_at_window_zone",
+        "window_post"
+      ],
       "archetype_tags": [
-        "single_close",
-        "at_observation_window_obs_side",
-        "the_close_up_at_glass",
-        "she_is_looking_right_at_me",
-        "the_leaning_in_to_glass",
-        "the_what_is_she_doing_pose",
-        "shes_not_improving"
+        "observer",
+        "watching",
+        "tension",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.968,
+        -0.918,
+        0.0
       ]
     },
     {
-      "name": "obs_door_zone",
+      "name": "patient_pacing_zone",
+      "blender_name": "patient_pacing_zone",
+      "aliases": [
+        "patient_pacing_zone",
+        "cell_center"
+      ],
       "archetype_tags": [
-        "doorway_threshold",
-        "single_entry",
-        "entering_observation_room",
-        "the_colleague_arrival",
-        "whats_her_status",
-        "shift_change_obs_post"
+        "patient",
+        "monologue",
+        "pacing",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        1.45,
+        0.0
       ]
+    },
+    {
+      "name": "patient_seated_zone",
+      "blender_name": "patient_seated_zone",
+      "aliases": [
+        "patient_seated_zone",
+        "patient_chair_zone"
+      ],
+      "archetype_tags": [
+        "patient",
+        "therapy",
+        "observation",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.354,
+        2.85,
+        0.0
+      ],
+      "chair_object": "patient_chair",
+      "seat_pan_z": 0.437
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$evaluation_clipboard",
+      "blender_name": "$EVALUATION_CLIPBOARD",
+      "aliases": [
+        "$evaluation_clipboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$plastic_water_cup",
+      "blender_name": "$PLASTIC_WATER_CUP",
+      "aliases": [
+        "$plastic_water_cup"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "desk_keyboard",
+      "blender_name": "HERO_PROP_desk_keyboard",
+      "aliases": [
+        "desk_keyboard",
+        "Low-profile black keyboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.282,
+        -1.352,
+        0.772
+      ],
+      "prop_id": "desk_keyboard"
+    },
+    {
+      "name": "dossier_folder",
+      "blender_name": "HERO_PROP_dossier_folder",
+      "aliases": [
+        "dossier_folder",
+        "Folded paper patient dossier folder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.225,
+        -1.268,
+        0.755
+      ],
+      "prop_id": "dossier_folder"
+    },
+    {
+      "name": "eval_clipboard",
+      "blender_name": "HERO_PROP_eval_clipboard",
+      "aliases": [
+        "eval_clipboard",
+        "Clinical aluminum evaluation clipboard with log sheets"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.071,
+        -1.382,
+        0.752
+      ],
+      "prop_id": "$EVALUATION_CLIPBOARD"
+    },
+    {
+      "name": "water_cup",
+      "blender_name": "HERO_PROP_water_cup",
+      "aliases": [
+        "water_cup",
+        "Translucent pale plastic institutional water cup"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.271,
+        -1.436,
+        0.752
+      ],
+      "prop_id": "$PLASTIC_WATER_CUP"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "EVALUATION_CLIPBOARD",
+      "blender_name": "Prop_EVALUATION_CLIPBOARD",
+      "location": [
+        -0.071,
+        -1.382,
+        0.752
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "PLASTIC_WATER_CUP",
+      "blender_name": "Prop_PLASTIC_WATER_CUP",
+      "location": [
+        0.271,
+        -1.436,
+        0.752
+      ],
+      "default_hidden": false
     }
   ],
   "wall_features": {
-    "north": "clean clinical plaster wall with safety glass pane",
-    "south": "clean clinical plaster wall with safety glass pane",
-    "east": "clean clinical plaster wall with safety glass pane",
-    "west": "clean clinical plaster wall with safety glass pane"
-  }
+    "north": "Clinical padded observation cell wall with wide safety-glass interior observation window looking onto the clinician's post",
+    "south": "Clinical painted plaster wall with reinforced steel corridor entry door",
+    "east": "Neutral quilted soft-padded wall panels with a flush institutional steel door",
+    "west": "Neutral quilted soft-padded clinical wall panels with subtle wall-mounted intercom speaker"
+  },
+  "cameras": [
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.68,
+        2.94,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.414,
+        -0.0,
+        2.637
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.68,
+        -2.94,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.414,
+        -0.0,
+        -0.505
+      ]
+    },
+    {
+      "name": "CAM_obs_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "obs_door",
+      "location": [
+        0.583,
+        -0.806,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.632
+      ]
+    },
+    {
+      "name": "CAM_obs_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "obs_door",
+      "location": [
+        1.5,
+        -0.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_obs_door_patient_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "obs_door+patient_pacing",
+      "location": [
+        -1.8,
+        -1.229,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.513,
+        -0.0,
+        -1.196
+      ]
+    },
+    {
+      "name": "CAM_obs_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "obs_door",
+      "location": [
+        1.8,
+        -2.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_obs_door_to_patient_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_pacing",
+      "location": [
+        1.027,
+        -2.559,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.535,
+        0.0,
+        0.251
+      ]
+    },
+    {
+      "name": "CAM_observer_at_desk_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_desk",
+      "location": [
+        -0.22,
+        -0.997,
+        1.335
+      ],
+      "rotation_euler_rad": [
+        1.472,
+        0.0,
+        -2.979
+      ]
+    },
+    {
+      "name": "CAM_observer_at_desk_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_desk",
+      "location": [
+        0.25,
+        -0.59,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_observer_at_desk_patient_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_desk+patient_pacing",
+      "location": [
+        -1.8,
+        -0.445,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.384,
+        0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_observer_at_desk_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_desk",
+      "location": [
+        1.65,
+        -2.34,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_observer_at_desk_to_patient_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_pacing",
+      "location": [
+        -0.4,
+        -2.788,
+        1.205
+      ],
+      "rotation_euler_rad": [
+        1.635,
+        -0.0,
+        -0.094
+      ]
+    },
+    {
+      "name": "CAM_observer_at_window_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_window",
+      "location": [
+        0.535,
+        0.372,
+        1.446
+      ],
+      "rotation_euler_rad": [
+        1.669,
+        0.0,
+        -2.818
+      ]
+    },
+    {
+      "name": "CAM_observer_at_window_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_window",
+      "location": [
+        1.218,
+        0.832,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_observer_at_window_patient_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_window+patient_pacing",
+      "location": [
+        -1.8,
+        -0.793,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.511,
+        -0.0,
+        -1.136
+      ]
+    },
+    {
+      "name": "CAM_observer_at_window_patient_seated_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_window+patient_seated",
+      "location": [
+        -1.8,
+        0.516,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.436,
+        0.0,
+        -1.39
+      ]
+    },
+    {
+      "name": "CAM_observer_at_window_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_window",
+      "location": [
+        1.8,
+        -0.918,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_observer_at_window_to_patient_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_pacing",
+      "location": [
+        0.768,
+        -1.486,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.521,
+        -0.0,
+        0.256
+      ]
+    },
+    {
+      "name": "CAM_observer_at_window_to_patient_seated_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_seated",
+      "location": [
+        0.645,
+        -1.424,
+        1.675
+      ],
+      "rotation_euler_rad": [
+        1.437,
+        -0.0,
+        0.068
+      ]
+    },
+    {
+      "name": "CAM_patient_pacing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_pacing",
+      "location": [
+        0.307,
+        0.117,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        0.227
+      ]
+    },
+    {
+      "name": "CAM_patient_pacing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_pacing",
+      "location": [
+        -0.25,
+        -0.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_patient_pacing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_pacing",
+      "location": [
+        -1.65,
+        1.45,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_patient_pacing_to_obs_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "obs_door",
+      "location": [
+        -0.529,
+        1.737,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.535,
+        0.0,
+        -2.697
+      ]
+    },
+    {
+      "name": "CAM_patient_pacing_to_observer_at_desk_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_desk",
+      "location": [
+        -0.4,
+        1.898,
+        1.675
+      ],
+      "rotation_euler_rad": [
+        1.437,
+        -0.0,
+        -3.047
+      ]
+    },
+    {
+      "name": "CAM_patient_pacing_to_observer_at_window_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_window",
+      "location": [
+        -0.541,
+        1.715,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.521,
+        -0.0,
+        -2.621
+      ]
+    },
+    {
+      "name": "CAM_patient_seated_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_seated",
+      "location": [
+        0.353,
+        1.489,
+        1.334
+      ],
+      "rotation_euler_rad": [
+        1.473,
+        -0.0,
+        -0.001
+      ]
+    },
+    {
+      "name": "CAM_patient_seated_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_seated",
+      "location": [
+        0.104,
+        1.1,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_patient_seated_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "patient_seated",
+      "location": [
+        -1.296,
+        2.85,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_patient_seated_to_observer_at_window_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observer_at_window",
+      "location": [
+        -0.113,
+        3.228,
+        1.205
+      ],
+      "rotation_euler_rad": [
+        1.635,
+        0.0,
+        -2.887
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "cell_padding_west",
+        "divider_pier_west",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "cell_padding_north",
+        "divider_knee_wall",
+        "divider_pier_east",
+        "east_pier",
+        "north_pier_end",
+        "observation_desk"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_obs_door_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "door_obs_corridor_door",
+        "east_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_obs_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_obs_door_patient_pacing_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "divider_pier_east",
+        "door_cell_security_door",
+        "east_lintel",
+        "east_pier",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_obs_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_obs_door_to_patient_pacing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "cell_padding_north",
+        "cell_padding_west",
+        "north_pier_end",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_observer_at_desk_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_observer_at_desk_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "observer_chair",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_observer_at_desk_patient_pacing_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "cell_padding_east_south",
+        "divider_knee_wall",
+        "divider_pier_east",
+        "door_obs_corridor_door",
+        "east_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_at_desk_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_at_desk_to_patient_pacing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "cell_padding_north",
+        "north_pier_end",
+        "obs_monitor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_observer_at_window_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_obs_corridor_door",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_at_window_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_observer_at_window_patient_pacing_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "cell_padding_east_north",
+        "divider_pier_east",
+        "east_pier",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_observer_at_window_patient_seated_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "cell_padding_east_north",
+        "divider_pier_east",
+        "door_cell_security_door",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_at_window_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "divider_pier_west",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observer_at_window_to_patient_pacing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "cell_padding_north",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_observer_at_window_to_patient_seated_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "cell_padding_north",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_patient_pacing_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_patient_pacing_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "cell_padding_north",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_patient_pacing_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "cell_padding_east_north",
+        "cell_padding_east_south",
+        "door_cell_security_door",
+        "east_pier",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_pacing_to_obs_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "east_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_pacing_to_observer_at_desk_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "obs_monitor",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_patient_pacing_to_observer_at_window_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_seated_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "cell_padding_north",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_patient_seated_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "cell_padding_north",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_patient_seated_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "cell_padding_east_north",
+        "cell_padding_north",
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_patient_seated_to_observer_at_window_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "divider_pier_east",
+        "east_pier",
+        "obs_monitor",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true
 }

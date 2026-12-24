@@ -1273,6 +1273,7 @@ def blueprint_json_schema() -> dict[str, Any]:
             },
             "placements": {
                 "type": "array",
+                "minItems": 1,
                 "items": {
                     "type": "object",
                     "properties": {

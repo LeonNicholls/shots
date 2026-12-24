@@ -7,98 +7,94 @@
     5.0,
     2.8
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Solid painted concrete wall with glass partition panels with inmate entry door",
-    "south": "Solid painted concrete wall with glass partition panels with visitor entry door",
-    "east": "Solid painted concrete wall with glass partition panels with solid partition wall",
-    "west": "Solid painted concrete wall with glass partition panels with solid partition wall"
+    "north": "Muted institutional grey-green painted concrete wall with heavy steel visitor entry door offset west",
+    "south": "Muted institutional grey-green painted concrete wall with reinforced steel inmate entry door offset east",
+    "east": "Solid institutional concrete wall meeting the center east-west glass-and-counter visitation partition",
+    "west": "Solid institutional concrete wall meeting the center east-west glass-and-counter visitation partition"
   },
   "zones": [
     {
-      "id": "visitor_station_zone",
+      "id": "visitor_seated_zone",
       "posture": "seated",
-      "furniture": "floor area",
-      "facing": "north",
-      "wall": "south",
-      "role": "visitor",
-      "description": "Visitor seated holding telephone handset, facing inmate through partition glass."
-    },
-    {
-      "id": "inmate_station_zone",
-      "posture": "seated",
-      "furniture": "floor area",
+      "furniture": "stool",
       "facing": "south",
       "wall": "north",
+      "role": "visitor",
+      "description": "Visitor seated on the north side of the central glass partition facing south toward the inmate."
+    },
+    {
+      "id": "prisoner_seated_zone",
+      "posture": "seated",
+      "furniture": "stool",
+      "facing": "north",
+      "wall": "south",
       "role": "inmate",
-      "description": "Inmate seated holding receiver, facing visitor through partition glass."
+      "description": "Inmate seated on the south side of the central glass partition facing north toward the visitor."
+    },
+    {
+      "id": "visitor_far_booth_zone",
+      "posture": "seated",
+      "furniture": "stool",
+      "facing": "south",
+      "wall": "north",
+      "role": "visitor",
+      "description": "Visitor seated at the eastern visitation booth facing south across the glass."
+    },
+    {
+      "id": "prisoner_far_booth_zone",
+      "posture": "seated",
+      "furniture": "stool",
+      "facing": "north",
+      "wall": "south",
+      "role": "inmate",
+      "description": "Inmate seated at the eastern visitation booth facing north across the glass."
     },
     {
       "id": "visitor_door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
-      "facing": "north",
-      "wall": "south",
-      "role": "entrance",
-      "description": "At the public visitor entrance door on South wall."
-    },
-    {
-      "id": "inmate_door_zone",
-      "posture": "standing",
-      "furniture": "doorway entrance threshold",
       "facing": "south",
       "wall": "north",
       "role": "entrance",
-      "description": "At the correctional inmate access door on North wall."
+      "description": "Standing at the north-west public visitor steel entrance door."
     },
     {
-      "id": "visitor_seated_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "prisoner_seated_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "visitor_far_booth_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "prisoner_far_booth_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
+      "id": "prisoner_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the south-east correctional inmate access door."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$VISITATION_PHONE",
       "placement_type": "surface",
-      "zone": "primary_station_zone",
-      "surface": "primary_surface",
+      "zone": "visitor_seated_zone",
+      "surface": "visitation_counter",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Heavy matte-black institutional visitation telephone handset resting on the steel booth ledge",
+      "role": "plot_device"
+    },
+    {
+      "id": "$LAWYER_LEGAL_PAD",
+      "placement_type": "surface",
+      "zone": "visitor_far_booth_zone",
+      "surface": "visitation_counter",
+      "character": null,
+      "prompt": "Handwritten yellow legal pad and capped black pen resting on the visitor ledge",
+      "role": "solving_clue"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching cool fluorescent"
+    "ambient": "0.22 lux cool sterile concrete fill",
+    "key": "0.85 lux harsh overhead fluorescent tube fixtures above both halves of the glass partition",
+    "fill": "0.35 lux flat bounce off painted concrete walls",
+    "practical": "Overhead institutional fluorescent ceiling panels"
   },
   "compatible_archetypes": [
     "across_a_counter_2p",
@@ -106,7 +102,7 @@
     "interview_table_2p"
   ],
   "cinematic_trope": "visitation_partition",
-  "lighting_preset": "prison_visiting",
+  "lighting_preset": "fluorescent_office",
   "dressing_kits": [
     "prison_visiting_kit",
     "architectural_trim"

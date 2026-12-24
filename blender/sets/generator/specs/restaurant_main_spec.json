@@ -7,109 +7,112 @@
     8.0,
     3.5
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Floor-to-ceiling windows with window daylight",
-    "south": "Entrance door and maitre'd stand with entrance door",
-    "east": "Mahogany bar, with a bartender alley and back-bar wine shelves with kitchen archway",
-    "west": "Framed oil paintings and door to kitchen with sideboard wall"
+    "north": "Tall floor-to-ceiling streetfront dining windows letting in diffused light",
+    "south": "Warm dark wood-paneled wall with centered entrance door and compact maitre'd host stand beside it",
+    "east": "Mahogany bar counter with three bar stools and back-bar wine shelves along the east wall",
+    "west": "Dark plaster-and-wainscoting wall with framed oil paintings and a swinging kitchen service door"
   },
   "zones": [
     {
       "id": "head_seat_zone",
       "posture": "seated",
-      "furniture": "table chair",
+      "furniture": "dining chair",
       "facing": "south",
-      "wall": "north",
+      "wall": "center",
       "role": "host",
-      "description": "Seated at head of table (north end), presiding over dinner."
+      "description": "Seated at the north side of the hero dining table facing south."
     },
     {
       "id": "foot_seat_zone",
       "posture": "seated",
-      "furniture": "table chair",
+      "furniture": "dining chair",
       "facing": "north",
-      "wall": "south",
+      "wall": "center",
       "role": "guest",
-      "description": "Seated at foot of table (south end), facing the host."
+      "description": "Seated at the south side of the hero dining table facing north."
     },
     {
-      "id": "table_seat_w_zone",
+      "id": "bar_stool_1_zone",
       "posture": "seated",
-      "furniture": "table chair",
+      "furniture": "bar stool",
       "facing": "east",
-      "wall": "west",
-      "role": "diner",
-      "description": "Seated on west side of table, facing east across the table."
-    },
-    {
-      "id": "table_seat_e_zone",
-      "posture": "seated",
-      "furniture": "table chair",
-      "facing": "west",
       "wall": "east",
-      "role": "diner",
-      "description": "Seated on east side of table, facing west across the table."
+      "role": "patron",
+      "description": "Seated on a bar stool along the east mahogany bar counter facing east."
     },
     {
-      "id": "sideboard_zone",
+      "id": "bar_stool_2_zone",
+      "posture": "seated",
+      "furniture": "bar stool",
+      "facing": "east",
+      "wall": "east",
+      "role": "patron",
+      "description": "Seated on the adjacent bar stool along the east mahogany bar counter."
+    },
+    {
+      "id": "bartender_zone",
       "posture": "standing",
-      "furniture": "floor area",
+      "furniture": "bar counter",
       "facing": "west",
       "wall": "east",
       "role": "service",
-      "description": "At the sideboard fetching wine or dishes."
-    },
-    {
-      "id": "archway_zone",
-      "posture": "standing",
-      "furniture": "floor area",
-      "facing": "west",
-      "wall": "east",
-      "role": "entrance",
-      "description": "At the kitchen archway, entering or serving."
+      "description": "Standing behind the east mahogany bar facing west into the dining room."
     },
     {
       "id": "maitred_zone",
       "posture": "standing",
-      "furniture": "specialized area",
+      "furniture": "doorway entrance threshold",
       "facing": "north",
-      "wall": "center",
-      "role": "coverage"
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the south entrance door and maitre'd host stand."
     },
     {
       "id": "kitchen_door_zone",
       "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "west",
-      "wall": "center",
-      "role": "coverage"
+      "furniture": "doorway entrance threshold",
+      "facing": "east",
+      "wall": "west",
+      "role": "service",
+      "description": "Standing at the west service door leading to the kitchen."
     }
   ],
   "hero_props": [
     {
       "id": "$TABLE_CANDLE",
       "placement_type": "surface",
-      "zone": "host_seated_zone",
-      "surface": "dining_table",
+      "zone": "head_seat_zone",
+      "surface": "hero_dining_table",
       "character": null,
-      "prompt": "Glass votive candle casting flickering golden reflection on polished table",
+      "prompt": "Warm amber glass votive candle casting a soft golden pool on the dining table",
       "role": "atmosphere"
     },
     {
-      "id": "$CERAMIC_MUG",
+      "id": "$WINE_BOTTLE",
       "placement_type": "surface",
-      "zone": "guest_seated_zone",
-      "surface": "dining_table",
+      "zone": "foot_seat_zone",
+      "surface": "hero_dining_table",
       "character": null,
-      "prompt": "White ceramic diner coffee mug with rising steam",
-      "role": "hero"
+      "prompt": "Uncorked dark green Bordeaux wine bottle flanked by two stemmed wine glasses",
+      "role": "plot_device"
+    },
+    {
+      "id": "$RESERVATION_BOOK",
+      "placement_type": "surface",
+      "zone": "maitred_zone",
+      "surface": "maitred_stand",
+      "character": null,
+      "prompt": "Open leather-bound restaurant reservation ledger on the host stand",
+      "role": "solving_clue"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching warm fluorescent"
+    "ambient": "0.22 lux warm evening dining ambient",
+    "key": "0.78 lux warm amber table votives and brass pendant fixtures",
+    "fill": "0.35 lux cool window fill from north streetfront glazing",
+    "practical": "Overhead warm brass pendants, wall sconces flanking paintings, and glowing back-bar bottle shelves"
   },
   "compatible_archetypes": [
     "restaurant_2p_table",
@@ -117,7 +120,7 @@
     "bar_counter_2p"
   ],
   "cinematic_trope": "dining_room",
-  "lighting_preset": "restaurant_main",
+  "lighting_preset": "intimate_dining_booth",
   "dressing_kits": [
     "restaurant_main_kit",
     "architectural_trim"

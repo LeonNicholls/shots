@@ -36,46 +36,6 @@
   ],
   "action_zones": [
     {
-      "name": "Backdrop_East_Garden_Anchor_zone",
-      "blender_name": "Backdrop_East_Garden_Anchor",
-      "aliases": [
-        "Backdrop_East_Garden_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "Backdrop_North_Garden_Anchor_zone",
-      "blender_name": "Backdrop_North_Garden_Anchor",
-      "aliases": [
-        "Backdrop_North_Garden_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "Backdrop_South_Garden_Anchor_zone",
-      "blender_name": "Backdrop_South_Garden_Anchor",
-      "aliases": [
-        "Backdrop_South_Garden_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "Backdrop_West_Garden_Anchor_zone",
-      "blender_name": "Backdrop_West_Garden_Anchor",
-      "aliases": [
-        "Backdrop_West_Garden_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
       "name": "door_threshold_zone",
       "blender_name": "door_threshold_zone",
       "aliases": [
@@ -91,6 +51,12 @@
         "single_seated",
         "two_shot_seated",
         "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -3.15,
+        0.0
       ]
     },
     {
@@ -109,6 +75,12 @@
         "single_seated",
         "two_shot_seated",
         "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        2.51,
+        0.0
       ]
     },
     {
@@ -126,6 +98,12 @@
         "single_seated",
         "two_shot_seated",
         "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        -2.51,
+        2.25,
+        0.0
       ]
     }
   ],
@@ -330,14 +308,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "potting_bench",
       "location": [
-        -1.32,
-        2.152,
+        0.15,
+        3.66,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
-        -1.306
+        3.012
       ]
     },
     {
@@ -352,13 +330,13 @@
       "target_zone": "potting_bench",
       "location": [
         0.25,
-        3.95,
+        3.85,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
         0.0,
-        2.97
+        2.957
       ]
     },
     {
@@ -384,48 +362,6 @@
       ]
     },
     {
-      "name": "CAM_potting_bench_specimen_shelf_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "potting_bench+specimen_shelf",
-      "location": [
-        -0.967,
-        -0.405,
-        1.35
-      ],
-      "rotation_euler_rad": [
-        1.517,
-        0.0,
-        0.103
-      ]
-    },
-    {
-      "name": "CAM_potting_bench_to_specimen_shelf_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "specimen_shelf",
-      "location": [
-        0.489,
-        2.158,
-        1.25
-      ],
-      "rotation_euler_rad": [
-        1.521,
-        -0.0,
-        1.54
-      ]
-    },
-    {
       "name": "CAM_specimen_shelf_CU",
       "type": "CU",
       "use_for": [
@@ -437,14 +373,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "specimen_shelf",
       "location": [
-        -1.145,
-        2.17,
+        -3.35,
+        2.4,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
-        -0.0,
-        1.512
+        0.0,
+        -1.748
       ]
     },
     {
@@ -458,14 +394,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "specimen_shelf",
       "location": [
-        -3.45,
+        -3.35,
         2.5,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
-        -0.0,
-        -1.831
+        0.0,
+        -1.86
       ]
     },
     {
@@ -481,7 +417,7 @@
       "target_zone": "specimen_shelf",
       "location": [
         -2.51,
-        3.9,
+        3.85,
         1.2
       ],
       "rotation_euler_rad": [
@@ -489,28 +425,176 @@
         3.142,
         -0.0
       ]
-    },
-    {
-      "name": "CAM_specimen_shelf_to_potting_bench_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "potting_bench",
-      "location": [
-        -2.916,
-        1.806,
-        1.25
-      ],
-      "rotation_euler_rad": [
-        1.521,
-        0.0,
-        -1.334
-      ]
     }
   ],
-  "camera_backdrops": {}
+  "camera_backdrops": {
+    "CAM_door_threshold_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "backdrop_south_garden",
+        "conservatory_entrance_door"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_threshold_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "backdrop_south_garden",
+        "conservatory_entrance_door",
+        "switch_south_door"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": true,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_threshold_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "secondary_wall_arch_root",
+        "west_post"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_specimen_fern",
+        "flagstone_3",
+        "flagstone_6",
+        "radiator_north_west",
+        "secondary_wall_arch_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "flagstone_0",
+        "flagstone_3",
+        "flagstone_5"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "West",
+      "visible_features": [
+        "flagstone_3",
+        "flagstone_6",
+        "secondary_wall_arch_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_potting_bench_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "conservatory_entrance_door",
+        "secondary_wall_arch_root",
+        "south_botanical_bookshelf"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_potting_bench_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "secondary_wall_arch_root",
+        "south_door_fern_w"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_potting_bench_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "specimen_shelf"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_specimen_shelf_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_ivy_plant",
+        "east_mullion_3",
+        "east_staging_shelf_rack"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_specimen_shelf_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_botanical_binder",
+        "east_ivy_plant",
+        "secondary_wall_arch_root"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_specimen_shelf_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "conservatory_entrance_door",
+        "potting_stool",
+        "secondary_wall_arch_root",
+        "specimen_shelf",
+        "west_post"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "refinalized_from_legacy": true
 }

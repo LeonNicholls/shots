@@ -5,7 +5,7 @@
   "dimensions_m": [
     8.41,
     8.41,
-    3.37
+    3.33
   ],
   "lighting_style": "neo-noir evening contrast",
   "lighting_preset": "moody_night_interior",
@@ -32,43 +32,39 @@
   ],
   "action_zones": [
     {
-      "name": "Backdrop_North_Win_Anchor_zone",
-      "blender_name": "Backdrop_North_Win_Anchor",
+      "name": "cook_prep_zone",
+      "blender_name": "cook_prep_zone",
       "aliases": [
-        "Backdrop_North_Win_Anchor"
+        "cook_prep_zone"
       ],
       "archetype_tags": [
-        "standing_actor"
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     {
-      "name": "Backdrop_West_Win_Anchor_zone",
-      "blender_name": "Backdrop_West_Win_Anchor",
+      "name": "counter_stools_zone",
+      "blender_name": "counter_stools_zone",
       "aliases": [
-        "Backdrop_West_Win_Anchor"
+        "counter_stools_zone"
       ],
       "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "Blinds_North_Win_Anchor_zone",
-      "blender_name": "Blinds_North_Win_Anchor",
-      "aliases": [
-        "Blinds_North_Win_Anchor"
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
       ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "Blinds_West_Win_Anchor_zone",
-      "blender_name": "Blinds_West_Win_Anchor",
-      "aliases": [
-        "Blinds_West_Win_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.45
       ]
     },
     {
@@ -83,6 +79,29 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.65,
+        -2.95,
+        0.0
+      ]
+    },
+    {
+      "name": "entry_threshold_zone",
+      "blender_name": "entry_threshold_zone",
+      "aliases": [
+        "entry_threshold_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.99,
+        -0.55,
+        0.0
       ]
     },
     {
@@ -97,6 +116,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -3.32,
+        2.45,
+        0.0
       ]
     },
     {
@@ -114,6 +139,12 @@
         "two_shot_seated",
         "dining_conversation",
         "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        1.35,
+        0.0
       ]
     },
     {
@@ -131,6 +162,12 @@
         "dining_conversation",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -0.46,
+        0.0
       ]
     },
     {
@@ -147,6 +184,12 @@
         "dining_conversation",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.02,
+        -0.46,
+        0.0
       ]
     },
     {
@@ -163,6 +206,29 @@
         "dining_conversation",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.02,
+        -0.54,
+        0.0
+      ]
+    },
+    {
+      "name": "refrigerator_zone",
+      "blender_name": "refrigerator_zone",
+      "aliases": [
+        "refrigerator_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     {
@@ -177,36 +243,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
-      ]
-    },
-    {
-      "name": "counter_surface_east_zone",
-      "blender_name": "snap_east_counter_surface",
-      "aliases": [
-        "counter_surface_east"
       ],
-      "archetype_tags": [
-        "table_surface"
-      ]
-    },
-    {
-      "name": "table_surface_zone",
-      "blender_name": "snap_island_table_surface",
-      "aliases": [
-        "table_surface"
-      ],
-      "archetype_tags": [
-        "table_surface"
-      ]
-    },
-    {
-      "name": "counter_surface_north_zone",
-      "blender_name": "snap_north_counter_surface",
-      "aliases": [
-        "counter_surface_north"
-      ],
-      "archetype_tags": [
-        "table_surface"
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        2.75,
+        0.0
       ]
     },
     {
@@ -222,10 +264,29 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        2.6,
+        1.75,
+        0.0
       ]
     }
   ],
   "hero_props": [
+    {
+      "name": "$hero_item",
+      "blender_name": "$HERO_ITEM",
+      "aliases": [
+        "$hero_item"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
     {
       "name": "calligraphy_pen",
       "blender_name": "CALLIGRAPHY_PEN",
@@ -362,6 +423,430 @@
   },
   "cameras": [
     {
+      "name": "CAM_cook_prep_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cook_prep",
+      "location": [
+        -0.695,
+        -0.617,
+        1.283
+      ],
+      "rotation_euler_rad": [
+        1.88,
+        -0.0,
+        -0.845
+      ]
+    },
+    {
+      "name": "CAM_cook_prep_doorway_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cook_prep+doorway",
+      "location": [
+        3.408,
+        0.396,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        2.303
+      ]
+    },
+    {
+      "name": "CAM_cook_prep_island_stool_east_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cook_prep+island_stool_east",
+      "location": [
+        1.25,
+        1.411,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.384,
+        -0.0,
+        2.718
+      ]
+    },
+    {
+      "name": "CAM_cook_prep_island_stool_west_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cook_prep+island_stool_west",
+      "location": [
+        0.343,
+        -1.881,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.386,
+        0.0,
+        0.487
+      ]
+    },
+    {
+      "name": "CAM_cook_prep_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cook_prep",
+      "location": [
+        -0.25,
+        -1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_cook_prep_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cook_prep",
+      "location": [
+        -1.65,
+        -0.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_cook_prep_to_doorway_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        -0.003,
+        0.602,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.537,
+        -0.0,
+        -2.5
+      ]
+    },
+    {
+      "name": "CAM_cook_prep_to_island_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east",
+      "location": [
+        -0.224,
+        0.54,
+        1.775
+      ],
+      "rotation_euler_rad": [
+        1.171,
+        -0.0,
+        -2.248
+      ]
+    },
+    {
+      "name": "CAM_cook_prep_to_island_stool_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_west",
+      "location": [
+        0.565,
+        -0.154,
+        1.771
+      ],
+      "rotation_euler_rad": [
+        1.181,
+        -0.0,
+        1.81
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_stools",
+      "location": [
+        0.989,
+        0.931,
+        1.362
+      ],
+      "rotation_euler_rad": [
+        1.452,
+        0.0,
+        2.326
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_fridge_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_stools+fridge",
+      "location": [
+        -3.323,
+        -1.028,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -0.636
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_island_prep_side_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_stools+island_prep_side",
+      "location": [
+        -2.025,
+        0.675,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.497,
+        0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_stools",
+      "location": [
+        0.25,
+        1.75,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_stools",
+      "location": [
+        1.65,
+        0.0,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_sink_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_stools+sink",
+      "location": [
+        -2.8,
+        1.375,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_stove_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "counter_stools+stove",
+      "location": [
+        -0.263,
+        3.198,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -2.549
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_to_fridge_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge",
+      "location": [
+        0.123,
+        -0.588,
+        1.209
+      ],
+      "rotation_euler_rad": [
+        1.63,
+        0.0,
+        0.848
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_to_island_prep_side_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side",
+      "location": [
+        -0.4,
+        -0.45,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.49,
+        -0.0,
+        -0.219
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_to_sink_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink",
+      "location": [
+        -0.4,
+        -0.446,
+        1.188
+      ],
+      "rotation_euler_rad": [
+        1.661,
+        -0.0,
+        -0.125
+      ]
+    },
+    {
+      "name": "CAM_counter_stools_to_stove_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stove",
+      "location": [
+        -0.594,
+        0.082,
+        1.196
+      ],
+      "rotation_euler_rad": [
+        1.65,
+        0.0,
+        -1.09
+      ]
+    },
+    {
       "name": "CAM_doorway_CU",
       "type": "CU",
       "use_for": [
@@ -373,35 +858,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "doorway",
       "location": [
-        1.732,
-        -1.95,
-        1.409
+        1.584,
+        -2.093,
+        1.58
       ],
       "rotation_euler_rad": [
-        1.696,
-        0.0,
-        -2.399
-      ]
-    },
-    {
-      "name": "CAM_doorway_island_stool_east_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "doorway+island_stool_east",
-      "location": [
-        -0.508,
-        -3.239,
-        1.73
-      ],
-      "rotation_euler_rad": [
-        1.45,
-        0.0,
-        -0.991
+        1.571,
+        -0.0,
+        -2.248
       ]
     },
     {
@@ -437,7 +901,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "doorway",
       "location": [
-        3.95,
+        3.85,
         -2.95,
         1.58
       ],
@@ -448,7 +912,28 @@
       ]
     },
     {
-      "name": "CAM_doorway_to_island_stool_east_OTS",
+      "name": "CAM_doorway_refrigerator_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway+refrigerator",
+      "location": [
+        -0.758,
+        -3.346,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -0.839
+      ]
+    },
+    {
+      "name": "CAM_doorway_to_cook_prep_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -456,16 +941,144 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "island_stool_east",
+      "target_zone": "cook_prep",
       "location": [
-        2.56,
-        -3.543,
-        1.687
+        3.248,
+        -3.017,
+        1.63
       ],
       "rotation_euler_rad": [
-        1.402,
+        1.537,
         -0.0,
-        0.463
+        0.822
+      ]
+    },
+    {
+      "name": "CAM_doorway_to_refrigerator_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "refrigerator",
+      "location": [
+        2.653,
+        -3.552,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.537,
+        0.0,
+        0.642
+      ]
+    },
+    {
+      "name": "CAM_entry_threshold_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_threshold",
+      "location": [
+        3.103,
+        0.492,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.436
+      ]
+    },
+    {
+      "name": "CAM_entry_threshold_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_threshold",
+      "location": [
+        3.85,
+        1.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -3.062
+      ]
+    },
+    {
+      "name": "CAM_entry_threshold_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_threshold",
+      "location": [
+        3.85,
+        -0.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_entry_threshold_stove_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_threshold+stove",
+      "location": [
+        0.899,
+        -0.848,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -1.027
+      ]
+    },
+    {
+      "name": "CAM_entry_threshold_to_stove_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stove",
+      "location": [
+        3.85,
+        -1.142,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.523,
+        -0.0,
+        0.408
       ]
     },
     {
@@ -480,18 +1093,18 @@
       "sensor_width_mm": 36.0,
       "target_zone": "fridge",
       "location": [
-        -1.977,
-        2.237,
-        1.434
+        -2.327,
+        1.519,
+        1.445
       ],
       "rotation_euler_rad": [
-        1.678,
+        1.67,
         -0.0,
-        1.413
+        0.818
       ]
     },
     {
-      "name": "CAM_fridge_island_prep_side_two_shot",
+      "name": "CAM_fridge_island_stool_west_two_shot",
       "type": "2S",
       "use_for": [
         "dialogue_exchange",
@@ -499,16 +1112,16 @@
       ],
       "lens_mm": 35.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "fridge+island_prep_side",
+      "target_zone": "fridge+island_stool_west",
       "location": [
-        -0.779,
-        3.95,
+        0.049,
+        2.662,
         1.73
       ],
       "rotation_euler_rad": [
-        1.42,
-        0.0,
-        2.736
+        1.45,
+        -0.0,
+        2.226
       ]
     },
     {
@@ -544,7 +1157,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "fridge",
       "location": [
-        -3.95,
+        -3.85,
         2.45,
         1.58
       ],
@@ -555,7 +1168,7 @@
       ]
     },
     {
-      "name": "CAM_fridge_to_island_prep_side_OTS",
+      "name": "CAM_fridge_to_counter_stools_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -563,16 +1176,37 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "island_prep_side",
+      "target_zone": "counter_stools",
       "location": [
-        -3.619,
-        2.97,
-        1.679
+        -3.85,
+        2.394,
+        1.671
       ],
       "rotation_euler_rad": [
-        1.426,
+        1.445,
+        -0.0,
+        -2.127
+      ]
+    },
+    {
+      "name": "CAM_fridge_to_island_stool_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_west",
+      "location": [
+        -3.276,
+        3.049,
+        1.675
+      ],
+      "rotation_euler_rad": [
+        1.436,
         0.0,
-        -1.992
+        -2.58
       ]
     },
     {
@@ -583,18 +1217,81 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "island_prep_side",
       "location": [
-        -1.205,
-        1.981,
-        1.346
+        -0.367,
+        0.206,
+        1.2
       ],
       "rotation_euler_rad": [
-        1.464,
+        1.571,
         -0.0,
-        -2.053
+        -0.311
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_island_seating_side_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side+island_seating_side",
+      "location": [
+        2.715,
+        0.445,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_island_stool_east_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side+island_stool_east",
+      "location": [
+        2.949,
+        1.82,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        2.084
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_island_stool_west_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side+island_stool_west",
+      "location": [
+        1.954,
+        -0.925,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        1.076
       ]
     },
     {
@@ -641,7 +1338,7 @@
       ]
     },
     {
-      "name": "CAM_island_prep_side_to_fridge_OTS",
+      "name": "CAM_island_prep_side_to_counter_stools_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -649,16 +1346,79 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "fridge",
+      "target_zone": "counter_stools",
       "location": [
-        0.55,
-        1.589,
-        1.201
+        -0.4,
+        1.8,
+        1.25
       ],
       "rotation_euler_rad": [
-        1.641,
+        1.49,
+        0.0,
+        -2.923
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_to_island_seating_side_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side",
+      "location": [
+        0.4,
+        1.8,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.506,
         -0.0,
-        1.352
+        2.966
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_to_island_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east",
+      "location": [
+        0.128,
+        1.938,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.512,
+        -0.0,
+        -2.785
+      ]
+    },
+    {
+      "name": "CAM_island_prep_side_to_island_stool_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_west",
+      "location": [
+        0.566,
+        1.556,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.514,
+        0.0,
+        2.494
       ]
     },
     {
@@ -669,39 +1429,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "island_seating_side",
       "location": [
-        -0.93,
-        -0.754,
-        1.2
+        0.88,
+        0.577,
+        1.349
       ],
       "rotation_euler_rad": [
-        1.571,
+        1.461,
         0.0,
-        -1.265
-      ]
-    },
-    {
-      "name": "CAM_island_seating_side_island_stool_west_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "island_seating_side+island_stool_west",
-      "location": [
-        -0.369,
-        -2.294,
-        1.35
-      ],
-      "rotation_euler_rad": [
-        1.488,
-        0.0,
-        0.078
+        2.438
       ]
     },
     {
@@ -748,7 +1487,49 @@
       ]
     },
     {
-      "name": "CAM_island_seating_side_to_island_stool_west_OTS",
+      "name": "CAM_island_seating_side_sink_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side+sink",
+      "location": [
+        -2.8,
+        1.145,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_island_seating_side_stove_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side+stove",
+      "location": [
+        -0.513,
+        2.778,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -2.437
+      ]
+    },
+    {
+      "name": "CAM_island_seating_side_to_island_prep_side_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -756,16 +1537,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "island_stool_west",
+      "target_zone": "island_prep_side",
       "location": [
-        0.48,
-        -0.824,
+        0.4,
+        -0.91,
         1.25
       ],
       "rotation_euler_rad": [
-        1.473,
+        1.506,
         -0.0,
-        1.384
+        0.175
+      ]
+    },
+    {
+      "name": "CAM_island_seating_side_to_sink_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink",
+      "location": [
+        -0.4,
+        -0.907,
+        1.197
+      ],
+      "rotation_euler_rad": [
+        1.648,
+        -0.0,
+        -0.109
+      ]
+    },
+    {
+      "name": "CAM_island_seating_side_to_stove_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stove",
+      "location": [
+        -0.6,
+        -0.445,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.643,
+        0.0,
+        -0.97
       ]
     },
     {
@@ -780,14 +1603,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "island_stool_east",
       "location": [
-        1.569,
-        -1.701,
-        1.371
+        1.619,
+        0.756,
+        1.387
       ],
       "rotation_euler_rad": [
-        1.445,
+        1.434,
         -0.0,
-        0.417
+        2.684
       ]
     },
     {
@@ -834,7 +1657,70 @@
       ]
     },
     {
-      "name": "CAM_island_stool_east_to_doorway_OTS",
+      "name": "CAM_island_stool_east_refrigerator_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east+refrigerator",
+      "location": [
+        -0.23,
+        -1.871,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.384,
+        0.0,
+        -0.424
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_sink_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east+sink",
+      "location": [
+        -2.159,
+        0.297,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -1.263
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_stove_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east+stove",
+      "location": [
+        -0.468,
+        2.273,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -2.191
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_to_cook_prep_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -842,16 +1728,100 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "doorway",
+      "target_zone": "cook_prep",
       "location": [
-        0.441,
-        -0.306,
-        1.193
+        1.573,
+        -0.271,
+        1.105
       ],
       "rotation_euler_rad": [
-        1.654,
+        1.801,
+        0.0,
+        1.4
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_to_island_prep_side_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side",
+      "location": [
+        1.589,
+        -0.656,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.512,
+        0.0,
+        0.67
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_to_refrigerator_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "refrigerator",
+      "location": [
+        1.244,
+        -1.0,
+        1.105
+      ],
+      "rotation_euler_rad": [
+        1.801,
         -0.0,
-        -2.446
+        0.894
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_to_sink_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink",
+      "location": [
+        0.774,
+        -1.007,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.644,
+        -0.0,
+        0.203
+      ]
+    },
+    {
+      "name": "CAM_island_stool_east_to_stove_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stove",
+      "location": [
+        0.435,
+        -0.59,
+        1.188
+      ],
+      "rotation_euler_rad": [
+        1.662,
+        -0.0,
+        -0.746
       ]
     },
     {
@@ -862,18 +1832,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "island_stool_west",
       "location": [
-        -0.056,
-        -0.685,
-        1.2
+        -0.833,
+        0.807,
+        1.348
       ],
       "rotation_euler_rad": [
-        1.571,
+        1.462,
         0.0,
-        1.422
+        3.003
       ]
     },
     {
@@ -920,7 +1890,28 @@
       ]
     },
     {
-      "name": "CAM_island_stool_west_to_island_seating_side_OTS",
+      "name": "CAM_island_stool_west_sink_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_west+sink",
+      "location": [
+        -3.184,
+        1.934,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -1.871
+      ]
+    },
+    {
+      "name": "CAM_island_stool_west_to_cook_prep_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -928,16 +1919,79 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "island_seating_side",
+      "target_zone": "cook_prep",
       "location": [
-        -1.437,
-        -0.974,
+        -1.211,
+        -1.094,
+        1.109
+      ],
+      "rotation_euler_rad": [
+        1.794,
+        0.0,
+        -0.836
+      ]
+    },
+    {
+      "name": "CAM_island_stool_west_to_fridge_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "fridge",
+      "location": [
+        -0.43,
+        -0.651,
+        1.205
+      ],
+      "rotation_euler_rad": [
+        1.636,
+        0.0,
+        0.75
+      ]
+    },
+    {
+      "name": "CAM_island_stool_west_to_island_prep_side_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_prep_side",
+      "location": [
+        -0.882,
+        -1.126,
         1.25
       ],
       "rotation_euler_rad": [
-        1.473,
-        -0.0,
-        -1.227
+        1.514,
+        0.0,
+        -0.342
+      ]
+    },
+    {
+      "name": "CAM_island_stool_west_to_sink_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sink",
+      "location": [
+        -1.535,
+        -0.849,
+        1.201
+      ],
+      "rotation_euler_rad": [
+        1.642,
+        0.0,
+        -0.403
       ]
     },
     {
@@ -995,6 +2049,155 @@
       ]
     },
     {
+      "name": "CAM_refrigerator_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "refrigerator",
+      "location": [
+        0.997,
+        0.936,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.325
+      ]
+    },
+    {
+      "name": "CAM_refrigerator_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "refrigerator",
+      "location": [
+        1.75,
+        -0.25,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_refrigerator_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "refrigerator",
+      "location": [
+        0.0,
+        -1.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_refrigerator_stove_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "refrigerator+stove",
+      "location": [
+        -0.263,
+        3.198,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -2.549
+      ]
+    },
+    {
+      "name": "CAM_refrigerator_to_doorway_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "doorway",
+      "location": [
+        -0.598,
+        0.067,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.537,
+        0.0,
+        -2.319
+      ]
+    },
+    {
+      "name": "CAM_refrigerator_to_island_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east",
+      "location": [
+        -0.553,
+        -0.189,
+        1.775
+      ],
+      "rotation_euler_rad": [
+        1.171,
+        -0.0,
+        -1.741
+      ]
+    },
+    {
+      "name": "CAM_refrigerator_to_stove_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "stove",
+      "location": [
+        -0.597,
+        0.081,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.529,
+        0.0,
+        -1.09
+      ]
+    },
+    {
       "name": "CAM_sink_CU",
       "type": "CU",
       "use_for": [
@@ -1006,14 +2209,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "sink",
       "location": [
-        1.339,
-        2.471,
-        1.58
+        -0.607,
+        1.533,
+        1.432
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        1.365
+        1.679,
+        -0.0,
+        -0.463
       ]
     },
     {
@@ -1060,28 +2263,7 @@
       ]
     },
     {
-      "name": "CAM_sink_stove_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "sink+stove",
-      "location": [
-        2.305,
-        3.95,
-        1.73
-      ],
-      "rotation_euler_rad": [
-        1.495,
-        0.0,
-        2.608
-      ]
-    },
-    {
-      "name": "CAM_sink_to_stove_OTS",
+      "name": "CAM_sink_to_counter_stools_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1089,16 +2271,79 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "stove",
+      "target_zone": "counter_stools",
       "location": [
-        -0.276,
-        3.285,
-        1.63
+        -0.4,
+        3.196,
+        1.692
       ],
       "rotation_euler_rad": [
-        1.525,
+        1.389,
         0.0,
-        -2.061
+        -3.017
+      ]
+    },
+    {
+      "name": "CAM_sink_to_island_seating_side_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side",
+      "location": [
+        -0.4,
+        3.197,
+        1.683
+      ],
+      "rotation_euler_rad": [
+        1.414,
+        -0.0,
+        -3.033
+      ]
+    },
+    {
+      "name": "CAM_sink_to_island_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east",
+      "location": [
+        -0.517,
+        3.055,
+        1.68
+      ],
+      "rotation_euler_rad": [
+        1.421,
+        0.0,
+        -2.729
+      ]
+    },
+    {
+      "name": "CAM_sink_to_island_stool_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_west",
+      "location": [
+        -0.25,
+        3.296,
+        1.679
+      ],
+      "rotation_euler_rad": [
+        1.424,
+        -0.0,
+        2.943
       ]
     },
     {
@@ -1113,14 +2358,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "stove",
       "location": [
-        1.419,
-        2.44,
+        1.357,
+        1.179,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         0.0,
-        -2.1
+        -1.14
       ]
     },
     {
@@ -1167,7 +2412,7 @@
       ]
     },
     {
-      "name": "CAM_stove_to_sink_OTS",
+      "name": "CAM_stove_to_counter_stools_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1175,18 +2420,1684 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "sink",
+      "target_zone": "counter_stools",
       "location": [
-        3.164,
-        1.962,
+        2.747,
+        2.331,
+        1.684
+      ],
+      "rotation_euler_rad": [
+        1.41,
+        0.0,
+        2.274
+      ]
+    },
+    {
+      "name": "CAM_stove_to_entry_threshold_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "entry_threshold",
+      "location": [
+        2.025,
+        1.928,
         1.63
       ],
       "rotation_euler_rad": [
-        1.525,
+        1.523,
+        0.0,
+        -2.471
+      ]
+    },
+    {
+      "name": "CAM_stove_to_island_seating_side_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_seating_side",
+      "location": [
+        2.682,
+        2.344,
+        1.68
+      ],
+      "rotation_euler_rad": [
+        1.422,
         -0.0,
-        1.327
+        2.379
+      ]
+    },
+    {
+      "name": "CAM_stove_to_island_stool_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "island_stool_east",
+      "location": [
+        2.534,
+        2.345,
+        1.692
+      ],
+      "rotation_euler_rad": [
+        1.387,
+        -0.0,
+        2.647
+      ]
+    },
+    {
+      "name": "CAM_stove_to_refrigerator_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "refrigerator",
+      "location": [
+        2.75,
+        2.333,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.529,
+        -0.0,
+        2.274
       ]
     }
   ],
-  "camera_backdrops": {}
+  "camera_backdrops": {
+    "CAM_cook_prep_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "cab_east_upper_center",
+        "cab_east_upper_north",
+        "cab_north_upper_east",
+        "crown_north"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cook_prep_doorway_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cook_prep_island_stool_east_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "bookshelf_sw_corner",
+        "central_kitchen_island",
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cook_prep_island_stool_west_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "cab_north_base_center",
+        "cab_north_base_west",
+        "cab_north_upper_west",
+        "central_kitchen_island",
+        "hero_trust_folder",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_cook_prep_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "backsplash_north_underwin",
+        "cab_north_upper_east",
+        "countertop_north_east",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cook_prep_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "cab_east_upper_south",
+        "splash_east_metalshield"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_cook_prep_to_doorway_OTS": {
+      "background_wall": "South",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cook_prep_to_island_stool_east_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "central_kitchen_island"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cook_prep_to_island_stool_west_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_counter_stools_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "architectural_sketch_sheet",
+        "bookshelf_sw_corner",
+        "central_kitchen_island"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_counter_stools_fridge_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_underwin",
+        "backsplash_north_west",
+        "blinds_north_win",
+        "cab_north_base_center",
+        "cab_north_base_east",
+        "cab_north_base_west"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_counter_stools_island_prep_side_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "cab_east_base_north",
+        "cab_east_upper_north",
+        "cab_east_upper_south",
+        "central_kitchen_island",
+        "east_spice_jar"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_counter_stools_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "framed_art_south_center",
+        "hero_clara_mug"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_counter_stools_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "hero_clara_mug",
+        "hero_trust_folder",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_counter_stools_sink_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "cab_north_base_east",
+        "central_kitchen_island",
+        "gas_range_stove",
+        "hall_east_threshold_backing",
+        "slanted_timber_holder"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_counter_stools_stove_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "cab_east_base_south",
+        "central_kitchen_island",
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_counter_stools_to_fridge_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "blinds_west_win",
+        "cab_nw_sidepanel_e",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_counter_stools_to_island_prep_side_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "backsplash_north_underwin",
+        "cab_north_base_center",
+        "cab_north_base_east",
+        "countertop_north_east",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_counter_stools_to_sink_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "backsplash_north_underwin",
+        "cab_north_upper_east",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_counter_stools_to_stove_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_east",
+        "backsplash_north_east",
+        "cab_east_upper_north",
+        "cab_east_upper_south",
+        "gas_range_stove"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_doorway_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_southeast"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_doorway_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_southeast"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_doorway_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "framed_art_south_center"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_doorway_refrigerator_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "backsplash_north_east",
+        "cab_east_base_south",
+        "cab_east_upper_south",
+        "cab_north_upper_east",
+        "central_kitchen_island"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_doorway_to_cook_prep_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_west",
+        "blinds_west_win",
+        "cab_north_upper_west",
+        "central_kitchen_island",
+        "dishwasher_unit",
+        "refrigerator_nw"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_doorway_to_refrigerator_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "blinds_north_win",
+        "cab_north_base_center",
+        "cab_nw_sidepanel_e",
+        "central_kitchen_island",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entry_threshold_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_entry_threshold_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "cab_east_upper_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_entry_threshold_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_entry_threshold_stove_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "cab_east_upper_north",
+        "cab_east_upper_south",
+        "countertop_east_south",
+        "gas_range_stove",
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_entry_threshold_to_stove_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "blinds_north_win",
+        "cab_east_upper_south",
+        "cab_north_base_center",
+        "cab_north_base_east",
+        "cab_north_upper_east"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_fridge_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "refrigerator_nw"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_fridge_island_stool_west_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "bookshelf_sw_corner",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_fridge_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_west",
+        "cab_north_upper_west",
+        "cab_nw_sidepanel_w",
+        "cab_nw_upperbridge",
+        "refrigerator_nw"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_fridge_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "cab_east_base_north",
+        "cab_east_base_south",
+        "cab_east_upper_north",
+        "cab_east_upper_south",
+        "cab_north_upper_east",
+        "north_spice_rack"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_fridge_to_counter_stools_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "central_kitchen_island",
+        "door_southeast",
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_fridge_to_island_stool_west_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_prep_side_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "cab_north_base_center",
+        "cab_north_base_east",
+        "cab_north_upper_east",
+        "countertop_north_centerfront",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_prep_side_island_seating_side_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "blinds_west_win",
+        "central_kitchen_island",
+        "orthotic_splint_brace",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_prep_side_island_stool_east_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "blinds_west_win",
+        "central_kitchen_island",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_prep_side_island_stool_west_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_west",
+        "cab_north_upper_west",
+        "central_kitchen_island",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_prep_side_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "cab_north_base_center",
+        "cab_north_base_east",
+        "cab_north_upper_east",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_prep_side_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "cab_east_base_north",
+        "cab_east_upper_north",
+        "central_kitchen_island",
+        "gas_range_stove",
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_prep_side_to_counter_stools_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "door_southeast",
+        "framed_art_south_center",
+        "hero_julian_mug"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_prep_side_to_island_seating_side_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "framed_art_south_center"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_prep_side_to_island_stool_east_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "door_southeast",
+        "hero_julian_mug"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_prep_side_to_island_stool_west_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "hero_trust_folder"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_seating_side_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "bookshelf_sw_corner",
+        "framed_art_south_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_seating_side_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "framed_art_south_center",
+        "hero_clara_mug"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_seating_side_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "architectural_sketch_sheet",
+        "framed_art_west_south",
+        "hero_trust_folder",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_seating_side_sink_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "cab_east_base_north",
+        "cab_east_upper_north",
+        "cab_east_upper_south",
+        "central_kitchen_island",
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_seating_side_stove_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "backsplash_east",
+        "cab_east_base_south",
+        "cab_east_upper_south",
+        "central_kitchen_island",
+        "door_southeast"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_seating_side_to_island_prep_side_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_underwin",
+        "backsplash_north_west",
+        "cab_north_base_center",
+        "cab_north_base_west",
+        "central_kitchen_island",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_seating_side_to_sink_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "backsplash_north_underwin",
+        "backsplash_north_west",
+        "blinds_north_win",
+        "cab_north_upper_east",
+        "cab_north_upper_west"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_seating_side_to_stove_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "cab_east_upper_north",
+        "cab_east_upper_south",
+        "cab_north_upper_east",
+        "east_salt_pepper",
+        "gas_range_stove",
+        "slanted_timber_holder"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_east_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_stool_east_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_stool_east_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "framed_art_west_south",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_stool_east_refrigerator_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "blinds_north_win",
+        "cab_east_upper_north",
+        "cab_north_base_center",
+        "cab_north_base_east",
+        "cab_north_upper_east",
+        "central_kitchen_island"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_east_sink_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "cab_east_upper_north",
+        "cab_east_upper_south",
+        "cab_north_base_east",
+        "cab_north_upper_east",
+        "central_kitchen_island"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_east_stove_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "cab_east_base_south",
+        "cab_east_upper_south",
+        "central_kitchen_island",
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_east_to_cook_prep_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "crown_west",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_stool_east_to_island_prep_side_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_underwin",
+        "backsplash_north_west",
+        "cab_north_base_center",
+        "cab_north_upper_west",
+        "central_kitchen_island",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_east_to_refrigerator_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "blinds_west_win",
+        "cab_north_upper_west",
+        "cab_nw_sidepanel_w",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_stool_east_to_sink_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_underwin",
+        "backsplash_north_west",
+        "blinds_north_win",
+        "cab_north_upper_west",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_stool_east_to_stove_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_east",
+        "backsplash_north_east",
+        "cab_east_upper_north",
+        "cab_north_upper_east",
+        "gas_range_stove",
+        "splash_east_metalshield"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_west_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "credenza_floral_vase",
+        "framed_art_south_west",
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_stool_west_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "framed_art_south_center",
+        "framed_art_south_west",
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_stool_west_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "blinds_west_win",
+        "framed_art_west_south",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_island_stool_west_sink_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "central_kitchen_island",
+        "gas_range_stove",
+        "hall_east_threshold_backing",
+        "hero_trust_folder"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_west_to_cook_prep_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "cab_east_upper_center",
+        "cab_east_upper_north",
+        "cab_north_upper_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_west_to_fridge_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "cab_nw_sidepanel_e",
+        "west_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_west_to_island_prep_side_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "backsplash_north_underwin",
+        "cab_north_base_center",
+        "cab_north_upper_east",
+        "central_kitchen_island",
+        "north_spice_rack"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_island_stool_west_to_sink_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "backsplash_north_underwin",
+        "blinds_north_win",
+        "cab_north_upper_east",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_west",
+        "blinds_north_win",
+        "cab_north_base_east",
+        "central_kitchen_island",
+        "crown_north",
+        "hall_east_threshold_backing"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "cab_east_base_south",
+        "cab_east_upper_south",
+        "central_kitchen_island",
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "cab_east_upper_north",
+        "cab_north_base_center",
+        "cab_nw_upperbridge",
+        "central_kitchen_island",
+        "gas_range_stove",
+        "refrigerator_nw"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_refrigerator_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "bookshelf_recipe_row",
+        "bookshelf_sw_corner",
+        "framed_art_south_west",
+        "framed_art_west_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_refrigerator_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "blinds_west_win"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_refrigerator_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "backsplash_north_west",
+        "blinds_north_win",
+        "cab_north_upper_east",
+        "cab_north_upper_west",
+        "countertop_north_centerback"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_refrigerator_stove_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "cab_east_base_south",
+        "cab_east_upper_south",
+        "hall_east_threshold_backing",
+        "orthotic_splint_brace"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_refrigerator_to_doorway_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_southeast"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_refrigerator_to_island_stool_east_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "central_kitchen_island",
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_refrigerator_to_stove_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "backsplash_north_east",
+        "cab_east_upper_north",
+        "cab_east_upper_south",
+        "countertop_north_east",
+        "gas_range_stove"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_sink_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "blinds_north_win",
+        "cab_north_upper_east",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "blinds_north_win",
+        "north_window_frame"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "cab_east_upper_center",
+        "cab_east_upper_north",
+        "cab_north_upper_east",
+        "east_spice_jar",
+        "gas_range_stove"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_sink_to_counter_stools_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "door_southeast",
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_to_island_seating_side_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "door_southeast",
+        "hero_trust_folder",
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_to_island_stool_east_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "door_southeast"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sink_to_island_stool_west_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "bookshelf_sw_corner",
+        "central_kitchen_island",
+        "framed_art_south_center",
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stove_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "cab_east_upper_north",
+        "splash_east_metalshield"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_stove_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "backsplash_north_east",
+        "cab_east_upper_north",
+        "cab_north_upper_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_stove_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "cab_east_upper_north",
+        "cab_east_upper_south",
+        "gas_range_stove",
+        "splash_east_metalshield"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_stove_to_counter_stools_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "bookshelf_sw_corner",
+        "central_kitchen_island"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stove_to_entry_threshold_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "backsplash_east",
+        "cab_east_upper_south",
+        "hall_east_threshold_backing"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_stove_to_island_seating_side_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "framed_art_west_south",
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stove_to_island_stool_east_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_kitchen_island",
+        "hero_clara_mug",
+        "sideboard_south_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_stove_to_refrigerator_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "bookshelf_sw_corner",
+        "central_kitchen_island"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "refinalized_from_legacy": true
 }

@@ -1,114 +1,1091 @@
 {
   "set_id": "prison_cell",
-  "summary": "Prison cell \u2014 2.5m \u00d7 3.5m \u00d7 2.7m. Single tight permanent incarceration cell: concrete floor, institutional-green walls, bunk bed (bottom + top) along east wall with ladder, stainless steel toilet-sink combo in NW corner, vertical steel bars spanning the entire south wall as the cell's only \"opening\" to the outside corridor.",
-  "description": "Prison cell \u2014 2.5m \u00d7 3.5m \u00d7 2.7m. Single tight permanent\nincarceration cell: concrete floor, institutional-green walls,\nbunk bed (bottom + top) along east wall with ladder, stainless\nsteel toilet-sink combo in NW corner, vertical steel bars\nspanning the entire south wall as the cell's only \"opening\" to\nthe outside corridor.\n\nCinematic vocabulary:\n  - The arrival beat \u2014 new inmate enters cell, bars slam shut\n    behind them, the camera lingers on the closing door\n  - The lying-on-bunk staring-at-ceiling beat \u2014 existential\n    despair, sleepless planning, the long night in prison\n  - Gripping the bars looking out \u2014 the iconic \"freedom\n    denied\" pose, calling to the corridor, defiance\n  - The cellmate conversation \u2014 one inmate on top bunk\n    speaking down to the other on bottom (or vice versa)\n  - The broken man at the sink \u2014 washing face, looking at\n    self in (NB2-painted) reflection over the steel basin\n  - Pacing the cell \u2014 measuring its length back and forth\n  - The shakedown \u2014 guard searches cell while inmate\n    stands at bars\n  - The note passing \u2014 between cells through bars\n  - The contraband-hidden-in-mattress moment\n\nDistinguished from existing sets:\n  - vs police_holding_cell (5.0\u00d73.5m, just a bench):\n    TEMPORARY vs PERMANENT, bench-only vs bunk-toilet-bars,\n    relatively spacious vs tight (2.5m wide). Holding cell\n    is \"you'll be out by morning\"; prison cell is \"this is\n    your home now\".\n  - vs hospital_patient_room: institutional but harsh and\n    carceral, not medical. Bars vs door, no medical equipment.\n  - First set with VERTICAL STEEL BARS as a wall element,\n    first set with a BUNK BED (two stacked sleeping levels).\n\nLayout (origin at floor center, bars on SOUTH wall):\n  - Floor: CONCRETE_FLOOR (light gray concrete slab)\n  - Walls (N, E, W): WALL_PAINT_INSTITUTIONAL_GREEN\n    (sickly pale green \u2014 the iconic institutional/\n    carceral interior color)\n  - Ceiling: WALL_PAINT_INSTITUTIONAL_GREEN\n  - SOUTH WALL = BARS (no solid wall):\n    * 17 vertical steel bars spanning x=-1.20 to +1.20,\n      spaced ~0.15m apart, each cylinder 0.025m radius\n      \u00d7 2.70m height (full ceiling)\n    * Top horizontal frame at z=H-0.03 (steel beam)\n    * Bottom horizontal frame at z=0.03 (steel sill)\n    * Material: STEEL_GREY_DARK\n    * NB2 paints: which bars form the door, the locking\n      mechanism, the hallway beyond, other cells across\n  - BUNK BED in NE corner against E and N walls:\n    * x range +0.40 to +1.25 (depth 0.85m \u2014 single bunk)\n    * y range -0.30 to +1.70 (length 2.0m \u2014 head against\n      north wall, foot facing south toward bars)\n    * Bottom bunk frame at z=0.40, mattress surface z=0.55\n    * Top bunk frame at z=1.40, mattress surface z=1.55\n    * 1.0m gap between bunks (sit-up clearance on bottom)\n    * Top-to-ceiling: 1.15m (sit-up clearance on top)\n    * 2 vertical support posts at south end\n    * Footboards at south end (bottom + top)\n    * Pillows at north end (against the wall)\n    * Material: STEEL_GREY_DARK frame + FABRIC_NEUTRAL\n      mattress + PAPER_WHITE pillow\n  - LADDER at south end of bunk, west side:\n    * 2 vertical rails + 4 rungs at z=0.30, 0.65, 1.00, 1.35\n    * Material: STEEL_GREY_DARK\n  - STAINLESS STEEL TOILET-SINK COMBO in NW corner:\n    * x range -1.25 to -0.65 (depth 0.60m from west wall)\n    * y range +1.20 to +1.70 (width 0.50m against north wall)\n    * Height 0.85m\n    * Recessed sink basin indication on top\n    * Toilet bowl indication on south face\n    * Material: METAL_BRUSHED_STEEL (the iconic stainless\n      jail commode \u2014 toilet on bottom, sink integrated\n      on top, single welded unit)\n  - 1 ceiling fluorescent panel centered (cool institutional\n    light, lower energy 200 \u2014 the oppressive sterile feel)\n\nMaterials \u2014 institutional carceral vocabulary:\n  - Floor: CONCRETE_FLOOR\n  - Walls: WALL_PAINT_INSTITUTIONAL_GREEN\n  - Ceiling: WALL_PAINT_INSTITUTIONAL_GREEN\n  - Bunk frame, posts, ladder, footboards: STEEL_GREY_DARK\n  - Mattresses: FABRIC_NEUTRAL (NB2 paints thin gray prison\n    mattress with stripes / institutional pattern)\n  - Pillows: PAPER_WHITE (rough prison-issue pillow)\n  - Toilet-sink combo: METAL_BRUSHED_STEEL\n  - Bars (vertical + horizontal frame): STEEL_GREY_DARK\n  - Fluorescent panel: EMISSIVE_FLUORESCENT\n\nAction zones (6):\n  bottom_bunk_lying_zone  \u2014 actor lying on bottom mattress\n                            staring up at top bunk slats\n                            (the existential despair pose,\n                            unable to sleep)\n  bottom_bunk_sitting_zone \u2014 actor sitting on south edge of\n                            bottom bunk facing south toward\n                            bars (the pondering-freedom pose,\n                            first day in prison beat)\n  top_bunk_lying_zone     \u2014 actor lying on top bunk staring\n                            at ceiling (planning escape, the\n                            long night)\n  bars_zone               \u2014 actor at south bars facing them\n                            (gripping bars, looking out, the\n                            iconic prison silhouette beat,\n                            calling to corridor)\n  toilet_zone             \u2014 actor at toilet-sink, facing\n                            north (washing face, looking at\n                            NB2-painted reflection \u2014 the\n                            broken man at sink pose)\n  center_zone             \u2014 actor standing in middle of cell\n                            (pacing, the arrival beat,\n                            surveying their new home)\n\nIconic shots:\n  - Through-the-bars wide: camera in hallway south of cell\n    looking north through bars at bunk + toilet \u2014 the\n    \"looking into the cage\" master shot\n  - Reverse through bars: camera inside cell at bars\n    looking south through bars to (NB2-painted) corridor\n    \u2014 the \"looking out\" subjective shot\n  - Bunk-level low: camera at bottom bunk z=0.55 looking\n    south, foot of bunk + bars receding to corridor\n  - Top-bunk POV: camera at top bunk z=1.55 looking down\n    across cell at bottom bunk and toilet\n  - Pacing wide: camera at NW corner above toilet, looking\n    SE across cell to bars\n  - The bars slam: tight on bars from inside, the moment\n    they close (NB2 paints motion + clang)",
+  "blend_path": "blender/sets/prison_cell.blend",
+  "collection_name": "Collection",
   "dimensions_m": [
-    2.5,
-    3.5,
-    2.7
+    3.3,
+    3.82,
+    3.1
   ],
-  "lighting_style": "cool fluorescent",
-  "lighting_preset": "warm_indoors",
+  "lighting_style": "harsh institutional fluorescent",
+  "lighting_preset": "interrogation_box",
+  "summary": "A tight 2.5\u00d73.5m permanent prison cell with institutional-green cinderblock walls, vertical steel bars spanning the south wall, a double bunk bed on the east wall, and a stainless-steel toilet-sink combo, lit by a single cool overhead fluorescent panel.",
+  "description": "This carceral standing set evokes the oppressive finality of long-term incarceration \u2014 a space where the only view of freedom is through steel bars. The sickly institutional-green paint, concrete floor, and single cold fluorescent source create a soul-crushing environment of surveillance and confinement, while the double bunk bed and welded commode-sink combo underscore the total control of daily life within these walls.",
   "keywords": [
     "prison",
     "cell",
-    "single",
-    "tight",
-    "permanent",
     "incarceration",
-    "concrete",
-    "institutional",
-    "green",
-    "walls",
-    "bunk",
-    "bed",
-    "bottom",
-    "top",
-    "along",
-    "ladder",
-    "stainless",
+    "bars",
+    "cinderblock",
+    "institutional green",
+    "bunk bed",
+    "fluorescent",
     "steel",
-    "toilet",
-    "sink"
+    "concrete floor",
+    "jail",
+    "carceral",
+    "confinement",
+    "stainless steel",
+    "toilet sink combo",
+    "double bunk",
+    "corridor",
+    "freedom denied",
+    "cellmate",
+    "shakedown",
+    "solitary",
+    "permanent housing"
   ],
   "compatible_archetypes": [
     "monologue_solo",
-    "vertical_separation_2p"
+    "vertical_separation_2p",
+    "threshold_2p"
   ],
   "action_zones": [
     {
-      "name": "bottom_bunk_lying_zone",
+      "name": "bars_zone",
+      "blender_name": "bars_zone",
+      "aliases": [
+        "bars_zone"
+      ],
       "archetype_tags": [
-        "single_lying",
-        "on_bottom_bunk",
-        "lying_staring_at_top_bunk_slats",
-        "the_existential_despair_pose",
-        "unable_to_sleep_in_cell",
-        "the_long_night_in_prison"
+        "monologue_solo",
+        "threshold_2p",
+        "inmate",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.25,
+        -1.2,
+        0.0
       ]
     },
     {
       "name": "bottom_bunk_sitting_zone",
+      "blender_name": "bottom_bunk_sitting_zone",
+      "aliases": [
+        "bottom_bunk_sitting_zone",
+        "bottom_bunk_lying_zone"
+      ],
       "archetype_tags": [
+        "monologue_solo",
+        "vertical_separation_2p",
+        "inmate",
         "single_seated",
-        "on_bunk_edge",
-        "sitting_on_bunk_facing_bars",
-        "the_pondering_freedom_pose",
-        "the_first_day_in_prison_beat",
-        "the_visitor_just_left_pose",
-        "head_in_hands_on_bunk"
-      ]
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        1.008,
+        0.55,
+        0.0
+      ],
+      "chair_object": "bunk_bed",
+      "surface_object": "bunk_bed",
+      "seat_pan_z": 0.59
     },
     {
-      "name": "top_bunk_lying_zone",
+      "name": "cell_door_zone",
+      "blender_name": "cell_door_zone",
+      "aliases": [
+        "cell_door_zone"
+      ],
       "archetype_tags": [
-        "single_lying",
-        "on_top_bunk",
-        "lying_staring_at_ceiling",
-        "the_planning_escape_pose",
-        "talking_down_to_cellmate_below",
-        "the_long_night_in_prison"
-      ]
-    },
-    {
-      "name": "bars_zone",
-      "archetype_tags": [
-        "single_close",
-        "at_prison_bars",
-        "gripping_the_bars_looking_out",
-        "the_iconic_prison_bars_silhouette",
-        "the_defiant_intimidating_pose",
-        "calling_to_someone_in_corridor",
-        "the_freedom_denied_beat"
-      ]
-    },
-    {
-      "name": "toilet_zone",
-      "archetype_tags": [
-        "single_close",
-        "at_toilet_sink",
-        "washing_face_at_steel_basin",
-        "looking_at_self_in_reflection",
-        "the_broken_man_at_sink_pose",
-        "splashing_water_on_face"
+        "threshold_2p",
+        "guard",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.35,
+        -1.2,
+        0.0
       ]
     },
     {
       "name": "center_zone",
+      "blender_name": "center_zone",
+      "aliases": [
+        "center_zone"
+      ],
       "archetype_tags": [
-        "single_close",
-        "standing_in_cell",
-        "pacing_the_cell_back_and_forth",
-        "the_arrival_in_new_cell_beat",
-        "surveying_my_new_home",
-        "the_just_arrived_inmate_pose"
+        "monologue_solo",
+        "threshold_2p",
+        "inmate",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.35,
+        0.0,
+        0.0
       ]
+    },
+    {
+      "name": "toilet_zone",
+      "blender_name": "toilet_zone",
+      "aliases": [
+        "toilet_zone"
+      ],
+      "archetype_tags": [
+        "monologue_solo",
+        "inmate",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.95,
+        0.61,
+        0.0
+      ],
+      "surface_object": "toilet_sink_combo"
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$metal_food_tray",
+      "blender_name": "$METAL_FOOD_TRAY",
+      "aliases": [
+        "$metal_food_tray"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$paperback_book",
+      "blender_name": "$PAPERBACK_BOOK",
+      "aliases": [
+        "$paperback_book"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "metal_food_tray",
+      "blender_name": "HERO_PROP_metal_food_tray",
+      "aliases": [
+        "metal_food_tray",
+        "Stamped Compartmentalized Aluminum Prison Meal Tray"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.38,
+        0.0,
+        1.382
+      ],
+      "prop_id": "$METAL_FOOD_TRAY"
+    },
+    {
+      "name": "paperback_book",
+      "blender_name": "HERO_PROP_paperback_book",
+      "aliases": [
+        "paperback_book",
+        "Worn Creased Paperback Novel"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.04,
+        0.551,
+        0.592
+      ],
+      "prop_id": "$PAPERBACK_BOOK"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "METAL_FOOD_TRAY",
+      "blender_name": "Prop_METAL_FOOD_TRAY",
+      "location": [
+        -1.38,
+        0.0,
+        1.382
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "PAPERBACK_BOOK",
+      "blender_name": "Prop_PAPERBACK_BOOK",
+      "location": [
+        1.04,
+        0.551,
+        0.592
+      ],
+      "default_hidden": false
     }
   ],
   "wall_features": {
-    "north": "1.15m (sit-up clearance on top)",
-    "south": "solid steel-reinforced concrete cell wall",
-    "east": "solid steel-reinforced concrete cell wall",
-    "west": "solid steel-reinforced concrete cell wall"
-  }
+    "north": "Solid painted institutional green cinderblock wall with welded steel toilet-sink combo fixture mounted in the northwest corner",
+    "south": "Vertical dark steel prison cell bars spanning the full width of the south wall with top and bottom horizontal steel frame rails, forming the only opening to the exterior corridor",
+    "east": "Solid institutional green cinderblock wall with a welded steel double bunk bed unit mounted lengthwise against the wall, including integrated mattresses, pillows, and access ladder",
+    "west": "Solid painted institutional green cinderblock wall with a small bolted metal shelf"
+  },
+  "cameras": [
+    {
+      "name": "CAM_bars_bottom_bunk_sitting_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bars+bottom_bunk_sitting",
+      "location": [
+        -1.3,
+        1.309,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.427,
+        -0.0,
+        -2.343
+      ]
+    },
+    {
+      "name": "CAM_bars_center_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bars+center",
+      "location": [
+        -1.3,
+        -0.75,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.424,
+        -0.0,
+        -1.422
+      ]
+    },
+    {
+      "name": "CAM_bars_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bars",
+      "location": [
+        -0.548,
+        -0.272,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -2.831
+      ]
+    },
+    {
+      "name": "CAM_bars_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bars",
+      "location": [
+        0.0,
+        0.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_bars_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bars",
+      "location": [
+        1.3,
+        -1.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_bars_to_bottom_bunk_sitting_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bottom_bunk_sitting",
+      "location": [
+        -0.833,
+        -1.326,
+        1.708
+      ],
+      "rotation_euler_rad": [
+        1.343,
+        -0.0,
+        -0.776
+      ]
+    },
+    {
+      "name": "CAM_bars_to_center_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "center",
+      "location": [
+        -0.611,
+        -1.55,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.476,
+        0.0,
+        -0.167
+      ]
+    },
+    {
+      "name": "CAM_bottom_bunk_sitting_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bottom_bunk_sitting",
+      "location": [
+        0.137,
+        -0.284,
+        1.409
+      ],
+      "rotation_euler_rad": [
+        1.399,
+        0.0,
+        -0.807
+      ]
+    },
+    {
+      "name": "CAM_bottom_bunk_sitting_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bottom_bunk_sitting",
+      "location": [
+        -0.742,
+        0.8,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -1.713
+      ]
+    },
+    {
+      "name": "CAM_bottom_bunk_sitting_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bottom_bunk_sitting",
+      "location": [
+        1.008,
+        1.55,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_bottom_bunk_sitting_to_bars_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bars",
+      "location": [
+        0.942,
+        1.143,
+        1.172
+      ],
+      "rotation_euler_rad": [
+        1.687,
+        -0.0,
+        2.671
+      ]
+    },
+    {
+      "name": "CAM_cell_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cell_door",
+      "location": [
+        0.2,
+        -1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.405
+      ]
+    },
+    {
+      "name": "CAM_cell_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cell_door",
+      "location": [
+        0.1,
+        -1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.62
+      ]
+    },
+    {
+      "name": "CAM_cell_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "cell_door",
+      "location": [
+        -1.3,
+        -1.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_center_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "center",
+      "location": [
+        -0.49,
+        -0.965,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.144
+      ]
+    },
+    {
+      "name": "CAM_center_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "center",
+      "location": [
+        -0.6,
+        -1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.16
+      ]
+    },
+    {
+      "name": "CAM_center_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "center",
+      "location": [
+        -1.3,
+        -0.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_center_to_bars_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bars",
+      "location": [
+        -0.786,
+        0.415,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.483,
+        0.0,
+        -2.821
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        0.3,
+        1.47,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.239,
+        0.0,
+        2.953
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -1.26,
+        -0.84,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.234,
+        0.0,
+        -0.93
+      ]
+    },
+    {
+      "name": "CAM_toilet_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "toilet",
+      "location": [
+        -0.8,
+        1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.983
+      ]
+    },
+    {
+      "name": "CAM_toilet_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "toilet",
+      "location": [
+        -0.7,
+        1.55,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.882
+      ]
+    },
+    {
+      "name": "CAM_toilet_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "toilet",
+      "location": [
+        0.7,
+        0.61,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_bars_bottom_bunk_sitting_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "archway_south_bars_opening",
+        "bunk_bed",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bars_center_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "bunk_bed",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bars_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "archway_south_bars_opening"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bars_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "archway_south_bars_opening"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bars_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "archway_south_bars_opening",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bars_to_bottom_bunk_sitting_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "bunk_bed",
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bars_to_center_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bunk_bed",
+        "north_pier_end",
+        "steel_mirror"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_bottom_bunk_sitting_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "bunk_bed",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bottom_bunk_sitting_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "bunk_bed",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bottom_bunk_sitting_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "archway_south_bars_opening",
+        "bunk_bed",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bottom_bunk_sitting_to_bars_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "archway_south_bars_opening",
+        "bunk_bed",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cell_door_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "bunk_bed",
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cell_door_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "bunk_bed",
+        "east_pier_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_cell_door_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "archway_south_bars_opening",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_center_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_center_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "bunk_bed",
+        "north_pier_end",
+        "steel_mirror"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_center_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "bunk_bed",
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_center_to_bars_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "archway_south_bars_opening"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "West",
+      "visible_features": [
+        "bunk_bed",
+        "south_pier_end",
+        "west_baseboard_end",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "bunk_bed",
+        "east_baseboard_end",
+        "east_pier_end",
+        "north_baseboard_end",
+        "north_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_toilet_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "archway_south_bars_opening",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_toilet_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "metal_food_tray",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_toilet_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "metal_shelf",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "explicit_dimensions": true
 }

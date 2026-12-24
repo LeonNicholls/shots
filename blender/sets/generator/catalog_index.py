@@ -17,7 +17,9 @@ DEFAULT_CATALOG_PATH = os.path.abspath(
 _CORE_CATEGORIES = ("seating", "table", "storage", "lighting", "electronics", "decor", "prop")
 
 LOW_QUALITY_ASSETS = frozenset({"ikea_sofa.glb"})
-_BUNDLED_RESTAURANT_TABLES = frozenset({"restaurant_table.glb", "restaurant_table2.glb", "restaurant_table3.glb"})
+_BUNDLED_CHAIR_TABLES = frozenset({"restaurant_table.glb", "restaurant_table2.glb"})
+_BUNDLED_BOOTH_TABLES = frozenset({"restaurant_table3.glb"})
+_BUNDLED_RESTAURANT_TABLES = _BUNDLED_CHAIR_TABLES | _BUNDLED_BOOTH_TABLES
 _RESTAURANT_SPEC_TOKENS = ("restaurant", "diner", "pizzeria", "cafe", "bistro", "trattoria")
 _DESK_FILENAMES = frozenset({
     "dark_wood_desk.glb",
@@ -30,6 +32,43 @@ _DESK_FILENAMES = frozenset({
 _BOOKCASE_FILENAMES = frozenset({"book_case.glb", "dark_bookshelf.glb", "shelves.glb"})
 _CREDENZA_LABEL_TOKENS = ("credenza", "sideboard", "buffet", "dresser", "console", "wet bar", "bar credenza")
 _SINGLE_SEAT_CHAIR_FILENAMES = frozenset({"leather_armchair.glb", "armchair.glb", "dark_wood_chair.glb", "ikea_chair.glb", "office_chair.glb"})
+_FLOOR_ONLY_FURNITURE_FILENAMES = (
+    _DESK_FILENAMES
+    | _BOOKCASE_FILENAMES
+    | _SINGLE_SEAT_CHAIR_FILENAMES
+    | _BUNDLED_RESTAURANT_TABLES
+    | frozenset({
+        "fridge.glb",
+        "range_gas_oven.glb",
+        "server_rack.glb",
+        "car1.glb",
+        "car2.glb",
+        "car4.glb",
+        "car8.glb",
+        "kitchen_cabinets.glb",
+        "white_couch.glb",
+        "blue_sofa.glb",
+        "white_dresser.glb",
+        "white_dresser2.glb",
+        "tv_stand.glb",
+        "tv_stand2.glb",
+        "bed.glb",
+        "single_bed.glb",
+        "toilet.glb",
+        "washbasin_pedestal.glb",
+        "bathroom_sink.glb",
+        "ikea_table.glb",
+        "wooden_table.glb",
+        "coffee_table.glb",
+        "office_table.glb",
+        "wood_side_table.glb",
+    })
+)
+_TABLETOP_PROP_EXCLUSIONS = (
+    "books", "book", "clock", "phone", "telephone", "documents", "paper",
+    "pad", "pen", "mug", "cup", "frame", "photo", "decanter", "bottle",
+    "tray", "carafe",
+)
 _SOFA_LABEL_TOKENS = ("sofa", "couch", "settee", "loveseat")
 _PREP_TAIL_RE = re.compile(
     r"\b(?:between|near|beside|next\s+to|facing|in\s+front\s+of|behind|under|above|around|north\s+of|south\s+of|east\s+of|west\s+of|at|by|on)\b.*$",
@@ -56,6 +95,14 @@ def is_curated_asset(asset: CatalogAsset) -> bool:
     if asset.filename.lower() in LOW_QUALITY_ASSETS:
         return False
     return not _is_anomalous_scale(asset)
+
+
+def _is_floor_furniture_asset(asset: CatalogAsset) -> bool:
+    """Returns True for large floor-standing furniture GLBs unsuitable for on_surface placement."""
+    return (
+        asset.category in ("seating", "table", "storage", "bed")
+        or asset.filename.lower() in _FLOOR_ONLY_FURNITURE_FILENAMES
+    )
 
 
 def _tokenize(text: str) -> set[str]:
@@ -139,7 +186,7 @@ class CatalogIndex:
         key = str(filename).strip().lower()
         return self._by_lower.get(key) or self._by_stem.get(os.path.splitext(key)[0])
 
-    def auto_match_by_label(self, label: str, role: str = "") -> CatalogAsset | None:
+    def auto_match_by_label(self, label: str, role: str = "", *, on_surface: bool = False) -> CatalogAsset | None:
         """Maps common furniture, lighting, wall-fixture, and prop labels to curated catalog GLBs."""
         role_l = (role or "").strip().lower()
         if role_l not in ("furniture", "practical_light", "wall_fixture", "hero_prop", "dynamic_prop", "decor"):
@@ -158,15 +205,19 @@ class CatalogIndex:
             return re.search(rf"\b{re.escape(kw)}\b", text) is not None
 
         furniture_rules: list[tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]] = [
-            (("refrigerator", "fridge"), (), ("fridge.glb",)),
-            (("kitchen counter", "kitchen cabinet", "kitchen cabinets"), (), ("kitchen_cabinets.glb",)),
+            (("suv", "pickup", "pickup truck", "truck", "van"), ("firetruck", "vending", "vanity"), ("car4.glb", "car1.glb")),
+            (("sedan", "parked car", "compact car", "automobile", "car", "vehicle"), ("card", "cart", "carpet", "carafe", "scar", "care", "cardboard", "subway car", "train car", "boxcar", "caregiver", "caravan"), ("car2.glb", "car8.glb", "car4.glb")),
+            (("refrigerator", "refrigerators", "fridge", "fridges", "reach-in", "reach in", "freezer"), (), ("fridge.glb",)),
+            (("commercial range", "gas range", "stove", "stoves", "cookline", "oven", "ovens"), ("microwave", "hood"), ("range_gas_oven.glb",)),
+            (("server rack", "server racks", "dvr rack", "equipment rack", "data rack", "network rack"), (), ("server_rack.glb",)),
+            (("kitchen counter", "kitchen cabinet", "kitchen cabinets", "prep counter", "work cabinet", "service counter", "pass-through counter", "pass through counter"), (), ("kitchen_cabinets.glb",)),
             (("potted plant", "floor plant", "plant", "ficus", "fern", "eucalyptus", "succulent"), ("power plant", "implant"), ("pot_plant1.glb", "eucalyptus_pot_plant.glb", "succulent_pot_plant.glb")),
             (("coffee machine", "espresso", "coffee maker"), (), ("coffee_machine.glb", "coffee_machine2.glb")),
             (("waste bin", "trash bin", "trash can", "garbage can", "wastebasket", "trashcan"), (), ("waste_bin.glb", "trash_bin.glb", "bin.glb")),
-            (("coffee table",), ("lamp", "sconce", "chandelier", "candlestick", "candelabra", "lantern"), ("coffee_table.glb",)),
-            (("side table", "end table", "nightstand", "bedside"), ("lamp", "sconce", "chandelier", "candlestick", "candelabra", "lantern"), ("wood_side_table.glb",)),
-            (("dining table", "supper table", "banquet table", "conference table", "table"), ("coffee", "side", "end", "bedside", "lamp", "sconce", "chandelier", "candlestick", "candelabra", "lantern"), ("ikea_table.glb",)),
-            (("executive desk", "desk"), ("lamp", "sconce", "chandelier", "candlestick", "candelabra", "lantern"), ("executive_desk.glb", "dark_wood_desk.glb", "office_desk.glb")),
+            (("coffee table",), ("lamp", "sconce", "chandelier", "candlestick", "candelabra", "lantern") + _TABLETOP_PROP_EXCLUSIONS, ("coffee_table.glb",)),
+            (("side table", "end table", "nightstand", "bedside"), ("lamp", "sconce", "chandelier", "candlestick", "candelabra", "lantern") + _TABLETOP_PROP_EXCLUSIONS, ("wood_side_table.glb",)),
+            (("dining table", "supper table", "banquet table", "conference table", "table"), ("coffee", "side", "end", "bedside", "lamp", "sconce", "chandelier", "candlestick", "candelabra", "lantern") + _TABLETOP_PROP_EXCLUSIONS, ("ikea_table.glb",)),
+            (("executive desk", "desk"), ("lamp", "sconce", "chandelier", "candlestick", "candelabra", "lantern") + _TABLETOP_PROP_EXCLUSIONS, ("executive_desk.glb", "dark_wood_desk.glb", "office_desk.glb")),
             (("bookshelf", "bookcase", "shelving"), (), ("dark_bookshelf.glb", "book_case.glb", "shelves.glb")),
             (("credenza", "sideboard", "buffet", "dresser", "cabinet", "tv stand"), ("file", "filing", "kitchen"), ("white_dresser2.glb", "tv_stand2.glb", "white_dresser.glb")),
             (("filing cabinet",), (), ("filing_cabinet.glb", "filing_cabinet2.glb")),
@@ -175,7 +226,10 @@ class CatalogIndex:
             (("stool", "barstool"), (), ("brown_stool.glb",)),
             (("sofa", "couch", "settee", "loveseat"), (), ("white_couch.glb", "blue_sofa.glb")),
             (("chair",), ("armchair", "office", "wheelchair"), ("dark_wood_chair.glb", "ikea_chair.glb")),
-            (("bed",), ("bedside", "bedroom"), ("bed.glb", "single_bed.glb")),
+            (("toilet", "commode", "wc"), (), ("toilet.glb",)),
+            (("washbasin", "pedestal sink", "bathroom sink", "hand sink", "sink"), ("kitchen", "toilet", "combo"), ("washbasin_pedestal.glb", "bathroom_sink.glb")),
+            (("single bed", "cot", "hospital bed"), ("bunk",), ("single_bed.glb",)),
+            (("bed",), ("bedside", "bedroom", "bunk"), ("bed.glb", "single_bed.glb")),
         ]
         light_rules: list[tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]] = [
             (("chandelier", "pendant chandelier", "brass chandelier", "crystal chandelier"), (), ("chandelier.glb",)),
@@ -186,10 +240,12 @@ class CatalogIndex:
             (("table lamp", "desk lamp", "banker lamp", "lamp"), ("standing", "floor", "sconce", "pendant", "chandelier", "fluorescent", "ceiling"), ("table_lamp.glb", "black_desk_lamp.glb", "lamp.glb")),
         ]
         wall_rules: list[tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]] = [
+            (("exhaust hood", "range hood", "vent hood", "hood vent"), (), ("range_hood.glb",)),
             (("mirror",), (), ("mirror.glb",)),
             (("sconce", "wall lamp", "wall light"), ("switch", "outlet", "socket", "thermostat", "dimmer", "breaker", "keypad"), ("sconce_light.glb",)),
             (("cctv", "security camera", "surveillance camera"), (), ("cctv.glb",)),
-            (("vitals monitor", "telemetry monitor", "monitor", "tv"), ("cabinet",), ("desktop_monitor.glb",)),
+            (("television", "tv monitor", "tv screen", "live-feed tv", "live feed tv", "flat screen tv", "tv"), ("stand", "console", "cabinet", "remote"), ("tv.glb",)),
+            (("vitals monitor", "telemetry monitor", "monitor"), ("cabinet",), ("desktop_monitor.glb",)),
             (("telephone", "phone", "speakerphone"), (), ("office_phone2.glb", "office_phone.glb")),
             (("table lamp", "desk lamp", "banker lamp"), (), ("table_lamp.glb", "black_desk_lamp.glb", "wood_desk_lamp.glb")),
             (("diploma", "certificate", "degree"), (), ("diploma_frame.glb", "picture_frame.glb")),
@@ -207,6 +263,7 @@ class CatalogIndex:
             (("coffee mug", "mug"), (), ("ceramic_mug.glb", "white_mug.glb", "black_mug.glb")),
             (("telephone", "phone", "speakerphone"), (), ("office_phone2.glb", "office_phone.glb")),
             (("laptop", "notebook computer"), (), ("laptop_computer.glb",)),
+            (("television", "tv monitor", "tv screen", "live-feed tv", "live feed tv", "flat screen tv"), ("stand", "console", "cabinet", "remote"), ("tv.glb",)),
             (("monitor", "vitals", "telemetry"), (), ("desktop_monitor.glb",)),
             (("cctv", "security camera"), (), ("cctv.glb",)),
             (("wall clock",), (), ("black_clock.glb", "desk_clock.glb")),
@@ -227,7 +284,16 @@ class CatalogIndex:
             (("blinds", "venetian blinds", "window blinds"), (), ("window_blinds.glb",)),
         ]
 
-        if role_l == "furniture" and any(_kw_in(k, lbl_head) for k in ("lamp", "sconce", "candlestick", "candelabra")) and not _kw_in("lamp table", lbl_head):
+        if on_surface:
+            if role_l == "practical_light" or (
+                role_l == "furniture"
+                and any(_kw_in(k, lbl_head) for k in ("lamp", "sconce", "candlestick", "candelabra"))
+                and not _kw_in("lamp table", lbl_head)
+            ):
+                rules = light_rules
+            else:
+                rules = prop_rules
+        elif role_l == "furniture" and any(_kw_in(k, lbl_head) for k in ("lamp", "sconce", "candlestick", "candelabra")) and not _kw_in("lamp table", lbl_head):
             rules = light_rules
         elif role_l == "furniture":
             rules = furniture_rules
@@ -262,10 +328,17 @@ class CatalogIndex:
             repl = self.get(target_fn) or self.get("white_couch.glb") or self.get("blue_sofa.glb")
             if repl is not None:
                 return repl, True
+        if fn_low in _BUNDLED_CHAIR_TABLES:
+            target_tbl = "coffee_table.glb" if "coffee" in lbl_low else "ikea_table.glb"
+            repl = self.get(target_tbl) or self.get("ikea_table.glb")
+            if repl is not None:
+                return repl, True
         if (
-            fn_low in _BUNDLED_RESTAURANT_TABLES
-            and not allow_restaurant_table
-            and not any(k in lbl_low for k in _RESTAURANT_SPEC_TOKENS)
+            fn_low in _BUNDLED_BOOTH_TABLES
+            and (
+                (not allow_restaurant_table and not any(k in lbl_low for k in _RESTAURANT_SPEC_TOKENS))
+                or ("coffee" in lbl_low and "booth" not in lbl_low)
+            )
         ):
             target_tbl = "coffee_table.glb" if "coffee" in lbl_low else "ikea_table.glb"
             repl = self.get(target_tbl) or self.get("ikea_table.glb")
@@ -314,6 +387,7 @@ class CatalogIndex:
         category_hint: str = "",
         role: str = "",
         allow_restaurant_table: bool = False,
+        on_surface: bool = False,
     ) -> tuple[CatalogAsset | None, str]:
         """Resolves an asset_id to (CatalogAsset | None, resolution_mode).
 
@@ -321,18 +395,25 @@ class CatalogIndex:
         """
         raw = str(asset_id or "").strip()
         if not raw or raw.lower() in ("primitive_proxy", "proxy", "none", "null"):
-            matched = self.auto_match_by_label(label, role)
+            matched = self.auto_match_by_label(label, role, on_surface=on_surface)
+            if matched is None and placement_id and placement_id != label:
+                matched = self.auto_match_by_label(placement_id, role, on_surface=on_surface)
             if matched is not None:
                 return matched, "label_match"
             return None, "primitive_proxy"
 
-        def _finish(cand: CatalogAsset, mode: str) -> tuple[CatalogAsset, str]:
+        def _finish(cand: CatalogAsset, mode: str) -> tuple[CatalogAsset | None, str]:
             remapped, changed = self._apply_curated_remap(
                 cand,
                 label=label,
                 placement_id=placement_id,
                 allow_restaurant_table=allow_restaurant_table,
             )
+            if on_surface and _is_floor_furniture_asset(remapped):
+                matched = self.auto_match_by_label(label, role="hero_prop", on_surface=True)
+                if matched is not None and not _is_floor_furniture_asset(matched):
+                    return matched, "label_match"
+                return None, "primitive_proxy"
             return remapped, ("curated_remap" if changed else mode)
 
         low = os.path.basename(raw).lower()
@@ -373,7 +454,7 @@ class CatalogIndex:
             if best_asset is not None and best_score >= 0.9:
                 return _finish(best_asset, "fuzzy_match")
 
-        matched = self.auto_match_by_label(label, role)
+        matched = self.auto_match_by_label(label, role, on_surface=on_surface)
         if matched is not None:
             return matched, "label_match"
 
@@ -400,7 +481,9 @@ class CatalogIndex:
         for asset in self.assets:
             if not is_curated_asset(asset):
                 continue
-            if not allow_restaurant_table and asset.filename.lower() in _BUNDLED_RESTAURANT_TABLES:
+            if asset.filename.lower() in _BUNDLED_CHAIR_TABLES:
+                continue
+            if not allow_restaurant_table and asset.filename.lower() in _BUNDLED_BOOTH_TABLES:
                 continue
             overlap = len(spec_tokens & asset.search_tokens)
             # Slight boost for core architectural furniture categories so basic rooms always have chairs/tables/lamps
@@ -447,6 +530,16 @@ class CatalogIndex:
             contextual_staples.append("wooden_table.glb")
         if spec_tokens & {"luxury", "penthouse", "salon", "dining", "chandelier", "ballroom", "mansion", "manor", "hotel", "foyer", "lobby"}:
             contextual_staples.append("chandelier.glb")
+        if spec_tokens & {"kitchen", "cookline", "restaurant", "chef", "range", "fridge"}:
+            contextual_staples.extend(["range_gas_oven.glb", "range_hood.glb", "fridge.glb", "kitchen_cabinets.glb", "kitchen_sink.glb"])
+        if spec_tokens & {"security", "cctv", "server", "surveillance", "control"}:
+            contextual_staples.extend(["server_rack.glb", "tv.glb", "cctv.glb"])
+        if spec_tokens & {"backstage", "broadcast", "green", "vanity", "studio"}:
+            contextual_staples.extend(["tv.glb", "mirror.glb", "on_air_sign.glb", "blue_sofa.glb"])
+        if spec_tokens & {"garage", "parking", "driveway", "car", "sedan", "vehicle"}:
+            contextual_staples.extend(["car2.glb", "car4.glb", "car8.glb", "car1.glb"])
+        if spec_tokens & {"prison", "cell", "jail", "detention", "holding", "bathroom", "restroom", "toilet"}:
+            contextual_staples.extend(["toilet.glb", "washbasin_pedestal.glb", "mirror.glb"])
         for c_fn in contextual_staples:
             if len(selected) >= max_items:
                 break

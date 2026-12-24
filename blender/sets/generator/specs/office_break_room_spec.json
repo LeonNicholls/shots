@@ -7,107 +7,103 @@
     5.0,
     2.8
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Counter cabinet with sink + microwave + with cabinetry and window",
-    "south": "Door (centered) \u2014 entry from main office with dining or hallway threshold",
-    "east": "Vending machine in southern portion with refrigerator and pantry",
-    "west": "Bulletin board (north portion) + water; medium of character heating lunch with sink and prep counter"
+    "north": "Office kitchenette base counter with sink, countertop microwave, coffee maker, upper wall cabinets, and full-size refrigerator at the east end",
+    "south": "Off-white painted drywall with a centered wooden office entry door",
+    "east": "Painted drywall with a tall commercial snack vending machine near the south corner",
+    "west": "Painted drywall with a framed cork employee bulletin board above a small standing water cooler"
   },
   "zones": [
     {
-      "id": "cook_prep_zone",
+      "id": "coffee_station_zone",
       "posture": "standing",
-      "furniture": "floor area",
-      "facing": "south",
-      "wall": "north",
-      "role": "cook",
-      "description": "Standing behind the counter preparing food/drinks, commanding the room."
-    },
-    {
-      "id": "counter_stools_zone",
-      "posture": "seated",
-      "furniture": "floor area",
+      "furniture": "kitchen counter",
       "facing": "north",
-      "wall": "south",
-      "role": "visitor",
-      "description": "Seated on stool at counter facing the cook."
+      "wall": "north",
+      "role": "participant",
+      "description": "Standing at the north kitchenette counter beside the coffee maker and microwave."
     },
     {
-      "id": "refrigerator_zone",
+      "id": "fridge_zone",
       "posture": "standing",
-      "furniture": "floor area",
-      "facing": "east",
-      "wall": "west",
-      "role": "prep",
-      "description": "At the refrigerator retrieving ingredients."
+      "furniture": "refrigerator",
+      "facing": "north",
+      "wall": "north",
+      "role": "participant",
+      "description": "Standing before the refrigerator at the east end of the kitchenette counter."
     },
     {
-      "id": "entry_threshold_zone",
+      "id": "water_cooler_zone",
+      "posture": "standing",
+      "furniture": "water cooler",
+      "facing": "west",
+      "wall": "west",
+      "role": "participant",
+      "description": "Standing beside the west wall water cooler and cork bulletin board."
+    },
+    {
+      "id": "table_w_n_seat_zone",
+      "posture": "seated",
+      "furniture": "cafeteria chair",
+      "facing": "south",
+      "wall": "center",
+      "role": "participant",
+      "description": "Seated at the north side of the west break-room table facing south."
+    },
+    {
+      "id": "table_w_s_seat_zone",
+      "posture": "seated",
+      "furniture": "cafeteria chair",
+      "facing": "north",
+      "wall": "center",
+      "role": "participant",
+      "description": "Seated at the south side of the west break-room table facing north."
+    },
+    {
+      "id": "door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "Entering through the kitchen doorway threshold."
-    },
-    {
-      "id": "coffee_station_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "microwave_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "fridge_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "vending_machine_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the centered south break-room doorway."
     }
   ],
   "hero_props": [
     {
-      "id": "$CASE_DOSSIER",
+      "id": "$COFFEE_POT",
       "placement_type": "surface",
-      "zone": "captain_at_desk_zone",
-      "surface": "executive_desk",
+      "zone": "coffee_station_zone",
+      "surface": "kitchen_counter",
       "character": null,
-      "prompt": "Thick manila case file dossier with red urgent stamp",
-      "role": "solving_clue"
+      "prompt": "Black office drip coffee maker with half-full glass carafe beside stacked paper cups",
+      "role": "atmosphere"
     },
     {
-      "id": "$DESK_LAMP",
+      "id": "$LUNCH_TRAY",
       "placement_type": "surface",
-      "zone": "captain_at_desk_zone",
-      "surface": "executive_desk",
+      "zone": "table_w_n_seat_zone",
+      "surface": "break_table_west",
       "character": null,
-      "prompt": "Vintage green glass banker lamp casting warm pool",
-      "role": "atmosphere"
+      "prompt": "Open plastic lunch container beside a ceramic coffee mug and folded paper napkin",
+      "role": "plot_device"
+    },
+    {
+      "id": "$MEMO_CLIPBOARD",
+      "placement_type": "surface",
+      "zone": "table_w_s_seat_zone",
+      "surface": "break_table_west",
+      "character": null,
+      "prompt": "Brown hardboard clipboard holding a printed company restructuring memo",
+      "role": "solving_clue"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching warm fluorescent"
+    "ambient": "0.32 lux flat institutional office fill",
+    "key": "0.88 lux recessed cool-white overhead fluorescent ceiling panels",
+    "fill": "0.4 lux pale linoleum floor bounce",
+    "practical": "Overhead fluorescent panels and faint cool glow from vending machine display"
   },
   "compatible_archetypes": [
     "kitchen_counter_2p",
@@ -115,7 +111,7 @@
     "across_a_counter_2p"
   ],
   "cinematic_trope": "residential_kitchen",
-  "lighting_preset": "office_break_room",
+  "lighting_preset": "fluorescent_office",
   "dressing_kits": [
     "office_break_room_kit",
     "cable_run_bundle"

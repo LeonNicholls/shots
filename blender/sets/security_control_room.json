@@ -1,0 +1,1218 @@
+{
+  "set_id": "security_control_room",
+  "blend_path": "blender/sets/security_control_room.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    7.34,
+    7.8,
+    3.3
+  ],
+  "lighting_style": "dark surveillance interior with cool directional downlights and screen glow",
+  "lighting_preset": "fbi_listening_post",
+  "summary": "A compact dark security control room with multi-monitor CCTV wall, server racks, and reinforced steel door designed for surveillance conspiracy and lockdown scenes.",
+  "description": "This 7.0m \u00d7 7.5m security hub is defined by oppressive darkness punctuated only by cool-navy recessed downlights and the blue-grey luminescence of a multi-monitor CCTV wall. Raw dark concrete, matte-black steel, and charcoal acoustic panels absorb ambient light, creating a claustrophobic atmosphere where screen glow becomes the primary motivator for face lighting. The heavy reinforced steel door on the south wall and amber/green LED status dots on server racks provide subtle color contrast against the otherwise monochromatic dark palette.",
+  "keywords": [
+    "security room",
+    "surveillance",
+    "CCTV",
+    "control room",
+    "dark",
+    "conspiracy",
+    "lockdown",
+    "night watch",
+    "monitors",
+    "server rack",
+    "concrete",
+    "industrial",
+    "steely",
+    "nocturnal",
+    "monitoring",
+    "footage",
+    "security desk",
+    "observation window",
+    "keypad lock",
+    "operator console"
+  ],
+  "compatible_archetypes": [
+    "office_desk_2p",
+    "office_executive_desk",
+    "interview_table_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "action_zones": [
+    {
+      "name": "door_security_zone",
+      "blender_name": "door_security_zone",
+      "aliases": [
+        "door_security_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "entrance",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.95,
+        -2.75,
+        0.0
+      ]
+    },
+    {
+      "name": "operator_left_zone",
+      "blender_name": "operator_left_zone",
+      "aliases": [
+        "operator_left_zone"
+      ],
+      "archetype_tags": [
+        "office_desk_2p",
+        "operator",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.72,
+        0.17,
+        0.0
+      ],
+      "chair_object": "operator_chair_left",
+      "surface_object": "operator_console",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "operator_right_zone",
+      "blender_name": "operator_right_zone",
+      "aliases": [
+        "operator_right_zone"
+      ],
+      "archetype_tags": [
+        "office_desk_2p",
+        "operator",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.72,
+        0.17,
+        0.0
+      ],
+      "chair_object": "operator_chair_right",
+      "surface_object": "operator_console",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "review_table_zone",
+      "blender_name": "review_table_zone",
+      "aliases": [
+        "review_table_zone"
+      ],
+      "archetype_tags": [
+        "office_executive_desk",
+        "interview_table_2p",
+        "reviewer",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        -1.97,
+        -1.0,
+        0.0
+      ],
+      "chair_object": "review_desk_chair",
+      "surface_object": "review_desk",
+      "seat_pan_z": 0.5
+    },
+    {
+      "name": "server_rack_zone",
+      "blender_name": "server_rack_zone",
+      "aliases": [
+        "server_rack_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "technician",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        1.9,
+        -0.05,
+        0.0
+      ]
+    },
+    {
+      "name": "supervisor_overlook_zone",
+      "blender_name": "supervisor_overlook_zone",
+      "aliases": [
+        "supervisor_overlook_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "authority",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.072,
+        -0.4,
+        0.0
+      ]
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$access_log_binder",
+      "blender_name": "$ACCESS_LOG_BINDER",
+      "aliases": [
+        "$access_log_binder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$cctv_switcher_console",
+      "blender_name": "$CCTV_SWITCHER_CONSOLE",
+      "aliases": [
+        "$cctv_switcher_console"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$handheld_radio",
+      "blender_name": "$HANDHELD_RADIO",
+      "aliases": [
+        "$handheld_radio"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "access_log_binder",
+      "blender_name": "HERO_PROP_access_log_binder",
+      "aliases": [
+        "access_log_binder",
+        "Security Visitor Sign-In Log Binder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -3.075,
+        -1.026,
+        0.754
+      ],
+      "prop_id": "$ACCESS_LOG_BINDER"
+    },
+    {
+      "name": "cctv_screen_wall",
+      "blender_name": "HERO_PROP_cctv_screen_wall",
+      "aliases": [
+        "cctv_screen_wall",
+        "Multi-Monitor CCTV Screen Wall"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        3.645,
+        1.397
+      ],
+      "prop_id": "cctv_screen_wall"
+    },
+    {
+      "name": "cctv_switcher_console",
+      "blender_name": "HERO_PROP_cctv_switcher_console",
+      "aliases": [
+        "cctv_switcher_console",
+        "PTZ Camera Joystick Switcher Console"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.623,
+        1.378,
+        0.752
+      ],
+      "prop_id": "$CCTV_SWITCHER_CONSOLE"
+    },
+    {
+      "name": "console_aux_monitor",
+      "blender_name": "HERO_PROP_console_aux_monitor",
+      "aliases": [
+        "console_aux_monitor",
+        "Secondary Desktop Surveillance Monitor"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.44,
+        1.615,
+        0.752
+      ],
+      "prop_id": "console_aux_monitor"
+    },
+    {
+      "name": "console_desk_phone",
+      "blender_name": "HERO_PROP_console_desk_phone",
+      "aliases": [
+        "console_desk_phone",
+        "Console Landline Desk Telephone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.52,
+        1.67,
+        0.752
+      ],
+      "prop_id": "console_desk_phone"
+    },
+    {
+      "name": "console_keyboard",
+      "blender_name": "HERO_PROP_console_keyboard",
+      "aliases": [
+        "console_keyboard",
+        "Backlit Security Control Keyboard"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        1.337,
+        0.754
+      ],
+      "prop_id": "console_keyboard"
+    },
+    {
+      "name": "console_trash_bin",
+      "blender_name": "HERO_PROP_console_trash_bin",
+      "aliases": [
+        "console_trash_bin",
+        "Console Side Trash Bin"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.91,
+        1.4,
+        -0.0
+      ],
+      "prop_id": "console_trash_bin"
+    },
+    {
+      "name": "handheld_radio",
+      "blender_name": "HERO_PROP_handheld_radio",
+      "aliases": [
+        "handheld_radio",
+        "Security Walkie-Talkie Radio in Cradle"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.731,
+        1.4,
+        0.752
+      ],
+      "prop_id": "$HANDHELD_RADIO"
+    },
+    {
+      "name": "review_case_folders",
+      "blender_name": "HERO_PROP_review_case_folders",
+      "aliases": [
+        "review_case_folders",
+        "Footage Printout File Folder"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.954,
+        -1.39,
+        0.755
+      ],
+      "prop_id": "review_case_folders"
+    },
+    {
+      "name": "review_coffee_carafe",
+      "blender_name": "HERO_PROP_review_coffee_carafe",
+      "aliases": [
+        "review_coffee_carafe",
+        "Glass Coffee Carafe"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -3.204,
+        -1.374,
+        0.752
+      ],
+      "prop_id": "review_coffee_carafe"
+    },
+    {
+      "name": "review_coffee_maker",
+      "blender_name": "HERO_PROP_review_coffee_maker",
+      "aliases": [
+        "review_coffee_maker",
+        "Compact Breakroom Coffee Maker"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.935,
+        -0.615,
+        0.752
+      ],
+      "prop_id": "review_coffee_maker"
+    },
+    {
+      "name": "review_desk_phone",
+      "blender_name": "HERO_PROP_review_desk_phone",
+      "aliases": [
+        "review_desk_phone",
+        "Review Desk Landline Phone"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -3.137,
+        -0.563,
+        0.752
+      ],
+      "prop_id": "review_desk_phone"
+    },
+    {
+      "name": "south_filing_books",
+      "blender_name": "HERO_PROP_south_filing_books",
+      "aliases": [
+        "south_filing_books",
+        "Stacked Reference Manuals"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.6,
+        -3.46,
+        0.782
+      ],
+      "prop_id": "south_filing_books"
+    },
+    {
+      "name": "south_west_trash_bin",
+      "blender_name": "HERO_PROP_south_west_trash_bin",
+      "aliases": [
+        "south_west_trash_bin",
+        "South-West Trash Bin"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.45,
+        -3.52,
+        -0.0
+      ],
+      "prop_id": "south_west_trash_bin"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "ACCESS_LOG_BINDER",
+      "blender_name": "Prop_ACCESS_LOG_BINDER",
+      "location": [
+        -3.075,
+        -1.026,
+        0.754
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "CCTV_SWITCHER_CONSOLE",
+      "blender_name": "Prop_CCTV_SWITCHER_CONSOLE",
+      "location": [
+        -0.623,
+        1.378,
+        0.752
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "HANDHELD_RADIO",
+      "blender_name": "Prop_HANDHELD_RADIO",
+      "location": [
+        0.731,
+        1.4,
+        0.752
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Matte dark-charcoal acoustic wall holding a multi-monitor CCTV screen wall (grid of dark bezels showing blue-grey surveillance feeds) above a wide dark operator console desk (2.8m \u00d7 0.9m \u00d7 0.75m) with two matte-black rolling mesh operator chairs",
+    "south": "Heavy reinforced commercial steel security door with electronic keypad lock offset east, wall-mounted locked key cabinet, and dark steel two-drawer filing cabinet",
+    "east": "Dark raw poured concrete wall lined with two tall matte-black steel server and DVR equipment racks displaying subtle amber, green, and red status indicator LEDs",
+    "west": "Dark raw poured concrete wall featuring a wired-glass interior observation window fitted with half-open venetian blinds, above a compact secondary review desk (1.5m \u00d7 0.75m \u00d7 0.75m) with one rolling chair and a small coffee maker"
+  },
+  "cameras": [
+    {
+      "name": "CAM_door_security_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_security",
+      "location": [
+        2.1,
+        -1.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_door_security_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_security",
+      "location": [
+        2.2,
+        -1.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_door_security_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "door_security",
+      "location": [
+        3.3,
+        -2.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        2.94,
+        3.15,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.446,
+        -0.0,
+        2.406
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.94,
+        -3.15,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.446,
+        -0.0,
+        -0.735
+      ]
+    },
+    {
+      "name": "CAM_operator_left_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "operator_left",
+      "location": [
+        -0.57,
+        1.32,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_operator_left_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "operator_left",
+      "location": [
+        -0.47,
+        1.92,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_operator_left_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "operator_left",
+      "location": [
+        0.93,
+        0.17,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_operator_right_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "operator_right",
+      "location": [
+        0.87,
+        1.32,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_operator_right_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "operator_right",
+      "location": [
+        0.97,
+        1.92,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_operator_right_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "operator_right",
+      "location": [
+        2.37,
+        0.17,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_review_table_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "review_table",
+      "location": [
+        -3.12,
+        -0.85,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.7
+      ]
+    },
+    {
+      "name": "CAM_review_table_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "review_table",
+      "location": [
+        -3.3,
+        -0.75,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.757
+      ]
+    },
+    {
+      "name": "CAM_review_table_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "review_table",
+      "location": [
+        -1.97,
+        0.65,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_server_rack_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "server_rack",
+      "location": [
+        3.05,
+        -0.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.441
+      ]
+    },
+    {
+      "name": "CAM_server_rack_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "server_rack",
+      "location": [
+        3.3,
+        -0.3,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.394
+      ]
+    },
+    {
+      "name": "CAM_server_rack_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "server_rack",
+      "location": [
+        1.9,
+        -1.7,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_supervisor_overlook_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "supervisor_overlook",
+      "location": [
+        0.078,
+        0.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        3.012
+      ]
+    },
+    {
+      "name": "CAM_supervisor_overlook_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "supervisor_overlook",
+      "location": [
+        0.178,
+        1.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_supervisor_overlook_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "supervisor_overlook",
+      "location": [
+        1.578,
+        -0.4,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_door_security_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_security_door",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_security_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_security_door",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_door_security_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "south_pier",
+        "south_wall_diagram_frame",
+        "west_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier",
+        "west_lintel",
+        "west_sill"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "cctv_screen_wall",
+        "north_pier_end",
+        "server_rack"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_operator_left_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "operator_chair_left",
+        "south_pier",
+        "south_wall_diagram_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_operator_left_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "operator_chair_left",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_operator_left_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "review_desk",
+        "west_pier",
+        "west_sill",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_operator_right_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "operator_chair_right",
+        "south_filing_books",
+        "south_pier",
+        "south_wall_diagram_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_operator_right_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "operator_chair_right",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_operator_right_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "observation_window_blinds",
+        "review_desk_chair",
+        "west_pier",
+        "west_sill",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_review_table_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_review_table_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "review_desk_chair",
+        "server_rack",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_review_table_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier",
+        "south_wall_diagram_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_server_rack_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "server_rack"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_server_rack_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "server_rack"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_server_rack_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "cctv_screen_wall",
+        "north_pier_end",
+        "server_rack"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_supervisor_overlook_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_pier",
+        "south_wall_diagram_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_supervisor_overlook_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "key_cabinet",
+        "south_fire_extinguisher",
+        "south_pier",
+        "south_wall_diagram_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_supervisor_overlook_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "tungsten_warm"
+    }
+  },
+  "explicit_dimensions": true
+}

@@ -703,6 +703,190 @@ class TestRunnerMock(unittest.TestCase):
                 exported = json.load(jf)
             self.assertEqual(exported["lighting_preset"], "warm_amber_luxury_night")
 
+    def test_ollama_structured_level_think_routing_for_muse_glimmer(self) -> None:
+        import llm_client as llm_mod
+
+        calls = []
+
+        def fake_ollama(model, system_prompt, user_prompt, json_schema, **kwargs):
+            calls.append((model, kwargs))
+            return {"ok": True}, {"input_tokens": 10, "output_tokens": 5}
+
+        with mock.patch.object(llm_mod, "ollama_chat_structured", side_effect=fake_ollama), \
+             mock.patch.object(llm_mod, "log_usage_event"):
+            llm_mod._call_ollama_structured(
+                "sys",
+                "user",
+                {"type": "object"},
+                model="muse-glimmer-1.5",
+                mode="ollama",
+                role="planner",
+                purpose="set_blueprint",
+            )
+            llm_mod._call_ollama_structured(
+                "sys",
+                "user",
+                {"type": "object"},
+                model="qwen4:35b-a3b-q4_K_M",
+                mode="ollama",
+                role="vision",
+                purpose="staging_review",
+            )
+            llm_mod._call_ollama_structured(
+                "sys",
+                "user",
+                {"type": "object"},
+                model="qwen4:35b-a3b-q4_K_M",
+                mode="ollama",
+                role="fast",
+                purpose="hero_codegen",
+            )
+
+        self.assertEqual(calls[0][1]["think"], "medium")
+        self.assertEqual(calls[0][1]["max_output_tokens"], 24576)
+        self.assertEqual(calls[0][1]["timeout_s"], 420.0)
+        self.assertIs(calls[1][1]["think"], False)
+        self.assertEqual(calls[1][1]["max_output_tokens"], 16384)
+        self.assertIs(calls[2][1]["think"], False)
+        self.assertEqual(calls[2][1]["max_output_tokens"], 16384)
+
+    def test_run_pipeline_records_warning_counts_from_compile_report(self) -> None:
+        from llm_client import LLMResult
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            spec_path = os.path.join(tmpdir, "warn_spec.json")
+            out_dir = os.path.join(tmpdir, "out")
+            sess_dir = os.path.join(tmpdir, "session")
+            os.makedirs(sess_dir, exist_ok=True)
+            with open(spec_path, "w", encoding="utf-8") as sf:
+                json.dump(
+                    {
+                        "set_id": "warn_test",
+                        "dimensions_m": [6.0, 7.0, 3.0],
+                        "zones": [{"id": "host_zone", "posture": "seated", "facing": "south"}],
+                        "hero_props": [],
+                    },
+                    sf,
+                )
+
+            bp = {
+                "set_id": "warn_test",
+                "room": {"dimensions_m": [6.0, 7.0, 3.0], "ceiling_type": "flat"},
+                "openings": [{"id": "door_s", "kind": "door", "wall": "south", "offset_along_m": 1.5, "width_m": 0.95, "height_m": 2.15}],
+                "placements": [
+                    {
+                        "id": "desk_1",
+                        "label": "Executive Desk",
+                        "role": "furniture",
+                        "asset_id": "executive_desk.glb",
+                        "anchor": {"mode": "floor", "x_m": 0.0, "y_m": 1.6, "facing": "south"},
+                    },
+                    {
+                        "id": "chair_1",
+                        "label": "Office Chair",
+                        "role": "furniture",
+                        "asset_id": "office_chair.glb",
+                        "anchor": {"mode": "relative_to", "target_id": "desk_1", "relation": "in_front_of", "distance_m": 0.7, "facing": "toward_target"},
+                    },
+                ],
+                "action_zones": [{"id": "host_zone", "posture": "seated", "chair_id": "chair_1", "surface_id": "desk_1"}],
+            }
+
+            def fake_gen(*_args, **_kwargs):
+                return LLMResult(data=bp, provider="ollama", model="muse-glimmer-1.5", cost_usd=0.0)
+
+            def fake_compile(_bp, _solved, out_blend, _report, **_kwargs):
+                with open(out_blend, "wb") as bf:
+                    bf.write(b"BLEND")
+                png_path = os.path.join(sess_dir, "preview_master_wide.png")
+                from PIL import Image
+                Image.new("RGB", (64, 36), (120, 120, 120)).save(png_path)
+                return {
+                    "warnings": [
+                        "PROP_OVERHANG_WARNING: Prop 'lamp' overhangs desk.",
+                        "PROP_OVERHANG_WARNING: Prop 'pen' overhangs desk.",
+                        "WALKABILITY_WARNING: Zone blocked.",
+                    ],
+                    "zone_visibility": {},
+                    "preview_paths": [png_path],
+                }
+
+            def fake_finalize(*_args, **_kwargs):
+                out_json = os.path.join(out_dir, "warn_test.json")
+                os.makedirs(out_dir, exist_ok=True)
+                with open(out_json, "w", encoding="utf-8") as jf:
+                    json.dump({"set_id": "warn_test"}, jf)
+                return out_json
+
+            args_run = main_v2.build_arg_parser().parse_args(
+                [
+                    "--set-spec", spec_path,
+                    "--output-dir", out_dir,
+                    "--session-dir", sess_dir,
+                    "--provider", "ollama",
+                    "--planner-model", "ollama:muse-glimmer-1.5",
+                    "--vision-model", "ollama:qwen4:35b-a3b-q4_K_M",
+                    "--fast-model", "ollama:qwen4:35b-a3b-q4_K_M",
+                    "--no-vision-review",
+                    "--no-textures",
+                    "--no-bespoke-codegen",
+                ]
+            )
+            with mock.patch.object(main_v2, "generate_structured_json", side_effect=fake_gen), \
+                 mock.patch.object(main_v2, "_run_blender_compiler", side_effect=fake_compile), \
+                 mock.patch.object(main_v2, "finalize_set", side_effect=fake_finalize), \
+                 mock.patch.object(main_v2, "prepare_gpu_for_blender"), \
+                 mock.patch.object(main_v2, "prepare_gpu_for_ollama"):
+                main_v2.run_pipeline(args_run)
+
+            with open(os.path.join(sess_dir, "session_metrics.json"), "r", encoding="utf-8") as mf:
+                metrics = json.load(mf)
+            self.assertEqual(metrics["warning_counts"].get("PROP_OVERHANG_WARNING"), 2)
+            self.assertEqual(metrics["warning_counts"].get("WALKABILITY_WARNING"), 1)
+
+    def test_review_rendered_set_includes_hidden_focals(self) -> None:
+        import reviewer as reviewer_mod
+        from blueprint_schema import parse_blueprint
+        from llm_client import LLMResult
+
+        bp, errs = parse_blueprint(
+            {
+                "set_id": "focal_test",
+                "room": {"dimensions_m": [6.0, 7.0, 3.0], "ceiling_type": "flat"},
+                "openings": [],
+                "placements": [],
+                "action_zones": [],
+            }
+        )
+        self.assertIsNotNone(bp, f"unexpected parse errs: {errs}")
+        seen_prompts = []
+
+        def fake_vision(_sys, user_prompt, _imgs, _schema, **_kwargs):
+            seen_prompts.append(user_prompt)
+            return LLMResult(data={"status": "PASS", "summary": "ok", "issues": [], "patches": []})
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            img_path = os.path.join(tmpdir, "wide.png")
+            from PIL import Image
+            Image.new("RGB", (32, 18), (100, 100, 100)).save(img_path)
+            with mock.patch.object(reviewer_mod, "run_vision_review", side_effect=fake_vision):
+                reviewer_mod.review_rendered_set(
+                    {"set_id": "focal_test", "walls": {}, "zones": [], "hero_props": []},
+                    bp,
+                    [img_path],
+                    {
+                        "warnings": [],
+                        "zone_visibility": {},
+                        "focal_visibility": {
+                            "executive_desk": [],
+                            "coffee_table": ["CAM_master_wide"],
+                        },
+                    },
+                )
+        self.assertEqual(len(seen_prompts), 1)
+        self.assertIn('"hidden_focals":["executive_desk"]', seen_prompts[0])
+        self.assertNotIn("coffee_table", seen_prompts[0].split("hidden_focals")[1].split("]")[0])
+
 
 if __name__ == "__main__":
     unittest.main()

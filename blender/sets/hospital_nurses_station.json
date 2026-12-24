@@ -41,6 +41,12 @@
       "archetype_tags": [
         "single_standing",
         "doorway_threshold"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        4.2,
+        3.0,
+        0.0
       ]
     },
     {
@@ -53,6 +59,12 @@
         "single_standing",
         "in_corridor",
         "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        0.0,
+        2.5,
+        0.0
       ]
     },
     {
@@ -66,6 +78,12 @@
         "at_counter",
         "across_counter",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.25,
+        0.6,
+        0.0
       ]
     },
     {
@@ -78,6 +96,12 @@
         "single_standing",
         "doorway_threshold",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.0,
+        -5.2,
+        0.0
       ]
     },
     {
@@ -94,6 +118,12 @@
         "two_shot_seated",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -1.2,
+        -1.15,
+        0.45
       ]
     },
     {
@@ -105,6 +135,12 @@
       "archetype_tags": [
         "single_standing",
         "doorway_threshold"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        3.0,
+        5.2,
+        0.0
       ]
     },
     {
@@ -116,6 +152,12 @@
       "archetype_tags": [
         "single_standing",
         "doorway_threshold"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -3.0,
+        5.2,
+        0.0
       ]
     },
     {
@@ -132,6 +174,12 @@
         "two_shot_seated",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.8,
+        -1.15,
+        0.45
       ]
     },
     {
@@ -148,6 +196,12 @@
         "two_shot_seated",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -0.25,
+        -0.65,
+        0.0
       ]
     },
     {
@@ -161,6 +215,12 @@
         "at_counter",
         "across_counter",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.2,
+        0.6,
+        0.0
       ]
     },
     {
@@ -175,6 +235,12 @@
         "in_seating_area",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        5.6,
+        0.45
       ]
     },
     {
@@ -186,26 +252,12 @@
       "archetype_tags": [
         "single_seated",
         "in_seating_area"
-      ]
-    },
-    {
-      "name": "West_Daylight_Backdrop_Anchor_zone",
-      "blender_name": "West_Daylight_Backdrop_Anchor",
-      "aliases": [
-        "West_Daylight_Backdrop_Anchor"
       ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "West_Window_Blinds_Anchor_zone",
-      "blender_name": "West_Window_Blinds_Anchor",
-      "aliases": [
-        "West_Window_Blinds_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 0.0,
+      "location": [
+        1.5,
+        5.6,
+        0.45
       ]
     }
   ],
@@ -282,14 +334,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "corridor_end",
       "location": [
-        4.75,
+        4.65,
         2.85,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         0.0,
-        1.305
+        1.249
       ]
     },
     {
@@ -303,14 +355,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "corridor_end",
       "location": [
-        4.75,
+        4.65,
         2.75,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
-        -0.0,
-        1.144
+        0.0,
+        1.064
       ]
     },
     {
@@ -336,27 +388,6 @@
       ]
     },
     {
-      "name": "CAM_corridor_walking_counter_visitor_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "corridor_walking+counter_visitor",
-      "location": [
-        2.651,
-        1.185,
-        1.73
-      ],
-      "rotation_euler_rad": [
-        1.517,
-        0.0,
-        1.44
-      ]
-    },
-    {
       "name": "CAM_corridor_walking_CU",
       "type": "CU",
       "use_for": [
@@ -364,18 +395,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "corridor_walking",
       "location": [
-        0.081,
-        1.426,
+        -0.474,
+        1.338,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        0.075
+        -0.0,
+        -0.387
       ]
     },
     {
@@ -400,6 +431,27 @@
       ]
     },
     {
+      "name": "CAM_corridor_walking_patient_door_W_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_walking+patient_door_W",
+      "location": [
+        -3.373,
+        1.769,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -0.733
+      ]
+    },
+    {
       "name": "CAM_corridor_walking_profile",
       "type": "PROFILE",
       "use_for": [
@@ -416,13 +468,13 @@
         1.58
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        3.142
+        -1.571,
+        3.142,
+        -0.0
       ]
     },
     {
-      "name": "CAM_corridor_walking_to_counter_visitor_OTS",
+      "name": "CAM_corridor_walking_to_patient_door_W_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -430,16 +482,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "counter_visitor",
+      "target_zone": "patient_door_W",
       "location": [
-        0.455,
-        2.894,
+        0.067,
+        1.902,
         1.63
       ],
       "rotation_euler_rad": [
-        1.508,
-        0.0,
-        2.843
+        1.538,
+        -0.0,
+        0.749
+      ]
+    },
+    {
+      "name": "CAM_corridor_walking_to_visitor_at_counter_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "visitor_at_counter",
+      "location": [
+        0.578,
+        2.667,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        -0.0,
+        2.431
+      ]
+    },
+    {
+      "name": "CAM_corridor_walking_visitor_at_counter_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_walking+visitor_at_counter",
+      "location": [
+        1.767,
+        0.055,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        1.007
       ]
     },
     {
@@ -450,18 +544,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "counter_visitor",
       "location": [
-        0.106,
-        1.616,
+        -0.1,
+        1.75,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
-        2.805
+        3.012
       ]
     },
     {
@@ -505,27 +599,6 @@
         1.571,
         -0.0,
         1.571
-      ]
-    },
-    {
-      "name": "CAM_counter_visitor_to_corridor_walking_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "corridor_walking",
-      "location": [
-        0.088,
-        0.102,
-        1.63
-      ],
-      "rotation_euler_rad": [
-        1.508,
-        -0.0,
-        0.037
       ]
     },
     {
@@ -655,18 +728,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "nurse_at_station",
       "location": [
-        -0.1,
-        -0.93,
+        -1.35,
+        -2.3,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        1.768
+        -0.0,
+        -0.13
       ]
     },
     {
@@ -713,48 +786,6 @@
       ]
     },
     {
-      "name": "CAM_nurse_at_station_second_nurse_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "nurse_at_station+second_nurse",
-      "location": [
-        -0.2,
-        1.65,
-        1.35
-      ],
-      "rotation_euler_rad": [
-        1.517,
-        0.0,
-        3.142
-      ]
-    },
-    {
-      "name": "CAM_nurse_at_station_to_second_nurse_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "second_nurse",
-      "location": [
-        -1.65,
-        -0.75,
-        1.25
-      ],
-      "rotation_euler_rad": [
-        1.51,
-        0.0,
-        -1.733
-      ]
-    },
-    {
       "name": "CAM_patient_door_E_CU",
       "type": "CU",
       "use_for": [
@@ -766,14 +797,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "patient_door_E",
       "location": [
-        1.643,
-        5.159,
-        1.412
+        2.85,
+        4.05,
+        1.58
       ],
       "rotation_euler_rad": [
-        1.694,
+        1.571,
         -0.0,
-        -1.541
+        -0.13
       ]
     },
     {
@@ -820,48 +851,6 @@
       ]
     },
     {
-      "name": "CAM_patient_door_E_to_waiting_bench_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "waiting_bench",
-      "location": [
-        3.39,
-        4.744,
-        1.686
-      ],
-      "rotation_euler_rad": [
-        1.405,
-        -0.0,
-        1.324
-      ]
-    },
-    {
-      "name": "CAM_patient_door_E_waiting_bench_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "patient_door_E+waiting_bench",
-      "location": [
-        1.13,
-        2.625,
-        1.73
-      ],
-      "rotation_euler_rad": [
-        1.45,
-        -0.0,
-        -0.133
-      ]
-    },
-    {
       "name": "CAM_patient_door_W_CU",
       "type": "CU",
       "use_for": [
@@ -873,14 +862,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "patient_door_W",
       "location": [
-        -3.15,
-        4.05,
+        -2.144,
+        4.133,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
-        -0.0,
-        -0.13
+        0.0,
+        0.676
       ]
     },
     {
@@ -927,6 +916,27 @@
       ]
     },
     {
+      "name": "CAM_patient_door_W_to_corridor_walking_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_walking",
+      "location": [
+        -3.602,
+        5.204,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.538,
+        0.0,
+        -2.215
+      ]
+    },
+    {
       "name": "CAM_second_nurse_CU",
       "type": "CU",
       "use_for": [
@@ -934,18 +944,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "second_nurse",
       "location": [
-        -0.3,
-        -0.93,
+        0.65,
+        -2.3,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
-        -1.768
+        -0.13
       ]
     },
     {
@@ -992,27 +1002,6 @@
       ]
     },
     {
-      "name": "CAM_second_nurse_to_nurse_at_station_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "nurse_at_station",
-      "location": [
-        1.25,
-        -0.75,
-        1.25
-      ],
-      "rotation_euler_rad": [
-        1.51,
-        -0.0,
-        1.733
-      ]
-    },
-    {
       "name": "CAM_staff_behind_counter_CU",
       "type": "CU",
       "use_for": [
@@ -1026,11 +1015,11 @@
       "location": [
         -0.4,
         -1.8,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
+        -0.0,
         -0.13
       ]
     },
@@ -1047,7 +1036,7 @@
       "location": [
         -0.5,
         -2.4,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1069,7 +1058,7 @@
       "location": [
         -1.9,
         -0.65,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1089,14 +1078,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "visitor_at_counter",
       "location": [
-        -1.05,
-        1.75,
+        -0.354,
+        1.528,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
-        3.012
+        2.402
       ]
     },
     {
@@ -1143,6 +1132,27 @@
       ]
     },
     {
+      "name": "CAM_visitor_at_counter_to_corridor_walking_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "corridor_walking",
+      "location": [
+        -1.102,
+        0.006,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.516,
+        -0.0,
+        -0.416
+      ]
+    },
+    {
       "name": "CAM_waiting_bench_CU",
       "type": "CU",
       "use_for": [
@@ -1154,14 +1164,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "waiting_bench",
       "location": [
-        1.299,
-        5.205,
-        1.368
+        0.15,
+        5.65,
+        1.2
       ],
       "rotation_euler_rad": [
-        1.448,
+        1.571,
         -0.0,
-        1.275
+        1.893
       ]
     },
     {
@@ -1176,13 +1186,13 @@
       "target_zone": "waiting_bench",
       "location": [
         0.25,
-        5.75,
+        5.65,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        2.111
+        -0.0,
+        1.768
       ]
     },
     {
@@ -1208,27 +1218,6 @@
       ]
     },
     {
-      "name": "CAM_waiting_bench_to_patient_door_E_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "patient_door_E",
-      "location": [
-        -0.495,
-        5.263,
-        1.194
-      ],
-      "rotation_euler_rad": [
-        1.652,
-        -0.0,
-        -1.589
-      ]
-    },
-    {
       "name": "CAM_waiting_chair_CU",
       "type": "CU",
       "use_for": [
@@ -1241,13 +1230,13 @@
       "target_zone": "waiting_chair",
       "location": [
         1.65,
-        5.75,
+        5.65,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        2.356
+        -0.0,
+        1.893
       ]
     },
     {
@@ -1262,13 +1251,13 @@
       "target_zone": "waiting_chair",
       "location": [
         1.75,
-        5.75,
+        5.65,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        2.111
+        -0.0,
+        1.768
       ]
     },
     {
@@ -1294,5 +1283,680 @@
       ]
     }
   ],
-  "camera_backdrops": {}
+  "camera_backdrops": {
+    "CAM_corridor_end_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "poster_health_advisory"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_corridor_end_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "corridor_wheelchair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_corridor_end_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "patientdoor_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_corridor_walking_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "patientdoor_east",
+        "plan_emergency_evacuation"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_corridor_walking_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "corridordoor_east",
+        "crashrail_east_south",
+        "partition_wall_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_corridor_walking_patient_door_W_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "crashrail_north_mid"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_corridor_walking_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "acrylic_barrier_east",
+        "acrylic_barrier_west",
+        "counter_front_wall",
+        "counter_top_ledge",
+        "whiteboard_surface"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_corridor_walking_to_patient_door_W_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "crashrail_north_mid"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_corridor_walking_to_visitor_at_counter_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "acrylic_barrier_west",
+        "counter_front_wall",
+        "partition_wall_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_corridor_walking_visitor_at_counter_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "patientdoor_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_counter_visitor_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "department_mission_frame",
+        "whiteboard",
+        "whiteboard_frame_bot",
+        "whiteboard_surface"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_counter_visitor_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "acrylic_barrier_east",
+        "acrylic_barrier_west",
+        "station_hvac_vent_s",
+        "whiteboard_surface"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_counter_visitor_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "acrylic_barrier_west",
+        "west_window_blinds",
+        "west_window_pane"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_entrance_threshold_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "station_staff_noticeboard"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entrance_threshold_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "station_staff_noticeboard"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_entrance_threshold_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "filing_cabinet",
+        "station_staff_noticeboard"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "East",
+      "visible_features": [
+        "corridordoor_east",
+        "partition_wall_mid",
+        "patientdoor_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_station": {
+      "background_wall": "North",
+      "visible_features": [
+        "counter_front_wall",
+        "counter_support_c",
+        "counter_support_e",
+        "nurse_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "West",
+      "visible_features": [
+        "cabinet_medical_binder",
+        "counter_front_wall",
+        "patientdoor_west",
+        "station_fascia_border_trim",
+        "west_window"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_nurse_at_station_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "acrylic_barrier_west",
+        "nurse_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_nurse_at_station_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "acrylic_barrier_west",
+        "counter_front_wall",
+        "desk_active_chart_binder",
+        "nurse_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_nurse_at_station_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "acrylic_barrier_east",
+        "counter_worksurface",
+        "nurse_chair",
+        "partition_wall_mid"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_door_E_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "patientdoor_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_door_E_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "patientdoor_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_door_E_profile": {
+      "background_wall": "North",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_door_W_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "patientdoor_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_door_W_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "patientdoor_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_door_W_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "corridordoor_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_patient_door_W_to_corridor_walking_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "acrylic_barrier_east",
+        "counter_front_wall",
+        "partition_staff_lintel",
+        "staffdoor_partition"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_second_nurse_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "acrylic_barrier_east",
+        "nurse_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_second_nurse_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "acrylic_barrier_east",
+        "counter_front_wall",
+        "nurse_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_second_nurse_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "nurse_chair",
+        "staffdoor_partition"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_staff_behind_counter_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "counter_front_wall",
+        "plan_emergency_evacuation",
+        "poster_health_advisory"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_staff_behind_counter_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "acrylic_barrier_east",
+        "counter_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_staff_behind_counter_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "acrylic_barrier_east",
+        "counter_worksurface",
+        "nurse_monitor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_visitor_at_counter_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "acrylic_barrier_west",
+        "filing_cabinet",
+        "partition_wall_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_visitor_at_counter_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "acrylic_barrier_west",
+        "whiteboard_surface"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_visitor_at_counter_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "acrylic_barrier_west",
+        "crashrail_west_south",
+        "partition_wall_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_visitor_at_counter_to_corridor_walking_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "corridor_analog_clock",
+        "patientdoor_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_waiting_bench_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_window_blinds",
+        "west_window_pane",
+        "window_heating_radiator"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_waiting_bench_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "west_window_pane",
+        "window_heating_radiator"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_waiting_bench_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "corridor_wheelchair",
+        "west_window_pane"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_waiting_chair_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_window_blinds",
+        "west_window_pane",
+        "window_heating_radiator"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_waiting_chair_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "patientdoor_west",
+        "west_window_pane",
+        "window_heating_radiator"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_waiting_chair_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "corridor_wheelchair",
+        "west_window_pane"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    }
+  },
+  "refinalized_from_legacy": true
 }

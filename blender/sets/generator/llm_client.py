@@ -18,6 +18,7 @@ from typing import Any
 from ollama_adapter import (
     encode_image_for_ollama,
     is_ollama_cloud_model,
+    is_ollama_level_think_model,
     lookup_ollama_cloud_rate,
     model_supports_vision,
     ollama_chat_structured,
@@ -310,6 +311,7 @@ def _call_ollama_structured(
     *,
     model: str,
     mode: str,
+    role: str = "planner",
     images: list[str] | None = None,
     max_json_retries: int = 2,
     purpose: str = "set_blueprint",
@@ -326,6 +328,15 @@ def _call_ollama_structured(
         else:
             print(f"[LLMClient] Skipping {len(images)} image(s) for '{model}' (previously rejected vision inputs); running text-only.")
 
+    if role == "planner" and purpose == "set_blueprint" and is_ollama_level_think_model(model):
+        think_val: bool | str = "medium"
+        max_out = 24576
+        timeout_val = 420.0
+    else:
+        think_val = False
+        max_out = 16384
+        timeout_val = 300.0
+
     try:
         data, usage = ollama_chat_structured(
             model,
@@ -333,9 +344,10 @@ def _call_ollama_structured(
             user_prompt,
             json_schema,
             images=encoded_imgs,
-            think=False,
+            think=think_val,
+            max_output_tokens=max_out,
             max_schema_retries=max_json_retries,
-            timeout_s=300.0,
+            timeout_s=timeout_val,
         )
     except Exception as exc:
         err_l = str(exc).lower()
@@ -347,9 +359,10 @@ def _call_ollama_structured(
                 user_prompt,
                 json_schema,
                 images=None,
-                think=False,
+                think=think_val,
+                max_output_tokens=max_out,
                 max_schema_retries=max_json_retries,
-                timeout_s=300.0,
+                timeout_s=timeout_val,
             )
         else:
             raise
@@ -435,6 +448,7 @@ def generate_structured_json(
         json_schema,
         model=eff_model,
         mode=eff_mode,
+        role=role,
         images=images,
         max_json_retries=max_json_retries,
         purpose=purpose,

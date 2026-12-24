@@ -1,0 +1,121 @@
+{
+  "set_id": "biotech_cleanroom",
+  "slug": "INT. BIOTECH CLEANROOM - DAY",
+  "description": "Biotech Cleanroom — 7.0m × 7.5m × 3.0m. Sterile pharmaceutical/biotech laboratory chamber for containment breaches, whistleblower data pulls, altered-sample reveals, and clinical ethics standoffs.\n\nLayout (origin at floor center, long axis north-south):\n  - Floor: subtle cool-grey seamless epoxy floor with faint welded seam lines (NOT pure blown-out white — grounded cool mid-light tone for visual contrast)\n  - North wall: smooth clinical off-white epoxy wall panels with a wide interior glass observation window (3.2m wide, sill at 1.0m) framed in brushed stainless steel, and a built-in stainless workbench beneath the window\n  - South wall: sealed brushed stainless-steel airlock door with round porthole window offset east, glowing wall keycard access panel, and a stainless gowning/PPE locker cabinet offset west\n  - East wall: tall brushed stainless-steel shelving racks stocked with amber/clear reagent bottles, sealed specimen trays, and sterile supply bins\n  - West wall: wall-mounted dual environmental telemetry monitors showing cleanroom pressure/particle graphs above a compact stainless biosafety cabinet/workstation\n  - Center island: stainless-steel laboratory island bench (1.2m × 3.0m × 0.90m, long axis N-S) centered at (0, 0, 0)\n  - Seating: two matte-black/chrome adjustable rolling laboratory stools positioned on the west and east sides of the central island\n  - Ceiling: flush cleanroom HEPA filter grid ceiling with sealed cool-white LED panel lights\n\nMaterials:\n  - Floor: satin cool-grey seamless epoxy\n  - Walls: clean clinical white-grey composite epoxy panels with brushed aluminum seams\n  - Island, shelving, airlock door, lockers: brushed 316 stainless steel\n  - Observation window: clear safety glass with brushed stainless mullions\n\nAction zones (6):\n  - bench_west_zone (seated, west lab stool facing east across central island)\n  - bench_east_zone (seated, east lab stool facing west across central island)\n  - bench_standing_zone (standing, south-west edge of central island inspecting specimen)\n  - observation_counter_zone (standing, north stainless workbench beneath observation window facing south/window)\n  - telemetry_wall_zone (standing, west telemetry monitors and biosafety cabinet facing east/wall)\n  - airlock_door_zone (standing, south-east sealed stainless airlock door beside keycard panel)",
+  "dimensions_m": [
+    7.0,
+    7.5,
+    3.0
+  ],
+  "explicit_dimensions": true,
+  "walls": {
+    "north": "Clinical epoxy panels with wide brushed-stainless interior observation glass window over a stainless workbench",
+    "south": "Sealed stainless-steel airlock door with porthole window and keycard panel offset east, gowning locker cabinet offset west",
+    "east": "Stainless-steel shelving racks stocked with labeled reagent bottles, specimen trays, and sterile supply bins",
+    "west": "Wall-mounted environmental telemetry monitors above a stainless biosafety station"
+  },
+  "zones": [
+    {
+      "id": "bench_west_zone",
+      "posture": "seated",
+      "furniture": "lab stool",
+      "facing": "east",
+      "wall": "west",
+      "role": "researcher",
+      "description": "Seated on the west rolling lab stool facing east across the stainless island bench."
+    },
+    {
+      "id": "bench_east_zone",
+      "posture": "seated",
+      "furniture": "lab stool",
+      "facing": "west",
+      "wall": "east",
+      "role": "researcher",
+      "description": "Seated on the east rolling lab stool facing west across the stainless island bench."
+    },
+    {
+      "id": "bench_standing_zone",
+      "posture": "standing",
+      "furniture": "lab bench",
+      "facing": "north",
+      "wall": "south",
+      "role": "inspector",
+      "description": "Standing beside the central stainless island bench examining a sealed specimen case."
+    },
+    {
+      "id": "observation_counter_zone",
+      "posture": "standing",
+      "furniture": "counter",
+      "facing": "south",
+      "wall": "north",
+      "role": "observer",
+      "description": "Standing at the north observation workbench looking out beneath the glass partition."
+    },
+    {
+      "id": "telemetry_wall_zone",
+      "posture": "standing",
+      "furniture": "console",
+      "facing": "east",
+      "wall": "west",
+      "role": "technician",
+      "description": "Standing beside the west environmental telemetry monitors and biosafety cabinet."
+    },
+    {
+      "id": "airlock_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the sealed south-east airlock door beside the keycard badge reader."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$SPECIMEN_CASE",
+      "placement_type": "surface",
+      "zone": "bench_standing_zone",
+      "surface": "lab_island",
+      "character": null,
+      "prompt": "Compact brushed-aluminum biohazard cryotransport specimen case latched open revealing chilled glass vials in dark foam",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$LAPTOP_TERMINAL",
+      "placement_type": "surface",
+      "zone": "bench_west_zone",
+      "surface": "lab_island",
+      "character": null,
+      "prompt": "Rugged matte-grey cleanroom laptop terminal displaying blue-cyan assay curves and particle logs",
+      "role": "plot_device"
+    },
+    {
+      "id": "$KEYCARD_BADGE",
+      "placement_type": "surface",
+      "zone": "observation_counter_zone",
+      "surface": "observation_workbench",
+      "character": null,
+      "prompt": "Laminated high-clearance white-and-red cleanroom security keycard badge on a coiled black lanyard",
+      "role": "solving_clue"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.4 lux crisp cool-white clinical ambient",
+    "key": "0.9 lux sealed flush overhead HEPA LED panel grid",
+    "fill": "0.45 lux cool daylight-tinted bounce off cool-grey epoxy floor",
+    "practical": "Cyan glow from telemetry monitors and green/amber status indicator at airlock keycard panel"
+  },
+  "compatible_archetypes": [
+    "group_around_object",
+    "across_a_counter_2p",
+    "interview_table_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "cinematic_trope": "laboratory",
+  "lighting_preset": "cold_fluorescent_overhead",
+  "dressing_kits": [
+    "hospital_or_kit",
+    "cable_run_bundle"
+  ]
+}

@@ -1399,13 +1399,13 @@ See [README.md](file:///run/media/leon/oldlarge/Downloads/shots/README.md#L1305-
 Limited series
 
 # 1. Generate a 6-concept slate grounded in blender/standing_sets_catalog.json
-Best:
-python3 -m scripts.feature_writer.cli pitch projects/slate_01 --count 6 --max-cost-usd 3.00 --seed 502549 > log.txt 2>&1
+Pure Gemini:
+python3 -m scripts.feature_writer.cli pitch projects/slate_01 --count 6 --max-cost-usd 3.00 > log.txt 2>&1
 
-Hybrid:
+Hybrid*:
 python3 -m scripts.feature_writer.cli pitch projects/slate_01_hybrid \
-  --count 6 --oversample 2 --seed 502549 \
-  --plan-models gemini:gemini-4-neon,ollama:kimi-k3.1-pro:cloud,ollama:muse-glimmer-1.5 \
+  --count 6 --oversample 2 \
+  --plan-models gemini:gemini-4-neon,ollama:muse-glimmer-1.5,ollama:kimi-k3.1-pro:cloud \
   --fast-model gemini:gemini-helium \
   --critic-model openai:gpt-6.2-sol \
   --embed-model ollama \
@@ -1413,7 +1413,7 @@ python3 -m scripts.feature_writer.cli pitch projects/slate_01_hybrid \
 
 Local:
 python3 -m scripts.feature_writer.cli pitch projects/slate_01_local \
-  --count 6 --oversample 2 --seed 502549 \
+  --count 6 --oversample 2 \
   --provider ollama \
   --plan-model ollama:muse-glimmer-1.5 \
   --fast-model ollama:qwen4:35b-a3b-q4_K_M \
@@ -1516,30 +1516,73 @@ npx tsx scripts/generator/cli.ts compile-set-spec \
   -o output/set_spec.json > log.txt 2>&1
 
 Create Blender set from set spec:
+#### 1. Hero / Complex Sets — **Recommended Production Default** (`~\$0.25–\$0.45/set`)
+Best for bespoke hero sets, multi-zone rooms, vehicles, glass/barred dividers, kitchens, and cleanrooms.
+```bash
 ./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
   --set-spec output/set_spec.json \
-  --clean-session > log.txt 2>&1
-
-./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
-  --set-spec output/set_spec.json \
-  --set-id vintage_brass_and_cherrywood_elevator_cabin \
   --provider gemini \
-  --planner-model gemini:gemini-helium \
-  --vision-model ollama:qwen4:35b-a3b-q4_K_M \
-  --fast-model ollama:gemma4:26b \
+  --planner-model gemini:gemini-4-neon \
+  --vision-model gemini:gemini-helium \
+  --fast-model ollama:qwen4:35b-a3b-q4_K_M \
   --image-provider comfyui \
   --generate-reference \
   --clean-session > log.txt 2>&1
+```
+
+#### 2. Standard Rooms — **Best Cost/Quality Ratio** (`~\$0.10–\$0.16/set`)
+Best for offices, living rooms, foyers, reception areas, waiting rooms, and standard interiors.
+```bash
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --provider gemini \
+  --planner-model gemini:gemini-helium \
+  --vision-model gemini:gemini-helium \
+  --fast-model ollama:qwen4:35b-a3b-q4_K_M \
+  --image-provider comfyui \
+  --generate-reference \
+  --clean-session > log.txt 2>&1
+```
+
+#### 3. Local RTX 4090 Ollama — **Zero Cloud Cost** (`\$0.00/set`)
+Single warm multimodal model across all stages (fastest, zero LLM-to-LLM VRAM reloads, and planner sees the reference image):
+```bash
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --provider ollama \
+  --planner-model ollama:qwen4:35b-a3b-q4_K_M \
+  --vision-model ollama:qwen4:35b-a3b-q4_K_M \
+  --fast-model ollama:qwen4:35b-a3b-q4_K_M \
+  --image-provider comfyui \
+  --generate-reference \
+  --clean-session > log.txt 2>&1
+```
+*(Swap `--planner-model ollama:muse-glimmer-1.5` if you prefer deeper spatial reasoning over multimodal reference viewing — it's also the default when you omit `--planner-model` under `--provider ollama`.)*
+
+#### 4. Ollama Cloud (Fixed Tags, No Unused Flags)
+```bash
+./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
+  --set-spec output/set_spec.json \
+  --provider ollama-cloud \
+  --planner-model ollama:kimi-k3.1-pro:cloud \
+  --vision-model ollama:kimi-k3.1-pro:cloud \
+  --fast-model ollama:deepseek-v4.1-flash:cloud \
+  --image-provider comfyui \
+  --generate-reference \
+  --clean-session > log.txt 2>&1
+```
 
 for sid in penthouse_suite_1010_anniversary_salon concierge_night_manager_back_office vintage_brass_and_cherrywood_elevator_cabin the_oak_room_private_alcove_booth; do
   ./blender/sets/generator/.venv/bin/python blender/sets/generator/main.py \
     --set-spec output/set_spec.json \
     --set-id "$sid" \
-    --provider gemini \
     --planner-model gemini:gemini-helium \
+    --builder-model ollama:qwen4:35b-a3b-q4_K_M \
     --vision-model ollama:qwen4:35b-a3b-q4_K_M \
-    --fast-model ollama:gemma4:26b \
+    --fast-model ollama:qwen4:35b-a3b-q4_K_M \
     --image-provider comfyui \
+    --timeout-mins 20 \
+    --max-retries 1
     --generate-reference \
     --clean-session > log_"$sid".txt 2>&1
 done

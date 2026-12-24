@@ -260,8 +260,8 @@ class TestPitchLab(unittest.TestCase):
                 "authorial_prior": "moral_realist",
                 "genre": "drama",
                 "tone_register": "relentless_realtime",
-                "standing_sets": ["hospital_nurses_station", "executive_office", "new:biotech_cleanroom"],
-                "bespoke_hero_set": {"set_id": "new:biotech_cleanroom", "description": "Glass sterile airlock lab."},
+                "standing_sets": ["hospital_nurses_station", "executive_office", "new:cryo_bioassay_chamber"],
+                "bespoke_hero_set": {"set_id": "new:cryo_bioassay_chamber", "description": "Glass sterile airlock lab."},
                 "on_camera_cast": ["A - lead", "B - rival", "C - tech", "D - director"],
                 "episode_1_hook": "Airlock seals.",
                 "season_finale_payoff": "Final vote.",
@@ -269,12 +269,12 @@ class TestPitchLab(unittest.TestCase):
         )
         self.assertEqual(
             card_2_plus_1.standing_sets,
-            ["hospital_nurses_station", "executive_office", "biotech_cleanroom"],
+            ["hospital_nurses_station", "executive_office", "cryo_bioassay_chamber"],
         )
-        self.assertEqual(card_2_plus_1.bespoke_hero_set["set_id"], "biotech_cleanroom")
+        self.assertEqual(card_2_plus_1.bespoke_hero_set["set_id"], "cryo_bioassay_chamber")
         self.assertEqual(run_deterministic_triage(card_2_plus_1, catalog=catalog, max_bespoke_sets=1), [])
         brief = card_2_plus_1.to_charter_brief()
-        self.assertEqual(brief["bespoke_hero_set"]["set_id"], "biotech_cleanroom")
+        self.assertEqual(brief["bespoke_hero_set"]["set_id"], "cryo_bioassay_chamber")
 
         # --catalog-only (max_bespoke_sets=0) rejects bespoke sets
         errs_cat_only = run_deterministic_triage(card_2_plus_1, catalog=catalog, max_bespoke_sets=0)
@@ -950,7 +950,7 @@ class TestPitchLab(unittest.TestCase):
             authorial_prior="test",
             genre="thriller",
             tone_register="cold_paranoia",
-            standing_sets=["municipal_records_archive", "warehouse", "new_vault"],
+            standing_sets=["municipal_records_archive", "records_room", "new_vault"],
             bespoke_hero_set={"set_id": "new_vault", "description": "Vault room"},
             on_camera_cast=["Nora Alvarez - archivist", "Caleb Bauer - guard"],
             episode_1_hook="A sealed reel surfaces.",
@@ -960,7 +960,7 @@ class TestPitchLab(unittest.TestCase):
         self.assertEqual(errs_any, [])
         errs_early = run_deterministic_triage(card_mixed, catalog=catalog, min_set_tier="early_overlord")
         self.assertTrue(any(e.startswith("SET_BELOW_MIN_TIER") for e in errs_early))
-        # bespoke (1) + legacy warehouse (1) = 2 overlord builds
+        # bespoke (1) + legacy records_room (1) = 2 overlord builds
         errs_builds = run_deterministic_triage(card_mixed, catalog=catalog, max_overlord_builds=1)
         self.assertTrue(any(e.startswith("TOO_MANY_OVERLORD_BUILDS (2 > 1)") for e in errs_builds))
 

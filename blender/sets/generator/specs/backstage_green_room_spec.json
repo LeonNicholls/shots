@@ -1,0 +1,129 @@
+{
+  "set_id": "backstage_green_room",
+  "slug": "INT. BACKSTAGE GREEN ROOM - NIGHT",
+  "description": "Backstage Green Room — 7.0m × 8.0m × 3.0m. Windowless broadcast-studio and theater waiting lounge behind a live stage, where guests wait to go on air, rivals rehearse talking points, handlers brief talent, and off-camera meltdowns happen.\n\nLayout (origin at floor center, long axis north-south, windowless enclosed box):\n  - Floor: dark charcoal commercial carpet with a muted low-pile geometric area rug under the seating group\n  - North wall: windowless dark charcoal acoustic baffle wall with a large wall-mounted live-feed TV monitor, a glowing red ON AIR indicator strip above it, two framed show/theater posters flanking it, and a low dark media console underneath\n  - South wall: windowless dark painted wall with a heavy commercial steel backstage door (exit sign/vision slot) offset east and a wall-mounted studio intercom/stage-manager call box beside it\n  - East wall: illuminated Hollywood/theater vanity mirror station with warm bulb strips, makeup counter (1.8m × 0.55m × 0.78m), padded vanity stool, and a rolling metal garment rack with hanging wardrobe jackets\n  - West wall: dark wood-paneled wall with a hospitality credenza (1.6m × 0.5m × 0.85m) holding an espresso machine, mugs, and bottled water, plus a warm brass-and-fabric floor lamp\n  - Center seating group: plush dark charcoal/slate three-seat sofa (2.2m wide) facing north toward the monitor, low rectangular walnut-and-black-metal coffee table at center on the rug, and two dark cognac leather armchairs angled toward the sofa/table on the west and east sides\n  - Ceiling: dark painted studio ceiling with subtle recessed warm track spotlights\n\nMaterials:\n  - Floor: dark charcoal carpet with subtle geometric slate/burgundy area rug\n  - Walls: dark charcoal acoustic foam/baffle panels and dark walnut/espresso trim\n  - Seating: plush slate fabric sofa, cognac leather armchairs\n  - Counter/credenza: dark walnut laminate and brushed black steel\n  - Accents: glowing red ON AIR indicator, warm vanity mirror globes\n\nAction zones (7):\n  - sofa_guest_zone (seated, central sofa facing north toward monitor and armchairs)\n  - armchair_west_zone (seated, west leather armchair facing east/south-east across coffee table)\n  - armchair_east_zone (seated, east leather armchair facing west/south-west across coffee table)\n  - vanity_mirror_zone (seated, east makeup counter stool facing east into lit mirror)\n  - monitor_watch_zone (standing, north wall before live-feed monitor facing south/monitor)\n  - hospitality_credenza_zone (standing, west hospitality credenza beside espresso machine facing east)\n  - door_stage_zone (standing, south-east commercial steel backstage door facing north)",
+  "dimensions_m": [
+    7.0,
+    8.0,
+    3.0
+  ],
+  "explicit_dimensions": true,
+  "walls": {
+    "north": "Windowless dark charcoal acoustic baffle wall with live-feed TV monitor, red ON AIR strip, framed posters, and low media console",
+    "south": "Windowless dark wall with commercial steel backstage door offset east and wall-mounted studio intercom box",
+    "east": "Illuminated bulb-framed vanity mirror station above a makeup counter with stool, flanked by a rolling garment rack",
+    "west": "Dark wood-paneled wall with hospitality credenza holding espresso machine and bottled water beside a floor lamp"
+  },
+  "zones": [
+    {
+      "id": "sofa_guest_zone",
+      "posture": "seated",
+      "furniture": "sofa",
+      "facing": "north",
+      "wall": "south",
+      "role": "guest",
+      "description": "Seated on the plush dark sofa facing north toward the live-feed monitor and armchairs."
+    },
+    {
+      "id": "armchair_west_zone",
+      "posture": "seated",
+      "furniture": "armchair",
+      "facing": "east",
+      "wall": "west",
+      "role": "participant",
+      "description": "Seated in the west leather armchair facing across the coffee table toward the guest."
+    },
+    {
+      "id": "armchair_east_zone",
+      "posture": "seated",
+      "furniture": "armchair",
+      "facing": "west",
+      "wall": "east",
+      "role": "participant",
+      "description": "Seated in the east leather armchair facing across the coffee table toward the guest."
+    },
+    {
+      "id": "vanity_mirror_zone",
+      "posture": "seated",
+      "furniture": "vanity stool",
+      "facing": "east",
+      "wall": "east",
+      "role": "talent",
+      "description": "Seated on the vanity stool facing the illuminated makeup mirror on the east wall."
+    },
+    {
+      "id": "monitor_watch_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "observer",
+      "description": "Standing beneath the live-feed TV monitor and ON AIR strip turning toward the room."
+    },
+    {
+      "id": "hospitality_credenza_zone",
+      "posture": "standing",
+      "furniture": "credenza",
+      "facing": "east",
+      "wall": "west",
+      "role": "participant",
+      "description": "Standing at the west hospitality credenza pouring espresso or grabbing bottled water."
+    },
+    {
+      "id": "door_stage_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the commercial steel backstage door entering from or called to the live stage."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$SCRIPT_RUNDOWN",
+      "placement_type": "surface",
+      "zone": "sofa_guest_zone",
+      "surface": "coffee_table",
+      "character": null,
+      "prompt": "Annotated live-broadcast show rundown script binder marked with yellow highlighter tabs and red cues",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$EARPIECE_PACK",
+      "placement_type": "surface",
+      "zone": "vanity_mirror_zone",
+      "surface": "makeup_counter",
+      "character": null,
+      "prompt": "Coiled clear-tube broadcast IFB earpiece connected to a compact matte-black wireless beltpack transceiver",
+      "role": "plot_device"
+    },
+    {
+      "id": "$ESPRESSO_MACHINE",
+      "placement_type": "surface",
+      "zone": "hospitality_credenza_zone",
+      "surface": "hospitality_credenza",
+      "character": null,
+      "prompt": "Brushed stainless-steel single-group hospitality espresso machine beside stacked ceramic demitasse cups",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.18 lux moody dark backstage shadow fill",
+    "key": "0.75 lux warm incandescent vanity bulbs and track spots over coffee table",
+    "fill": "0.3 lux cool blue spill from north wall live-feed TV monitor",
+    "practical": "Glowing red ON AIR strip, warm floor lamp shade, and bright vanity mirror bulbs"
+  },
+  "compatible_archetypes": [
+    "living_room_2p_seated_facing",
+    "living_room_couch_2p_adjacent",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "cinematic_trope": "broadcast_studio",
+  "lighting_preset": "warm_indoors",
+  "dressing_kits": [
+    "hotel_room_kit",
+    "cable_run_bundle"
+  ]
+}

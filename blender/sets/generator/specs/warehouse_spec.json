@@ -7,11 +7,12 @@
     13.0,
     5.0
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Weathered corrugated metal wall with heavy storage racks",
-    "south": "Weathered corrugated metal wall with large roll up industrial door",
-    "east": "Weathered corrugated metal wall with concrete wall with piping",
-    "west": "Weathered corrugated metal wall with side access pedestrian door"
+    "north": "Weathered corrugated steel and concrete wall lined with heavy steel pallet storage racks and stacked wooden crates",
+    "south": "Weathered corrugated metal wall featuring a large corrugated steel roll-up loading bay door",
+    "east": "Dark poured-concrete industrial wall with high clerestory windows casting dust-shaft sidelight and exposed vertical piping",
+    "west": "Corrugated metal wall with a steel pedestrian service entrance door and wall electrical breaker panel"
   },
   "zones": [
     {
@@ -19,9 +20,36 @@
       "posture": "standing",
       "furniture": "floor area",
       "facing": "south",
-      "wall": "north",
+      "wall": "center",
       "role": "staging",
-      "description": "Standing in open central floor space."
+      "description": "Standing in the open central concrete standoff space."
+    },
+    {
+      "id": "crate_opening_zone",
+      "posture": "standing",
+      "furniture": "shipping crate",
+      "facing": "north",
+      "wall": "center",
+      "role": "participant",
+      "description": "Standing beside a central wooden shipping crate and worktable inspecting cargo."
+    },
+    {
+      "id": "pillar_cover_n_zone",
+      "posture": "standing",
+      "furniture": "steel pillar",
+      "facing": "south",
+      "wall": "north",
+      "role": "covert",
+      "description": "Standing beside the central steel support column using it for cover."
+    },
+    {
+      "id": "storage_racks_zone",
+      "posture": "standing",
+      "furniture": "storage rack",
+      "facing": "south",
+      "wall": "north",
+      "role": "covert",
+      "description": "Standing beside the heavy north industrial pallet racking."
     },
     {
       "id": "roll_up_door_zone",
@@ -30,7 +58,7 @@
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "At the roll-up industrial loading door."
+      "description": "Standing inside the south roll-up industrial loading door."
     },
     {
       "id": "side_door_zone",
@@ -39,76 +67,45 @@
       "facing": "east",
       "wall": "west",
       "role": "exit",
-      "description": "At the pedestrian exit door."
-    },
-    {
-      "id": "storage_racks_zone",
-      "posture": "standing",
-      "furniture": "floor area",
-      "facing": "south",
-      "wall": "north",
-      "role": "covert",
-      "description": "Concealed beside heavy storage racks."
-    },
-    {
-      "id": "center_floor",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "crate_opening_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "pillar_cover_n",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "pillar_cover_s",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the west pedestrian service door."
     }
   ],
   "hero_props": [
     {
-      "id": "$HERO_ITEM",
+      "id": "$CONTRABAND_CASE",
       "placement_type": "surface",
-      "zone": "center_floor_zone",
-      "surface": "primary_surface",
+      "zone": "crate_opening_zone",
+      "surface": "work_table",
       "character": null,
-      "prompt": "Motivated location prop with dramatic visual presence",
-      "role": "hero"
+      "prompt": "Padlocked brushed-aluminum industrial transport case resting on a wooden shipping crate",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$FREIGHT_MANIFEST",
+      "placement_type": "surface",
+      "zone": "crate_opening_zone",
+      "surface": "work_table",
+      "character": null,
+      "prompt": "Grease-smudged clipboard holding stamped freight shipping manifests beside a metal flashlight",
+      "role": "plot_device"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching warm fluorescent"
+    "ambient": "0.18 lux deep industrial shadow fill",
+    "key": "0.85 lux angled sodium/daylight shafts from high east clerestory windows",
+    "fill": "0.35 lux suspended overhead industrial fluorescent strip bays",
+    "practical": "High-bay pendant lights and cool steel corridor door spill"
   },
   "compatible_archetypes": [
-    "exterior_parking_lot_2p",
     "walking_corridor_2p",
     "crowd_protagonist",
     "monologue_solo",
-    "threshold_2p"
+    "threshold_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
   ],
   "cinematic_trope": "industrial_warehouse",
-  "lighting_preset": "warehouse",
+  "lighting_preset": "warehouse_industrial",
   "dressing_kits": [
     "warehouse_kit",
     "architectural_trim"

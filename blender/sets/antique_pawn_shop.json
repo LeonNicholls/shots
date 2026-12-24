@@ -42,6 +42,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -1.75,
+        0.5,
+        0.0
       ]
     },
     {
@@ -55,6 +61,12 @@
         "two_shot_seated",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -0.9,
+        -1.35,
+        0.0
       ]
     },
     {
@@ -66,6 +78,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        1.75,
+        0.5,
+        0.0
       ]
     },
     {
@@ -79,6 +97,12 @@
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -1.75,
+        0.5,
+        0.0
       ]
     },
     {
@@ -94,64 +118,125 @@
         "single_seated",
         "two_shot_seated",
         "face_to_face_OTS_2P",
-        "interior_standing"
-      ]
-    },
-    {
-      "name": "ShopWin_Backdrop_East_Anchor_zone",
-      "blender_name": "ShopWin_Backdrop_East_Anchor",
-      "aliases": [
-        "ShopWin_Backdrop_East_Anchor"
+        "interior_standing",
+        "single_standing"
       ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -1.35,
+        0.0
       ]
     },
     {
-      "name": "ShopWin_Backdrop_West_Anchor_zone",
-      "blender_name": "ShopWin_Backdrop_West_Anchor",
+      "name": "back_safe_zone",
+      "blender_name": "back_safe_zone",
       "aliases": [
-        "ShopWin_Backdrop_West_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_cam_appraiser_ots_zone",
-      "blender_name": "anchor_cam_appraiser_ots_zone",
-      "aliases": [
-        "anchor_cam_appraiser_ots_zone"
+        "back_safe_zone"
       ],
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        0.0,
+        4.3,
+        0.0
       ]
     },
     {
-      "name": "anchor_cam_customer_pov_zone",
-      "blender_name": "anchor_cam_customer_pov_zone",
+      "name": "curio_shelf_zone",
+      "blender_name": "curio_shelf_zone",
       "aliases": [
-        "anchor_cam_customer_pov_zone"
+        "curio_shelf_zone"
       ],
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     {
-      "name": "anchor_cam_master_wide_zone",
-      "blender_name": "anchor_cam_master_wide_zone",
+      "name": "customer_counter_zone",
+      "blender_name": "customer_counter_zone",
       "aliases": [
-        "anchor_cam_master_wide_zone"
+        "customer_counter_zone"
       ],
       "archetype_tags": [
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        1.02,
+        4.475,
+        0.0
+      ]
+    },
+    {
+      "name": "shop_entrance_zone",
+      "blender_name": "shop_entrance_zone",
+      "aliases": [
+        "shop_entrance_zone"
+      ],
+      "archetype_tags": [
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -3.7,
+        -2.1,
+        0.0
       ]
     }
   ],
   "hero_props": [
+    {
+      "name": "$brass_scales",
+      "blender_name": "$BRASS_SCALES",
+      "aliases": [
+        "$brass_scales"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$cursed_ledger",
+      "blender_name": "$CURSED_LEDGER",
+      "aliases": [
+        "$cursed_ledger"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$jeweler_loupe",
+      "blender_name": "$JEWELER_LOUPE",
+      "aliases": [
+        "$jeweler_loupe"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
     {
       "name": "brass_shop_keys",
       "blender_name": "BRASS_SHOP_KEYS",
@@ -291,7 +376,7 @@
   },
   "cameras": [
     {
-      "name": "CAM_ACTOR_A_ACTOR_ACTOR_two_shot",
+      "name": "CAM_ACTOR_A_appraiser_counter_two_shot",
       "type": "2S",
       "use_for": [
         "dialogue_exchange",
@@ -299,16 +384,16 @@
       ],
       "lens_mm": 35.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_A+ACTOR_ACTOR",
+      "target_zone": "ACTOR_A+appraiser_counter",
       "location": [
-        1.219,
-        0.744,
+        1.159,
+        1.499,
         1.73
       ],
       "rotation_euler_rad": [
         1.45,
         -0.0,
-        2.001
+        2.328
       ]
     },
     {
@@ -319,18 +404,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_A",
       "location": [
-        -1.083,
-        -0.426,
-        1.371
+        -2.384,
+        -0.712,
+        1.58
       ],
       "rotation_euler_rad": [
-        1.752,
+        1.571,
         -0.0,
-        0.625
+        -0.482
       ]
     },
     {
@@ -366,7 +451,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_A",
       "location": [
-        -3.4,
+        -3.35,
         0.5,
         1.58
       ],
@@ -377,7 +462,28 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_A_to_ACTOR_ACTOR_OTS",
+      "name": "CAM_ACTOR_A_shop_entrance_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A+shop_entrance",
+      "location": [
+        -0.485,
+        -2.48,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        0.927
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_to_appraiser_counter_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -385,16 +491,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_ACTOR",
+      "target_zone": "appraiser_counter",
       "location": [
-        -1.571,
-        1.069,
-        1.713
+        -1.765,
+        1.098,
+        1.696
       ],
       "rotation_euler_rad": [
-        1.331,
+        1.376,
+        0.0,
+        -2.517
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_A_to_shop_entrance_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "shop_entrance",
+      "location": [
+        -1.16,
+        0.62,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.531,
         -0.0,
-        -2.871
+        2.39
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_ACTOR_B_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+ACTOR_B",
+      "location": [
+        -1.178,
+        1.871,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        -2.532
       ]
     },
     {
@@ -409,14 +557,35 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_ACTOR",
       "location": [
-        -1.168,
-        -0.241,
-        1.409
+        -0.57,
+        -0.458,
+        1.417
       ],
       "rotation_euler_rad": [
-        1.39,
-        0.0,
-        -2.905
+        1.347,
+        -0.0,
+        2.787
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_curio_shelf_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+curio_shelf",
+      "location": [
+        -2.53,
+        0.712,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.436,
+        -0.0,
+        -2.159
       ]
     },
     {
@@ -463,7 +632,7 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_ACTOR_to_ACTOR_A_OTS",
+      "name": "CAM_ACTOR_ACTOR_to_ACTOR_B_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -471,20 +640,41 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_A",
+      "target_zone": "ACTOR_B",
       "location": [
-        -0.352,
-        -1.585,
-        1.167
+        -1.495,
+        -1.278,
+        1.197
       ],
       "rotation_euler_rad": [
-        1.695,
-        0.0,
-        0.591
+        1.647,
+        -0.0,
+        -1.07
       ]
     },
     {
-      "name": "CAM_ACTOR_B_appraisal_floor_surface_two_shot",
+      "name": "CAM_ACTOR_ACTOR_to_curio_shelf_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "curio_shelf",
+      "location": [
+        -1.476,
+        -1.493,
+        1.147
+      ],
+      "rotation_euler_rad": [
+        1.728,
+        0.0,
+        -0.78
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_appraiser_counter_two_shot",
       "type": "2S",
       "use_for": [
         "dialogue_exchange",
@@ -492,16 +682,16 @@
       ],
       "lens_mm": 35.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_B+appraisal_floor_surface",
+      "target_zone": "ACTOR_B+appraiser_counter",
       "location": [
-        0.0,
-        -2.3,
+        2.909,
+        -2.349,
         1.73
       ],
       "rotation_euler_rad": [
-        1.517,
-        -0.0,
-        0.0
+        1.45,
+        0.0,
+        0.813
       ]
     },
     {
@@ -516,14 +706,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_B",
       "location": [
-        0.4,
-        0.28,
-        1.58
+        0.992,
+        -0.621,
+        1.381
       ],
       "rotation_euler_rad": [
-        1.571,
+        1.717,
         -0.0,
-        -1.409
+        -0.594
       ]
     },
     {
@@ -570,7 +760,7 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_B_to_appraisal_floor_surface_OTS",
+      "name": "CAM_ACTOR_B_to_ACTOR_ACTOR_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -578,16 +768,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "appraisal_floor_surface",
+      "target_zone": "ACTOR_ACTOR",
       "location": [
-        2.2,
-        0.1,
-        1.63
+        1.887,
+        1.084,
+        1.683
       ],
       "rotation_euler_rad": [
-        1.533,
-        0.0,
-        1.47
+        1.415,
+        -0.0,
+        2.289
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_to_appraiser_counter_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "appraiser_counter",
+      "location": [
+        2.346,
+        0.548,
+        1.696
+      ],
+      "rotation_euler_rad": [
+        1.376,
+        -0.0,
+        2.251
+      ]
+    },
+    {
+      "name": "CAM_appraisal_floor_surface_appraiser_counter_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "appraisal_floor_surface+appraiser_counter",
+      "location": [
+        1.159,
+        1.499,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        2.328
       ]
     },
     {
@@ -602,14 +834,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "appraisal_floor_surface",
       "location": [
-        -0.4,
-        0.28,
+        -2.384,
+        -0.712,
         1.58
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        1.409
+        -0.0,
+        -0.482
       ]
     },
     {
@@ -645,7 +877,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "appraisal_floor_surface",
       "location": [
-        -3.4,
+        -3.35,
         0.5,
         1.58
       ],
@@ -656,7 +888,28 @@
       ]
     },
     {
-      "name": "CAM_appraisal_floor_surface_to_ACTOR_B_OTS",
+      "name": "CAM_appraisal_floor_surface_shop_entrance_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "appraisal_floor_surface+shop_entrance",
+      "location": [
+        -0.485,
+        -2.48,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        0.927
+      ]
+    },
+    {
+      "name": "CAM_appraisal_floor_surface_to_appraiser_counter_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -664,16 +917,37 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_B",
+      "target_zone": "appraiser_counter",
       "location": [
-        -2.2,
-        0.1,
+        -1.765,
+        1.098,
+        1.696
+      ],
+      "rotation_euler_rad": [
+        1.376,
+        0.0,
+        -2.517
+      ]
+    },
+    {
+      "name": "CAM_appraisal_floor_surface_to_shop_entrance_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "shop_entrance",
+      "location": [
+        -1.16,
+        0.62,
         1.63
       ],
       "rotation_euler_rad": [
-        1.533,
+        1.531,
         -0.0,
-        -1.47
+        2.39
       ]
     },
     {
@@ -684,18 +958,39 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "appraiser_counter",
       "location": [
-        0.15,
-        -0.2,
-        1.2
+        -0.22,
+        -0.436,
+        1.457
       ],
       "rotation_euler_rad": [
-        1.571,
+        1.304,
         -0.0,
-        3.012
+        -2.906
+      ]
+    },
+    {
+      "name": "CAM_appraiser_counter_curio_shelf_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "appraiser_counter+curio_shelf",
+      "location": [
+        -2.104,
+        -0.675,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.411,
+        0.0,
+        -1.571
       ]
     },
     {
@@ -742,6 +1037,90 @@
       ]
     },
     {
+      "name": "CAM_appraiser_counter_to_ACTOR_A_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        0.596,
+        -1.398,
+        1.184
+      ],
+      "rotation_euler_rad": [
+        1.669,
+        0.0,
+        0.891
+      ]
+    },
+    {
+      "name": "CAM_appraiser_counter_to_ACTOR_B_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B",
+      "location": [
+        -0.015,
+        -1.948,
+        1.184
+      ],
+      "rotation_euler_rad": [
+        1.669,
+        0.0,
+        -0.625
+      ]
+    },
+    {
+      "name": "CAM_appraiser_counter_to_appraisal_floor_surface_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "appraisal_floor_surface",
+      "location": [
+        0.596,
+        -1.398,
+        1.184
+      ],
+      "rotation_euler_rad": [
+        1.669,
+        0.0,
+        0.891
+      ]
+    },
+    {
+      "name": "CAM_appraiser_counter_to_curio_shelf_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "curio_shelf",
+      "location": [
+        -0.4,
+        -1.783,
+        1.128
+      ],
+      "rotation_euler_rad": [
+        1.761,
+        0.0,
+        -0.221
+      ]
+    },
+    {
       "name": "CAM_appraiser_ots",
       "type": "MS",
       "use_for": [],
@@ -757,6 +1136,243 @@
         1.305,
         0.0,
         -2.678
+      ]
+    },
+    {
+      "name": "CAM_back_safe_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "back_safe",
+      "location": [
+        1.15,
+        3.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.198
+      ]
+    },
+    {
+      "name": "CAM_back_safe_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "back_safe",
+      "location": [
+        1.75,
+        3.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.319
+      ]
+    },
+    {
+      "name": "CAM_back_safe_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "back_safe",
+      "location": [
+        0.0,
+        2.65,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_curio_shelf_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "curio_shelf",
+      "location": [
+        -0.22,
+        -0.914,
+        1.323
+      ],
+      "rotation_euler_rad": [
+        1.838,
+        0.0,
+        -0.236
+      ]
+    },
+    {
+      "name": "CAM_curio_shelf_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "curio_shelf",
+      "location": [
+        -0.25,
+        -1.75,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_curio_shelf_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "curio_shelf",
+      "location": [
+        -1.65,
+        -0.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_curio_shelf_to_ACTOR_ACTOR_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        -0.09,
+        0.586,
+        1.733
+      ],
+      "rotation_euler_rad": [
+        1.278,
+        0.0,
+        2.745
+      ]
+    },
+    {
+      "name": "CAM_curio_shelf_to_appraiser_counter_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "appraiser_counter",
+      "location": [
+        -0.4,
+        0.433,
+        1.752
+      ],
+      "rotation_euler_rad": [
+        1.228,
+        0.0,
+        -2.921
+      ]
+    },
+    {
+      "name": "CAM_customer_counter_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "customer_counter",
+      "location": [
+        2.17,
+        3.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.073
+      ]
+    },
+    {
+      "name": "CAM_customer_counter_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "customer_counter",
+      "location": [
+        2.77,
+        3.85,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.228
+      ]
+    },
+    {
+      "name": "CAM_customer_counter_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "customer_counter",
+      "location": [
+        1.02,
+        2.825,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
       ]
     },
     {
@@ -794,7 +1410,947 @@
         -0.0,
         0.0
       ]
+    },
+    {
+      "name": "CAM_shop_entrance_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "shop_entrance",
+      "location": [
+        -2.714,
+        -1.152,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.337
+      ]
+    },
+    {
+      "name": "CAM_shop_entrance_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "shop_entrance",
+      "location": [
+        -3.35,
+        -0.35,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        2.944
+      ]
+    },
+    {
+      "name": "CAM_shop_entrance_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "shop_entrance",
+      "location": [
+        -2.05,
+        -2.1,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_shop_entrance_to_ACTOR_A_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_A",
+      "location": [
+        -3.35,
+        -2.7,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.529,
+        -0.0,
+        -0.464
+      ]
+    },
+    {
+      "name": "CAM_shop_entrance_to_appraisal_floor_surface_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "appraisal_floor_surface",
+      "location": [
+        -3.35,
+        -2.7,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.529,
+        -0.0,
+        -0.464
+      ]
     }
   ],
-  "camera_backdrops": {}
+  "camera_backdrops": {
+    "CAM_ACTOR_A_appraiser_counter_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "shopwin_pane_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "catalog_safe_main",
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_A_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "catalog_safe_main",
+        "north_curiosity_cabinet_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_A_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_vitrine_cabinet_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_A_shop_entrance_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_framed_art",
+        "west_wall_shelf_storage_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_to_appraiser_counter_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "east_vitrine_cabinet_root",
+        "radiator_south_e",
+        "shopfront_door",
+        "shopwin_pane_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_to_shop_entrance_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "shop_wall_clock"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_ACTOR_B_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "east_vitrine_cabinet_root",
+        "shopfront_door",
+        "shopwin_frame_r_east",
+        "shopwin_sillstool_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "radiator_south_w",
+        "shopwin_frame_b_west",
+        "shopwin_pane_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_curio_shelf_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "east_vitrine_cabinet_root",
+        "shopwin_pane_east",
+        "stoneware_crock"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_MCU": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_ACTOR_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "alcove_side_e",
+        "catalog_reardesk",
+        "north_curiosity_cabinet_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_ACTOR_to_ACTOR_B_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_vitrine_cabinet_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_ACTOR_to_curio_shelf_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_vitrine_cabinet_root",
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_B_appraiser_counter_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "catalog_reardesk",
+        "catalog_safe_main",
+        "central_appraisal_counter_root",
+        "stoneware_crock"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_B_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_vitrine_cabinet_root",
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_B_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "east_vitrine_cabinet_root",
+        "north_alcove_trim_root",
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_B_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_vitrine_cabinet_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_ACTOR_B_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "shopwin_pane_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_B_to_appraiser_counter_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "shopwin_pane_west",
+        "smoked_eel_oval"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraisal_floor_surface_appraiser_counter_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "shopwin_pane_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraisal_floor_surface_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "catalog_safe_main",
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_appraisal_floor_surface_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "catalog_safe_main",
+        "north_curiosity_cabinet_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_appraisal_floor_surface_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_vitrine_cabinet_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_appraisal_floor_surface_shop_entrance_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_framed_art",
+        "west_wall_shelf_storage_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraisal_floor_surface_to_appraiser_counter_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "east_vitrine_cabinet_root",
+        "radiator_south_e",
+        "shopfront_door",
+        "shopwin_pane_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraisal_floor_surface_to_shop_entrance_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "shop_wall_clock"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraiser_counter_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "radiator_south_e",
+        "shopfront_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraiser_counter_curio_shelf_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_vitrine_cabinet_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_appraiser_counter_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "shopfront_door",
+        "shopwin_pane_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraiser_counter_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "catalog_chair_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraiser_counter_to_ACTOR_A_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "north_curiosity_cabinet_west",
+        "west_wall_shelf_storage_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraiser_counter_to_ACTOR_B_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_vitrine_cabinet_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_appraiser_counter_to_appraisal_floor_surface_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "north_curiosity_cabinet_west",
+        "west_wall_shelf_storage_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_appraiser_counter_to_curio_shelf_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "alcove_side_e",
+        "catalog_safe_main",
+        "north_alcove_trim_root",
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_appraiser_ots": {
+      "background_wall": "East",
+      "visible_features": [
+        "catalog_chair_w",
+        "catalog_spreader",
+        "central_appraisal_counter_root",
+        "east_vitrine_cabinet_root",
+        "shopwin_pane_east",
+        "switch_south_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_back_safe_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "catalog_safe_main"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_back_safe_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_back_safe_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "catalog_safe_main"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_curio_shelf_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "cofferbeam_ew",
+        "north_alcove_trim_root",
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_curio_shelf_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "catalog_safe_main"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_curio_shelf_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_vitrine_cabinet_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_curio_shelf_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "catalog_chair_nw",
+        "central_appraisal_counter_root",
+        "radiator_south_w",
+        "shopwin_sillstool_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_curio_shelf_to_appraiser_counter_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "central_appraisal_counter_root",
+        "radiator_south_e",
+        "shopfront_door",
+        "smoked_eel_oval",
+        "south_baseboard_trim_e"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_customer_counter_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_customer_counter_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_customer_counter_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "catalog_safe_main",
+        "north_alcove_trim_root",
+        "north_curiosity_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_customer_pov": {
+      "background_wall": "West",
+      "visible_features": [
+        "catalog_safe_main",
+        "central_appraisal_counter_root"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "catalog_safe_main",
+        "east_vitrine_cabinet_root",
+        "smoked_eel_oval"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_shop_entrance_CU": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_shop_entrance_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_framed_art"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_shop_entrance_profile": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_shop_entrance_to_ACTOR_A_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "catalog_safe_main",
+        "north_curiosity_cabinet_east",
+        "north_curiosity_cabinet_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    },
+    "CAM_shop_entrance_to_appraisal_floor_surface_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "alcove_back_wall",
+        "catalog_safe_main",
+        "north_curiosity_cabinet_east",
+        "north_curiosity_cabinet_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "tungsten_warm"
+    }
+  },
+  "refinalized_from_legacy": true
 }

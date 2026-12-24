@@ -1,0 +1,2177 @@
+{
+  "set_id": "biotech_cleanroom",
+  "blend_path": "blender/sets/biotech_cleanroom.blend",
+  "collection_name": "Collection",
+  "dimensions_m": [
+    7.3,
+    7.84,
+    3.23
+  ],
+  "lighting_style": "clinical cool-white overhead",
+  "lighting_preset": "cold_fluorescent_overhead",
+  "summary": "A sterile biotech cleanroom laboratory with brushed stainless surfaces, HEPA-grid ceiling, central island bench, and clinical cool-white LED illumination designed for containment-breach and ethics-standoff narratives.",
+  "description": "This 7.0m \u00d7 7.5m pharmaceutical/biotech cleanroom presents a hyper-controlled environment of seamless cool-grey epoxy flooring, white-grey composite wall panels, and 316 stainless-steel fixtures spanning a central laboratory island, shelving racks stocked with reagent and specimen containers, a sealed airlock door with keycard access, and a wall-mounted environmental telemetry station. The mood is cold, institutional, and quietly threatening \u2014 the kind of antiseptic precision that amplifies clinical ethics standoffs, whistleblower data-pull scenes, and containment-breach reveals. Two adjustable rolling stools flank the central island bench, enabling face-to-face confrontations or collaborative data review under the flat, even wash of flush LED panel lights integrated into the HEPA filter ceiling grid.",
+  "keywords": [
+    "cleanroom",
+    "biotech",
+    "laboratory",
+    "pharmaceutical",
+    "clinical",
+    "sterile",
+    "stainless steel",
+    "containment",
+    "specimen",
+    "reagent",
+    "HEPA",
+    "epoxy floor",
+    "airlock",
+    "keycard",
+    "biosafety",
+    "telemetry",
+    "observation window",
+    "island bench",
+    "cold clinical",
+    "institutional",
+    "lab stool",
+    "PPE",
+    "gowning",
+    "whistleblower",
+    "ethics standoff"
+  ],
+  "compatible_archetypes": [
+    "group_around_object",
+    "across_a_counter_2p",
+    "interview_table_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "action_zones": [
+    {
+      "name": "airlock_door_zone",
+      "blender_name": "airlock_door_zone",
+      "aliases": [
+        "airlock_door_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.4,
+        -2.9,
+        0.0
+      ]
+    },
+    {
+      "name": "bench_east_zone",
+      "blender_name": "bench_east_zone",
+      "aliases": [
+        "bench_east_zone"
+      ],
+      "archetype_tags": [
+        "interview_table_2p",
+        "across_a_counter_2p",
+        "group_around_object",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        1.28,
+        0.05,
+        0.0
+      ],
+      "chair_object": "lab_stool_east",
+      "surface_object": "lab_island",
+      "seat_pan_z": 0.62
+    },
+    {
+      "name": "bench_standing_zone",
+      "blender_name": "bench_standing_zone",
+      "aliases": [
+        "bench_standing_zone"
+      ],
+      "archetype_tags": [
+        "group_around_object",
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.35,
+        -1.95,
+        0.0
+      ],
+      "surface_object": "lab_island"
+    },
+    {
+      "name": "bench_west_zone",
+      "blender_name": "bench_west_zone",
+      "aliases": [
+        "bench_west_zone"
+      ],
+      "archetype_tags": [
+        "interview_table_2p",
+        "across_a_counter_2p",
+        "group_around_object",
+        "single_seated",
+        "two_shot_seated",
+        "face_to_face_OTS_2P",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -1.28,
+        -0.05,
+        0.0
+      ],
+      "chair_object": "lab_stool_west",
+      "surface_object": "lab_island",
+      "seat_pan_z": 0.62
+    },
+    {
+      "name": "observation_counter_zone",
+      "blender_name": "observation_counter_zone",
+      "aliases": [
+        "observation_counter_zone"
+      ],
+      "archetype_tags": [
+        "across_a_counter_2p",
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        2.155,
+        0.0
+      ],
+      "surface_object": "observation_workbench"
+    },
+    {
+      "name": "telemetry_wall_zone",
+      "blender_name": "telemetry_wall_zone",
+      "aliases": [
+        "telemetry_wall_zone"
+      ],
+      "archetype_tags": [
+        "interior_standing_2p",
+        "interior_standing_3p",
+        "single_standing",
+        "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -2.35,
+        -0.35,
+        0.0
+      ],
+      "surface_object": "biosafety_desk"
+    }
+  ],
+  "hero_props": [
+    {
+      "name": "$keycard_badge",
+      "blender_name": "$KEYCARD_BADGE",
+      "aliases": [
+        "$keycard_badge"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$laptop_terminal",
+      "blender_name": "$LAPTOP_TERMINAL",
+      "aliases": [
+        "$laptop_terminal"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "$specimen_case",
+      "blender_name": "$SPECIMEN_CASE",
+      "aliases": [
+        "$specimen_case"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        0.0,
+        0.46
+      ]
+    },
+    {
+      "name": "biosafety_hood",
+      "blender_name": "HERO_PROP_biosafety_hood",
+      "aliases": [
+        "biosafety_hood",
+        "Stainless Biosafety Cabinet Hood"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -3.132,
+        0.65,
+        0.862
+      ],
+      "prop_id": "biosafety_hood"
+    },
+    {
+      "name": "biosafety_supply_box",
+      "blender_name": "HERO_PROP_biosafety_supply_box",
+      "aliases": [
+        "biosafety_supply_box",
+        "White Sterile Biosafety Supply Box"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -3.256,
+        0.235,
+        0.942
+      ],
+      "prop_id": "biosafety_supply_box"
+    },
+    {
+      "name": "east_diagnostic_screen",
+      "blender_name": "HERO_PROP_east_diagnostic_screen",
+      "aliases": [
+        "east_diagnostic_screen",
+        "Diagnostic Analyzer Telemetry Screen"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.18,
+        2.75,
+        1.132
+      ],
+      "prop_id": "east_diagnostic_screen"
+    },
+    {
+      "name": "island_evidence_bag",
+      "blender_name": "HERO_PROP_island_evidence_bag",
+      "aliases": [
+        "island_evidence_bag",
+        "Sealed Bio-Sample Evidence Pouch"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.05,
+        -0.71,
+        0.9
+      ],
+      "prop_id": "island_evidence_bag"
+    },
+    {
+      "name": "island_microscope",
+      "blender_name": "HERO_PROP_island_microscope",
+      "aliases": [
+        "island_microscope",
+        "Binocular Compound Laboratory Microscope"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.057,
+        0.0,
+        0.902
+      ],
+      "prop_id": "island_microscope"
+    },
+    {
+      "name": "island_specimen_jar",
+      "blender_name": "HERO_PROP_island_specimen_jar",
+      "aliases": [
+        "island_specimen_jar",
+        "Clear Glass Lab Specimen Jar"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.398,
+        -0.966,
+        0.902
+      ],
+      "prop_id": "island_specimen_jar"
+    },
+    {
+      "name": "island_thermos_beaker",
+      "blender_name": "HERO_PROP_island_thermos_beaker",
+      "aliases": [
+        "island_thermos_beaker",
+        "Stainless Cryo Flask"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.41,
+        0.948,
+        0.902
+      ],
+      "prop_id": "island_thermos_beaker"
+    },
+    {
+      "name": "keycard_badge",
+      "blender_name": "HERO_PROP_keycard_badge",
+      "aliases": [
+        "keycard_badge",
+        "High-Clearance Cleanroom Keycard Badge"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.35,
+        2.825,
+        0.922
+      ],
+      "prop_id": "$KEYCARD_BADGE"
+    },
+    {
+      "name": "laptop_terminal",
+      "blender_name": "HERO_PROP_laptop_terminal",
+      "aliases": [
+        "laptop_terminal",
+        "Cleanroom Assay Laptop Terminal"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.236,
+        0.607,
+        0.902
+      ],
+      "prop_id": "$LAPTOP_TERMINAL"
+    },
+    {
+      "name": "north_bench_microscope",
+      "blender_name": "HERO_PROP_north_bench_microscope",
+      "aliases": [
+        "north_bench_microscope",
+        "Observation Bench Microscope"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -0.73,
+        2.859,
+        0.902
+      ],
+      "prop_id": "north_bench_microscope"
+    },
+    {
+      "name": "reagent_bottle_e4",
+      "blender_name": "HERO_PROP_reagent_bottle_e4",
+      "aliases": [
+        "reagent_bottle_e4",
+        "Amber Reagent Bottle 4"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.275,
+        -2.55,
+        1.12
+      ],
+      "prop_id": "reagent_bottle_e4"
+    },
+    {
+      "name": "reagent_bottle_e5",
+      "blender_name": "HERO_PROP_reagent_bottle_e5",
+      "aliases": [
+        "reagent_bottle_e5",
+        "Amber Reagent Bottle 5"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.275,
+        -2.8,
+        1.12
+      ],
+      "prop_id": "reagent_bottle_e5"
+    },
+    {
+      "name": "reagent_jar_e1",
+      "blender_name": "HERO_PROP_reagent_jar_e1",
+      "aliases": [
+        "reagent_jar_e1",
+        "East Shelf Reagent Specimen Jar 1"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.25,
+        -1.85,
+        1.52
+      ],
+      "prop_id": "reagent_jar_e1"
+    },
+    {
+      "name": "reagent_jar_e2",
+      "blender_name": "HERO_PROP_reagent_jar_e2",
+      "aliases": [
+        "reagent_jar_e2",
+        "East Shelf Reagent Specimen Jar 2"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.25,
+        -2.2,
+        1.52
+      ],
+      "prop_id": "reagent_jar_e2"
+    },
+    {
+      "name": "reagent_jar_e3",
+      "blender_name": "HERO_PROP_reagent_jar_e3",
+      "aliases": [
+        "reagent_jar_e3",
+        "East Shelf Reagent Specimen Jar 3"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.25,
+        3.35,
+        1.52
+      ],
+      "prop_id": "reagent_jar_e3"
+    },
+    {
+      "name": "specimen_case",
+      "blender_name": "HERO_PROP_specimen_case",
+      "aliases": [
+        "specimen_case",
+        "Biohazard Cryotransport Specimen Case"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.37,
+        0.08,
+        0.902
+      ],
+      "prop_id": "$SPECIMEN_CASE"
+    },
+    {
+      "name": "specimen_tray_e1",
+      "blender_name": "HERO_PROP_specimen_tray_e1",
+      "aliases": [
+        "specimen_tray_e1",
+        "White Specimen Tray 1"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.19,
+        -3.25,
+        0.67
+      ],
+      "prop_id": "specimen_tray_e1"
+    },
+    {
+      "name": "specimen_tray_e2",
+      "blender_name": "HERO_PROP_specimen_tray_e2",
+      "aliases": [
+        "specimen_tray_e2",
+        "Blue Lid Specimen Tray 2"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        2.0,
+        3.44,
+        0.67
+      ],
+      "prop_id": "specimen_tray_e2"
+    },
+    {
+      "name": "specimen_tray_e3",
+      "blender_name": "HERO_PROP_specimen_tray_e3",
+      "aliases": [
+        "specimen_tray_e3",
+        "White Specimen Tray 3"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.0,
+        3.44,
+        0.67
+      ],
+      "prop_id": "specimen_tray_e3"
+    },
+    {
+      "name": "sterile_bin_n1",
+      "blender_name": "HERO_PROP_sterile_bin_n1",
+      "aliases": [
+        "sterile_bin_n1",
+        "Sterile Supply Bin North-1"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.16,
+        1.598,
+        2.142
+      ],
+      "prop_id": "sterile_bin_n1"
+    },
+    {
+      "name": "sterile_bin_n2",
+      "blender_name": "HERO_PROP_sterile_bin_n2",
+      "aliases": [
+        "sterile_bin_n2",
+        "Sterile Supply Bin North-2"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.3,
+        1.102,
+        2.142
+      ],
+      "prop_id": "sterile_bin_n2"
+    },
+    {
+      "name": "sterile_bin_s1",
+      "blender_name": "HERO_PROP_sterile_bin_s1",
+      "aliases": [
+        "sterile_bin_s1",
+        "Sterile Supply Bin South-1"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.16,
+        -0.402,
+        2.142
+      ],
+      "prop_id": "sterile_bin_s1"
+    },
+    {
+      "name": "sterile_bin_s2",
+      "blender_name": "HERO_PROP_sterile_bin_s2",
+      "aliases": [
+        "sterile_bin_s2",
+        "Sterile Supply Bin South-2"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        3.3,
+        -0.898,
+        2.142
+      ],
+      "prop_id": "sterile_bin_s2"
+    }
+  ],
+  "dynamic_props": [
+    {
+      "prop_id": "KEYCARD_BADGE",
+      "blender_name": "Prop_KEYCARD_BADGE",
+      "location": [
+        0.35,
+        2.825,
+        0.922
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "LAPTOP_TERMINAL",
+      "blender_name": "Prop_LAPTOP_TERMINAL",
+      "location": [
+        -0.236,
+        0.607,
+        0.902
+      ],
+      "default_hidden": false
+    },
+    {
+      "prop_id": "SPECIMEN_CASE",
+      "blender_name": "Prop_SPECIMEN_CASE",
+      "location": [
+        0.37,
+        0.08,
+        0.902
+      ],
+      "default_hidden": false
+    }
+  ],
+  "wall_features": {
+    "north": "Clinical off-white epoxy wall panels with a wide 3.2m brushed-stainless-framed interior observation glass window (sill at 1.0m) over a built-in stainless workbench",
+    "south": "Sealed brushed stainless-steel airlock door with round porthole window and glowing wall keycard access panel offset east, stainless gowning/PPE locker cabinet offset west",
+    "east": "Tall brushed stainless-steel shelving racks stocked with amber and clear reagent bottles, sealed specimen trays, and sterile supply bins",
+    "west": "Wall-mounted dual environmental telemetry monitors displaying cleanroom pressure and particle graphs above a compact stainless biosafety cabinet/workstation"
+  },
+  "cameras": [
+    {
+      "name": "CAM_airlock_door_bench_east_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "airlock_door+bench_east",
+      "location": [
+        -1.458,
+        -1.539,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        -1.53
+      ]
+    },
+    {
+      "name": "CAM_airlock_door_bench_west_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "airlock_door+bench_west",
+      "location": [
+        -1.98,
+        -3.393,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        -0.816
+      ]
+    },
+    {
+      "name": "CAM_airlock_door_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "airlock_door",
+      "location": [
+        0.319,
+        -2.072,
+        1.449
+      ],
+      "rotation_euler_rad": [
+        1.666,
+        -0.0,
+        -2.225
+      ]
+    },
+    {
+      "name": "CAM_airlock_door_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "airlock_door",
+      "location": [
+        1.65,
+        -1.15,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_airlock_door_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "airlock_door",
+      "location": [
+        3.05,
+        -2.9,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_airlock_door_to_bench_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_east",
+      "location": [
+        1.018,
+        -3.362,
+        1.687
+      ],
+      "rotation_euler_rad": [
+        1.401,
+        -0.0,
+        -0.076
+      ]
+    },
+    {
+      "name": "CAM_airlock_door_to_bench_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_west",
+      "location": [
+        1.415,
+        -3.5,
+        1.674
+      ],
+      "rotation_euler_rad": [
+        1.441,
+        -0.0,
+        0.663
+      ]
+    },
+    {
+      "name": "CAM_bench_east_bench_standing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_east+bench_standing",
+      "location": [
+        2.635,
+        -2.719,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        -0.0,
+        0.887
+      ]
+    },
+    {
+      "name": "CAM_bench_east_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_east",
+      "location": [
+        0.607,
+        -1.124,
+        1.397
+      ],
+      "rotation_euler_rad": [
+        1.426,
+        -0.0,
+        -0.521
+      ]
+    },
+    {
+      "name": "CAM_bench_east_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_east",
+      "location": [
+        1.03,
+        -1.7,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_bench_east_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_east",
+      "location": [
+        -0.37,
+        0.05,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_bench_east_to_airlock_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "airlock_door",
+      "location": [
+        0.862,
+        0.48,
+        1.193
+      ],
+      "rotation_euler_rad": [
+        1.655,
+        -0.0,
+        -2.984
+      ]
+    },
+    {
+      "name": "CAM_bench_east_to_bench_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing",
+      "location": [
+        1.871,
+        0.142,
+        1.184
+      ],
+      "rotation_euler_rad": [
+        1.667,
+        -0.0,
+        2.326
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_bench_west_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing+bench_west",
+      "location": [
+        -3.3,
+        -2.231,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.449,
+        0.0,
+        -1.111
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing",
+      "location": [
+        -1.542,
+        -1.278,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -2.084
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing",
+      "location": [
+        -0.1,
+        -0.2,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_observation_counter_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing+observation_counter",
+      "location": [
+        -2.965,
+        0.34,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -1.656
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing",
+      "location": [
+        1.3,
+        -1.95,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_telemetry_wall_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing+telemetry_wall",
+      "location": [
+        -3.099,
+        -3.336,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -0.675
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_to_bench_east_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_east",
+      "location": [
+        -0.321,
+        -2.548,
+        1.696
+      ],
+      "rotation_euler_rad": [
+        1.378,
+        -0.0,
+        -0.552
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_to_bench_west_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_west",
+      "location": [
+        -0.515,
+        -2.524,
+        1.71
+      ],
+      "rotation_euler_rad": [
+        1.34,
+        -0.0,
+        0.3
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_to_observation_counter_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observation_counter",
+      "location": [
+        -0.787,
+        -2.364,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.538,
+        -0.0,
+        -0.172
+      ]
+    },
+    {
+      "name": "CAM_bench_standing_to_telemetry_wall_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "telemetry_wall",
+      "location": [
+        -0.248,
+        -2.543,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.521,
+        -0.0,
+        0.764
+      ]
+    },
+    {
+      "name": "CAM_bench_west_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_west",
+      "location": [
+        -0.966,
+        -1.192,
+        1.409
+      ],
+      "rotation_euler_rad": [
+        1.396,
+        -0.0,
+        0.268
+      ]
+    },
+    {
+      "name": "CAM_bench_west_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_west",
+      "location": [
+        -1.53,
+        -1.8,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_bench_west_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_west",
+      "location": [
+        -2.93,
+        -0.05,
+        1.2
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_bench_west_to_airlock_door_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "airlock_door",
+      "location": [
+        -1.878,
+        0.002,
+        1.206
+      ],
+      "rotation_euler_rad": [
+        1.633,
+        -0.0,
+        -2.295
+      ]
+    },
+    {
+      "name": "CAM_bench_west_to_bench_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing",
+      "location": [
+        -1.834,
+        0.172,
+        1.17
+      ],
+      "rotation_euler_rad": [
+        1.69,
+        0.0,
+        -2.531
+      ]
+    },
+    {
+      "name": "CAM_master_reverse",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        1.68,
+        3.15,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.422,
+        -0.0,
+        2.664
+      ]
+    },
+    {
+      "name": "CAM_master_wide",
+      "type": "WS",
+      "use_for": [
+        "establishing",
+        "master"
+      ],
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "",
+      "location": [
+        -2.94,
+        -3.15,
+        1.6
+      ],
+      "rotation_euler_rad": [
+        1.446,
+        -0.0,
+        -0.735
+      ]
+    },
+    {
+      "name": "CAM_observation_counter_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observation_counter",
+      "location": [
+        -0.763,
+        1.02,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -0.592
+      ]
+    },
+    {
+      "name": "CAM_observation_counter_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observation_counter",
+      "location": [
+        -0.25,
+        0.405,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        -0.142
+      ]
+    },
+    {
+      "name": "CAM_observation_counter_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observation_counter",
+      "location": [
+        -1.65,
+        2.155,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        -1.571
+      ]
+    },
+    {
+      "name": "CAM_observation_counter_telemetry_wall_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observation_counter+telemetry_wall",
+      "location": [
+        0.867,
+        -1.013,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        0.817
+      ]
+    },
+    {
+      "name": "CAM_observation_counter_to_bench_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing",
+      "location": [
+        -0.36,
+        2.637,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.538,
+        -0.0,
+        -3.139
+      ]
+    },
+    {
+      "name": "CAM_observation_counter_to_telemetry_wall_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "telemetry_wall",
+      "location": [
+        0.6,
+        2.21,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.532,
+        0.0,
+        2.286
+      ]
+    },
+    {
+      "name": "CAM_telemetry_wall_CU",
+      "type": "CU",
+      "use_for": [
+        "emotional_climax",
+        "revelation",
+        "isolation"
+      ],
+      "lens_mm": 65.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "telemetry_wall",
+      "location": [
+        -1.266,
+        0.484,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        2.227
+      ]
+    },
+    {
+      "name": "CAM_telemetry_wall_MCU",
+      "type": "MCU",
+      "use_for": [
+        "dialogue_exchange",
+        "reaction"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "telemetry_wall",
+      "location": [
+        -0.6,
+        -0.6,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        0.0,
+        1.429
+      ]
+    },
+    {
+      "name": "CAM_telemetry_wall_profile",
+      "type": "PROFILE",
+      "use_for": [
+        "thinking",
+        "transition",
+        "profile"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "telemetry_wall",
+      "location": [
+        -2.35,
+        -2.0,
+        1.58
+      ],
+      "rotation_euler_rad": [
+        1.571,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "CAM_telemetry_wall_to_bench_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "bench_standing",
+      "location": [
+        -2.951,
+        -0.381,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.521,
+        -0.0,
+        -2.113
+      ]
+    },
+    {
+      "name": "CAM_telemetry_wall_to_observation_counter_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "observation_counter",
+      "location": [
+        -2.366,
+        -0.952,
+        1.63
+      ],
+      "rotation_euler_rad": [
+        1.532,
+        -0.0,
+        -0.651
+      ]
+    }
+  ],
+  "camera_backdrops": {
+    "CAM_airlock_door_bench_east_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "east_pier_end",
+        "east_shelving_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_airlock_door_bench_west_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "ppe_locker_cabinet"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_airlock_door_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_airlock_door",
+        "east_pier_end",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_airlock_door_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_airlock_door",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_airlock_door_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "fire_extinguisher",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_airlock_door_to_bench_east_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_diagnostic_cart",
+        "lab_island",
+        "lab_stool_east",
+        "north_pier_end",
+        "north_sill",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_airlock_door_to_bench_west_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "biosafety_supply_box",
+        "island_evidence_bag",
+        "lab_island",
+        "north_pier",
+        "observation_workbench",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_east_bench_standing_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "lab_island",
+        "north_bench_microscope",
+        "telemetry_monitor_south",
+        "west_baseboard_end",
+        "west_pier_end",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_east_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_diagnostic_cart",
+        "east_shelving_north",
+        "north_pier_end",
+        "specimen_tray_e2"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_east_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end",
+        "observation_workbench",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_east_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "east_shelving_north",
+        "east_shelving_south",
+        "island_microscope"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_bench_east_to_airlock_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_airlock_door",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_east_to_bench_standing_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "ppe_locker_cabinet",
+        "south_pier",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_bench_standing_bench_west_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_shelving_north",
+        "east_shelving_south",
+        "lab_island",
+        "north_pier_end",
+        "sterile_bin_n2"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_standing_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_airlock_door",
+        "east_pier_end",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_standing_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "ppe_locker_cabinet",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_standing_observation_counter_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "east_shelving_north",
+        "east_shelving_south",
+        "specimen_case"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_standing_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "telemetry_monitor_south",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_standing_telemetry_wall_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_pier_end",
+        "east_shelving_north",
+        "lab_island",
+        "north_lintel",
+        "north_pier_end",
+        "north_sill"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_standing_to_bench_east_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_diagnostic_cart",
+        "east_pier_end",
+        "east_shelving_north",
+        "north_pier_end",
+        "observation_workbench",
+        "specimen_case"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_standing_to_bench_west_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier",
+        "north_sill",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bench_standing_to_observation_counter_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end",
+        "observation_workbench",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bench_standing_to_telemetry_wall_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "biosafety_hood",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_west_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier",
+        "north_sillbaseboard",
+        "observation_workbench",
+        "specimen_tray_e3",
+        "west_pier_end",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bench_west_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "lab_island",
+        "north_pier",
+        "north_sill",
+        "specimen_tray_e3",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_bench_west_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "east_shelving_north",
+        "east_shelving_south",
+        "island_evidence_bag",
+        "lab_island",
+        "laptop_terminal"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_bench_west_to_airlock_door_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "east_pier_end",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_bench_west_to_bench_standing_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_airlock_door",
+        "fire_extinguisher",
+        "south_lintel",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "biosafety_desk",
+        "door_airlock_door",
+        "island_microscope",
+        "south_pier",
+        "telemetry_monitor_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_shelving_south",
+        "island_microscope",
+        "north_pier_end",
+        "north_sill",
+        "sterile_bin_s1",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observation_counter_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier_end",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_observation_counter_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_observation_counter_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_pier_end",
+        "east_shelving_north",
+        "reagent_jar_e3",
+        "sterile_bin_n2"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observation_counter_telemetry_wall_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "biosafety_hood",
+        "north_pier",
+        "observation_workbench",
+        "telemetry_monitor_north",
+        "west_pier_end",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observation_counter_to_bench_standing_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_airlock_door",
+        "island_specimen_jar",
+        "ppe_locker_cabinet",
+        "south_pier"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_observation_counter_to_telemetry_wall_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "biosafety_supply_box",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_telemetry_wall_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_telemetry_wall_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "telemetry_monitor_south",
+        "west_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_telemetry_wall_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_pier",
+        "north_sill",
+        "west_pier_end",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_telemetry_wall_to_bench_standing_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "east_pier_end",
+        "south_pier",
+        "south_pier_end"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_telemetry_wall_to_observation_counter_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_pier_end",
+        "north_bench_microscope",
+        "north_pier_end",
+        "observation_workbench",
+        "window_observation_window"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": true,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject.",
+        "INTERIOR TWO-WAY OBSERVATION MIRROR: Render as dark silvered interior observation glass reflecting the room \u2014 NEVER as an exterior window or outdoor view."
+      ],
+      "primary_lighting": "daylight"
+    }
+  },
+  "explicit_dimensions": true
+}

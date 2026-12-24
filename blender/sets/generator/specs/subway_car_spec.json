@@ -7,57 +7,58 @@
     9.0,
     2.6
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Brushed stainless steel subway cabin interior with cockpit or cab bulkhead",
-    "south": "Brushed stainless steel subway cabin interior with aft galley or end doors",
-    "east": "Brushed stainless steel subway cabin interior with window apertures",
-    "west": "Brushed stainless steel subway cabin interior with window apertures"
+    "north": "Brushed stainless steel subway car end bulkhead with centered inter-car connecting door and narrow dark window",
+    "south": "Brushed stainless steel subway car end bulkhead with centered inter-car connecting door and narrow dark window",
+    "east": "Brushed stainless steel side wall with two sliding double door openings and dark tunnel-facing windows above longitudinal bench seats",
+    "west": "Brushed stainless steel side wall with two sliding double door openings and dark tunnel-facing windows above longitudinal bench seats"
   },
   "zones": [
     {
-      "id": "window_seat_W_zone",
+      "id": "seated_W_S_zone",
       "posture": "seated",
-      "furniture": "passenger seats chair",
-      "facing": "north",
-      "wall": "south",
+      "furniture": "bench",
+      "facing": "east",
+      "wall": "west",
       "role": "passenger",
-      "description": "Seated in the west window seat looking forward or turning to the window."
+      "description": "Seated on the west longitudinal bench facing east across the aisle."
     },
     {
-      "id": "aisle_seat_W_zone",
+      "id": "seated_W_N_zone",
       "posture": "seated",
-      "furniture": "passenger seats chair",
-      "facing": "north",
-      "wall": "south",
+      "furniture": "bench",
+      "facing": "east",
+      "wall": "west",
       "role": "passenger",
-      "description": "Seated in west aisle seat with direct sightline down the aisle."
+      "description": "Seated on the north-west longitudinal bench facing east across the aisle."
     },
     {
-      "id": "window_seat_E_zone",
+      "id": "seated_E_S_zone",
       "posture": "seated",
-      "furniture": "passenger seats chair",
-      "facing": "north",
-      "wall": "south",
+      "furniture": "bench",
+      "facing": "west",
+      "wall": "east",
       "role": "passenger",
-      "description": "Seated in the east window seat."
+      "description": "Seated on the east longitudinal bench facing west across the aisle."
     },
     {
-      "id": "aisle_seat_E_zone",
+      "id": "seated_E_N_zone",
       "posture": "seated",
-      "furniture": "passenger seats chair",
-      "facing": "north",
-      "wall": "south",
+      "furniture": "bench",
+      "facing": "west",
+      "wall": "east",
       "role": "passenger",
-      "description": "Seated in east aisle seat."
+      "description": "Seated on the north-east longitudinal bench facing west across the aisle."
     },
     {
       "id": "in_aisle_standing_zone",
       "posture": "standing",
       "furniture": "floor area",
       "facing": "north",
-      "wall": "south",
+      "wall": "center",
       "role": "transit",
-      "description": "Standing in the narrow central aisle between seat rows."
+      "description": "Standing in the central aisle beside vertical stainless grab poles."
     },
     {
       "id": "door_threshold_zone",
@@ -66,41 +67,34 @@
       "facing": "north",
       "wall": "south",
       "role": "entrance",
-      "description": "At the aft entrance/galley threshold."
-    },
-    {
-      "id": "seated_W_S_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "seated_W_mid_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the south inter-car bulkhead door threshold."
     }
   ],
   "hero_props": [
     {
       "id": "$PASSENGER_BRIEFCASE",
-      "placement_type": "floor",
-      "zone": "window_seat_W_zone",
-      "surface": "cabin_floor",
+      "placement_type": "surface",
+      "zone": "seated_W_S_zone",
+      "surface": "bench_west",
       "character": null,
-      "prompt": "Leather attach\u00e9 case stowed beneath seat",
+      "prompt": "Worn dark leather attaché briefcase resting on the stainless subway bench",
       "role": "solving_clue"
+    },
+    {
+      "id": "$TRANSIT_NEWSPAPER",
+      "placement_type": "surface",
+      "zone": "seated_E_N_zone",
+      "surface": "bench_east",
+      "character": null,
+      "prompt": "Folded late-edition tabloid newspaper left behind on the east bench",
+      "role": "atmosphere"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching cool fluorescent"
+    "ambient": "0.25 lux cool steel tunnel ambient",
+    "key": "0.85 lux harsh overhead fluorescent strip fixtures running length of car",
+    "fill": "0.35 lux cool metallic bounce off brushed stainless walls",
+    "practical": "Twin ceiling fluorescent light strips and subtle red door-indicator lamps"
   },
   "compatible_archetypes": [
     "public_transport_row_seating",
@@ -109,7 +103,7 @@
     "walking_corridor_2p"
   ],
   "cinematic_trope": "transit_cabin",
-  "lighting_preset": "subway_car",
+  "lighting_preset": "cold_fluorescent_overhead",
   "dressing_kits": [
     "subway_car_kit",
     "architectural_trim"

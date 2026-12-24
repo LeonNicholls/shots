@@ -1,0 +1,129 @@
+{
+  "set_id": "conference_boardroom",
+  "slug": "INT. CONFERENCE BOARDROOM - DAY",
+  "description": "Conference Boardroom — 7.5m × 8.5m × 3.2m. Modern corporate glass-walled executive meeting room for board votes, M&A negotiations, legal depositions, hospital morbidity conferences, and whistleblower confrontations.\n\nLayout (origin at floor center, long axis north-south):\n  - Floor: dark charcoal low-pile commercial carpet (dark anchor for contrast)\n  - North wall: warm walnut acoustic slat/panel wall with a wide wall-mounted dark-bezel presentation display/whiteboard centered at z=1.6m and a low walnut credenza (2.2m × 0.45m × 0.78m) beneath it\n  - South wall: walnut acoustic panel wall with double glass-and-walnut entrance doors offset east (x=+1.8m) and a narrow coffee/hospitality credenza offset west\n  - East wall: floor-to-ceiling tinted glass skyscraper window (4.5m wide, z=0.15m to 2.95m) with soft daylight city skyline backdrop beyond\n  - West wall: frosted-glass interior corridor partition with dark bronze/black aluminum mullions\n  - Center table: rectangular walnut conference table (1.4m × 4.2m × 0.75m, long axis N-S) centered at (0, 0, 0)\n  - Chairs: 6 dark leather swivel executive chairs — 1 at north head facing south, 1 at south head facing north, 2 along west edge facing east, 2 along east edge facing west\n  - Ceiling: matte off-white acoustic ceiling with recessed linear LED troffers\n\nMaterials:\n  - Floor: dark charcoal carpet\n  - Table & credenzas: warm dark walnut wood\n  - Chairs: dark charcoal/black leather with matte black/chrome swivel bases\n  - East window: clear tinted glass overlooking bright overcast/daylight city skyline\n  - West wall: translucent frosted glass framed in matte bronze mullions\n\nAction zones (7):\n  - board_head_zone (seated, north head facing south — CEO/chairperson)\n  - board_west_seat_zone (seated, west side facing east — opposing executive/counsel)\n  - board_east_seat_zone (seated, east side facing west — board member silhouetted against skyline)\n  - board_south_seat_zone (seated, south head facing north — challenger/presenter target)\n  - presenter_screen_zone (standing, north wall beside display facing south)\n  - window_overlook_zone (standing, east glass wall facing west/outward)\n  - door_zone (standing, south-east double doors facing north)",
+  "dimensions_m": [
+    7.5,
+    8.5,
+    3.2
+  ],
+  "explicit_dimensions": true,
+  "walls": {
+    "north": "Warm walnut acoustic paneled wall with wide wall-mounted flat-screen presentation display centered above a low walnut credenza",
+    "south": "Warm walnut acoustic paneled wall with double walnut-and-glass entrance doors offset east and a narrow coffee credenza offset west",
+    "east": "Floor-to-ceiling tinted glass skyscraper window (4.5m wide) overlooking a daylight city skyline",
+    "west": "Frosted-glass interior corridor partition framed in dark bronze mullions"
+  },
+  "zones": [
+    {
+      "id": "board_head_zone",
+      "posture": "seated",
+      "furniture": "conference chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "authority",
+      "description": "Seated at the north head of the conference table commanding the room, facing south toward the table and doors."
+    },
+    {
+      "id": "board_west_seat_zone",
+      "posture": "seated",
+      "furniture": "conference chair",
+      "facing": "east",
+      "wall": "west",
+      "role": "participant",
+      "description": "Seated along the west side of the conference table facing east toward the skyline window."
+    },
+    {
+      "id": "board_east_seat_zone",
+      "posture": "seated",
+      "furniture": "conference chair",
+      "facing": "west",
+      "wall": "east",
+      "role": "participant",
+      "description": "Seated along the east side of the conference table with the city skyline window behind, facing west."
+    },
+    {
+      "id": "board_south_seat_zone",
+      "posture": "seated",
+      "furniture": "conference chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "participant",
+      "description": "Seated at the south head of the conference table facing north toward the chairperson and display."
+    },
+    {
+      "id": "presenter_screen_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "presenter",
+      "description": "Standing beside the north presentation display addressing the table."
+    },
+    {
+      "id": "window_overlook_zone",
+      "posture": "standing",
+      "furniture": "window sill area",
+      "facing": "west",
+      "wall": "east",
+      "role": "observer",
+      "description": "Standing at the east floor-to-ceiling glass window overlooking the city skyline."
+    },
+    {
+      "id": "door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the south-east double glass-and-walnut entrance doors entering or exiting the boardroom."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$SPEAKERPHONE",
+      "placement_type": "surface",
+      "zone": "board_head_zone",
+      "surface": "conference_table",
+      "character": null,
+      "prompt": "Sleek matte-black triangular corporate conference speakerphone with green mute LED indicator at center of walnut table",
+      "role": "plot_device"
+    },
+    {
+      "id": "$AUDIT_LEDGER",
+      "placement_type": "surface",
+      "zone": "board_west_seat_zone",
+      "surface": "conference_table",
+      "character": null,
+      "prompt": "Thick bound financial audit binder opened to spreadsheet tabs beside a black fountain pen and yellow legal pad",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$WATER_CARAFE",
+      "placement_type": "surface",
+      "zone": "board_east_seat_zone",
+      "surface": "conference_table",
+      "character": null,
+      "prompt": "Clear glass water carafe on a dark cork tray flanked by four clean lowball tumblers",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.35 lux cool daylight bounce",
+    "key": "0.95 lux natural city daylight pouring from east floor-to-ceiling glass window",
+    "fill": "0.45 lux soft overhead recessed linear LED troffer fill",
+    "practical": "Motivated subtle glow from north wall presentation screen and recessed ceiling fixtures"
+  },
+  "compatible_archetypes": [
+    "table_seated_3_to_6p",
+    "interview_table_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "cinematic_trope": "executive_office",
+  "lighting_preset": "city_daylight_office",
+  "dressing_kits": [
+    "executive_office_kit",
+    "architectural_trim"
+  ]
+}

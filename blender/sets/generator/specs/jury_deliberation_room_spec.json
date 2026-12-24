@@ -1,0 +1,129 @@
+{
+  "set_id": "jury_deliberation_room",
+  "slug": "INT. JURY DELIBERATION ROOM - DAY",
+  "description": "Jury Deliberation Room — 7.0m × 8.0m × 3.0m. Institutional civic deliberation room attached to a courthouse where verdicts deadlock, exhibits are spread out, tempers flare, and lone holdouts refuse to fold.\n\nLayout (origin at floor center, long axis north-south):\n  - Floor: worn muted oak wood/institutional linoleum tile (mid-dark grounded anchor)\n  - North wall: off-white painted plaster above medium-oak wainscoting, centered cork evidence board (2.0m × 1.2m) and a round institutional wall clock above it\n  - South wall: heavy solid oak courtroom door offset west with brass push plate/handle, and a modest coffee sideboard cabinet (1.5m × 0.45m × 0.85m) against the east half\n  - East wall: two tall double-hung civic windows fitted with pale horizontal venetian blinds overlooking an overcast civic courtyard\n  - West wall: oak wainscoting with framed court rules plaque and sturdy oak/metal shelving unit holding labeled banker/exhibit boxes\n  - Center table: sturdy rectangular oak deliberation table (1.2m × 3.6m × 0.75m, long axis N-S) centered at (0, 0, 0)\n  - Chairs: 6 simple wooden civic chairs — 1 at north head facing south, 1 at south head facing north, 2 along west edge facing east, 2 along east edge facing west\n  - Ceiling: matte off-white acoustic drop ceiling with two recessed cool-white fluorescent panel fixtures\n\nMaterials:\n  - Floor: worn muted oak/linoleum\n  - Wainscoting, door, table, chairs: medium-warm institutional oak wood\n  - Upper walls: aged off-white painted plaster\n  - Evidence board: tan cork with wood frame and pinned index notes/photos\n  - Blinds: muted cream aluminum venetian blinds\n\nAction zones (7):\n  - juror_head_zone (seated, north head facing south — foreperson)\n  - juror_west_seat_zone (seated, west side facing east — juror)\n  - juror_east_seat_zone (seated, east side facing west — juror backlit by blinds)\n  - juror_south_seat_zone (seated, south head facing north — holdout juror)\n  - evidence_board_zone (standing, north wall before cork board facing south/board)\n  - window_pacing_zone (standing, east windows beside venetian blinds)\n  - door_bailiff_zone (standing, south-west solid oak courtroom door)",
+  "dimensions_m": [
+    7.0,
+    8.0,
+    3.0
+  ],
+  "explicit_dimensions": true,
+  "walls": {
+    "north": "Aged off-white plaster over oak wainscoting with large cork evidence board and round institutional wall clock",
+    "south": "Heavy solid oak courtroom door offset west and a modest coffee sideboard cabinet offset east",
+    "east": "Two tall double-hung windows with horizontal venetian blinds overlooking an overcast civic courtyard",
+    "west": "Oak wainscoting with framed court rules plaque and shelving unit stacked with cardboard exhibit boxes"
+  },
+  "zones": [
+    {
+      "id": "juror_head_zone",
+      "posture": "seated",
+      "furniture": "wooden chair",
+      "facing": "south",
+      "wall": "north",
+      "role": "authority",
+      "description": "Seated at the north head of the oak table as jury foreperson facing south."
+    },
+    {
+      "id": "juror_west_seat_zone",
+      "posture": "seated",
+      "furniture": "wooden chair",
+      "facing": "east",
+      "wall": "west",
+      "role": "participant",
+      "description": "Seated on the west side of the oak table facing east across the exhibits."
+    },
+    {
+      "id": "juror_east_seat_zone",
+      "posture": "seated",
+      "furniture": "wooden chair",
+      "facing": "west",
+      "wall": "east",
+      "role": "participant",
+      "description": "Seated on the east side of the oak table in front of the venetian blinds facing west."
+    },
+    {
+      "id": "juror_south_seat_zone",
+      "posture": "seated",
+      "furniture": "wooden chair",
+      "facing": "north",
+      "wall": "south",
+      "role": "participant",
+      "description": "Seated at the south head of the oak table as the holdout juror facing north."
+    },
+    {
+      "id": "evidence_board_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "north",
+      "role": "presenter",
+      "description": "Standing by the north cork evidence board reviewing pinned photos and notes."
+    },
+    {
+      "id": "window_pacing_zone",
+      "posture": "standing",
+      "furniture": "window sill area",
+      "facing": "west",
+      "wall": "east",
+      "role": "observer",
+      "description": "Standing beside the tall east windows with venetian blinds overlooking the courtyard."
+    },
+    {
+      "id": "door_bailiff_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the heavy solid oak courtroom door knocking or handing notes to the bailiff."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$VERDICT_SLIP",
+      "placement_type": "surface",
+      "zone": "juror_head_zone",
+      "surface": "deliberation_table",
+      "character": null,
+      "prompt": "Folded white official court verdict form on a wooden clipboard beside a blue ballpoint pen",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$SEALED_EXHIBIT_BOX",
+      "placement_type": "surface",
+      "zone": "juror_west_seat_zone",
+      "surface": "deliberation_table",
+      "character": null,
+      "prompt": "Open tan cardboard court exhibit banker box with red evidence tape and protruding labeled manila folders",
+      "role": "solving_clue"
+    },
+    {
+      "id": "$COFFEE_CARAFE",
+      "placement_type": "surface",
+      "zone": "juror_south_seat_zone",
+      "surface": "coffee_sideboard",
+      "character": null,
+      "prompt": "Institutional glass coffee carafe half-full beside a stack of plain paper cups and wooden stir sticks",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.3 lux cool overcast civic fill",
+    "key": "0.8 lux diffused daylight striped through east venetian blinds",
+    "fill": "0.45 lux institutional overhead fluorescent troffers",
+    "practical": "Flat neutral civic fluorescent panels balancing daylight blinds"
+  },
+  "compatible_archetypes": [
+    "table_seated_3_to_6p",
+    "interview_table_2p",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "cinematic_trope": "courtroom",
+  "lighting_preset": "fluorescent_office",
+  "dressing_kits": [
+    "courtroom_main_kit",
+    "architectural_trim"
+  ]
+}

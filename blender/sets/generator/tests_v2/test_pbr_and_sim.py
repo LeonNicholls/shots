@@ -269,6 +269,23 @@ class TestPbrAndSim(unittest.TestCase):
         self.assertIn("slate blue tone", slate_wall)
         self.assertIn("base color rgb (25%, 35%, 45%)", slate_wall)
 
+    def test_clean_surface_style_strips_multi_wall_cardinal_clauses(self) -> None:
+        self.assertEqual(
+            pbr_textures._clean_surface_style(
+                "wall",
+                "exposed warm orange-brown brick on north wall, off-white plaster on east, west and south walls",
+            ),
+            "exposed warm orange-brown brick",
+        )
+        self.assertEqual(
+            pbr_textures._clean_surface_style("wall", "exposed brick north, plaster other"),
+            "exposed brick",
+        )
+        self.assertEqual(
+            pbr_textures._clean_surface_style("wall", "cream_silk_over_walnut_wainscoting"),
+            "cream_silk_over_walnut_wainscoting",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

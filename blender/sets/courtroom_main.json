@@ -40,6 +40,12 @@
         "single_seated",
         "two_shot_seated",
         "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -1.8,
+        0.55,
+        0.0
       ]
     },
     {
@@ -53,6 +59,12 @@
         "two_shot_seated",
         "at_podium",
         "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        4.9,
+        0.3
       ]
     },
     {
@@ -65,6 +77,12 @@
         "single_seated",
         "two_shot_seated",
         "face_to_face_OTS_2P"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        1.8,
+        0.55,
+        0.0
       ]
     },
     {
@@ -80,6 +98,12 @@
         "at_counsel_table",
         "defense_position",
         "defendant_seated"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.4,
+        0.55,
+        0.0
       ]
     },
     {
@@ -94,6 +118,12 @@
         "in_courtroom",
         "face_to_face_OTS_2P",
         "judge_position"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        4.9,
+        0.3
       ]
     },
     {
@@ -109,21 +139,30 @@
         "at_counsel_table",
         "defense_position",
         "lawyer_seated"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.2,
+        0.55,
+        0.0
       ]
     },
     {
       "name": "ACTOR_LECTERN_zone",
       "blender_name": "ACTOR_LECTERN",
       "aliases": [
-        "ACTOR_LECTERN",
-        "lectern_zone"
+        "ACTOR_LECTERN"
       ],
       "archetype_tags": [
         "single_close",
         "at_lectern",
-        "behind_podium",
-        "single_standing",
-        "interior_standing"
+        "behind_podium"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        2.2,
+        0.0
       ]
     },
     {
@@ -139,6 +178,12 @@
         "face_to_face_OTS_2P",
         "at_counsel_table",
         "prosecution_position"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.8,
+        0.55,
+        0.0
       ]
     },
     {
@@ -150,6 +195,12 @@
       "archetype_tags": [
         "single_standing",
         "at_podium"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        2.2,
+        0.0
       ]
     },
     {
@@ -164,66 +215,12 @@
         "in_courtroom",
         "face_to_face_OTS_2P",
         "witness_position"
-      ]
-    },
-    {
-      "name": "anchor_cam_CAM_master_diagonal_zone",
-      "blender_name": "anchor_cam_CAM_master_diagonal",
-      "aliases": [
-        "anchor_cam_CAM_master_diagonal"
       ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_cam_CAM_master_reverse_zone",
-      "blender_name": "anchor_cam_CAM_master_reverse",
-      "aliases": [
-        "anchor_cam_CAM_master_reverse"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_cam_CAM_master_wide_zone",
-      "blender_name": "anchor_cam_CAM_master_wide",
-      "aliases": [
-        "anchor_cam_CAM_master_wide"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_target_CAM_master_diagonal_zone",
-      "blender_name": "anchor_target_CAM_master_diagonal",
-      "aliases": [
-        "anchor_target_CAM_master_diagonal"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_target_CAM_master_reverse_zone",
-      "blender_name": "anchor_target_CAM_master_reverse",
-      "aliases": [
-        "anchor_target_CAM_master_reverse"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "anchor_target_CAM_master_wide_zone",
-      "blender_name": "anchor_target_CAM_master_wide",
-      "aliases": [
-        "anchor_target_CAM_master_wide"
-      ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 180.0,
+      "location": [
+        -2.6,
+        4.65,
+        0.15
       ]
     },
     {
@@ -236,6 +233,12 @@
         "single_standing",
         "interior_standing",
         "chambers_entrance"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -3.5,
+        5.5,
+        0.0
       ]
     },
     {
@@ -253,6 +256,12 @@
         "defendant_seated",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.4,
+        0.55,
+        0.0
       ]
     },
     {
@@ -270,6 +279,12 @@
         "lawyer_seated",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.2,
+        0.55,
+        0.0
       ]
     },
     {
@@ -287,6 +302,12 @@
         "defendant_seated",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -1.8,
+        0.55,
+        0.0
       ]
     },
     {
@@ -300,6 +321,12 @@
         "two_shot_seated",
         "in_courtroom",
         "gallery_seating"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        -2.5,
+        -1.65,
+        0.0
       ]
     },
     {
@@ -315,6 +342,12 @@
         "face_to_face_OTS_2P",
         "judge_position",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        4.9,
+        0.3
       ]
     },
     {
@@ -328,6 +361,12 @@
         "two_shot_seated",
         "in_courtroom",
         "at_jury_box"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        3.95,
+        2.5,
+        0.2
       ]
     },
     {
@@ -343,6 +382,12 @@
         "at_jury_box",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        3.25,
+        2.5,
+        0.0
       ]
     },
     {
@@ -357,6 +402,12 @@
         "behind_podium",
         "single_standing",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        2.2,
+        0.0
       ]
     },
     {
@@ -373,6 +424,12 @@
         "prosecution_position",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 0.0,
+      "location": [
+        1.8,
+        0.55,
+        0.0
       ]
     },
     {
@@ -385,36 +442,12 @@
         "single_standing",
         "interior_standing",
         "entry_arrival"
-      ]
-    },
-    {
-      "name": "surface_defense_table_zone",
-      "blender_name": "surface_defense_table",
-      "aliases": [
-        "surface_defense_table"
       ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "surface_judge_bench_zone",
-      "blender_name": "surface_judge_bench",
-      "aliases": [
-        "surface_judge_bench"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "surface_prosecution_table_zone",
-      "blender_name": "surface_prosecution_table",
-      "aliases": [
-        "surface_prosecution_table"
-      ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -5.5,
+        0.0
       ]
     },
     {
@@ -427,46 +460,12 @@
         "single_standing",
         "interior_standing",
         "pacing_cross_exam"
-      ]
-    },
-    {
-      "name": "Window_West_1_Backdrop_Anchor_zone",
-      "blender_name": "Window_West_1_Backdrop_Anchor",
-      "aliases": [
-        "Window_West_1_Backdrop_Anchor"
       ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "Window_West_1_Blinds_Anchor_zone",
-      "blender_name": "Window_West_1_Blinds_Anchor",
-      "aliases": [
-        "Window_West_1_Blinds_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "Window_West_2_Backdrop_Anchor_zone",
-      "blender_name": "Window_West_2_Backdrop_Anchor",
-      "aliases": [
-        "Window_West_2_Backdrop_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
-      ]
-    },
-    {
-      "name": "Window_West_2_Blinds_Anchor_zone",
-      "blender_name": "Window_West_2_Blinds_Anchor",
-      "aliases": [
-        "Window_West_2_Blinds_Anchor"
-      ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 90.0,
+      "location": [
+        0.5,
+        1.8,
+        0.0
       ]
     },
     {
@@ -482,6 +481,12 @@
         "face_to_face_OTS_2P",
         "witness_position",
         "interior_standing"
+      ],
+      "facing_deg": 180.0,
+      "location": [
+        -2.6,
+        4.65,
+        0.15
       ]
     }
   ],
@@ -511,7 +516,7 @@
   },
   "cameras": [
     {
-      "name": "CAM_ACTOR_A_ACTOR_LECTERN_two_shot",
+      "name": "CAM_ACTOR_A_ACTOR_B_two_shot",
       "type": "2S",
       "use_for": [
         "dialogue_exchange",
@@ -519,16 +524,16 @@
       ],
       "lens_mm": 35.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_A+ACTOR_LECTERN",
+      "target_zone": "ACTOR_A+ACTOR_B",
       "location": [
-        -2.792,
-        3.439,
-        1.73
+        0.0,
+        3.35,
+        1.35
       ],
       "rotation_euler_rad": [
-        1.372,
+        1.517,
         0.0,
-        -2.4
+        3.142
       ]
     },
     {
@@ -543,14 +548,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_A",
       "location": [
-        -1.006,
-        1.576,
-        1.184
+        -0.45,
+        0.77,
+        1.2
       ],
       "rotation_euler_rad": [
-        1.248,
-        -0.0,
-        2.483
+        1.571,
+        0.0,
+        1.732
       ]
     },
     {
@@ -566,7 +571,7 @@
       "location": [
         -0.05,
         0.3,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -588,7 +593,7 @@
       "location": [
         -1.8,
         -1.1,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -597,7 +602,7 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_A_to_ACTOR_LECTERN_OTS",
+      "name": "CAM_ACTOR_A_to_ACTOR_B_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -605,16 +610,37 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_LECTERN",
+      "target_zone": "ACTOR_B",
       "location": [
-        -2.384,
-        0.557,
-        0.655
+        -2.25,
+        0.95,
+        1.25
       ],
       "rotation_euler_rad": [
-        1.848,
+        1.534,
         -0.0,
-        -0.967
+        -1.669
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_ACTOR_LECTERN_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+ACTOR_LECTERN",
+      "location": [
+        2.8,
+        3.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.424,
+        -0.0,
+        1.571
       ]
     },
     {
@@ -661,6 +687,48 @@
       ]
     },
     {
+      "name": "CAM_ACTOR_ACTOR_jury_front_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+jury_front",
+      "location": [
+        3.288,
+        5.65,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.483,
+        -0.0,
+        2.435
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_lectern_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR+lectern",
+      "location": [
+        2.8,
+        3.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.424,
+        -0.0,
+        1.571
+      ]
+    },
+    {
       "name": "CAM_ACTOR_ACTOR_MCU",
       "type": "MCU",
       "use_for": [
@@ -704,6 +772,27 @@
       ]
     },
     {
+      "name": "CAM_ACTOR_ACTOR_to_ACTOR_LECTERN_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN",
+      "location": [
+        0.4,
+        5.342,
+        1.013
+      ],
+      "rotation_euler_rad": [
+        -1.424,
+        3.142,
+        -0.127
+      ]
+    },
+    {
       "name": "CAM_ACTOR_ACTOR_to_ACTOR_SPEAKER_OTS",
       "type": "OTS",
       "use_for": [
@@ -725,24 +814,45 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_B_ACTOR_DEFENDANT_two_shot",
-      "type": "2S",
+      "name": "CAM_ACTOR_ACTOR_to_jury_front_OTS",
+      "type": "OTS",
       "use_for": [
         "dialogue_exchange",
-        "establishing"
+        "confrontation"
       ],
-      "lens_mm": 35.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_B+ACTOR_DEFENDANT",
+      "target_zone": "jury_front",
       "location": [
-        0.2,
-        -2.25,
-        0.9
+        -0.124,
+        5.489,
+        1.083
       ],
       "rotation_euler_rad": [
-        1.517,
+        1.575,
         -0.0,
-        0.0
+        -2.296
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_ACTOR_to_lectern_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern",
+      "location": [
+        0.4,
+        5.342,
+        1.013
+      ],
+      "rotation_euler_rad": [
+        -1.424,
+        3.142,
+        -0.127
       ]
     },
     {
@@ -753,18 +863,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_B",
       "location": [
-        0.45,
-        0.33,
-        0.75
+        0.933,
+        1.079,
+        1.409
       ],
       "rotation_euler_rad": [
-        1.571,
-        -0.0,
-        -1.409
+        1.368,
+        0.0,
+        -2.118
       ]
     },
     {
@@ -780,7 +890,7 @@
       "location": [
         0.05,
         0.8,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -802,16 +912,16 @@
       "location": [
         1.8,
         2.2,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        3.142
+        -1.571,
+        3.142,
+        -0.0
       ]
     },
     {
-      "name": "CAM_ACTOR_B_to_ACTOR_DEFENDANT_OTS",
+      "name": "CAM_ACTOR_B_to_ACTOR_A_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -819,16 +929,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_DEFENDANT",
+      "target_zone": "ACTOR_A",
       "location": [
         2.25,
-        0.15,
-        0.8
+        0.95,
+        1.25
       ],
       "rotation_euler_rad": [
-        1.53,
-        -0.0,
-        1.462
+        1.534,
+        0.0,
+        1.669
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_to_well_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "well_pacing",
+      "location": [
+        1.84,
+        -0.044,
+        1.157
+      ],
+      "rotation_euler_rad": [
+        1.711,
+        0.0,
+        0.629
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_B_well_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_B+well_pacing",
+      "location": [
+        -0.766,
+        -0.818,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.448,
+        0.0,
+        -0.766
       ]
     },
     {
@@ -843,14 +995,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_DEFENDANT",
       "location": [
-        -0.05,
-        0.33,
-        0.75
+        -1.25,
+        1.7,
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        1.409
+        -0.0,
+        3.012
       ]
     },
     {
@@ -866,7 +1018,7 @@
       "location": [
         -1.15,
         2.3,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -888,7 +1040,7 @@
       "location": [
         0.25,
         0.55,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -897,28 +1049,7 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_DEFENDANT_to_ACTOR_B_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_B",
-      "location": [
-        -1.85,
-        0.15,
-        0.8
-      ],
-      "rotation_euler_rad": [
-        1.53,
-        0.0,
-        -1.462
-      ]
-    },
-    {
-      "name": "CAM_ACTOR_JUDGE_ACTOR_WITNESS_two_shot",
+      "name": "CAM_ACTOR_JUDGE_ACTOR_LECTERN_two_shot",
       "type": "2S",
       "use_for": [
         "dialogue_exchange",
@@ -926,16 +1057,37 @@
       ],
       "lens_mm": 35.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_JUDGE+ACTOR_WITNESS",
+      "target_zone": "ACTOR_JUDGE+ACTOR_LECTERN",
       "location": [
-        -1.032,
-        1.988,
-        1.2
+        2.8,
+        3.55,
+        1.73
       ],
       "rotation_euler_rad": [
-        1.491,
+        1.424,
         -0.0,
-        0.096
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_ACTOR_SPEAKER_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE+ACTOR_SPEAKER",
+      "location": [
+        2.8,
+        3.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.424,
+        -0.0,
+        1.571
       ]
     },
     {
@@ -950,14 +1102,56 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_JUDGE",
       "location": [
-        -1.321,
-        4.552,
-        0.973
+        0.22,
+        3.575,
+        1.31
       ],
       "rotation_euler_rad": [
-        1.627,
+        1.38,
         0.0,
-        -1.313
+        0.165
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_jury_front_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE+jury_front",
+      "location": [
+        3.288,
+        5.65,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.483,
+        -0.0,
+        2.435
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_lectern_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE+lectern",
+      "location": [
+        2.8,
+        3.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.424,
+        -0.0,
+        1.571
       ]
     },
     {
@@ -1004,7 +1198,7 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_JUDGE_to_ACTOR_WITNESS_OTS",
+      "name": "CAM_ACTOR_JUDGE_to_ACTOR_LECTERN_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1012,16 +1206,100 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_WITNESS",
+      "target_zone": "ACTOR_LECTERN",
       "location": [
-        0.485,
-        4.545,
-        1.126
+        0.4,
+        5.342,
+        1.013
       ],
       "rotation_euler_rad": [
-        1.466,
-        0.0,
-        1.537
+        -1.424,
+        3.142,
+        -0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_to_ACTOR_SPEAKER_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER",
+      "location": [
+        0.4,
+        5.342,
+        1.013
+      ],
+      "rotation_euler_rad": [
+        -1.424,
+        3.142,
+        -0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_to_jury_front_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front",
+      "location": [
+        -0.124,
+        5.489,
+        1.083
+      ],
+      "rotation_euler_rad": [
+        1.575,
+        -0.0,
+        -2.296
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_JUDGE_to_lectern_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern",
+      "location": [
+        0.4,
+        5.342,
+        1.013
+      ],
+      "rotation_euler_rad": [
+        -1.424,
+        3.142,
+        -0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LAWYER_ACTOR_WITNESS_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LAWYER+ACTOR_WITNESS",
+      "location": [
+        -4.15,
+        2.328,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.403,
+        -0.0,
+        -1.417
       ]
     },
     {
@@ -1032,39 +1310,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_LAWYER",
       "location": [
-        -1.25,
-        0.77,
-        0.75
+        -2.55,
+        1.869,
+        1.102
       ],
       "rotation_euler_rad": [
-        1.571,
-        -0.0,
-        1.798
-      ]
-    },
-    {
-      "name": "CAM_ACTOR_LAWYER_defense_defendant_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_LAWYER+defense_defendant",
-      "location": [
-        -1.8,
-        2.35,
-        0.9
-      ],
-      "rotation_euler_rad": [
-        1.488,
+        1.643,
         0.0,
-        3.142
+        -2.882
       ]
     },
     {
@@ -1080,7 +1337,7 @@
       "location": [
         -1.95,
         2.3,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1102,7 +1359,7 @@
       "location": [
         -0.55,
         0.55,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1111,7 +1368,7 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_LAWYER_to_defense_defendant_OTS",
+      "name": "CAM_ACTOR_LAWYER_to_ACTOR_WITNESS_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1119,16 +1376,79 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "defense_defendant",
+      "target_zone": "ACTOR_WITNESS",
       "location": [
-        -2.65,
-        0.95,
-        0.8
+        -2.555,
+        0.064,
+        1.283
       ],
       "rotation_euler_rad": [
-        1.457,
+        1.466,
         -0.0,
-        -1.88
+        0.01
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LAWYER_to_witness_stand_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        -2.555,
+        0.064,
+        1.283
+      ],
+      "rotation_euler_rad": [
+        1.466,
+        -0.0,
+        0.01
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LAWYER_witness_stand_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LAWYER+witness_stand",
+      "location": [
+        -4.15,
+        2.328,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.403,
+        -0.0,
+        -1.417
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_ACTOR_WITNESS_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN+ACTOR_WITNESS",
+      "location": [
+        -3.22,
+        1.387,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.398,
+        0.0,
+        -0.756
       ]
     },
     {
@@ -1143,14 +1463,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_LECTERN",
       "location": [
-        -1.091,
-        1.498,
-        1.146
+        -1.116,
+        2.949,
+        1.328
       ],
       "rotation_euler_rad": [
-        1.894,
-        -0.0,
-        -0.999
+        1.756,
+        0.0,
+        -2.162
       ]
     },
     {
@@ -1197,7 +1517,7 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_LECTERN_to_ACTOR_A_OTS",
+      "name": "CAM_ACTOR_LECTERN_to_ACTOR_ACTOR_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1205,16 +1525,121 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_A",
+      "target_zone": "ACTOR_ACTOR",
       "location": [
-        0.044,
-        2.783,
-        1.775
+        0.4,
+        1.758,
+        1.717
       ],
       "rotation_euler_rad": [
-        1.2,
+        1.333,
         -0.0,
-        2.451
+        0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_to_ACTOR_JUDGE_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE",
+      "location": [
+        0.4,
+        1.758,
+        1.717
+      ],
+      "rotation_euler_rad": [
+        1.333,
+        -0.0,
+        0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_to_ACTOR_WITNESS_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS",
+      "location": [
+        0.047,
+        1.606,
+        1.714
+      ],
+      "rotation_euler_rad": [
+        1.348,
+        -0.0,
+        0.716
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_to_judge_bench_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench",
+      "location": [
+        0.4,
+        1.758,
+        1.717
+      ],
+      "rotation_euler_rad": [
+        1.333,
+        -0.0,
+        0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_to_witness_stand_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        0.047,
+        1.606,
+        1.714
+      ],
+      "rotation_euler_rad": [
+        1.348,
+        -0.0,
+        0.716
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_LECTERN_witness_stand_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN+witness_stand",
+      "location": [
+        -3.22,
+        1.387,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.398,
+        0.0,
+        -0.756
       ]
     },
     {
@@ -1225,18 +1650,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_OPPOSING_COUNSEL",
       "location": [
-        2.65,
-        1.618,
-        0.843
+        0.933,
+        1.079,
+        1.409
       ],
       "rotation_euler_rad": [
-        1.503,
-        -0.0,
-        2.469
+        1.368,
+        0.0,
+        -2.118
       ]
     },
     {
@@ -1252,12 +1677,33 @@
       "location": [
         0.994,
         3.599,
-        1.1
+        1.35
       ],
       "rotation_euler_rad": [
-        1.482,
+        1.473,
         0.0,
         -2.405
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_OPPOSING_COUNSEL_jury_front_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_OPPOSING_COUNSEL+jury_front",
+      "location": [
+        0.278,
+        3.196,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        -0.0,
+        -2.21
       ]
     },
     {
@@ -1273,7 +1719,7 @@
       "location": [
         2.05,
         2.3,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1295,7 +1741,7 @@
       "location": [
         3.45,
         0.55,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1316,12 +1762,96 @@
       "location": [
         1.199,
         0.545,
-        0.769
+        1.289
       ],
       "rotation_euler_rad": [
-        1.595,
-        0.0,
+        1.442,
+        -0.0,
         -0.953
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_OPPOSING_COUNSEL_to_jury_front_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front",
+      "location": [
+        1.21,
+        0.428,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.519,
+        0.0,
+        -0.777
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_OPPOSING_COUNSEL_to_well_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "well_pacing",
+      "location": [
+        1.84,
+        -0.044,
+        1.157
+      ],
+      "rotation_euler_rad": [
+        1.711,
+        0.0,
+        0.629
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_OPPOSING_COUNSEL_well_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_OPPOSING_COUNSEL+well_pacing",
+      "location": [
+        -0.766,
+        -0.818,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.448,
+        0.0,
+        -0.766
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_SPEAKER_ACTOR_WITNESS_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER+ACTOR_WITNESS",
+      "location": [
+        -3.22,
+        1.387,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.398,
+        0.0,
+        -0.756
       ]
     },
     {
@@ -1336,14 +1866,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_SPEAKER",
       "location": [
-        0.22,
-        3.525,
-        1.32
+        -1.116,
+        2.949,
+        1.328
       ],
       "rotation_euler_rad": [
-        -1.38,
-        3.142,
-        -0.165
+        1.756,
+        0.0,
+        -2.162
       ]
     },
     {
@@ -1411,6 +1941,111 @@
       ]
     },
     {
+      "name": "CAM_ACTOR_SPEAKER_to_ACTOR_JUDGE_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE",
+      "location": [
+        0.4,
+        1.758,
+        1.717
+      ],
+      "rotation_euler_rad": [
+        1.333,
+        -0.0,
+        0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_SPEAKER_to_ACTOR_WITNESS_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS",
+      "location": [
+        0.047,
+        1.606,
+        1.714
+      ],
+      "rotation_euler_rad": [
+        1.348,
+        -0.0,
+        0.716
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_SPEAKER_to_judge_bench_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench",
+      "location": [
+        0.4,
+        1.758,
+        1.717
+      ],
+      "rotation_euler_rad": [
+        1.333,
+        -0.0,
+        0.127
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_SPEAKER_to_witness_stand_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        0.047,
+        1.606,
+        1.714
+      ],
+      "rotation_euler_rad": [
+        1.348,
+        -0.0,
+        0.716
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_SPEAKER_witness_stand_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER+witness_stand",
+      "location": [
+        -3.22,
+        1.387,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.398,
+        0.0,
+        -0.756
+      ]
+    },
+    {
       "name": "CAM_ACTOR_WITNESS_CU",
       "type": "CU",
       "use_for": [
@@ -1422,14 +2057,77 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_WITNESS",
       "location": [
-        -1.237,
-        4.56,
-        0.977
+        -1.484,
+        3.901,
+        1.152
       ],
       "rotation_euler_rad": [
-        1.514,
+        1.385,
         0.0,
-        1.505
+        0.979
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_defense_lawyer_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS+defense_lawyer",
+      "location": [
+        0.387,
+        2.872,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.464,
+        -0.0,
+        1.668
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_defense_table_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS+defense_table",
+      "location": [
+        0.548,
+        3.136,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.464,
+        0.0,
+        1.763
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_lectern_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS+lectern",
+      "location": [
+        0.62,
+        5.463,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.398,
+        0.0,
+        2.386
       ]
     },
     {
@@ -1465,7 +2163,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_WITNESS",
       "location": [
-        -4.25,
+        -4.15,
         4.65,
         0.9
       ],
@@ -1476,7 +2174,7 @@
       ]
     },
     {
-      "name": "CAM_ACTOR_WITNESS_to_ACTOR_JUDGE_OTS",
+      "name": "CAM_ACTOR_WITNESS_to_ACTOR_LAWYER_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1484,16 +2182,121 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_JUDGE",
+      "target_zone": "ACTOR_LAWYER",
       "location": [
-        -3.009,
-        4.209,
-        0.924
+        -3.042,
+        5.058,
+        0.917
       ],
       "rotation_euler_rad": [
-        1.579,
+        1.611,
         0.0,
-        -1.345
+        -2.957
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_to_ACTOR_LECTERN_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN",
+      "location": [
+        -3.196,
+        4.662,
+        0.866
+      ],
+      "rotation_euler_rad": [
+        1.722,
+        -0.0,
+        -2.227
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_to_ACTOR_SPEAKER_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER",
+      "location": [
+        -3.196,
+        4.662,
+        0.866
+      ],
+      "rotation_euler_rad": [
+        1.722,
+        -0.0,
+        -2.227
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_to_defense_lawyer_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_lawyer",
+      "location": [
+        -2.245,
+        5.136,
+        0.917
+      ],
+      "rotation_euler_rad": [
+        -1.531,
+        3.142,
+        0.01
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_to_defense_table_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_table",
+      "location": [
+        -2.293,
+        5.167,
+        0.918
+      ],
+      "rotation_euler_rad": [
+        1.61,
+        0.0,
+        -3.035
+      ]
+    },
+    {
+      "name": "CAM_ACTOR_WITNESS_to_lectern_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern",
+      "location": [
+        -2.647,
+        5.244,
+        0.866
+      ],
+      "rotation_euler_rad": [
+        1.722,
+        -0.0,
+        -2.426
       ]
     },
     {
@@ -1504,18 +2307,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "chambers_door",
       "location": [
-        -2.744,
-        5.088,
-        1.123
+        -3.65,
+        4.35,
+        1.58
       ],
       "rotation_euler_rad": [
-        2.059,
-        0.0,
-        1.072
+        1.571,
+        -0.0,
+        -0.13
       ]
     },
     {
@@ -1551,7 +2354,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "chambers_door",
       "location": [
-        -4.25,
+        -4.15,
         5.5,
         1.58
       ],
@@ -1562,48 +2365,6 @@
       ]
     },
     {
-      "name": "CAM_chambers_door_to_witness_stand_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "witness_stand",
-      "location": [
-        -3.512,
-        5.75,
-        1.847
-      ],
-      "rotation_euler_rad": [
-        0.939,
-        0.0,
-        -2.449
-      ]
-    },
-    {
-      "name": "CAM_chambers_door_witness_stand_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "chambers_door+witness_stand",
-      "location": [
-        -1.595,
-        5.75,
-        1.73
-      ],
-      "rotation_euler_rad": [
-        1.274,
-        -0.0,
-        2.005
-      ]
-    },
-    {
       "name": "CAM_defense_defendant_CU",
       "type": "CU",
       "use_for": [
@@ -1611,18 +2372,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "defense_defendant",
       "location": [
-        -2.35,
-        0.77,
-        0.75
+        -1.25,
+        1.7,
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
-        0.0,
-        -1.798
+        -0.0,
+        3.012
       ]
     },
     {
@@ -1638,7 +2399,7 @@
       "location": [
         -1.15,
         2.3,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1660,33 +2421,12 @@
       "location": [
         0.25,
         0.55,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
         1.571
-      ]
-    },
-    {
-      "name": "CAM_defense_defendant_to_ACTOR_LAWYER_OTS",
-      "type": "OTS",
-      "use_for": [
-        "dialogue_exchange",
-        "confrontation"
-      ],
-      "lens_mm": 50.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "ACTOR_LAWYER",
-      "location": [
-        -0.95,
-        0.95,
-        0.8
-      ],
-      "rotation_euler_rad": [
-        1.457,
-        0.0,
-        1.88
       ]
     },
     {
@@ -1701,35 +2441,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "defense_lawyer",
       "location": [
-        -1.298,
-        1.501,
-        1.14
+        -2.55,
+        1.869,
+        1.102
       ],
       "rotation_euler_rad": [
-        1.282,
+        1.643,
         0.0,
-        2.383
-      ]
-    },
-    {
-      "name": "CAM_defense_lawyer_lectern_two_shot",
-      "type": "2S",
-      "use_for": [
-        "dialogue_exchange",
-        "establishing"
-      ],
-      "lens_mm": 35.0,
-      "sensor_width_mm": 36.0,
-      "target_zone": "defense_lawyer+lectern",
-      "location": [
-        -2.78,
-        3.615,
-        1.73
-      ],
-      "rotation_euler_rad": [
-        1.372,
-        0.0,
-        -2.498
+        -2.882
       ]
     },
     {
@@ -1745,7 +2464,7 @@
       "location": [
         -1.95,
         2.3,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1767,7 +2486,7 @@
       "location": [
         -0.55,
         0.55,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1776,7 +2495,7 @@
       ]
     },
     {
-      "name": "CAM_defense_lawyer_to_lectern_OTS",
+      "name": "CAM_defense_lawyer_to_ACTOR_WITNESS_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1784,16 +2503,58 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "lectern",
+      "target_zone": "ACTOR_WITNESS",
       "location": [
-        -2.785,
-        0.612,
-        0.67
+        -1.758,
+        0.142,
+        1.283
       ],
       "rotation_euler_rad": [
-        1.818,
+        1.466,
         0.0,
-        -1.052
+        0.185
+      ]
+    },
+    {
+      "name": "CAM_defense_lawyer_to_witness_stand_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        -2.555,
+        0.064,
+        1.283
+      ],
+      "rotation_euler_rad": [
+        1.466,
+        -0.0,
+        0.01
+      ]
+    },
+    {
+      "name": "CAM_defense_lawyer_witness_stand_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_lawyer+witness_stand",
+      "location": [
+        -4.15,
+        2.328,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.403,
+        -0.0,
+        -1.417
       ]
     },
     {
@@ -1808,14 +2569,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "defense_table",
       "location": [
-        -0.774,
-        1.358,
-        1.158
+        -2.274,
+        1.829,
+        1.103
       ],
       "rotation_euler_rad": [
-        1.268,
+        1.642,
         0.0,
-        2.238
+        -2.787
       ]
     },
     {
@@ -1831,7 +2592,7 @@
       "location": [
         -1.55,
         2.3,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1853,7 +2614,7 @@
       "location": [
         -0.15,
         0.55,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1862,7 +2623,7 @@
       ]
     },
     {
-      "name": "CAM_defense_table_to_well_pacing_OTS",
+      "name": "CAM_defense_table_to_ACTOR_WITNESS_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -1870,20 +2631,41 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "well_pacing",
+      "target_zone": "ACTOR_WITNESS",
       "location": [
-        -2.368,
-        0.697,
-        0.664
+        -1.321,
+        0.186,
+        1.282
       ],
       "rotation_euler_rad": [
-        1.83,
+        1.467,
         -0.0,
-        -1.204
+        0.279
       ]
     },
     {
-      "name": "CAM_defense_table_well_pacing_two_shot",
+      "name": "CAM_defense_table_to_witness_stand_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        -2.107,
+        0.033,
+        1.282
+      ],
+      "rotation_euler_rad": [
+        1.467,
+        -0.0,
+        0.106
+      ]
+    },
+    {
+      "name": "CAM_defense_table_witness_stand_two_shot",
       "type": "2S",
       "use_for": [
         "dialogue_exchange",
@@ -1891,16 +2673,16 @@
       ],
       "lens_mm": 35.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "defense_table+well_pacing",
+      "target_zone": "defense_table+witness_stand",
       "location": [
-        -1.987,
-        3.635,
-        1.73
+        -4.15,
+        2.064,
+        1.35
       ],
       "rotation_euler_rad": [
-        1.372,
+        1.424,
         -0.0,
-        -2.644
+        -1.302
       ]
     },
     {
@@ -1917,7 +2699,7 @@
       "location": [
         -2.35,
         -0.5,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1938,7 +2720,7 @@
       "location": [
         -2.25,
         0.1,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -1960,10 +2742,52 @@
       "location": [
         -0.85,
         -1.65,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_ACTOR_LECTERN_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench+ACTOR_LECTERN",
+      "location": [
+        2.8,
+        3.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.424,
+        -0.0,
+        1.571
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_ACTOR_SPEAKER_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench+ACTOR_SPEAKER",
+      "location": [
+        2.8,
+        3.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.424,
         -0.0,
         1.571
       ]
@@ -1980,14 +2804,56 @@
       "sensor_width_mm": 36.0,
       "target_zone": "judge_bench",
       "location": [
-        -0.15,
-        3.75,
-        1.05
+        0.22,
+        3.575,
+        1.31
       ],
       "rotation_euler_rad": [
-        1.571,
+        1.38,
+        0.0,
+        0.165
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_jury_front_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench+jury_front",
+      "location": [
+        3.288,
+        5.65,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.483,
         -0.0,
-        -0.13
+        2.435
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_lectern_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench+lectern",
+      "location": [
+        2.8,
+        3.55,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.424,
+        -0.0,
+        1.571
       ]
     },
     {
@@ -2034,6 +2900,90 @@
       ]
     },
     {
+      "name": "CAM_judge_bench_to_ACTOR_LECTERN_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN",
+      "location": [
+        0.4,
+        5.342,
+        1.013
+      ],
+      "rotation_euler_rad": [
+        -1.424,
+        3.142,
+        -0.127
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_to_ACTOR_SPEAKER_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER",
+      "location": [
+        0.4,
+        5.342,
+        1.013
+      ],
+      "rotation_euler_rad": [
+        -1.424,
+        3.142,
+        -0.127
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_to_jury_front_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front",
+      "location": [
+        -0.124,
+        5.489,
+        1.083
+      ],
+      "rotation_euler_rad": [
+        1.575,
+        -0.0,
+        -2.296
+      ]
+    },
+    {
+      "name": "CAM_judge_bench_to_lectern_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern",
+      "location": [
+        0.4,
+        5.342,
+        1.013
+      ],
+      "rotation_euler_rad": [
+        -1.424,
+        3.142,
+        -0.127
+      ]
+    },
+    {
       "name": "CAM_jury_back_CU",
       "type": "CU",
       "use_for": [
@@ -2045,14 +2995,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "jury_back",
       "location": [
-        2.805,
-        1.758,
-        0.857
+        2.691,
+        2.02,
+        1.188
       ],
       "rotation_euler_rad": [
-        1.639,
+        1.396,
         -0.0,
-        -0.996
+        -1.207
       ]
     },
     {
@@ -2093,9 +3043,30 @@
         0.95
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        3.142
+        -1.571,
+        3.142,
+        -0.0
+      ]
+    },
+    {
+      "name": "CAM_jury_back_prosecution_table_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_back+prosecution_table",
+      "location": [
+        4.15,
+        -0.549,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.458,
+        -0.0,
+        0.551
       ]
     },
     {
@@ -2109,14 +3080,77 @@
       "sensor_width_mm": 36.0,
       "target_zone": "ACTOR_OPPOSING_COUNSEL",
       "location": [
-        4.014,
-        3.098,
-        1.031
+        4.013,
+        3.097,
+        0.961
       ],
       "rotation_euler_rad": [
-        1.458,
+        1.612,
         0.0,
         2.426
+      ]
+    },
+    {
+      "name": "CAM_jury_back_to_prosecution_table_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "prosecution_table",
+      "location": [
+        4.15,
+        2.505,
+        0.961
+      ],
+      "rotation_euler_rad": [
+        1.616,
+        -0.0,
+        2.265
+      ]
+    },
+    {
+      "name": "CAM_jury_back_to_well_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "well_pacing",
+      "location": [
+        4.15,
+        2.196,
+        0.921
+      ],
+      "rotation_euler_rad": [
+        1.722,
+        0.0,
+        1.679
+      ]
+    },
+    {
+      "name": "CAM_jury_back_well_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_back+well_pacing",
+      "location": [
+        2.782,
+        -0.594,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.406,
+        -0.0,
+        0.2
       ]
     },
     {
@@ -2131,14 +3165,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "jury_front",
       "location": [
-        2.629,
-        1.296,
-        0.75
+        2.008,
+        1.957,
+        1.379
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        -0.476
+        1.439,
+        -0.0,
+        -1.159
       ]
     },
     {
@@ -2154,7 +3188,7 @@
       "location": [
         1.5,
         2.75,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -2176,12 +3210,12 @@
       "location": [
         3.25,
         4.15,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
-        1.571,
-        0.0,
-        3.142
+        -1.571,
+        3.142,
+        -0.0
       ]
     },
     {
@@ -2195,14 +3229,98 @@
       "sensor_width_mm": 36.0,
       "target_zone": "jury_front+prosecution_table",
       "location": [
-        4.25,
+        4.15,
         -0.146,
-        0.9
+        1.35
       ],
       "rotation_euler_rad": [
-        1.508,
+        1.507,
         0.0,
-        0.801
+        0.772
+      ]
+    },
+    {
+      "name": "CAM_jury_front_to_ACTOR_ACTOR_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_ACTOR",
+      "location": [
+        3.849,
+        2.555,
+        1.267
+      ],
+      "rotation_euler_rad": [
+        1.501,
+        0.0,
+        1.024
+      ]
+    },
+    {
+      "name": "CAM_jury_front_to_ACTOR_JUDGE_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE",
+      "location": [
+        3.849,
+        2.555,
+        1.267
+      ],
+      "rotation_euler_rad": [
+        1.501,
+        0.0,
+        1.024
+      ]
+    },
+    {
+      "name": "CAM_jury_front_to_ACTOR_OPPOSING_COUNSEL_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_OPPOSING_COUNSEL",
+      "location": [
+        3.198,
+        3.1,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.519,
+        -0.0,
+        2.64
+      ]
+    },
+    {
+      "name": "CAM_jury_front_to_judge_bench_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench",
+      "location": [
+        3.849,
+        2.555,
+        1.267
+      ],
+      "rotation_euler_rad": [
+        1.501,
+        0.0,
+        1.024
       ]
     },
     {
@@ -2218,12 +3336,54 @@
       "location": [
         3.84,
         2.622,
-        0.8
+        1.25
       ],
       "rotation_euler_rad": [
         1.519,
         -0.0,
         2.364
+      ]
+    },
+    {
+      "name": "CAM_jury_front_to_well_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "well_pacing",
+      "location": [
+        3.781,
+        2.222,
+        1.19
+      ],
+      "rotation_euler_rad": [
+        1.658,
+        -0.0,
+        1.699
+      ]
+    },
+    {
+      "name": "CAM_jury_front_well_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front+well_pacing",
+      "location": [
+        2.566,
+        -0.563,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.45,
+        0.0,
+        0.249
       ]
     },
     {
@@ -2238,14 +3398,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "lectern",
       "location": [
-        -1.166,
-        1.601,
-        1.19
+        -1.116,
+        2.949,
+        1.328
       ],
       "rotation_euler_rad": [
-        1.86,
+        1.756,
         0.0,
-        -1.096
+        -2.162
       ]
     },
     {
@@ -2292,7 +3452,7 @@
       ]
     },
     {
-      "name": "CAM_lectern_to_defense_lawyer_OTS",
+      "name": "CAM_lectern_to_ACTOR_ACTOR_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -2300,16 +3460,121 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "defense_lawyer",
+      "target_zone": "ACTOR_ACTOR",
       "location": [
-        0.105,
-        2.778,
-        1.76
+        0.4,
+        1.758,
+        1.717
       ],
       "rotation_euler_rad": [
-        1.237,
+        1.333,
+        -0.0,
+        0.127
+      ]
+    },
+    {
+      "name": "CAM_lectern_to_ACTOR_JUDGE_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_JUDGE",
+      "location": [
+        0.4,
+        1.758,
+        1.717
+      ],
+      "rotation_euler_rad": [
+        1.333,
+        -0.0,
+        0.127
+      ]
+    },
+    {
+      "name": "CAM_lectern_to_ACTOR_WITNESS_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_WITNESS",
+      "location": [
+        0.596,
+        2.188,
+        1.714
+      ],
+      "rotation_euler_rad": [
+        1.348,
+        -0.0,
+        0.914
+      ]
+    },
+    {
+      "name": "CAM_lectern_to_judge_bench_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "judge_bench",
+      "location": [
+        0.4,
+        1.758,
+        1.717
+      ],
+      "rotation_euler_rad": [
+        1.333,
+        -0.0,
+        0.127
+      ]
+    },
+    {
+      "name": "CAM_lectern_to_witness_stand_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "witness_stand",
+      "location": [
+        0.047,
+        1.606,
+        1.714
+      ],
+      "rotation_euler_rad": [
+        1.348,
+        -0.0,
+        0.716
+      ]
+    },
+    {
+      "name": "CAM_lectern_witness_stand_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern+witness_stand",
+      "location": [
+        -3.22,
+        1.387,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.398,
         0.0,
-        2.339
+        -0.756
       ]
     },
     {
@@ -2374,18 +3639,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "prosecution_table",
       "location": [
-        2.774,
-        1.491,
-        0.75
+        0.933,
+        1.079,
+        1.409
       ],
       "rotation_euler_rad": [
-        1.571,
+        1.368,
         0.0,
-        2.339
+        -2.118
       ]
     },
     {
@@ -2401,7 +3666,7 @@
       "location": [
         2.05,
         2.3,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
@@ -2423,12 +3688,33 @@
       "location": [
         3.45,
         0.55,
-        0.75
+        1.2
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
         1.571
+      ]
+    },
+    {
+      "name": "CAM_prosecution_table_to_jury_back_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_back",
+      "location": [
+        1.737,
+        -0.047,
+        1.289
+      ],
+      "rotation_euler_rad": [
+        1.442,
+        -0.0,
+        -0.715
       ]
     },
     {
@@ -2444,12 +3730,54 @@
       "location": [
         1.852,
         -0.05,
-        0.8
+        1.25
       ],
       "rotation_euler_rad": [
         1.519,
         -0.0,
         -0.501
+      ]
+    },
+    {
+      "name": "CAM_prosecution_table_to_well_pacing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "well_pacing",
+      "location": [
+        1.84,
+        -0.044,
+        1.157
+      ],
+      "rotation_euler_rad": [
+        1.711,
+        0.0,
+        0.629
+      ]
+    },
+    {
+      "name": "CAM_prosecution_table_well_pacing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "prosecution_table+well_pacing",
+      "location": [
+        -0.766,
+        -0.818,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.448,
+        0.0,
+        -0.766
       ]
     },
     {
@@ -2525,18 +3853,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 65.0,
+      "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
       "target_zone": "well_pacing",
       "location": [
-        -0.736,
-        1.379,
-        1.172
+        1.063,
+        0.954,
+        1.371
       ],
       "rotation_euler_rad": [
-        1.874,
+        1.774,
         -0.0,
-        -1.242
+        0.587
       ]
     },
     {
@@ -2583,7 +3911,7 @@
       ]
     },
     {
-      "name": "CAM_well_pacing_to_defense_table_OTS",
+      "name": "CAM_well_pacing_to_ACTOR_B_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -2591,16 +3919,100 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "defense_table",
+      "target_zone": "ACTOR_B",
       "location": [
-        0.686,
-        2.356,
-        1.766
+        -0.095,
+        1.817,
+        1.723
       ],
       "rotation_euler_rad": [
-        1.222,
+        1.304,
+        0.0,
+        -2.16
+      ]
+    },
+    {
+      "name": "CAM_well_pacing_to_ACTOR_OPPOSING_COUNSEL_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_OPPOSING_COUNSEL",
+      "location": [
+        -0.095,
+        1.817,
+        1.723
+      ],
+      "rotation_euler_rad": [
+        1.304,
+        0.0,
+        -2.16
+      ]
+    },
+    {
+      "name": "CAM_well_pacing_to_jury_back_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_back",
+      "location": [
+        0.145,
+        1.32,
+        1.709
+      ],
+      "rotation_euler_rad": [
+        1.358,
         -0.0,
-        2.199
+        -1.27
+      ]
+    },
+    {
+      "name": "CAM_well_pacing_to_jury_front_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "jury_front",
+      "location": [
+        0.166,
+        1.302,
+        1.69
+      ],
+      "rotation_euler_rad": [
+        1.394,
+        -0.0,
+        -1.2
+      ]
+    },
+    {
+      "name": "CAM_well_pacing_to_prosecution_table_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "prosecution_table",
+      "location": [
+        -0.095,
+        1.817,
+        1.723
+      ],
+      "rotation_euler_rad": [
+        1.304,
+        0.0,
+        -2.16
       ]
     },
     {
@@ -2611,18 +4023,18 @@
         "revelation",
         "isolation"
       ],
-      "lens_mm": 50.0,
+      "lens_mm": 65.0,
       "sensor_width_mm": 36.0,
       "target_zone": "witness_stand",
       "location": [
-        -3.054,
-        5.382,
-        1.357
+        -1.786,
+        3.58,
+        1.152
       ],
       "rotation_euler_rad": [
-        1.083,
-        0.0,
-        -2.586
+        1.385,
+        -0.0,
+        0.651
       ]
     },
     {
@@ -2658,7 +4070,7 @@
       "sensor_width_mm": 36.0,
       "target_zone": "witness_stand",
       "location": [
-        -4.25,
+        -4.15,
         4.65,
         0.9
       ],
@@ -2669,7 +4081,7 @@
       ]
     },
     {
-      "name": "CAM_witness_stand_to_chambers_door_OTS",
+      "name": "CAM_witness_stand_to_ACTOR_LAWYER_OTS",
       "type": "OTS",
       "use_for": [
         "dialogue_exchange",
@@ -2677,18 +4089,2964 @@
       ],
       "lens_mm": 50.0,
       "sensor_width_mm": 36.0,
-      "target_zone": "chambers_door",
+      "target_zone": "ACTOR_LAWYER",
       "location": [
-        -2.039,
-        4.67,
-        0.733
+        -3.042,
+        5.058,
+        0.917
       ],
       "rotation_euler_rad": [
-        1.989,
+        1.611,
         0.0,
-        1.054
+        -2.957
+      ]
+    },
+    {
+      "name": "CAM_witness_stand_to_ACTOR_LECTERN_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_LECTERN",
+      "location": [
+        -3.196,
+        4.662,
+        0.866
+      ],
+      "rotation_euler_rad": [
+        1.722,
+        -0.0,
+        -2.227
+      ]
+    },
+    {
+      "name": "CAM_witness_stand_to_ACTOR_SPEAKER_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "ACTOR_SPEAKER",
+      "location": [
+        -3.196,
+        4.662,
+        0.866
+      ],
+      "rotation_euler_rad": [
+        1.722,
+        -0.0,
+        -2.227
+      ]
+    },
+    {
+      "name": "CAM_witness_stand_to_defense_lawyer_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_lawyer",
+      "location": [
+        -3.042,
+        5.058,
+        0.917
+      ],
+      "rotation_euler_rad": [
+        1.611,
+        0.0,
+        -2.957
+      ]
+    },
+    {
+      "name": "CAM_witness_stand_to_defense_table_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "defense_table",
+      "location": [
+        -3.079,
+        5.014,
+        0.918
+      ],
+      "rotation_euler_rad": [
+        1.61,
+        -0.0,
+        -2.863
+      ]
+    },
+    {
+      "name": "CAM_witness_stand_to_lectern_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "lectern",
+      "location": [
+        -3.196,
+        4.662,
+        0.866
+      ],
+      "rotation_euler_rad": [
+        1.722,
+        -0.0,
+        -2.227
       ]
     }
   ],
-  "camera_backdrops": {}
+  "camera_backdrops": {
+    "CAM_ACTOR_A_ACTOR_B_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_west_baluster",
+        "lectern_microphone",
+        "pew_east_row_2_runner",
+        "pew_east_row_4_back",
+        "pew_west_row_4_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_CU": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_A_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "av_display_monitor"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_A_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_frame",
+        "door_chambers",
+        "judge_bench_front",
+        "judge_reredos_back",
+        "judge_waste_basket",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_A_to_ACTOR_B_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_box_panel_frame",
+        "perimeter_filing_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_ACTOR_ACTOR_LECTERN_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_ACTOR_ACTOR_SPEAKER_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_ACTOR_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_jury_front_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "chairrail_west",
+        "framed_court_docket_south",
+        "judge_bench_return_e",
+        "jury_front_cap",
+        "pew_west_row_1_back",
+        "prosecution_chair"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_lectern_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_ACTOR_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_bench_front"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "judge_bench_return_e",
+        "judge_bench_writing_ledge",
+        "judge_reredos_back",
+        "jury_dock_base",
+        "jury_dock_glazed_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_ACTOR_to_ACTOR_LECTERN_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_writing_ledge"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_to_ACTOR_SPEAKER_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_writing_ledge"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_to_jury_front_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_return_e",
+        "judge_chair",
+        "judge_coffee_mug"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_ACTOR_to_lectern_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_writing_ledge"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_B_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "bar_east_baluster",
+        "bar_east_rail_top",
+        "jury_front_wall",
+        "pilaster_east",
+        "prosecution_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_B_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "bar_east_baluster",
+        "jury_box_panel_frame",
+        "pilaster_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_B_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_east_rail_top",
+        "door_public_left",
+        "pew_east_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_B_to_ACTOR_A_OTS": {
+      "background_wall": "West",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_B_to_well_pacing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_B_well_pacing_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "chairrail_east",
+        "judge_bench_front",
+        "jury_box_panel_frame",
+        "jury_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_DEFENDANT_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_left",
+        "pew_west_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_DEFENDANT_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_west_rail_top",
+        "door_public_left",
+        "pew_west_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_DEFENDANT_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilaster_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_JUDGE_ACTOR_LECTERN_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_JUDGE_ACTOR_SPEAKER_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_JUDGE_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_JUDGE_jury_front_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "chairrail_west",
+        "framed_court_docket_south",
+        "judge_bench_return_e",
+        "jury_front_cap",
+        "pew_west_row_1_back",
+        "prosecution_chair"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_JUDGE_lectern_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_JUDGE_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_bench_front"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_JUDGE_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "judge_bench_return_e",
+        "judge_bench_writing_ledge",
+        "judge_reredos_back",
+        "jury_dock_base",
+        "jury_dock_glazed_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_JUDGE_to_ACTOR_LECTERN_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_writing_ledge"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_JUDGE_to_ACTOR_SPEAKER_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_writing_ledge"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_JUDGE_to_jury_front_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_return_e",
+        "judge_chair",
+        "judge_coffee_mug"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_JUDGE_to_lectern_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_writing_ledge"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LAWYER_ACTOR_WITNESS_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_front",
+        "judge_dais_platform",
+        "jury_front_wall",
+        "prosecution_table"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_LAWYER_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_left",
+        "framed_court_docket_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LAWYER_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "bar_west_rail_top",
+        "chairrail_west",
+        "pew_west_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_LAWYER_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilaster_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_LAWYER_to_ACTOR_WITNESS_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "judge_bench_return_w",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LAWYER_to_witness_stand_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "judge_bench_return_w",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LAWYER_witness_stand_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_front",
+        "judge_dais_platform",
+        "jury_front_wall",
+        "prosecution_table"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_LECTERN_ACTOR_WITNESS_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_arch_pilaster_e",
+        "judge_arch_pilaster_w",
+        "judge_dais_nosing",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LECTERN_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "alcove_east_1_pilaster_n",
+        "alcove_east_2_header"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_LECTERN_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "pew_east_row_3_end_w",
+        "pew_west_row_2_back",
+        "pew_west_row_4_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LECTERN_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "exhibit_a_oven",
+        "window_west_2_glass"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_LECTERN_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LECTERN_to_ACTOR_JUDGE_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LECTERN_to_ACTOR_WITNESS_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "door_chambers",
+        "judge_bench_cap",
+        "witness_chair",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LECTERN_to_judge_bench_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LECTERN_to_witness_stand_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "door_chambers",
+        "judge_bench_cap",
+        "witness_chair",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_LECTERN_witness_stand_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_arch_pilaster_e",
+        "judge_arch_pilaster_w",
+        "judge_dais_nosing",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_OPPOSING_COUNSEL_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "bar_east_baluster",
+        "bar_east_rail_top",
+        "jury_front_wall",
+        "pilaster_east",
+        "prosecution_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_OPPOSING_COUNSEL_jury_back_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_box_panel_field_trim",
+        "jury_box_panel_frame",
+        "pew_east_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_OPPOSING_COUNSEL_jury_front_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "bar_east_baluster",
+        "jury_box_panel_frame",
+        "jury_front_wall",
+        "perimeter_bookshelf_east",
+        "perimeter_filing_cabinet_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_OPPOSING_COUNSEL_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_east_rail_top",
+        "door_public_right",
+        "pew_east_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_OPPOSING_COUNSEL_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilaster_west",
+        "window_west_2_jamb_l"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_OPPOSING_COUNSEL_to_jury_back_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_box_panel_field_trim",
+        "jury_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_OPPOSING_COUNSEL_to_jury_front_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_dock_glazed_s",
+        "jury_front_cap",
+        "jury_front_wall",
+        "pilaster_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_OPPOSING_COUNSEL_to_well_pacing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_OPPOSING_COUNSEL_well_pacing_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "chairrail_east",
+        "judge_bench_front",
+        "jury_box_panel_frame",
+        "jury_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_SPEAKER_ACTOR_WITNESS_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_arch_pilaster_e",
+        "judge_arch_pilaster_w",
+        "judge_dais_nosing",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_SPEAKER_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "alcove_east_1_pilaster_n",
+        "alcove_east_2_header"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_SPEAKER_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "pew_east_row_3_end_w",
+        "pew_west_row_2_back",
+        "pew_west_row_4_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_SPEAKER_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "exhibit_a_oven",
+        "window_west_2_glass"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_SPEAKER_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_SPEAKER_to_ACTOR_JUDGE_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_SPEAKER_to_ACTOR_WITNESS_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "door_chambers",
+        "judge_bench_cap",
+        "witness_chair",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_SPEAKER_to_judge_bench_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_SPEAKER_to_witness_stand_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "door_chambers",
+        "judge_bench_cap",
+        "witness_chair",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_SPEAKER_witness_stand_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_arch_pilaster_e",
+        "judge_arch_pilaster_w",
+        "judge_dais_nosing",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_WITNESS_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "witness_chair",
+        "witness_side_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_WITNESS_defense_lawyer_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilaster_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_WITNESS_defense_table_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "av_presentation_table",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_WITNESS_lectern_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_bench_return_w",
+        "judge_statute_books",
+        "pew_west_row_1_seat"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_WITNESS_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_chambers",
+        "judge_reredos_back",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_WITNESS_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "judge_arch_pilaster_e",
+        "judge_bench_front",
+        "judge_bench_return_w",
+        "witness_side_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_ACTOR_WITNESS_to_ACTOR_LAWYER_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "witness_front_wall",
+        "witness_microphone",
+        "witness_shelf"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_ACTOR_WITNESS_to_ACTOR_LECTERN_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "cornice_east",
+        "framed_chief_justice_east",
+        "framed_constitution_east",
+        "witness_stand_panel_frame",
+        "witness_water_tumbler"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_WITNESS_to_ACTOR_SPEAKER_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "cornice_east",
+        "framed_chief_justice_east",
+        "framed_constitution_east",
+        "witness_stand_panel_frame",
+        "witness_water_tumbler"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_WITNESS_to_defense_lawyer_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_west_post_end",
+        "door_public_right",
+        "witness_front_wall",
+        "witness_shelf",
+        "witness_stand_panel_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_WITNESS_to_defense_table_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_gate_westleaf",
+        "witness_front_wall",
+        "witness_shelf",
+        "witness_stand_panel_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_WITNESS_to_lectern_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "cornice_east",
+        "judge_bench_return_w",
+        "lectern_base",
+        "witness_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_chambers_door_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_chambers"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_chambers_door_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_chambers"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_chambers_door_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "judge_reredos_back",
+        "judge_spectacles",
+        "jury_dock_base",
+        "jury_dock_glazed_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_defense_defendant_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_left",
+        "pew_west_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_defense_defendant_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_west_rail_top",
+        "door_public_left",
+        "pew_west_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_defense_defendant_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilaster_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_defense_lawyer_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_left",
+        "framed_court_docket_south"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_defense_lawyer_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "bar_west_rail_top",
+        "chairrail_west",
+        "pew_west_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_defense_lawyer_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilaster_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_defense_lawyer_to_ACTOR_WITNESS_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front",
+        "perimeter_filing_cabinet_nw",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_defense_lawyer_to_witness_stand_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "judge_bench_return_w",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_defense_lawyer_witness_stand_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_front",
+        "judge_dais_platform",
+        "jury_front_wall",
+        "prosecution_table"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_defense_table_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_left",
+        "door_public_right"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_defense_table_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "bar_west_baluster",
+        "bar_west_rail_top",
+        "door_public_left",
+        "pilaster_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_defense_table_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "av_display_monitor",
+        "pilaster_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_defense_table_to_ACTOR_WITNESS_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front",
+        "perimeter_filing_cabinet_nw",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_defense_table_to_witness_stand_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "judge_bench_return_w",
+        "perimeter_filing_cabinet_nw",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_defense_table_witness_stand_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_front",
+        "jury_box_panel_field_trim",
+        "jury_box_panel_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_gallery_front_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "framed_court_docket_south",
+        "pew_west_row_3_back",
+        "pew_west_row_4_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_gallery_front_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "framed_court_docket_south",
+        "pew_west_row_2_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_gallery_front_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "bar_west_post_wall",
+        "pew_west_row_1_end_w",
+        "pew_west_row_2_end_w",
+        "pilaster_west"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_judge_bench_ACTOR_LECTERN_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_judge_bench_ACTOR_SPEAKER_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_judge_bench_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_judge_bench_jury_front_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "chairrail_west",
+        "framed_court_docket_south",
+        "judge_bench_return_e",
+        "jury_front_cap",
+        "pew_west_row_1_back",
+        "prosecution_chair"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_judge_bench_lectern_two_shot": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "exhibit_a_oven",
+        "judge_bench_front",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_judge_bench_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_bench_front"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_judge_bench_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "judge_bench_return_e",
+        "judge_bench_writing_ledge",
+        "judge_reredos_back",
+        "jury_dock_base",
+        "jury_dock_glazed_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_judge_bench_to_ACTOR_LECTERN_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_writing_ledge"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_judge_bench_to_ACTOR_SPEAKER_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_writing_ledge"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_judge_bench_to_jury_front_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_return_e",
+        "judge_chair",
+        "judge_coffee_mug"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_judge_bench_to_lectern_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_bench_writing_ledge"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_jury_back_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_chair_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_back_MCU": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_box_panel_frame",
+        "jury_front_cap",
+        "pilaster_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_back_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_east_baluster",
+        "jury_chair_back",
+        "jury_chair_front"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_back_prosecution_table_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_chambers",
+        "judge_bench_front",
+        "judge_reredos_back",
+        "jury_chair_front",
+        "jury_front_wall",
+        "lectern_base"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_back_to_ACTOR_OPPOSING_COUNSEL_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_left",
+        "jury_chair_front",
+        "jury_front_wall",
+        "window_west_1_glass"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_back_to_prosecution_table_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "framed_court_docket_south",
+        "jury_chair_front",
+        "jury_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_back_to_well_pacing_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "jury_front_cap",
+        "lectern_base",
+        "window_west_2_blinds"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_jury_back_well_pacing_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_dais_nosing",
+        "judge_reredos_back",
+        "jury_back_tier",
+        "jury_dock_base",
+        "jury_dock_glazed_w"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_front_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "pilaster_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_front_MCU": {
+      "background_wall": "East",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_front_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_right",
+        "jury_front_cap",
+        "perimeter_filing_cabinet_east",
+        "pew_east_row_1_seat"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_front_prosecution_table_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "exhibit_a_oven",
+        "judge_reredos_back",
+        "jury_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_jury_front_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_bench_return_e",
+        "jury_box_panel_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_front_to_ACTOR_JUDGE_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_bench_return_e",
+        "jury_box_panel_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_front_to_ACTOR_OPPOSING_COUNSEL_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "bar_gate_westleaf",
+        "door_public_right",
+        "framed_court_docket_south",
+        "jury_front_cap",
+        "pew_east_row_3_back",
+        "pew_west_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_jury_front_to_judge_bench_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_bench_return_e",
+        "jury_box_panel_frame"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_front_to_prosecution_table_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "framed_court_docket_south",
+        "jury_front_cap",
+        "jury_front_wall",
+        "pew_west_row_1_back",
+        "pew_west_row_1_runner",
+        "pew_west_row_2_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_jury_front_to_well_pacing_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "chairrail_west",
+        "lectern_microphone",
+        "window_west_2_glass"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_jury_front_well_pacing_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_dais_platform",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lectern_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "alcove_east_1_pilaster_n",
+        "alcove_east_2_header"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_lectern_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "pew_east_row_3_end_w",
+        "pew_west_row_2_back",
+        "pew_west_row_4_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lectern_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "exhibit_a_oven",
+        "window_west_2_glass"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_lectern_to_ACTOR_ACTOR_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lectern_to_ACTOR_JUDGE_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lectern_to_ACTOR_WITNESS_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_dais_platform",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lectern_to_judge_bench_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "judge_bench_cap",
+        "judge_bench_front",
+        "judge_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lectern_to_witness_stand_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "door_chambers",
+        "judge_bench_cap",
+        "witness_chair",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_lectern_witness_stand_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "bench_panel_field_trim",
+        "bench_panel_frame",
+        "judge_arch_pilaster_e",
+        "judge_arch_pilaster_w",
+        "judge_dais_nosing",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "North",
+      "visible_features": [
+        "bar_west_rail_top",
+        "judge_reredos_back",
+        "perimeter_filing_cabinet_east",
+        "pew_east_row_1_seat",
+        "pew_west_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_east_rail_bottom",
+        "bar_west_rail_bottom",
+        "door_public_right",
+        "lectern_base",
+        "pew_east_row_2_back",
+        "pew_west_row_2_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "West",
+      "visible_features": [
+        "lectern_microphone",
+        "pew_east_row_1_back",
+        "pew_west_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_prosecution_table_CU": {
+      "background_wall": "East",
+      "visible_features": [
+        "bar_east_baluster",
+        "bar_east_rail_top",
+        "jury_front_wall",
+        "pilaster_east",
+        "prosecution_chair"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_prosecution_table_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "bar_east_rail_top",
+        "door_public_right",
+        "pew_east_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_prosecution_table_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilaster_west",
+        "window_west_2_jamb_l"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_prosecution_table_to_jury_back_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_box_panel_frame",
+        "jury_dock_base",
+        "jury_dock_glazed_s",
+        "jury_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_prosecution_table_to_jury_front_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_box_panel_frame",
+        "jury_chair_front",
+        "jury_dock_glazed_w",
+        "jury_front_cap",
+        "pilaster_east"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_prosecution_table_to_well_pacing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_prosecution_table_well_pacing_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "chairrail_east",
+        "judge_bench_front",
+        "jury_box_panel_frame",
+        "jury_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_public_entry_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_left",
+        "door_public_right"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_public_entry_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "door_public_left",
+        "door_public_right"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_public_entry_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_public_left",
+        "door_public_right"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_well_pacing_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_well_pacing_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "pilaster_west",
+        "window_west_2_glass"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_well_pacing_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "judge_bench_front",
+        "judge_reredos_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_well_pacing_to_ACTOR_B_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "bar_east_baluster",
+        "jury_front_cap",
+        "jury_front_wall",
+        "pew_east_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_well_pacing_to_ACTOR_OPPOSING_COUNSEL_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "bar_east_baluster",
+        "jury_front_cap",
+        "jury_front_wall",
+        "pew_east_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_well_pacing_to_jury_back_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_box_panel_field_trim",
+        "jury_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_well_pacing_to_jury_front_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "jury_box_panel_frame",
+        "jury_chair_back",
+        "jury_front_cap"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_well_pacing_to_prosecution_table_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "bar_east_baluster",
+        "jury_front_cap",
+        "jury_front_wall",
+        "pew_east_row_1_back"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_witness_stand_CU": {
+      "background_wall": "West",
+      "visible_features": [
+        "door_chambers",
+        "witness_chair",
+        "witness_side_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_witness_stand_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "door_chambers",
+        "judge_reredos_back",
+        "witness_front_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_witness_stand_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "judge_arch_pilaster_e",
+        "judge_bench_front",
+        "judge_bench_return_w",
+        "witness_side_wall"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_witness_stand_to_ACTOR_LAWYER_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "witness_front_wall",
+        "witness_microphone",
+        "witness_shelf"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_witness_stand_to_ACTOR_LECTERN_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "cornice_east",
+        "framed_chief_justice_east",
+        "framed_constitution_east",
+        "witness_stand_panel_frame",
+        "witness_water_tumbler"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_witness_stand_to_ACTOR_SPEAKER_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "cornice_east",
+        "framed_chief_justice_east",
+        "framed_constitution_east",
+        "witness_stand_panel_frame",
+        "witness_water_tumbler"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_witness_stand_to_defense_lawyer_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "witness_front_wall",
+        "witness_microphone",
+        "witness_shelf"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_witness_stand_to_defense_table_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "witness_front_wall",
+        "witness_shelf"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_witness_stand_to_lectern_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "cornice_east",
+        "framed_chief_justice_east",
+        "framed_constitution_east",
+        "witness_stand_panel_frame",
+        "witness_water_tumbler"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    }
+  },
+  "refinalized_from_legacy": true
 }

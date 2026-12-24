@@ -44,6 +44,12 @@
         "two_shot_seated",
         "face_to_face_OTS_2P",
         "interior_standing"
+      ],
+      "facing_deg": 90.0,
+      "location": [
+        -2.1,
+        -1.75,
+        0.0
       ]
     },
     {
@@ -63,6 +69,12 @@
         "interior_standing",
         "single_standing",
         "single_dramatic"
+      ],
+      "facing_deg": 270.0,
+      "location": [
+        0.95,
+        0.55,
+        0.0
       ]
     },
     {
@@ -75,16 +87,12 @@
         "single_standing",
         "single_dramatic",
         "interior_standing"
-      ]
-    },
-    {
-      "name": "tea_table_surface_zone",
-      "blender_name": "tea_table_surface",
-      "aliases": [
-        "tea_table_surface"
       ],
-      "archetype_tags": [
-        "table_surface"
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        1.45,
+        0.0
       ]
     }
   ],
@@ -142,14 +150,14 @@
       "sensor_width_mm": 36.0,
       "target_zone": "interviewer_chair",
       "location": [
-        -0.95,
-        -1.9,
-        1.2
+        -1.547,
+        -0.506,
+        1.333
       ],
       "rotation_euler_rad": [
-        1.571,
+        1.473,
         0.0,
-        1.441
+        2.723
       ]
     },
     {
@@ -186,13 +194,97 @@
       "target_zone": "interviewer_chair",
       "location": [
         -2.1,
-        -3.0,
+        -2.9,
         1.2
       ],
       "rotation_euler_rad": [
         1.571,
         -0.0,
         0.0
+      ]
+    },
+    {
+      "name": "CAM_interviewer_chair_sunroom_chair_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "interviewer_chair+sunroom_chair",
+      "location": [
+        -2.261,
+        1.636,
+        1.35
+      ],
+      "rotation_euler_rad": [
+        1.517,
+        0.0,
+        -2.495
+      ]
+    },
+    {
+      "name": "CAM_interviewer_chair_sunroom_window_standing_two_shot",
+      "type": "2S",
+      "use_for": [
+        "dialogue_exchange",
+        "establishing"
+      ],
+      "lens_mm": 35.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "interviewer_chair+sunroom_window_standing",
+      "location": [
+        -2.9,
+        1.386,
+        1.73
+      ],
+      "rotation_euler_rad": [
+        1.43,
+        -0.0,
+        -2.264
+      ]
+    },
+    {
+      "name": "CAM_interviewer_chair_to_sunroom_chair_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sunroom_chair",
+      "location": [
+        -2.7,
+        -1.702,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.536,
+        -0.0,
+        -1.018
+      ]
+    },
+    {
+      "name": "CAM_interviewer_chair_to_sunroom_window_standing_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "sunroom_window_standing",
+      "location": [
+        -2.68,
+        -1.905,
+        1.206
+      ],
+      "rotation_euler_rad": [
+        1.635,
+        -0.0,
+        -0.674
       ]
     },
     {
@@ -336,6 +428,27 @@
       ]
     },
     {
+      "name": "CAM_sunroom_chair_to_interviewer_chair_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "interviewer_chair",
+      "location": [
+        1.068,
+        1.14,
+        1.25
+      ],
+      "rotation_euler_rad": [
+        1.536,
+        -0.0,
+        2.31
+      ]
+    },
+    {
       "name": "CAM_sunroom_chair_to_sunroom_window_standing_OTS",
       "type": "OTS",
       "use_for": [
@@ -422,6 +535,27 @@
       ]
     },
     {
+      "name": "CAM_sunroom_window_standing_to_interviewer_chair_OTS",
+      "type": "OTS",
+      "use_for": [
+        "dialogue_exchange",
+        "confrontation"
+      ],
+      "lens_mm": 50.0,
+      "sensor_width_mm": 36.0,
+      "target_zone": "interviewer_chair",
+      "location": [
+        -0.089,
+        2.044,
+        1.674
+      ],
+      "rotation_euler_rad": [
+        1.438,
+        0.0,
+        2.654
+      ]
+    },
+    {
       "name": "CAM_sunroom_window_standing_to_sunroom_chair_OTS",
       "type": "OTS",
       "use_for": [
@@ -443,5 +577,308 @@
       ]
     }
   ],
-  "camera_backdrops": {}
+  "camera_backdrops": {
+    "CAM_interviewer_chair_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "sunroom_sw_bookshelf"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_interviewer_chair_MCU": {
+      "background_wall": "West",
+      "visible_features": [
+        "west_coastalchart"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_interviewer_chair_profile": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_cottagewindow",
+        "studio_softbox_rig"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_interviewer_chair_sunroom_chair_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_frenchdoors",
+        "studio_softbox_rig",
+        "weathered_oak_tea_table"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_interviewer_chair_sunroom_window_standing_two_shot": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_frenchdoors",
+        "studio_softbox_rig",
+        "weathered_oak_tea_table"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_interviewer_chair_to_sunroom_chair_OTS": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_cottagewindow_ne",
+        "north_cottagewindow",
+        "studio_softbox_rig",
+        "sunroom_wicker_armchair",
+        "weathered_oak_tea_table"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_interviewer_chair_to_sunroom_window_standing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "boom_mic_stand_rig",
+        "east_cottagewindow_ne",
+        "north_cottagewindow",
+        "studio_softbox_rig"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_cottagewindow_ne",
+        "north_cottagewindow",
+        "studio_softbox_rig",
+        "sunroom_wicker_armchair"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "West",
+      "visible_features": [
+        "boompole_xlr_slackcable",
+        "braided_jute_rug",
+        "carbon_wire_transfer_slip_mesh",
+        "south_frenchdoors"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_cottagewindow_ne",
+        "north_cottagewindow",
+        "weathered_oak_tea_table"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sunroom_chair_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "east_wall_airvent"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sunroom_chair_MCU": {
+      "background_wall": "South",
+      "visible_features": [],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sunroom_chair_profile": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_frenchdoors"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sunroom_chair_sunroom_window_standing_two_shot": {
+      "background_wall": "North",
+      "visible_features": [
+        "east_cottagewindow_ne",
+        "north_cottagewindow"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sunroom_chair_to_interviewer_chair_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "interviewer_seat_chair",
+        "studio_softbox_rig",
+        "sunroom_sw_bookshelf"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sunroom_chair_to_sunroom_window_standing_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_cottagewindow"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sunroom_window_standing_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_cottagewindow"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sunroom_window_standing_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "north_cottagewindow"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sunroom_window_standing_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_cottagewindow_ne",
+        "launchphoto_1980s_1",
+        "launchphoto_1980s_3"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_sunroom_window_standing_to_interviewer_chair_OTS": {
+      "background_wall": "West",
+      "visible_features": [
+        "interviewer_seat_chair",
+        "south_frenchdoors",
+        "studio_softbox_rig",
+        "west_coastalchart"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_sunroom_window_standing_to_sunroom_chair_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "sunroom_wicker_armchair",
+        "weathered_oak_tea_table"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "daylight"
+    }
+  },
+  "refinalized_from_legacy": true
 }

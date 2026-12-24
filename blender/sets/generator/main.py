@@ -55,14 +55,21 @@ from location_layouts import (  # noqa: E402
 from ollama_adapter import (  # noqa: E402
     collect_local_ollama_models,
     free_comfyui_vram,
+    model_supports_vision,
     prepare_gpu_for_blender,
+    prepare_gpu_for_ollama,
     resolve_overlord_model_target,
     resolve_overlord_provider,
 )
 from pbr_textures import synthesize_set_pbr_textures  # noqa: E402
 from previs import MAX_BASE_SET_PROPS, partition_base_set_hero_props  # noqa: E402
 from reviewer import audit_render_exposure, review_rendered_set  # noqa: E402
-from sim_metrics import SessionMetricsTracker, load_overlord_sim_guidance, resolve_overlord_models  # noqa: E402
+from sim_metrics import (  # noqa: E402
+    SessionMetricsTracker,
+    _CODE_RE,
+    load_overlord_sim_guidance,
+    resolve_overlord_models,
+)
 from solver import SolveResult, SolvedBlueprint, solve_blueprint  # noqa: E402
 from validate_archetype_compliance import validate_compliance  # noqa: E402
 
@@ -210,6 +217,7 @@ def _build_blueprint_user_prompt(
     *,
     repair_feedback: str = "",
     include_sim_memory: bool = True,
+    previs_meta: dict[str, Any] | None = None,
 ) -> str:
     prompt_spec, prop_stats = _prepare_prompt_set_spec(set_spec)
     if prop_stats["held_omitted"] or prop_stats["ephemeral_omitted"]:
@@ -231,6 +239,14 @@ def _build_blueprint_user_prompt(
         f"Design a complete declarative `SetBlueprint` JSON for `set_id`: `{set_id}`.",
         f"\n[SETSPEC JSON]\n{json.dumps(prompt_spec, indent=2)}",
     ]
+    if isinstance(previs_meta, dict) and previs_meta:
+        previs_summary = {
+            k: previs_meta[k]
+            for k in ("cinematic_trope", "primary_wall_material", "ceiling_type", "trope_deconstruction")
+            if k in previs_meta and previs_meta[k]
+        }
+        if previs_summary:
+            parts.append(f"\n[PREVIS ART DIRECTION]\n{json.dumps(previs_summary, indent=2)}")
     if layout_notes:
         parts.append(f"\n[CANONICAL LAYOUT GUIDANCE]\n{layout_notes}")
     if sim_guidance:
@@ -435,20 +451,24 @@ def run_pipeline(args: argparse.Namespace) -> str:
 
     # Optional reference image generation via previs.py
     ref_images: list[str] = []
+    previs_meta: dict[str, Any] = {}
     if args.reference_image and os.path.isfile(args.reference_image):
         ref_images.append(os.path.abspath(args.reference_image))
     elif args.generate_reference:
         try:
             from previs import generate_set_previs
 
+            prepare_gpu_for_ollama(planner_target["model"], local_ollama_models)
             ref_path = os.path.join(session_dir, f"reference_{set_id}.png")
-            out_ref_path, _previs_meta = generate_set_previs(
+            out_ref_path, raw_previs_meta = generate_set_previs(
                 set_spec,
                 output_image_path=ref_path,
                 provider=planner_target["provider"],
                 model_name=planner_target["model"],
                 image_provider=args.image_provider or "auto",
             )
+            if isinstance(raw_previs_meta, dict):
+                previs_meta = raw_previs_meta
             if eff_provider == "ollama":
                 free_comfyui_vram(only_if_dirty=False)
             final_ref = out_ref_path or ref_path
@@ -486,6 +506,13 @@ def run_pipeline(args: argparse.Namespace) -> str:
                 catalog,
                 repair_feedback=repair_feedback,
                 include_sim_memory=not bool(getattr(args, "no_sim_memory", False)),
+                previs_meta=previs_meta if eff_provider in ("ollama", "ollama-cloud") else None,
+            )
+            prepare_gpu_for_ollama(planner_target["model"], local_ollama_models)
+            stage1_images = (
+                (ref_images or None)
+                if (planner_target["provider"] == "gemini" or model_supports_vision(planner_target["model"]))
+                else None
             )
             llm_res: LLMResult = generate_structured_json(
                 _BLUEPRINT_SYSTEM_PROMPT,
@@ -494,7 +521,7 @@ def run_pipeline(args: argparse.Namespace) -> str:
                 provider=planner_target["provider"],
                 model=planner_target["model"],
                 role="planner",
-                images=ref_images or None,
+                images=stage1_images,
                 session_id=run_session_id,
             )
             llm_calls += 1
@@ -551,6 +578,7 @@ def run_pipeline(args: argparse.Namespace) -> str:
 
     cg_scripts: dict[str, str] = {}
     if not bool(getattr(args, "no_bespoke_codegen", False)) and not args.from_blueprint:
+        prepare_gpu_for_ollama(fast_target["model"], local_ollama_models)
         cg_scripts, cg_cost = generate_bespoke_hero_scripts(
             solve_res.solved,
             set_spec,
@@ -635,6 +663,7 @@ def run_pipeline(args: argparse.Namespace) -> str:
         passed_review = False
         while True:
             t_rev = time.time()
+            prepare_gpu_for_ollama(vision_target["model"], local_ollama_models)
             verdict, rev_res = review_rendered_set(
                 set_spec,
                 blueprint,
@@ -762,6 +791,10 @@ def run_pipeline(args: argparse.Namespace) -> str:
             print(f"[OverlordV2] Warning: archetype compliance check skipped: {exc}")
 
     metrics.passed = True
+    for w_text in list(compile_report.get("warnings") or []) + list(solve_res.warnings or []):
+        for m in _CODE_RE.finditer(str(w_text)):
+            code = m.group(1)
+            metrics.warning_counts[code] = metrics.warning_counts.get(code, 0) + 1
     m_dict = metrics.to_dict()
     m_dict["llm_calls"] = llm_calls
     m_dict["est_cost_usd"] = round(total_llm_cost, 6)

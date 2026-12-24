@@ -48,16 +48,12 @@
         "at_desk",
         "face_to_face_OTS_2P",
         "interior_standing"
-      ]
-    },
-    {
-      "name": "North_Seattle_Skyline_Anchor_zone",
-      "blender_name": "North_Seattle_Skyline_Anchor",
-      "aliases": [
-        "North_Seattle_Skyline_Anchor"
       ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 0.0,
+      "location": [
+        0.0,
+        -1.65,
+        0.0
       ]
     },
     {
@@ -80,16 +76,12 @@
         "single_standing",
         "single_dramatic",
         "interior_standing"
-      ]
-    },
-    {
-      "name": "Studio_Corner_Baffle_Anchor_zone",
-      "blender_name": "Studio_Corner_Baffle_Anchor",
-      "aliases": [
-        "Studio_Corner_Baffle_Anchor"
       ],
-      "archetype_tags": [
-        "standing_actor"
+      "facing_deg": 180.0,
+      "location": [
+        0.0,
+        1.55,
+        0.0
       ]
     }
   ],
@@ -398,5 +390,181 @@
       ]
     }
   ],
-  "camera_backdrops": {}
+  "camera_backdrops": {
+    "CAM_ACTOR_B_CU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_entry_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_B_MCU": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_entry_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_B_profile": {
+      "background_wall": "West",
+      "visible_features": [
+        "southwest_law_bookshelf",
+        "west_walnut_credenza"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_B_seattle_chair_two_shot": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_acoustic_wallpanel",
+        "studio_corner_baffle"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    },
+    "CAM_ACTOR_B_to_seattle_chair_OTS": {
+      "background_wall": "North",
+      "visible_features": [
+        "interview_leather_armchair",
+        "north_window_glass_bay"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_master_diagonal": {
+      "background_wall": "North",
+      "visible_features": [
+        "credenza_field_monitor",
+        "north_curtain_mullion",
+        "north_window_glass_bay",
+        "studio_softbox_stand"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_reverse": {
+      "background_wall": "South",
+      "visible_features": [
+        "interview_leather_armchair",
+        "south_entry_door",
+        "studio_softbox_stand"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_master_wide": {
+      "background_wall": "North",
+      "visible_features": [
+        "interview_glass_table",
+        "interview_leather_armchair",
+        "pilaster_ne_corner",
+        "studio_corner_baffle"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_seattle_chair_CU": {
+      "background_wall": "North",
+      "visible_features": [
+        "interview_leather_armchair",
+        "north_curtain_mullion",
+        "north_window_glass_bay"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_seattle_chair_MCU": {
+      "background_wall": "North",
+      "visible_features": [
+        "interview_leather_armchair",
+        "north_window_glass_bay"
+      ],
+      "has_window": true,
+      "has_exterior_window": true,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [],
+      "primary_lighting": "daylight"
+    },
+    "CAM_seattle_chair_profile": {
+      "background_wall": "East",
+      "visible_features": [
+        "east_acoustic_wallpanel",
+        "interview_leather_armchair",
+        "studio_corner_baffle"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "neutral_ambient"
+    },
+    "CAM_seattle_chair_to_ACTOR_B_OTS": {
+      "background_wall": "South",
+      "visible_features": [
+        "south_entry_door"
+      ],
+      "has_window": false,
+      "has_exterior_window": false,
+      "has_exterior_view": false,
+      "has_observation_mirror": false,
+      "hallucination_guards": [
+        "SOLID WINDOWLESS INTERIOR BACKGROUND: Do NOT add exterior windows, daylight, blinds, sky, trees, or city skylines behind the subject."
+      ],
+      "primary_lighting": "cool_fluorescent"
+    }
+  },
+  "refinalized_from_legacy": true
 }

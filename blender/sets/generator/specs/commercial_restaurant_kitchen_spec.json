@@ -1,0 +1,121 @@
+{
+  "set_id": "commercial_restaurant_kitchen",
+  "slug": "INT. COMMERCIAL RESTAURANT KITCHEN - NIGHT",
+  "description": "Commercial Restaurant Kitchen — 7.5m × 7.5m × 3.2m. High-pressure back-of-house fine-dining/bistro kitchen line for chef standoffs, late-night supplier confrontations, health-inspection crises, and secret-hand-off beats.\n\nLayout (origin at floor center, stainless cookline north, service pass south):\n  - Floor: matte terracotta-red non-slip commercial quarry tile (rich dark-warm grounded anchor contrasting with cool stainless steel)\n  - North wall: glossy white commercial subway tile backsplash with a full stainless-steel commercial gas range/griddle cookline beneath a wide sloped brushed-stainless exhaust hood vent\n  - South wall: swinging stainless double service doors with round porthole windows offset east, and a stainless service pass-through counter (2.6m wide × 0.55m deep × 0.90m high) offset west topped with a hanging ticket rail and brass heat lamps\n  - East wall: pair of tall double-door stainless reach-in commercial refrigerators beside open wire dry-goods shelving stacked with hotel pans and bulk tins\n  - West wall: stainless commercial three-basin prep sink and dishwashing station with overhead spray faucet, flanked by a framed dry-erase wall order/86 board\n  - Center island: stainless-steel prep island (3.2m wide E-W × 1.2m deep N-S × 0.90m high) centered at (0, 0, 0) with lower slatted undershelf holding stacked mixing bowls and sheet pans\n  - Ceiling: dark exposed institutional ceiling grid with sealed bright commercial overhead utility fixtures\n\nMaterials:\n  - Floor: matte terracotta-red commercial quarry tile with dark grout\n  - North/west walls: white commercial subway tile with brushed stainless wall flashing\n  - Appliances, hood, island, sinks, doors: brushed commercial stainless steel\n  - Accent hardware: subtle warm amber heat-lamp strip along service pass\n\nAction zones (6 — all standing):\n  - chef_expedite_zone (standing, south side of central prep island facing north toward cookline)\n  - sous_prep_zone (standing, north side of central prep island facing south toward chef/pass)\n  - cookline_grill_zone (standing, north stainless range beneath exhaust hood facing south)\n  - sink_dish_zone (standing, west stainless commercial sink station facing east)\n  - walkin_fridge_zone (standing, east stainless reach-in refrigerators facing west)\n  - service_door_zone (standing, south-east swinging double service doors facing north)",
+  "dimensions_m": [
+    7.5,
+    7.5,
+    3.2
+  ],
+  "explicit_dimensions": true,
+  "walls": {
+    "north": "White commercial subway tile backsplash with stainless gas range cookline beneath a wide sloped stainless exhaust hood vent",
+    "south": "Swinging stainless double service doors with portholes offset east and stainless service pass-through counter with ticket rail offset west",
+    "east": "Double stainless reach-in commercial refrigerators beside wire dry-goods shelving stocked with pans and containers",
+    "west": "Stainless commercial prep sink and dish station with overhead spray faucet beside a wall-mounted order board"
+  },
+  "zones": [
+    {
+      "id": "chef_expedite_zone",
+      "posture": "standing",
+      "furniture": "prep island",
+      "facing": "north",
+      "wall": "south",
+      "role": "authority",
+      "description": "Standing on the south side of the stainless prep island expediting plates and facing north toward the cookline."
+    },
+    {
+      "id": "sous_prep_zone",
+      "posture": "standing",
+      "furniture": "prep island",
+      "facing": "south",
+      "wall": "north",
+      "role": "participant",
+      "description": "Standing on the north side of the stainless prep island prepping and facing south toward the chef."
+    },
+    {
+      "id": "cookline_grill_zone",
+      "posture": "standing",
+      "furniture": "commercial range",
+      "facing": "south",
+      "wall": "north",
+      "role": "cook",
+      "description": "Standing at the north stainless range cookline beneath the exhaust hood vent facing south."
+    },
+    {
+      "id": "sink_dish_zone",
+      "posture": "standing",
+      "furniture": "commercial sink",
+      "facing": "east",
+      "wall": "west",
+      "role": "worker",
+      "description": "Standing at the west stainless three-basin prep sink and dish station."
+    },
+    {
+      "id": "walkin_fridge_zone",
+      "posture": "standing",
+      "furniture": "refrigerator",
+      "facing": "west",
+      "wall": "east",
+      "role": "worker",
+      "description": "Standing in front of the east stainless reach-in refrigerators and dry-goods shelving."
+    },
+    {
+      "id": "service_door_zone",
+      "posture": "standing",
+      "furniture": "doorway entrance threshold",
+      "facing": "north",
+      "wall": "south",
+      "role": "entrance",
+      "description": "Standing at the south-east swinging stainless double service doors from the dining room."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "$ORDER_TICKET_RAIL",
+      "placement_type": "surface",
+      "zone": "chef_expedite_zone",
+      "surface": "service_pass_counter",
+      "character": null,
+      "prompt": "Brushed aluminum restaurant order ticket rail clipped with five crumpled thermal kitchen tickets",
+      "role": "atmosphere"
+    },
+    {
+      "id": "$CHEF_PREP_BOARD",
+      "placement_type": "surface",
+      "zone": "sous_prep_zone",
+      "surface": "prep_island",
+      "character": null,
+      "prompt": "Thick scarred end-grain butcher cutting board with a forged steel chef's knife and folded kitchen towel",
+      "role": "plot_device"
+    },
+    {
+      "id": "$STOCK_POT",
+      "placement_type": "surface",
+      "zone": "cookline_grill_zone",
+      "surface": "commercial_range",
+      "character": null,
+      "prompt": "Large heavy brushed stainless-steel commercial stock pot with loop handles sitting on a cast-iron burner grate",
+      "role": "atmosphere"
+    }
+  ],
+  "lighting": {
+    "ambient": "0.3 lux cool commercial shadow fill",
+    "key": "0.9 lux crisp overhead commercial fluorescent utility fixtures",
+    "fill": "0.4 lux warm amber reflection off terracotta quarry tile",
+    "practical": "Warm glowing brass heat lamps along the south service pass and hood task lights"
+  },
+  "compatible_archetypes": [
+    "kitchen_counter_2p",
+    "across_a_counter_2p",
+    "group_around_object",
+    "interior_standing_2p",
+    "interior_standing_3p"
+  ],
+  "cinematic_trope": "dining_room",
+  "lighting_preset": "fluorescent_office",
+  "dressing_kits": [
+    "restaurant_main_kit",
+    "diner_kit"
+  ]
+}

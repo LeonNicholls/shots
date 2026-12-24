@@ -7,107 +7,112 @@
     8.0,
     3.0
   ],
+  "explicit_dimensions": true,
   "walls": {
-    "north": "Window in bullpen-only portion with perimeter glass or board",
-    "south": "Solid, evidence board mounted on interior face with entrance door",
-    "east": "Entry door at south part with side desks",
-    "west": "Solid; filing cabinets against it inside with side desks"
+    "north": "Aged institutional painted plaster wall with wide daylight window on the west half and a glass-fronted office partition corner offset east",
+    "south": "Institutional plaster wall with a wide mounted cork case/evidence board centered at eye level",
+    "east": "Painted concrete/plaster wall with squad-room steel entry door offset south",
+    "west": "Painted plaster wall lined with four tall dark steel filing cabinets on the north half"
   },
   "zones": [
     {
-      "id": "detective_desk_1_zone",
+      "id": "detective_pair1_n_zone",
       "posture": "seated",
-      "furniture": "desks",
+      "furniture": "desk chair",
       "facing": "south",
-      "wall": "north",
+      "wall": "west",
       "role": "detective",
-      "description": "Seated at desk facing south into the squad room."
+      "description": "Seated at the north side of the west detective desk island facing south toward partner."
     },
     {
-      "id": "detective_desk_2_zone",
+      "id": "detective_pair1_s_zone",
       "posture": "seated",
-      "furniture": "desks",
+      "furniture": "desk chair",
       "facing": "north",
-      "wall": "south",
+      "wall": "west",
       "role": "detective",
-      "description": "Seated at facing desk looking north at partner."
+      "description": "Seated at the south side of the west detective desk island facing north toward partner."
     },
     {
-      "id": "briefing_board_zone",
+      "id": "detective_pair2_n_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "south",
+      "wall": "east",
+      "role": "detective",
+      "description": "Seated at the north side of the east detective desk island facing south toward partner."
+    },
+    {
+      "id": "detective_pair2_s_zone",
+      "posture": "seated",
+      "furniture": "desk chair",
+      "facing": "north",
+      "wall": "east",
+      "role": "detective",
+      "description": "Seated at the south side of the east detective desk island facing north toward partner."
+    },
+    {
+      "id": "evidence_board_zone",
+      "posture": "standing",
+      "furniture": "floor area",
+      "facing": "south",
+      "wall": "south",
+      "role": "presenter",
+      "description": "Standing before the south cork evidence board reviewing pinned photos and timelines."
+    },
+    {
+      "id": "bullpen_aisle_zone",
       "posture": "standing",
       "furniture": "floor area",
       "facing": "north",
-      "wall": "south",
-      "role": "presenter",
-      "description": "Standing at the tactical whiteboard addressing officers."
+      "wall": "center",
+      "role": "staging",
+      "description": "Standing in the central aisle between the two detective desk islands."
     },
     {
       "id": "door_zone",
       "posture": "standing",
       "furniture": "doorway entrance threshold",
-      "facing": "north",
-      "wall": "south",
+      "facing": "west",
+      "wall": "east",
       "role": "entrance",
-      "description": "Entering from precinct hallway into bullpen."
-    },
-    {
-      "id": "detective_pair1_N_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "detective_pair2_S_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "captain_seat_zone",
-      "posture": "seated",
-      "furniture": "specialized area",
-      "facing": "south",
-      "wall": "center",
-      "role": "coverage"
-    },
-    {
-      "id": "captain_door_zone",
-      "posture": "standing",
-      "furniture": "specialized area",
-      "facing": "north",
-      "wall": "center",
-      "role": "coverage"
+      "description": "Standing at the south-east squad room entrance door."
     }
   ],
   "hero_props": [
     {
       "id": "$CASE_DOSSIER",
       "placement_type": "surface",
-      "zone": "captain_at_desk_zone",
-      "surface": "executive_desk",
+      "zone": "detective_pair1_n_zone",
+      "surface": "detective_desk_west",
       "character": null,
-      "prompt": "Thick manila case file dossier with red urgent stamp",
+      "prompt": "Thick manila homicide case folder tied with string beside polaroids and yellow highlighter",
       "role": "solving_clue"
     },
     {
-      "id": "$DESK_LAMP",
+      "id": "$PRECINCT_PHONE",
       "placement_type": "surface",
-      "zone": "captain_at_desk_zone",
-      "surface": "executive_desk",
+      "zone": "detective_pair2_s_zone",
+      "surface": "detective_desk_east",
       "character": null,
-      "prompt": "Vintage green glass banker lamp casting warm pool",
+      "prompt": "Chunky matte-black multi-line office desk telephone with coiled handset cord",
+      "role": "plot_device"
+    },
+    {
+      "id": "$COFFEE_MUG",
+      "placement_type": "surface",
+      "zone": "detective_pair1_s_zone",
+      "surface": "detective_desk_west",
+      "character": null,
+      "prompt": "Half-empty white ceramic precinct coffee mug beside a stack of incident report forms",
       "role": "atmosphere"
     }
   ],
   "lighting": {
-    "ambient": "0.2 lux cool ambient fill",
-    "key": "0.85 lux motivated primary source",
-    "fill": "0.4 lux soft indirect bounce",
-    "practical": "Motivated practical lighting matching cool fluorescent"
+    "ambient": "0.3 lux cool municipal daylight fill",
+    "key": "0.85 lux overhead recessed fluorescent ceiling troffers",
+    "fill": "0.4 lux cool daylight spill from north window",
+    "practical": "Overhead institutional fluorescent panels and subtle monitor glows on detective desks"
   },
   "compatible_archetypes": [
     "office_desk_2p",
@@ -117,7 +122,7 @@
     "interior_standing_3p"
   ],
   "cinematic_trope": "open_office",
-  "lighting_preset": "police_bullpen",
+  "lighting_preset": "fluorescent_office",
   "dressing_kits": [
     "police_bullpen_kit",
     "architectural_trim"

@@ -1025,6 +1025,29 @@ def get_catalog_asset_entry(filename: str) -> dict:
             print(f"Warning: could not load asset_catalog.json: {e}")
     return _ASSET_CATALOG_CACHE.get(str(filename).lower(), {})
 
+def _mesh_world_z_extents(o):
+    """Returns (min_z, max_z) in world space using vertices when available, falling back to bound_box."""
+    data = getattr(o, "data", None)
+    verts = getattr(data, "vertices", None) if data is not None else None
+    if verts is not None and len(verts) > 0:
+        try:
+            import numpy as np
+            n = len(verts)
+            co = np.empty(n * 3, dtype=np.float64)
+            verts.foreach_get("co", co)
+            co = co.reshape(n, 3)
+            mw = np.array(o.matrix_world, dtype=np.float64)
+            wz = co @ mw[2, :3] + mw[2, 3]
+            return float(wz.min()), float(wz.max())
+        except Exception:
+            pass
+    bb = getattr(o, "bound_box", None)
+    if not bb:
+        return None
+    zs = [(o.matrix_world @ mathutils.Vector(corner)).z for corner in bb]
+    return (min(zs), max(zs)) if zs else None
+
+
 def get_object_top_z(obj_or_name) -> float:
     """Returns the maximum world-space Z coordinate of an object or its child meshes.
     
@@ -1046,11 +1069,10 @@ def get_object_top_z(obj_or_name) -> float:
     objs_to_check = [obj] + list(obj.children_recursive)
     for o in objs_to_check:
         if o.type == 'MESH':
-            for corner in o.bound_box:
-                world_pt = o.matrix_world @ mathutils.Vector(corner)
-                if world_pt.z > max_z:
-                    max_z = world_pt.z
-                    found = True
+            ext = _mesh_world_z_extents(o)
+            if ext is not None and ext[1] > max_z:
+                max_z = ext[1]
+                found = True
     return max_z if found else obj.location.z
 
 def get_object_bottom_z(obj_or_name) -> float:
@@ -1070,11 +1092,10 @@ def get_object_bottom_z(obj_or_name) -> float:
     objs_to_check = [obj] + list(obj.children_recursive)
     for o in objs_to_check:
         if o.type == 'MESH':
-            for corner in o.bound_box:
-                world_pt = o.matrix_world @ mathutils.Vector(corner)
-                if world_pt.z < min_z:
-                    min_z = world_pt.z
-                    found = True
+            ext = _mesh_world_z_extents(o)
+            if ext is not None and ext[0] < min_z:
+                min_z = ext[0]
+                found = True
     return min_z if found else obj.location.z
 
 def get_object_xy_bounds(obj_or_name):
@@ -4926,6 +4947,10 @@ def validate_interactive_prop_facing(auto_correct=True):
             root = root.parent
         if root.type == 'LIGHT' or root.get("is_hero_prop") or root.get("is_action_zone"):
             continue
+        if root.get("is_dynamic_prop") or str(root.get("entity_kind", "")).lower() in (
+            "hero_prop", "dynamic_prop", "wall_mounted", "ceiling_mounted"
+        ):
+            continue
         if any(ign in root.name.lower() for ign in ignore_kw):
             continue
         if root.name in seen_props:
@@ -5132,7 +5157,7 @@ def validate_desk_chair_facing(auto_correct=True):
     except Exception:
         pass
 
-    collection_exclude = ['03_lighting', '06_markers', '05_camera', 'prototype']
+    collection_exclude = ['03_lighting', '06_markers', '05_camera', '08_dynamic_props', 'prototype']
     desk_ignore = [
         'lamp', 'phone', 'speakerphone', 'fan', 'mat', 'blotter', 'organizer', 'tray', 'cable',
         'clock', 'computer', 'monitor', 'zone', 'marker', 'anchor_zone', 'cup', 'mug',
@@ -5140,6 +5165,8 @@ def validate_desk_chair_facing(auto_correct=True):
         'audio', 'mixer', 'console', 'clipboard', 'folder', 'file', 'paper', 'binder',
         'bundle', 'umbilical', 'trunk', 'conduit', 'pad', 'pen', 'briefcase', 'document', 'book',
         'bin', 'trash', 'waste', 'wastebasket', 'basket',
+        'stapler', 'keyboard', 'mouse', 'notepad', 'notebook', 'pencil', 'calculator',
+        'calendar', 'tape', 'scissors', 'frame', 'photo', 'nameplate',
         'chair', 'armchair', 'stool', 'sofa', 'couch', 'bench', 'seat'
     ]
     chair_exclude = (
@@ -5165,6 +5192,10 @@ def validate_desk_chair_facing(auto_correct=True):
         while root.parent:
             root = root.parent
         if root.type == 'LIGHT' or root.get("is_hero_prop") or root.get("is_action_zone"):
+            continue
+        if root.get("is_dynamic_prop") or str(root.get("entity_kind", "")).lower() in (
+            "hero_prop", "dynamic_prop", "wall_mounted", "ceiling_mounted"
+        ):
             continue
         if root.name in seen_desks:
             continue
@@ -5373,8 +5404,49 @@ def validate_desk_chair_facing(auto_correct=True):
                 v_door_dir_y = v_door_y / dist_door
 
                 dot_chair_door = c_fx * v_door_dir_x + c_fy * v_door_dir_y
-                is_tech_or_console = any(k in desk.name.lower() for k in ('console', 'surveillance', 'monitoring', 'rack', 'tech', 'audio', 'listening', 'terminal', 'editing', 'dispatch', 'cockpit', 'control'))
-                if not is_tech_or_console and dot_chair_door < -0.2:
+                d_name_l = desk.name.lower()
+                c_name_l = paired_chair.name.lower()
+                is_tech_or_console = (
+                    any(
+                        k in d_name_l
+                        for k in (
+                            'console', 'surveillance', 'monitoring', 'rack', 'tech', 'audio',
+                            'listening', 'terminal', 'editing', 'dispatch', 'cockpit', 'control',
+                            'vanity', 'makeup', 'dressing', 'review', 'security', 'cctv',
+                            'operator', 'workstation', 'lab', 'bench', 'counter', 'island',
+                        )
+                    )
+                    or any(
+                        k in c_name_l
+                        for k in ('vanity', 'stool', 'operator', 'review', 'makeup', 'lab')
+                    )
+                )
+                dot_pos = (cx - dx_pos) * v_door_x + (cy - dy_pos) * v_door_y
+                blocked_by_wall = False
+                if not is_tech_or_console and dot_chair_door < -0.2 and dot_pos > 0:
+                    floor_bounds = None
+                    for fl_obj in bpy.data.objects:
+                        if fl_obj.type == 'MESH' and (fl_obj.name == 'Floor' or fl_obj.name.endswith('_Floor')):
+                            fb = get_object_xy_bounds(fl_obj)
+                            if fb is not None:
+                                if floor_bounds is None:
+                                    floor_bounds = [fb[0], fb[1], fb[2], fb[3]]
+                                else:
+                                    floor_bounds[0] = min(floor_bounds[0], fb[0])
+                                    floor_bounds[1] = max(floor_bounds[1], fb[1])
+                                    floor_bounds[2] = min(floor_bounds[2], fb[2])
+                                    floor_bounds[3] = max(floor_bounds[3], fb[3])
+                    if floor_bounds is not None:
+                        cand_cx = dx_pos - (cx - dx_pos)
+                        cand_cy = dy_pos - (cy - dy_pos)
+                        if (
+                            cand_cx < floor_bounds[0] + 0.50
+                            or cand_cx > floor_bounds[1] - 0.50
+                            or cand_cy < floor_bounds[2] + 0.50
+                            or cand_cy > floor_bounds[3] - 0.50
+                        ):
+                            blocked_by_wall = True
+                if not is_tech_or_console and not blocked_by_wall and dot_chair_door < -0.2:
                     curr_c_deg = round(math.degrees(paired_chair.rotation_euler.z), 1)
                     cmd_msg = (
                         f"COMMAND_POSITION_WARNING: Operator chair '{paired_chair.name}' has its back toward "
@@ -5382,7 +5454,6 @@ def validate_desk_chair_facing(auto_correct=True):
                         f"In an office or captain's quarters, the chair should face the entrance door."
                     )
                     if auto_correct:
-                        dot_pos = (cx - dx_pos) * v_door_x + (cy - dy_pos) * v_door_y
                         if dot_pos > 0:
                             new_cx = dx_pos - (cx - dx_pos)
                             new_cy = dy_pos - (cy - dy_pos)
@@ -6179,7 +6250,7 @@ def validate_scene_integrity(min_z_floor=0.0):
             else:
                 surfaces.append((root.name, box))
 
-    _storage_kw = ('bookshelf', 'cabinet', 'credenza', 'shelf', 'cupboard', 'storage')
+    _storage_kw = ('bookshelf', 'cabinet', 'credenza', 'shelf', 'cupboard', 'storage', 'bunk')
     surface_map = dict(surfaces)
     for pname, p_box in props:
         if p_box[4] <= min_z_floor + 0.05: continue
