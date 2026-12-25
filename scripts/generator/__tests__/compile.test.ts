@@ -923,4 +923,57 @@ Cinematography Lock: Shot on 35mm Vision3 500T, warm tungsten practicals, deep s
       film: "35mm Kodak Vision3 500T",
     });
   });
+
+  it("parses and compiles explicit pose: directives in == BLOCKING == regardless of order", () => {
+    const src = `Title: PoseBlocking
+Format: NoosphereScreenplay v0.2
+/*== CAST ==
+@ALICE
+  dna: woman in blazer
+  voice: a.wav
+@BOB
+  dna: man in shirt
+  voice: b.wav
+== ZONES ==
+{desk_zone}
+  posture: seated
+  furniture: desk with chair
+{door_zone}
+  posture: standing
+  furniture: doorway
+== SETS ==
+#OFFICE
+  slug: INT. OFFICE - DAY
+  set_id: executive_office
+  desc: Quiet office.
+  zones: {desk_zone}, {door_zone}
+==*/
+#OFFICE
+>> b1
+  blocking:
+    @ALICE: {desk_zone} seated, pose: sitting_typing_at_desk, wardrobe: blazer, condition: alert
+    @BOB: {door_zone} standing, scanning the room, condition: tired, pose: standing_arms_crossed, wardrobe: coat
+@ALICE types. @BOB watches.
+`;
+    const full = compileFullSource(src, { registry: ["executive_office"] });
+    const blk = full.scenes[0].beats[0].blocking!;
+    expect(blk[0]).toMatchObject({
+      character: "ALICE",
+      start_zone: "desk_zone",
+      posture: "seated",
+      pose: "sitting_typing_at_desk",
+      wardrobe: "blazer",
+      condition: "alert",
+    });
+    expect(blk[0].action).toBeUndefined();
+    expect(blk[1]).toMatchObject({
+      character: "BOB",
+      start_zone: "door_zone",
+      posture: "standing",
+      pose: "standing_arms_crossed",
+      action: "scanning the room",
+      wardrobe: "coat",
+      condition: "tired",
+    });
+  });
 });

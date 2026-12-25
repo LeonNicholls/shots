@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "pose_id": "standing_hand_in_pocket",
+  "stem": "standing/hand_in_pocket",
+  "category": "STANDING",
+  "title": "Hand in pocket",
+  "description": "The figure stands facing the camera with weight mostly on the left leg, the right foot angled outward a few inches to the side. The torso is upright and relaxed. The right arm hangs with the hand tucked into an imagined front trouser pocket, thumb resting outside. The left arm hangs straight at the side. The head faces forward, tilted slightly right.",
+  "layer": "full_body",
+  "base_posture": "standing",
+  "canonical_rig": "standing_neutral_01.blend",
+  "hip_z": 0.85379,
+  "seat_height_m": null,
+  "ground_offset_z": -0.00062,
+  "canonical_ik_rest_heads": {
+    "left_elbow_ik": [
+      0.182387,
+      0.007337,
+      1.080672
+    ],
+    "left_hand_ik": [
+      0.194248,
+      0.008469,
+      0.842485
+    ],
+    "right_elbow_ik": [
+      -0.182387,
+      0.007337,
+      1.080672
+    ],
+    "right_hand_ik": [
+      -0.194248,
+      0.008469,
+      0.842485
+    ],
+    "left_knee_ik": [
+      0.073955,
+      -0.03349,
+      0.472925
+    ],
+    "left_foot_ik": [
+      0.043911,
+      -0.014478,
+      0.067149
+    ],
+    "right_knee_ik": [
+      -0.073955,
+      -0.03349,
+      0.472925
+    ],
+    "right_foot_ik": [
+      -0.043911,
+      -0.014478,
+      0.067149
+    ]
+  },
+  "bones": {
+    "root": {
+      "rot_xyz": [
+        -0.219522,
+        0.1114,
+        -0.012462
+      ],
+      "loc": [
+        -4.4e-05,
+        0.000544,
+        0.015812
+      ]
+    },
+    "spine05": {
+      "rot_xyz": [
+        0.023187,
+        0.040725,
+        -0.008621
+      ]
+    },
+    "spine04": {
+      "rot_xyz": [
+        0.022939,
+        0.026178,
+        -0.032369
+      ]
+    },
+    "spine03": {
+      "rot_xyz": [
+        0.022939,
+        0.032235,
+        -0.026344
+      ]
+    },
+    "spine02": {
+      "rot_xyz": [
+        0.022963,
+        0.034643,
+        -0.023086
+      ]
+    },
+    "spine01": {
+      "rot_xyz": [
+        0.02293,
+        0.029131,
+        -0.029741
+      ]
+    },
+    "clavicle.L": {
+      "rot_xyz": [
+        0.006343,
+        0.049134,
+        0.133568
+      ]
+    },
+    "shoulder01.L": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "upperarm01.L": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "lowerarm01.L": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "lowerarm02.L": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "clavicle.R": {
+      "rot_xyz": [
+        -0.030429,
+        -0.065946,
+        -0.163313
+      ]
+    },
+    "shoulder01.R": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "upperarm01.R": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "lowerarm01.R": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "lowerarm02.R": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "neck01": {
+      "rot_xyz": [
+        0.013819,
+        -0.052567,
+        -0.014578
+      ]
+    },
+    "neck02": {
+      "rot_xyz": [
+        0.018055,
+        -0.062095,
+        -0.027954
+      ]
+    },
+    "neck03": {
+      "rot_xyz": [
+        0.016826,
+        -0.042115,
+        0.032807
+      ]
+    },
+    "head": {
+      "rot_xyz": [
+        0.026202,
+        -0.086303,
+        -0.040292
+      ]
+    },
+    "left_elbow_ik": {
+      "loc": [
+        0.032235,
+        -0.004618,
+        -0.001426
+      ],
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "left_hand_ik": {
+      "loc": [
+        0.04606,
+        -0.011537,
+        -0.014798
+      ],
+      "rot_xyz": [
+        -0.103076,
+        0.045804,
+        -0.054413
+      ]
+    },
+    "right_elbow_ik": {
+      "loc": [
+        -0.033688,
+        -0.028716,
+        0.080952
+      ],
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "right_hand_ik": {
+      "loc": [
+        -0.043006,
+        -0.070104,
+        -0.08756
+      ],
+      "rot_xyz": [
+        -0.922025,
+        -0.409396,
+        0.101272
+      ]
+    },
+    "left_knee_ik": {
+      "loc": [
+        -0.000699,
+        -0.022043,
+        0.034752
+      ],
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "left_foot_ik": {
+      "loc": [
+        0.006249,
+        -0.067614,
+        0.019933
+      ],
+      "rot_xyz": [
+        0.11333,
+        -0.244162,
+        -0.444237
+      ]
+    },
+    "right_knee_ik": {
+      "loc": [
+        -0.104187,
+        -0.008506,
+        0.032512
+      ],
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "right_foot_ik": {
+      "loc": [
+        -0.243419,
+        -0.053832,
+        0.044803
+      ],
+      "rot_xyz": [
+        0.117391,
+        0.249228,
+        0.455363
+      ]
+    }
+  },
+  "ik_targets_arm": {
+    "left_knee_ik": [
+      0.07262,
+      0.00147,
+      0.49461
+    ],
+    "left_foot_ik": [
+      0.04492,
+      0.05362,
+      0.08637
+    ],
+    "right_knee_ik": [
+      -0.1767,
+      0.00418,
+      0.47593
+    ],
+    "right_foot_ik": [
+      -0.28346,
+      0.06593,
+      0.08472
+    ],
+    "left_elbow_ik": [
+      0.1939,
+      0.07894,
+      1.0703
+    ],
+    "left_hand_ik": [
+      0.21174,
+      0.03874,
+      0.84466
+    ],
+    "right_elbow_ik": [
+      -0.24613,
+      0.09429,
+      1.10412
+    ],
+    "right_hand_ik": [
+      -0.22088,
+      -0.08118,
+      0.94032
+    ]
+  },
+  "ik_rots_arm": {
+    "left_elbow_ik": [
+      -1.685717,
+      -0.020696,
+      0.106324
+    ],
+    "left_hand_ik": [
+      -1.960856,
+      -0.102616,
+      -0.093726
+    ],
+    "right_elbow_ik": [
+      -1.68114,
+      0.108688,
+      0.210094
+    ],
+    "right_hand_ik": [
+      -2.657605,
+      0.311576,
+      0.769425
+    ],
+    "left_knee_ik": [
+      -1.581388,
+      0.04944,
+      0.048919
+    ],
+    "left_foot_ik": [
+      -2.587278,
+      -0.112242,
+      0.552018
+    ],
+    "right_knee_ik": [
+      -1.581388,
+      -0.04944,
+      -0.048919
+    ],
+    "right_foot_ik": [
+      -2.587278,
+      0.112242,
+      -0.564013
+    ]
+  },
+  "ik_targets_chest": {
+    "left_elbow_ik": [
+      0.21416,
+      -0.14833,
+      0.03477
+    ],
+    "left_hand_ik": [
+      0.23538,
+      -0.372,
+      0.08346
+    ],
+    "right_elbow_ik": [
+      -0.21904,
+      -0.13591,
+      -0.05003
+    ],
+    "right_hand_ik": [
+      -0.2145,
+      -0.29472,
+      0.13168
+    ]
+  },
+  "ik_rots_chest": {
+    "left_elbow_ik": [
+      2.998064,
+      -0.049923,
+      0.066178
+    ],
+    "left_hand_ik": [
+      2.697091,
+      -0.246221,
+      0.156893
+    ],
+    "right_elbow_ik": [
+      2.998064,
+      0.049923,
+      -0.066178
+    ],
+    "right_hand_ik": [
+      1.812178,
+      0.568831,
+      -0.347454
+    ]
+  },
+  "hand_curl": {
+    "left": 0.2007,
+    "right": 0.6485
+  },
+  "finger_curls": {
+    "left": [
+      0.05,
+      0.05,
+      0.1633,
+      0.2143,
+      0.3753
+    ],
+    "right": [
+      0.5791,
+      0.6038,
+      0.7134,
+      0.731,
+      0.546
+    ]
+  },
+  "finger_spread": {
+    "left": 0.55,
+    "right": 0.55
+  },
+  "hand_style": {
+    "left": "auto",
+    "right": "auto"
+  },
+  "hand_hints": {
+    "palm_orientation": {
+      "left": "auto",
+      "right": "auto"
+    },
+    "finger_pose": {
+      "left": "auto",
+      "right": "auto"
+    },
+    "finger_spread": {
+      "left": 0.55,
+      "right": 0.55
+    },
+    "hand_style": {
+      "left": "auto",
+      "right": "auto"
+    },
+    "body_side": "front",
+    "contacts": [],
+    "foot_hints": {
+      "heel_lift": {
+        "left": false,
+        "right": false
+      },
+      "auto_back_heel_lift": false
+    }
+  },
+  "tags": [
+    "full_body",
+    "hand",
+    "pocket",
+    "standing"
+  ]
+}

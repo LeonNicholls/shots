@@ -3690,6 +3690,10 @@ directorCmd
   .option("--visual-details <text>", "Update visual_details prompt text")
   .option("--dramatic-intent <text>", "Update dramatic_intent")
   .option(
+    "--pose <entries...>",
+    "Set character pose override(s) as CHAR_ID=pose_id (use CHAR_ID=none to clear)",
+  )
+  .option(
     "--no-invalidate",
     "Do not clear downstream styled/video/assembled manifest pointers on framing changes",
   )
@@ -3720,6 +3724,25 @@ directorCmd
           options.dialogueOffScreen !== undefined
             ? String(options.dialogueOffScreen).toLowerCase() === "true"
             : undefined;
+        let characterPoses: Record<string, string | null> | undefined;
+        if (Array.isArray(options.pose) && options.pose.length > 0) {
+          characterPoses = {};
+          for (const entry of options.pose) {
+            const raw = String(entry || "").trim();
+            const eqIdx = raw.indexOf("=");
+            if (eqIdx <= 0) {
+              throw new Error(
+                `Invalid --pose entry "${raw}". Expected CHAR_ID=pose_id (or CHAR_ID=none).`,
+              );
+            }
+            const cid = raw.slice(0, eqIdx).trim().toUpperCase();
+            const pid = raw.slice(eqIdx + 1).trim();
+            characterPoses[cid] =
+              !pid || ["none", "clear"].includes(pid.toLowerCase())
+                ? null
+                : pid;
+          }
+        }
         const res = await orchestrator.patchShot({
           movieId: options.movieId,
           shotId: options.shot,
@@ -3734,6 +3757,7 @@ directorCmd
             dialogueOffScreen,
             visualDetails: options.visualDetails,
             dramaticIntent: options.dramaticIntent,
+            characterPoses,
             invalidateDownstream: options.invalidate !== false,
             forceMovement: Boolean(options.forceMovement),
           },

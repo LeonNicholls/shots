@@ -192,7 +192,24 @@ def _infer_mannequin_color_from_materials(obj):
     return None
 
 
-def _build_characters_in_frame(cam_obj, shot_character_postures=None):
+def _lookup_char_map(mapping, cid, fallback_name=None):
+    """Case-insensitive lookup in a character_id keyed dict."""
+    if not isinstance(mapping, dict):
+        return None
+    if cid in mapping and mapping[cid]:
+        return mapping[cid]
+    if fallback_name and fallback_name in mapping and mapping[fallback_name]:
+        return mapping[fallback_name]
+    targets = {str(cid or "").strip().upper()}
+    if fallback_name:
+        targets.add(str(fallback_name).strip().upper())
+    for k, v in mapping.items():
+        if str(k).strip().upper() in targets and v:
+            return v
+    return None
+
+
+def _build_characters_in_frame(cam_obj, shot_character_postures=None, shot_character_poses=None):
     """Detect which character mannequins are visible in the camera frustum.
 
     Iterates all Blender objects that have a 'mannequin_color' custom property
@@ -275,16 +292,35 @@ def _build_characters_in_frame(cam_obj, shot_character_postures=None):
             p_o = shot_character_postures.get(cid_o) or shot_character_postures.get(o.name.replace("Char_", ""))
         p_o = str(p_o or "standing").lower()
         active_char_postures[cid_o] = p_o
-        if p_o in ("sitting", "seated"):
-            if o.get("hip_z_override") is not None:
-                eye_z_off = float(o.get("hip_z_override")) + 0.74
-            elif pos_o.z < -0.05:
-                eye_z_off = 1.57
-            else:
-                eye_z_off = 1.24
+        fallback_cid_o = o.name.replace("Char_", "")
+        if shot_character_poses is not None:
+            pose_o = _lookup_char_map(shot_character_poses, cid_o, fallback_cid_o)
         else:
-            eye_z_off = 1.68
-        active_char_eye_positions[cid_o] = pos_o + Vector((0.0, 0.0, eye_z_off))
+            pose_o = o.get("active_pose_id") or None
+        is_lying_o = (p_o == "lying") or (bool(pose_o) and str(pose_o).lower().startswith("lying_"))
+        if is_lying_o:
+            eye_pos_o = None
+            if arm_o is not None and getattr(arm_o, "pose", None) is not None:
+                eye_l_o = arm_o.pose.bones.get("eye.L") or arm_o.pose.bones.get("left_eye") or arm_o.pose.bones.get("mixamorig:LeftEye")
+                eye_r_o = arm_o.pose.bones.get("eye.R") or arm_o.pose.bones.get("right_eye") or arm_o.pose.bones.get("mixamorig:RightEye")
+                if eye_l_o and eye_r_o:
+                    eye_pos_o = ((arm_o.matrix_world @ eye_l_o.head) + (arm_o.matrix_world @ eye_r_o.head)) / 2.0
+                else:
+                    head_b_o = arm_o.pose.bones.get("head") or arm_o.pose.bones.get("mixamorig:Head") or arm_o.pose.bones.get("Head")
+                    if head_b_o:
+                        eye_pos_o = (arm_o.matrix_world @ head_b_o.head) + Vector((0.0, 0.0, 0.05))
+            active_char_eye_positions[cid_o] = eye_pos_o if eye_pos_o is not None else (pos_o + Vector((0.0, 0.0, 0.18)))
+        else:
+            if p_o in ("sitting", "seated"):
+                if o.get("hip_z_override") is not None:
+                    eye_z_off = float(o.get("hip_z_override")) + 0.74
+                elif pos_o.z < -0.05:
+                    eye_z_off = 1.57
+                else:
+                    eye_z_off = 1.24
+            else:
+                eye_z_off = 1.68
+            active_char_eye_positions[cid_o] = pos_o + Vector((0.0, 0.0, eye_z_off))
 
     for actor_obj in char_roots:
         char_id_dbg = actor_obj.get("character_id", actor_obj.name)
@@ -522,6 +558,13 @@ def _build_characters_in_frame(cam_obj, shot_character_postures=None):
                         gaze_pitch_deg = -10.0
                 break
 
+        if shot_character_poses is not None:
+            pose_id = _lookup_char_map(shot_character_poses, character_id, actor_obj.name.replace("Char_", ""))
+        else:
+            pose_id = actor_obj.get("active_pose_id") or None
+        if pose_id is not None:
+            pose_id = str(pose_id).strip() or None
+
         characters.append({
             "character_id": character_id,
             "actor_role": actor_obj.get("actor_role", ""),
@@ -535,6 +578,7 @@ def _build_characters_in_frame(cam_obj, shot_character_postures=None):
             "partner_vertical_direction": partner_vertical_direction,
             "mannequin_color": mannequin_color,
             "posture": posture,
+            **({"pose_id": pose_id} if pose_id else {}),
             "z_local": z_local,
             "box_2d": box_2d,
         })
@@ -1818,6 +1862,8 @@ def render_markers_in_scene(args):
     # Load shot list if provided
     shot_list_shots = []
     beat_postures_by_beat = {}
+    beat_poses_by_beat = {}
+    setup_poses_by_shot = {}
     all_sequence_shots = []
     sequence_props = []
     movie_id = "director_prod"
@@ -1872,24 +1918,33 @@ def render_markers_in_scene(args):
                         if not bid:
                             continue
                         pmap = beat_postures_by_beat.setdefault(bid, {})
+                        posemap = beat_poses_by_beat.setdefault(bid, {})
                         actors_val = b_entry.get("actors")
                         if isinstance(actors_val, dict):
                             for ak, av in actors_val.items():
-                                if isinstance(av, dict) and av.get("posture"):
-                                    pmap[str(av.get("character_id") or ak).strip().upper()] = str(av["posture"]).strip().lower()
+                                if isinstance(av, dict):
+                                    cid_a = str(av.get("character_id") or ak).strip().upper()
+                                    if cid_a and av.get("posture"):
+                                        pmap[cid_a] = str(av["posture"]).strip().lower()
+                                    if cid_a and av.get("pose_id"):
+                                        posemap[cid_a] = str(av["pose_id"]).strip()
                         elif isinstance(actors_val, list):
                             for av in actors_val:
-                                if isinstance(av, dict) and av.get("posture"):
+                                if isinstance(av, dict):
                                     cid_a = str(av.get("character_id") or av.get("id") or "").strip().upper()
-                                    if cid_a:
+                                    if cid_a and av.get("posture"):
                                         pmap[cid_a] = str(av["posture"]).strip().lower()
+                                    if cid_a and av.get("pose_id"):
+                                        posemap[cid_a] = str(av["pose_id"]).strip()
                         chars_val = b_entry.get("characters")
                         if isinstance(chars_val, list):
                             for cv in chars_val:
-                                if isinstance(cv, dict) and cv.get("posture"):
+                                if isinstance(cv, dict):
                                     cid_c = str(cv.get("id") or cv.get("character_id") or "").strip().upper()
-                                    if cid_c:
+                                    if cid_c and cv.get("posture"):
                                         pmap[cid_c] = str(cv["posture"]).strip().lower()
+                                    if cid_c and cv.get("pose_id"):
+                                        posemap[cid_c] = str(cv["pose_id"]).strip()
                 loc_id = (matching_scenes[0].get("location_id") or "").upper()
                 scene_slug = (matching_scenes[0].get("slug") or "").upper()
                 syn = (matching_scenes[0].get("synopsis") or "").upper()
@@ -1927,6 +1982,21 @@ def render_markers_in_scene(args):
     scene = bpy.context.scene
     _enhance_glass_prop_materials(sequence_props)
     _ground_tabletop_props()
+
+    setup_manifest_path = os.path.join(args.out_dir, "setup_manifest.json")
+    if os.path.exists(setup_manifest_path):
+        try:
+            with open(setup_manifest_path, "r") as smf:
+                setup_manifest_data = json.load(smf)
+            for t_entry in (setup_manifest_data.get("shots_timeline") or []):
+                if (
+                    isinstance(t_entry, dict)
+                    and t_entry.get("shot_id")
+                    and isinstance(t_entry.get("character_poses"), dict)
+                ):
+                    setup_poses_by_shot[str(t_entry["shot_id"])] = dict(t_entry["character_poses"])
+        except Exception as e:
+            print(f"  ⚠️ Could not load character_poses from setup_manifest.json: {e}")
 
     # Find master camera for location reference at frame 0
     master_cam = find_master_camera()
@@ -2003,6 +2073,17 @@ def render_markers_in_scene(args):
         shot_character_postures = shot_entry.get("character_postures") if shot_entry else None
         shot_beat = shot_entry.get("beat") if shot_entry else None
         beat_postures = beat_postures_by_beat.get(shot_beat or "", {})
+        merged_poses = {}
+        for pose_src in (
+            beat_poses_by_beat.get(shot_beat or "", {}),
+            (shot_entry.get("character_poses") if shot_entry else None) or {},
+            setup_poses_by_shot.get(shot_id) or {},
+        ):
+            if isinstance(pose_src, dict):
+                for pk, pv in pose_src.items():
+                    if pv:
+                        merged_poses[str(pk)] = str(pv).strip()
+        shot_character_poses = merged_poses if merged_poses else None
 
         beauty_path = os.path.join(shot_folder, "beauty.png")
         depth_path = os.path.join(shot_folder, "depth.png")
@@ -2295,7 +2376,7 @@ def render_markers_in_scene(args):
             print(f"⏩ Cached start frame render for {shot_id}")
 
         # Detect characters and props in frame (start)
-        chars_in_frame_start = _build_characters_in_frame(camera_obj, shot_character_postures)
+        chars_in_frame_start = _build_characters_in_frame(camera_obj, shot_character_postures, shot_character_poses=shot_character_poses)
         if chars_in_frame_start:
             print(f"  👥 Start frame: {len(chars_in_frame_start)} character(s) in frame: {[c['character_id'] for c in chars_in_frame_start]}")
         props_in_frame_start = _build_props_in_frame(camera_obj, sequence_props, chars_in_frame_start)
@@ -2368,7 +2449,7 @@ def render_markers_in_scene(args):
             else:
                 print(f"⏩ Cached mid frame render for {shot_id}")
 
-            chars_in_frame_mid = _build_characters_in_frame(camera_obj, shot_character_postures)
+            chars_in_frame_mid = _build_characters_in_frame(camera_obj, shot_character_postures, shot_character_poses=shot_character_poses)
             if chars_in_frame_mid:
                 print(f"  👥 Mid frame: {len(chars_in_frame_mid)} character(s) in frame: {[c['character_id'] for c in chars_in_frame_mid]}")
             props_in_frame_mid = _build_props_in_frame(camera_obj, sequence_props, chars_in_frame_mid)
@@ -2435,7 +2516,7 @@ def render_markers_in_scene(args):
                 print(f"⏩ Cached end frame render for {shot_id}")
 
             # Detect characters and props in frame (end)
-            chars_in_frame_end = _build_characters_in_frame(camera_obj, shot_character_postures)
+            chars_in_frame_end = _build_characters_in_frame(camera_obj, shot_character_postures, shot_character_poses=shot_character_poses)
             if chars_in_frame_end:
                 print(f"  👥 End frame: {len(chars_in_frame_end)} character(s) in frame: {[c['character_id'] for c in chars_in_frame_end]}")
             props_in_frame_end = _build_props_in_frame(camera_obj, sequence_props, chars_in_frame_end)

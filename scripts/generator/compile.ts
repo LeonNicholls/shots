@@ -341,6 +341,7 @@ export interface MetaBeatBlocking {
   start_zone: string;
   end_zone?: string;
   posture: string;
+  pose?: string;
   action?: string;
   wardrobe?: string;
   condition?: string;
@@ -501,6 +502,7 @@ export function compileFull(doc: ParsedDoc, opts: CompileOptions = {}): FullMeta
               posture: blk.posture,
             };
             if (blk.end_zone) res.end_zone = blk.end_zone;
+            if (blk.pose) res.pose = blk.pose;
             if (blk.action) res.action = blk.action;
             if (blk.wardrobe) res.wardrobe = blk.wardrobe;
             if (blk.condition) res.condition = blk.condition;

@@ -17,6 +17,7 @@ const BeatActorSchema = z.object({
   id: z.string(),
   zone: z.string().optional(),
   posture: PostureEnum,
+  pose_id: z.string().optional(),
   face: z.string().optional(),
   position_xyz: z.array(z.number()).length(3).optional(),
 });

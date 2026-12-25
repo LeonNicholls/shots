@@ -139,6 +139,8 @@ export const DirectorShotSchema = z.object({
     .describe('Per-beat music or atmosphere hint for downstream audio generation'),
   character_postures: z.record(z.string(), z.string()).optional()
     .describe('Map of character ID to posture (e.g. {"DR_VALENTINE": "seated", "LIEUTENANT": "standing"}) for this shot derived from beat blocking'),
+  character_poses: z.record(z.string(), z.string()).optional()
+    .describe('Optional map of character ID to pose preset ID from blender/pose_library/pose_catalog.json'),
   blocking_anchor: z.string().optional()
     .describe('A consistent visual element to maintain spatial continuity (e.g., character or prop anchor)'),
   cinematic_look: z.string().optional()
@@ -264,6 +266,7 @@ export const ActorStateSchema = z.object({
   zone: z.string().describe('Active standing set zone ID'),
   start_zone: z.string().optional().describe('Origin zone if transitioning in this beat'),
   posture: z.string().describe('Actor posture (e.g., "seated", "standing")'),
+  pose_id: z.string().optional().describe('Optional pose preset ID for this actor in this beat'),
   action: z.string().optional().describe('Physical action or activity'),
   facing: z.string().optional().describe('Facing direction or target'),
   props_held: z.array(z.string()).default([]).describe('Prop IDs currently held or interacted with'),
@@ -382,6 +385,8 @@ export const BaselineDirectorShotSchema = z.object({
   ).describe('Camera height/angle relative to subject'),
   target_duration_seconds: z.number().min(0.1).default(3.0).describe('Target duration in seconds'),
   director_priority: z.enum(['must', 'should', 'could']).optional().describe('Director priority'),
+  character_poses: z.record(z.string(), z.string()).optional()
+    .describe('Optional map of character ID to pose preset ID from blender/pose_library/pose_catalog.json'),
 });
 
 // ---------------------------------------------------------------------------

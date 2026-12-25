@@ -33,6 +33,7 @@ import {
 import { filterActiveLimbInteractingCharacters } from "../shot-validator";
 import { VisualQAGate } from "../visual-qa-gate";
 import { isOllamaCloudModel } from "../providers/ollama-client";
+import { resolveCharacterPoseId } from "../pose-selector";
 import { generateRenderPreviewHtml, pruneSequence } from "./blender-stage";
 import { generateLocationRefs, loadStylePackBuffers } from "./location-refs";
 import {
@@ -769,7 +770,8 @@ options?: GenerateStyleOptions,
               .sort()
               .join(",")
           : "";
-        return `${cid}:${c?.posture || ""}:${c?.screen_side || ""}:${c?.facing_direction || ""}:${box}|cond=${cond}|ward=${ward}|held=${held}`;
+        const poseId = resolveCharacterPoseId(cid, s, c, wsActor) || "";
+        return `${cid}:${c?.posture || ""}:${c?.screen_side || ""}:${c?.facing_direction || ""}:${box}|cond=${cond}|ward=${ward}|held=${held}${poseId ? `|pose=${poseId}` : ""}`;
       })
       .join(";");
     const propsSig = Array.isArray(bMeta.props_in_frame)

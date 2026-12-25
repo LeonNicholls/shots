@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
+import { loadPoseCatalog, PoseCatalog } from '../pipeline/pose-selector';
+import { patchDirectorShot } from '../pipeline/director/shot-patcher';
 
 const PORT = 3000;
 const OUTPUT_DIR = path.resolve('output');
@@ -185,7 +187,8 @@ function getMovieMtime(dirPath: string): number {
       path.join(dirPath, 'scenes'),
       path.join(dirPath, 'vault'),
       path.join(dirPath, 'governance'),
-      path.join(dirPath, 'movie_sequence.json')
+      path.join(dirPath, 'movie_sequence.json'),
+      path.join(dirPath, 'director', 'director_sequence.json')
     ];
     for (const cp of checkPaths) {
       if (fs.existsSync(cp)) {
@@ -205,7 +208,7 @@ function getLatestMovieDir(): string | null {
   let latestMtime = 0;
 
   const isMovieRunDir = (dirPath: string) => {
-    return fs.existsSync(path.join(dirPath, 'movie_sequence.json')) || 
+    return Boolean(resolveVillageSequenceFile(dirPath)) ||
            fs.existsSync(path.join(dirPath, 'governance'));
   };
 
@@ -263,6 +266,163 @@ function getMoviePath(movieId: string): string | null {
   return scanForDir(OUTPUT_DIR);
 }
 
+export interface VillageSequenceFile {
+  seqPath: string;
+  format: 'movie' | 'director';
+}
+
+export function resolveVillageSequenceFile(moviePath: string): VillageSequenceFile | null {
+  const movieSeqPath = path.join(moviePath, 'movie_sequence.json');
+  if (fs.existsSync(movieSeqPath)) {
+    return { seqPath: movieSeqPath, format: 'movie' };
+  }
+  const directorSeqPath = path.join(moviePath, 'director', 'director_sequence.json');
+  if (fs.existsSync(directorSeqPath)) {
+    return { seqPath: directorSeqPath, format: 'director' };
+  }
+  return null;
+}
+
+export function getAvailablePosesPayload(catalog?: PoseCatalog | null) {
+  const activeCatalog = catalog === undefined ? loadPoseCatalog() : catalog;
+  const poses = (activeCatalog?.poses || [])
+    .filter((p) => p && p.qa_status !== 'rejected')
+    .map((p) => ({
+      pose_id: p.pose_id,
+      title: p.title || p.pose_id,
+      category: p.category || 'GENERAL',
+      layer: p.layer,
+      base_posture: p.base_posture,
+      qa_status: p.qa_status,
+    }));
+  return { total: poses.length, poses };
+}
+
+export async function applyVillagePosePatch(params: {
+  outputDir: string;
+  movieId: string;
+  sceneId?: string;
+  shotId: string;
+  characterPoses: Record<string, string | null>;
+  catalog?: PoseCatalog | null;
+}): Promise<{ success: true; shot_id: string; character_poses: Record<string, string> | null }> {
+  const { outputDir, movieId, sceneId, shotId, characterPoses } = params;
+  if (!movieId || !shotId || !characterPoses || typeof characterPoses !== 'object') {
+    throw new Error('Missing movieId, shotId, or characterPoses');
+  }
+  const activeCatalog = params.catalog === undefined ? loadPoseCatalog() : params.catalog;
+  const validPoseIds = new Set(
+    (activeCatalog?.poses || [])
+      .filter((p) => p && p.qa_status !== 'rejected')
+      .map((p) => p.pose_id)
+  );
+  for (const [, rawPoseId] of Object.entries(characterPoses)) {
+    if (rawPoseId === null || rawPoseId === undefined || String(rawPoseId).trim() === '') {
+      continue;
+    }
+    const cleanPoseId = String(rawPoseId).trim();
+    if (activeCatalog && !validPoseIds.has(cleanPoseId)) {
+      throw new Error(`Unknown or rejected pose_id: ${cleanPoseId}`);
+    }
+  }
+
+  const moviePath = path.join(outputDir, movieId);
+  const directorSeqPath = path.join(moviePath, 'director', 'director_sequence.json');
+  if (fs.existsSync(directorSeqPath)) {
+    const res = await patchDirectorShot({
+      outputDir,
+      movieId,
+      shotId,
+      patch: { characterPoses },
+    });
+    const nextSeq = JSON.parse(fs.readFileSync(res.sequence_path, 'utf8'));
+    let savedPoses: Record<string, string> | null = null;
+    for (const sc of nextSeq.scenes || []) {
+      const sh = (sc.shots || []).find((s: any) => s.shot_id === shotId);
+      if (sh) {
+        savedPoses = sh.character_poses || null;
+        break;
+      }
+    }
+    return { success: true, shot_id: shotId, character_poses: savedPoses };
+  }
+
+  const movieSeqPath = path.join(moviePath, 'movie_sequence.json');
+  if (!fs.existsSync(movieSeqPath)) {
+    throw new Error(`No sequence file found for movie ${movieId}`);
+  }
+  const sequence = JSON.parse(fs.readFileSync(movieSeqPath, 'utf8'));
+  let targetScene: any = null;
+  let targetShot: any = null;
+  for (const sc of sequence.scenes || []) {
+    if (sceneId && sc.scene_id !== sceneId) continue;
+    const found = (sc.shots || []).find((s: any) => s.shot_id === shotId);
+    if (found) {
+      targetScene = sc;
+      targetShot = found;
+      break;
+    }
+  }
+  if (!targetShot || !targetScene) {
+    throw new Error(`Shot ${shotId} not found in movie_sequence.json`);
+  }
+
+  const nextPoses: Record<string, string> = { ...(targetShot.character_poses || {}) };
+  for (const [charId, rawPoseId] of Object.entries(characterPoses)) {
+    const cleanChar = charId.trim();
+    if (!cleanChar) continue;
+    if (rawPoseId === null || rawPoseId === undefined || String(rawPoseId).trim() === '') {
+      delete nextPoses[cleanChar];
+    } else {
+      nextPoses[cleanChar] = String(rawPoseId).trim();
+    }
+  }
+  if (Object.keys(nextPoses).length > 0) {
+    targetShot.character_poses = nextPoses;
+  } else {
+    delete targetShot.character_poses;
+  }
+  fs.writeFileSync(movieSeqPath, JSON.stringify(sequence, null, 2));
+
+  const bindingPath = path.join(moviePath, 'blocking_3d', targetScene.scene_id, 'binding.json');
+  if (fs.existsSync(bindingPath)) {
+    try {
+      const binding = JSON.parse(fs.readFileSync(bindingPath, 'utf8'));
+      const bShot = (binding.shots || []).find((bs: any) => bs.shot_id === shotId);
+      if (bShot) {
+        if (targetShot.character_poses) {
+          bShot.character_poses = { ...targetShot.character_poses };
+        } else {
+          delete bShot.character_poses;
+        }
+        fs.writeFileSync(bindingPath, JSON.stringify(binding, null, 2));
+      }
+    } catch (bindErr) {
+      console.warn(`  ⚠️ Failed to sync binding.json for pose patch: ${bindErr}`);
+    }
+  }
+
+  const govDir = path.join(moviePath, 'governance');
+  fs.mkdirSync(govDir, { recursive: true });
+  const decisionsPath = path.join(govDir, 'decisions.jsonl');
+  const decRecord = {
+    ts: new Date().toISOString(),
+    run_id: 'manual_edit',
+    phase: 'block',
+    decision_type: 'pose_override',
+    subject: { scene: targetScene.scene_id, shot: shotId },
+    chosen: targetShot.character_poses || null,
+    rule: 'human_edit',
+  };
+  fs.appendFileSync(decisionsPath, JSON.stringify(decRecord) + '\n');
+
+  return {
+    success: true,
+    shot_id: shotId,
+    character_poses: targetShot.character_poses || null,
+  };
+}
+
 // Build UI state from files in movie directory
 function buildState(selectedMovieId?: string | null): any {
   let moviePath: string | null = null;
@@ -291,9 +451,9 @@ function buildState(selectedMovieId?: string | null): any {
 
   let sequence: any = {};
   try {
-    const seqPath = path.join(moviePath, 'movie_sequence.json');
-    if (fs.existsSync(seqPath)) {
-      sequence = JSON.parse(fs.readFileSync(seqPath, 'utf8'));
+    const seqFile = resolveVillageSequenceFile(moviePath);
+    if (seqFile) {
+      sequence = JSON.parse(fs.readFileSync(seqFile.seqPath, 'utf8'));
     }
   } catch {}
 
@@ -454,6 +614,8 @@ function buildState(selectedMovieId?: string | null): any {
             coverage_cameras_count: coverageCount,
             has_camera_override: hasOverride,
             current_camera: currentCameraName,
+            character_poses: shot.character_poses || {},
+            character_postures: shot.character_postures || {},
             media_mtime: mediaMtime
           });
         }
@@ -485,7 +647,9 @@ function buildState(selectedMovieId?: string | null): any {
         director_priority: shot.director_priority || null,
         dramatic_intent: shot.dramatic_intent || '',
         beat: shot.beat || null,
-        blender_camera_type: shot.blender_camera_type || null
+        blender_camera_type: shot.blender_camera_type || null,
+        character_poses: shot.character_poses || {},
+        character_postures: shot.character_postures || {}
       }));
       uiScenes.push({
         scene_id: scene.scene_id,
@@ -610,10 +774,10 @@ const server = http.createServer((req, res) => {
               scanForMovies(fullPath);
               continue;
             }
-            const seqPath = path.join(fullPath, 'movie_sequence.json');
-            if (fs.existsSync(seqPath)) {
+            const seqFile = resolveVillageSequenceFile(fullPath);
+            if (seqFile) {
               try {
-                const sequence = JSON.parse(fs.readFileSync(seqPath, 'utf8'));
+                const sequence = JSON.parse(fs.readFileSync(seqFile.seqPath, 'utf8'));
                 let shotCount = 0;
                 if (sequence.scenes) {
                   for (const scene of sequence.scenes) {
@@ -1324,6 +1488,45 @@ function resolveSceneAndShotDir(moviePath: string, reqSceneId: string, reqShotId
 
   // --- Shot List Editor Endpoints ---
 
+  // GET /api/poses
+  if (req.method === 'GET' && url.pathname === '/api/poses') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(getAvailablePosesPayload()));
+    return;
+  }
+
+  // POST /api/patch-pose
+  if (req.method === 'POST' && url.pathname === '/api/patch-pose') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', async () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const movieId = payload.movieId || path.basename(getLatestMovieDir() || '');
+        const sceneId = payload.sceneId;
+        const shotId = payload.shotId;
+        const characterPoses = payload.characterPoses || payload.character_poses;
+        const moviePath = getMoviePath(movieId);
+        const outputDir = moviePath ? path.dirname(moviePath) : OUTPUT_DIR;
+        const effectiveMovieId = moviePath ? path.basename(moviePath) : movieId;
+        const result = await applyVillagePosePatch({
+          outputDir,
+          movieId: effectiveMovieId,
+          sceneId,
+          shotId,
+          characterPoses,
+        });
+        broadcastState(effectiveMovieId);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(result));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: (err as Error).message }));
+      }
+    });
+    return;
+  }
+
   // PUT /api/shots — Bulk update all shots for a scene
   if (req.method === 'PUT' && url.pathname === '/api/shots') {
     let body = '';
@@ -1340,10 +1543,11 @@ function resolveSceneAndShotDir(moviePath: string, reqSceneId: string, reqShotId
         }
 
         const moviePath = getMoviePath(movieId) || path.join(OUTPUT_DIR, movieId);
-        const seqPath = path.join(moviePath, 'movie_sequence.json');
-        if (!fs.existsSync(seqPath)) {
-          throw new Error(`movie_sequence.json not found for movie ${movieId}`);
+        const seqFile = resolveVillageSequenceFile(moviePath);
+        if (!seqFile) {
+          throw new Error(`No sequence file found for movie ${movieId}`);
         }
+        const seqPath = seqFile.seqPath;
 
         const sequence = JSON.parse(fs.readFileSync(seqPath, 'utf8'));
         const scene = sequence.scenes?.find((s: any) => s.scene_id === sceneId);
@@ -1386,8 +1590,23 @@ function resolveSceneAndShotDir(moviePath: string, reqSceneId: string, reqShotId
                     shot_type: shot.camera?.shot_type || 'MS',
                     angle: shot.camera?.angle || 'frontal',
                     height: 'eye_level',
-                    visual_details: shot.visual_details || ''
+                    visual_details: shot.visual_details || '',
+                    ...(shot.character_poses && Object.keys(shot.character_poses).length > 0
+                      ? { character_poses: { ...shot.character_poses } }
+                      : {})
                   });
+                }
+              }
+
+              // Keep existing binding entries' character_poses in sync with updatedShots
+              const updatedById = new Map(updatedShots.map((s: any) => [s.shot_id, s]));
+              for (const bs of binding.shots) {
+                const us = updatedById.get(bs.shot_id);
+                if (!us) continue;
+                if (us.character_poses && Object.keys(us.character_poses).length > 0) {
+                  bs.character_poses = { ...us.character_poses };
+                } else {
+                  delete bs.character_poses;
                 }
               }
 
@@ -1455,10 +1674,11 @@ function resolveSceneAndShotDir(moviePath: string, reqSceneId: string, reqShotId
         }
 
         const moviePath = getMoviePath(movieId) || path.join(OUTPUT_DIR, movieId);
-        const seqPath = path.join(moviePath, 'movie_sequence.json');
-        if (!fs.existsSync(seqPath)) {
-          throw new Error(`movie_sequence.json not found for movie ${movieId}`);
+        const seqFile = resolveVillageSequenceFile(moviePath);
+        if (!seqFile) {
+          throw new Error(`No sequence file found for movie ${movieId}`);
         }
+        const seqPath = seqFile.seqPath;
 
         const sequence = JSON.parse(fs.readFileSync(seqPath, 'utf8'));
         const scene = sequence.scenes?.find((s: any) => s.scene_id === sceneId);
@@ -1564,10 +1784,11 @@ function resolveSceneAndShotDir(moviePath: string, reqSceneId: string, reqShotId
         }
 
         const moviePath = getMoviePath(movieId) || path.join(OUTPUT_DIR, movieId);
-        const seqPath = path.join(moviePath, 'movie_sequence.json');
-        if (!fs.existsSync(seqPath)) {
-          throw new Error(`movie_sequence.json not found for movie ${movieId}`);
+        const seqFile = resolveVillageSequenceFile(moviePath);
+        if (!seqFile) {
+          throw new Error(`No sequence file found for movie ${movieId}`);
         }
+        const seqPath = seqFile.seqPath;
 
         const sequence = JSON.parse(fs.readFileSync(seqPath, 'utf8'));
         const scene = sequence.scenes?.find((s: any) => s.scene_id === sceneId);
@@ -1774,19 +1995,21 @@ function resolveSceneAndShotDir(moviePath: string, reqSceneId: string, reqShotId
   res.end(JSON.stringify({ error: 'Endpoint not found' }));
 });
 
-// Watch output directory for modifications and broadcast state changes
-setInterval(() => {
-  if (clients.length > 0) {
-    try {
-      broadcastState();
-    } catch {}
-  }
-}, 1000);
+if (require.main === module) {
+  // Watch output directory for modifications and broadcast state changes
+  setInterval(() => {
+    if (clients.length > 0) {
+      try {
+        broadcastState();
+      } catch {}
+    }
+  }, 1000);
 
-// Load job logs registry from disk on startup
-loadJobs();
+  // Load job logs registry from disk on startup
+  loadJobs();
 
-server.listen(PORT, () => {
-  console.log(`📡 Video Village backend server listening at http://localhost:${PORT}`);
-});
+  server.listen(PORT, () => {
+    console.log(`📡 Video Village backend server listening at http://localhost:${PORT}`);
+  });
+}
 export { server };

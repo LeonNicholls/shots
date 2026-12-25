@@ -650,3 +650,41 @@ describe("COVERAGE block", () => {
     expect(lint(withCoverage("  lenses: 35mm")).error_codes).toContain("E009");
   });
 });
+
+describe("blocking pose: W012 validation", () => {
+  it("accepts compatible pose: and warns W012 on unknown or posture-incompatible pose:", () => {
+    const makeSrc = (poseLine: string) => `Title: PoseLint
+Format: NoosphereScreenplay v0.2
+/*== CAST ==
+@ALICE
+  dna: woman
+  voice: a.wav
+== ZONES ==
+{desk}
+  posture: seated
+  furniture: desk
+== SETS ==
+#OFFICE
+  slug: INT. OFFICE
+  set_id: convenience_store
+  zones: {desk}
+==*/
+#OFFICE
+>> b1 | part: 1
+  blocking:
+    ${poseLine}
+@ALICE sits quietly.
+`;
+    const okRes = lint(makeSrc("@ALICE: {desk} seated, pose: sitting_typing_at_desk"));
+    expect(okRes.diagnostics.some((d) => d.code === "W012")).toBe(false);
+
+    const upperOkRes = lint(makeSrc("@ALICE: {desk} seated, pose: upper_arms_folded"));
+    expect(upperOkRes.diagnostics.some((d) => d.code === "W012")).toBe(false);
+
+    const unknownRes = lint(makeSrc("@ALICE: {desk} seated, pose: sitting_does_not_exist_xyz"));
+    expect(unknownRes.diagnostics.some((d) => d.code === "W012")).toBe(true);
+
+    const incompatRes = lint(makeSrc("@ALICE: {desk} seated, pose: standing_arms_crossed"));
+    expect(incompatRes.diagnostics.some((d) => d.code === "W012" && d.message.includes("incompatible"))).toBe(true);
+  });
+});

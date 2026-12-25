@@ -40,15 +40,32 @@ except ImportError:
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 try:
-    from neutral_actor_spawner import spawn_neutral_actor
+    from neutral_actor_spawner import spawn_neutral_actor, load_shots_pose_library
     from archetype_helpers import spawn_rigged_camera, look_at, yaw_to_face
     from render_scene import _get_or_create_id_material_by_name
 except ImportError:
     spawn_neutral_actor = None
+    load_shots_pose_library = None
     spawn_rigged_camera = None
     look_at = None
     yaw_to_face = None
     _get_or_create_id_material_by_name = None
+
+try:
+    _shots_pose_lib = load_shots_pose_library() if load_shots_pose_library is not None else None
+    _pose_lib_apply_by_id = _shots_pose_lib.apply_pose_by_id if _shots_pose_lib else None
+    _pose_lib_load_preset = _shots_pose_lib.load_pose_preset if _shots_pose_lib else None
+    _pose_lib_capture_baseline = _shots_pose_lib.capture_baseline_pose if _shots_pose_lib else None
+    _pose_lib_restore_baseline = _shots_pose_lib.restore_baseline_pose if _shots_pose_lib else None
+    _pose_lib_resolve_path = _shots_pose_lib.resolve_pose_preset_path if _shots_pose_lib else None
+    _pose_lib_is_compatible = _shots_pose_lib.is_pose_compatible if _shots_pose_lib else None
+except ImportError:
+    _pose_lib_apply_by_id = None
+    _pose_lib_load_preset = None
+    _pose_lib_capture_baseline = None
+    _pose_lib_restore_baseline = None
+    _pose_lib_resolve_path = None
+    _pose_lib_is_compatible = None
 
 
 IDENTITY_COLORS = ["red", "green", "blue", "yellow", "purple", "cyan"]
@@ -112,6 +129,81 @@ def normalize_posture(p):
     if p in ("sitting", "seated", "sit", "seat"):
         return "sitting"
     return "standing"
+
+
+_RAW_POSTURE_DEFAULT_POSES = {
+    "lying": "lying_flat_and_still",
+    "kneeling": "kneeling_one_knee_down",
+    "kneel": "kneeling_one_knee_down",
+    "crouching": "kneeling_one_knee_down",
+    "crouch": "kneeling_one_knee_down",
+}
+_warned_invalid_pose_ids = set()
+
+
+def resolve_actor_pose_id_for_shot(
+    cid,
+    beat_name,
+    shot,
+    active_posture,
+    beat_actor_map=None,
+    first_active_actors=None,
+):
+    """Resolve optional pose preset ID for an actor in a shot, validated for rig compatibility."""
+    cid_upper = str(cid or "").strip().upper()
+    pose_id = None
+
+    shot_poses = (shot or {}).get("character_poses") or {}
+    if isinstance(shot_poses, dict):
+        for pk, pv in shot_poses.items():
+            if str(pk).strip().upper() == cid_upper and pv:
+                pose_id = str(pv).strip()
+                break
+
+    b_actor = None
+    if beat_actor_map and beat_name:
+        b_actor = beat_actor_map.get((cid_upper, beat_name))
+    if b_actor is None and first_active_actors:
+        b_actor = first_active_actors.get(cid_upper)
+
+    if not pose_id and isinstance(b_actor, dict) and b_actor.get("pose_id"):
+        pose_id = str(b_actor["pose_id"]).strip()
+
+    if not pose_id:
+        raw_p = None
+        shot_postures = (shot or {}).get("character_postures") or {}
+        if isinstance(shot_postures, dict):
+            for pk, pv in shot_postures.items():
+                if str(pk).strip().upper() == cid_upper and pv:
+                    raw_p = str(pv).strip().lower()
+                    break
+        if not raw_p and isinstance(b_actor, dict) and b_actor.get("posture"):
+            raw_p = str(b_actor["posture"]).strip().lower()
+        if raw_p in _RAW_POSTURE_DEFAULT_POSES:
+            pose_id = _RAW_POSTURE_DEFAULT_POSES[raw_p]
+
+    if not pose_id or _pose_lib_resolve_path is None or _pose_lib_load_preset is None:
+        return None
+    preset_path = _pose_lib_resolve_path(pose_id)
+    if preset_path is None:
+        if pose_id not in _warned_invalid_pose_ids:
+            _warned_invalid_pose_ids.add(pose_id)
+            print(f"  ⚠️ Pose preset '{pose_id}' not found in blender/pose_library/presets/; ignoring.")
+        return None
+    try:
+        preset = _pose_lib_load_preset(preset_path)
+    except Exception as e:
+        if pose_id not in _warned_invalid_pose_ids:
+            _warned_invalid_pose_ids.add(pose_id)
+            print(f"  ⚠️ Failed loading pose preset '{pose_id}': {e}")
+        return None
+    if _pose_lib_is_compatible is not None and not _pose_lib_is_compatible(preset, active_posture):
+        warn_key = (pose_id, active_posture)
+        if warn_key not in _warned_invalid_pose_ids:
+            _warned_invalid_pose_ids.add(warn_key)
+            print(f"  ⚠️ Pose preset '{pose_id}' (layer={preset.get('layer')}, base={preset.get('base_posture')}) is incompatible with '{active_posture}' rig for {cid}; ignoring.")
+        return None
+    return pose_id
 
 
 def compute_vertical_head_pitch_deg(
@@ -214,10 +306,17 @@ def get_character_eye_loc(char_obj, fallback_pos=None, posture=None):
     if fallback_pos is None:
         fallback_pos = char_obj.matrix_world.translation.copy() if char_obj else Vector((0, 0, 0))
     is_seated = (posture == "sitting") or (char_obj and char_obj.get("posture") == "sitting") or (char_obj and "seated" in char_obj.name.lower())
+    is_lying = (
+        (str(posture or "").strip().lower() == "lying")
+        or (char_obj and str(char_obj.get("posture") or "").strip().lower() == "lying")
+        or (char_obj and str(char_obj.get("active_pose_id") or "").strip().lower().startswith("lying_"))
+    )
     expected_seated_eye_z = _expected_seated_eye_z(char_obj, fallback_pos) if is_seated else None
     max_seated_eye_z = max(1.45, expected_seated_eye_z + 0.25) if is_seated else None
 
     if not char_obj:
+        if is_lying:
+            return Vector((fallback_pos.x, fallback_pos.y, fallback_pos.z + 0.18))
         return Vector((fallback_pos.x, fallback_pos.y, expected_seated_eye_z if is_seated else fallback_pos.z + 1.58))
 
     _safe_view_layer_update()
@@ -233,6 +332,15 @@ def get_character_eye_loc(char_obj, fallback_pos=None, posture=None):
         if not armature and char_obj.parent and char_obj.parent.type == 'ARMATURE':
             armature = char_obj.parent
 
+    if not is_lying and armature and hasattr(armature, "pose") and armature.pose:
+        _rb = armature.pose.bones.get("root") or armature.pose.bones.get("pelvis")
+        _hb = armature.pose.bones.get("head") or armature.pose.bones.get("mixamorig:Head") or armature.pose.bones.get("Head")
+        if _rb and _hb:
+            _torso_v = (armature.matrix_world @ _hb.head) - (armature.matrix_world @ _rb.head)
+            if math.hypot(_torso_v.x, _torso_v.y) > 0.35 and abs(_torso_v.z) < 0.35:
+                is_lying = True
+    max_eye_xy_offset = 1.15 if is_lying else 0.15
+
     if armature and hasattr(armature, "pose") and armature.pose and not getattr(char_obj, "hide_viewport", False):
         char_z_delta = 0.0
         if hasattr(char_obj, "matrix_world") and abs(float(char_obj.matrix_world.translation.z) - float(fallback_pos.z)) > 0.05:
@@ -243,7 +351,7 @@ def get_character_eye_loc(char_obj, fallback_pos=None, posture=None):
             loc_l = armature.matrix_world @ eye_l.head
             loc_r = armature.matrix_world @ eye_r.head
             loc = (loc_l + loc_r) / 2.0
-            if (Vector((loc.x - fallback_pos.x, loc.y - fallback_pos.y, 0.0))).length > 0.15:
+            if (Vector((loc.x - fallback_pos.x, loc.y - fallback_pos.y, 0.0))).length > max_eye_xy_offset:
                 loc.x = fallback_pos.x
                 loc.y = fallback_pos.y
             loc.z += char_z_delta
@@ -254,7 +362,7 @@ def get_character_eye_loc(char_obj, fallback_pos=None, posture=None):
         head_b = armature.pose.bones.get("head") or armature.pose.bones.get("mixamorig:Head") or armature.pose.bones.get("Head")
         if head_b:
             head_world = armature.matrix_world @ head_b.head + Vector((0, 0, 0.05))
-            if (Vector((head_world.x - fallback_pos.x, head_world.y - fallback_pos.y, 0.0))).length > 0.15:
+            if (Vector((head_world.x - fallback_pos.x, head_world.y - fallback_pos.y, 0.0))).length > max_eye_xy_offset:
                 head_world.x = fallback_pos.x
                 head_world.y = fallback_pos.y
             head_world.z += char_z_delta
@@ -263,6 +371,8 @@ def get_character_eye_loc(char_obj, fallback_pos=None, posture=None):
             return head_world
 
     pos = fallback_pos.copy()
+    if is_lying:
+        return Vector((pos.x, pos.y, pos.z + 0.18))
     if is_seated:
         return Vector((pos.x, pos.y, expected_seated_eye_z))
     return Vector((pos.x, pos.y, pos.z + 1.58))
@@ -1275,6 +1385,112 @@ def resolve_standing_floor_z(zone_z, zone_obj=None):
             if abs(z - seat_hint) < 0.14:
                 return 0.0
     return z
+
+
+_LYING_FURNITURE_TOKENS = frozenset((
+    "bed", "mattress", "couch", "sofa", "gurney", "cot",
+    "daybed", "futon", "lounger", "bench", "chaise", "stretcher",
+))
+_LYING_SURFACE_CHILD_TOKENS = frozenset(("mattress", "cushion", "seat", "pad", "bed_top"))
+_LYING_SURFACE_EXCLUDE_TOKENS = frozenset(("headboard", "footboard", "pillow", "frame", "post", "back", "backrest"))
+
+
+def resolve_lying_surface_z(zone_loc, zone_obj=None, obstacle_boxes=None, floor_z=0.0):
+    """Returns mattress/cushion top Z when lying on bed/couch furniture, else floor_z."""
+    zx, zy, zz = _to_xyz(zone_loc)
+
+    def _has_lying_token(val):
+        if not val:
+            return False
+        if isinstance(val, (list, tuple, set)):
+            return any(_has_lying_token(item) for item in val)
+        return bool(set(_tokenize_object_name(val)) & _LYING_FURNITURE_TOKENS)
+
+    zone_is_lying_furniture = False
+    if zone_obj is not None:
+        zone_name = getattr(zone_obj, "name", "")
+        if (
+            _has_lying_token(zone_name)
+            or _has_lying_token(zone_obj.get("chair_object"))
+            or _has_lying_token(zone_obj.get("surface_object"))
+            or _has_lying_token(zone_obj.get("archetype_tags"))
+        ):
+            zone_is_lying_furniture = True
+
+    matched_box = None
+    best_dist = float("inf")
+    for box in (obstacle_boxes or []):
+        if not isinstance(box, dict):
+            continue
+        if not _has_lying_token(box.get("name")):
+            continue
+        dx_d = max(float(box["x_min"]) - zx, 0.0, zx - float(box["x_max"]))
+        dy_d = max(float(box["y_min"]) - zy, 0.0, zy - float(box["y_max"]))
+        dist = math.hypot(dx_d, dy_d)
+        if dist <= 0.65 and dist < best_dist:
+            best_dist = dist
+            matched_box = box
+
+    if not zone_is_lying_furniture and matched_box is None:
+        return float(floor_z)
+
+    # 1. Explicit custom prop on zone_obj
+    if zone_obj is not None:
+        for prop_key in ("mattress_z", "seat_pan_z", "surface_top_z"):
+            raw_v = zone_obj.get(prop_key)
+            if raw_v is not None:
+                val = float(raw_v)
+                if 0.25 <= val <= 1.05:
+                    return val
+
+    # 2. Child mattress/cushion mesh max world Z on matched obstacle object (excluding headboards/backrests)
+    box_obj = matched_box.get("obj") if matched_box is not None else None
+    if box_obj is not None and Vector is not None:
+        child_nodes = [box_obj] + list(getattr(box_obj, "children_recursive", []))
+        mattress_z_max = -1e9
+        found_mattress = False
+        for node in child_nodes:
+            if getattr(node, "type", None) != "MESH":
+                continue
+            ntoks = set(_tokenize_object_name(getattr(node, "name", "")))
+            if ntoks & _LYING_SURFACE_EXCLUDE_TOKENS:
+                continue
+            if not (ntoks & _LYING_SURFACE_CHILD_TOKENS) and "bed_top" not in str(getattr(node, "name", "")).lower():
+                continue
+            bbox = getattr(node, "bound_box", None)
+            if bbox:
+                for corner in bbox:
+                    wz = float((node.matrix_world @ Vector(corner)).z)
+                    if wz > mattress_z_max:
+                        mattress_z_max = wz
+                    found_mattress = True
+        if found_mattress and 0.25 <= mattress_z_max <= 1.00:
+            return float(mattress_z_max)
+
+    # 3. Explicit custom prop on matched box["obj"]
+    if box_obj is not None:
+        for prop_key in ("mattress_z", "seat_pan_z", "surface_top_z"):
+            raw_v = box_obj.get(prop_key)
+            if raw_v is not None:
+                val = float(raw_v)
+                if 0.25 <= val <= 1.05:
+                    return val
+
+    # 4. Matched obstacle box z_max only when <= 0.85m (reject tall headboards/backrests)
+    if matched_box is not None:
+        b_zmax = float(matched_box.get("z_max", -1.0))
+        if 0.25 <= b_zmax <= 0.85:
+            return b_zmax
+
+    # 5. zone_loc.z if plausible mattress/cushion height
+    if 0.25 <= zz <= 1.05:
+        return float(zz)
+
+    # 6. Blender seat-height helper or fallback 0.52m
+    if bpy:
+        hz = float(get_seat_height_for_zone(zone_loc, default_seat_z=0.52, zone_obj=zone_obj))
+        return max(0.25, min(0.90, hz))
+    return 0.52
 
 
 def resolve_walk_waypoint_z(px, py, origin_z, dest_z, frac, scene_obj=None):
@@ -5700,6 +5916,8 @@ def main():
     # ----------------------------------------------------
     char_models = {}  # char_id -> {"sitting": obj, "standing": obj}
     char_postures = {}
+    posed_armatures = set()
+    shot_resolved_character_poses = {}
     char_colors = {}
     assigned_zone_names = set()
     initial_char_locs = {}
@@ -7020,7 +7238,7 @@ def main():
             prop_loc=prop_loc,
         )
 
-    def apply_actor_head_aim(cobj, head_offset_deg, frame, head_pitch_deg=0.0):
+    def apply_actor_head_aim(cobj, head_offset_deg, frame, head_pitch_deg=0.0, has_active_pose=False):
         """Applies and keyframes upper-chest/neck/head bone yaw/pitch rotation and stores head_look_yaw_offset_deg and head_look_pitch_deg on cobj."""
         offset_clamped = max(-58.0, min(58.0, float(head_offset_deg or 0.0)))
         pitch_clamped = max(-22.0, min(22.0, float(head_pitch_deg or 0.0)))
@@ -7041,12 +7259,21 @@ def main():
             return
 
         if arm_obj.pose.bones.get("neck01") is not None and arm_obj.pose.bones.get("neck02") is not None:
-            bone_weights = [
-                (("spine01",), 0.10, 0.10),
-                (("neck01",), 0.30, 0.25),
-                (("neck02",), 0.30, 0.30),
-                (("head", "Head"), 0.30, 0.35),
-            ]
+            if has_active_pose:
+                # Keep posed torso lean/twist intact by routing yaw/pitch through neck01..neck03 + head
+                bone_weights = [
+                    (("neck01",), 0.30, 0.25),
+                    (("neck02",), 0.30, 0.30),
+                    (("neck03",), 0.10, 0.10),
+                    (("head", "Head"), 0.30, 0.35),
+                ]
+            else:
+                bone_weights = [
+                    (("spine01",), 0.10, 0.10),
+                    (("neck01",), 0.30, 0.25),
+                    (("neck02",), 0.30, 0.30),
+                    (("head", "Head"), 0.30, 0.35),
+                ]
         else:
             bone_weights = [
                 (("neck", "mixamorig:Neck", "Neck", "spine.005"), 0.40, 0.30),
@@ -7084,6 +7311,40 @@ def main():
                     pb.keyframe_insert(data_path="rotation_euler", frame=frame)
             except Exception:
                 pass
+
+    def apply_actor_pose_preset(cobj, pose_id, frame, respect_head_aim=True, respect_hand_hold=False):
+        """Applies a pose preset on Char_*.rig (or restores its baseline when pose_id is None)."""
+        if _pose_lib_apply_by_id is None or _pose_lib_restore_baseline is None:
+            return None
+        arm_obj = next(
+            (ch for ch in getattr(cobj, "children_recursive", []) if ch.type == "ARMATURE" and getattr(ch, "pose", None)),
+            None,
+        )
+        if arm_obj is None:
+            return None
+        arm_ptr = arm_obj.as_pointer()
+        if pose_id:
+            preset = _pose_lib_apply_by_id(
+                arm_obj,
+                pose_id,
+                frame=frame,
+                layer="auto",
+                respect_head_aim=respect_head_aim,
+                respect_hand_hold=respect_hand_hold,
+            )
+            posed_armatures.add(arm_ptr)
+            cobj["active_pose_id"] = pose_id
+            return preset
+        if arm_ptr in posed_armatures:
+            _pose_lib_restore_baseline(
+                arm_obj,
+                layer="full_body",
+                frame=frame,
+                respect_head_aim=respect_head_aim,
+                respect_hand_hold=respect_hand_hold,
+            )
+        cobj["active_pose_id"] = ""
+        return None
 
     def apply_actor_walk_stride_pose(cobj, stride_phase, frame, crouch_amount=0.0):
         """Applies and keyframes a mid-stride walking or sit/stand transition silhouette on the child armature at frame.
@@ -8060,6 +8321,8 @@ def main():
                         cobj.keyframe_insert(data_path="rotation_euler", frame=start_frame)
                         cobj.keyframe_insert(data_path="location", frame=end_frame)
                         cobj.keyframe_insert(data_path="rotation_euler", frame=end_frame)
+                        apply_actor_pose_preset(cobj, None, start_frame, respect_head_aim=True)
+                        apply_actor_pose_preset(cobj, None, end_frame, respect_head_aim=True)
                         apply_actor_head_aim(cobj, origin_head_offset, start_frame, head_pitch_deg=origin_pitch_deg)
                         apply_actor_head_aim(cobj, origin_head_offset, end_frame, head_pitch_deg=origin_pitch_deg)
                         eye_loc = get_character_eye_loc(cobj, origin_pos, start_posture)
@@ -8171,6 +8434,7 @@ def main():
                             cobj.rotation_euler = (0, 0, math.radians(yaw_r))
                             cobj.keyframe_insert(data_path="location", frame=f_r)
                             cobj.keyframe_insert(data_path="rotation_euler", frame=f_r)
+                            apply_actor_pose_preset(cobj, None, f_r, respect_head_aim=True)
                             apply_actor_head_aim(cobj, in_place_head_offset, f_r, head_pitch_deg=in_place_pitch_deg)
                             apply_actor_walk_stride_pose(cobj, 0.0, f_r, crouch_amount=crouch_r)
                         scene_obj.frame_set(start_frame)
@@ -8194,6 +8458,8 @@ def main():
                             cobj.keyframe_insert(data_path="rotation_euler", frame=start_frame)
                             cobj.keyframe_insert(data_path="location", frame=end_frame)
                             cobj.keyframe_insert(data_path="rotation_euler", frame=end_frame)
+                            apply_actor_pose_preset(cobj, None, start_frame, respect_head_aim=True)
+                            apply_actor_pose_preset(cobj, None, end_frame, respect_head_aim=True)
                             apply_actor_head_aim(cobj, origin_head_offset, start_frame, head_pitch_deg=origin_pitch_deg)
                             apply_actor_head_aim(cobj, origin_head_offset, end_frame, head_pitch_deg=origin_pitch_deg)
                             eye_loc = get_character_eye_loc(cobj, origin_pos, "sitting")
@@ -8212,6 +8478,8 @@ def main():
                             cobj.keyframe_insert(data_path="rotation_euler", frame=start_frame)
                             cobj.keyframe_insert(data_path="location", frame=end_frame)
                             cobj.keyframe_insert(data_path="rotation_euler", frame=end_frame)
+                            apply_actor_pose_preset(cobj, None, start_frame, respect_head_aim=True)
+                            apply_actor_pose_preset(cobj, None, end_frame, respect_head_aim=True)
                             apply_actor_head_aim(cobj, dest_head_offset_sit, start_frame, head_pitch_deg=dest_pitch_deg_sit)
                             apply_actor_head_aim(cobj, dest_head_offset_sit, end_frame, head_pitch_deg=dest_pitch_deg_sit)
                             eye_loc_sit = get_character_eye_loc(cobj, dest_pos_sit, "sitting")
@@ -8354,6 +8622,7 @@ def main():
                             else:
                                 kf_head_offset = 0.0
                                 kf_pitch = 0.0
+                            apply_actor_pose_preset(cobj, None, kf_frame, respect_head_aim=True)
                             apply_actor_head_aim(cobj, kf_head_offset, kf_frame, head_pitch_deg=kf_pitch)
                             if start_posture == "sitting" and end_posture == "standing":
                                 at_start_chair = (
@@ -8409,19 +8678,83 @@ def main():
                     hold_pitch_deg = compute_actor_head_pitch_deg(
                         cid, hold_beat, end_posture, shot_char_postures if hold_beat == beat_name else {}
                     )
+                    hand_hold_amt = 1.0 if (cid == handheld_holder_cid and not hide_chars_for_prop) else 0.0
+                    active_pose_id = (
+                        resolve_actor_pose_id_for_shot(
+                            cid, hold_beat, shot, end_posture, beat_actor_map, first_active_actors
+                        )
+                        if not hide_chars_for_prop
+                        else None
+                    )
+                    if active_pose_id and _pose_lib_load_preset is not None:
+                        try:
+                            _pose_preview = _pose_lib_load_preset(active_pose_id)
+                            if (
+                                end_posture == "sitting"
+                                and _pose_preview.get("layer") == "full_body"
+                                and _pose_preview.get("seat_height_m") is not None
+                            ):
+                                hold_pos = hold_pos.copy()
+                                hold_pos.z += float(cobj.get("hip_z_override", 0.83)) - float(_pose_preview["seat_height_m"])
+                            elif _pose_preview.get("base_posture") == "lying":
+                                _b_act_lie = beat_actor_map.get((cid.upper(), hold_beat)) or first_active_actors.get(cid.upper()) or {}
+                                _z_name_lie = str(_b_act_lie.get("zone") or "").strip()
+                                _z_obj_lie = available_zones.get(_z_name_lie) if _z_name_lie else None
+                                _z_loc_lie = _z_obj_lie.matrix_world.translation.copy() if _z_obj_lie else hold_pos
+                                _lying_z = resolve_lying_surface_z(
+                                    _z_loc_lie,
+                                    zone_obj=_z_obj_lie,
+                                    obstacle_boxes=initial_active_obstacles,
+                                    floor_z=hold_pos.z,
+                                )
+                                hold_pos = hold_pos.copy()
+                                hold_pos.z = _lying_z
+                        except Exception:
+                            pass
                     cobj.location = hold_pos
                     cobj.rotation_euler = (0, 0, math.radians(hold_torso_yaw))
                     cobj.keyframe_insert(data_path="location", frame=start_frame)
                     cobj.keyframe_insert(data_path="rotation_euler", frame=start_frame)
                     cobj.keyframe_insert(data_path="location", frame=end_frame)
                     cobj.keyframe_insert(data_path="rotation_euler", frame=end_frame)
-                    apply_actor_head_aim(cobj, hold_head_offset, start_frame, head_pitch_deg=hold_pitch_deg)
-                    apply_actor_head_aim(cobj, hold_head_offset, end_frame, head_pitch_deg=hold_pitch_deg)
-                    apply_actor_walk_stride_pose(cobj, 0.0, start_frame, crouch_amount=0.0)
-                    apply_actor_walk_stride_pose(cobj, 0.0, end_frame, crouch_amount=0.0)
-                    hand_hold_amt = 1.0 if (cid == handheld_holder_cid and not hide_chars_for_prop) else 0.0
-                    apply_actor_hand_hold_pose(cobj, hand_hold_amt, start_frame)
-                    apply_actor_hand_hold_pose(cobj, hand_hold_amt, end_frame)
+                    apply_actor_pose_preset(
+                        cobj,
+                        active_pose_id,
+                        start_frame,
+                        respect_head_aim=True,
+                        respect_hand_hold=(hand_hold_amt > 1e-4),
+                    )
+                    apply_actor_pose_preset(
+                        cobj,
+                        active_pose_id,
+                        end_frame,
+                        respect_head_aim=True,
+                        respect_hand_hold=(hand_hold_amt > 1e-4),
+                    )
+                    apply_actor_head_aim(
+                        cobj,
+                        hold_head_offset,
+                        start_frame,
+                        head_pitch_deg=hold_pitch_deg,
+                        has_active_pose=bool(active_pose_id),
+                    )
+                    apply_actor_head_aim(
+                        cobj,
+                        hold_head_offset,
+                        end_frame,
+                        head_pitch_deg=hold_pitch_deg,
+                        has_active_pose=bool(active_pose_id),
+                    )
+                    if active_pose_id:
+                        shot_resolved_character_poses.setdefault(shot["shot_id"], {})[cid] = active_pose_id
+                        if hand_hold_amt > 1e-4:
+                            apply_actor_hand_hold_pose(cobj, hand_hold_amt, start_frame)
+                            apply_actor_hand_hold_pose(cobj, hand_hold_amt, end_frame)
+                    else:
+                        apply_actor_walk_stride_pose(cobj, 0.0, start_frame, crouch_amount=0.0)
+                        apply_actor_walk_stride_pose(cobj, 0.0, end_frame, crouch_amount=0.0)
+                        apply_actor_hand_hold_pose(cobj, hand_hold_amt, start_frame)
+                        apply_actor_hand_hold_pose(cobj, hand_hold_amt, end_frame)
 
                     eye_loc = get_character_eye_loc(cobj, hold_pos, end_posture)
                     if not is_offscreen_char:
@@ -8507,8 +8840,10 @@ def main():
                     st_obj.rotation_euler = (0, 0, math.radians(t_yaw))
                     st_obj.keyframe_insert(data_path="location", frame=f_t)
                     st_obj.keyframe_insert(data_path="rotation_euler", frame=f_t)
-                    apply_actor_head_aim(st_obj, h_off, f_t, head_pitch_deg=p_deg)
-                    apply_actor_walk_stride_pose(st_obj, 0.0, f_t, crouch_amount=0.0)
+                    st_has_pose = bool(st_obj.get("active_pose_id"))
+                    apply_actor_head_aim(st_obj, h_off, f_t, head_pitch_deg=p_deg, has_active_pose=st_has_pose)
+                    if not st_has_pose:
+                        apply_actor_walk_stride_pose(st_obj, 0.0, f_t, crouch_amount=0.0)
                     if not st_offscreen:
                         if f_t == start_frame and st_act_s:
                             current_yaws[st_cid] = g_yaw
@@ -9394,6 +9729,7 @@ def main():
             remediated_frames = []
             unresolved_frames = []
             remediated_obs_names = set()
+            shot_pose_id = str((shot_resolved_character_poses.get(shot_id) or {}).get(cid) or "").strip().lower()
             for f_sample in range(start_frame, end_frame + 1):
                 scene_obj.frame_set(f_sample)
                 _safe_view_layer_update()
@@ -9402,6 +9738,11 @@ def main():
                     continue
                 vis_posture, vis_obj = vis_pair
                 frame_obstacles = get_active_obstacle_boxes(furniture_obstacles)
+                if shot_pose_id.startswith("lying_") and vis_obj.location.z >= 0.20:
+                    frame_obstacles = [
+                        obs for obs in frame_obstacles
+                        if not (set(_tokenize_object_name(obs.get("name") or "")) & _LYING_FURNITURE_TOKENS)
+                    ]
                 hits = find_furniture_collisions(
                     vis_obj.location.x,
                     vis_obj.location.y,
@@ -10618,6 +10959,7 @@ def main():
                 "frame": (i * 10) + 1,
                 "camera": shot_to_cam_name[s["shot_id"]],
                 **({"set_id": active_set_id} if active_set_id else {}),
+                **({"character_poses": shot_resolved_character_poses[s["shot_id"]]} if shot_resolved_character_poses.get(s["shot_id"]) else {}),
             }
             for i, s in enumerate(shots)
         ]

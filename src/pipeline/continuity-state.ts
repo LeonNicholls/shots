@@ -19,6 +19,7 @@ export interface ActorState {
   zone: string;
   start_zone?: string;
   posture: string;
+  pose_id?: string;
   action?: string;
   facing?: string;          // derived from zone metadata or explicit
   props_held: string[];     // prop IDs the actor is interacting with
@@ -159,6 +160,10 @@ export class ContinuityStateMachine {
     return this.states.get(beatId)?.actors.get(characterId)?.condition;
   }
 
+  getActorPoseId(characterId: string, beatId: string): string | undefined {
+    return this.states.get(beatId)?.actors.get(characterId)?.pose_id;
+  }
+
   didBlockingChange(beatId: string): boolean {
     return this.states.get(beatId)?.blocking_changed ?? false;
   }
@@ -242,6 +247,9 @@ export class ContinuityStateMachine {
           zone: resolvedZone,
           start_zone: prev?.zone && prev.zone !== resolvedZone ? prev.zone : undefined,
           posture: resolvedPosture,
+          ...(prev && prev.zone === resolvedZone && prev.posture === resolvedPosture && prev.pose_id
+            ? { pose_id: prev.pose_id }
+            : {}),
           facing: rawActor?.face || prev?.facing,
           props_held: prev ? [...prev.props_held] : [],
           wardrobe_state: prev?.wardrobe_state,
@@ -743,6 +751,7 @@ export class ContinuityStateMachine {
             zone: endZone,
             start_zone: blk.start_zone,
             posture: blk.posture,
+            ...(blk.pose ? { pose_id: blk.pose } : {}),
             action: blk.action,
             facing,
             props_held: propsHeld,

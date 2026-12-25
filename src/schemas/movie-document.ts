@@ -124,6 +124,8 @@ export const MovieShotSchema = z.object({
   camera: CinematicCameraSchema.describe('Camera settings for this shot'),
   /** A consistent visual element to maintain spatial continuity */
   blocking_anchor: z.string().describe('A consistent visual element to maintain spatial continuity (e.g., "the green fireplace")'),
+  /** Optional per-character pose preset IDs from blender/pose_library/pose_catalog.json */
+  character_poses: z.record(z.string(), z.string()).optional().describe('Optional per-character pose preset IDs'),
   /** @deprecated Legacy shot-level relational blocking — use scene-level relational_blocking */
   relational_blocking: z.any().optional(),
   /** @deprecated Legacy absolute-coordinate blocking data */

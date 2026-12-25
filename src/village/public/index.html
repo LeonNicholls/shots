@@ -1570,6 +1570,7 @@
       let activeSceneId = "";
       let scriptsList = [];
       let moviesList = [];
+      let availablePoses = [];
       let isGeneratingNewMovie = false;
       let latestState = null;
       const selectedShotStageMap = {};
@@ -1626,6 +1627,26 @@
             "0 0 10px var(--error)";
           document.getElementById("ws-status").innerText = "Offline";
         };
+      }
+
+      async function fetchPoses() {
+        try {
+          const res = await fetch("/api/poses");
+          const data = await res.json();
+          availablePoses = Array.isArray(data?.poses) ? data.poses : [];
+        } catch (e) {
+          availablePoses = [];
+          console.error("Failed to fetch poses:", e);
+        }
+      }
+
+      function getPoseLabel(poseId) {
+        if (!poseId) return "";
+        const found = availablePoses.find((p) => p.pose_id === poseId);
+        if (found && found.title) return found.title;
+        return String(poseId)
+          .replace(/^(?:standing|sitting|upper|everyday|lying|kneeling)_/i, "")
+          .replace(/_/g, " ");
       }
 
       async function fetchScripts() {
@@ -2663,6 +2684,40 @@
           <textarea id="edit-intent" rows="2">${shot.dramatic_intent || ""}</textarea>
         </div>
 
+        <div class="form-group full-width">
+          <label>Character Poses</label>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:0.5rem;">
+            ${(characterIds.length > 0 ? characterIds : Object.keys(shot.character_poses || {})).map((c) => {
+              const curPose = (shot.character_poses || {})[c] || "";
+              const groups = {};
+              availablePoses.forEach((p) => {
+                const cat = p.category || "GENERAL";
+                if (!groups[cat]) groups[cat] = [];
+                groups[cat].push(p);
+              });
+              const optgroupsHtml = Object.keys(groups)
+                .sort()
+                .map(
+                  (cat) =>
+                    `<optgroup label="${cat}">${groups[cat]
+                      .map(
+                        (p) =>
+                          `<option value="${p.pose_id}" ${p.pose_id === curPose ? "selected" : ""}>${p.title} (${p.base_posture})</option>`,
+                      )
+                      .join("")}</optgroup>`,
+                )
+                .join("");
+              return `<div style="display:flex; flex-direction:column; gap:0.25rem;">
+                <span style="font-size:0.75rem; color:#94a3b8;">${c}</span>
+                <select class="edit-char-pose" data-char-id="${c}">
+                  <option value="" ${!curPose ? "selected" : ""}>— Neutral / Auto —</option>
+                  ${optgroupsHtml}
+                </select>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+
         <div class="form-group">
           <label for="edit-dia-speaker">Dialogue Speaker</label>
           <select id="edit-dia-speaker">
@@ -2712,6 +2767,19 @@
         shot.director_priority =
           document.getElementById("edit-priority").value || null;
         shot.dramatic_intent = document.getElementById("edit-intent").value;
+
+        const nextPoses = {};
+        document.querySelectorAll(".edit-char-pose").forEach((sel) => {
+          const cid = sel.getAttribute("data-char-id");
+          if (cid && sel.value) {
+            nextPoses[cid] = sel.value;
+          }
+        });
+        if (Object.keys(nextPoses).length > 0) {
+          shot.character_poses = nextPoses;
+        } else {
+          delete shot.character_poses;
+        }
 
         const speakerId = document.getElementById("edit-dia-speaker").value;
         const diaText = document.getElementById("edit-dia-text").value;
@@ -2946,6 +3014,37 @@
               if (overrideBadge) {
                 mediaContainer.removeChild(overrideBadge);
               }
+            }
+
+            // Active poses badge (incremental in-place update)
+            let poseBadge = mediaContainer.querySelector(".badge-poses");
+            const poseEntries = Object.entries(shot.character_poses || {}).filter(([, v]) => !!v);
+            if (poseEntries.length > 0) {
+              const poseSummary = `🎭 ${poseEntries.map(([cid, pid]) => `${cid}: ${getPoseLabel(pid)}`).join(" • ")}`;
+              if (!poseBadge) {
+                poseBadge = document.createElement("div");
+                poseBadge.className = "badge badge-poses";
+                poseBadge.style.position = "absolute";
+                poseBadge.style.bottom = "0.5rem";
+                poseBadge.style.left = "0.5rem";
+                poseBadge.style.maxWidth = "60%";
+                poseBadge.style.overflow = "hidden";
+                poseBadge.style.textOverflow = "ellipsis";
+                poseBadge.style.whiteSpace = "nowrap";
+                poseBadge.style.background = "rgba(15, 23, 42, 0.82)";
+                poseBadge.style.color = "#e2e8f0";
+                poseBadge.style.border = "1px solid rgba(148, 163, 184, 0.35)";
+                poseBadge.style.fontSize = "0.68rem";
+                poseBadge.style.padding = "0.18rem 0.45rem";
+                poseBadge.style.borderRadius = "4px";
+                mediaContainer.appendChild(poseBadge);
+              }
+              if (poseBadge.innerText !== poseSummary) {
+                poseBadge.innerText = poseSummary;
+                poseBadge.title = poseSummary;
+              }
+            } else if (poseBadge) {
+              mediaContainer.removeChild(poseBadge);
             }
 
             // Camera movement badge
@@ -3567,6 +3666,7 @@
 
       // Main Init
       (async function init() {
+        await fetchPoses();
         await fetchScripts();
         await fetchMovies();
         await fetchDefaults();

@@ -39,8 +39,11 @@ npx tsx src/cli.ts director patch-shot \
   --camera-movement static \
   --shot-type MCU \
   --priority must \
+  --pose CHAR_ID=standing_arms_crossed \
   --json
 ```
 - Enforces the static-shot invariant (`end_frame == null` rejects non-static `camera_movement` unless `--force-movement`).
-- Automatically clears stale downstream manifest pointers when framing (`--shot-type`, `--camera`, `--lens-mm`, `--angle`) changes unless `--no-invalidate` is passed.
+- `--pose <CHAR_ID>=<pose_id>` (repeatable; use `--pose <CHAR_ID>=none` to clear back to neutral) overrides a character's body pose preset. Pose IDs are validated against `blender/pose_library/pose_catalog.json` and trigger downstream invalidation automatically.
+- Automatically clears stale downstream manifest pointers when framing (`--shot-type`, `--camera`, `--lens-mm`, `--angle`) or `--pose` changes unless `--no-invalidate` is passed.
+- After patching a pose, re-run `director setup --movie-id <id> [--set <set_id>]` and `director render --movie-id <id> --shot <shot_id> --force-render` so Blender re-bakes the posed mannequin and `metadata.json` (`characters_in_frame[].pose_id`).
 - After patching or re-rendering a shot, inspect `beauty.png` before proceeding to `director style --shot <shot_id>`.

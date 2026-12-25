@@ -6,6 +6,7 @@ import { formatCoverageConstraints, findUnmetCoverageRequirements, extractSubjec
 import { ContinuityStateMachine } from './continuity-state';
 import { resolveEyelines } from './eyeline-resolver';
 import { ShotValidator, ShotValidationError } from './shot-validator';
+import { populateSequenceCharacterPoses } from './pose-selector';
 import type { DecisionProvider } from './providers/decision-provider';
 import { StandingSetCatalog } from '../pipelines/blender3d/StandingSetCatalog';
 import { VideoType } from '../types/video-type';
@@ -1005,6 +1006,7 @@ Generate the minimal director shot list JSON adhering to the target schema.
             } : {}),
             ...(extra.score_cue ? { score_cue: extra.score_cue } : {}),
             ...(character_postures && Object.keys(character_postures).length > 0 ? { character_postures } : {}),
+            ...(extra.character_poses && Object.keys(extra.character_poses).length > 0 ? { character_poses: extra.character_poses } : {}),
           };
         }),
       };
@@ -1012,6 +1014,7 @@ Generate the minimal director shot list JSON adhering to the target schema.
     };
 
     normalizeMontageMetadataInSequence(sequenceData, fullMeta);
+    populateSequenceCharacterPoses(sequenceData);
     return DirectorSequenceSchema.parse(sequenceData);
   }
 

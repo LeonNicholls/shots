@@ -34,6 +34,7 @@ export interface ParsedBeatBlockingItem {
   start_zone: string;
   end_zone?: string;
   posture: string;
+  pose?: string;
   action?: string;
   wardrobe?: string;
   condition?: string;
@@ -597,18 +598,34 @@ function parseBody(lines: string[], start: number, doc: ParsedDoc): void {
 
             beat.blocking ||= [];
 
-            // Extract wardrobe: and condition: directives from action text
+            // Extract pose:, wardrobe:, and condition: directives in any order
             let cleanAction = action;
+            let pose: string | undefined;
             let wardrobe: string | undefined;
             let condition: string | undefined;
             if (cleanAction) {
-              const wardrobeMatch = cleanAction.match(/,\s*wardrobe:\s*([^,]+?)(?:,\s*condition:|$)/i);
-              const conditionMatch = cleanAction.match(/,\s*condition:\s*(.+)$/i);
-              if (wardrobeMatch) wardrobe = wardrobeMatch[1].trim();
-              if (conditionMatch) condition = conditionMatch[1].trim();
-              // Strip the directives from the action text
-              cleanAction = cleanAction.replace(/,\s*wardrobe:\s*[^,]+?(?=,\s*condition:|$)/i, '').replace(/,\s*condition:\s*.+$/i, '').trim();
-              if (!cleanAction) cleanAction = undefined;
+              const dirRe = /(?:^|,\s*)(pose|wardrobe|condition):\s*/gi;
+              const matches: Array<{ key: string; matchStart: number; valueStart: number }> = [];
+              let dm: RegExpExecArray | null;
+              while ((dm = dirRe.exec(cleanAction)) !== null) {
+                matches.push({
+                  key: dm[1].toLowerCase(),
+                  matchStart: dm.index,
+                  valueStart: dirRe.lastIndex,
+                });
+              }
+              if (matches.length > 0) {
+                const prefix = cleanAction.slice(0, matches[0].matchStart).replace(/,\s*$/, "").trim();
+                for (let mi = 0; mi < matches.length; mi++) {
+                  const valEnd = mi + 1 < matches.length ? matches[mi + 1].matchStart : cleanAction.length;
+                  const val = cleanAction.slice(matches[mi].valueStart, valEnd).replace(/,\s*$/, "").trim();
+                  if (!val) continue;
+                  if (matches[mi].key === "pose") pose = val.replace(/^["']|["']$/g, "").trim();
+                  else if (matches[mi].key === "wardrobe") wardrobe = val;
+                  else if (matches[mi].key === "condition") condition = val;
+                }
+                cleanAction = prefix || undefined;
+              }
             }
 
             beat.blocking.push({
@@ -616,6 +633,7 @@ function parseBody(lines: string[], start: number, doc: ParsedDoc): void {
               start_zone: startZone,
               end_zone: endZone,
               posture,
+              ...(pose ? { pose } : {}),
               action: cleanAction,
               wardrobe,
               condition,

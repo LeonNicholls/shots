@@ -29,7 +29,114 @@ from render_scene import (
 )
 from beat_resolver import resolve_beat, apply_beat
 from beat_schema import Beat
-from neutral_actor_spawner import spawn_neutral_actor
+from neutral_actor_spawner import spawn_neutral_actor, load_shots_pose_library
+
+try:
+    _shots_pose_lib = load_shots_pose_library()
+    _pose_lib_apply_by_id = _shots_pose_lib.apply_pose_by_id if _shots_pose_lib else None
+    _pose_lib_capture_baseline = _shots_pose_lib.capture_baseline_pose if _shots_pose_lib else None
+    _pose_lib_restore_baseline = _shots_pose_lib.restore_baseline_pose if _shots_pose_lib else None
+    _pose_lib_resolve_path = _shots_pose_lib.resolve_pose_preset_path if _shots_pose_lib else None
+    _pose_lib_load_preset = _shots_pose_lib.load_pose_preset if _shots_pose_lib else None
+    _pose_lib_is_compatible = _shots_pose_lib.is_pose_compatible if _shots_pose_lib else None
+except Exception:
+    _pose_lib_apply_by_id = None
+    _pose_lib_capture_baseline = None
+    _pose_lib_restore_baseline = None
+    _pose_lib_resolve_path = None
+    _pose_lib_load_preset = None
+    _pose_lib_is_compatible = None
+
+_RAW_POSTURE_DEFAULT_POSES = {
+    "lying": "lying_flat_and_still",
+    "kneeling": "kneeling_one_knee_down",
+    "kneel": "kneeling_one_knee_down",
+    "crouching": "kneeling_one_knee_down",
+    "crouch": "kneeling_one_knee_down",
+}
+_warned_previs_pose_ids = set()
+
+
+def _resolve_previs_pose_id(char_id, slot_id, shot, beat_actors_map, active_posture):
+    """Resolve and validate a pose preset ID for a previs actor in a shot."""
+    targets = {str(char_id or "").strip().upper(), str(slot_id or "").strip().upper()}
+    pose_id = None
+
+    shot_poses = (shot or {}).get("character_poses") or {}
+    if isinstance(shot_poses, dict):
+        for pk, pv in shot_poses.items():
+            if str(pk).strip().upper() in targets and pv:
+                pose_id = str(pv).strip()
+                break
+
+    b_actor = None
+    if isinstance(beat_actors_map, dict):
+        for t in targets:
+            if t in beat_actors_map:
+                b_actor = beat_actors_map[t]
+                break
+    if not pose_id and isinstance(b_actor, dict) and b_actor.get("pose_id"):
+        pose_id = str(b_actor["pose_id"]).strip()
+
+    if not pose_id:
+        raw_p = str((b_actor or {}).get("posture") or active_posture or "").strip().lower()
+        if raw_p in _RAW_POSTURE_DEFAULT_POSES:
+            pose_id = _RAW_POSTURE_DEFAULT_POSES[raw_p]
+
+    if not pose_id or _pose_lib_resolve_path is None or _pose_lib_load_preset is None:
+        return None
+    preset_path = _pose_lib_resolve_path(pose_id)
+    if preset_path is None:
+        if pose_id not in _warned_previs_pose_ids:
+            _warned_previs_pose_ids.add(pose_id)
+            print(f"  ⚠️ Previs pose preset '{pose_id}' not found; ignoring.")
+        return None
+    try:
+        preset = _pose_lib_load_preset(preset_path)
+    except Exception as e:
+        if pose_id not in _warned_previs_pose_ids:
+            _warned_previs_pose_ids.add(pose_id)
+            print(f"  ⚠️ Previs failed loading pose preset '{pose_id}': {e}")
+        return None
+    norm_posture = "sitting" if str(active_posture or "").lower() in ("sitting", "seated", "seated_at_table", "sit", "seat") else "standing"
+    if _pose_lib_is_compatible is not None and not _pose_lib_is_compatible(preset, norm_posture):
+        warn_key = (pose_id, norm_posture)
+        if warn_key not in _warned_previs_pose_ids:
+            _warned_previs_pose_ids.add(warn_key)
+            print(f"  ⚠️ Previs pose preset '{pose_id}' incompatible with '{norm_posture}' rig for {char_id}; ignoring.")
+        return None
+    return pose_id
+
+
+def _apply_previs_actor_pose(actor_obj, pose_id, frame, posed_armatures):
+    """Apply pose_id (or restore baseline) on a previs actor's armature at frame."""
+    if not actor_obj or _pose_lib_apply_by_id is None or _pose_lib_restore_baseline is None:
+        return None
+    arm_obj = (
+        actor_obj
+        if getattr(actor_obj, "type", None) == "ARMATURE"
+        else next(
+            (ch for ch in getattr(actor_obj, "children_recursive", []) if ch.type == "ARMATURE" and getattr(ch, "pose", None)),
+            None,
+        )
+    )
+    if arm_obj is None:
+        return None
+    arm_ptr = arm_obj.as_pointer()
+    if _pose_lib_capture_baseline is not None and arm_ptr not in posed_armatures:
+        try:
+            _pose_lib_capture_baseline(arm_obj)
+        except Exception:
+            pass
+    if pose_id:
+        preset = _pose_lib_apply_by_id(arm_obj, pose_id, frame=frame, layer="auto")
+        posed_armatures.add(arm_ptr)
+        actor_obj["active_pose_id"] = pose_id
+        return preset
+    if arm_ptr in posed_armatures:
+        _pose_lib_restore_baseline(arm_obj, layer="full_body", frame=frame)
+    actor_obj["active_pose_id"] = ""
+    return None
 
 
 def _previs_set_vis(obj, hide_viewport, hide_render, hidden_states=None):
@@ -343,6 +450,20 @@ def build_previs_scene(
     # Seed with first_positions so implicit/empty beats (e.g. beat_1) inherit initial positions.
     last_known_state = dict(first_positions)  # character_id -> ResolvedBeatActor
 
+    # Build per-beat actor metadata lookup (for beat-level pose_id & posture hints)
+    beat_actors_by_beat = {}
+    for b_entry in binding.get("beats", []):
+        bid = b_entry.get("beat_id")
+        if not bid:
+            continue
+        amap = {}
+        for act in b_entry.get("actors", []):
+            aid = str(act.get("id") or act.get("character_id") or "").strip().upper()
+            if aid:
+                amap[aid] = act
+        beat_actors_by_beat[bid] = amap
+    posed_armatures = set()
+
     for idx, shot in enumerate(shots):
         shot_id = shot.get("shot_id", f"shot_{idx+1:02d}")
         start_frame = (idx * frames_per_shot) + 1
@@ -433,6 +554,26 @@ def build_previs_scene(
             )
             bpy.context.view_layer.update()
 
+        # Resolve and apply optional per-shot / per-beat pose presets at start_frame
+        start_beat_actors = beat_actors_by_beat.get(start_beat_id, {}) if start_beat_id else {}
+        resolved_start_poses = {}
+        for slot_id, char_id in slot_to_character.items():
+            ra = next((r for r in (resolved_start or []) if r.actor_id in (char_id, slot_id)), None)
+            active_posture = getattr(ra, "posture", "standing") if ra else "standing"
+            actor_obj = (
+                preloaded_actors.get(f"{slot_id}_{active_posture}")
+                or preloaded_actors.get(f"{char_id}_{active_posture}")
+                or preloaded_actors.get(char_id)
+                or preloaded_actors.get(slot_id)
+            )
+            if actor_obj and not getattr(actor_obj, "hide_render", False):
+                pid = _resolve_previs_pose_id(char_id, slot_id, shot, start_beat_actors, active_posture)
+                _apply_previs_actor_pose(actor_obj, pid, start_frame, posed_armatures)
+                if pid:
+                    resolved_start_poses[char_id] = pid
+            elif actor_obj:
+                _apply_previs_actor_pose(actor_obj, None, start_frame, posed_armatures)
+
         # Re-align smart cameras to actual actor positions for this beat
         _align_smart_cameras_for_frame(slot_to_character, start_frame, mode=interpolation_mode, standing_set_meta=standing_set_meta)
 
@@ -449,6 +590,17 @@ def build_previs_scene(
         hold_frame = start_frame + hold_duration
         if hold_frame < end_frame:
             bpy.context.scene.frame_set(hold_frame)
+            for slot_id, char_id in slot_to_character.items():
+                ra = next((r for r in (resolved_start or []) if r.actor_id in (char_id, slot_id)), None)
+                active_posture = getattr(ra, "posture", "standing") if ra else "standing"
+                actor_obj = (
+                    preloaded_actors.get(f"{slot_id}_{active_posture}")
+                    or preloaded_actors.get(f"{char_id}_{active_posture}")
+                    or preloaded_actors.get(char_id)
+                    or preloaded_actors.get(slot_id)
+                )
+                if actor_obj:
+                    _apply_previs_actor_pose(actor_obj, resolved_start_poses.get(char_id), hold_frame, posed_armatures)
             _keyframe_all_actors(hold_frame, mode=interpolation_mode)
             _align_smart_cameras_for_frame(slot_to_character, hold_frame, mode=interpolation_mode, standing_set_meta=standing_set_meta)
             for o in bpy.data.objects:
@@ -477,11 +629,35 @@ def build_previs_scene(
                     preloaded_actors=preloaded_actors
                 )
                 bpy.context.view_layer.update()
+                end_beat_actors = beat_actors_by_beat.get(end_beat_id, {})
+                for slot_id, char_id in slot_to_character.items():
+                    ra = next((r for r in resolved_end if r.actor_id in (char_id, slot_id)), None)
+                    active_posture = getattr(ra, "posture", "standing") if ra else "standing"
+                    actor_obj = (
+                        preloaded_actors.get(f"{slot_id}_{active_posture}")
+                        or preloaded_actors.get(f"{char_id}_{active_posture}")
+                        or preloaded_actors.get(char_id)
+                        or preloaded_actors.get(slot_id)
+                    )
+                    if actor_obj:
+                        pid_end = _resolve_previs_pose_id(char_id, slot_id, shot, end_beat_actors, active_posture)
+                        _apply_previs_actor_pose(actor_obj, pid_end, end_frame, posed_armatures)
                 _keyframe_all_actors(end_frame, mode=interpolation_mode)
                 _align_smart_cameras_for_frame(slot_to_character, end_frame, mode=interpolation_mode, standing_set_meta=standing_set_meta)
         elif idx == len(shots) - 1:
             # Keyframe final end_frame of the sequence
             bpy.context.scene.frame_set(end_frame)
+            for slot_id, char_id in slot_to_character.items():
+                ra = next((r for r in (resolved_start or []) if r.actor_id in (char_id, slot_id)), None)
+                active_posture = getattr(ra, "posture", "standing") if ra else "standing"
+                actor_obj = (
+                    preloaded_actors.get(f"{slot_id}_{active_posture}")
+                    or preloaded_actors.get(f"{char_id}_{active_posture}")
+                    or preloaded_actors.get(char_id)
+                    or preloaded_actors.get(slot_id)
+                )
+                if actor_obj:
+                    _apply_previs_actor_pose(actor_obj, resolved_start_poses.get(char_id), end_frame, posed_armatures)
             _keyframe_all_actors(end_frame, mode=interpolation_mode)
             _align_smart_cameras_for_frame(slot_to_character, end_frame, mode=interpolation_mode, standing_set_meta=standing_set_meta)
 
@@ -511,6 +687,7 @@ def build_previs_scene(
                     "character_id": char_id,
                     "zone": z_name,
                     "posture": posture,
+                    **({"pose_id": resolved_start_poses[char_id]} if resolved_start_poses.get(char_id) else {}),
                     "facing": face_target,
                     "location_xyz": loc,
                     "yaw_deg": yaw_deg

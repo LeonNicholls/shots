@@ -460,7 +460,7 @@ Please generate the situational_setup, furniture placement, actor postures, hand
       });
 
       // Track actor states across beats to carry over positions
-      const lastActorState = new Map<string, { posture: string; zone: string; face?: string }>();
+      const lastActorState = new Map<string, { posture: string; zone: string; face?: string; pose_id?: string }>();
 
       const declaredZonesMap = new Map<string, any>();
       if ((fullMeta as any).zones) {
@@ -477,12 +477,14 @@ Please generate the situational_setup, furniture placement, actor postures, hand
         const beatActors = b.characters.map(cId => {
           let assignedZone: string | undefined = undefined;
           let assignedPosture: string | undefined = undefined;
+          let assignedPoseId: string | undefined = undefined;
 
           // Check if explicit beat.blocking annotation exists for this character
           const explicitBlocking = (b as any).blocking?.find((blk: any) => blk.character === cId);
           if (explicitBlocking) {
             assignedZone = explicitBlocking.end_zone || explicitBlocking.start_zone;
             assignedPosture = explicitBlocking.posture;
+            assignedPoseId = explicitBlocking.pose || undefined;
           } else {
             // Search sentences for associations with character
             for (const sentence of sentences) {
@@ -529,6 +531,7 @@ Please generate the situational_setup, furniture placement, actor postures, hand
             const lastState = lastActorState.get(cId)!;
             assignedZone = lastState.zone;
             assignedPosture = lastState.posture;
+            assignedPoseId = lastState.pose_id;
           }
 
           // If still not found, fallback to the LLM-generated global actor staging
@@ -546,7 +549,8 @@ Please generate the situational_setup, furniture placement, actor postures, hand
             lastActorState.set(cId, {
               zone: assignedZone,
               posture: assignedPosture,
-              face
+              face,
+              pose_id: assignedPoseId
             });
           }
 
@@ -554,6 +558,7 @@ Please generate the situational_setup, furniture placement, actor postures, hand
             id: cId,
             posture: (assignedPosture || 'standing') as any,
             zone: assignedZone,
+            ...(assignedPoseId ? { pose_id: assignedPoseId } : {}),
             face
           };
         });

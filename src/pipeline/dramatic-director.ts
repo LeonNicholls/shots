@@ -1298,6 +1298,7 @@ CRITICAL: Preserve all dialogue lines exactly. You may add new non-dialogue shot
         aperture: aperture,
         score_cue: origShot.score_cue,
         character_postures: origShot.character_postures,
+        ...(origShot.character_poses ? { character_poses: origShot.character_poses } : {}),
         cinematic_look: origShot.cinematic_look,
         derived: origShot.derived,
         generation: origShot.generation,

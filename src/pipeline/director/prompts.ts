@@ -8,6 +8,10 @@ import {
 import { RenderManifest } from "../../schemas/render-manifest";
 import { filterActiveLimbInteractingCharacters } from "../shot-validator";
 import {
+  resolveCharacterPoseId,
+  resolvePosePromptMetadata,
+} from "../pose-selector";
+import {
   resolveShotFovDeg,
   formatOpticsPrompt,
   cameraMovementToPhysicalSpeed,
@@ -2109,12 +2113,27 @@ ${charCountHeader}. ${cleanSceneContext}. Single continuous ${durationStr}-secon
         typeof rawZ === "number"
           ? `(${Math.abs(rawZ).toFixed(1)}m from camera)`
           : "";
+      const poseMeta = resolvePosePromptMetadata(
+        resolveCharacterPoseId(
+          c.id,
+          shot,
+          metaEntry,
+          findWorldStateActor(beatWs, c.id),
+        ),
+      );
       const roleTag = hasSpeakableDialogue
         ? hasOnScreenDialogue && c.id === activeSpeakerId
           ? "[ACTIVE ON-SCREEN SPEAKER]"
           : "[SILENT LISTENER — LIPS CLOSED]"
         : "";
-      const details = [screenSide, posture, lookDir, zDist, roleTag]
+      const details = [
+        screenSide,
+        posture,
+        poseMeta ? `pose: ${poseMeta.label}` : "",
+        lookDir,
+        zDist,
+        roleTag,
+      ]
         .filter(Boolean)
         .join(", ");
       const midEntry = midInFrameMap.get(c.id);
@@ -2786,6 +2805,9 @@ STRICT REQUIREMENT: This is a tight macro still-life insert framing focused pure
           `- ${c.id} holds ONLY [${specs}]. Do NOT conjure any wine glass, crystal decanter, or bottle in ${c.id}'s hands unless already gripped in Frame 1.`,
         );
       } else {
+        const poseMeta = resolvePosePromptMetadata(
+          resolveCharacterPoseId(c.id, shot, inFrameMap.get(c.id), cWs),
+        );
         const charPostureRaw = String(
           inFrameMap.get(c.id)?.posture ||
             shot.character_postures?.[c.id] ||
@@ -2794,9 +2816,11 @@ STRICT REQUIREMENT: This is a tight macro still-life insert framing focused pure
         ).toLowerCase();
         const isCharSeated = /\b(?:sit|sitting|seated)\b/.test(charPostureRaw);
         heldLockLines.push(
-          isCharSeated
-            ? `- ${c.id} has EMPTY HANDS resting naturally in their lap or on the nearest furniture surface (NEVER floating or held suspended in mid-air).`
-            : `- ${c.id} has EMPTY HANDS resting naturally at their sides (or out of frame below the chest).`,
+          poseMeta
+            ? `- ${c.id} has EMPTY HANDS maintaining their Frame-1 pose (${poseMeta.label}${poseMeta.description ? ` — ${poseMeta.description}` : ""}) without conjuring any unscripted props.`
+            : isCharSeated
+              ? `- ${c.id} has EMPTY HANDS resting naturally in their lap or on the nearest furniture surface (NEVER floating or held suspended in mid-air).`
+              : `- ${c.id} has EMPTY HANDS resting naturally at their sides (or out of frame below the chest).`,
         );
       }
       if (/\b(?:headphones?|headset)\b/i.test(c.dna_prompt || "")) {
@@ -2807,6 +2831,16 @@ STRICT REQUIREMENT: This is a tight macro still-life insert framing focused pure
     }
   }
   if (!isPropInsertShot && !isZeroCharacters) {
+    const anyVisiblePosed = visibleCharacters.some((c) =>
+      Boolean(
+        resolveCharacterPoseId(
+          c.id,
+          shot,
+          inFrameMap.get(c.id),
+          findWorldStateActor(beatWs, c.id),
+        ),
+      ),
+    );
     const allVisibleSeated =
       visibleCharacters.length > 0 &&
       visibleCharacters.every((c) => {
@@ -2819,9 +2853,11 @@ STRICT REQUIREMENT: This is a tight macro still-life insert framing focused pure
         return /\b(?:sit|sitting|seated)\b/.test(p);
       });
     heldLockLines.push(
-      allVisibleSeated
-        ? `- SURFACE & EMPTY-HAND LOCK: All visible props and furniture surfaces remain untouched and stationary. Seated characters keep both hands completely empty and resting naturally in their lap or on the nearest support surface (never floating in mid-air) throughout this shot.`
-        : `- SURFACE & EMPTY-HAND LOCK: All visible props remain untouched and stationary on the room surfaces. Characters keep both hands completely empty and relaxed at their sides throughout this shot.`,
+      anyVisiblePosed
+        ? `- SURFACE & EMPTY-HAND LOCK: All visible props and furniture surfaces remain untouched and stationary. Characters keep both hands completely empty while preserving their Frame-1 posed arm and hand positions throughout this shot.`
+        : allVisibleSeated
+          ? `- SURFACE & EMPTY-HAND LOCK: All visible props and furniture surfaces remain untouched and stationary. Seated characters keep both hands completely empty and resting naturally in their lap or on the nearest support surface (never floating in mid-air) throughout this shot.`
+          : `- SURFACE & EMPTY-HAND LOCK: All visible props remain untouched and stationary on the room surfaces. Characters keep both hands completely empty and relaxed at their sides throughout this shot.`,
     );
   }
   const isWideRoomShotForLampLock = ["WS", "MWS", "2S", "OTS"].includes(
@@ -2938,13 +2974,30 @@ STRICT REQUIREMENT: This is a tight macro still-life insert framing focused pure
             }
             return `- ${charId}: Starts ${p} at ${startZone.replace(/_/g, " ")} in Frame 1 and walks smoothly across to ${endZone.replace(/_/g, " ")} by the final frame.`;
           }
+          const poseMeta = resolvePosePromptMetadata(
+            resolveCharacterPoseId(
+              charId,
+              shot,
+              inFrameMap.get(charId),
+              startActor,
+            ),
+          );
+          const poseSuffix = poseMeta
+            ? ` Active pose: ${poseMeta.label} (${poseMeta.poseId}) — maintain this body and arm pose from Frame 1 throughout the shot.`
+            : "";
+          if (p.includes("lying") || p.includes("lie") || poseMeta?.basePosture === "lying") {
+            return `- ${charId}: Lying flat. MUST REMAIN LYING FLAT in place throughout the entire shot without sitting up or standing up.${poseSuffix}`;
+          }
+          if (p.includes("kneel") || p.includes("crouch") || poseMeta?.basePosture === "kneeling") {
+            return `- ${charId}: Kneeling in place. MUST REMAIN KNEELING at their starting coordinates throughout the entire shot without standing up.${poseSuffix}`;
+          }
           if (p.includes("seat") || p.includes("sit")) {
-            return `- ${charId}: Seated in chair/seat. MUST REMAIN SEATED throughout the entire shot without standing up.`;
+            return `- ${charId}: Seated in chair/seat. MUST REMAIN SEATED throughout the entire shot without standing up.${poseSuffix}`;
           }
           if (p.includes("stand")) {
-            return `- ${charId}: ${p.charAt(0).toUpperCase() + p.slice(1)}. Maintains this stance throughout the shot. STANDING PLACE-LOCK: ${charId} remains standing stationary at their exact starting floor coordinates throughout the entire shot with grounded, motionless feet.`;
+            return `- ${charId}: ${p.charAt(0).toUpperCase() + p.slice(1)}. Maintains this stance throughout the shot. STANDING PLACE-LOCK: ${charId} remains standing stationary at their exact starting floor coordinates throughout the entire shot with grounded, motionless feet.${poseSuffix}`;
           }
-          return `- ${charId}: ${p.charAt(0).toUpperCase() + p.slice(1)}. Maintains this stance throughout the shot.`;
+          return `- ${charId}: ${p.charAt(0).toUpperCase() + p.slice(1)}. Maintains this stance throughout the shot.${poseSuffix}`;
         })
         .join("\n");
       const strictPostureRule = hasPostureTransition

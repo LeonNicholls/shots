@@ -15,6 +15,7 @@ Drive the Shots `director` pipeline as an explicit stage-gate producer over dete
    - `npx tsx src/cli.ts director setup --movie-id <id> --json` (use `--set <set_id>` to re-stage a single set)
    - `npx tsx src/cli.ts director render --movie-id <id> [--previz-video] --json` (add `--previz-video` to export 720p EEVEE `previz.mp4` for animated shots when using Gemini Omni video-edit mode)
    - Run `npx tsx src/cli.ts director status --movie-id <id> --json` and fix any `setup_qa_status == "fail"` or `sync_errors` before styling (see `director-stage-and-coverage`).
+   - To fix mannequin body language/pose before styling, run `director patch-shot --movie-id <id> --shot <shot_id> --pose CHAR_ID=<pose_id>` (use `=none` to clear), then re-run `setup` + `render --shot <shot_id> --force-render` (see `director-stage-and-coverage`).
 3. **Editorial Rough Check & Prune (Recommended Default — Zero AI Image/Video Cost)**
    - `npx tsx src/cli.ts director storyboard --movie-id <id> --json`
    - `npx tsx src/cli.ts director prune --movie-id <id> --priority must --json`

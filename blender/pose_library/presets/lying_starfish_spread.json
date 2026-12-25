@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "pose_id": "lying_starfish_spread",
+  "stem": "lying_down/starfish_spread",
+  "category": "LYING DOWN",
+  "title": "Starfish spread",
+  "description": "The figure lies flat on its back facing upward with the limbs spread as wide as possible. Both arms extend straight out and upward at about forty-five degrees above the shoulders, palms up. Both legs extend straight and spread wide apart, forming a large X shape with the whole body pressed to the ground.",
+  "layer": "full_body",
+  "base_posture": "lying",
+  "canonical_rig": "standing_neutral_01.blend",
+  "hip_z": 0.04399,
+  "seat_height_m": null,
+  "ground_offset_z": -0.75274,
+  "canonical_ik_rest_heads": {
+    "left_elbow_ik": [
+      0.182387,
+      0.007337,
+      1.080672
+    ],
+    "left_hand_ik": [
+      0.194248,
+      0.008469,
+      0.842485
+    ],
+    "right_elbow_ik": [
+      -0.182387,
+      0.007337,
+      1.080672
+    ],
+    "right_hand_ik": [
+      -0.194248,
+      0.008469,
+      0.842485
+    ],
+    "left_knee_ik": [
+      0.073955,
+      -0.03349,
+      0.472925
+    ],
+    "left_foot_ik": [
+      0.043911,
+      -0.014478,
+      0.067149
+    ],
+    "right_knee_ik": [
+      -0.073955,
+      -0.03349,
+      0.472925
+    ],
+    "right_foot_ik": [
+      -0.043911,
+      -0.014478,
+      0.067149
+    ]
+  },
+  "bones": {
+    "root": {
+      "rot_xyz": [
+        -1.541283,
+        -4.9e-05,
+        0.000881
+      ],
+      "loc": [
+        0.000303,
+        0.019246,
+        0.827901
+      ]
+    },
+    "spine05": {
+      "rot_xyz": [
+        2e-06,
+        -0.0,
+        -0.0
+      ]
+    },
+    "spine04": {
+      "rot_xyz": [
+        -3e-06,
+        0.0,
+        0.0
+      ]
+    },
+    "spine03": {
+      "rot_xyz": [
+        1e-06,
+        0.0,
+        0.0
+      ]
+    },
+    "spine02": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "spine01": {
+      "rot_xyz": [
+        -1e-06,
+        -0.0,
+        -0.0
+      ]
+    },
+    "clavicle.L": {
+      "rot_xyz": [
+        -0.025803,
+        0.043879,
+        0.108848
+      ]
+    },
+    "shoulder01.L": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "upperarm01.L": {
+      "rot_xyz": [
+        0.0,
+        -0.016705,
+        0.0
+      ]
+    },
+    "lowerarm01.L": {
+      "rot_xyz": [
+        0.0,
+        -0.413768,
+        0.0
+      ]
+    },
+    "lowerarm02.L": {
+      "rot_xyz": [
+        0.0,
+        -0.567453,
+        0.0
+      ]
+    },
+    "clavicle.R": {
+      "rot_xyz": [
+        -0.085816,
+        -0.044296,
+        -0.092161
+      ]
+    },
+    "shoulder01.R": {
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "upperarm01.R": {
+      "rot_xyz": [
+        0.0,
+        0.012836,
+        0.0
+      ]
+    },
+    "lowerarm01.R": {
+      "rot_xyz": [
+        0.0,
+        0.409899,
+        0.0
+      ]
+    },
+    "lowerarm02.R": {
+      "rot_xyz": [
+        0.0,
+        0.562147,
+        0.0
+      ]
+    },
+    "neck01": {
+      "rot_xyz": [
+        0.01546,
+        -0.000228,
+        0.00025
+      ]
+    },
+    "neck02": {
+      "rot_xyz": [
+        0.019328,
+        -0.000152,
+        0.000143
+      ]
+    },
+    "neck03": {
+      "rot_xyz": [
+        0.015411,
+        0.000328,
+        -0.001221
+      ]
+    },
+    "head": {
+      "rot_xyz": [
+        0.027061,
+        -0.0,
+        -0.0
+      ]
+    },
+    "left_elbow_ik": {
+      "loc": [
+        0.161649,
+        -0.390238,
+        0.053656
+      ],
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "left_hand_ik": {
+      "loc": [
+        0.324762,
+        -0.79553,
+        -0.043021
+      ],
+      "rot_xyz": [
+        -0.223122,
+        -0.705742,
+        -2.46592
+      ]
+    },
+    "right_elbow_ik": {
+      "loc": [
+        -0.16563,
+        -0.37612,
+        0.049515
+      ],
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "right_hand_ik": {
+      "loc": [
+        -0.32581,
+        -0.785224,
+        -0.035697
+      ],
+      "rot_xyz": [
+        -0.185629,
+        0.704465,
+        2.45886
+      ]
+    },
+    "left_knee_ik": {
+      "loc": [
+        0.221714,
+        0.372003,
+        -0.311075
+      ],
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "left_foot_ik": {
+      "loc": [
+        0.417892,
+        0.582118,
+        -0.312757
+      ],
+      "rot_xyz": [
+        -0.864276,
+        -0.336523,
+        -0.525731
+      ]
+    },
+    "right_knee_ik": {
+      "loc": [
+        -0.21325,
+        0.372437,
+        -0.312532
+      ],
+      "rot_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "right_foot_ik": {
+      "loc": [
+        -0.40946,
+        0.597931,
+        -0.323663
+      ],
+      "rot_xyz": [
+        -0.873316,
+        0.327531,
+        0.503853
+      ]
+    }
+  },
+  "ik_targets_arm": {
+    "left_knee_ik": [
+      0.29234,
+      -0.33817,
+      0.09373
+    ],
+    "left_foot_ik": [
+      0.49347,
+      -0.65414,
+      0.07373
+    ],
+    "right_knee_ik": [
+      -0.28395,
+      -0.34005,
+      0.09373
+    ],
+    "right_foot_ik": [
+      -0.48587,
+      -0.6737,
+      0.07373
+    ],
+    "left_elbow_ik": [
+      0.32471,
+      0.60878,
+      0.07199
+    ],
+    "left_hand_ik": [
+      0.4898,
+      0.77891,
+      0.09341
+    ],
+    "right_elbow_ik": [
+      -0.32759,
+      0.59539,
+      0.07607
+    ],
+    "right_hand_ik": [
+      -0.49071,
+      0.76857,
+      0.0882
+    ]
+  },
+  "ik_rots_arm": {
+    "left_elbow_ik": [
+      -3.120822,
+      -0.060072,
+      0.056244
+    ],
+    "left_hand_ik": [
+      -0.266598,
+      2.156852,
+      -0.677191
+    ],
+    "right_elbow_ik": [
+      -3.120822,
+      0.060072,
+      -0.058008
+    ],
+    "right_hand_ik": [
+      -0.23252,
+      -2.158371,
+      0.685023
+    ],
+    "left_knee_ik": [
+      -1.581388,
+      0.04944,
+      0.048919
+    ],
+    "left_foot_ik": [
+      2.685482,
+      -0.060253,
+      0.661612
+    ],
+    "right_knee_ik": [
+      -1.581388,
+      -0.04944,
+      -0.048919
+    ],
+    "right_foot_ik": [
+      2.684932,
+      0.060201,
+      -0.639018
+    ]
+  },
+  "ik_targets_chest": {
+    "left_elbow_ik": [
+      0.32387,
+      0.23354,
+      -0.06831
+    ],
+    "left_hand_ik": [
+      0.48881,
+      0.40502,
+      -0.07504
+    ],
+    "right_elbow_ik": [
+      -0.32842,
+      0.22043,
+      -0.062
+    ],
+    "right_hand_ik": [
+      -0.49169,
+      0.39312,
+      -0.07835
+    ]
+  },
+  "ik_rots_chest": {
+    "left_elbow_ik": [
+      2.998064,
+      -0.049923,
+      0.066178
+    ],
+    "left_hand_ik": [
+      0.00384,
+      2.068788,
+      -0.444036
+    ],
+    "right_elbow_ik": [
+      2.998064,
+      0.049923,
+      -0.066178
+    ],
+    "right_hand_ik": [
+      0.035745,
+      -2.068838,
+      0.455605
+    ]
+  },
+  "hand_curl": {
+    "left": 0.0752,
+    "right": 0.0806
+  },
+  "finger_curls": {
+    "left": [
+      0.2962,
+      0.05,
+      0.05,
+      0.05,
+      0.151
+    ],
+    "right": [
+      0.1443,
+      0.05,
+      0.05,
+      0.05,
+      0.1726
+    ]
+  },
+  "finger_spread": {
+    "left": 0.55,
+    "right": 0.55
+  },
+  "hand_style": {
+    "left": "auto",
+    "right": "auto"
+  },
+  "hand_hints": {
+    "palm_orientation": {
+      "left": "up",
+      "right": "up"
+    },
+    "finger_pose": {
+      "left": "auto",
+      "right": "auto"
+    },
+    "finger_spread": {
+      "left": 0.55,
+      "right": 0.55
+    },
+    "hand_style": {
+      "left": "auto",
+      "right": "auto"
+    },
+    "body_side": "front",
+    "contacts": [],
+    "foot_hints": {
+      "heel_lift": {
+        "left": false,
+        "right": false
+      },
+      "auto_back_heel_lift": false
+    }
+  },
+  "tags": [
+    "full_body",
+    "lying",
+    "lying_down",
+    "spread",
+    "starfish"
+  ]
+}

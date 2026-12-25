@@ -891,6 +891,16 @@ If no contradiction exists, set has_contradiction=false.`,
               }
             }
           }
+          if (shot.character_poses) {
+            for (const cid of Object.keys(shot.character_poses)) {
+              if (!activeBeatState.actors.has(cid)) {
+                delete shot.character_poses[cid];
+              }
+            }
+            if (Object.keys(shot.character_poses).length === 0) {
+              delete shot.character_poses;
+            }
+          }
         }
 
         // Structured invariant validation against authoritative world state

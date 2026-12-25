@@ -332,4 +332,35 @@ describe('ContinuityStateMachine (held prop release & body-dressing lifecycle)',
       a_side: 'south',
     });
   });
+
+  it('tracks explicit blocking pose_id, carries over silently, and resets on explicit pose-less blocking', () => {
+    const zones = [
+      { id: 'desk_zone', posture: 'seated', furniture: 'desk' },
+      { id: 'door_zone', posture: 'standing', furniture: 'door' },
+    ];
+    const beats: any[] = [
+      {
+        beat_id: 'b1',
+        characters: ['ALICE', 'BOB'],
+        blocking: [
+          { character: 'ALICE', start_zone: 'desk_zone', posture: 'seated', pose: 'sitting_typing_at_desk' },
+          { character: 'BOB', start_zone: 'door_zone', posture: 'standing', pose: 'standing_arms_crossed' },
+        ],
+      },
+      {
+        beat_id: 'b2',
+        characters: ['ALICE', 'BOB'],
+        blocking: [
+          // Explicit blocking line without pose: clears ALICE's stale pose
+          { character: 'ALICE', start_zone: 'desk_zone', posture: 'seated' },
+        ],
+      },
+    ];
+    const sm = new ContinuityStateMachine(beats, zones as any, []);
+    expect(sm.getActorPoseId('ALICE', 'b1')).toBe('sitting_typing_at_desk');
+    expect(sm.getActorPoseId('BOB', 'b1')).toBe('standing_arms_crossed');
+    expect(sm.getActorPoseId('ALICE', 'b2')).toBeUndefined();
+    // BOB has no blocking line in b2 -> silently carries pose_id forward
+    expect(sm.getActorPoseId('BOB', 'b2')).toBe('standing_arms_crossed');
+  });
 });

@@ -11,6 +11,7 @@ import {
   RenderManifestSchema,
 } from "../../schemas/render-manifest";
 import { withFileLock, writeJsonAtomic } from "../../utils/atomic-json";
+import { loadPoseCatalog } from "../pose-selector";
 import { matchShotId } from "./prompts";
 
 export interface DirectorShotPatch {
@@ -24,6 +25,7 @@ export interface DirectorShotPatch {
   dialogueOffScreen?: boolean;
   visualDetails?: string;
   dramaticIntent?: string;
+  characterPoses?: Record<string, string | null>;
   invalidateDownstream?: boolean;
   forceMovement?: boolean;
 }
@@ -184,11 +186,51 @@ export async function patchDirectorShot(options: {
       changedFields.push("camera_name");
     }
 
+    if (patch.characterPoses !== undefined) {
+      const catalog = loadPoseCatalog();
+      const validIds = new Set(
+        (catalog?.poses || [])
+          .filter((p) => p.qa_status !== "rejected")
+          .map((p) => p.pose_id),
+      );
+      const nextPoses: Record<string, string> = {
+        ...(targetShot.character_poses || {}),
+      };
+      for (const [rawCid, rawPoseId] of Object.entries(patch.characterPoses)) {
+        const cid = rawCid.trim().toUpperCase();
+        if (!cid) continue;
+        if (
+          rawPoseId === null ||
+          rawPoseId === "" ||
+          rawPoseId.toLowerCase() === "none" ||
+          rawPoseId.toLowerCase() === "clear"
+        ) {
+          delete nextPoses[cid];
+        } else {
+          const cleanPose = rawPoseId.trim();
+          if (catalog && !validIds.has(cleanPose)) {
+            const sampleValid = Array.from(validIds).sort().join(", ");
+            throw new Error(
+              `Unknown pose_id "${cleanPose}" for ${cid}. Valid pose IDs: ${sampleValid}`,
+            );
+          }
+          nextPoses[cid] = cleanPose;
+        }
+      }
+      if (Object.keys(nextPoses).length > 0) {
+        targetShot.character_poses = nextPoses;
+      } else {
+        delete targetShot.character_poses;
+      }
+      changedFields.push("character_poses");
+    }
+
     const framingChanged =
       patch.shotType !== undefined ||
       patch.cameraName !== undefined ||
       patch.lensMm !== undefined ||
-      patch.angle !== undefined;
+      patch.angle !== undefined ||
+      patch.characterPoses !== undefined;
 
     const shouldInvalidate =
       patch.invalidateDownstream !== undefined

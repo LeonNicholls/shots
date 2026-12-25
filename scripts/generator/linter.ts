@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { parse, ParsedDoc } from "./parser";
 import {
   CharacterSchema,
@@ -26,6 +28,57 @@ import { ZodError } from "zod";
 export interface LintOptions {
   mode?: "render" | "draft";
   registry?: string[]; // standing-set ids; injected so tests don't import the real one
+}
+
+interface LintPoseCatalogEntry {
+  pose_id: string;
+  layer: string;
+  base_posture: string;
+  qa_status?: string;
+}
+
+let cachedLintPoseCatalog: Map<string, LintPoseCatalogEntry> | null | undefined;
+function loadCatalogForLint(): Map<string, LintPoseCatalogEntry> | null {
+  if (cachedLintPoseCatalog !== undefined) return cachedLintPoseCatalog;
+  try {
+    const catPath = path.resolve(__dirname, "../../blender/pose_library/pose_catalog.json");
+    if (!fs.existsSync(catPath)) {
+      cachedLintPoseCatalog = null;
+      return null;
+    }
+    const parsed = JSON.parse(fs.readFileSync(catPath, "utf8"));
+    if (!parsed || !Array.isArray(parsed.poses)) {
+      cachedLintPoseCatalog = null;
+      return null;
+    }
+    const map = new Map<string, LintPoseCatalogEntry>();
+    for (const p of parsed.poses) {
+      if (p?.pose_id && p.qa_status !== "rejected") {
+        map.set(String(p.pose_id), {
+          pose_id: String(p.pose_id),
+          layer: String(p.layer || "full_body"),
+          base_posture: String(p.base_posture || "standing"),
+          qa_status: p.qa_status,
+        });
+      }
+    }
+    cachedLintPoseCatalog = map;
+    return map;
+  } catch {
+    cachedLintPoseCatalog = null;
+    return null;
+  }
+}
+
+function isLintPoseCompatible(entry: LintPoseCatalogEntry, posture: string): boolean {
+  const p = String(posture || "standing").toLowerCase();
+  if (entry.layer === "upper_body") {
+    return p === "standing" || p === "seated" || p === "leaning";
+  }
+  if (p === "seated") return entry.base_posture === "sitting";
+  if (p === "crouching") return entry.base_posture === "kneeling";
+  if (p === "lying") return entry.base_posture === "lying";
+  return entry.base_posture === "standing";
 }
 
 export function lintSource(src: string, opts: LintOptions = {}): LintResult {
@@ -420,6 +473,26 @@ export function lint(doc: ParsedDoc, opts: LintOptions = {}): LintResult {
         }
         if (!validPostures.has(item.posture)) {
           d.push(diag("E011", `posture:${item.posture}`, item.line, "error"));
+        }
+        if (item.pose) {
+          const poseCatalog = loadCatalogForLint();
+          if (poseCatalog) {
+            const poseEntry = poseCatalog.get(item.pose);
+            if (!poseEntry) {
+              d.push(diag("W012", `pose:${item.pose}`, item.line, "warning", suggest(item.pose, poseCatalog.keys())));
+            } else if (!isLintPoseCompatible(poseEntry, item.posture)) {
+              d.push(
+                diag(
+                  "W012",
+                  `pose:${item.pose}`,
+                  item.line,
+                  "warning",
+                  undefined,
+                  `pose '${item.pose}' (${poseEntry.layer}/${poseEntry.base_posture}) is incompatible with posture '${item.posture}'`,
+                ),
+              );
+            }
+          }
         }
         if (item.action?.includes("addressing_lens")) {
           if (genre === "emergency_broadcast" && beat.directives.on_air === "false") {

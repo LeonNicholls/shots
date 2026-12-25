@@ -15,6 +15,36 @@ from mathutils import Vector
 # Cache loaded templates: posture -> list of hidden template root objects
 _neutral_cache = {}
 
+
+def load_shots_pose_library():
+    """Load blender/pose_library/ under a non-colliding module name.
+
+    Blender 5.x ships a built-in core addon named `pose_library` that shadows
+    `from pose_library import ...` inside headless Blender sessions.
+    """
+    import importlib.util
+    import sys
+
+    mod_name = "shots_pose_library"
+    existing = sys.modules.get(mod_name)
+    if existing is not None:
+        return existing
+    pkg_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pose_library")
+    init_py = os.path.join(pkg_dir, "__init__.py")
+    if not os.path.isfile(init_py):
+        raise ImportError(f"Missing shots pose library package at {init_py}")
+    spec = importlib.util.spec_from_file_location(
+        mod_name,
+        init_py,
+        submodule_search_locations=[pkg_dir],
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Could not create module spec for {init_py}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
 def _append_from_blend(blend_path, collection_name="Collection"):
     """Appends collection from blend file. Returns list of imported root objects (unlinked from scene collection)."""
     if not os.path.exists(blend_path):
@@ -116,14 +146,14 @@ def _duplicate_hierarchy(src_roots):
 
     return dup_roots
 
-def spawn_neutral_actor(instance_name, posture, location, yaw_deg=0.0, humans_dir=None, at_table=False, description=None, character_id=None, mannequin_color=None):
+def spawn_neutral_actor(instance_name, posture, location, yaw_deg=0.0, humans_dir=None, at_table=False, description=None, character_id=None, mannequin_color=None, pose_id=None, pose_layer="auto"):
     """
     Spawns a neutral MakeHuman model (sitting/standing) and sets up identity-based coloring
     and snap points.
     
     Args:
         instance_name: Unique object name (e.g. "ACTOR_A").
-        posture: "sitting", "seated", or "standing".
+        posture: "sitting", "seated", "standing", "lying", or "kneeling".
         location: Vector or tuple (x, y, z) representing seat or standing position.
         yaw_deg: Yaw rotation in degrees.
         humans_dir: Path to directory containing the .blend files.
@@ -133,6 +163,8 @@ def spawn_neutral_actor(instance_name, posture, location, yaw_deg=0.0, humans_di
         description: Optional screenplay description or shot details for pose matching.
         character_id: Optional character name (e.g. "SARAH").
         mannequin_color: Optional identity color (e.g. "red").
+        pose_id: Optional pose preset ID from `blender/pose_library/presets/`.
+        pose_layer: Pose application layer ("auto", "full_body", or "upper_body").
     """
     global _neutral_cache
 
@@ -161,6 +193,12 @@ def spawn_neutral_actor(instance_name, posture, location, yaw_deg=0.0, humans_di
         base_posture = "lying"
         is_seated = False
         default_model_id = "lying_neutral_03" if posture == "lying_propped" else "lying_neutral_01"
+    elif posture in ["kneeling", "kneel", "crouching", "crouch"]:
+        base_posture = "standing"
+        is_seated = False
+        default_model_id = "standing_neutral_01"
+        if not pose_id:
+            pose_id = "kneeling_one_knee_down"
     else:
         # Fallback to standing if unrecognized
         base_posture = "standing"
@@ -396,6 +434,21 @@ def spawn_neutral_actor(instance_name, posture, location, yaw_deg=0.0, humans_di
 
     # Position the root: seated models are offset so hip height aligns with seat Z
     loc_z = location[2] if hasattr(location, "__getitem__") else location.z
+    if pose_id and armature_obj and armature_obj.pose:
+        try:
+            _pose_lib = load_shots_pose_library()
+            applied_preset = _pose_lib.apply_pose_by_id(armature_obj, pose_id, layer=pose_layer)
+            root["pose_id"] = pose_id
+            if (
+                is_seated
+                and applied_preset.get("layer") == "full_body"
+                and applied_preset.get("seat_height_m") is not None
+            ):
+                hip_z = float(applied_preset["seat_height_m"])
+                root["hip_z_override"] = hip_z
+        except Exception as e:
+            print(f"  ⚠️ [neutral-spawner] Could not apply pose preset '{pose_id}': {e}")
+
     if is_seated:
         z_offset = loc_z - hip_z
     else:

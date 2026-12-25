@@ -747,6 +747,57 @@ def check_catalog_sync(findings: list[Finding]) -> None:
         ))
 
 
+def check_pose_library_integrity(findings: list[Finding]) -> None:
+    """Check 12: Validate blender/pose_library/pose_catalog.json and referenced preset JSONs."""
+    cat_path = os.path.join(_HERE, "pose_library", "pose_catalog.json")
+    if not os.path.exists(cat_path):
+        return
+    repo_root = os.path.dirname(_HERE)
+    try:
+        with open(cat_path, "r", encoding="utf-8") as cf:
+            catalog = json.load(cf)
+    except Exception as e:
+        findings.append(Finding("POSE_CATALOG_ERROR", f"Failed reading pose_catalog.json: {e}", cat_path))
+        return
+
+    if catalog.get("schema_version") != 1:
+        findings.append(Finding("POSE_CATALOG_SCHEMA", f"Expected schema_version=1, got {catalog.get('schema_version')}", cat_path))
+    poses = catalog.get("poses")
+    if not isinstance(poses, list):
+        findings.append(Finding("POSE_CATALOG_SCHEMA", "Catalog 'poses' must be a list", cat_path))
+        return
+    if catalog.get("total_poses") != len(poses):
+        findings.append(Finding("POSE_CATALOG_COUNT", f"total_poses={catalog.get('total_poses')} != len(poses)={len(poses)}", cat_path))
+
+    seen_ids: set[str] = set()
+    for entry in poses:
+        pid = entry.get("pose_id")
+        if not pid:
+            findings.append(Finding("POSE_ENTRY_INVALID", "Catalog entry missing pose_id", cat_path))
+            continue
+        if pid in seen_ids:
+            findings.append(Finding("POSE_DUPLICATE_ID", f"Duplicate pose_id '{pid}' in pose_catalog.json", cat_path))
+            continue
+        seen_ids.add(pid)
+        rel_preset = entry.get("preset_path") or f"blender/pose_library/presets/{pid}.json"
+        preset_path = os.path.join(repo_root, rel_preset)
+        if not os.path.isfile(preset_path):
+            findings.append(Finding("POSE_MISSING_PRESET", f"Missing preset file '{rel_preset}' for '{pid}'", preset_path))
+            continue
+        try:
+            with open(preset_path, "r", encoding="utf-8") as pf:
+                preset = json.load(pf)
+        except Exception as e:
+            findings.append(Finding("POSE_INVALID_PRESET", f"Invalid JSON preset '{rel_preset}': {e}", preset_path))
+            continue
+        if preset.get("schema_version") != 1 or preset.get("pose_id") != pid:
+            findings.append(Finding("POSE_PRESET_MISMATCH", f"Preset '{rel_preset}' schema/pose_id mismatch ({preset.get('schema_version')}, {preset.get('pose_id')})", preset_path))
+        if entry.get("qa_status") == "verified":
+            pen = float((entry.get("metrics") or {}).get("max_penetration_m") or 0.0)
+            if pen >= 0.020:
+                findings.append(Finding("POSE_QA_PENETRATION", f"Verified pose '{pid}' has max_penetration_m={pen:.4f} >= 0.020", cat_path))
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -788,6 +839,9 @@ def main():
 
     print("  Check 11: Standing set catalog sync & stray backup validation...")
     check_catalog_sync(findings)
+
+    print("  Check 12: Pose library catalog & preset integrity...")
+    check_pose_library_integrity(findings)
 
     print()
     if findings:

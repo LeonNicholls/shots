@@ -55,6 +55,7 @@ export const ERROR_MESSAGES: Record<string, string> = {
   W009: "missing part directive structure — act-level Fair Play and pacing audits were skipped",
   W010: "part dialogue word count exceeds micro-video pacing budget",
   W011: "emergency broadcast part should contain both on-air and off-air beats",
+  W012: "blocking pose_id is unknown or incompatible with declared posture",
 };
 
 export function makeResult(diagnostics: LintDiagnostic[]): LintResult {

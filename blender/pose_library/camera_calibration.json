@@ -1,0 +1,45 @@
+{
+  "convention": "u_axis=(cos az, sin az, 0), cam_dir=(sin az, -cos az, 0)",
+  "standard_turntable": {
+    "front": {
+      "az_deg": 0.0,
+      "el_deg": 0.0
+    },
+    "three_quarter": {
+      "az_deg": -35.85,
+      "el_deg": 0.0
+    },
+    "three_quarter_abs_deg": 35.85,
+    "side": {
+      "az_deg": 90.0,
+      "el_deg": 0.0
+    }
+  },
+  "note": "Dataset flips side (+90 vs -90) and occasionally 3/4 sign per pose; process_pose resolves exact sign per pose.",
+  "details": {
+    "standing_neutral_stance": {
+      "w_front_norm": 0.7519,
+      "w_34_norm": 0.51,
+      "az_34_deg": -47.29,
+      "nose_offset_34_px": 17.69,
+      "nose_dx_side_px": 29.51,
+      "side_az_sign": -1.0
+    },
+    "standing_arms_crossed": {
+      "w_front_norm": 0.6451,
+      "w_34_norm": 0.5291,
+      "az_34_deg": -34.9,
+      "nose_offset_34_px": 16.59,
+      "nose_dx_side_px": -31.76,
+      "side_az_sign": 1.0
+    },
+    "sitting_upright_neutral": {
+      "w_front_norm": 0.7443,
+      "w_34_norm": 0.6033,
+      "az_34_deg": -35.85,
+      "nose_offset_34_px": 18.2,
+      "nose_dx_side_px": -36.31,
+      "side_az_sign": 1.0
+    }
+  }
+}
