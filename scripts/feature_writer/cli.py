@@ -55,6 +55,7 @@ from .verify.continuity_audit import ContinuityAuditor
 from .verify.coverage_panel import VERDICT_RANK, CrossFamilyCoveragePanel, build_smart_coverage_panel
 from .verify.human_coverage import HumanCoverageReport, triangulate_human_coverage
 from .verify.line_producer import analyze_producibility
+from .verify.next_steps import build_next_steps_summary, format_next_steps_log
 from .verify.physics_linter import lint_screenplay_physics
 from .verify.season_audit import run_whole_season_audit
 from .verify.table_read import build_table_read_script, run_table_read_lint, synthesize_table_read_audio
@@ -810,16 +811,30 @@ def build_parser() -> argparse.ArgumentParser:
     p_tr = sub.add_parser(
         "table-read",
         parents=[common],
-        help="Lint spoken performability (breath, nested prose, rhythm clones) and optionally synthesize Kokoro TTS audio",
+        help="Lint spoken performability (breath, nested prose, rhythm clones) and optionally synthesize Higgs v3, Gemini TTS, or Kokoro audio",
     )
     p_tr.add_argument("target", help=".fountain file or project directory")
     p_tr.add_argument("--episode", type=int, default=1, help="Episode number to target for audio/cue sheet (default 1)")
-    p_tr.add_argument("--tts", action="store_true", help="Synthesize local Kokoro TTS MP3 via ComfyUI + ffmpeg")
-    p_tr.add_argument("--narrate", action=argparse.BooleanOptionalAction, default=True, help="Narrate scene headings, action lines, and parentheticals during --tts (default: enabled)")
+    p_tr.add_argument("--tts", action="store_true", help="Synthesize table-read MP3 via local ComfyUI (higgs3/kokoro) or Gemini TTS (gemini) + ffmpeg")
+    p_tr.add_argument("--engine", choices=["higgs3", "gemini", "kokoro"], default="higgs3", help="TTS engine (default: higgs3 Voice Clone)")
+    p_tr.add_argument("--tts-model", default="gemini-3.8-flash-tts", help="Gemini TTS model ID when --engine gemini (default: gemini-3.8-flash-tts)")
+    p_tr.add_argument("--gemini-voices-catalog", default="references/gemini_tts_voices.json", help="Cached Gemini Extended Voice Library JSON path")
+    p_tr.add_argument("--refresh-gemini-voices", action="store_true", help="Refresh cached Gemini prebuilt Extended Voice Library (free GET /v1beta/voices)")
+    p_tr.add_argument("--tts-concurrency", type=int, default=4, help="Max concurrent Gemini TTS requests (1-8, default: 4)")
+    p_tr.add_argument("--narrate", action=argparse.BooleanOptionalAction, default=True, help="Narrate scene headings and action lines during --tts (default: enabled)")
     p_tr.add_argument("--dialogue-only", action="store_true", help="Synthesize spoken character dialogue only (alias for --no-narrate)")
-    p_tr.add_argument("--narrator-voice", default="", help="Override Kokoro narrator voice ID (default: bm_george)")
+    p_tr.add_argument("--narrator-voice", default="", help="Override narrator voice (voices/*.mp3 for higgs3, prebuilt voice ID/name for gemini, or Kokoro ID)")
+    p_tr.add_argument("--voices-catalog", default="voices/voices.json", help="Path to cloned voice reference catalog JSON (default: voices/voices.json)")
+    p_tr.add_argument("--voice-pool", choices=["auto", "common_voice", "omnivoice"], default="auto", help="Reference voice pool preference for higgs3 (default: auto)")
+    p_tr.add_argument("--tags", choices=["auto", "llm", "heuristic", "none"], default="auto", help="Control-tag mode (auto -> llm for higgs3/gemini, heuristic in --mock, none for kokoro)")
+    p_tr.add_argument("--provider", default="gemini", help="Default provider for LLM inline-tag annotation (gemini|ollama|openai|anthropic)")
+    p_tr.add_argument("--tag-model", default="", help="Optional provider:model spec for inline-tag annotation (default: gemini:gemini-helium, or ollama:qwen4:35b-a3b-q4_K_M when --provider ollama)")
+    p_tr.add_argument("--from-cue-sheet", default="", help="Load an existing/edited epXX_table_read.json and re-synthesize without re-tagging")
+    p_tr.add_argument("--seed", type=int, default=1077890811, help="Base deterministic seed for Higgs v3 generation (default: 1077890811)")
+    p_tr.add_argument("--no-cache", action="store_true", help="Disable content-hash clip caching in epXX_lines/")
+    p_tr.add_argument("--max-cost-usd", type=float, default=2.0, help="Maximum cost cap for LLM inline-tag annotation and Gemini TTS synthesis")
     p_tr.add_argument("--comfy-url", default="", help="ComfyUI base URL (defaults to COMFY_URL / http://localhost:8188)")
-    p_tr.add_argument("--workflow", default="comfy/text_to_speech.json", help="ComfyUI TTS workflow JSON path")
+    p_tr.add_argument("--workflow", default="", help="ComfyUI TTS workflow JSON path (auto-defaults by --engine)")
     p_tr.add_argument("--pause-ms", type=int, default=None, help="Override silence pause in ms between cues (default: element-aware 1000/500/450/300ms)")
     p_tr.add_argument("--out-dir", default="", help="Output directory for cue sheet & MP3 (defaults to <project>/exports/table_read)")
     p_tr.add_argument("--mock", action="store_true", help="Generate deterministic mock MP3 stub without calling ComfyUI")
@@ -2147,6 +2162,21 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
             report_payload["punchup"] = punchup_res
         if shoot_silence_res is not None:
             report_payload["shoot_silence"] = shoot_silence_res
+        next_steps = build_next_steps_summary(
+            project_dir=proj_dir,
+            physics=physics_rep.to_dict(),
+            breakdown=breakdown_rep.to_dict(),
+            voice_probe=voice_rep.to_dict(),
+            season_audit=season_audit_dict,
+            coverage_panel=coverage_rep_dict,
+            set_specs=specs,
+            is_limited_series=ws.charter.is_limited_series,
+            routing=routing_info,
+            exports=report_payload["exports"],
+            project_slug=proj_slug,
+            catalog_path=args.catalog,
+        )
+        report_payload["next_steps"] = next_steps
         report_path = exports_dir / "run_report.json"
         report_path.write_text(json.dumps(report_payload, indent=2) + "\n", encoding="utf-8")
         logger.info(
@@ -2157,6 +2187,7 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
             len(specs),
             wf._combined_cost_usd(),
         )
+        logger.info("\n%s", format_next_steps_log(next_steps))
         print(json.dumps(report_payload, indent=2))
         return 0
 
@@ -2333,6 +2364,7 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
             batch_mode=args.batch,
         )
         panel: CrossFamilyCoveragePanel | None = None
+        explicit_judges: list[str] | None = None
         if args.run_coverage or args.coverage_judges.strip():
             explicit_judges = [s.strip() for s in args.coverage_judges.split(",") if s.strip()] or None
             panel, _ = build_smart_coverage_panel(
@@ -2436,6 +2468,10 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
             )
 
         after_snap = dict(before_snap)
+        physics_final = physics_before
+        breakdown_final = breakdown_before
+        voice_final = voice_before
+        ws_final = ws
         coverage_after: dict[str, Any] | None = None
         exports_updated: dict[str, Any] = {}
         if not args.dry_run and rev_res.get("revised_scenes"):
@@ -2449,6 +2485,10 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
                 doc_after, pagination=pag_after, charter=ws_after.charter, standing_sets_catalog_path=args.catalog, world_state=ws_after
             )
             voice_after = run_subtext_and_tell_probe(doc_after, use_llm=False)
+            physics_final = physics_after
+            breakdown_final = breakdown_after
+            voice_final = voice_after
+            ws_final = ws_after
             if panel is not None and args.run_coverage:
                 coverage_after = _evaluate_coverage_with_panel(panel, doc_after, ws_after, proj_dir, pag=pag_after)
             after_snap = _summarize_verification_snapshot(
@@ -2536,6 +2576,43 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
             payload["season_audit"] = season_audit_dict
         if exports_updated:
             payload["exports"] = exports_updated
+        coverage_final = coverage_after if coverage_after is not None else coverage_before
+        existing_specs: list[dict[str, Any]] | None = None
+        specs_file = proj_dir / "exports" / "overlord_set_specs.json"
+        if specs_file.exists():
+            try:
+                loaded_specs = json.loads(specs_file.read_text(encoding="utf-8")).get("sets")
+                if isinstance(loaded_specs, list):
+                    existing_specs = loaded_specs
+            except Exception:
+                existing_specs = None
+        rev_proj_slug = (
+            str((ProjectStore(proj_dir).get_status().get("project") or {}).get("slug") or "")
+            or re.sub(r"[^a-z0-9_]+", "_", proj_dir.name.lower()).strip("_")
+            or proj_dir.name
+        )
+        rev_drafting_family = (
+            (args.drafting_family or "").strip()
+            or (str(coverage_final.get("drafting_family") or "").strip() if isinstance(coverage_final, dict) else "")
+            or None
+        )
+        rev_next_steps = build_next_steps_summary(
+            project_dir=proj_dir,
+            physics=physics_final.to_dict(),
+            breakdown=breakdown_final.to_dict(),
+            voice_probe=voice_final.to_dict(),
+            season_audit=season_audit_dict,
+            coverage_panel=coverage_final,
+            set_specs=existing_specs,
+            is_limited_series=ws_final.charter.is_limited_series,
+            drafting_family=rev_drafting_family,
+            coverage_judges=explicit_judges or None,
+            revise_model=args.model or None,
+            exports=exports_updated or None,
+            project_slug=rev_proj_slug,
+            catalog_path=args.catalog,
+        )
+        payload["next_steps"] = rev_next_steps
         rev_rep_path = (
             proj_dir / "exports" / "auto_revise_preview" / "revise_report.json"
             if args.dry_run
@@ -2550,6 +2627,7 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
             len(rev_res.get("targeted_scenes") or []),
             payload["total_cost_usd"],
         )
+        logger.info("\n%s", format_next_steps_log(rev_next_steps))
         print(json.dumps(payload, indent=2))
         return 0
 
@@ -2663,29 +2741,94 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
         payload: dict[str, Any] = tr_rep.to_dict()
         if args.tts:
             include_narration = bool(args.narrate and not args.dialogue_only)
-            tts_segments = build_table_read_script(
-                ep_doc,
-                beat_cards=ep_cards or None,
-                episode_num=ep_num,
-                include_narration=include_narration,
-                pause_ms_override=args.pause_ms,
-            )
+            eff_engine = str(args.engine or "higgs3").strip().lower()
+            raw_tag_mode = str(args.tags or "auto").strip().lower()
+            precast_voices: dict[str, str] | None = None
+            precast_details: dict[str, dict[str, Any]] | None = None
+
+            if args.from_cue_sheet.strip():
+                cs_path = Path(args.from_cue_sheet).resolve()
+                cs_data = json.loads(cs_path.read_text(encoding="utf-8"))
+                tts_segments = list(cs_data.get("cue_sheet") or [])
+                cs_engine = str(cs_data.get("engine") or "").strip().lower()
+                if cs_engine == eff_engine:
+                    if isinstance(cs_data.get("voice_casting"), dict):
+                        precast_voices = {str(k): str(v) for k, v in cs_data["voice_casting"].items()}
+                    if isinstance(cs_data.get("voice_casting_details"), dict):
+                        precast_details = dict(cs_data["voice_casting_details"])
+                eff_tag_mode = "none"
+            else:
+                tts_segments = build_table_read_script(
+                    ep_doc,
+                    beat_cards=ep_cards or None,
+                    episode_num=ep_num,
+                    include_narration=include_narration,
+                    include_parentheticals=(eff_engine == "kokoro"),
+                    pause_ms_override=args.pause_ms,
+                )
+                if raw_tag_mode == "auto":
+                    if eff_engine in {"higgs3", "gemini"}:
+                        eff_tag_mode = "heuristic" if args.mock else "llm"
+                    else:
+                        eff_tag_mode = "none"
+                else:
+                    eff_tag_mode = raw_tag_mode
+
+            tag_router = None
+            if eff_tag_mode == "llm":
+                eff_tag_spec = args.tag_model.strip() or (
+                    "ollama:qwen4:35b-a3b-q4_K_M"
+                    if str(args.provider or "").strip().lower() == "ollama"
+                    else "gemini:gemini-helium"
+                )
+                tag_router = build_router_from_spec(
+                    eff_tag_spec,
+                    default_provider=args.provider,
+                    use_mock=args.mock,
+                    max_cost_usd=args.max_cost_usd,
+                    batch_mode=False,
+                )
+
             dossiers_data: Any = None
             if proj_dir is not None:
                 dossiers_path = proj_dir / "plan" / "03_character_dossiers.json"
                 if dossiers_path.exists():
                     dossiers_data = json.loads(dossiers_path.read_text(encoding="utf-8"))
+
+            sb_nss = ""
+            if proj_dir is not None:
+                cand_nss = proj_dir / "exports" / "episodes" / f"ep{ep_num:02d}.nss.md"
+                try:
+                    sb_nss = cand_nss.resolve().relative_to(Path.cwd().resolve()).as_posix()
+                except ValueError:
+                    sb_nss = cand_nss.as_posix()
+
             audio_res = synthesize_table_read_audio(
                 tts_segments,
                 out_dir,
                 episode_num=ep_num,
                 world_state=ws,
                 comfy_url=args.comfy_url.strip() or None,
-                workflow_path=args.workflow,
+                engine=eff_engine,
+                workflow_path=args.workflow.strip() or None,
+                voices_catalog_path=args.voices_catalog,
+                voice_pool=args.voice_pool,
+                tag_mode=eff_tag_mode,
+                tag_router=tag_router,
+                seed=int(args.seed),
+                use_cache=not args.no_cache,
                 pause_ms=args.pause_ms,
                 mock=args.mock,
+                storyboard_nss_path=sb_nss,
                 narrator_voice=args.narrator_voice.strip() or None,
                 dossiers=dossiers_data,
+                precast_voices=precast_voices,
+                precast_details=precast_details,
+                gemini_tts_model=str(args.tts_model or "gemini-3.8-flash-tts"),
+                gemini_voices_catalog=args.gemini_voices_catalog,
+                refresh_gemini_voices=bool(args.refresh_gemini_voices),
+                tts_concurrency=int(args.tts_concurrency),
+                max_tts_cost_usd=max(0.0, float(args.max_cost_usd)),
             )
             payload["audio"] = audio_res.to_dict()
         print(json.dumps(payload, indent=2))

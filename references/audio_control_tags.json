@@ -1,0 +1,366 @@
+{
+  "version": "1.0",
+  "engine": "higgs-audio-v3-tts-4b",
+  "syntax": {
+    "prefix": "<|",
+    "suffix": "|>",
+    "separator": ":",
+    "space_after_tag": false,
+    "shift_strong_emotion_after_first_word_min_words": 3
+  },
+  "emotions": {
+    "elation": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "bright, jubilant vocal energy with lifted inflection",
+      "gemini_style": "jubilant, elated"
+    },
+    "amusement": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "lightly amused, wry delivery with a suppressed smile in the voice",
+      "gemini_style": "lightly amused, wry"
+    },
+    "enthusiasm": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "animated, eager delivery with forward momentum",
+      "gemini_style": "animated, eager"
+    },
+    "determination": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "firm, resolute tone with steady emphasis",
+      "gemini_style": "firm, resolute"
+    },
+    "pride": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "assured, poised delivery with quiet pride",
+      "gemini_style": "assured, proud"
+    },
+    "contentment": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "relaxed, settled warmth in the voice",
+      "gemini_style": "warm, relaxed"
+    },
+    "affection": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "warm, tender vocal tone",
+      "gemini_style": "warm, tender"
+    },
+    "relief": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "exhaling, visibly relieved delivery",
+      "gemini_style": "relieved"
+    },
+    "contemplation": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "measured, reflective, guardedly thoughtful tone",
+      "gemini_style": "measured, thoughtful"
+    },
+    "confusion": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "puzzled, questioning inflection",
+      "gemini_style": "puzzled, questioning"
+    },
+    "surprise": {
+      "strong_drift_risk": false,
+      "video_prompt_desc": "suddenly startled, sharp upward inflection",
+      "gemini_style": "startled, surprised"
+    },
+    "awe": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "hushed, wide-eyed awe with breathy resonance",
+      "gemini_style": "hushed, awestruck"
+    },
+    "longing": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "wistful, aching delivery with lingering cadence",
+      "gemini_style": "wistful, aching"
+    },
+    "arousal": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "heightened, breathless intensity",
+      "gemini_style": "intense, breathless"
+    },
+    "anger": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "sharp, forceful anger with tense clipped phrasing",
+      "gemini_style": "angry tone"
+    },
+    "fear": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "anxious, strained voice edged with fear",
+      "gemini_style": "anxious, fearful"
+    },
+    "disgust": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "curled, reviled tone laced with disgust",
+      "gemini_style": "disgusted"
+    },
+    "bitterness": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "hard, biting tone heavy with bitterness",
+      "gemini_style": "bitter, biting"
+    },
+    "sadness": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "heavy, subdued voice weighed down by sadness",
+      "gemini_style": "subdued, sad"
+    },
+    "shame": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "low, hesitant delivery steeped in shame",
+      "gemini_style": "hesitant, ashamed"
+    },
+    "helplessness": {
+      "strong_drift_risk": true,
+      "video_prompt_desc": "hollow, faltering voice conveying helplessness",
+      "gemini_style": "faltering, helpless"
+    }
+  },
+  "styles": {
+    "singing": {
+      "video_prompt_desc": "sung melodically",
+      "gemini_style": "sung melodically"
+    },
+    "shouting": {
+      "video_prompt_desc": "shouted loudly with projected vocal force",
+      "gemini_style": "shouting"
+    },
+    "whispering": {
+      "video_prompt_desc": "whispered softly under the breath",
+      "gemini_style": "whispering"
+    }
+  },
+  "prosody": {
+    "speed_very_slow": {
+      "is_pause": false,
+      "video_prompt_desc": "very slow, deliberate pacing",
+      "gemini_style": "deliberate, slow pace"
+    },
+    "speed_slow": {
+      "is_pause": false,
+      "video_prompt_desc": "unhurried, measured pacing",
+      "gemini_style": ""
+    },
+    "speed_fast": {
+      "is_pause": false,
+      "video_prompt_desc": "brisk, rapid-fire pacing",
+      "gemini_style": "speaking rapidly"
+    },
+    "speed_very_fast": {
+      "is_pause": false,
+      "video_prompt_desc": "urgent, breathless rapid pacing",
+      "gemini_style": "speaking urgently and rapidly"
+    },
+    "pitch_low": {
+      "is_pause": false,
+      "video_prompt_desc": "lowered, grounded vocal pitch",
+      "gemini_style": ""
+    },
+    "pitch_high": {
+      "is_pause": false,
+      "video_prompt_desc": "elevated, tighter vocal pitch",
+      "gemini_style": ""
+    },
+    "pause": {
+      "is_pause": true,
+      "video_prompt_desc": "with a brief dramatic pause",
+      "gemini_tag": "<short pause>"
+    },
+    "long_pause": {
+      "is_pause": true,
+      "video_prompt_desc": "with a long weighted pause",
+      "gemini_tag": "<long pause>"
+    },
+    "expressive_high": {
+      "is_pause": false,
+      "video_prompt_desc": "with dynamic pitch variation and high vocal expressiveness",
+      "gemini_style": "expressive inflection"
+    },
+    "expressive_low": {
+      "is_pause": false,
+      "video_prompt_desc": "with restrained, deadpan, low-inflection delivery",
+      "gemini_style": "understated, restrained"
+    }
+  },
+  "sfx": {
+    "cough": {
+      "default_cue_text": "Ahem",
+      "allowed_cue_texts": ["Ahem", "Cough"],
+      "video_prompt_desc": "clears throat with a dry cough",
+      "gemini_tag": "<cough>"
+    },
+    "laughter": {
+      "default_cue_text": "Haha",
+      "allowed_cue_texts": ["Haha", "Hehe", "Ha", "Heh"],
+      "video_prompt_desc": "lets out a brief laugh",
+      "gemini_tag": "<laugh>"
+    },
+    "crying": {
+      "default_cue_text": "Sob",
+      "allowed_cue_texts": ["Sob", "Boohoo"],
+      "video_prompt_desc": "chokes back a sob",
+      "gemini_tag": "<sob>"
+    },
+    "screaming": {
+      "default_cue_text": "Ahh",
+      "allowed_cue_texts": ["Ahh", "Aaah", "Aah"],
+      "video_prompt_desc": "lets out a sharp scream",
+      "gemini_tag": "<scream>"
+    },
+    "burping": {
+      "default_cue_text": "Burp",
+      "allowed_cue_texts": ["Burp"],
+      "video_prompt_desc": "lets out an abrupt burp",
+      "gemini_tag": null
+    },
+    "humming": {
+      "default_cue_text": "Hmm",
+      "allowed_cue_texts": ["Hmm", "Mmm", "Hm", "Mm"],
+      "video_prompt_desc": "hums quietly",
+      "gemini_tag": null
+    },
+    "sigh": {
+      "default_cue_text": "Ahh",
+      "allowed_cue_texts": ["Ahh", "Uh", "Ah", "Huff"],
+      "video_prompt_desc": "exhales a tired sigh",
+      "gemini_tag": "<sigh>"
+    },
+    "sniff": {
+      "default_cue_text": "Sff",
+      "allowed_cue_texts": ["Sff", "Sniff"],
+      "video_prompt_desc": "sniffs sharply",
+      "gemini_tag": "<snort>"
+    },
+    "sneeze": {
+      "default_cue_text": "Achoo",
+      "allowed_cue_texts": ["Achoo"],
+      "video_prompt_desc": "sneezes abruptly",
+      "gemini_tag": "<sneeze>"
+    }
+  },
+  "synonyms": {
+    "emotions": {
+      "angry": "anger",
+      "furious": "anger",
+      "mad": "anger",
+      "sad": "sadness",
+      "grief": "sadness",
+      "sorrow": "sadness",
+      "scared": "fear",
+      "afraid": "fear",
+      "anxious": "fear",
+      "tense": "fear",
+      "nervous": "fear",
+      "panicked": "fear",
+      "amused": "amusement",
+      "dry": "amusement",
+      "wry": "amusement",
+      "ironic": "amusement",
+      "bitter": "bitterness",
+      "cynical": "bitterness",
+      "resentful": "bitterness",
+      "relieved": "relief",
+      "proud": "pride",
+      "arrogant": "pride",
+      "ashamed": "shame",
+      "guilty": "shame",
+      "confused": "confusion",
+      "puzzled": "confusion",
+      "surprised": "surprise",
+      "shocked": "surprise",
+      "startled": "surprise",
+      "determined": "determination",
+      "resolute": "determination",
+      "firm": "determination",
+      "contemplative": "contemplation",
+      "thoughtful": "contemplation",
+      "cold": "contemplation",
+      "calculating": "contemplation",
+      "disgusted": "disgust",
+      "helpless": "helplessness",
+      "defeated": "helplessness",
+      "elated": "elation",
+      "joyful": "elation",
+      "excited": "enthusiasm",
+      "enthusiastic": "enthusiasm",
+      "content": "contentment",
+      "calm": "contentment",
+      "warm": "affection",
+      "tender": "affection",
+      "affectionate": "affection"
+    },
+    "styles": {
+      "whisper": "whispering",
+      "whispered": "whispering",
+      "whispers": "whispering",
+      "quiet": "whispering",
+      "quietly": "whispering",
+      "softly": "whispering",
+      "hushed": "whispering",
+      "under_breath": "whispering",
+      "shout": "shouting",
+      "shouted": "shouting",
+      "shouts": "shouting",
+      "yell": "shouting",
+      "yelling": "shouting",
+      "yells": "shouting",
+      "sing": "singing",
+      "sings": "singing"
+    },
+    "prosody": {
+      "slow": "speed_slow",
+      "slowly": "speed_slow",
+      "deliberate": "speed_slow",
+      "measured": "speed_slow",
+      "unhurried": "speed_slow",
+      "very_slow": "speed_very_slow",
+      "fast": "speed_fast",
+      "quickly": "speed_fast",
+      "rapid": "speed_fast",
+      "brisk": "speed_fast",
+      "urgent": "speed_fast",
+      "very_fast": "speed_very_fast",
+      "low": "pitch_low",
+      "low_pitch": "pitch_low",
+      "gravelly": "pitch_low",
+      "high": "pitch_high",
+      "high_pitch": "pitch_high",
+      "beat": "pause",
+      "short_pause": "pause",
+      "hesitates": "pause",
+      "long_beat": "long_pause",
+      "silence": "long_pause",
+      "flat": "expressive_low",
+      "deadpan": "expressive_low",
+      "monotone": "expressive_low",
+      "clipped": "expressive_low",
+      "restrained": "expressive_low",
+      "expressive": "expressive_high",
+      "dynamic": "expressive_high"
+    },
+    "sfx": {
+      "laugh": "laughter",
+      "laughs": "laughter",
+      "chuckle": "laughter",
+      "chuckles": "laughter",
+      "scoff": "laughter",
+      "sighs": "sigh",
+      "exhale": "sigh",
+      "exhales": "sigh",
+      "coughing": "cough",
+      "coughs": "cough",
+      "clears_throat": "cough",
+      "cry": "crying",
+      "cries": "crying",
+      "sob": "crying",
+      "sobs": "crying",
+      "scream": "screaming",
+      "screams": "screaming",
+      "hum": "humming",
+      "hums": "humming",
+      "sniffle": "sniff",
+      "sniffs": "sniff",
+      "sneezes": "sneeze",
+      "burp": "burping"
+    }
+  }
+}

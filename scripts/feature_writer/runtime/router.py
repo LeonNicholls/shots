@@ -236,6 +236,9 @@ def _strip_control_tokens(raw: str) -> str:
     return _CONTROL_TOKEN_RE.sub("", raw)
 
 
+_FENCED_JSON_BLOCK_RE = re.compile(r"```(?:json)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+
+
 def _strip_json_fences(raw: str) -> str:
     txt = _strip_control_tokens(raw).strip()
     if txt.startswith("```"):
@@ -246,6 +249,61 @@ def _strip_json_fences(raw: str) -> str:
             lines = lines[:-1]
         txt = "\n".join(lines).strip()
     return txt
+
+
+def _extract_embedded_json(candidate: str) -> Any | None:
+    """Extract the largest valid JSON object/list from fenced blocks or mixed prose output."""
+    for raw_block in reversed(_FENCED_JSON_BLOCK_RE.findall(candidate)):
+        blk = raw_block.strip()
+        if not blk:
+            continue
+        for attempt in (blk, re.sub(r",\s*([}\]])", r"\1", blk)):
+            try:
+                obj = json.loads(attempt)
+                if isinstance(obj, (dict, list)):
+                    return obj
+            except json.JSONDecodeError:
+                continue
+
+    decoder = json.JSONDecoder()
+    stripped = candidate.lstrip()
+    if stripped.startswith(("{", "[")):
+        try:
+            obj, _ = decoder.raw_decode(stripped, 0)
+            if isinstance(obj, (dict, list)):
+                return obj
+        except json.JSONDecodeError:
+            return None
+        return None
+
+    brace_count = 0
+    bracket_count = 0
+    max_end = 0
+    matches: list[tuple[int, bool, Any]] = []
+    for m in re.finditer(r"[\[{]", candidate):
+        if m.start() < max_end:
+            continue
+        ch = m.group(0)
+        if ch == "{":
+            if brace_count >= 64:
+                continue
+            brace_count += 1
+        else:
+            if bracket_count >= 64:
+                continue
+            bracket_count += 1
+        if brace_count >= 64 and bracket_count >= 64:
+            break
+        try:
+            obj, end = decoder.raw_decode(candidate, m.start())
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, (dict, list)):
+            max_end = max(max_end, end)
+            matches.append((end - m.start(), isinstance(obj, dict), obj))
+    if not matches:
+        return None
+    return max(matches, key=lambda item: (item[0], item[1]))[2]
 
 
 def _approx_tokens(text: str) -> int:
@@ -2202,11 +2260,14 @@ class OllamaProvider(BaseProvider):
                     "dialogue_polish",
                     "showrunner_episode_polish",
                     "episode_revise",
+                    "episode_punchup",
                     "writer_length_adjust",
                     "dialogue_length_adjust",
                     "director_silence_pass",
                     "fast_revision",
                     "enrich_scene_nss",
+                    "coverage_eval",
+                    "coverage_pairwise",
                     "pitch_prose",
                     "pitch_convert",
                     "pitch_triage",
@@ -2420,13 +2481,19 @@ class OllamaProvider(BaseProvider):
         text = "".join(text_parts)
         thinking_text = "".join(thinking_parts)
         th_tok = _approx_tokens(thinking_text) if thinking_text else 0
-        if sent_think_false and th_tok >= 64 and wire_model not in self._always_think_models:
+        dr_low = done_reason.strip().lower()
+        if (
+            sent_think_false
+            and wire_model not in self._always_think_models
+            and ((dr_low == "length" and th_tok >= 64) or th_tok >= 512)
+        ):
             self._always_think_models.add(wire_model)
             logger.info(
-                "[ollama] Model %s ignored think=False (emitted %d thought tokens); "
+                "[ollama] Model %s ignored think=False (emitted %d thought tokens, done_reason=%r); "
                 "marking always-thinking (using think='low' + higher num_predict headroom).",
                 wire_model,
                 th_tok,
+                done_reason or "stop",
             )
         return {
             "text": text,
@@ -2827,15 +2894,9 @@ class ModelRouter:
                         recovered = None
                 if recovered is None and finish_reason.lower() not in {"length", "max_tokens"}:
                     for candidate in (cleaned, decommaed):
-                        m_start = re.search(r"[\[{]", candidate)
-                        if m_start:
-                            try:
-                                obj, _ = json.JSONDecoder().raw_decode(candidate, m_start.start())
-                                if isinstance(obj, (dict, list)):
-                                    recovered = obj
-                                    break
-                            except json.JSONDecodeError:
-                                recovered = None
+                        recovered = _extract_embedded_json(candidate)
+                        if recovered is not None:
+                            break
                 if recovered is not None:
                     resp.raw_json = recovered
                 else:
@@ -3018,6 +3079,8 @@ class ModelRouter:
                 thoughts_tokens=int(raw.get("thoughts_tokens") or 0),
                 output_tokens=int(raw.get("output_tokens") or 0),
             )
+            raw_text_stripped = _strip_json_fences(str(raw.get("text") or ""))
+            leaked_prose = bool(raw_text_stripped) and not raw_text_stripped.startswith(("{", "["))
             if thought_exhausted:
                 retry_metadata["force_no_think"] = True
                 if int(packet.max_output_tokens) <= 2048 or packet.purpose in {"actor_turn", "director_turn"}:
@@ -3027,19 +3090,37 @@ class ModelRouter:
                         bumped_max = max(int(packet.max_output_tokens), 2048)
                 else:
                     bumped_max = min(32768, max(int(packet.max_output_tokens) * 2, 12288))
+                if self.provider.name == "ollama" and model and not self._is_always_thinking_model(model):
+                    self._force_no_think_purposes[(model, packet.purpose)] = max(
+                        self._force_no_think_purposes.get((model, packet.purpose), 0),
+                        bumped_max,
+                    )
+                retry_suffix = (
+                    packet.dynamic_suffix
+                    + "\n\nIMPORTANT: Output ONLY a single complete, strictly valid JSON object starting with '{' and ending with '}'. Do not include any preamble, planning text, or commentary."
+                )
+            elif leaked_prose:
+                retry_metadata["force_no_think"] = True
+                retry_temp = min(float(packet.temperature), 0.2)
+                bumped_max = max(int(packet.max_output_tokens), 8192)
                 retry_suffix = (
                     packet.dynamic_suffix
                     + "\n\nIMPORTANT: Output ONLY a single complete, strictly valid JSON object starting with '{' and ending with '}'. Do not include any preamble, planning text, or commentary."
                 )
             else:
                 bumped_max = min(32768, max(int(packet.max_output_tokens) * 2, 8192))
-            if bumped_max <= int(packet.max_output_tokens) and not thought_exhausted:
+            if bumped_max <= int(packet.max_output_tokens) and not (thought_exhausted or leaked_prose):
                 return None
+            reason_note = (
+                ", thoughts exhausted budget; disabling think"
+                if thought_exhausted
+                else (", leaked non-JSON prose; tightening JSON constraints" if leaked_prose else "")
+            )
             logger.warning(
                 "[llm] Truncated JSON on %s (finish=%s%s); retrying with max_output_tokens=%d",
                 packet.purpose,
                 finish_reason,
-                ", thoughts exhausted budget; disabling think" if thought_exhausted else "",
+                reason_note,
                 bumped_max,
             )
         else:
@@ -3155,17 +3236,25 @@ class ModelRouter:
                     )
                 )
             )
+            retry_cleaned = _strip_json_fences(retry_text)
+            retry_non_json_prose = bool(retry_cleaned) and not retry_cleaned.startswith(("{", "["))
             leaked_prose_at_length = (
-                bool(retry_packet.metadata.get("force_no_think"))
-                and retry_finish in {"max_tokens", "length"}
-                and not retry_text.lstrip().startswith(("{", "["))
+                retry_finish in {"max_tokens", "length"}
+                and retry_non_json_prose
+                and (
+                    bool(retry_packet.metadata.get("force_no_think"))
+                    or self.provider.name == "ollama"
+                )
             )
             can_final_recover = retry_packet.response_json and (
                 retry_thought_exhausted
                 or leaked_prose_at_length
                 or (
-                    bool(retry_packet.metadata.get("force_no_think"))
-                    and retry_finish not in {"max_tokens", "length"}
+                    retry_finish not in {"max_tokens", "length"}
+                    and (
+                        bool(retry_packet.metadata.get("force_no_think"))
+                        or retry_non_json_prose
+                    )
                 )
             )
             if not can_final_recover:

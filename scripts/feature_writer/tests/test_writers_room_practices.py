@@ -38,7 +38,15 @@ from scripts.feature_writer.verify.exhibit_ledger import (
     audit_text_exhibit_claims,
 )
 from scripts.feature_writer.verify.physics_linter import lint_screenplay_physics
+from scripts.feature_writer.verify.audio_controls import (
+    annotate_cue_sheet_delivery,
+    heuristic_delivery_controls,
+    sanitize_higgs_tagged_text,
+    strip_audio_control_tags,
+)
 from scripts.feature_writer.verify.table_read import (
+    _build_higgs3_workflow,
+    assign_cloned_voices,
     assign_kokoro_voices,
     build_table_read_script,
     normalize_text_for_tts,
@@ -994,16 +1002,536 @@ class TestWritersRoomPractices(unittest.TestCase):
             rc_nar, pay_nar = _run_cli(["table-read", str(proj), "--episode", "1", "--tts", "--mock"])
             self.assertEqual(rc_nar, 0)
             self.assertEqual(pay_nar["cue_sheet"][0]["episode_num"], 1)
-            self.assertEqual(pay_nar["audio"]["voice_casting"]["NARRATOR"], "bm_george")
+            self.assertEqual(pay_nar["audio"]["engine"], "higgs3")
+            self.assertEqual(pay_nar["audio"]["tag_mode"], "heuristic")
+            self.assertTrue(pay_nar["audio"]["voice_casting"]["NARRATOR"].startswith("voices/"))
             saved_nar = json.loads(Path(pay_nar["audio"]["cue_sheet_path"]).read_text(encoding="utf-8"))
             self.assertEqual(saved_nar["cue_sheet"][0]["segment_type"], "heading")
             self.assertEqual(saved_nar["cue_sheet"][0]["pause_after_ms"], 1000)
+            self.assertTrue(saved_nar["voice_casting_details"]["NARRATOR"]["reference_text"])
+            dlg_cues_nar = [c for c in saved_nar["cue_sheet"] if c["segment_type"] == "dialogue"]
+            self.assertTrue(dlg_cues_nar and dlg_cues_nar[0].get("tagged_text"))
+            self.assertEqual(dlg_cues_nar[0].get("parenthetical"), "quietly; setting down the tea")
+            self.assertIn("<|style:whispering|>", dlg_cues_nar[0]["tagged_text"])
+
+            rc_kok, pay_kok = _run_cli(
+                ["table-read", str(proj), "--episode", "1", "--tts", "--engine", "kokoro", "--mock"]
+            )
+            self.assertEqual(rc_kok, 0)
+            self.assertEqual(pay_kok["audio"]["engine"], "kokoro")
+            self.assertEqual(pay_kok["audio"]["voice_casting"]["NARRATOR"], "bm_george")
 
             rc_dlg, pay_dlg = _run_cli(
                 ["table-read", str(proj), "--episode", "1", "--tts", "--dialogue-only", "--mock"]
             )
             self.assertEqual(rc_dlg, 0)
             self.assertNotIn("NARRATOR", pay_dlg["audio"]["voice_casting"])
+
+    def test_15_higgs3_cloned_voice_casting_tags_and_workflow(self) -> None:
+        # 1. Tag sanitization: allowlist, no-space rule, strong-emotion drift shift, SFX cue pairing, word-drift guard
+        shifted = sanitize_higgs_tagged_text(
+            "This is a short test.",
+            "<|emotion:sad|> This is a short test.",
+        )
+        self.assertEqual(shifted, "This <|emotion:sadness|>is a short test.")
+
+        with_sfx = sanitize_higgs_tagged_text(
+            "I knew it.",
+            "<|sfx:laugh|> <|emotion:invalid_tag|><|style:whisper|> I knew it.",
+        )
+        self.assertEqual(with_sfx, "<|sfx:laughter|>Haha <|style:whispering|>I knew it.")
+
+        # Word drift forces fallback to structured controls on untouched original words
+        drifted = sanitize_higgs_tagged_text(
+            "Keep your voice down.",
+            "<|style:whispering|>Lower your tone immediately.",
+            structured_controls={"style": "whispering", "emotion": "anger"},
+        )
+        self.assertEqual(drifted, "<|style:whispering|>Keep <|emotion:anger|>your voice down.")
+        self.assertEqual(strip_audio_control_tags(drifted), "Keep your voice down.")
+
+        # Untagged candidate with populated structured controls falls back & inserts pause at internal break
+        untagged_fb = sanitize_higgs_tagged_text(
+            "Riverfront doesn't match the satellite. Where's the tax revenue?",
+            "Riverfront doesn't match the satellite. Where's the tax revenue?",
+            structured_controls={"emotion": "anger", "prosody": ["pitch_low", "pause"]},
+        )
+        self.assertEqual(
+            untagged_fb,
+            "<|prosody:pitch_low|>Riverfront <|emotion:anger|>doesn't match the satellite. <|prosody:pause|> Where's the tax revenue?",
+        )
+
+        # 2. Heuristic controls from parentheticals
+        ctrl_w, tag_w = heuristic_delivery_controls(
+            {"speaker": "MARA", "segment_type": "dialogue", "text": "Stay back.", "parenthetical": "whispering, beat"}
+        )
+        self.assertEqual(ctrl_w.get("style"), "whispering")
+        self.assertIn("pause", ctrl_w.get("prosody") or [])
+        self.assertIn("<|style:whispering|>", tag_w)
+        self.assertIn("<|prosody:pause|>", tag_w)
+
+        ctrl_s, tag_s = heuristic_delivery_controls(
+            {"speaker": "COLE", "segment_type": "dialogue", "text": "Fine then.", "parenthetical": "sighs"}
+        )
+        self.assertEqual(ctrl_s["sfx"][0]["type"], "sigh")
+        self.assertIn("<|sfx:sigh|>Ahh", tag_s)
+
+        # 3. LLM scene-batched tagging + drift fallback
+        class _StubResp:
+            def __init__(self, raw_json: dict) -> None:
+                self.raw_json = raw_json
+                self.text = json.dumps(raw_json)
+                self.estimated_cost_usd = 0.0025
+
+        class _StubRouter:
+            def call(self, _packet: Any) -> _StubResp:
+                return _StubResp(
+                    {
+                        "lines": [
+                            {
+                                "line_id": "L0001",
+                                "audio_controls": {"emotion": "anger"},
+                                "tagged_text": "<|emotion:anger|> Leave the room now.",
+                            },
+                            {
+                                "line_id": "L0002",
+                                "audio_controls": {"style": "whispering"},
+                                "tagged_text": "<|style:whispering|>Completely rewritten words.",
+                            },
+                        ]
+                    }
+                )
+
+        cues = [
+            {"line_id": "L0001", "scene_id": "S001", "segment_type": "dialogue", "speaker": "MARA", "text": "Leave the room now."},
+            {"line_id": "L0002", "scene_id": "S001", "segment_type": "dialogue", "speaker": "COLE", "text": "Not until morning."},
+            {"line_id": "L0003", "scene_id": "S001", "segment_type": "action", "speaker": "NARRATOR", "text": "Rain hits the window."},
+        ]
+        annotated, cost = annotate_cue_sheet_delivery(cues, router=_StubRouter(), mode="llm")
+        self.assertAlmostEqual(cost, 0.0025)
+        self.assertEqual(annotated[0]["tagged_text"], "Leave <|emotion:anger|>the room now.")
+        self.assertEqual(annotated[1]["tagged_text"], "<|style:whispering|>Not until morning.")
+        self.assertEqual(annotated[2]["tagged_text"], "Rain hits the window.")
+
+        # 4. Cloned voice casting: world_state reuse, pool filters, uniqueness, reference_text
+        ws = WorldState()
+        ws.entities.characters["char_claire"] = CharacterRecord(
+            char_id="char_claire",
+            name="Claire Eaton",
+            sex="female",
+            age="49",
+            voice="voices/common_voice_en_28473826.mp3",
+            voice_profile="Poised, dry, American",
+            aliases=["CLAIRE EATON"],
+        )
+        ws.entities.characters["char_tomas"] = CharacterRecord(
+            char_id="char_tomas",
+            name="Tomas Farrell",
+            sex="male",
+            age="38",
+            voice_profile="Crisp British baritone",
+            aliases=["TOMAS FARRELL"],
+        )
+        cast_cues = [
+            {"speaker": "NARRATOR"},
+            {"speaker": "CLAIRE EATON"},
+            {"speaker": "TOMAS FARRELL"},
+        ]
+        casting_auto, details_auto = assign_cloned_voices(cast_cues, world_state=ws, voice_pool="auto")
+        self.assertEqual(casting_auto["CLAIRE EATON"], "voices/common_voice_en_28473826.mp3")
+        self.assertEqual(details_auto["CLAIRE EATON"]["source"], "world_state_reuse")
+        self.assertTrue(details_auto["CLAIRE EATON"]["reference_text"])
+        self.assertIn("omnivoice_", details_auto["NARRATOR"]["filename"])
+        self.assertIn("british", details_auto["TOMAS FARRELL"]["accents"].lower())
+        self.assertEqual(len(set(casting_auto.values())), 3)
+
+        casting_omni, _ = assign_cloned_voices([{"speaker": "TOMAS FARRELL"}], world_state=ws, voice_pool="omnivoice")
+        self.assertIn("omnivoice_", Path(casting_omni["TOMAS FARRELL"]).name)
+
+        # 5. Higgs v3 workflow builder: prune Whisper node 5 when reference_text exists, keep when empty
+        wf_tpl = json.loads(Path("comfy/text_to_cloned_speech_higgs3.json").read_text(encoding="utf-8"))
+        wf_known = _build_higgs3_workflow(
+            wf_tpl,
+            text="<|style:whispering|>Hello there.",
+            remote_audio_name="tr_ref_voice.mp3",
+            reference_text="Sample transcript.",
+            seed=42,
+        )
+        self.assertNotIn("5", wf_known)
+        self.assertEqual(wf_known["8"]["inputs"]["audio"], "tr_ref_voice.mp3")
+        self.assertEqual(wf_known["35"]["inputs"]["text"], "<|style:whispering|>Hello there.")
+        self.assertEqual(wf_known["35"]["inputs"]["reference_text"], "Sample transcript.")
+        self.assertEqual(wf_known["35"]["inputs"]["seed"], 42)
+
+        wf_unknown = _build_higgs3_workflow(
+            wf_tpl,
+            text="Hello there.",
+            remote_audio_name="tr_ref_custom.wav",
+            reference_text="",
+            seed=42,
+        )
+        self.assertIn("5", wf_unknown)
+        self.assertEqual(wf_unknown["35"]["inputs"]["reference_text"], ["5", 0])
+
+        # 6. CLI --from-cue-sheet round-trip skips re-tagging
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "tr_higgs_rt"
+            ProjectStore.init_project(proj, slug="tr_higgs_rt", genre="thriller", budget_tier="bottle_series", format_type="limited_series")
+            ws.save(proj)
+            script = "INT. OFFICE - NIGHT\n\nCLAIRE EATON\n(whispering)\nClose the door.\n"
+            (proj / "script" / "scenes" / "E01_C01.fountain").write_text(script, encoding="utf-8")
+            (proj / "script" / "full_script.fountain").write_text(script, encoding="utf-8")
+
+            rc1, p1 = _run_cli(["table-read", str(proj), "--episode", "1", "--tts", "--mock"])
+            self.assertEqual(rc1, 0)
+            cs_file = Path(p1["audio"]["cue_sheet_path"])
+            cs_data = json.loads(cs_file.read_text(encoding="utf-8"))
+            dlg = next(c for c in cs_data["cue_sheet"] if c["segment_type"] == "dialogue")
+            dlg["tagged_text"] = "<|style:whispering|><|emotion:amusement|>Close the door."
+            cs_file.write_text(json.dumps(cs_data, indent=2), encoding="utf-8")
+
+            rc2, p2 = _run_cli(
+                ["table-read", str(proj), "--episode", "1", "--tts", "--from-cue-sheet", str(cs_file), "--mock"]
+            )
+            self.assertEqual(rc2, 0)
+            self.assertEqual(p2["audio"]["tag_mode"], "none")
+            saved2 = json.loads(Path(p2["audio"]["cue_sheet_path"]).read_text(encoding="utf-8"))
+            dlg2 = next(c for c in saved2["cue_sheet"] if c["segment_type"] == "dialogue")
+            self.assertEqual(dlg2["tagged_text"], "<|style:whispering|><|emotion:amusement|>Close the door.")
+
+    def test_16_gemini_tts_extended_voice_library_and_interactions_api(self) -> None:
+        import base64
+        import io
+        import wave
+        from datetime import date
+        from unittest.mock import patch
+
+        from scripts.feature_writer.verify.audio_controls import format_gemini_tts_turn
+        from scripts.feature_writer.verify.gemini_tts import (
+            assign_gemini_voices,
+            build_gemini_tts_request,
+            extract_gemini_audio_and_cost,
+            fetch_gemini_voice_library,
+        )
+        from scripts.feature_writer.verify.table_read import synthesize_table_read_audio
+
+        def _make_wav_bytes(duration_s: float = 0.05, sr: int = 24000) -> bytes:
+            buf = io.BytesIO()
+            with wave.open(buf, "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(b"\x00\x00" * int(sr * duration_s))
+            return buf.getvalue()
+
+        # 1. format_gemini_tts_turn: strips <|...|>, keeps narrator empty style, skips null SFX tags
+        g_txt, g_style = format_gemini_tts_turn(
+            "<|style:whispering|>Wait here. This is over.",
+            {
+                "style": "whispering",
+                "emotion": "sadness",
+                "prosody": ["pause", "speed_slow"],
+                "sfx": [{"type": "laughter", "position": "start"}, {"type": "burping", "position": "end"}],
+            },
+            speaker="CLAIRE",
+            segment_type="dialogue",
+        )
+        self.assertNotIn("<|", g_txt)
+        self.assertNotIn("Haha", g_txt)
+        self.assertEqual(g_txt, "<laugh> Wait here. This is over.")
+        self.assertEqual(g_style, "whispering, subdued, sad")
+
+        long_txt, long_style = format_gemini_tts_turn(
+            "Wait right here by the desk. This whole hearing is over.",
+            {"prosody": ["speed_slow", "expressive_low", "pause"]},
+            speaker="CLAIRE",
+            segment_type="dialogue",
+        )
+        self.assertEqual(long_txt, "Wait right here by the desk. <short pause> This whole hearing is over.")
+        self.assertEqual(long_style, "understated, restrained")
+
+        lp_txt, lp_style = format_gemini_tts_turn(
+            "Sheet stays open. Wait.",
+            {"prosody": ["pitch_low", "long_pause"]},
+            speaker="HASSAN",
+            segment_type="dialogue",
+        )
+        self.assertEqual(lp_txt, "Sheet stays open. <long pause> Wait.")
+        self.assertEqual(lp_style, "")
+
+        nav_txt, nav_style = format_gemini_tts_turn(
+            "Interior. Office. Night.",
+            {"emotion": "anger"},
+            speaker="NARRATOR",
+            segment_type="heading",
+        )
+        self.assertEqual(nav_txt, "Interior. Office. Night.")
+        self.assertEqual(nav_style, "")
+
+        # 2. fetch_gemini_voice_library: paginates next_page_token and keeps strictly prebuilt voices
+        pages = [
+            {
+                "voices": [
+                    {
+                        "id": "ext_narrator_en_01",
+                        "display_name": "Ext Narrator",
+                        "language_code": "en-US",
+                        "region_code": "US",
+                        "accent": "American",
+                        "gender": "male",
+                        "pitch": "low",
+                        "persona": "Calm, Authoritative, Narrator",
+                        "context": "Audiobook, Documentary",
+                        "description": "Deep calm studio narrator.",
+                        "type": "prebuilt",
+                    },
+                    {
+                        "id": "voice_custom_skip",
+                        "display_name": "Custom Voice",
+                        "type": "prompted",
+                    },
+                ],
+                "next_page_token": "tok_page2",
+            },
+            {
+                "voices": [
+                    {
+                        "id": "ext_claire_us_01",
+                        "display_name": "Ext Claire",
+                        "language_code": "en-US",
+                        "region_code": "US",
+                        "accent": "American",
+                        "gender": "female",
+                        "pitch": "medium",
+                        "persona": "Poised, Dry, Measured",
+                        "context": "Drama, Conversational",
+                        "description": "Poised American lawyer with dry warmth.",
+                        "type": "prebuilt",
+                    },
+                    {
+                        "id": "ext_tomas_gb_01",
+                        "display_name": "Ext Tomas",
+                        "language_code": "en-GB",
+                        "region_code": "GB",
+                        "accent": "British",
+                        "gender": "male",
+                        "pitch": "low",
+                        "persona": "Crisp, Analytical",
+                        "context": "Drama, Narration",
+                        "description": "Crisp British baritone investigator.",
+                        "type": "prebuilt",
+                    },
+                    {
+                        "id": "ext_extra_us_02",
+                        "display_name": "Ext Extra",
+                        "language_code": "en-US",
+                        "region_code": "US",
+                        "accent": "American",
+                        "gender": "male",
+                        "pitch": "medium",
+                        "persona": "Steady",
+                        "context": "Conversational",
+                        "description": "Steady secondary voice.",
+                        "type": "prebuilt",
+                    },
+                ],
+            },
+        ]
+        seen_urls: list[str] = []
+
+        def _fake_urlopen(req_factory, timeout=60):
+            req = req_factory()
+            seen_urls.append(req.full_url)
+            return pages[0] if "page_token=" not in req.full_url else pages[1]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cat_file = Path(tmp) / "gemini_tts_voices.json"
+            with patch("scripts.feature_writer.verify.gemini_tts._urlopen_json_with_retry", side_effect=_fake_urlopen):
+                fetched = fetch_gemini_voice_library(api_key="test-key", catalog_path=cat_file)
+            self.assertEqual(len(seen_urls), 2)
+            self.assertIn("type=prebuilt", seen_urls[0])
+            self.assertIn("page_token=tok_page2", seen_urls[1])
+            self.assertEqual(len(fetched), 4)
+            self.assertTrue(all(v["type"] == "prebuilt" for v in fetched))
+            self.assertNotIn("voice_custom_skip", {v["id"] for v in fetched})
+
+            # 3. assign_gemini_voices: unique IDs, ignores .mp3 paths, matches gender/accent, honors override
+            ws = WorldState()
+            ws.entities.characters["char_claire"] = CharacterRecord(
+                char_id="char_claire",
+                name="Claire Eaton",
+                sex="female",
+                age="49",
+                voice="voices/common_voice_en_28473826.mp3",
+                voice_profile="Poised, dry, American",
+                aliases=["CLAIRE EATON"],
+            )
+            ws.entities.characters["char_tomas"] = CharacterRecord(
+                char_id="char_tomas",
+                name="Tomas Farrell",
+                sex="male",
+                age="42",
+                voice="ext_extra_us_02",
+                voice_profile="Crisp British baritone",
+                aliases=["TOMAS FARRELL"],
+            )
+            ws.entities.characters["char_ed"] = CharacterRecord(
+                char_id="char_ed",
+                name="Ed Rowan",
+                sex="male",
+                age="44",
+                voice_profile="Crisp British baritone",
+                aliases=["ED ROWAN"],
+            )
+            cast_cues = [
+                {"speaker": "NARRATOR"},
+                {"speaker": "CLAIRE EATON"},
+                {"speaker": "TOMAS FARRELL"},
+                {"speaker": "ED ROWAN"},
+            ]
+            g_cast, g_det = assign_gemini_voices(cast_cues, world_state=ws, voices_catalog_path=cat_file)
+            self.assertEqual(g_cast["NARRATOR"], "ext_narrator_en_01")
+            self.assertEqual(g_cast["CLAIRE EATON"], "ext_claire_us_01")
+            self.assertNotIn(".mp3", g_cast["CLAIRE EATON"])
+            self.assertEqual(g_cast["TOMAS FARRELL"], "ext_extra_us_02")
+            self.assertEqual(g_det["TOMAS FARRELL"]["source"], "world_state_reuse")
+            self.assertEqual(g_cast["ED ROWAN"], "ext_tomas_gb_01")
+            self.assertTrue(g_det["CLAIRE EATON"]["is_extended_library"])
+            self.assertEqual(len(set(g_cast.values())), 4)
+
+            ov_cast, ov_det = assign_gemini_voices(
+                [{"speaker": "NARRATOR"}],
+                voices_catalog_path=cat_file,
+                narrator_voice="Ext Tomas",
+            )
+            self.assertEqual(ov_cast["NARRATOR"], "ext_tomas_gb_01")
+            self.assertEqual(ov_det["NARRATOR"]["source"], "override_catalog")
+
+            # 4. build_gemini_tts_request & extract_gemini_audio_and_cost
+            req_plain = build_gemini_tts_request("Close the door.", voice_id="ext_claire_us_01")
+            self.assertIs(req_plain["store"], False)
+            self.assertEqual(req_plain["response_format"], {"type": "audio"})
+            self.assertEqual(req_plain["generation_config"], {"speech_config": [{"voice": "ext_claire_us_01"}]})
+            self.assertNotIn("annotations", req_plain["input"][0]["content"][0])
+
+            req_styled = build_gemini_tts_request(
+                "<|style:whispering|>Close the door.",
+                voice_id="ext_claire_us_01",
+                style="whispering",
+            )
+            self.assertEqual(req_styled["input"][0]["content"][0]["text"], "Close the door.")
+            self.assertEqual(
+                req_styled["input"][0]["content"][0]["annotations"],
+                [{"type": "speech_metadata", "style": "whispering"}],
+            )
+
+            wav_stub = _make_wav_bytes(duration_s=1.0)
+            mock_resp = {
+                "steps": [
+                    {
+                        "type": "model_output",
+                        "content": [{"type": "audio", "data": base64.b64encode(wav_stub).decode("ascii")}],
+                    }
+                ],
+                "usage": {
+                    "input_tokens_by_modality": [{"modality": "text", "tokens": 1000}],
+                    "output_tokens_by_modality": [{"modality": "audio", "tokens": 1000}],
+                },
+            }
+            decoded, cost_2026, _ = extract_gemini_audio_and_cost(mock_resp, today=date(2026, 12, 27))
+            self.assertEqual(decoded, wav_stub)
+            self.assertAlmostEqual(cost_2026, 0.0095, places=6)
+            _, cost_2027, _ = extract_gemini_audio_and_cost(mock_resp, today=date(2027, 1, 2))
+            self.assertAlmostEqual(cost_2027, 0.019, places=6)
+            _, cost_fb, usage_fb = extract_gemini_audio_and_cost(
+                {"steps": mock_resp["steps"]},
+                input_text="hello world test",
+                today=date(2026, 12, 27),
+            )
+            self.assertEqual(usage_fb["output_audio_tokens"], 25)
+            self.assertGreater(cost_fb, 0.0)
+
+            # 5. Cross-engine CLI --from-cue-sheet (higgs3 -> gemini) reuses audio_controls & recasts Gemini IDs
+            proj = Path(tmp) / "tr_gem_rt"
+            ProjectStore.init_project(proj, slug="tr_gem_rt", genre="thriller", budget_tier="bottle_series", format_type="limited_series")
+            ws.save(proj)
+            script = "INT. OFFICE - NIGHT\n\nCLAIRE EATON\n(whispering)\nClose the door.\n"
+            (proj / "script" / "scenes" / "E01_C01.fountain").write_text(script, encoding="utf-8")
+            (proj / "script" / "full_script.fountain").write_text(script, encoding="utf-8")
+
+            rc1, p1 = _run_cli(["table-read", str(proj), "--episode", "1", "--tts", "--mock"])
+            self.assertEqual(rc1, 0)
+            cs_higgs = Path(p1["audio"]["cue_sheet_path"])
+            self.assertIn(".mp3", p1["audio"]["voice_casting"]["CLAIRE EATON"])
+
+            gem_out = Path(tmp) / "gem_out"
+            rc2, p2 = _run_cli([
+                "table-read",
+                str(proj),
+                "--episode",
+                "1",
+                "--tts",
+                "--engine",
+                "gemini",
+                "--gemini-voices-catalog",
+                str(cat_file),
+                "--from-cue-sheet",
+                str(cs_higgs),
+                "--out-dir",
+                str(gem_out),
+                "--mock",
+            ])
+            self.assertEqual(rc2, 0)
+            self.assertEqual(p2["audio"]["engine"], "gemini")
+            self.assertEqual(p2["audio"]["tag_mode"], "none")
+            self.assertEqual(p2["audio"]["voice_casting"]["CLAIRE EATON"], "ext_claire_us_01")
+            saved_gem = json.loads(Path(p2["audio"]["cue_sheet_path"]).read_text(encoding="utf-8"))
+            dlg_gem = next(c for c in saved_gem["cue_sheet"] if c["segment_type"] == "dialogue")
+            nav_gem = next(c for c in saved_gem["cue_sheet"] if c["speaker"] == "NARRATOR")
+            self.assertNotIn("<|", dlg_gem["gemini_text"])
+            self.assertIn("whispering", dlg_gem["gemini_style"])
+            self.assertEqual(nav_gem["gemini_style"], "")
+
+            # 6. Non-mock WAV cache hit + cost tracking + ffmpeg concat to MP3
+            synth_calls: list[str] = []
+
+            def _fake_synth(**kwargs):
+                synth_calls.append(kwargs["voice_id"])
+                return _make_wav_bytes(0.05), 0.001, {"cost_usd": 0.001}
+
+            live_out = Path(tmp) / "gem_live"
+            cues_live = saved_gem["cue_sheet"]
+            with patch("scripts.feature_writer.verify.table_read.synthesize_line_gemini_tts", side_effect=_fake_synth):
+                r1 = synthesize_table_read_audio(
+                    cues_live,
+                    live_out,
+                    episode_num=1,
+                    world_state=ws,
+                    engine="gemini",
+                    gemini_voices_catalog=cat_file,
+                    tag_mode="none",
+                    mock=False,
+                    gemini_api_key="test-key",
+                    max_tts_cost_usd=1.0,
+                )
+                r2 = synthesize_table_read_audio(
+                    cues_live,
+                    live_out,
+                    episode_num=1,
+                    world_state=ws,
+                    engine="gemini",
+                    gemini_voices_catalog=cat_file,
+                    tag_mode="none",
+                    mock=False,
+                    gemini_api_key="test-key",
+                    max_tts_cost_usd=1.0,
+                )
+            self.assertTrue(Path(r1.audio_path).exists())
+            self.assertGreater(Path(r1.audio_path).stat().st_size, 0)
+            self.assertEqual(r1.cached_clips, 0)
+            self.assertAlmostEqual(r1.tts_cost_usd, 0.001 * len(cues_live), places=6)
+            self.assertEqual(r2.cached_clips, len(cues_live))
+            self.assertEqual(len(synth_calls), len(cues_live))
 
 
 if __name__ == "__main__":

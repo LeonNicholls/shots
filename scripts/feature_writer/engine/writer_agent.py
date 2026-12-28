@@ -1392,7 +1392,7 @@ class ScreenplayWriterAgent:
                     f"{pressure_line}"
                     "\nCHAPTER INPUTS:\n"
                     + "\n\n".join(chapter_blocks)
-                    + "\n\nReturn strict JSON ONLY: "
+                    + "\n\nReturn strict JSON ONLY starting immediately with '{' and ending with '}' (ZERO preamble, planning notes, or commentary): "
                     '{"episode_summary": "1-2 sentence handoff summary of ending physical/emotional state", '
                     '"scenes": [{"scene_id": "<EXACT_SID>", "fountain": "<complete Fountain scene starting with its slugline>"}]}.'
                 ),
@@ -1400,6 +1400,7 @@ class ScreenplayWriterAgent:
                 tier=ModelTier.FRONTIER.value,
                 response_json=True,
                 temperature=0.45,
+                min_p=0.05,
                 max_output_tokens=16384,
                 thinking_budget=2048,
                 metadata={

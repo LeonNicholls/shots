@@ -3244,6 +3244,463 @@ class TestRouterAndCost(unittest.TestCase):
         self.assertEqual(vecs, [_hash_ngram_embedding(t) for t in texts])
         self.assertFalse(ol._embed_use_cpu)
 
+    def test_ollama_small_thought_blip_on_stop_does_not_mark_always_thinking(self) -> None:
+        seen_payloads: list[dict[str, Any]] = []
+
+        class _NDJSONResp:
+            def __init__(self, content: str, thinking: str, done_reason: str = "stop") -> None:
+                self._lines = [
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": content, "thinking": thinking},
+                                "done": False,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": ""},
+                                "done": True,
+                                "done_reason": done_reason,
+                                "prompt_eval_count": 30,
+                                "eval_count": 120,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                ]
+
+            def __iter__(self):
+                return iter(self._lines)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        call_idx = {"n": 0}
+        small_blip = "a" * 392  # ~98 approx thought tokens
+        large_runaway = "r" * 2200  # ~550 approx thought tokens (>= 512)
+
+        def _fake_urlopen(req, timeout=60):
+            del timeout
+            seen_payloads.append(json.loads(req.data.decode("utf-8")))
+            call_idx["n"] += 1
+            if call_idx["n"] == 1:
+                return _NDJSONResp('{"action": "glances", "utterance": "Fine."}', small_blip, done_reason="stop")
+            if call_idx["n"] == 2:
+                return _NDJSONResp('{"action": "waits", "utterance": "Sure."}', "", done_reason="stop")
+            if call_idx["n"] == 3:
+                return _NDJSONResp('{"action": "smiles", "utterance": "Agreed."}', large_runaway, done_reason="stop")
+            return _NDJSONResp('{"action": "stands", "utterance": "Done."}', "", done_reason="stop")
+
+        prov = OllamaProvider(host="https://ollama.com", api_key="test-key")
+        router = ModelRouter(
+            provider=prov,
+            tier_models={t.value: "glm-5.4:cloud" for t in ModelTier},
+        )
+        with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            for i in range(2):
+                router.call(
+                    PromptPacket(
+                        "sys",
+                        f"turn {i}",
+                        purpose="actor_turn",
+                        tier=ModelTier.FRONTIER.value,
+                        response_json=True,
+                        max_output_tokens=1536,
+                    )
+                )
+            self.assertNotIn("glm-5.4", prov._always_think_models)
+            self.assertEqual(seen_payloads[0].get("think"), False)
+            self.assertEqual(seen_payloads[0]["options"].get("num_predict"), 1536)
+            self.assertEqual(seen_payloads[1].get("think"), False)
+            self.assertEqual(seen_payloads[1]["options"].get("num_predict"), 1536)
+
+            for i in range(2, 4):
+                router.call(
+                    PromptPacket(
+                        "sys",
+                        f"turn {i}",
+                        purpose="actor_turn",
+                        tier=ModelTier.FRONTIER.value,
+                        response_json=True,
+                        max_output_tokens=1536,
+                    )
+                )
+
+        self.assertIn("glm-5.4", prov._always_think_models)
+        self.assertEqual(seen_payloads[2].get("think"), False)
+        self.assertEqual(seen_payloads[3].get("think"), "low")
+        self.assertGreaterEqual(seen_payloads[3]["options"].get("num_predict", 0), 4096)
+
+    def test_ollama_coverage_eval_and_punchup_disable_unbounded_thinking(self) -> None:
+        seen_payloads: list[dict[str, Any]] = []
+
+        class _NDJSONResp:
+            def __init__(self, content: str) -> None:
+                self._lines = [
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": content},
+                                "done": False,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": ""},
+                                "done": True,
+                                "done_reason": "stop",
+                                "prompt_eval_count": 50,
+                                "eval_count": 40,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                ]
+
+            def __iter__(self):
+                return iter(self._lines)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        def _fake_urlopen(req, timeout=60):
+            del timeout
+            seen_payloads.append(json.loads(req.data.decode("utf-8")))
+            return _NDJSONResp('{"ok": true}')
+
+        prov = OllamaProvider(host="https://ollama.com", api_key="test-key")
+        router = ModelRouter(
+            provider=prov,
+            tier_models={t.value: "kimi-k3.1-pro:cloud" for t in ModelTier},
+        )
+        with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            router.call(
+                PromptPacket(
+                    "sys",
+                    "eval",
+                    purpose="coverage_eval",
+                    tier=ModelTier.WORKHORSE.value,
+                    response_json=True,
+                    max_output_tokens=8192,
+                    thinking_budget=2048,
+                )
+            )
+            router.call(
+                PromptPacket(
+                    "sys",
+                    "pair",
+                    purpose="coverage_pairwise",
+                    tier=ModelTier.WORKHORSE.value,
+                    response_json=True,
+                )
+            )
+            router.call(
+                PromptPacket(
+                    "sys",
+                    "punch",
+                    purpose="episode_punchup",
+                    tier=ModelTier.FRONTIER.value,
+                    response_json=True,
+                )
+            )
+
+        self.assertEqual(len(seen_payloads), 3)
+        for payload in seen_payloads:
+            self.assertIs(payload.get("think"), False)
+
+    def test_ollama_caches_json_thought_exhaustion_per_purpose(self) -> None:
+        seen_payloads: list[dict[str, Any]] = []
+
+        class _NDJSONResp:
+            def __init__(self, content: str, thinking: str, done_reason: str = "stop", eval_count: int = 80) -> None:
+                self._lines = [
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": content, "thinking": thinking},
+                                "done": False,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": ""},
+                                "done": True,
+                                "done_reason": done_reason,
+                                "prompt_eval_count": 500,
+                                "eval_count": eval_count,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                ]
+
+            def __iter__(self):
+                return iter(self._lines)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        call_idx = {"n": 0}
+        heavy_thought = "reasoning step " * 1200  # ~4500 approx thought tokens (>= 50% of 8192)
+
+        def _fake_urlopen(req, timeout=60):
+            del timeout
+            seen_payloads.append(json.loads(req.data.decode("utf-8")))
+            call_idx["n"] += 1
+            if call_idx["n"] == 1:
+                return _NDJSONResp('{"beat_cards": [{"scene_id": "E06_C01"', heavy_thought, done_reason="length", eval_count=8192)
+            return _NDJSONResp('{"beat_cards": [{"scene_id": "E06_C01"}]}', "", done_reason="stop", eval_count=120)
+
+        prov = OllamaProvider(host="https://ollama.com", api_key="test-key")
+        model = "kimi-k3.1-pro:cloud"
+        router = ModelRouter(
+            provider=prov,
+            tier_models={t.value: model for t in ModelTier},
+        )
+        with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            r1 = router.call(
+                PromptPacket(
+                    "sys",
+                    "generate beats 1",
+                    purpose="architect_06_beats",
+                    tier=ModelTier.FRONTIER.value,
+                    response_json=True,
+                    max_output_tokens=8192,
+                )
+            )
+            r2 = router.call(
+                PromptPacket(
+                    "sys",
+                    "generate beats 2",
+                    purpose="architect_06_beats",
+                    tier=ModelTier.FRONTIER.value,
+                    response_json=True,
+                    max_output_tokens=8192,
+                )
+            )
+
+        self.assertEqual(r1.raw_json, {"beat_cards": [{"scene_id": "E06_C01"}]})
+        self.assertEqual(r2.raw_json, {"beat_cards": [{"scene_id": "E06_C01"}]})
+        self.assertEqual(len(seen_payloads), 3)
+        self.assertNotIn("think", seen_payloads[0])
+        self.assertIs(seen_payloads[1].get("think"), False)
+        self.assertEqual(seen_payloads[1]["options"].get("num_predict"), 16384)
+        self.assertEqual(router._force_no_think_purposes.get((model, "architect_06_beats")), 16384)
+        self.assertIs(seen_payloads[2].get("think"), False)
+        self.assertEqual(seen_payloads[2]["options"].get("num_predict"), 16384)
+
+    def test_ollama_kimi_leaked_prose_length_then_stop_recovers_at_temp_zero(self) -> None:
+        seen_payloads: list[dict[str, Any]] = []
+
+        class _NDJSONResp:
+            def __init__(self, content: str, done_reason: str = "stop", eval_count: int = 80) -> None:
+                self._lines = [
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": content},
+                                "done": False,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": ""},
+                                "done": True,
+                                "done_reason": done_reason,
+                                "prompt_eval_count": 12000,
+                                "eval_count": eval_count,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                ]
+
+            def __iter__(self):
+                return iter(self._lines)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        call_idx = {"n": 0}
+
+        def _fake_urlopen(req, timeout=60):
+            del timeout
+            seen_payloads.append(json.loads(req.data.decode("utf-8")))
+            call_idx["n"] += 1
+            if call_idx["n"] == 1:
+                return _NDJSONResp(
+                    "Let me review the five scenes carefully before rewriting...",
+                    done_reason="length",
+                    eval_count=16384,
+                )
+            if call_idx["n"] == 2:
+                return _NDJSONResp(
+                    "I'll keep the five-scene structure and existing prop custody intact, tighten the evidence and clock logic.",
+                    done_reason="stop",
+                    eval_count=4194,
+                )
+            return _NDJSONResp('{"episode_summary": "Tightened.", "scenes": []}', done_reason="stop", eval_count=60)
+
+        prov = OllamaProvider(host="https://ollama.com", api_key="test-key")
+        router = ModelRouter(
+            provider=prov,
+            tier_models={t.value: "kimi-k3.1-pro:cloud" for t in ModelTier},
+        )
+        with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            resp = router.call(
+                PromptPacket(
+                    "sys",
+                    "polish ep 5",
+                    purpose="showrunner_episode_polish",
+                    tier=ModelTier.FRONTIER.value,
+                    response_json=True,
+                    temperature=0.45,
+                    max_output_tokens=16384,
+                )
+            )
+
+        self.assertEqual(resp.raw_json, {"episode_summary": "Tightened.", "scenes": []})
+        self.assertEqual(len(seen_payloads), 3)
+        self.assertIs(seen_payloads[0].get("think"), False)
+        self.assertAlmostEqual(seen_payloads[0]["options"].get("repeat_penalty"), 1.08)
+        self.assertIs(seen_payloads[1].get("think"), False)
+        self.assertLessEqual(seen_payloads[1]["options"].get("temperature"), 0.2)
+        self.assertEqual(seen_payloads[1]["options"].get("num_predict"), 16384)
+        self.assertIn("Do not include any preamble", seen_payloads[1]["messages"][-1]["content"])
+        self.assertIs(seen_payloads[2].get("think"), False)
+        self.assertEqual(seen_payloads[2]["options"].get("temperature"), 0.0)
+        self.assertAlmostEqual(seen_payloads[2]["options"].get("repeat_penalty"), 1.15)
+
+    def test_ollama_truncated_json_then_prose_stop_triggers_final_recovery(self) -> None:
+        seen_payloads: list[dict[str, Any]] = []
+
+        class _NDJSONResp:
+            def __init__(self, content: str, done_reason: str = "stop", eval_count: int = 80) -> None:
+                self._lines = [
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": content},
+                                "done": False,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                    (
+                        json.dumps(
+                            {
+                                "message": {"role": "assistant", "content": ""},
+                                "done": True,
+                                "done_reason": done_reason,
+                                "prompt_eval_count": 8000,
+                                "eval_count": eval_count,
+                            }
+                        )
+                        + "\n"
+                    ).encode("utf-8"),
+                ]
+
+            def __iter__(self):
+                return iter(self._lines)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> None:
+                return None
+
+        call_idx = {"n": 0}
+
+        def _fake_urlopen(req, timeout=60):
+            del timeout
+            seen_payloads.append(json.loads(req.data.decode("utf-8")))
+            call_idx["n"] += 1
+            if call_idx["n"] == 1:
+                return _NDJSONResp('{"episode_summary": "cut off', done_reason="length", eval_count=16384)
+            if call_idx["n"] == 2:
+                return _NDJSONResp(
+                    "I'll keep the five-scene structure and tighten the evidence logic.",
+                    done_reason="stop",
+                    eval_count=320,
+                )
+            return _NDJSONResp('{"episode_summary": "Recovered.", "scenes": []}', done_reason="stop", eval_count=60)
+
+        prov = OllamaProvider(host="https://ollama.com", api_key="test-key")
+        router = ModelRouter(
+            provider=prov,
+            tier_models={t.value: "kimi-k3.1-pro:cloud" for t in ModelTier},
+        )
+        with patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            resp = router.call(
+                PromptPacket(
+                    "sys",
+                    "polish ep 5",
+                    purpose="showrunner_episode_polish",
+                    tier=ModelTier.FRONTIER.value,
+                    response_json=True,
+                    temperature=0.45,
+                    max_output_tokens=16384,
+                )
+            )
+
+        self.assertEqual(resp.raw_json, {"episode_summary": "Recovered.", "scenes": []})
+        self.assertEqual(len(seen_payloads), 3)
+        self.assertEqual(seen_payloads[2]["options"].get("temperature"), 0.0)
+        self.assertIs(seen_payloads[2].get("think"), False)
+
+    def test_finalize_extracts_json_after_bracketed_prose_preamble(self) -> None:
+        raw_text = (
+            "Reviewing notes for [E05_C01] and [season_audit/prop_custody] before emitting:\n"
+            '{"episode_summary": "ok", "scenes": []}'
+        )
+        fenced_text = (
+            "Reviewing notes for [E05_C01] and [season_audit/prop_custody]:\n"
+            "```json\n"
+            '{"episode_summary": "ok", "scenes": [],}\n'
+            "```\n"
+            "Done."
+        )
+        for sample in (raw_text, fenced_text):
+            prov = MockProvider(
+                handlers={
+                    "showrunner_episode_polish": lambda _m, _p, txt=sample: {
+                        "text": txt,
+                        "finish_reason": "stop",
+                        "input_tokens": 20,
+                        "output_tokens": 30,
+                    }
+                }
+            )
+            router = ModelRouter(provider=prov, tier_models={t.value: "kimi-k3.1-pro:cloud" for t in ModelTier})
+            resp = router.call(PromptPacket("sys", "polish", purpose="showrunner_episode_polish", response_json=True))
+            self.assertEqual(resp.raw_json, {"episode_summary": "ok", "scenes": []})
+            self.assertEqual(len(prov.calls), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

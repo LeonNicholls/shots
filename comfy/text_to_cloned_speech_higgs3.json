@@ -1,0 +1,97 @@
+{
+  "1": {
+    "inputs": {
+      "model": "local root: ComfyUI/models/higgsv3tts",
+      "dtype": "auto",
+      "device": "auto",
+      "attention": "auto",
+      "download_if_missing": false
+    },
+    "class_type": "HiggsV3LoadModel",
+    "_meta": {
+      "title": "Higgs v3 Load Model",
+      "cnr_id": "Higgs_v3-TTS-ComfyUI",
+      "aux_id": "Saganaki22/Higgs_v3-TTS-ComfyUI",
+      "ver": "dfe191bef0a622bd52b67f5fe53a50aedac412bc"
+    }
+  },
+  "5": {
+    "inputs": {
+      "model": "whisper-large-v3-turbo (auto-download)",
+      "dtype": "auto",
+      "language": "auto",
+      "task": "transcribe",
+      "chunk_length_s": 30,
+      "download_if_missing": true,
+      "audio": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "HiggsV3WhisperTranscribe",
+    "_meta": {
+      "title": "Higgs v3 Whisper Transcribe",
+      "cnr_id": "Higgs_v3-TTS-ComfyUI",
+      "aux_id": "Saganaki22/Higgs_v3-TTS-ComfyUI",
+      "ver": "dfe191bef0a622bd52b67f5fe53a50aedac412bc"
+    }
+  },
+  "8": {
+    "inputs": {
+      "audio": "audio-1798381608473.wav"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "Load Audio",
+      "cnr_id": "comfy-core",
+      "ver": "0.24.0"
+    }
+  },
+  "9": {
+    "inputs": {
+      "filename_prefix": "higgs",
+      "quality": "V0",
+      "audio": [
+        "35",
+        0
+      ]
+    },
+    "class_type": "SaveAudioMP3",
+    "_meta": {
+      "title": "Save Audio (MP3) (DEPRECATED)",
+      "cnr_id": "comfy-core",
+      "ver": "0.24.0"
+    }
+  },
+  "35": {
+    "inputs": {
+      "text": "That was perfect. <|sfx:laughter|>Haha, absolutely perfect.",
+      "reference_text": [
+        "5",
+        0
+      ],
+      "max_new_tokens": 2048,
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 50,
+      "seed": 1077890811,
+      "longform_chunking": true,
+      "words_per_chunk": 45,
+      "pause_between_chunks": 0.15,
+      "higgs_model": [
+        "1",
+        0
+      ],
+      "reference_audio": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "HiggsV3VoiceClone",
+    "_meta": {
+      "title": "Higgs v3 Voice Clone",
+      "cnr_id": "Higgs_v3-TTS-ComfyUI",
+      "ver": "e483a63ef5497331c31883d8b73a5fda97087aed"
+    }
+  }
+}

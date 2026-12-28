@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { RelationalBlockingSchema } from './relational-blocking';
+import { AudioDeliveryControlsSchema } from '../utils/audio-control-tags';
 
 /**
  * Represents the cinematic properties of a camera for a specific shot.
@@ -96,6 +97,10 @@ export const DialogueSchema = z.object({
   text: z.string().describe('The actual text of the dialogue'),
   /** The emotion to be conveyed in the voice */
   emotion: z.string().describe('The emotion to be conveyed in the voice'),
+  /** Optional Higgs v3 inline-tagged spoken dialogue text */
+  tagged_text: z.string().optional().describe('Optional Higgs v3 inline-tagged spoken dialogue text'),
+  /** Optional structured spoken-audio delivery controls */
+  audio_controls: AudioDeliveryControlsSchema.optional().describe('Optional structured spoken-audio delivery controls'),
 });
 
 /**

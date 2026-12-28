@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { RelationalBlockingSchema } from './relational-blocking';
 import { SceneBibleSchema } from './movie-document';
 import { SceneCoverageReportSchema } from './coverage-report';
+import { AudioDeliveryControlsSchema } from '../utils/audio-control-tags';
 
 /**
  * Minimal shot list format schema for director-driven workflow.
@@ -14,6 +15,8 @@ export const DirectorDialogueSchema = z.object({
   text: z.string().describe('The actual text of the dialogue'),
   emotion: z.string().optional().default('neutral').describe('The emotion to be conveyed in the voice'),
   off_screen: z.boolean().optional().describe('True when dialogue is voice-over (V.O.) or off-screen (O.S.)'),
+  tagged_text: z.string().optional().describe('Optional Higgs v3 inline-tagged spoken dialogue text'),
+  audio_controls: AudioDeliveryControlsSchema.optional().describe('Optional structured spoken-audio delivery controls'),
 });
 
 

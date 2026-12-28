@@ -1422,20 +1422,19 @@ python3 -m scripts.feature_writer.cli pitch projects/slate_01_local \
   --max-cost-usd 0.00 > log_local.txt 2>&1
 
 
-# 2. Pick a concept from projects/slate_flagship/slate.md and run the 6-episode season
-python3 -m scripts.feature_writer.cli select-concept projects/slate_flagship --concept-id 05_bench_of_last_resort > log.txt 2>&1
+# 2. Pick a concept from projects/slate_01_hybrid/slate.md and run the 6-episode season
+python3 -m scripts.feature_writer.cli select-concept projects/slate_01_hybrid --concept-id 01_quiet_title > log.txt 2>&1
 
-python3 -m scripts.feature_writer.cli run projects/compliments_of_the_house_v4 \
-  --concept-file projects/slate_flagship/concepts/10_compliments_of_the_house.json \
+Best*:
+python3 -m scripts.feature_writer.cli run projects/01_quiet_title_cinemas \
+  --concept-file projects/slate_01_hybrid/concepts/01_quiet_title.json \
   --preset cine-mas \
-  --coverage-judges openai:gpt-6.2-sol,gemini:gemini-4-neon \
   --auto-revise \
   --max-revise-rounds 2 \
-  --punchup \
   --max-cost-usd 25.00 > log.txt 2>&1
 
-python3 -m scripts.feature_writer.cli run projects/slate_flagship \
-  --concept-file projects/slate_flagship/concepts/05_bench_of_last_resort.json \
+python3 -m scripts.feature_writer.cli run projects/slate_01_hybrid \
+  --concept-file projects/slate_01_hybrid/concepts/01_quiet_title.json \
   --provider gemini \
   --plan-model gemini:gemini-4-neon \
   --sandbox-model gemini:gemini-helium \
@@ -1448,7 +1447,7 @@ python3 -m scripts.feature_writer.cli run projects/slate_flagship \
   > log_gemini_tiered.txt 2>&1
 
 python3 -m scripts.feature_writer.cli run projects/05_margin_of_error_local_best \
-  --concept-file projects/slate_flagship/concepts/05_bench_of_last_resort.json \
+  --concept-file projects/slate_01_hybrid/concepts/01_quiet_title.json \
   --provider ollama \
   --plan-model ollama:qwen4:35b-a3b-q4_K_M \
   --sandbox-model ollama:gemma4:26b \
@@ -1461,7 +1460,7 @@ python3 -m scripts.feature_writer.cli run projects/05_margin_of_error_local_best
   > log_local_best.txt 2>&1
 
 python3 -m scripts.feature_writer.cli run projects/05_margin_of_error_ollama_cloud \
-  --concept-file projects/slate_flagship/concepts/05_bench_of_last_resort.json \
+  --concept-file projects/slate_01_hybrid/concepts/01_quiet_title.json \
   --provider ollama \
   --plan-model ollama:kimi-k3.1-pro:cloud \
   --sandbox-model ollama:gemma4:cloud \
@@ -1473,9 +1472,9 @@ python3 -m scripts.feature_writer.cli run projects/05_margin_of_error_ollama_clo
   --max-cost-usd 25.00 \
   > log_ollama_cloud.txt 2>&1
 
-Best hybrid:
-python3 -m scripts.feature_writer.cli run projects/compliments_of_the_house_v4 \
-  --concept-file projects/slate_flagship/concepts/10_compliments_of_the_house.json \
+Best hybrid*:
+python3 -m scripts.feature_writer.cli run projects/slate_01_hybrid \
+  --concept-file projects/slate_01_hybrid/concepts/01_quiet_title.json \
   --provider ollama \
   --plan-model gemini:gemini-4-neon \
   --sandbox-model ollama:gemma4:cloud \
@@ -1487,15 +1486,19 @@ python3 -m scripts.feature_writer.cli run projects/compliments_of_the_house_v4 \
   --auto-revise \
   --max-revise-rounds 2 \
   --max-cost-usd 25.00 \
-  > log_run_compliments_v3.txt 2>&1
+  > log.txt 2>&1
 
-python3 -m scripts.feature_writer.cli revise projects/bench_of_last_resort_v5 \
+Check next steps summary to decide if to run revise
+
+python3 -m scripts.feature_writer.cli revise projects/01_quiet_title_cinemas \
   --model gemini:gemini-4-neon \
-  --drafting-family gemini \
+  --drafting-family ollama:kimi \
   --run-coverage \
-  --coverage-judges openai:gpt-6.2-sol \
-  --re-export > log_revise_v5.txt 2>&1
+  --coverage-judges openai:gpt-6.2-sol,gemini:gemini-4-neon \
+  --re-export \
+  --dry-run > log_revise_quiet_title.txt 2>&1
 
+Alt:
 python3 -m scripts.feature_writer.cli run projects/line_4b_wiretap \
   --premise "A forensic audio analyst intercepts a scrubbed mirror wiretap pointing to her own deputy director." \
   --format limited_series \
@@ -1503,16 +1506,24 @@ python3 -m scripts.feature_writer.cli run projects/line_4b_wiretap \
   --max-cost-usd 25.00 > log.txt 2>&1
 
 Table read:
-python3 -m scripts.feature_writer.cli table-read projects/compliments_of_the_house_v4 --episode 1 --tts > log_table_read_tts.txt 2>&1
+python3 -m scripts.feature_writer.cli table-read projects/01_quiet_title_cinemas --episode 1 --tts > log_table_read_higgs3.txt 2>&1
 
-Generate set spec:
+python3 -m scripts.feature_writer.cli table-read projects/01_quiet_title_cinemas \
+  --episode 1 \
+  --tts \
+  --engine gemini \
+  --from-cue-sheet projects/01_quiet_title_cinemas/exports/table_read/ep01_table_read.json \
+  --out-dir projects/01_quiet_title_cinemas/exports/table_read_gemini \
+  --max-cost-usd 1.00 > log.txt 2>&1
+
+Generate set spec (Note: Limited series uses existing sets):
 npx tsx scripts/generator/cli.ts compile-set-spec \
-  projects/compliments_of_the_house_v4/exports/episodes/ep01.nss.md \
-  projects/compliments_of_the_house_v4/exports/episodes/ep02.nss.md \
-  projects/compliments_of_the_house_v4/exports/episodes/ep03.nss.md \
-  projects/compliments_of_the_house_v4/exports/episodes/ep04.nss.md \
-  projects/compliments_of_the_house_v4/exports/episodes/ep05.nss.md \
-  projects/compliments_of_the_house_v4/exports/episodes/ep06.nss.md \
+  projects/slate_01_hybrid/exports/episodes/ep01.nss.md \
+  projects/slate_01_hybrid/exports/episodes/ep02.nss.md \
+  projects/slate_01_hybrid/exports/episodes/ep03.nss.md \
+  projects/slate_01_hybrid/exports/episodes/ep04.nss.md \
+  projects/slate_01_hybrid/exports/episodes/ep05.nss.md \
+  projects/slate_01_hybrid/exports/episodes/ep06.nss.md \
   -o output/set_spec.json > log.txt 2>&1
 
 Create Blender set from set spec:
@@ -1589,7 +1600,7 @@ done
 
 Update scripts:
 python3 -m scripts.feature_writer.cli sync-set-ids \
-  projects/compliments_of_the_house_v4 \
+  projects/slate_01_hybrid \
   --set-spec output/set_spec.json
 
 Director pipeline:
@@ -1602,8 +1613,8 @@ Because `ep01.nss.md`–`ep06.nss.md` include `== SERIES ==` (`series_id: compli
 1. **Generate the shotlist** *(next step)*:
    ```bash
 npx tsx src/cli.ts director shotlist \
-  -i projects/compliments_of_the_house_v4/exports/episodes/ep01.nss.md \
-  --movie-id compliments_v4_ep01 \
+  -i projects/01_quiet_title_cinemas/exports/episodes/ep01.nss.md \
+  --movie-id quiet_title_ep01 \
   --provider gemini \
   > log.txt 2>&1
    ```
