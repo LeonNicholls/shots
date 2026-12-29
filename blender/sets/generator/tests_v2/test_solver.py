@@ -2511,6 +2511,43 @@ class TestSolver(unittest.TestCase):
         self.assertGreater(bunk.location_xyz[0], 0.95)
         self.assertTrue(any("Aligned wall-anchored bunk 'bunk_bed'" in f for f in res.auto_fixes))
 
+    def test_high_back_office_chair_not_crushed_to_90cm(self) -> None:
+        raw = {
+            "set_id": "office_chair_cap_test",
+            "room": {"dimensions_m": [6.0, 6.0, 3.0], "ceiling_type": "flat"},
+            "openings": [{"id": "door_s", "kind": "door", "wall": "south", "offset_along_m": 0.0}],
+            "placements": [
+                {
+                    "id": "officer_chair",
+                    "label": "Desk officer swivel chair",
+                    "role": "furniture",
+                    "asset_id": "office_chair.glb",
+                    "target_dims_m": [0.66, 0.66, 1.20],
+                    "anchor": {"mode": "floor", "x_m": -1.0, "y_m": 0.5, "facing": "south"},
+                },
+                {
+                    "id": "huge_office_chair",
+                    "label": "Oversized executive chair",
+                    "role": "furniture",
+                    "asset_id": "office_chair.glb",
+                    "target_dims_m": [0.90, 0.90, 1.60],
+                    "anchor": {"mode": "floor", "x_m": 1.0, "y_m": 0.5, "facing": "south"},
+                },
+            ],
+            "action_zones": [],
+            "lighting": {"preset": "office_day", "time_of_day": "day", "contrast_ratio": "balanced"},
+        }
+        bp, errs = parse_blueprint(raw)
+        self.assertEqual(errs, [])
+        assert bp is not None
+        res = solve_blueprint(bp, catalog=self.catalog)
+        self.assertEqual(res.hard_errors, [])
+        assert res.solved is not None
+        by_id = {p.id: p for p in res.solved.placements}
+        self.assertAlmostEqual(by_id["officer_chair"].dims_m[2], 1.20, places=2)
+        self.assertAlmostEqual(by_id["huge_office_chair"].dims_m[2], 1.18, places=2)
+        self.assertTrue(any("Capped oversized furniture 'huge_office_chair'" in f and "1.18m" in f for f in res.auto_fixes))
+
 
 if __name__ == "__main__":
     unittest.main()

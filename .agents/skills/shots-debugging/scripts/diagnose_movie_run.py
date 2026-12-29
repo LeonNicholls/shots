@@ -98,9 +98,10 @@ def diagnose(movie_dir: Path, target_shot: Optional[str] = None) -> int:
         qa_shots = setup_qa.get("shots", [])
         failed_setup = [
             s for s in qa_shots
-            if s.get("status", "PASS") != "PASS"
+            if str(s.get("status") or "PASS").upper() not in ("PASS", "REMEDIATED")
             or not all((s.get("checks") or {}).values())
             or s.get("errors")
+            or s.get("issues")
         ]
         print(f"[Phase 2: Blender Setup QA] {len(qa_shots)} shots inspected, {len(failed_setup)} flagged")
         for s in failed_setup:
@@ -108,7 +109,7 @@ def diagnose(movie_dir: Path, target_shot: Optional[str] = None) -> int:
             if target_shot and _normalize_shot_id(sid) != _normalize_shot_id(target_shot):
                 continue
             failed_checks = [k for k, v in (s.get("checks") or {}).items() if not v]
-            notes = s.get("remediation_notes") or s.get("errors") or s.get("warnings") or []
+            notes = list(s.get("issues") or []) + list(s.get("errors") or []) + list(s.get("remediation_notes") or []) + list(s.get("warnings") or [])
             warnings.append(f"[Setup QA: {sid}] status={s.get('status')} failed_checks={failed_checks} notes={notes}")
 
     # 3. Check 1-to-1 Synchronization between director_sequence.json and render_manifest.json

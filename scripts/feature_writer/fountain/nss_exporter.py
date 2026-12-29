@@ -8,7 +8,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from ..engine.set_catalog import TIER_ORDER, VALID_UPGRADE_TIERS, get_set_readiness_tier, tier_needs_upgrade
+from ..engine.set_catalog import (
+    TIER_ORDER,
+    VALID_UPGRADE_TIERS,
+    catalog_usable_zones,
+    get_set_readiness_tier,
+    tier_needs_upgrade,
+)
 from ..fountain.ast_types import ActionBlock, DialogueBlock, FountainDocument, SceneNode
 from ..fountain.parser import map_scenes_to_episodes
 from ..state.schemas import (
@@ -92,23 +98,7 @@ _NON_PHYSICAL_ACTOR_SUFFIX_RE = re.compile(
 )
 
 
-def _catalog_usable_zones(entry: dict[str, Any] | None) -> list[str]:
-    if not isinstance(entry, dict):
-        return []
-    out: list[str] = []
-    seen: set[str] = set()
-    for z in entry.get("action_zones") or []:
-        if not isinstance(z, dict) or not z.get("name"):
-            continue
-        raw_name = str(z["name"]).strip()
-        low = raw_name.lower()
-        if low.startswith(("anchor_cam_", "anchor_target_")) or low.endswith("_anchor_zone"):
-            continue
-        zid = _clean_zone_id(raw_name, fallback="")
-        if zid and zid not in seen:
-            seen.add(zid)
-            out.append(zid)
-    return out
+_catalog_usable_zones = catalog_usable_zones
 
 
 def _resolve_authoritative_set_and_zones(
@@ -184,6 +174,14 @@ def _resolve_authoritative_set_and_zones(
     cat_zones = _catalog_usable_zones(cat_entry)
     if reassigned and cat_zones:
         base_zones = list(cat_zones)
+    elif _is_locked_catalog_set(loc_rec, cat_entry) and rec_zones:
+        cat_zone_set = set(cat_zones)
+        clean_rec = [_clean_zone_id(z, fallback="") for z in rec_zones if str(z).strip()]
+        if any(z not in cat_zone_set for z in clean_rec):
+            valid_rec = list(dict.fromkeys(z for z in clean_rec if z in cat_zone_set))
+            base_zones = list(dict.fromkeys([*valid_rec, *cat_zones]))
+        else:
+            base_zones = list(dict.fromkeys(clean_rec))
     elif rec_zones:
         base_zones = list(rec_zones)
     elif cat_zones:
@@ -192,6 +190,270 @@ def _resolve_authoritative_set_and_zones(
         base_zones = []
 
     return set_id, cat_entry, base_zones
+
+
+def _is_locked_catalog_set(
+    loc_rec: LocationRecord | None,
+    cat_entry: dict[str, Any] | None,
+) -> bool:
+    """Return True when a location is explicitly bound to a modern catalog standing set with usable ActionZones."""
+    return (
+        loc_rec is not None
+        and bool(loc_rec.nss_set_id.strip())
+        and cat_entry is not None
+        and get_set_readiness_tier(cat_entry) == "modern"
+        and bool(_catalog_usable_zones(cat_entry))
+    )
+
+
+_ZONE_REMAP_BUCKETS: tuple[tuple[set[str], set[str]], ...] = (
+    ({"intake", "counter", "desk", "reception", "officer", "clerk"}, {"counter", "desk", "officer", "public"}),
+    ({"bench", "waiting", "chair", "seat", "booth", "sofa", "stool"}, {"waiting", "chair", "seat", "sofa", "booth", "stool"}),
+    ({"threshold", "door", "alcove", "entry", "entrance", "corridor", "hall", "foyer", "exit"}, {"door", "entry", "staff", "threshold", "curtain", "foyer"}),
+    ({"bar", "tap", "well", "behind", "register", "tavern"}, {"bar", "behind", "stool"}),
+    ({"window", "overlook", "glass"}, {"window", "overlook"}),
+    ({"screen", "presenter", "board", "bulletin"}, {"screen", "presenter", "bulletin", "board"}),
+)
+
+
+def _remap_zone_to_catalog(
+    raw_zone: str,
+    cat_zone_specs: list[dict[str, Any]],
+    *,
+    furniture_hint: str = "",
+    preferred_posture: str | None = None,
+) -> str:
+    """Deterministically remap an invented/non-catalog zone ID to the closest real catalog zone."""
+    if not cat_zone_specs:
+        return _clean_zone_id(raw_zone)
+    clean_raw = _clean_zone_id(raw_zone, fallback="")
+    by_id = {str(z["id"]): z for z in cat_zone_specs}
+    if clean_raw in by_id:
+        return clean_raw
+
+    src_toks = set(re.findall(r"[a-z0-9]+", f"{clean_raw.replace('_', ' ')} {furniture_hint}".lower())) - {"zone", "at", "the", "and", "with"}
+    best_id = ""
+    best_score = -1
+    norm_pref = _normalize_posture(preferred_posture) if preferred_posture else None
+    pref_bucket = (
+        "seated"
+        if norm_pref == "seated"
+        else ("standing" if norm_pref in {"standing", "leaning", "crouching"} else None)
+    )
+
+    for z in cat_zone_specs:
+        zid = str(z["id"])
+        z_toks = set(re.findall(r"[a-z0-9]+", f"{zid.replace('_', ' ')} {z.get('furniture', '')}".lower())) - {"zone", "at", "the", "and", "with"}
+        score = len(src_toks & z_toks) * 4
+        for s_keys, t_keys in _ZONE_REMAP_BUCKETS:
+            if (src_toks & s_keys) and (z_toks & t_keys):
+                score += 5
+        z_posture = _normalize_posture(z.get("posture"))
+        if pref_bucket and (
+            (pref_bucket == "seated" and z_posture == "seated")
+            or (pref_bucket == "standing" and z_posture != "seated")
+        ):
+            score += 1
+        if score > best_score:
+            best_score = score
+            best_id = zid
+
+    if best_id and best_score > 0:
+        return best_id
+    if pref_bucket:
+        for z in cat_zone_specs:
+            zp = _normalize_posture(z.get("posture"))
+            if (pref_bucket == "seated" and zp == "seated") or (pref_bucket == "standing" and zp != "seated"):
+                return str(z["id"])
+    return str(cat_zone_specs[0]["id"])
+
+
+def _build_locked_zone_remap(
+    cat_zone_specs: list[dict[str, Any]],
+    enrich_zones: list[Any],
+    enrich_beats: list[Any],
+    enrich_props: list[Any],
+) -> dict[str, str]:
+    """Build a remap table from any non-catalog zone IDs in enrichment payloads to catalog zones."""
+    cat_zone_set = {str(z["id"]) for z in cat_zone_specs}
+    furn_hints: dict[str, str] = {}
+    posture_hints: dict[str, str] = {}
+    raw_candidates: list[str] = []
+    for ez in enrich_zones:
+        if isinstance(ez, dict):
+            zid = _extract_zone_id(ez)
+            if zid and zid not in cat_zone_set:
+                raw_candidates.append(zid)
+                if ez.get("furniture"):
+                    furn_hints[zid] = str(ez["furniture"])
+                if ez.get("posture"):
+                    posture_hints[zid] = str(ez["posture"])
+    for b in enrich_beats:
+        if not isinstance(b, dict):
+            continue
+        for blk in b.get("blocking") or []:
+            if isinstance(blk, dict) and blk.get("zone"):
+                zid = _clean_zone_id(str(blk["zone"]), fallback="")
+                if zid and zid not in cat_zone_set:
+                    raw_candidates.append(zid)
+                    if blk.get("posture") and zid not in posture_hints:
+                        posture_hints[zid] = str(blk["posture"])
+    for ep in enrich_props:
+        if isinstance(ep, dict) and ep.get("placement"):
+            m_pl = re.search(r"\{([a-zA-Z0-9_]+)\}", str(ep["placement"]))
+            if m_pl:
+                zid = _clean_zone_id(m_pl.group(1), fallback="")
+                if zid and zid not in cat_zone_set:
+                    raw_candidates.append(zid)
+    remap: dict[str, str] = {}
+    for zid in dict.fromkeys(raw_candidates):
+        remap[zid] = _remap_zone_to_catalog(
+            zid,
+            cat_zone_specs,
+            furniture_hint=furn_hints.get(zid, ""),
+            preferred_posture=posture_hints.get(zid),
+        )
+    return remap
+
+
+def _rewrite_surface_placement_zone(raw_placement: str, zone_remap: dict[str, str]) -> str:
+    if not zone_remap or not raw_placement:
+        return raw_placement
+    m_pl = re.search(r"surface\(\s*\{?([a-zA-Z0-9_]+)\}?\s*\)", raw_placement)
+    if not m_pl:
+        return raw_placement
+    raw_z = _clean_zone_id(m_pl.group(1), fallback="")
+    mapped = zone_remap.get(raw_z)
+    if not mapped:
+        return raw_placement
+    return f"surface({{{mapped}}})"
+
+
+def _compute_actor_first_appearance_el(
+    scene: SceneNode,
+    on_cam_cues: list[str],
+    char_map: dict[str, str],
+    world_state: WorldState | None = None,
+) -> dict[str, int]:
+    """Return the earliest scene element index where each on-camera cue physically appears."""
+    tokens_by_cue: dict[str, list[str]] = {}
+    for cue in on_cam_cues:
+        toks: list[str] = []
+        seen_t: set[str] = set()
+
+        def _add_tok(raw: str) -> None:
+            clean = str(raw or "").strip()
+            if len(clean) >= 3 and clean.lower() not in seen_t:
+                seen_t.add(clean.lower())
+                toks.append(clean)
+
+        for raw_sp, mapped_cue in char_map.items():
+            if mapped_cue == cue:
+                _add_tok(raw_sp)
+                for part in re.split(r"[^A-Za-z]+", raw_sp):
+                    if len(part) >= 3:
+                        _add_tok(part)
+        if world_state and world_state.entities.characters:
+            resolved = world_state.entities.resolve_alias(cue.replace("_", " "))
+            rec = world_state.entities.characters.get(resolved)
+            if rec is None:
+                for cand_sp, mapped_cue in char_map.items():
+                    if mapped_cue == cue:
+                        res2 = world_state.entities.resolve_alias(cand_sp)
+                        rec = world_state.entities.characters.get(res2)
+                        if rec is not None:
+                            break
+            if rec is not None:
+                _add_tok(rec.name)
+                for alias in rec.aliases:
+                    _add_tok(alias)
+                first_tok = next((t for t in re.split(r"[^A-Za-z]+", rec.name or "") if len(t) >= 3), "")
+                if first_tok:
+                    _add_tok(first_tok)
+        for part in cue.split("_"):
+            if len(part) >= 3:
+                _add_tok(part)
+        tokens_by_cue[cue] = toks
+
+    first_el: dict[str, int] = {}
+    for el_idx, el in enumerate(scene.elements):
+        if isinstance(el, DialogueBlock):
+            d_cue = char_map.get(el.character, _to_upper_id(el.character))
+            if d_cue in tokens_by_cue and d_cue not in first_el:
+                first_el[d_cue] = el_idx
+        elif isinstance(el, ActionBlock):
+            text = el.text
+            for cue in on_cam_cues:
+                if cue in first_el:
+                    continue
+                for tok in tokens_by_cue.get(cue, []):
+                    for m in re.finditer(rf"\b{re.escape(tok)}\b", text, re.IGNORECASE):
+                        tail = text[m.end() : m.end() + 24]
+                        if _NON_PHYSICAL_ACTOR_SUFFIX_RE.match(tail):
+                            continue
+                        first_el[cue] = el_idx
+                        break
+                    if cue in first_el:
+                        break
+    return {cue: first_el.get(cue, 0) for cue in on_cam_cues}
+
+
+def _decollide_beat_blocking(
+    beat_state: dict[str, tuple[str, str]],
+    zone_specs: list[dict[str, Any]],
+    priority_order: list[str],
+    *,
+    seed_offset: int = 0,
+) -> dict[str, tuple[str, str]]:
+    """Assign distinct zones to co-present actors in a beat when enough zones exist."""
+    if not beat_state or len(zone_specs) < 2:
+        return dict(beat_state)
+    z_by_id = {str(z["id"]): z for z in zone_specs}
+    ordered_cues = list(dict.fromkeys([c for c in priority_order if c in beat_state] + list(beat_state.keys())))
+    out: dict[str, tuple[str, str]] = {}
+    used_zones: set[str] = set()
+    n_zones = len(zone_specs)
+
+    for cue in ordered_cues:
+        cur_z, cur_p = beat_state[cue]
+        cur_p_norm = _normalize_posture(cur_p)
+        if cur_z not in used_zones and cur_z in z_by_id:
+            out[cue] = (cur_z, cur_p_norm)
+            used_zones.add(cur_z)
+            continue
+
+        unused_indices = [
+            (seed_offset + offset) % n_zones
+            for offset in range(n_zones)
+            if str(zone_specs[(seed_offset + offset) % n_zones]["id"]) not in used_zones
+        ]
+        if not unused_indices:
+            out[cue] = (cur_z, cur_p_norm)
+            continue
+
+        want_seated = cur_p_norm == "seated"
+        chosen_spec = None
+        for idx in unused_indices:
+            cand = zone_specs[idx]
+            cand_seated = _normalize_posture(cand.get("posture")) == "seated"
+            if cand_seated == want_seated:
+                chosen_spec = cand
+                break
+        if chosen_spec is None:
+            chosen_spec = zone_specs[unused_indices[0]]
+
+        new_z = str(chosen_spec["id"])
+        new_z_posture = _normalize_posture(chosen_spec.get("posture"))
+        if want_seated and new_z_posture != "seated":
+            new_p = new_z_posture
+        elif not want_seated and new_z_posture == "seated":
+            new_p = "seated"
+        else:
+            new_p = cur_p_norm
+        out[cue] = (new_z, new_p)
+        used_zones.add(new_z)
+
+    return out
 
 
 def _sanitize_prose_for_nss(
@@ -528,14 +790,33 @@ def _infer_zone_posture_and_furniture(zone_id: str) -> tuple[str, str]:
     return "standing", f"clear standing floor space at {zone_id.replace('_', ' ')}"
 
 
-def _format_zone_dicts(zones: list[str], overrides: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+def _format_zone_dicts(
+    zones: list[str],
+    overrides: list[dict[str, Any]] | None = None,
+    *,
+    cat_entry: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    cat_posture_by_id: dict[str, str] = {}
+    if isinstance(cat_entry, dict):
+        for az in cat_entry.get("action_zones") or []:
+            if not isinstance(az, dict) or not az.get("name"):
+                continue
+            az_id = _clean_zone_id(str(az["name"]), fallback="")
+            if not az_id:
+                continue
+            tags = [str(t).lower() for t in (az.get("archetype_tags") or [])]
+            if any("sit" in t or "seat" in t for t in tags):
+                cat_posture_by_id[az_id] = "seated"
+            elif any("stand" in t for t in tags):
+                cat_posture_by_id[az_id] = "standing"
+
     by_id: dict[str, dict[str, Any]] = {}
     for z in zones:
         zid = _clean_zone_id(z)
         inf_posture, inf_furn = _infer_zone_posture_and_furniture(zid)
         by_id[zid] = {
             "id": zid,
-            "posture": inf_posture,
+            "posture": cat_posture_by_id.get(zid, inf_posture),
             "furniture": inf_furn,
         }
     for item in overrides or []:
@@ -545,11 +826,12 @@ def _format_zone_dicts(zones: list[str], overrides: list[dict[str, Any]] | None 
         if not zid:
             continue
         inf_posture, inf_furn = _infer_zone_posture_and_furniture(zid)
+        default_posture = cat_posture_by_id.get(zid, inf_posture)
         raw_posture = item.get("posture")
         raw_furn = str(item.get("furniture") or "").strip()
         entry: dict[str, Any] = {
             "id": zid,
-            "posture": _normalize_posture(raw_posture) if raw_posture else inf_posture,
+            "posture": _normalize_posture(raw_posture) if raw_posture else default_posture,
             "furniture": raw_furn or inf_furn,
         }
         if item.get("facing"):
@@ -812,6 +1094,7 @@ def _synthesize_kinetic_beats_for_scene(
     *,
     beat_prefix: str = "",
     seed_offset: int = 0,
+    world_state: WorldState | None = None,
 ) -> list[dict[str, Any]]:
     """Deterministically split a scene into 1-3 kinetic NSS beats from action movement & speaker pairings."""
     n_el = len(scene.elements)
@@ -819,6 +1102,7 @@ def _synthesize_kinetic_beats_for_scene(
         zone_specs = [{"id": "main_zone", "posture": "standing", "furniture": "main floor"}]
     z_by_id = {str(z["id"]): z for z in zone_specs}
     z_ids = [str(z["id"]) for z in zone_specs]
+    first_el_by_cue = _compute_actor_first_appearance_el(scene, on_cam_cues, char_map, world_state)
 
     # Pick beat anchor indices: opening (0), mid-escalation (~38%), and reversal/button (~72%) when long enough
     anchors: list[int] = [0]
@@ -887,13 +1171,17 @@ def _synthesize_kinetic_beats_for_scene(
                             new_p = p_ovr or (default_z_posture if new_z != prev_z else prev_p)
                             cur_state[cue] = (new_z, _normalize_posture(new_p))
 
+        active_cues = [c for c in on_cam_cues if first_el_by_cue.get(c, 0) < max(end_idx, start_idx + 1)]
+        if not active_cues and on_cam_cues:
+            active_cues = [on_cam_cues[0]]
+
         # Ensure at least one motivated kinetic shift on beat >= 2 when multiple zones exist
         if b_num >= 2 and len(z_ids) >= 2 and beats_out:
             prev_map = beats_out[-1]["_state_snapshot"]
-            if all(cur_state[c] == prev_map[c] for c in on_cam_cues):
-                mover = seg_speakers[0] if seg_speakers else on_cam_cues[(b_num - 1) % len(on_cam_cues)]
+            if all(cur_state[c] == prev_map.get(c) for c in active_cues):
+                mover = seg_speakers[0] if (seg_speakers and seg_speakers[0] in active_cues) else active_cues[(b_num - 1) % len(active_cues)]
                 cur_z, cur_p = cur_state[mover]
-                partner = seg_speakers[1] if len(seg_speakers) >= 2 else (on_cam_cues[0] if mover != on_cam_cues[0] else on_cam_cues[-1])
+                partner = seg_speakers[1] if (len(seg_speakers) >= 2 and seg_speakers[1] in active_cues) else (active_cues[0] if mover != active_cues[0] else active_cues[-1])
                 partner_z = cur_state.get(partner, (cur_z, cur_p))[0]
                 # Flank adjacent to partner's zone or advance to next station zone
                 alt_zones = [zid for zid in z_ids if zid != cur_z]
@@ -901,8 +1189,17 @@ def _synthesize_kinetic_beats_for_scene(
                 next_p = "standing" if (b_num == 2 or cur_p == "seated") else str(z_by_id[next_z].get("posture") or "standing")
                 cur_state[mover] = (next_z, _normalize_posture(next_p))
 
-        axis_cues = seg_speakers[:2]
-        for cue in on_cam_cues:
+        active_state = _decollide_beat_blocking(
+            {c: cur_state[c] for c in active_cues},
+            zone_specs,
+            priority_order=list(dict.fromkeys([c for c in seg_speakers if c in active_cues] + active_cues)),
+            seed_offset=seed_offset,
+        )
+        for c, st in active_state.items():
+            cur_state[c] = st
+
+        axis_cues = [c for c in seg_speakers if c in active_cues][:2]
+        for cue in active_cues:
             if len(axis_cues) >= 2:
                 break
             if cue not in axis_cues:
@@ -910,14 +1207,14 @@ def _synthesize_kinetic_beats_for_scene(
 
         bid_core = f"beat_{b_num}"
         full_bid = f"{beat_prefix}_{bid_core}" if beat_prefix else bid_core
-        blk_lines = [f"    @{cue}: {{{cur_state[cue][0]}}} {cur_state[cue][1]}" for cue in on_cam_cues]
+        blk_lines = [f"    @{cue}: {{{cur_state[cue][0]}}} {cur_state[cue][1]}" for cue in active_cues]
         beats_out.append(
             {
                 "beat_id": _clean_zone_id(full_bid, fallback=bid_core),
                 "start_element_index": start_idx,
                 "blocking": blk_lines,
                 "cues": axis_cues,
-                "_state_snapshot": dict(cur_state),
+                "_state_snapshot": dict(active_state),
             }
         )
 
@@ -1151,35 +1448,62 @@ def export_scene_to_nss(
     enrich_zones = list((scene_enrichment or {}).get("zones") or [])
     enrich_props = list((scene_enrichment or {}).get("props") or [])
     enrich_beats = list((scene_enrichment or {}).get("beats") or [])
+    locked_cat_zones = _catalog_usable_zones(cat_entry) if _is_locked_catalog_set(loc_rec, cat_entry) else []
+    zone_remap: dict[str, str] = {}
 
-    # Collect zones introduced by scene enrichment (zone definitions, blocking, prop placements)
-    scene_introduced_zones: list[str] = []
-    for ez in enrich_zones:
-        zid = _extract_zone_id(ez)
-        if zid and zid not in scene_introduced_zones:
-            scene_introduced_zones.append(zid)
-    for b in enrich_beats:
-        if not isinstance(b, dict):
-            continue
-        for blk in b.get("blocking") or []:
-            if isinstance(blk, dict) and blk.get("zone"):
-                zid = _clean_zone_id(str(blk["zone"]), fallback="")
-                if zid and zid not in scene_introduced_zones:
-                    scene_introduced_zones.append(zid)
-    for ep in enrich_props:
-        if isinstance(ep, dict) and ep.get("placement"):
-            m_pl = re.search(r"\{([a-zA-Z0-9_]+)\}", str(ep["placement"]))
-            if m_pl:
-                zid = _clean_zone_id(m_pl.group(1), fallback="")
-                if zid and zid not in scene_introduced_zones:
-                    scene_introduced_zones.append(zid)
+    if locked_cat_zones:
+        locked_cat_set = set(locked_cat_zones)
+        clean_base = [_clean_zone_id(z, fallback="") for z in base_zones if str(z).strip()]
+        valid_base = list(dict.fromkeys(z for z in clean_base if z in locked_cat_set))
+        base_zones = list(dict.fromkeys([*valid_base, *locked_cat_zones]))
+        cat_zone_specs = _format_zone_dicts(base_zones, cat_entry=cat_entry)
+        zone_remap = _build_locked_zone_remap(cat_zone_specs, enrich_zones, enrich_beats, enrich_props)
+        valid_enrich_zones = [ez for ez in enrich_zones if isinstance(ez, dict) and _extract_zone_id(ez) in locked_cat_set]
+        all_zone_specs = _format_zone_dicts(base_zones, valid_enrich_zones, cat_entry=cat_entry)
+        scene_introduced_zones = [
+            zid
+            for z in (
+                [_extract_zone_id(ez) for ez in valid_enrich_zones]
+                + [
+                    zone_remap.get(_clean_zone_id(str(blk["zone"]), fallback=""), _clean_zone_id(str(blk["zone"]), fallback=""))
+                    for b in enrich_beats
+                    if isinstance(b, dict)
+                    for blk in (b.get("blocking") or [])
+                    if isinstance(blk, dict) and blk.get("zone")
+                ]
+            )
+            if (zid := z) and zid in locked_cat_set
+        ]
+        scene_introduced_zones = list(dict.fromkeys(scene_introduced_zones))
+    else:
+        # Collect zones introduced by scene enrichment (zone definitions, blocking, prop placements)
+        scene_introduced_zones = []
+        for ez in enrich_zones:
+            zid = _extract_zone_id(ez)
+            if zid and zid not in scene_introduced_zones:
+                scene_introduced_zones.append(zid)
+        for b in enrich_beats:
+            if not isinstance(b, dict):
+                continue
+            for blk in b.get("blocking") or []:
+                if isinstance(blk, dict) and blk.get("zone"):
+                    zid = _clean_zone_id(str(blk["zone"]), fallback="")
+                    if zid and zid not in scene_introduced_zones:
+                        scene_introduced_zones.append(zid)
+        for ep in enrich_props:
+            if isinstance(ep, dict) and ep.get("placement"):
+                m_pl = re.search(r"\{([a-zA-Z0-9_]+)\}", str(ep["placement"]))
+                if m_pl:
+                    zid = _clean_zone_id(m_pl.group(1), fallback="")
+                    if zid and zid not in scene_introduced_zones:
+                        scene_introduced_zones.append(zid)
 
-    for zid in scene_introduced_zones:
-        if zid not in base_zones:
-            base_zones.append(zid)
-    if not base_zones:
-        base_zones = ["main_zone"]
-    all_zone_specs = _format_zone_dicts(base_zones, enrich_zones)
+        for zid in scene_introduced_zones:
+            if zid not in base_zones:
+                base_zones.append(zid)
+        if not base_zones:
+            base_zones = ["main_zone"]
+        all_zone_specs = _format_zone_dicts(base_zones, enrich_zones, cat_entry=cat_entry)
     valid_zone_ids = {z["id"] for z in all_zone_specs}
     primary_zone = (
         scene_introduced_zones[0]
@@ -1189,16 +1513,53 @@ def export_scene_to_nss(
 
     # Gather speaking + silent action-referenced on-camera characters (canonical alias deduplication)
     speakers = list(scene.speaking_characters())
+    offscreen_ext_re = re.compile(
+        r"\b(?:V\.?O\.?|O\.?S\.?|O\.?C\.?|VOICE[- ]?OVER|OFF[- ]?SCREEN)\b",
+        re.IGNORECASE,
+    )
+    scene_action_text = "\n".join(
+        el.text for el in scene.elements if isinstance(el, ActionBlock)
+    )
+    scene_offscreen_speakers: set[str] = set()
+    for sp in speakers:
+        dlg_blocks = [
+            el for el in scene.elements if isinstance(el, DialogueBlock) and el.character == sp
+        ]
+        if not dlg_blocks or not all(
+            bool(el.extension and offscreen_ext_re.search(el.extension))
+            for el in dlg_blocks
+        ):
+            continue
+        sp_tokens = [sp.strip(), sp.strip().replace(" ", "_")]
+        first_token = sp.strip().split()[0] if sp.strip().split() else ""
+        if len(first_token) >= 3 and first_token.upper() not in {"THE", "MAN", "WOMAN", "VOICE"}:
+            sp_tokens.append(first_token)
+        if not any(
+            re.search(r"\b" + re.escape(tok) + r"\b", scene_action_text, re.IGNORECASE)
+            for tok in sp_tokens
+            if tok
+        ):
+            scene_offscreen_speakers.add(sp)
     seen_sp_upper = {s.strip().upper() for s in speakers}
     seen_sp_resolved = (
         {world_state.entities.resolve_alias(s) for s in speakers}
         if world_state
         else set()
     )
+    offscreen_sp_upper = {s.strip().upper() for s in scene_offscreen_speakers}
+    offscreen_sp_resolved = (
+        {world_state.entities.resolve_alias(s) for s in scene_offscreen_speakers}
+        if world_state
+        else set()
+    )
     for inferred in _infer_silent_scene_actors(scene, world_state):
         inf_up = inferred.strip().upper()
         inf_res = world_state.entities.resolve_alias(inferred) if world_state else inf_up
-        if inf_up in seen_sp_upper or (world_state and inf_res in seen_sp_resolved):
+        if (
+            inf_up in seen_sp_upper
+            or inf_up in offscreen_sp_upper
+            or (world_state and (inf_res in seen_sp_resolved or inf_res in offscreen_sp_resolved))
+        ):
             continue
         speakers.append(inferred)
         seen_sp_upper.add(inf_up)
@@ -1217,7 +1578,7 @@ def export_scene_to_nss(
             rec = world_state.entities.characters.get(resolved)
             if rec:
                 resolved_char_to_cue[resolved] = cid
-        pres = rec.presence if rec is not None else "on_camera"
+        pres = rec.presence if rec is not None else ("voice_only" if sp in scene_offscreen_speakers else "on_camera")
         if pres in {"voice_only", "voiceover"}:
             voice_only_cues.add(cid)
         fields: dict[str, str] = {}
@@ -1258,8 +1619,9 @@ def export_scene_to_nss(
             prompt = str(ep.get("prompt") or safe_pid.replace("_", " ").lower()).strip()
             if len(prompt) < 5:
                 prompt = f"feature prop {prompt}"
+            raw_placement = _rewrite_surface_placement_zone(str(ep.get("placement") or ""), zone_remap)
             placement = _validate_prop_placement(
-                str(ep.get("placement") or ""),
+                raw_placement,
                 valid_zone_ids=valid_zone_ids,
                 valid_chars=on_camera_set,
                 default_zone=primary_zone,
@@ -1317,17 +1679,26 @@ def export_scene_to_nss(
     # Render scene body FIRST so we know exact referenced props & zones (avoids W001 / W006)
     beats_by_el: dict[int, list[dict[str, Any]]] = {}
     used_beats: list[dict[str, Any]] = []
-    carry_state_single: dict[str, tuple[str, str]] = {
-        cue: (all_zone_specs[idx % len(all_zone_specs)]["id"], all_zone_specs[idx % len(all_zone_specs)]["posture"])
-        for idx, cue in enumerate(on_camera_cues)
-    }
-    for b_idx, b in enumerate(enrich_beats, start=1):
-        if not isinstance(b, dict):
-            continue
+    first_el_by_cue_single = _compute_actor_first_appearance_el(scene, on_camera_cues, char_map, world_state)
+    carry_state_single: dict[str, tuple[str, str]] = {}
+    indexed_single_beats = sorted(
+        [
+            (
+                min(max(0, int(b.get("start_element_index") or 0)), max(0, len(scene.elements) - 1)),
+                b_idx,
+                b,
+            )
+            for b_idx, b in enumerate(enrich_beats, start=1)
+            if isinstance(b, dict)
+        ],
+        key=lambda item: (item[0], item[1]),
+    )
+    for pos_b, (start_el, b_idx, b) in enumerate(indexed_single_beats):
+        end_el = next(
+            (s_next for s_next, _, _ in indexed_single_beats[pos_b + 1 :] if s_next > start_el),
+            len(scene.elements),
+        )
         bid = _clean_zone_id(str(b.get("beat_id") or f"beat_{b_idx}"), fallback=f"beat_{b_idx}")
-        start_el = max(0, int(b.get("start_element_index") or 0))
-        if start_el >= len(scene.elements):
-            start_el = max(0, len(scene.elements) - 1)
         seen_in_beat: list[str] = []
         for blk in b.get("blocking") or []:
             if not isinstance(blk, dict):
@@ -1336,20 +1707,44 @@ def export_scene_to_nss(
             cue = _resolve_cue_for_actor(raw_c, char_decls, world_state, resolved_char_to_cue)
             if not cue or cue in voice_only_cues:
                 continue
-            z_id = _clean_zone_id(str(blk.get("zone") or primary_zone), fallback=primary_zone)
+            raw_z = _clean_zone_id(str(blk.get("zone") or primary_zone), fallback=primary_zone)
+            z_id = zone_remap.get(raw_z, raw_z)
             if z_id not in valid_zone_ids:
                 z_id = primary_zone
             posture = _normalize_posture(blk.get("posture"))
             carry_state_single[cue] = (z_id, posture)
             if cue not in seen_in_beat:
                 seen_in_beat.append(cue)
+        used_now = {z for z, _ in carry_state_single.values()}
+        for idx_c, cue in enumerate(on_camera_cues):
+            if cue in carry_state_single:
+                continue
+            if first_el_by_cue_single.get(cue, 0) < max(end_el, start_el + 1):
+                pref_idx = idx_c % len(all_zone_specs)
+                cand_spec = all_zone_specs[pref_idx]
+                if cand_spec["id"] in used_now:
+                    free = next((zs for zs in all_zone_specs if zs["id"] not in used_now), cand_spec)
+                    cand_spec = free
+                carry_state_single[cue] = (cand_spec["id"], cand_spec["posture"])
+                used_now.add(cand_spec["id"])
+        carry_state_single = _decollide_beat_blocking(
+            carry_state_single,
+            all_zone_specs,
+            priority_order=seen_in_beat + [c for c in on_camera_cues if c in carry_state_single and c not in seen_in_beat],
+        )
         blocking_lines = [
             f"    @{cue}: {{{carry_state_single[cue][0]}}} {carry_state_single[cue][1]}"
             for cue in on_camera_cues
             if cue in carry_state_single
         ]
+        active_axis_cues = [c for c in seen_in_beat if c in carry_state_single]
+        for c in on_camera_cues:
+            if len(active_axis_cues) >= 2:
+                break
+            if c in carry_state_single and c not in active_axis_cues:
+                active_axis_cues.append(c)
         beats_by_el.setdefault(start_el, []).append(
-            {"beat_id": bid, "blocking": blocking_lines, "cues": seen_in_beat or list(on_camera_cues[:2])}
+            {"beat_id": bid, "blocking": blocking_lines, "cues": active_axis_cues}
         )
         used_beats.append(b)
 
@@ -1359,6 +1754,7 @@ def export_scene_to_nss(
             on_camera_cues,
             char_map,
             all_zone_specs,
+            world_state=world_state,
         )
         for sb in synth_beats:
             beats_by_el.setdefault(int(sb["start_element_index"]), []).append(sb)
@@ -1615,6 +2011,8 @@ def export_episode_to_nss(
     anchors = set(canonical_locs.keys())
 
     merged_chars: dict[str, dict[str, str]] = {}
+    episode_on_cam_cues: set[str] = set()
+    episode_offscreen_only_cues: set[str] = set()
     merged_props: dict[str, dict[str, Any]] = {}
     merged_zones: dict[str, dict[str, Any]] = {}
     merged_sets: dict[str, dict[str, Any]] = {}
@@ -1649,13 +2047,25 @@ def export_episode_to_nss(
         enrich_zones = list((enrich or {}).get("zones") or [])
         enrich_props = list((enrich or {}).get("props") or [])
         enrich_beats = list((enrich or {}).get("beats") or [])
-        for ez in enrich_zones:
-            zid = _extract_zone_id(ez)
-            if zid and zid not in base_zones:
-                base_zones.append(zid)
-        if not base_zones:
-            base_zones = ["main_zone"]
-        scene_zone_specs = _format_zone_dicts(base_zones, enrich_zones)
+        locked_cat_zones = _catalog_usable_zones(cat_entry) if _is_locked_catalog_set(loc_rec, cat_entry) else []
+        zone_remap: dict[str, str] = {}
+        if locked_cat_zones:
+            locked_cat_set = set(locked_cat_zones)
+            clean_base = [_clean_zone_id(z, fallback="") for z in base_zones if str(z).strip()]
+            valid_base = list(dict.fromkeys(z for z in clean_base if z in locked_cat_set))
+            base_zones = list(dict.fromkeys([*valid_base, *locked_cat_zones]))
+            cat_zone_specs = _format_zone_dicts(base_zones, cat_entry=cat_entry)
+            zone_remap = _build_locked_zone_remap(cat_zone_specs, enrich_zones, enrich_beats, enrich_props)
+            valid_enrich_zones = [ez for ez in enrich_zones if isinstance(ez, dict) and _extract_zone_id(ez) in locked_cat_set]
+            scene_zone_specs = _format_zone_dicts(base_zones, valid_enrich_zones, cat_entry=cat_entry)
+        else:
+            for ez in enrich_zones:
+                zid = _extract_zone_id(ez)
+                if zid and zid not in base_zones:
+                    base_zones.append(zid)
+            if not base_zones:
+                base_zones = ["main_zone"]
+            scene_zone_specs = _format_zone_dicts(base_zones, enrich_zones, cat_entry=cat_entry)
         valid_zone_ids = {z["id"] for z in scene_zone_specs}
         primary_zone = scene_zone_specs[0]["id"]
         for zs in scene_zone_specs:
@@ -1761,6 +2171,11 @@ def export_episode_to_nss(
             merged_chars.setdefault("ENSEMBLE_LEAD", {"dna": "Lead character standing in the scene space"})
             scene_char_cues = ["ENSEMBLE_LEAD"]
 
+        episode_on_cam_cues.update(
+            c for c in scene_char_cues if c not in voice_only_cues and c not in scene_offscreen_cues
+        )
+        episode_offscreen_only_cues.update(scene_offscreen_cues)
+
         on_cam_cues = [
             c for c in scene_char_cues if c not in voice_only_cues and c not in scene_offscreen_cues
         ] or scene_char_cues
@@ -1779,8 +2194,9 @@ def export_episode_to_nss(
                 prompt = str(ep_item.get("prompt") or safe_pid.replace("_", " ").lower()).strip()
                 if len(prompt) < 5:
                     prompt = f"feature prop {prompt}"
+                raw_placement = _rewrite_surface_placement_zone(str(ep_item.get("placement") or ""), zone_remap)
                 placement = _validate_prop_placement(
-                    str(ep_item.get("placement") or ""),
+                    raw_placement,
                     valid_zone_ids=valid_zone_ids,
                     valid_chars=on_cam_set,
                     default_zone=primary_zone,
@@ -1845,16 +2261,25 @@ def export_episode_to_nss(
         used_beats: list[dict[str, Any]] = []
         visit_idx = set_visit_counts.get(set_const, 0)
         set_visit_counts[set_const] = visit_idx + 1
-        carry_state_ep: dict[str, tuple[str, str]] = {
-            cue: (
-                scene_zone_specs[(visit_idx + idx) % len(scene_zone_specs)]["id"],
-                scene_zone_specs[(visit_idx + idx) % len(scene_zone_specs)]["posture"],
+        first_el_by_cue_ep = _compute_actor_first_appearance_el(scene, on_cam_cues, char_map, world_state)
+        carry_state_ep: dict[str, tuple[str, str]] = {}
+        indexed_ep_beats = sorted(
+            [
+                (
+                    min(max(0, int(b.get("start_element_index") or 0)), max(0, len(scene.elements) - 1)),
+                    b_idx,
+                    b,
+                )
+                for b_idx, b in enumerate(enrich_beats, start=1)
+                if isinstance(b, dict)
+            ],
+            key=lambda item: (item[0], item[1]),
+        )
+        for pos_b, (start_el, b_idx, b) in enumerate(indexed_ep_beats):
+            end_el = next(
+                (s_next for s_next, _, _ in indexed_ep_beats[pos_b + 1 :] if s_next > start_el),
+                len(scene.elements),
             )
-            for idx, cue in enumerate(on_cam_cues)
-        }
-        for b_idx, b in enumerate(enrich_beats, start=1):
-            if not isinstance(b, dict):
-                continue
             raw_bid = str(b.get("beat_id") or f"beat_{b_idx}")
             if raw_bid.lower().startswith(f"ep{episode_num:02d}_ch{ch_pos:02d}_"):
                 bid = _clean_zone_id(raw_bid, fallback=f"ep{episode_num:02d}_ch{ch_pos:02d}_beat_{b_idx}")
@@ -1863,9 +2288,6 @@ def export_episode_to_nss(
                     f"ep{episode_num:02d}_ch{ch_pos:02d}_{raw_bid}",
                     fallback=f"ep{episode_num:02d}_ch{ch_pos:02d}_beat_{b_idx}",
                 )
-            start_el = max(0, int(b.get("start_element_index") or 0))
-            if start_el >= len(scene.elements):
-                start_el = max(0, len(scene.elements) - 1)
             blk_cues: list[str] = []
             raw_axis = str(b.get("axis") or "").strip()
             if "<->" in raw_axis:
@@ -1874,6 +2296,7 @@ def export_episode_to_nss(
                     ax_cue = _resolve_cue_for_actor(ax_p, merged_chars, world_state, resolved_char_to_cue)
                     if ax_cue and ax_cue in on_cam_set and ax_cue not in blk_cues:
                         blk_cues.append(ax_cue)
+            explicit_cues: list[str] = []
             for blk in b.get("blocking") or []:
                 if not isinstance(blk, dict):
                     continue
@@ -1881,19 +2304,46 @@ def export_episode_to_nss(
                 cue = _resolve_cue_for_actor(raw_c, merged_chars, world_state, resolved_char_to_cue)
                 if not cue or cue in voice_only_cues or cue in scene_offscreen_cues:
                     continue
-                z_id = _clean_zone_id(str(blk.get("zone") or primary_zone), fallback=primary_zone)
+                raw_z = _clean_zone_id(str(blk.get("zone") or primary_zone), fallback=primary_zone)
+                z_id = zone_remap.get(raw_z, raw_z)
                 if z_id not in valid_zone_ids:
                     z_id = primary_zone
                 carry_state_ep[cue] = (z_id, _normalize_posture(blk.get("posture")))
+                if cue not in explicit_cues:
+                    explicit_cues.append(cue)
                 if cue not in blk_cues:
                     blk_cues.append(cue)
+            used_now = {z for z, _ in carry_state_ep.values()}
+            for idx_c, cue in enumerate(on_cam_cues):
+                if cue in carry_state_ep:
+                    continue
+                if first_el_by_cue_ep.get(cue, 0) < max(end_el, start_el + 1):
+                    pref_idx = (visit_idx + idx_c) % len(scene_zone_specs)
+                    cand_spec = scene_zone_specs[pref_idx]
+                    if cand_spec["id"] in used_now:
+                        free = next((zs for zs in scene_zone_specs if zs["id"] not in used_now), cand_spec)
+                        cand_spec = free
+                    carry_state_ep[cue] = (cand_spec["id"], cand_spec["posture"])
+                    used_now.add(cand_spec["id"])
+            carry_state_ep = _decollide_beat_blocking(
+                carry_state_ep,
+                scene_zone_specs,
+                priority_order=explicit_cues + [c for c in on_cam_cues if c in carry_state_ep and c not in explicit_cues],
+                seed_offset=visit_idx,
+            )
             blk_lines = [
                 f"    @{cue}: {{{carry_state_ep[cue][0]}}} {carry_state_ep[cue][1]}"
                 for cue in on_cam_cues
                 if cue in carry_state_ep
             ]
+            active_axis_cues = [c for c in blk_cues if c in carry_state_ep]
+            for c in on_cam_cues:
+                if len(active_axis_cues) >= 2:
+                    break
+                if c in carry_state_ep and c not in active_axis_cues:
+                    active_axis_cues.append(c)
             beats_by_el.setdefault(start_el, []).append(
-                {"beat_id": bid, "blocking": blk_lines, "cues": blk_cues or list(on_cam_cues[:2])}
+                {"beat_id": bid, "blocking": blk_lines, "cues": active_axis_cues}
             )
             used_beats.append(b)
 
@@ -1907,6 +2357,7 @@ def export_episode_to_nss(
                 scene_zone_specs,
                 beat_prefix=f"ep{episode_num:02d}_ch{ch_pos:02d}",
                 seed_offset=(max(1, episode_num) - 1) + visit_idx,
+                world_state=world_state,
             )
             for sb in synth_ep_beats:
                 beats_by_el.setdefault(int(sb["start_element_index"]), []).append(sb)
@@ -1974,6 +2425,19 @@ def export_episode_to_nss(
         referenced_zones.update(re.findall(r"\{([a-z][a-z0-9_]*)\}", p_info.get("placement", "")))
     zone_specs = [z for zid, z in merged_zones.items() if zid in referenced_zones] or [next(iter(merged_zones.values()))]
     active_zone_ids = {z["id"] for z in zone_specs}
+
+    for cid, fields in merged_chars.items():
+        if (
+            cid in episode_offscreen_only_cues
+            and cid not in episode_on_cam_cues
+            and fields.get("presence") not in {"voice_only", "voiceover"}
+        ):
+            fields["presence"] = "voice_only"
+            if fields.get("dna", "").endswith(
+                "grounded thriller character in neutral wardrobe and expression"
+            ):
+                fields.pop("dna", None)
+            fields.pop("wardrobe_default", None)
 
     lines: list[str] = [
         f"Title: {ep_title_str}",
@@ -2711,17 +3175,26 @@ def enrich_scene_for_nss(
     catalog: dict[str, Any] = {}
     if catalog_path is not None and Path(catalog_path).exists():
         catalog = json.loads(Path(catalog_path).read_text(encoding="utf-8"))
+    is_locked_catalog = False
     if catalog:
         _, cat_entry, resolved_zones = _resolve_authoritative_set_and_zones(loc_rec, raw_loc, catalog)
         cat_zones = _catalog_usable_zones(cat_entry)
         cat_tier = get_set_readiness_tier(cat_entry) if cat_entry else "legacy_procedural"
         rec_zone_set = {_clean_zone_id(z, fallback="") for z in (loc_rec.nss_zones if loc_rec else []) if str(z).strip()}
-        if (
+        is_locked_catalog = _is_locked_catalog_set(loc_rec, cat_entry)
+        if is_locked_catalog:
+            cat_zone_set = set(cat_zones)
+            valid_rec = [
+                z for z in (_clean_zone_id(rz, fallback="") for rz in (loc_rec.nss_zones if loc_rec else []))
+                if z in cat_zone_set
+            ]
+            existing_zones = list(dict.fromkeys([*valid_rec, *cat_zones]))
+        elif (
             loc_rec
             and loc_rec.nss_set_id
             and cat_tier in {"modern", "early_overlord"}
             and cat_zones
-            and not (rec_zone_set & set(cat_zones))
+            and not rec_zone_set.issubset(set(cat_zones))
         ):
             existing_zones = list(cat_zones)
         else:
@@ -2738,17 +3211,23 @@ def enrich_scene_for_nss(
             indexed_elements.append(f"[{idx}] {el.character}: {text_joined}")
 
     min_beats = 3 if len(scene.elements) >= 6 else 1
+    zone_rule = (
+        "- `zones`: list of JSON objects `{\"id\": \"lower_snake_case\", \"posture\": \"standing|seated|leaning|lying|crouching\", \"furniture\": \"concrete physical furniture description\", \"facing\": \"north|south|east|west\", \"wall\": \"north|south|east|west\"}` — STRICT CATALOG ZONE RULE: you MUST ONLY use exact zone IDs from `Existing Set Zones`; do NOT invent new zone IDs.\n"
+        if is_locked_catalog
+        else "- `zones`: list of JSON objects `{\"id\": \"lower_snake_case\", \"posture\": \"standing|seated|leaning|lying|crouching\", \"furniture\": \"concrete physical furniture description\", \"facing\": \"north|south|east|west\", \"wall\": \"north|south|east|west\"}` (prefer reusing `Existing Set Zones`; omit `wall`/`facing` for center-room zones).\n"
+    )
     resp = router.call(
         PromptPacket(
             stable_prefix=(
                 "SYSTEM: Convert a Fountain screenplay scene into dynamic multi-beat NSS v0.2 kinetic staging metadata.\n"
-                "- `zones`: list of JSON objects `{\"id\": \"lower_snake_case\", \"posture\": \"standing|seated|leaning|lying|crouching\", \"furniture\": \"concrete physical furniture description\", \"facing\": \"north|south|east|west\", \"wall\": \"north|south|east|west\"}` (prefer reusing `Existing Set Zones`; omit `wall`/`facing` for center-room zones).\n"
+                f"{zone_rule}"
                 "- `props`: ONLY concrete physical props explicitly handled or visible in ACTION lines, with `{\"prop_id\": \"UPPER_SNAKE_CASE\", \"text_match\": \"exact short phrase in action text\", \"prompt\": \"visual prop description\", \"placement\": \"surface({zone})|held(@CHAR)\", \"role\": \"hero|solving_clue|atmosphere\"}`. SINGLE-HAND PROP HYGIENE: default desk/tabletop tools, documents, magnifying glasses, blotters, and trays to `surface({zone})`; assign `held(@CHAR)` to AT MOST ONE portable personal item per character.\n"
                 f"- `beats`: REQUIRED {min_beats}-5 dramatic beats ordered strictly by ascending `start_element_index` (beat_1 MUST start at `start_element_index: 0`), each with `{{\"beat_id\": \"beat_1\", \"start_element_index\": 0, \"axis\": \"CHAR_A<->CHAR_B\", \"blocking\": [{{\"character\": \"CHAR_ID\", \"zone\": \"zone_id\", \"posture\": \"standing|seated|leaning|crouching\"}}]}}`.\n"
                 "- KINETIC EXPOSITION & PROXIMITY RULES (LAW & ORDER / SPIELBERG STAGING):\n"
                 "  1. NEVER freeze characters in one static beat across the whole scene: include 1-2 motivated zone or posture changes driven by entrances/exits, active workplace/service tasks ('Busy Witness' physical labor), flanking an interlocutor, or rising/crossing on the scene's leverage reversal.\n"
                 "  2. CONVERSATIONAL PROXIMITY FOR OTS/DEPTH: Pair actively conversing or confronting characters into adjacent/conversational stations (e.g., one seated at table/desk while the partner stands flanking a nearby sideboard/hearth, rather than scattering all actors to isolated perimeter walls for the entire scene).\n"
-                "  3. Include EVERY on-camera character present in the room in each beat's `blocking` list; NEVER include voice-only off-screen characters in `blocking` or `held(@CHAR)` placements."
+                "  3. Include EVERY on-camera character present in the room in each beat's `blocking` list; NEVER include voice-only off-screen characters in `blocking` or `held(@CHAR)` placements.\n"
+                "  4. NEVER assign two on-camera characters to the same zone in the same beat when distinct zones exist; omit characters from `blocking` on beats before they enter the room."
                 "\nReturn JSON: {\"zones\": [...], \"props\": [...], \"beats\": [...]}."
             ),
             dynamic_suffix=(

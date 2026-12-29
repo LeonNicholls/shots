@@ -52,6 +52,7 @@ import { importManual } from "./commands/import-manual";
 import { directorExportPrompts } from "./commands/director-export-prompts";
 import { directorImportManual } from "./commands/director-import-manual";
 import { DirectorOrchestrator } from "./pipeline/director-orchestrator";
+import { collectStyleQaSummary } from "./pipeline/director/style-stage";
 import { DirectorSequenceSchema } from "./schemas/director-sequence";
 import { DirectorCommandResultSchema } from "./schemas/director-tool-output";
 import {
@@ -2708,60 +2709,146 @@ directorCmd
     );
   });
 
-directorCmd
-  .command("storyboard")
-  .description(
-    "Generate video storyboard from Blender renders and TTS dialogue",
-  )
-  .option("-o, --output <dir>", "Output root directory", "./output")
-  .requiredOption("--movie-id <id>", "Movie production ID")
-  .option("--comfy-url <url>", "ComfyUI URL for TTS", "http://localhost:8188")
-  .option(
-    "--priority <level>",
-    "Minimum editorial priority to include (must, should, all)",
-  )
-  .option("--json", "Emit structured JSON output on stdout", false)
-  .action(async (options) => {
-    await runDirectorCliAction(
-      "storyboard",
-      options.movieId,
-      Boolean(options.json),
-      async () => {
-        const apiKey = process.env.GEMINI_API_KEY || "";
-        const llmProvider = new GeminiLLMProvider(apiKey);
-        const orchestrator = new DirectorOrchestrator(
-          llmProvider,
-          undefined,
-          undefined,
-          undefined,
-          {
-            outputDir: options.output,
-            movieId: options.movieId,
-            ...extractSeriesVaultOptions(options),
-            comfyUrl: options.comfyUrl,
-            minPriority: options.priority as
-              | "must"
-              | "should"
-              | "all"
-              | undefined,
-          },
+addSeriesVaultOptions(
+  directorCmd
+    .command("storyboard")
+    .description(
+      "Generate video storyboard from Blender renders and TTS dialogue",
+    )
+    .option("-o, --output <dir>", "Output root directory", "./output")
+    .requiredOption("--movie-id <id>", "Movie production ID")
+    .option("--comfy-url <url>", "ComfyUI URL for Kokoro TTS", "http://localhost:8188")
+    .option(
+      "--tts-engine <engine>",
+      "TTS engine (kokoro or gemini; auto-selects gemini when --table-read points to a Gemini table-read JSON, else kokoro)",
+    )
+    .option(
+      "--tts-model <model>",
+      "Gemini TTS model (gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts)",
+      "gemini-3.8-flash-tts",
+    )
+    .option(
+      "--table-read <path>",
+      "Path to an existing *_table_read.json file or directory to reuse clips, voices, and delivery tags",
+    )
+    .option(
+      "--tag-mode <mode>",
+      "Gemini TTS inline tagging mode (auto, llm, heuristic, none)",
+      "auto",
+    )
+    .option(
+      "--max-cost-usd <amount>",
+      "Maximum USD spend cap across tagging and Gemini TTS synthesis",
+      (val) => parseFloat(val),
+    )
+    .option(
+      "--tts-concurrency <n>",
+      "Max concurrent Gemini TTS requests (1-8)",
+      (val) => parseInt(val, 10),
+      4,
+    )
+    .option(
+      "--gemini-voices-catalog <path>",
+      "Path to cached Gemini Extended Voice Library catalog JSON",
+      "references/gemini_tts_voices.json",
+    )
+    .option(
+      "--refresh-gemini-voices",
+      "Refresh the Gemini Extended Voice Library catalog via GET /v1beta/voices before casting",
+      false,
+    )
+    .option(
+      "--force-tts",
+      "Force regenerating or re-importing speech.mp3 even if cached",
+      false,
+    )
+    .option(
+      "--priority <level>",
+      "Minimum editorial priority to include (must, should, all)",
+    )
+    .option("--json", "Emit structured JSON output on stdout", false),
+).action(async (options) => {
+  await runDirectorCliAction(
+    "storyboard",
+    options.movieId,
+    Boolean(options.json),
+    async () => {
+      const ttsEngineRaw =
+        typeof options.ttsEngine === "string"
+          ? options.ttsEngine.trim().toLowerCase()
+          : undefined;
+      if (ttsEngineRaw && ttsEngineRaw !== "kokoro" && ttsEngineRaw !== "gemini") {
+        throw new Error(
+          `Invalid --tts-engine "${options.ttsEngine}". Expected "kokoro" or "gemini".`,
         );
+      }
+      const tagModeRaw = String(options.tagMode || "auto").trim().toLowerCase();
+      if (!["auto", "llm", "heuristic", "none"].includes(tagModeRaw)) {
+        throw new Error(
+          `Invalid --tag-mode "${options.tagMode}". Expected "auto", "llm", "heuristic", or "none".`,
+        );
+      }
+      const maxCostUsd =
+        typeof options.maxCostUsd === "number" && Number.isFinite(options.maxCostUsd)
+          ? options.maxCostUsd
+          : undefined;
 
-        const { sequence, manifest } = await loadDirectorSequenceAndManifest(
-          options.output,
-          options.movieId,
-        );
-        const storyboardPath = await orchestrator.generateStoryboard(
-          sequence,
-          manifest,
-        );
-        return {
-          data: { storyboard_path: storyboardPath },
-          humanSuccessMessage: `✅ Storyboard complete: ${storyboardPath}`,
-        };
-      },
-    );
-  });
+      const apiKey = process.env.GEMINI_API_KEY || "";
+      const llmProvider = new GeminiLLMProvider(apiKey);
+      const orchestrator = new DirectorOrchestrator(
+        llmProvider,
+        undefined,
+        undefined,
+        undefined,
+        {
+          outputDir: options.output,
+          movieId: options.movieId,
+          ...extractSeriesVaultOptions(options),
+          comfyUrl: ttsEngineRaw === "gemini" ? undefined : options.comfyUrl,
+          minPriority: options.priority as
+            | "must"
+            | "should"
+            | "all"
+            | undefined,
+          ttsEngine: ttsEngineRaw as "kokoro" | "gemini" | undefined,
+          ttsModel: options.ttsModel,
+          tableReadPath: options.tableRead,
+          tagMode: tagModeRaw as "auto" | "llm" | "heuristic" | "none",
+          maxCostUsd,
+          ttsConcurrency: options.ttsConcurrency,
+          geminiVoicesCatalog: options.geminiVoicesCatalog,
+          refreshGeminiVoices: Boolean(options.refreshGeminiVoices),
+          forceTts: Boolean(options.forceTts),
+        },
+      );
+
+      const { sequence, manifest } = await loadDirectorSequenceAndManifest(
+        options.output,
+        options.movieId,
+      );
+      const result = await orchestrator.generateStoryboardDetailed(
+        sequence,
+        manifest,
+      );
+      return {
+        data: {
+          storyboard_path: result.storyboardPath,
+          tts_engine: result.ttsEngine,
+          tts_model: result.ttsModel ?? null,
+          tag_mode: result.tagMode ?? null,
+          reused_table_read_clips: result.reusedTableReadClips,
+          cached_clips: result.cachedClips,
+          synthesized_clips: result.synthesizedClips,
+          tag_cost_usd: result.tagCostUsd,
+          tts_cost_usd: result.ttsCostUsd,
+          total_cost_usd: result.totalCostUsd,
+          table_read_path: result.tableReadPath ?? null,
+        },
+        humanSuccessMessage: `✅ Storyboard complete: ${result.storyboardPath} (engine=${result.ttsEngine}, reused=${result.reusedTableReadClips}, cached=${result.cachedClips}, synthesized=${result.synthesizedClips}, cost=$${result.totalCostUsd.toFixed(4)})`,
+      };
+    },
+  );
+});
 
 addSeriesVaultOptions(
   directorCmd
@@ -3013,13 +3100,29 @@ addSeriesVaultOptions(
         ...(options.skipAssets ? { skipAssets: true } : {}),
         ...(options.skipLocationRef ? { skipLocationRef: true } : {}),
       });
+      const qaSummary = collectStyleQaSummary(
+        path.join(options.output, options.movieId, "director"),
+        sequence,
+        manifest,
+        {
+          shotId: options.shot || options.shots,
+          outputDir: options.output,
+          imageModel,
+          resolution: imageResolution,
+          stylePasses: parsedStylePasses,
+        },
+      );
       return {
         data: {
           shot_filter: options.shot || options.shots || null,
           image_model: imageModel,
           resolution: imageResolution,
+          qa_summary: qaSummary,
         },
-        humanSuccessMessage: "✅ Styling phase complete!",
+        humanSuccessMessage:
+          qaSummary.flagged_shots.length > 0
+            ? `✅ Styling phase complete (${qaSummary.qa_failed} QA-flagged frame(s); see recommended retry command above).`
+            : "✅ Styling phase complete!",
       };
     },
   );
@@ -3990,7 +4093,7 @@ addSeriesVaultOptions(
       });
       return {
         data: res as unknown as Record<string, unknown>,
-        humanSuccessMessage: `✅ Vault assets complete (generated chars=${res.generated_characters.length}, props=${res.generated_props.length})`,
+        humanSuccessMessage: `✅ Vault assets complete (generated chars=${res.generated_characters.length}, profiles=${res.generated_profiles.length}, props=${res.generated_props.length}, vault=${res.vault_dir})`,
       };
     },
   );
@@ -4110,9 +4213,16 @@ addSeriesVaultOptions(
         batch: Boolean(options.batch),
         upscale: options.upscale,
       });
+      const savedList = Object.entries(res.sets)
+        .map(([id, s]) => `${id}=${s.saved_path}`)
+        .join(", ");
       return {
-        data: { sets: res.sets },
-        humanSuccessMessage: `✅ Location reference refinement complete (${Object.keys(res.sets).length} set(s)).`,
+        data: {
+          output_dir: res.output_dir,
+          shared_vault_dir: res.shared_vault_dir ?? null,
+          sets: res.sets,
+        },
+        humanSuccessMessage: `✅ Location reference refinement complete (${Object.keys(res.sets).length} set(s)${savedList ? `: ${savedList}` : ""}${res.shared_vault_dir ? `; series_vault=${res.shared_vault_dir}` : ""}).`,
       };
     },
   );

@@ -99,7 +99,7 @@ describe('audio-control-tags shared catalog and schemas', () => {
     for (const [k, spec] of Object.entries(catalog.prosody)) {
       if (spec.is_pause) {
         expect(spec.gemini_tag, `pause prosody ${k}`).toMatch(/^<[^>]+>$/);
-      } else if (k === 'pitch_low' || k === 'pitch_high' || k === 'speed_slow') {
+      } else if (k === 'pitch_low' || k === 'pitch_high' || k === 'speed_slow' || k === 'speed_fast') {
         expect(spec.gemini_style, `omitted prosody ${k}`).toBe('');
       } else {
         expect(spec.gemini_style, `prosody ${k}`).toBeTruthy();

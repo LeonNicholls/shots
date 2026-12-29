@@ -140,7 +140,7 @@ To rapidly verify 3D staging, blocking, and dialogue timing without incurring th
 
 ## Blender
 
-The Blender executable path is declared in the `.env` file, and `blender` is aliased in `.bashrc` to `/home/leon/blender-5.2.0-linux-x64/blender`.
+The Blender executable path is declared in the `.env` file, and `blender` is aliased in `.bashrc` to `/home/leon/blender-5.3.0-linux-x64/blender`.
 
 ## IMPORTANT
 

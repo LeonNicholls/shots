@@ -17,6 +17,8 @@ export const DirectorDialogueSchema = z.object({
   off_screen: z.boolean().optional().describe('True when dialogue is voice-over (V.O.) or off-screen (O.S.)'),
   tagged_text: z.string().optional().describe('Optional Higgs v3 inline-tagged spoken dialogue text'),
   audio_controls: AudioDeliveryControlsSchema.optional().describe('Optional structured spoken-audio delivery controls'),
+  gemini_text: z.string().optional().describe('Optional Gemini 3.8 TTS transcript with validated inline angle-bracket vocal/pause tags'),
+  gemini_style: z.string().optional().describe('Optional Gemini 3.8 TTS turn-level speech_metadata.style direction'),
 });
 
 
@@ -329,6 +331,7 @@ export const DirectorCharacterSchema = z.object({
   sex: z.string().optional().describe('Biological sex of the character (e.g., "male", "female")'),
   age: z.string().optional().describe('Age or age range of the character (e.g., "50s", "mid-30s")'),
   voice_ref_wav: z.string().describe('Path to reference voice audio file'),
+  gemini_voice_id: z.string().optional().describe('Optional locked Gemini Extended Voice Library ID (e.g., en-us-assistant-13)'),
   voice_profile: z.string().optional().describe('Vocal delivery and timbre description'),
   acting_profile: z.string().optional().describe('Synthesized character acting profile'),
   engine: z.string().optional().describe('Core psychological drive and motivation'),

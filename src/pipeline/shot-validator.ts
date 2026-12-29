@@ -664,16 +664,29 @@ export class ShotValidator {
         const rawAnchor = shot.blocking_anchor.trim().replace(/^\{|\}$/g, '');
         const lowerAnchor = rawAnchor.toLowerCase();
         const upperAnchor = rawAnchor.toUpperCase();
+        if (upperAnchor === 'ROOM_CENTER') {
+          issues.push({
+            shot_id: shot.shot_id,
+            severity: 'fixed',
+            field: 'blocking_anchor',
+            message: `Invalid set zone "${shot.blocking_anchor}" → auto-corrected to "room.center"`,
+            auto_fixed: true,
+          });
+          shot.blocking_anchor = 'room.center';
+        }
+        const normalizedAnchor = shot.blocking_anchor.trim().replace(/^\{|\}$/g, '');
+        const normalizedLower = normalizedAnchor.toLowerCase();
+        const normalizedUpper = normalizedAnchor.toUpperCase();
         const isSpatialAnchor =
-          ['ROOM', 'ROOM.CENTER', 'CENTER', 'ENVIRONMENT', 'SET', 'LOCATION', 'ALL', 'ENSEMBLE', 'CAST', 'SCENE'].includes(upperAnchor) ||
-          /^ROOM\.(?:WALL_[NSEW]|CORNER_(?:NE|NW|SE|SW)|CEILING_CENTER)$/.test(upperAnchor) ||
-          rawAnchor.includes('+') ||
-          rawAnchor.includes('&');
-        const isKnownActorOrProp = this.validIds.has(rawAnchor) || this.validIds.has(upperAnchor);
-        if (!isSpatialAnchor && (!isKnownActorOrProp || this.isActionZoneId(rawAnchor))) {
-          if (!this.validZoneIds.has(lowerAnchor)) {
-            const resolvedZone = this.resolveZoneId(rawAnchor, shot);
-            if (resolvedZone && resolvedZone !== lowerAnchor) {
+          ['ROOM', 'ROOM.CENTER', 'CENTER', 'ENVIRONMENT', 'SET', 'LOCATION', 'ALL', 'ENSEMBLE', 'CAST', 'SCENE'].includes(normalizedUpper) ||
+          /^ROOM\.(?:WALL_[NSEW]|CORNER_(?:NE|NW|SE|SW)|CEILING_CENTER)$/.test(normalizedUpper) ||
+          normalizedAnchor.includes('+') ||
+          normalizedAnchor.includes('&');
+        const isKnownActorOrProp = this.validIds.has(normalizedAnchor) || this.validIds.has(normalizedUpper);
+        if (!isSpatialAnchor && (!isKnownActorOrProp || this.isActionZoneId(normalizedAnchor))) {
+          if (!this.validZoneIds.has(normalizedLower)) {
+            const resolvedZone = this.resolveZoneId(normalizedAnchor, shot);
+            if (resolvedZone && resolvedZone !== normalizedLower) {
               issues.push({
                 shot_id: shot.shot_id,
                 severity: 'fixed',
@@ -690,8 +703,8 @@ export class ShotValidator {
                 message: `Zone "${shot.blocking_anchor}" not found in set ActionZones (${Array.from(this.validZoneIds).join(', ')})`,
               });
             }
-          } else if (shot.blocking_anchor !== lowerAnchor) {
-            shot.blocking_anchor = lowerAnchor;
+          } else if (shot.blocking_anchor !== normalizedLower) {
+            shot.blocking_anchor = normalizedLower;
           }
         }
       }
@@ -916,7 +929,7 @@ If no contradiction exists, set has_contradiction=false.`,
 
         if (shot.subject) {
           const violations = this.stateMachine.validateShotBlocking(
-            shot.visual_details, shot.subject, shot.beat,
+            shot.visual_details, shot.subject, shot.beat, shot.end_beat,
           );
           for (const v of violations) {
             issues.push({

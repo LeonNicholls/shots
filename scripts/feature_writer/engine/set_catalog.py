@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 TIER_ORDER: dict[str, int] = {
@@ -15,6 +16,29 @@ VALID_UPGRADE_TIERS: tuple[str, ...] = ("none", "early_overlord", "modern")
 
 _EXTERIOR_SET_IDS = {"front_porch_driveway", "bankrupt_gym_rooftop", "hillside_park_overlook"}
 _ABSTRACT_SET_IDS = {"twilight_limbo_void"}
+_NON_ALNUM_ZONE_RE = re.compile(r"[^A-Za-z0-9]+")
+
+
+def catalog_usable_zones(entry: dict[str, Any] | None) -> list[str]:
+    """Return deduplicated, lower_snake_case usable ActionZone names for a catalog set entry."""
+    if not isinstance(entry, dict):
+        return []
+    out: list[str] = []
+    seen: set[str] = set()
+    for z in entry.get("action_zones") or []:
+        if not isinstance(z, dict) or not z.get("name"):
+            continue
+        raw_name = str(z["name"]).strip()
+        low = raw_name.lower()
+        if low.startswith(("anchor_cam_", "anchor_target_")) or low.endswith("_anchor_zone"):
+            continue
+        zid = _NON_ALNUM_ZONE_RE.sub("_", raw_name).strip("_").lower()
+        if zid and zid[0].isdigit():
+            zid = f"main_zone_{zid}"
+        if zid and zid not in seen:
+            seen.add(zid)
+            out.append(zid)
+    return out
 
 
 def get_set_capabilities(entry: dict[str, Any] | None) -> dict[str, bool]:

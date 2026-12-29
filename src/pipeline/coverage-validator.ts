@@ -685,7 +685,18 @@ Only classify pairs where both characters have dialogue.`;
             dramatic_intent: `Conspirator two-shot: ${pair.rationale}`,
           };
           (twoShot as any).reaction_stakes = `conspirator_pair: ${pair.rationale}`;
-          sanitizedShots.push(twoShot);
+          let lastTurnIdx = -1;
+          for (let idx = sanitizedShots.length - 1; idx >= 0; idx--) {
+            if (sanitizedShots[idx].beat === turnBeat) {
+              lastTurnIdx = idx;
+              break;
+            }
+          }
+          if (lastTurnIdx !== -1) {
+            sanitizedShots.splice(lastTurnIdx + 1, 0, twoShot);
+          } else {
+            sanitizedShots.push(twoShot);
+          }
         }
       } catch (e) {
         // No conspirator injection on LLM failure — safe default
@@ -1173,7 +1184,12 @@ Beats: ${JSON.stringify(beats, null, 2)}`;
           const prevState = prevBeatId ? this.stateMachine.getState(prevBeatId) : undefined;
           const movingActors = state
             ? Array.from(state.actors.values()).filter(a => {
-                const startZone = a.start_zone || prevState?.actors.get(a.character_id)?.zone;
+                const prevZone = prevState?.actors.get(a.character_id)?.zone;
+                const explicitStart =
+                  a.start_zone && a.zone && a.start_zone.toLowerCase() !== a.zone.toLowerCase()
+                    ? a.start_zone
+                    : undefined;
+                const startZone = explicitStart || prevZone || a.start_zone;
                 return Boolean(startZone && a.zone && startZone.toLowerCase() !== a.zone.toLowerCase());
               })
             : [];
@@ -2507,11 +2523,18 @@ Beats: ${JSON.stringify(beats, null, 2)}`;
     // -------------------------------------------------------------
     // Re-index all shot_ids sequentially and update relational_blocking
     // -------------------------------------------------------------
+    const oldToNewShotId = new Map<string, string>();
+    newShots.forEach((shot, idx) => {
+      if (shot?.shot_id) {
+        oldToNewShotId.set(shot.shot_id, `shot_${String(idx + 1).padStart(3, '0')}`);
+      }
+    });
+
     const finalShots: any[] = newShots.map((shot, idx) => {
       const newId = `shot_${String(idx + 1).padStart(3, '0')}`;
       const shotType = shot.camera?.shot_type || shot.shot_type || 'MS';
       const camMovement = shot.camera?.camera_movement || shot.camera_movement || 'static';
-      return {
+      const remapped: any = {
         ...shot,
         shot_id: newId,
         shot_type: shotType,
@@ -2524,6 +2547,14 @@ Beats: ${JSON.stringify(beats, null, 2)}`;
           angle: shot.angle || 'eye_level',
         },
       };
+      if (remapped.reuse_source_shot_id) {
+        if (oldToNewShotId.has(remapped.reuse_source_shot_id)) {
+          remapped.reuse_source_shot_id = oldToNewShotId.get(remapped.reuse_source_shot_id);
+        } else if (remapped.asset_mode !== 'reuse') {
+          delete remapped.reuse_source_shot_id;
+        }
+      }
+      return remapped;
     });
 
     const finalRBShots = finalShots.map(s => {

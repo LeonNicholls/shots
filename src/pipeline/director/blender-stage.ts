@@ -1,9 +1,13 @@
+import crypto from "node:crypto";
 import { exec } from "node:child_process";
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
+import { execa } from "execa";
 import {
+  DirectorScene,
   DirectorSequence,
   DirectorSequenceSchema,
   DirectorShot,
@@ -14,16 +18,40 @@ import {
 } from "../../schemas/render-manifest";
 import { withFileLock, writeJsonAtomic } from "../../utils/atomic-json";
 import { buildEDL, exportFCPXML, exportOTIO } from "../../utils/edl-builder";
+import {
+  annotateSequenceForGeminiTts,
+  GeminiTagMode,
+  stripGeminiInlineTags,
+} from "../../utils/gemini-tts-tagger";
 import { collectSequenceWorldStates } from "../continuity-state";
 import { normalizeMontageMetadataInSequence } from "../director-shotlist-generator";
+import {
+  assignGeminiVoices,
+  DEFAULT_GEMINI_TTS_MODEL,
+  DEFAULT_GEMINI_VOICES_CATALOG,
+  fetchGeminiVoiceLibrary,
+  GeminiTtsProvider,
+} from "../providers/gemini-tts-provider";
 import {
   filterVisibleCharactersInFrame,
   hasDirectorSpeakableDialogue,
   matchShotId,
   reconcileVisualDetailsScreenSides,
 } from "./prompts";
+import {
+  extractTableReadGeminiCasting,
+  importTableReadAudioClip,
+  loadTableReadData,
+  matchSequenceToTableRead,
+  TableReadShotMatch,
+} from "./table-read-reuse";
 import { DirectorStageContext } from "./types";
-import { resolveVoiceRef } from "./voice-utils";
+import {
+  loadSeriesGeminiVoiceCastSync,
+  normalizeSpeakerKey,
+  resolveVoiceRef,
+  saveSeriesGeminiVoiceCast,
+} from "./voice-utils";
 
 const execAsync = promisify(exec);
 
@@ -1502,6 +1530,9 @@ ctx: DirectorStageContext,
   const propNames = new Set(
     (sequence.props || []).map((p) => p.id.toUpperCase()),
   );
+  const manifestCameraByShotId = new Map<string, string>(
+    (manifest?.shots || []).map((ms) => [ms.shot_id, ms.camera_name || ""]),
+  );
   const removedShotIds: string[] = [];
   const allKeptIds = new Set<string>();
   let globalIdx = 0;
@@ -1530,7 +1561,9 @@ ctx: DirectorStageContext,
       const isPropInsert =
         shot.shot_type === "INSERT" ||
         (shot.shot_type === "ECU" && propNames.has(subj)) ||
-        (shot.camera_id || "").startsWith("CAM_Insert_");
+        (manifestCameraByShotId.get(shot.shot_id) || "").startsWith(
+          "CAM_Insert_",
+        );
       if (isPropInsert && subj) {
         if (seenPropInserts.has(subj)) {
           removedShotIds.push(shot.shot_id);
@@ -1539,8 +1572,8 @@ ctx: DirectorStageContext,
         seenPropInserts.add(subj);
       }
 
-      // Filter by editorial_priority if requested
-      const priority = shot.editorial_priority || "must";
+      // Filter by director_priority if requested
+      const priority = shot.director_priority || "must";
       if (minPriority === "must" && priority !== "must") {
         removedShotIds.push(shot.shot_id);
         continue;
@@ -1623,14 +1656,117 @@ ctx: DirectorStageContext,
   return { keptCount, removedShotIds: result.removedShotIds };
 }
 
+export interface StoryboardStageOptions {
+  ttsEngine?: "kokoro" | "gemini";
+  ttsModel?: string;
+  tableReadPath?: string;
+  tagMode?: GeminiTagMode;
+  maxCostUsd?: number;
+  ttsConcurrency?: number;
+  geminiVoicesCatalog?: string;
+  refreshGeminiVoices?: boolean;
+  forceTts?: boolean;
+}
+
+export interface StoryboardStageResult {
+  storyboardPath: string;
+  ttsEngine: "kokoro" | "gemini";
+  ttsModel?: string;
+  tagMode?: GeminiTagMode;
+  reusedTableReadClips: number;
+  cachedClips: number;
+  synthesizedClips: number;
+  tagCostUsd: number;
+  ttsCostUsd: number;
+  totalCostUsd: number;
+  voiceCasting?: Record<string, string>;
+  tableReadPath?: string;
+}
+
+interface SpeechMeta {
+  engine: "kokoro" | "gemini" | "table_read";
+  model?: string;
+  voice_id?: string;
+  text?: string;
+  style?: string;
+  source: "kokoro_tts" | "gemini_tts" | "table_read";
+  cache_key: string;
+}
+
+function readSpeechMetaSync(metaPath: string): SpeechMeta | null {
+  try {
+    if (!fsSync.existsSync(metaPath)) return null;
+    const raw = JSON.parse(fsSync.readFileSync(metaPath, "utf-8"));
+    if (!raw || typeof raw !== "object" || !raw.engine || !raw.cache_key) {
+      return null;
+    }
+    return raw as SpeechMeta;
+  } catch {
+    return null;
+  }
+}
+
+function computeSpeechCacheKey(payload: Record<string, unknown>): string {
+  return crypto
+    .createHash("sha256")
+    .update(JSON.stringify(payload))
+    .digest("hex")
+    .slice(0, 16);
+}
+
+async function transcodeWavBufferToMp3(
+  wavBuf: Buffer,
+  outputMp3Path: string,
+): Promise<void> {
+  await fs.mkdir(path.dirname(outputMp3Path), { recursive: true });
+  const tmpWav = path.join(
+    os.tmpdir(),
+    `shots_gtts_${process.pid}_${Date.now()}_${crypto.randomBytes(4).toString("hex")}.wav`,
+  );
+  await fs.writeFile(tmpWav, wavBuf);
+  try {
+    await execa("ffmpeg", [
+      "-y",
+      "-i",
+      tmpWav,
+      "-c:a",
+      "libmp3lame",
+      "-ar",
+      "24000",
+      "-ac",
+      "1",
+      "-b:a",
+      "192k",
+      path.resolve(outputMp3Path),
+    ]);
+  } finally {
+    await fs.unlink(tmpWav).catch(() => {});
+  }
+}
+
 /**
  * Phase 3: Create video storyboard using raw Blender renders & TTS audio
  */
 export async function generateStoryboard(
-ctx: DirectorStageContext,
+  ctx: DirectorStageContext,
   sequence: DirectorSequence,
   manifest: RenderManifest,
+  options?: StoryboardStageOptions,
 ): Promise<string> {
+  const res = await generateStoryboardDetailed(ctx, sequence, manifest, options);
+  return res.storyboardPath;
+}
+
+/**
+ * Phase 3 (detailed): Create video storyboard supporting Kokoro (local) or Gemini 3.8 TTS
+ * with inline vocal/pause tags and 3-layer `table-read` reuse.
+ */
+export async function generateStoryboardDetailed(
+  ctx: DirectorStageContext,
+  sequence: DirectorSequence,
+  manifest: RenderManifest,
+  options?: StoryboardStageOptions,
+): Promise<StoryboardStageResult> {
   if (ctx.options.minPriority && ctx.options.minPriority !== "all") {
     const pruned = pruneSequence(ctx, sequence, manifest, {
       minPriority: ctx.options.minPriority,
@@ -1648,10 +1784,273 @@ ctx: DirectorStageContext,
     (sc.shots || []).map((shot) => ({ scene: sc, shot })),
   );
 
-  console.log(`🎞 Generating Storyboard for movie ${sequence.movie_id}...`);
+  const tableReadArg = options?.tableReadPath ?? ctx.options.tableReadPath;
+  const loadedTableRead = tableReadArg
+    ? loadTableReadData(tableReadArg, sequence)
+    : undefined;
+  const trEngine = String(loadedTableRead?.data.engine || "").trim().toLowerCase();
+
+  const explicitEngine = options?.ttsEngine ?? ctx.options.ttsEngine;
+  const ttsEngine: "kokoro" | "gemini" =
+    explicitEngine || (trEngine === "gemini" ? "gemini" : "kokoro");
+  const ttsModel =
+    ttsEngine === "gemini"
+      ? (options?.ttsModel ?? ctx.options.ttsModel ?? DEFAULT_GEMINI_TTS_MODEL).trim()
+      : undefined;
+  const tagMode: GeminiTagMode =
+    options?.tagMode ?? ctx.options.tagMode ?? "auto";
+  const maxCostUsd = options?.maxCostUsd ?? ctx.options.maxCostUsd;
+  const ttsConcurrency = Math.max(
+    1,
+    Math.min(8, Math.floor(options?.ttsConcurrency ?? ctx.options.ttsConcurrency ?? 4)),
+  );
+  const voicesCatalog =
+    options?.geminiVoicesCatalog ??
+    ctx.options.geminiVoicesCatalog ??
+    DEFAULT_GEMINI_VOICES_CATALOG;
+  const refreshVoices = Boolean(
+    options?.refreshGeminiVoices ?? ctx.options.refreshGeminiVoices,
+  );
+  const forceTts = Boolean(options?.forceTts ?? ctx.options.forceTts);
+
+  let reusedTableReadClips = 0;
+  let cachedClips = 0;
+  let synthesizedClips = 0;
+  let tagCostUsd = 0;
+  let ttsCostUsd = 0;
+  let voiceCasting: Record<string, string> | undefined;
+
+  console.log(
+    `🎞 Generating Storyboard for movie ${sequence.movie_id} (tts_engine=${ttsEngine}${ttsModel ? `, model=${ttsModel}` : ""}${loadedTableRead ? `, table_read=${path.basename(loadedTableRead.tableReadPath)}` : ""})...`,
+  );
+
+  const tableReadMatches: Map<string, TableReadShotMatch> = loadedTableRead
+    ? matchSequenceToTableRead(
+        sequence,
+        loadedTableRead.data,
+        loadedTableRead.tableReadPath,
+        { targetEngine: ttsEngine },
+      )
+    : new Map();
+
+  // --- Pre-pass for Gemini TTS (voice lock, table-read import, inline tagging, concurrent synth) ---
+  const geminiPlanByShot = new Map<
+    string,
+    {
+      source: "cache" | "table_read" | "gemini_tts";
+      cacheKey: string;
+      voiceId: string;
+      text: string;
+      style: string;
+      match?: TableReadShotMatch;
+    }
+  >();
+
+  if (ttsEngine === "gemini") {
+    const vaultDir = ctx.getVaultDir(sequence.movie_id, sequence);
+    const apiKey = (ctx.llmProvider?.apiKey || process.env.GEMINI_API_KEY || "").trim();
+
+    if (refreshVoices) {
+      await fetchGeminiVoiceLibrary(apiKey, voicesCatalog);
+    }
+
+    const lockedCast = loadSeriesGeminiVoiceCastSync(vaultDir);
+    const importedCast = loadedTableRead
+      ? extractTableReadGeminiCasting(loadedTableRead.data)
+      : {};
+    voiceCasting = assignGeminiVoices(sequence.characters, {
+      catalogPath: voicesCatalog,
+      lockedCast,
+      importedCast,
+    });
+    for (const char of sequence.characters || []) {
+      const ck = normalizeSpeakerKey(char.id);
+      if (ck && voiceCasting[ck]) {
+        char.gemini_voice_id = voiceCasting[ck];
+      }
+    }
+    const vaultUpdates: Record<string, string> = {
+      ...voiceCasting,
+      ...importedCast,
+    };
+    await saveSeriesGeminiVoiceCast(vaultDir, vaultUpdates, {
+      overwrite: Object.keys(importedCast).length > 0,
+    });
+
+    // Apply matched table-read controls/tags onto sequence shots (unless --tag-mode llm forces refresh)
+    const reusableTableReadShotIds = new Set<string>();
+    for (const { shot } of allSceneShots) {
+      if (!shot.dialogue || !String(shot.dialogue.text || "").trim()) continue;
+      const match = tableReadMatches.get(shot.shot_id);
+      if (!match) continue;
+      if (tagMode !== "llm") {
+        if (match.audioControls && Object.keys(match.audioControls).length > 0) {
+          shot.dialogue.audio_controls = match.audioControls;
+        }
+        if (match.matchType !== "substring_metadata_only") {
+          if (match.geminiText) {
+            shot.dialogue.gemini_text = match.geminiText;
+          }
+          if (match.geminiStyle !== undefined) {
+            shot.dialogue.gemini_style = match.geminiStyle;
+          }
+        } else if (match.geminiStyle && !shot.dialogue.gemini_style) {
+          shot.dialogue.gemini_style = match.geminiStyle;
+        }
+        if (trEngine === "gemini" && match.audioReusable && match.clipPaths.length > 0) {
+          reusableTableReadShotIds.add(shot.shot_id);
+        }
+      }
+    }
+
+    // Annotate any non-reused shots (or all dialogue shots when --tag-mode llm)
+    const tagRes = await annotateSequenceForGeminiTts(sequence, {
+      mode: tagMode,
+      llmProvider: ctx.llmProvider,
+      maxCostUsd,
+      skipShotIds: reusableTableReadShotIds,
+    });
+    tagCostUsd = tagRes.costUsd;
+
+    const pendingGeminiJobs: Array<{
+      shotId: string;
+      speechPath: string;
+      metaPath: string;
+      voiceId: string;
+      text: string;
+      style: string;
+      cacheKey: string;
+    }> = [];
+
+    for (const { shot } of allSceneShots) {
+      if (!shot.dialogue || !String(shot.dialogue.text || "").trim()) continue;
+      const manifestShot = manifest.shots.find((s) => s.shot_id === shot.shot_id);
+      if (!manifestShot) continue;
+
+      const shotOutDir = path.join(outDir, "shots", shot.shot_id);
+      await fs.mkdir(shotOutDir, { recursive: true });
+      const speechPath = path.join(shotOutDir, "speech.mp3");
+      const metaPath = path.join(shotOutDir, "speech.meta.json");
+
+      const spKey = normalizeSpeakerKey(shot.dialogue.speaker_id);
+      const voiceId =
+        voiceCasting[spKey] || importedCast[spKey] || Object.values(voiceCasting)[0] || "";
+      const gText =
+        tagMode === "none"
+          ? stripGeminiInlineTags(shot.dialogue.text)
+          : String(shot.dialogue.gemini_text || shot.dialogue.text).trim();
+      const gStyle = tagMode === "none" ? "" : String(shot.dialogue.gemini_style || "").trim();
+
+      const match = tableReadMatches.get(shot.shot_id);
+      const isTableReadEligible = reusableTableReadShotIds.has(shot.shot_id) && Boolean(match);
+      const clipSigs = isTableReadEligible && match
+        ? match.clipPaths.map((cp) => `${path.basename(cp)}:${fsSync.statSync(cp).size}`)
+        : undefined;
+      const cacheKey = computeSpeechCacheKey({
+        engine: "gemini",
+        model: ttsModel,
+        voiceId,
+        text: gText,
+        style: gStyle,
+        source: isTableReadEligible ? "table_read" : "gemini_tts",
+        clipSigs,
+      });
+
+      const existingMeta = readSpeechMetaSync(metaPath);
+      const speechExists =
+        fsSync.existsSync(speechPath) && fsSync.statSync(speechPath).size > 0;
+      if (!forceTts && speechExists && existingMeta?.cache_key === cacheKey) {
+        geminiPlanByShot.set(shot.shot_id, {
+          source: "cache",
+          cacheKey,
+          voiceId,
+          text: gText,
+          style: gStyle,
+        });
+        cachedClips++;
+      } else if (isTableReadEligible && match) {
+        geminiPlanByShot.set(shot.shot_id, {
+          source: "table_read",
+          cacheKey,
+          voiceId,
+          text: gText,
+          style: gStyle,
+          match,
+        });
+      } else {
+        geminiPlanByShot.set(shot.shot_id, {
+          source: "gemini_tts",
+          cacheKey,
+          voiceId,
+          text: gText,
+          style: gStyle,
+        });
+        pendingGeminiJobs.push({
+          shotId: shot.shot_id,
+          speechPath,
+          metaPath,
+          voiceId,
+          text: gText,
+          style: gStyle,
+          cacheKey,
+        });
+      }
+    }
+
+    // Run live Gemini TTS synthesis only for non-reused, uncached shots
+    if (pendingGeminiJobs.length > 0) {
+      const ttsProvider = new GeminiTtsProvider({
+        apiKey,
+        model: ttsModel,
+        runContext: ctx.runContext,
+      });
+      let cursor = 0;
+      let budgetError: Error | null = null;
+      const workers = Array.from(
+        { length: Math.min(ttsConcurrency, pendingGeminiJobs.length) },
+        async () => {
+          while (true) {
+            if (budgetError) return;
+            const idx = cursor++;
+            if (idx >= pendingGeminiJobs.length) return;
+            const job = pendingGeminiJobs[idx];
+            if (maxCostUsd !== undefined && tagCostUsd + ttsCostUsd >= maxCostUsd) {
+              budgetError = new Error(
+                `Gemini TTS budget cap reached ($${(tagCostUsd + ttsCostUsd).toFixed(4)} >= $${maxCostUsd.toFixed(4)}) before synthesizing ${job.shotId}.`,
+              );
+              return;
+            }
+            const res = await ttsProvider.synthesizeTurn({
+              text: job.text,
+              voiceId: job.voiceId,
+              style: job.style,
+              model: ttsModel,
+              shotId: job.shotId,
+            });
+            await transcodeWavBufferToMp3(res.wavBuffer, job.speechPath);
+            const meta: SpeechMeta = {
+              engine: "gemini",
+              model: res.model,
+              voice_id: res.voiceId,
+              text: job.text,
+              style: job.style,
+              source: "gemini_tts",
+              cache_key: job.cacheKey,
+            };
+            await writeJsonAtomic(job.metaPath, meta);
+            ttsCostUsd += res.costUsd;
+            synthesizedClips++;
+          }
+        },
+      );
+      await Promise.all(workers);
+      if (budgetError) {
+        throw budgetError;
+      }
+    }
+  }
 
   const assembledShotPaths: string[] = [];
-  let lastTargetAssembledPath: string | undefined;
 
   for (const { scene, shot } of allSceneShots) {
     const manifestShot = manifest.shots.find(
@@ -1668,36 +2067,122 @@ ctx: DirectorStageContext,
     const shotOutDir = path.join(outDir, "shots", shot.shot_id);
     await fs.mkdir(shotOutDir, { recursive: true });
 
-    // Generate TTS dialogue if present (reusing existing speech.mp3 if already generated)
     let voiceAudioPath: string | undefined = undefined;
     const defaultSpeechPath = path.join(shotOutDir, "speech.mp3");
-    if (
-      shot.dialogue &&
-      fsSync.existsSync(defaultSpeechPath) &&
-      fsSync.statSync(defaultSpeechPath).size > 0
-    ) {
-      voiceAudioPath = defaultSpeechPath;
-      manifestShot.voice_audio_path = path.relative(outDir, voiceAudioPath);
-    } else if (shot.dialogue && ctx.audioProvider) {
-      try {
-        const char = sequence.characters.find(
-          (c) => c.id === shot.dialogue!.speaker_id,
-        );
-        const voiceRef = await resolveVoiceRef(
-          char?.voice_ref_wav,
-          char,
-          sequence,
-          ctx.getVaultDir(sequence.movie_id, sequence),
-        );
-        const ttsBuf = await ctx.audioProvider.generateTTS(
-          shot.dialogue.text,
-          voiceRef,
-        );
+    const defaultMetaPath = path.join(shotOutDir, "speech.meta.json");
+
+    if (ttsEngine === "gemini") {
+      const plan = geminiPlanByShot.get(shot.shot_id);
+      if (plan) {
+        if (plan.source === "table_read" && plan.match) {
+          await importTableReadAudioClip(plan.match.clipPaths, defaultSpeechPath);
+          const meta: SpeechMeta = {
+            engine: "gemini",
+            model: loadedTableRead?.data.tts_model || ttsModel,
+            voice_id: plan.voiceId,
+            text: plan.text,
+            style: plan.style,
+            source: "table_read",
+            cache_key: plan.cacheKey,
+          };
+          await writeJsonAtomic(defaultMetaPath, meta);
+          reusedTableReadClips++;
+        }
+        if (
+          fsSync.existsSync(defaultSpeechPath) &&
+          fsSync.statSync(defaultSpeechPath).size > 0
+        ) {
+          voiceAudioPath = defaultSpeechPath;
+          manifestShot.voice_audio_path = path.relative(outDir, voiceAudioPath);
+        } else {
+          delete manifestShot.voice_audio_path;
+        }
+      } else {
+        delete manifestShot.voice_audio_path;
+      }
+    } else if (shot.dialogue) {
+      // Kokoro mode (default): preserve legacy speech.mp3 caching; honor --table-read & --force-tts
+      const trMatch = tableReadMatches.get(shot.shot_id);
+      const existingMeta = readSpeechMetaSync(defaultMetaPath);
+      const speechExists =
+        fsSync.existsSync(defaultSpeechPath) &&
+        fsSync.statSync(defaultSpeechPath).size > 0;
+      const isCompatibleKokoroCache =
+        !forceTts &&
+        speechExists &&
+        (!existingMeta || existingMeta.engine === "kokoro");
+
+      if (trMatch?.audioReusable && trMatch.clipPaths.length > 0 && forceTts) {
+        await importTableReadAudioClip(trMatch.clipPaths, defaultSpeechPath);
+        const trCacheKey = computeSpeechCacheKey({
+          engine: trEngine || "kokoro",
+          source: "table_read",
+          clipSigs: trMatch.clipPaths.map((cp) => `${path.basename(cp)}:${fsSync.statSync(cp).size}`),
+        });
+        await writeJsonAtomic(defaultMetaPath, {
+          engine: trEngine === "kokoro" ? "kokoro" : "table_read",
+          source: "table_read",
+          text: shot.dialogue.text,
+          cache_key: trCacheKey,
+        } satisfies SpeechMeta);
         voiceAudioPath = defaultSpeechPath;
-        await fs.writeFile(voiceAudioPath, ttsBuf);
         manifestShot.voice_audio_path = path.relative(outDir, voiceAudioPath);
-      } catch (e) {
-        console.warn(`  ⚠️ TTS generation failed for ${shot.shot_id}:`, e);
+        reusedTableReadClips++;
+      } else if (isCompatibleKokoroCache && (!trMatch?.audioReusable || trEngine !== "kokoro")) {
+        voiceAudioPath = defaultSpeechPath;
+        manifestShot.voice_audio_path = path.relative(outDir, voiceAudioPath);
+        cachedClips++;
+      } else if (trMatch?.audioReusable && trMatch.clipPaths.length > 0) {
+        await importTableReadAudioClip(trMatch.clipPaths, defaultSpeechPath);
+        const trCacheKey = computeSpeechCacheKey({
+          engine: trEngine || "kokoro",
+          source: "table_read",
+          clipSigs: trMatch.clipPaths.map((cp) => `${path.basename(cp)}:${fsSync.statSync(cp).size}`),
+        });
+        await writeJsonAtomic(defaultMetaPath, {
+          engine: trEngine === "kokoro" ? "kokoro" : "table_read",
+          source: "table_read",
+          text: shot.dialogue.text,
+          cache_key: trCacheKey,
+        } satisfies SpeechMeta);
+        voiceAudioPath = defaultSpeechPath;
+        manifestShot.voice_audio_path = path.relative(outDir, voiceAudioPath);
+        reusedTableReadClips++;
+      } else if (ctx.audioProvider) {
+        try {
+          const char = sequence.characters.find(
+            (c) => c.id === shot.dialogue!.speaker_id,
+          );
+          const voiceRef = await resolveVoiceRef(
+            char?.voice_ref_wav,
+            char,
+            sequence,
+            ctx.getVaultDir(sequence.movie_id, sequence),
+          );
+          const ttsBuf = await ctx.audioProvider.generateTTS(
+            shot.dialogue.text,
+            voiceRef,
+          );
+          voiceAudioPath = defaultSpeechPath;
+          await fs.writeFile(voiceAudioPath, ttsBuf);
+          await writeJsonAtomic(defaultMetaPath, {
+            engine: "kokoro",
+            voice_id: voiceRef,
+            text: shot.dialogue.text,
+            source: "kokoro_tts",
+            cache_key: computeSpeechCacheKey({
+              engine: "kokoro",
+              voiceRef,
+              text: shot.dialogue.text,
+            }),
+          } satisfies SpeechMeta);
+          manifestShot.voice_audio_path = path.relative(outDir, voiceAudioPath);
+          synthesizedClips++;
+        } catch (e) {
+          console.warn(`  ⚠️ TTS generation failed for ${shot.shot_id}:`, e);
+        }
+      } else {
+        delete manifestShot.voice_audio_path;
       }
     } else {
       delete manifestShot.voice_audio_path;
@@ -1827,6 +2312,22 @@ ctx: DirectorStageContext,
     console.warn(`  ⚠️ Storyboard timeline export failed:`, e);
   }
 
-  console.log(`✅ Storyboard assembly complete: ${storyboardPath}`);
-  return storyboardPath;
+  const totalCostUsd = Number((tagCostUsd + ttsCostUsd).toFixed(6));
+  console.log(
+    `✅ Storyboard assembly complete: ${storyboardPath} (engine=${ttsEngine}, reused=${reusedTableReadClips}, cached=${cachedClips}, synthesized=${synthesizedClips}, cost=$${totalCostUsd.toFixed(4)})`,
+  );
+  return {
+    storyboardPath,
+    ttsEngine,
+    ttsModel,
+    tagMode: ttsEngine === "gemini" ? tagMode : undefined,
+    reusedTableReadClips,
+    cachedClips,
+    synthesizedClips,
+    tagCostUsd: Number(tagCostUsd.toFixed(6)),
+    ttsCostUsd: Number(ttsCostUsd.toFixed(6)),
+    totalCostUsd,
+    voiceCasting,
+    tableReadPath: loadedTableRead?.tableReadPath,
+  };
 }

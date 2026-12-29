@@ -54,11 +54,13 @@ Complete each phase in order before proceeding to the next.
 
    | Subsystem | Fast Diagnostic Command | What It Verifies |
    | :--- | :--- | :--- |
-   | **3D Builders & AST** | `npm run doctor` | 10 AST checks: unregistered builders, orphan snaps, dead zones, `SetSpec` JSONs, `CATALOG_DUPLICATE_ERROR` |
+   | **3D Builders & AST** | `npm run doctor` | 12 AST checks: unregistered builders, orphan snaps, dead zones, `SetSpec` JSONs, `CATALOG_DUPLICATE_ERROR`, standing-set catalog sync (Check 11), pose-library integrity (Check 12) |
    | **Golden Smoke** | `npm run test:smoke` | Registry, catalog, templates, and manifest integrity (no Blender needed) |
    | **NSS Screenplay** | `npx tsx scripts/generator/cli.ts lint <file.nss.md> --registry blender/standing_sets_catalog.json` | `@CHARACTER`, `$PROP`, `#SET`, `{zone}`, `>>` beat contracts |
    | **Prop Coverage** | `python3 blender/assets/audit_script_props.py` | Audits `.nss.md` props against `asset_catalog.json` |
    | **Unit / Integration** | `npx vitest run <path/to/test.ts>` | Targeted TypeScript pipeline behavior |
+   | **Director Setup Unit Tests** | `PYTHONPATH=. python3 -m unittest blender/tests/test_director_set_integration.py` | Pure-Python/mocked `director_setup.py` staging & QA tests (`PYTHONPATH=.` avoids importing a stale editable install) |
+   | **Fast 3D QA Sweep** | `npx tsx src/cli.ts director setup --movie-id <id> --skip-preview-renders` | Runs full 7-check geometric/frustum/LOS/overlap QA (`setup_qa_report.json`) without EEVEE preview renders |
    | **Blender Set Build** | `npm run test:sets` | Headless Blender verification of standing set builders |
 
 3. **Reproduce Consistently (Watch Out for Caches!)**
@@ -89,6 +91,8 @@ Complete each phase in order before proceeding to the next.
    - **3D Set Generator Geometry Traps:** Hardcoded tabletop Z instead of `get_object_top_z`/`place_on_surface`, wall assets missing `180°` Z-rotation (`-Y` front vs `+Y` normal), continuous `atan2` rotating desks diagonally instead of `cardinal=True`, or orienting desktop props before orienting the parent desk.
    - **Static Shot Warping:** `end_frame: null` paired with non-`static` `camera_movement`.
    - **Video Truncation / Voice Sync:** Passing `durationSeconds` (`-t`) to `ShotAssembler.assembleShot` instead of letting FFmpeg use `-shortest`, or skipping Chatterbox VC on native video audio streams.
+   - **Cross-Set Zone Carryover & `voice_only` Leaks:** Cross-set zone false positives in `ContinuityStateMachine` and off-screen-only `(V.O.)`/`(O.S.)` speakers leaking into 3D blocking when not exported/compiled as `presence: voice_only`.
+   - **Beat Transitions, Adjacent Zone Overlaps & Blender 5.3+ `use_nodes`:** Silent teleports/mid-air sits when `start_zone == zone` (`resolve_transition_start_zone`), adjacent ActionZone actor overlaps after furniture pushout (`resolve_actor_overlap_xy`), and Blender 5.3+ `Material.use_nodes` deprecation warnings.
 
 2. **Compare Against Working Examples**
    - Compare broken standing sets, archetypes, or providers against working implementations in `blender/standing_sets/`, `blender/archetypes/`, and `src/pipeline/`.

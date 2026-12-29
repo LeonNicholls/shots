@@ -11,11 +11,15 @@ from pathlib import Path
 from scripts.feature_writer.cli import main as cli_main
 from scripts.feature_writer.engine.architect import ShowrunnerArchitect
 from scripts.feature_writer.fountain.nss_exporter import (
+    _catalog_usable_zones,
     _format_zone_dicts,
+    _resolve_authoritative_set_and_zones,
     _sanitize_prop_prompt,
     _should_place_held,
+    _synthesize_kinetic_beats_for_scene,
     consolidate_world_locations,
     consolidate_world_props,
+    enrich_scene_for_nss,
     export_episode_to_nss,
     export_overlord_set_specs,
     export_scene_to_nss,
@@ -639,7 +643,7 @@ class TestNssExporter(unittest.TestCase):
                         loc_id="concierge_back_office",
                         canonical_name="Concierge & Night Manager Back Office",
                         description="Dark walnut office with switchboard console and tea cart.",
-                        nss_set_id="executive_office",
+                        nss_set_id="concierge_night_manager_back_office",
                         nss_zones=[
                             "desk_forensics_zone",
                             "switchboard_console_zone",
@@ -968,6 +972,312 @@ class TestNssExporter(unittest.TestCase):
                 check=False,
             )
             self.assertEqual(proc.returncode, 0, msg=f"Linter failed:\n{proc.stdout}\n{proc.stderr}")
+
+    def test_locked_modern_catalog_zones_sanitized_and_remapped(self) -> None:
+        cat_path = REPO_ROOT / "blender" / "standing_sets_catalog.json"
+        catalog = json.loads(cat_path.read_text(encoding="utf-8"))
+        pwr_zones = set(_catalog_usable_zones(catalog["sets"]["police_waiting_room"]))
+        cb_zones = set(_catalog_usable_zones(catalog["sets"]["conference_boardroom"]))
+
+        loc_pwr = LocationRecord(
+            loc_id="police_waiting_room",
+            canonical_name="Municipal Precinct Waiting Room",
+            description="Precinct waiting room with plexiglass counter.",
+            nss_set_id="police_waiting_room",
+            nss_zones=["intake_counter_zone", "waiting_bench_zone", "entry_door_zone", "office_threshold_zone"],
+        )
+        loc_cb = LocationRecord(
+            loc_id="conference_boardroom",
+            canonical_name="Town Hall Boardroom",
+            description="Walnut-paneled boardroom.",
+            nss_set_id="conference_boardroom",
+            nss_zones=["board_head_zone", "board_east_seat_zone", "board_west_seat_zone", "board_south_seat_zone"],
+        )
+
+        # 1) Partial overlap (1-of-4 entry_door_zone) still sanitizes to ONLY real catalog zones
+        _, _, resolved = _resolve_authoritative_set_and_zones(loc_pwr, "MUNICIPAL PRECINCT WAITING ROOM", catalog)
+        self.assertTrue(set(resolved).issubset(pwr_zones), msg=f"Invalid zones leaked: {resolved}")
+        self.assertNotIn("intake_counter_zone", resolved)
+        self.assertNotIn("waiting_bench_zone", resolved)
+        self.assertNotIn("office_threshold_zone", resolved)
+
+        # 2) enrich_scene_for_nss passes ONLY valid catalog zones in metadata["zones"]
+        doc = parse_fountain(
+            "Title: Zone Lock Test\nAuthor: Test\n\n"
+            "INT. MUNICIPAL PRECINCT WAITING ROOM - NIGHT\n\n"
+            "HASSAN stands behind the counter with a blotter.\n\n"
+            "HASSAN\nLogged.\n\n"
+            "INT. TOWN HALL BOARDROOM - NIGHT\n\n"
+            "CLAIRE stamps a folder beside the alcove door.\n\n"
+            "CLAIRE\nWait.\n"
+        )
+        ws = WorldState(
+            entities=EntityLedger(
+                characters={
+                    "CHAR_HASSAN": CharacterRecord(
+                        char_id="CHAR_HASSAN",
+                        name="Hassan Callahan",
+                        aliases=["HASSAN"],
+                        presence="on_camera",
+                        nss_dna="38-year-old sergeant in navy uniform, calm expression",
+                    ),
+                    "CHAR_CLAIRE": CharacterRecord(
+                        char_id="CHAR_CLAIRE",
+                        name="Claire Eaton",
+                        aliases=["CLAIRE"],
+                        presence="on_camera",
+                        nss_dna="49-year-old assessor in charcoal blazer, calm expression",
+                    ),
+                },
+                locations={
+                    "police_waiting_room": loc_pwr,
+                    "conference_boardroom": loc_cb,
+                },
+            )
+        )
+        prov = MockProvider()
+        router = ModelRouter(provider=prov)
+        enrich_scene_for_nss(doc.scenes[0], ws, router, catalog_path=cat_path)
+        meta_zones = prov.calls[-1]["metadata"]["zones"]
+        self.assertTrue(set(meta_zones).issubset(pwr_zones), msg=f"enrich_scene passed bad zones: {meta_zones}")
+        self.assertNotIn("intake_counter_zone", meta_zones)
+
+        # 3) export_episode_to_nss and export_scene_to_nss remap invented zones to real catalog zones
+        enrichments = {
+            1: {
+                "zones": [
+                    {"id": "intake_counter_zone", "posture": "standing", "furniture": "intake counter desk"},
+                ],
+                "props": [
+                    {
+                        "prop_id": "BLOTTER",
+                        "text_match": "blotter",
+                        "prompt": "precinct desk blotter",
+                        "placement": "surface({intake_counter_zone})",
+                    }
+                ],
+                "beats": [
+                    {
+                        "beat_id": "beat_1",
+                        "start_element_index": 0,
+                        "blocking": [{"character": "HASSAN_CALLAHAN", "zone": "intake_counter_zone", "posture": "standing"}],
+                    }
+                ],
+            },
+            2: {
+                "zones": [
+                    {"id": "assessment_alcove", "posture": "standing", "furniture": "alcove pass-through door"},
+                ],
+                "props": [],
+                "beats": [
+                    {
+                        "beat_id": "beat_1",
+                        "start_element_index": 0,
+                        "blocking": [{"character": "CLAIRE_EATON", "zone": "assessment_alcove", "posture": "standing"}],
+                    }
+                ],
+            },
+        }
+        ep_nss = export_episode_to_nss(
+            doc, [1, 2], world_state=ws, catalog_path=cat_path, episode_num=1, scene_enrichments=enrichments
+        )
+        self.assertNotIn("intake_counter_zone", ep_nss)
+        self.assertNotIn("assessment_alcove", ep_nss)
+        import re as _re
+
+        ep_zone_ids = set(_re.findall(r"\{([a-z][a-z0-9_]*)\}", ep_nss.split("== SETS ==", 1)[1].split("==*/", 1)[0]))
+        self.assertTrue(ep_zone_ids.issubset(pwr_zones | cb_zones), msg=f"Unexpected zones in ep_nss: {ep_zone_ids}")
+
+        sc_nss = export_scene_to_nss(
+            doc, 1, world_state=ws, catalog_path=cat_path, scene_enrichment=enrichments[1]
+        )
+        self.assertNotIn("intake_counter_zone", sc_nss)
+
+    def test_pre_entry_actor_gating_and_same_zone_decollision(self) -> None:
+        cat_path = REPO_ROOT / "blender" / "standing_sets_catalog.json"
+        doc = parse_fountain(
+            "Title: Entry and Collision Test\nAuthor: Test\n\n"
+            "INT. TOWN HALL BOARDROOM - NIGHT\n\n"
+            "FARAH enters and faces CLAIRE across the table.\n\n"
+            "CLAIRE EATON\nWelcome.\n\n"
+            "FARAH examines the red line on the map.\n\n"
+            "FARAH SALAZAR\nWho drew this?\n\n"
+            "HASSAN CALLAHAN enters with his tablet.\n\n"
+            "HASSAN CALLAHAN\nIt's a draft.\n\n"
+            "INT. MUNICIPAL PRECINCT WAITING ROOM - NIGHT\n\n"
+            "FARAH and CLAIRE sit waiting while HASSAN reads the log.\n\n"
+            "HASSAN CALLAHAN\nDesk logged twenty-twenty.\n\n"
+            "FARAH SALAZAR\nCount again.\n\n"
+            "CLAIRE EATON\nWait for morning.\n"
+        )
+        ws = WorldState(
+            entities=EntityLedger(
+                characters={
+                    "CHAR_CLAIRE": CharacterRecord(
+                        char_id="CHAR_CLAIRE",
+                        name="Claire Eaton",
+                        aliases=["CLAIRE", "CLAIRE EATON"],
+                        presence="on_camera",
+                        nss_dna="49-year-old woman in charcoal blazer, calm expression",
+                    ),
+                    "CHAR_FARAH": CharacterRecord(
+                        char_id="CHAR_FARAH",
+                        name="Farah Salazar",
+                        aliases=["FARAH", "FARAH SALAZAR"],
+                        presence="on_camera",
+                        nss_dna="34-year-old woman in camel trench coat, calm expression",
+                    ),
+                    "CHAR_HASSAN": CharacterRecord(
+                        char_id="CHAR_HASSAN",
+                        name="Hassan Callahan",
+                        aliases=["HASSAN", "HASSAN CALLAHAN"],
+                        presence="on_camera",
+                        nss_dna="38-year-old sergeant in navy uniform, calm expression",
+                    ),
+                },
+                locations={
+                    "conference_boardroom": LocationRecord(
+                        loc_id="conference_boardroom",
+                        canonical_name="Town Hall Boardroom",
+                        description="Walnut-paneled boardroom.",
+                        nss_set_id="conference_boardroom",
+                        nss_zones=["board_head_zone", "board_east_seat_zone", "board_west_seat_zone", "board_south_seat_zone"],
+                    ),
+                    "police_waiting_room": LocationRecord(
+                        loc_id="police_waiting_room",
+                        canonical_name="Municipal Precinct Waiting Room",
+                        description="Precinct waiting room.",
+                        nss_set_id="police_waiting_room",
+                        nss_zones=["officer_at_desk_zone", "public_at_counter_zone", "waiting_chair_e_zone", "waiting_chair_w_zone"],
+                    ),
+                },
+            )
+        )
+        enrichments = {
+            1: {
+                "zones": [],
+                "props": [],
+                "beats": [
+                    {
+                        "beat_id": "beat_1",
+                        "start_element_index": 0,
+                        "blocking": [
+                            {"character": "CLAIRE_EATON", "zone": "board_head_zone", "posture": "seated"},
+                            {"character": "FARAH_SALAZAR", "zone": "board_south_seat_zone", "posture": "standing"},
+                        ],
+                    },
+                    {
+                        "beat_id": "beat_2",
+                        "start_element_index": 2,
+                        "blocking": [
+                            {"character": "CLAIRE_EATON", "zone": "board_head_zone", "posture": "seated"},
+                            {"character": "FARAH_SALAZAR", "zone": "board_west_seat_zone", "posture": "leaning"},
+                        ],
+                    },
+                    {
+                        "beat_id": "beat_3",
+                        "start_element_index": 4,
+                        "blocking": [
+                            {"character": "CLAIRE_EATON", "zone": "board_head_zone", "posture": "seated"},
+                            {"character": "FARAH_SALAZAR", "zone": "board_west_seat_zone", "posture": "standing"},
+                            {"character": "HASSAN_CALLAHAN", "zone": "board_south_seat_zone", "posture": "standing"},
+                        ],
+                    },
+                ],
+            },
+            2: {
+                "zones": [],
+                "props": [],
+                "beats": [
+                    {
+                        "beat_id": "beat_1",
+                        "start_element_index": 0,
+                        "blocking": [
+                            {"character": "HASSAN_CALLAHAN", "zone": "officer_at_desk_zone", "posture": "standing"},
+                            {"character": "FARAH_SALAZAR", "zone": "waiting_chair_e_zone", "posture": "seated"},
+                            {"character": "CLAIRE_EATON", "zone": "waiting_chair_e_zone", "posture": "seated"},
+                        ],
+                    },
+                ],
+            },
+        }
+        import re as _re
+
+        ep_nss = export_episode_to_nss(
+            doc, [1, 2], world_state=ws, catalog_path=cat_path, episode_num=1, scene_enrichments=enrichments
+        )
+        # 1) Hassan absent from Ch1 beats 1 and 2, present in beat 3
+        b1 = ep_nss.split(">> ep01_ch01_beat_1", 1)[1].split(">> ep01_ch01_beat_2", 1)[0]
+        b2 = ep_nss.split(">> ep01_ch01_beat_2", 1)[1].split(">> ep01_ch01_beat_3", 1)[0]
+        b3 = ep_nss.split(">> ep01_ch01_beat_3", 1)[1].split("#MUNICIPAL_PRECINCT_WAITING_ROOM", 1)[0]
+        self.assertNotIn("@HASSAN_CALLAHAN:", b1.split("\n\n", 1)[0])
+        self.assertNotIn("@HASSAN_CALLAHAN:", b2.split("\n\n", 1)[0])
+        self.assertIn("@HASSAN_CALLAHAN:", b3.split("\n\n", 1)[0])
+
+        # 2) Same-zone collision in Ch2 beat 1 is de-collided (3 distinct zones)
+        ch2_b1 = ep_nss.split(">> ep01_ch02_beat_1", 1)[1].split("\n\n", 1)[0]
+        ch2_zones = _re.findall(r"@\w+:\s*\{([a-z0-9_]+)\}", ch2_b1)
+        self.assertEqual(len(ch2_zones), 3)
+        self.assertEqual(len(set(ch2_zones)), 3, msg=f"Duplicate zones in ch2_b1: {ch2_b1}")
+
+        # 3) _synthesize_kinetic_beats_for_scene gates late entry and avoids same-zone collisions
+        synth = _synthesize_kinetic_beats_for_scene(
+            doc.scenes[0],
+            ["CLAIRE_EATON", "FARAH_SALAZAR", "HASSAN_CALLAHAN"],
+            {"CLAIRE": "CLAIRE_EATON", "FARAH": "FARAH_SALAZAR", "HASSAN": "HASSAN_CALLAHAN"},
+            _format_zone_dicts(["board_head_zone", "board_east_seat_zone", "board_west_seat_zone"]),
+            world_state=ws,
+        )
+        self.assertGreaterEqual(len(synth), 2)
+        first_blk = "\n".join(synth[0]["blocking"])
+        last_blk = "\n".join(synth[-1]["blocking"])
+        self.assertNotIn("@HASSAN_CALLAHAN:", first_blk)
+        self.assertIn("@HASSAN_CALLAHAN:", last_blk)
+        for sb in synth:
+            zs = _re.findall(r"@\w+:\s*\{([a-z0-9_]+)\}", "\n".join(sb["blocking"]))
+            self.assertEqual(len(zs), len(set(zs)), msg=f"Duplicate zones in synthesized beat {sb}")
+
+    def test_episode_offscreen_only_speaker_emitted_as_voice_only(self) -> None:
+        doc = parse_fountain(
+            "Title: Voicemail Test\nAuthor: Test\n\n"
+            "INT. TOWN HALL BOARDROOM - NIGHT\n\n"
+            "CLAIRE checks the desk phone message light.\n\n"
+            "NADIA CALLAHAN (V.O.)\nPlease call me back before midnight.\n\n"
+            "CLAIRE EATON\nToo late.\n"
+        )
+        ws = WorldState(
+            entities=EntityLedger(
+                characters={
+                    "CHAR_CLAIRE": CharacterRecord(
+                        char_id="CHAR_CLAIRE",
+                        name="Claire Eaton",
+                        aliases=["CLAIRE", "CLAIRE EATON"],
+                        presence="on_camera",
+                        nss_dna="49-year-old woman in charcoal blazer, calm expression",
+                    ),
+                },
+                locations={
+                    "conference_boardroom": LocationRecord(
+                        loc_id="conference_boardroom",
+                        canonical_name="Town Hall Boardroom",
+                        description="Walnut-paneled boardroom.",
+                        nss_set_id="conference_boardroom",
+                        nss_zones=["board_head_zone", "board_east_seat_zone"],
+                    ),
+                },
+            )
+        )
+        ep_nss = export_episode_to_nss(
+            doc,
+            [1],
+            world_state=ws,
+            catalog_path=REPO_ROOT / "blender" / "standing_sets_catalog.json",
+            episode_num=2,
+        )
+        nadia_block = ep_nss.split("@NADIA_CALLAHAN", 1)[1].split("\n\n", 1)[0]
+        self.assertIn("presence: voice_only", nadia_block)
+        self.assertNotIn("grounded thriller character in neutral wardrobe and expression", nadia_block)
+        self.assertNotIn("@NADIA_CALLAHAN:", ep_nss.split("==*/", 1)[1])
 
 
 if __name__ == "__main__":

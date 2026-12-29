@@ -61,6 +61,239 @@ skipAssets?: boolean;
 skipLocationRef?: boolean;
 }
 
+export interface StyleQaFlaggedShot {
+  shot_id: string;
+  frame: "start" | "mid" | "end";
+  score?: number;
+  styled_path: string;
+  defects: string[];
+  warnings: string[];
+  repair_hint?: string;
+}
+
+export interface StyleQaSummary {
+  total_shots: number;
+  styled_shots: number;
+  qa_passed: number;
+  qa_failed: number;
+  qa_skipped: number;
+  flagged_shots: StyleQaFlaggedShot[];
+  recommended_retry_command: string | null;
+}
+
+export interface StyleQaSummaryOptions {
+  shotId?: string;
+  outputDir?: string;
+  imageModel?: string;
+  resolution?: string;
+  stylePasses?: "auto" | 1 | 2 | 3;
+}
+
+/**
+ * Builds a copy-pasteable `director style` command to re-run specific shots
+ * while preserving the active model/resolution/output options.
+ */
+export function buildStyleRetryCommand(params: {
+  movieId: string;
+  shotIds: string[];
+  outputDir?: string;
+  imageModel?: string;
+  resolution?: string;
+  stylePasses?: "auto" | 1 | 2 | 3;
+}): string {
+  const uniqueIds: string[] = [];
+  for (const id of params.shotIds) {
+    const clean = String(id || "").trim();
+    if (clean && !uniqueIds.includes(clean)) uniqueIds.push(clean);
+  }
+  const parts = [
+    "npx tsx src/cli.ts director style",
+    `--movie-id ${params.movieId}`,
+    "--skip-assets",
+    "--skip-location-ref",
+  ];
+  const out = String(params.outputDir || "").trim();
+  if (out && out !== "./output" && out !== "output") {
+    parts.push(`-o ${out}`);
+  }
+  const model = String(params.imageModel || "").trim();
+  if (model && model !== "nano-banana-3" && model !== "gemini-nano-banana-3") {
+    parts.push(`--image-model ${model}`);
+  }
+  const res = String(params.resolution || "").trim();
+  if (res) {
+    parts.push(`--resolution ${res}`);
+  }
+  if (params.stylePasses !== undefined && params.stylePasses !== "auto") {
+    parts.push(`--style-passes ${params.stylePasses}`);
+  }
+  parts.push("--force-render");
+  parts.push(`--shots ${uniqueIds.join(",")}`);
+  return parts.join(" ");
+}
+
+/**
+ * Scans per-shot QA reports (`turns/qa_report.json`, `turns_mid`, `turns_end`)
+ * under `outDir` and builds a structured summary plus recommended retry command.
+ */
+export function collectStyleQaSummary(
+  outDir: string,
+  sequence: DirectorSequence,
+  manifest: RenderManifest,
+  options: StyleQaSummaryOptions = {},
+): StyleQaSummary {
+  const manifestByShot = new Map<string, RenderManifestShot>(
+    (manifest?.shots || []).map((ms) => [ms.shot_id, ms]),
+  );
+  const frameDefs: Array<{
+    frame: "start" | "mid" | "end";
+    turnsDir: string;
+    defaultFile: string;
+    manifestKey: "styled_path" | "styled_mid_path" | "styled_end_path";
+  }> = [
+    {
+      frame: "start",
+      turnsDir: "turns",
+      defaultFile: "styled_base.png",
+      manifestKey: "styled_path",
+    },
+    {
+      frame: "mid",
+      turnsDir: "turns_mid",
+      defaultFile: "styled_mid.png",
+      manifestKey: "styled_mid_path",
+    },
+    {
+      frame: "end",
+      turnsDir: "turns_end",
+      defaultFile: "styled_end.png",
+      manifestKey: "styled_end_path",
+    },
+  ];
+
+  let totalShots = 0;
+  let styledShots = 0;
+  let qaPassed = 0;
+  let qaFailed = 0;
+  let qaSkipped = 0;
+  const flaggedShots: StyleQaFlaggedShot[] = [];
+
+  for (const scene of sequence.scenes || []) {
+    for (const shot of scene.shots || []) {
+      if (options.shotId && !matchShotId(options.shotId, shot.shot_id)) {
+        continue;
+      }
+      totalShots++;
+      const ms = manifestByShot.get(shot.shot_id);
+      const startRel = ms?.styled_path || path.join("shots", shot.shot_id, "styled_base.png");
+      const startAbs = path.join(outDir, startRel);
+      try {
+        if (fsSync.existsSync(startAbs)) styledShots++;
+      } catch {
+        // ignore fs errors
+      }
+
+      let foundAnyQa = false;
+      for (const fd of frameDefs) {
+        const qaPath = path.join(outDir, "shots", shot.shot_id, fd.turnsDir, "qa_report.json");
+        try {
+          if (!fsSync.existsSync(qaPath)) continue;
+          const report = JSON.parse(fsSync.readFileSync(qaPath, "utf-8"));
+          if (!report || typeof report !== "object") continue;
+          foundAnyQa = true;
+          if (report.passed === true) {
+            qaPassed++;
+          } else if (report.passed === false) {
+            qaFailed++;
+            const relStyled =
+              (ms?.[fd.manifestKey] as string | null | undefined) ||
+              path.join("shots", shot.shot_id, fd.defaultFile);
+            flaggedShots.push({
+              shot_id: shot.shot_id,
+              frame: fd.frame,
+              ...(typeof report.score === "number" ? { score: report.score } : {}),
+              styled_path: path.join(outDir, relStyled),
+              defects: Array.isArray(report.defects)
+                ? report.defects.map((d: unknown) => String(d))
+                : [],
+              warnings: Array.isArray(report.warnings)
+                ? report.warnings.map((w: unknown) => String(w))
+                : [],
+              ...(typeof report.repairPromptDelta === "string" && report.repairPromptDelta.trim()
+                ? { repair_hint: report.repairPromptDelta.trim() }
+                : {}),
+            });
+          }
+        } catch {
+          // ignore corrupt/unreadable QA report
+        }
+      }
+      if (!foundAnyQa) qaSkipped++;
+    }
+  }
+
+  const recommendedRetryCommand =
+    flaggedShots.length > 0
+      ? buildStyleRetryCommand({
+          movieId: sequence.movie_id,
+          shotIds: flaggedShots.map((f) => f.shot_id),
+          outputDir: options.outputDir,
+          imageModel: options.imageModel,
+          resolution: options.resolution,
+          stylePasses: options.stylePasses,
+        })
+      : null;
+
+  return {
+    total_shots: totalShots,
+    styled_shots: styledShots,
+    qa_passed: qaPassed,
+    qa_failed: qaFailed,
+    qa_skipped: qaSkipped,
+    flagged_shots: flaggedShots,
+    recommended_retry_command: recommendedRetryCommand,
+  };
+}
+
+/**
+ * Formats a concise Style QA summary and recommended next-step block for CLI logs.
+ */
+export function formatStyleQaSummaryLines(
+  summary: StyleQaSummary,
+  movieId: string,
+  previewHtmlPath?: string,
+): string[] {
+  const lines: string[] = [];
+  const totalEval = summary.qa_passed + summary.qa_failed;
+
+  if (summary.flagged_shots.length > 0) {
+    lines.push(
+      `📊 Style QA Summary: ${summary.qa_passed}/${totalEval} QA-evaluated frame(s) passed, ${summary.qa_failed} flagged (${summary.styled_shots}/${summary.total_shots} styled):`,
+    );
+    for (const f of summary.flagged_shots) {
+      const scoreTag = f.score !== undefined ? ` (score=${f.score})` : "";
+      const defectText = f.defects.length > 0 ? f.defects.join("; ") : "QA check failed";
+      lines.push(
+        `  ⚠️ ${f.shot_id} [${f.frame}]${scoreTag}: ${defectText} -> ${f.styled_path}`,
+      );
+    }
+    lines.push(
+      `👉 Recommended next step: inspect flagged frames${previewHtmlPath ? ` in ${previewHtmlPath}` : ""}; to re-run flagged shot(s):`,
+    );
+    if (summary.recommended_retry_command) {
+      lines.push(`   ${summary.recommended_retry_command}`);
+    }
+  } else if (summary.qa_passed > 0) {
+    lines.push(
+      `📊 Style QA Summary: ${summary.qa_passed}/${summary.qa_passed} QA-evaluated frame(s) passed (${summary.styled_shots}/${summary.total_shots} styled).`,
+    );
+    lines.push(
+      `👉 Recommended next step: review ${previewHtmlPath || "render_preview.html"} or proceed to "npx tsx src/cli.ts director motion --movie-id ${movieId}".`,
+    );
+  }
+  return lines;
+}
+
 export async function generateStyle(
 stageCtx: DirectorStageContext,
 sequence: DirectorSequence,
@@ -1638,8 +1871,9 @@ options?: GenerateStyleOptions,
   await withFileLock(sequenceOutPath, async () => {
     await writeJsonAtomic(sequenceOutPath, sequence);
   });
+  let previewHtmlPath: string | undefined;
   try {
-    const previewHtmlPath = await generateRenderPreviewHtml(stageCtx, 
+    previewHtmlPath = await generateRenderPreviewHtml(stageCtx, 
       sequence,
       manifest,
       outDir,
@@ -1647,6 +1881,24 @@ options?: GenerateStyleOptions,
     console.log(`🖼  Render preview HTML updated: ${previewHtmlPath}`);
   } catch (eHtml) {
     console.warn(`⚠️ Failed to update render_preview.html:`, eHtml);
+  }
+  try {
+    const qaSummary = collectStyleQaSummary(outDir, sequence, manifest, {
+      shotId: options?.shotId,
+      outputDir: stageCtx.options.outputDir,
+      imageModel: stageCtx.options.imageModel,
+      resolution: stageCtx.options.resolution,
+      stylePasses: options?.stylePasses ?? stageCtx.options.stylePasses,
+    });
+    for (const line of formatStyleQaSummaryLines(
+      qaSummary,
+      sequence.movie_id,
+      previewHtmlPath,
+    )) {
+      console.log(line);
+    }
+  } catch {
+    // Non-fatal summary logging
   }
   console.log(`✅ Styling phase complete.`);
 }

@@ -33,13 +33,21 @@ export interface GenerateLocationRefsOptions {
 }
 
 export interface GenerateLocationRefsResult {
+  output_dir: string;
+  shared_vault_dir?: string;
   locationRefRealisticBuf?: Buffer;
   rawLocationRefBuf?: Buffer;
   locationRefRealisticBySet: Map<string, Buffer>;
   rawLocationRefBySet: Map<string, Buffer>;
   sets: Record<
     string,
-    { raw_path: string; realistic_path: string; generated: boolean }
+    {
+      raw_path: string;
+      realistic_path: string;
+      saved_path: string;
+      shared_vault_path?: string;
+      generated: boolean;
+    }
   >;
 }
 
@@ -189,7 +197,13 @@ export async function generateLocationRefs(
   const rawLocationRefBySet = new Map<string, Buffer>();
   const setsSummary: Record<
     string,
-    { raw_path: string; realistic_path: string; generated: boolean }
+    {
+      raw_path: string;
+      realistic_path: string;
+      saved_path: string;
+      shared_vault_path?: string;
+      generated: boolean;
+    }
   > = {};
 
   const rawLocRefPath = manifest.location_ref_path || "location_ref.png";
@@ -267,7 +281,7 @@ export async function generateLocationRefs(
                 });
                 await fs.writeFile(setRefRealisticFullPath, setRefinedBuf);
                 console.log(
-                  `  📸 Reused series-vault realistic location reference for "${setId}": ${sharedLocPath}`,
+                  `  📸 Reused series-vault realistic location reference for "${setId}": ${sharedLocPath} -> ${setRefRealisticFullPath}`,
                 );
               } catch {
                 // generate below
@@ -328,6 +342,9 @@ export async function generateLocationRefs(
               : await upscaler.upscaleImage(refined, upscaleFactor);
           }
           await fs.writeFile(plan.setRefRealisticFullPath, refined);
+          console.log(
+            `  ✅ Realistic master location reference for "${plan.setId}" saved: ${plan.setRefRealisticFullPath}`,
+          );
           if (isSharedVault) {
             const sharedLocPath = path.join(
               vaultDir,
@@ -337,12 +354,12 @@ export async function generateLocationRefs(
             );
             await fs.mkdir(path.dirname(sharedLocPath), { recursive: true });
             await fs.writeFile(sharedLocPath, refined);
+            console.log(
+              `  📁 Synced realistic location reference for "${plan.setId}" to series vault: ${sharedLocPath}`,
+            );
           }
           plan.setRefinedBuf = refined;
           plan.generated = true;
-          console.log(
-            `  ✅ Realistic master location reference for "${plan.setId}" saved: ${plan.setRefRealisticFullPath}`,
-          );
         }
       };
 
@@ -393,6 +410,17 @@ export async function generateLocationRefs(
           setsSummary[plan.setId] = {
             raw_path: plan.relRefPath,
             realistic_path: relOut,
+            saved_path: plan.setRefRealisticFullPath,
+            ...(isSharedVault
+              ? {
+                  shared_vault_path: path.join(
+                    vaultDir,
+                    "locations",
+                    plan.setId,
+                    "location_ref_realistic.png",
+                  ),
+                }
+              : {}),
             generated: plan.generated,
           };
           if (!locationRefRealisticBuf) {
@@ -447,7 +475,7 @@ export async function generateLocationRefs(
                   locationRefRealisticBuf,
                 );
                 console.log(
-                  `  📸 Reused series-vault realistic location reference: ${sharedLocPath}`,
+                  `  📸 Reused series-vault realistic location reference: ${sharedLocPath} -> ${locRefRealisticFullPath}`,
                 );
               } catch {
                 // cached realistic ref does not exist, will generate below
@@ -490,6 +518,9 @@ export async function generateLocationRefs(
               );
             }
             await fs.writeFile(locRefRealisticFullPath, refinedLocRef);
+            console.log(
+              `  ✅ Realistic master location reference saved: ${locRefRealisticFullPath}`,
+            );
             if (isSharedVault) {
               const sharedLocPath = path.join(
                 vaultDir,
@@ -499,12 +530,12 @@ export async function generateLocationRefs(
               );
               await fs.mkdir(path.dirname(sharedLocPath), { recursive: true });
               await fs.writeFile(sharedLocPath, refinedLocRef);
+              console.log(
+                `  📁 Synced realistic location reference for "${singleSetKey}" to series vault: ${sharedLocPath}`,
+              );
             }
             locationRefRealisticBuf = refinedLocRef;
             generated = true;
-            console.log(
-              `  ✅ Realistic master location reference saved: ${locRefRealisticFullPath}`,
-            );
           }
         }
         const relRealistic = path.relative(outDir, locRefRealisticFullPath);
@@ -512,6 +543,17 @@ export async function generateLocationRefs(
         setsSummary[singleSetKey] = {
           raw_path: rawLocRefPath,
           realistic_path: relRealistic,
+          saved_path: locRefRealisticFullPath,
+          ...(isSharedVault
+            ? {
+                shared_vault_path: path.join(
+                  vaultDir,
+                  "locations",
+                  singleSetKey,
+                  "location_ref_realistic.png",
+                ),
+              }
+            : {}),
           generated,
         };
         if (multiSetEntries.length === 1 && locationRefRealisticBuf) {
@@ -550,6 +592,8 @@ export async function generateLocationRefs(
   }
 
   return {
+    output_dir: outDir,
+    ...(isSharedVault ? { shared_vault_dir: vaultDir } : {}),
     locationRefRealisticBuf,
     rawLocationRefBuf,
     locationRefRealisticBySet,

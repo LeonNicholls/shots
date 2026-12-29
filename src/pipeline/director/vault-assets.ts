@@ -27,6 +27,8 @@ export interface GenerateAssetsOptions {
 }
 
 export interface GenerateAssetsResult {
+  vault_dir: string;
+  saved_paths: string[];
   generated_characters: string[];
   cached_characters: string[];
   generated_profiles: string[];
@@ -266,6 +268,7 @@ export async function generateDirectorAssets(
   const vaultDir = ctx.getVaultDir(sequence.movie_id, sequence);
   const vault = new VaultManager(outputBase, sequence.movie_id, vaultDir);
   await vault.initialize();
+  console.log(`  📁 Vault directory: ${vaultDir}`);
   const outDir = ctx.getOutputDir(sequence.movie_id);
   const batchSetup = ctx.createBatchImageSetup(outDir, { batch: useBatch });
   const imageProvider = batchSetup
@@ -277,6 +280,8 @@ export async function generateDirectorAssets(
     : ctx.promptOptimizer;
 
   const result: GenerateAssetsResult = {
+    vault_dir: vaultDir,
+    saved_paths: [],
     generated_characters: [],
     cached_characters: [],
     generated_profiles: [],
@@ -360,7 +365,9 @@ export async function generateDirectorAssets(
           const buffer = await fs.readFile(charDnaPath);
           ctx.characterBuffers.set(char.id, buffer);
           result.cached_characters.push(char.id);
-          console.log(`  👥 Re-using existing DNA Sheet for ${char.id}`);
+          console.log(
+            `  👥 Re-using existing DNA Sheet for ${char.id}: ${charDnaPath}`,
+          );
           loadedExisting = true;
         } catch {
           // generate below
@@ -434,6 +441,8 @@ Lighting & Style: Uniform 5600K studio softbox illumination, balanced depth of f
             await vault.saveCharacterAsset(char.id, "dna_sheet.png", buffer);
             ctx.characterBuffers.set(char.id, buffer);
             result.generated_characters.push(char.id);
+            result.saved_paths.push(charDnaPath);
+            console.log(`  ✅ Saved DNA Sheet for ${char.id}: ${charDnaPath}`);
           },
         });
       }
@@ -451,7 +460,9 @@ Lighting & Style: Uniform 5600K studio softbox illumination, balanced depth of f
             const pBuf = await fs.readFile(profilePath);
             ctx.characterProfileBuffers.set(char.id, pBuf);
             result.cached_profiles.push(char.id);
-            console.log(`  👤 Re-using existing Side-Profile Sheet for ${char.id}`);
+            console.log(
+              `  👤 Re-using existing Side-Profile Sheet for ${char.id}: ${profilePath}`,
+            );
             loadedProfile = true;
           } catch {
             // generate below
@@ -486,7 +497,7 @@ Lighting & Style: Uniform 5600K studio softbox illumination, balanced depth of f
             const buffer = await fs.readFile(stateDnaPath);
             ctx.characterBuffers.set(stateCharKey, buffer);
             console.log(
-              `  👥 Re-using existing DNA Sheet for state: ${stateCharKey}`,
+              `  👥 Re-using existing DNA Sheet for state: ${stateCharKey}: ${stateDnaPath}`,
             );
             loadedState = true;
           } catch {
@@ -522,6 +533,10 @@ Full natural color, photorealistic, DSLR. No text.`;
               );
               ctx.characterBuffers.set(stateCharKey, buffer);
               result.generated_states.push(stateCharKey);
+              result.saved_paths.push(stateDnaPath);
+              console.log(
+                `  ✅ Saved DNA Sheet for state ${stateCharKey}: ${stateDnaPath}`,
+              );
             },
           });
         }
@@ -539,6 +554,9 @@ Full natural color, photorealistic, DSLR. No text.`;
               const spBuf = await fs.readFile(stateProfilePath);
               ctx.characterProfileBuffers.set(stateCharKey, spBuf);
               result.cached_profiles.push(stateCharKey);
+              console.log(
+                `  👤 Re-using existing Side-Profile Sheet for state ${stateCharKey}: ${stateProfilePath}`,
+              );
               loadedStateProfile = true;
             } catch {
               // generate below
@@ -602,7 +620,7 @@ Full natural color, photorealistic, DSLR. No text.`;
           ctx.propBuffers.set(prop.id, buffer);
           result.cached_props.push(prop.id);
           console.log(
-            `  📦 Re-using existing Reference Image for Prop: ${prop.id}`,
+            `  📦 Re-using existing Reference Image for Prop: ${prop.id}: ${propRefPath}`,
           );
           continue;
         } catch {
@@ -624,6 +642,10 @@ Full natural color, photorealistic, DSLR. No text.`;
           await vault.savePropAsset(prop.id, "reference.png", buffer);
           ctx.propBuffers.set(prop.id, buffer);
           result.generated_props.push(prop.id);
+          result.saved_paths.push(propRefPath);
+          console.log(
+            `  ✅ Saved Reference Image for Prop ${prop.id}: ${propRefPath}`,
+          );
         },
       });
     }
@@ -694,8 +716,18 @@ Calm neutral resting expression with closed lips, 85mm neutral lens, uniform 560
         imgOptions: profileImgOptions,
         onGenerated: async (buffer: Buffer) => {
           await vault.saveCharacterAsset(spec.charId, spec.filename, buffer);
+          const profileSavedPath = path.join(
+            vaultDir,
+            "characters",
+            spec.charId,
+            spec.filename,
+          );
           ctx.characterProfileBuffers.set(spec.cacheKey, buffer);
           result.generated_profiles.push(spec.cacheKey);
+          result.saved_paths.push(profileSavedPath);
+          console.log(
+            `  ✅ Saved Side-Profile Sheet for ${spec.cacheKey}: ${profileSavedPath}`,
+          );
         },
       };
     });
@@ -720,7 +752,7 @@ Calm neutral resting expression with closed lips, 85mm neutral lens, uniform 560
   }
 
   console.log(
-    `✅ Asset generation complete. Characters: ${ctx.characterBuffers.size}, Profiles: ${ctx.characterProfileBuffers.size}, Props: ${ctx.propBuffers.size}`,
+    `✅ Asset generation complete. Characters: ${ctx.characterBuffers.size}, Profiles: ${ctx.characterProfileBuffers.size}, Props: ${ctx.propBuffers.size} (vault: ${vaultDir})`,
   );
   return result;
 }

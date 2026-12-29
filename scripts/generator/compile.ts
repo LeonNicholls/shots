@@ -568,6 +568,44 @@ export function compileFull(doc: ParsedDoc, opts: CompileOptions = {}): FullMeta
     };
   });
 
+  // Promote characters who only ever speak off-screen (V.O./O.S.) and are never blocked,
+  // spoken on-screen, or tagged via @CHAR in action blocks to presence: "voice_only".
+  const blockedChars = new Set<string>();
+  const onScreenSpeakers = new Set<string>();
+  const offScreenSpeakers = new Set<string>();
+  const actionMentioned = new Set<string>();
+  for (const scene of scenes) {
+    for (const beat of scene.beats) {
+      for (const blk of beat.blocking || []) {
+        if (blk.character) blockedChars.add(blk.character.toUpperCase());
+      }
+      for (const dlg of beat.dialogue || []) {
+        const spk = (dlg.speaker_id || "").toUpperCase();
+        if (!spk) continue;
+        if (dlg.off_screen) offScreenSpeakers.add(spk);
+        else onScreenSpeakers.add(spk);
+      }
+      for (const block of beat.action_blocks || []) {
+        const matches = block.matchAll(/@([A-Z][A-Z0-9_]*)/g);
+        for (const m of matches) {
+          actionMentioned.add(m[1].toUpperCase());
+        }
+      }
+    }
+  }
+  for (const c of baseMeta.characters) {
+    const cid = c.id.toUpperCase();
+    if (
+      !c.presence &&
+      offScreenSpeakers.has(cid) &&
+      !onScreenSpeakers.has(cid) &&
+      !blockedChars.has(cid) &&
+      !actionMentioned.has(cid)
+    ) {
+      c.presence = "voice_only";
+    }
+  }
+
   return {
     ...baseMeta,
     ...(Object.keys(doc.titlePage || {}).length > 0 ? { title_page: { ...doc.titlePage } } : {}),

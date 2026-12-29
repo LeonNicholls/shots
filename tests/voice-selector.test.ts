@@ -1,5 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { VoiceSelector } from '../src/utils/voice-selector';
+import {
+  VoiceSelector,
+  normalizeAgeBucket,
+  selectVoiceFromCatalogSync,
+} from '../src/utils/voice-selector';
+import fsSync from 'node:fs';
 import { LLMProvider } from '../src/types/providers';
 import { GeminiDecisionProvider } from '../src/pipeline/providers/gemini-decision-provider';
 import fs from 'node:fs/promises';
@@ -98,5 +103,50 @@ describe('VoiceSelector', () => {
     const result = await decisionSelector.selectVoice('ELENA', '20s female', ['voices/voice_taken.mp3']);
     expect(mockLLMProvider.generateObject).toHaveBeenCalledTimes(1);
     expect(result).toBe('voices/voice_free_1.mp3');
+  });
+
+  it('normalizes numeric ages and ignores year-old / bare old adjectives', () => {
+    expect(normalizeAgeBucket('9')).toBe('child');
+    expect(normalizeAgeBucket('16')).toBe('teens');
+    expect(normalizeAgeBucket('31')).toBe('thirties');
+    expect(normalizeAgeBucket('34')).toBe('thirties');
+    expect(normalizeAgeBucket('38')).toBe('thirties');
+    expect(normalizeAgeBucket('49')).toBe('forties');
+    expect(normalizeAgeBucket('56')).toBe('fifties');
+    expect(normalizeAgeBucket('62')).toBe('sixties');
+    expect(normalizeAgeBucket('64')).toBe('sixties');
+    expect(normalizeAgeBucket('75')).toBe('seventies');
+    expect(normalizeAgeBucket(undefined, '38-year-old man in an old coat')).toBe('thirties');
+    expect(normalizeAgeBucket('40s', 'detective')).toBe('forties');
+    expect(normalizeAgeBucket(undefined, 'elderly woman')).toBe('seventies');
+    expect(normalizeAgeBucket(undefined, 'old man with cane')).toBe('seventies');
+    expect(normalizeAgeBucket(undefined, 'woman wearing an old flannel shirt')).toBeUndefined();
+  });
+
+  it('casts quiet_title characters to distinct age- and gender-matched voices from voices.json', () => {
+    const entries: Array<{ path: string; age: string; gender: string }> = JSON.parse(
+      fsSync.readFileSync('voices/voices.json', 'utf-8'),
+    );
+    const byBase = new Map(entries.map((e) => [e.path, e]));
+    const cast = [
+      { id: 'CLAIRE_EATON', age: '49', dna_prompt: '49-year-old woman', expGender: 'female_feminine', expAge: 'forties' },
+      { id: 'HASSAN_CALLAHAN', age: '38', dna_prompt: '38-year-old man', expGender: 'male_masculine', expAge: 'thirties' },
+      { id: 'FARAH_SALAZAR', age: '34', dna_prompt: '34-year-old woman', expGender: 'female_feminine', expAge: 'thirties' },
+      { id: 'NINA_CHO', age: '31', dna_prompt: '31-year-old forensic lab technician, woman', expGender: 'female_feminine', expAge: 'thirties' },
+      { id: 'SHERIFF_BRADY', age: '56', dna_prompt: '56-year-old county sheriff, baritone', expGender: 'male_masculine', expAge: 'fifties' },
+      { id: 'PEASE', age: '62', dna_prompt: '62-year-old municipal zoning chairman, gravelly', expGender: 'male_masculine', expAge: 'sixties' },
+      { id: 'WALTER_ZIMMER', age: '64', dna_prompt: '64-year-old man, stocky weathered build', expGender: 'male_masculine', expAge: 'sixties' },
+    ];
+    const used: string[] = [];
+    for (const c of cast) {
+      const picked = selectVoiceFromCatalogSync(c, used);
+      const base = picked.replace(/^voices\//, '');
+      const meta = byBase.get(base);
+      expect(meta, `missing metadata for ${picked}`).toBeDefined();
+      expect(meta!.gender, `${c.id} gender`).toBe(c.expGender);
+      expect(meta!.age, `${c.id} age`).toBe(c.expAge);
+      expect(used).not.toContain(picked);
+      used.push(picked);
+    }
   });
 });

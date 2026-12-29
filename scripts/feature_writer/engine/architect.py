@@ -8,7 +8,6 @@ import re
 from pathlib import Path
 from typing import Any
 
-from ..fountain.nss_exporter import match_standing_set
 from ..fountain.parser import _parse_slugline
 from ..runtime.router import ModelRouter, ModelTier, PromptPacket, _hash_ngram_embedding
 from ..state.kg_ops import CausalPlotDAG
@@ -30,7 +29,7 @@ from ..state.schemas import (
 )
 from .fork_search import ForkSearchEngine
 from .schemas import ArchitectureValidationError, BeatCard, _coerce_int, canonicalize_beat_card_characters
-from .set_catalog import TIER_ORDER, get_set_readiness_tier
+from .set_catalog import TIER_ORDER, catalog_usable_zones, get_set_readiness_tier
 
 logger = logging.getLogger("feature_writer.architect")
 
@@ -546,14 +545,23 @@ def _load_banned_cliche_names() -> list[str]:
         return []
 
 
-def _summarize_catalog_sets(catalog: dict[str, Any], limit: int = 22) -> str:
+def _summarize_catalog_sets(
+    catalog: dict[str, Any],
+    limit: int = 22,
+    priority_set_ids: list[str] | None = None,
+) -> str:
     sets = catalog.get("sets") or {}
     if not isinstance(sets, dict) or not sets:
         return ""
     ordered: list[str] = []
     seen: set[str] = set()
+    for sid in (priority_set_ids or []):
+        clean_sid = str(sid or "").strip()
+        if clean_sid in sets and clean_sid not in seen:
+            ordered.append(clean_sid)
+            seen.add(clean_sid)
     for sid in _PRIORITY_THRILLER_CATALOG_SETS:
-        if sid in sets:
+        if sid in sets and sid not in seen:
             ordered.append(sid)
             seen.add(sid)
     remaining = [sid for sid in sets.keys() if sid not in seen]
@@ -569,11 +577,7 @@ def _summarize_catalog_sets(catalog: dict[str, Any], limit: int = 22) -> str:
         entry = sets.get(sid) or {}
         tier = get_set_readiness_tier(entry)
         summary = str(entry.get("summary") or "").strip().splitlines()[0][:110]
-        zones = [
-            str(z.get("name"))
-            for z in (entry.get("action_zones") or [])[:4]
-            if isinstance(z, dict) and z.get("name")
-        ]
+        zones = catalog_usable_zones(entry)[:8]
         zone_txt = f" | zones={zones}" if zones else ""
         lines.append(f"  - [{tier}] {sid}: {summary}{zone_txt}")
     return "\n".join(lines)
@@ -719,16 +723,20 @@ class ShowrunnerArchitect:
         max_locs = int(charter.get("max_unique_locations") or 18)
         is_ls = _is_limited_series(charter)
         prefer_cat = bool(charter.get("prefer_catalog_sets", False))
+        concept_brief = charter.get("concept_brief") if isinstance(charter.get("concept_brief"), dict) else {}
+        suggested_sets = concept_brief.get("suggested_sets") or []
         catalog_block = ""
         if prefer_cat and self.catalog:
-            cat_summary = _summarize_catalog_sets(self.catalog)
+            cat_summary = _summarize_catalog_sets(
+                self.catalog,
+                priority_set_ids=[str(s) for s in suggested_sets if str(s).strip()],
+            )
             if cat_summary:
                 catalog_block = (
                     "Existing Blender/Overlord Standing Sets Catalog (PREFER reusing matching set_id values "
                     "where they fit the premise; you may still create bespoke interior sets as needed within the cap):\n"
                     f"{cat_summary}\n"
                 )
-        concept_brief = charter.get("concept_brief") if isinstance(charter.get("concept_brief"), dict) else {}
         dramatic_mode = str(concept_brief.get("dramatic_mode") or "").strip()
         if is_ls:
             if dramatic_mode and dramatic_mode != "epistemic_mystery":
@@ -742,7 +750,6 @@ class ShowrunnerArchitect:
                 )
         else:
             bottle_note = ""
-        suggested_sets = concept_brief.get("suggested_sets") or []
         suggested_sets_note = (
             f"Concept Anchor Standing Sets (prefer starting from these catalog set IDs unless premise requires adjustment): {suggested_sets}\n"
             if suggested_sets
@@ -773,7 +780,7 @@ class ShowrunnerArchitect:
                     "Include 3D spatial grounding per location for Blender/NSS staging:\n"
                     "- `nss_size_m`: [width_m, depth_m, height_m] realistic room dimensions in meters.\n"
                     "- `nss_walls`: {north, south, east, west} brief architectural surface descriptions.\n"
-                    "- `nss_zones`: 2-5 lower_snake_case action zones (e.g. [\"desk_zone\", \"doorway_zone\"])."
+                    "- `nss_zones`: 2-5 lower_snake_case action zones (for any catalog set listed above, reuse its exact `zones=[...]` IDs rather than inventing new names).\n"
                     "- `nss_lighting_preset`: prefer canonical Overlord preset (`luxury_warm_night`, `moody_desk_lamp`, `elevator_brass_dim`, `intimate_dining_booth`, `domestic_warm`, `noir_diner`, `hospital_clinical`, `courtroom_institutional`, `warehouse_industrial`, `fbi_listening_post`, `emergency_dispatch`, `interrogation_box`, `neutral_daylight`).\n"
                     "\nReturn JSON: {immutable_facts: [str], locations: [{loc_id, canonical_name, int_ext, description, "
                     "aliases, nss_set_id, nss_size_m, nss_walls, nss_zones, nss_lighting_preset, nss_cinematic_trope}]}."
@@ -796,10 +803,18 @@ class ShowrunnerArchitect:
                 f"Planned {len(locs)} locations exceeds charter max_unique_locations={max_locs}.",
             )
 
+        from ..fountain.nss_exporter import match_standing_set
+
+        sets_map = (self.catalog or {}).get("sets") or {}
         ws = WorldState.load(self.project_dir)
         for loc in locs:
             cname = str(loc.get("canonical_name") or loc["loc_id"])
-            cat = match_standing_set(cname, self.catalog) if self.catalog else None
+            explicit_sid = str(loc.get("nss_set_id") or "").strip()
+            cat = (
+                sets_map.get(explicit_sid)
+                if explicit_sid and explicit_sid in sets_map
+                else (match_standing_set(cname, self.catalog) if self.catalog else None)
+            )
             raw_size = loc.get("nss_size_m")
             size_m: list[float] | None = None
             if isinstance(raw_size, list) and len(raw_size) == 3:
@@ -818,6 +833,14 @@ class ShowrunnerArchitect:
                 if str(z).strip()
             ]
             zones = [z for z in zones if z]
+            if cat and get_set_readiness_tier(cat) == "modern":
+                cat_zones = catalog_usable_zones(cat)
+                if cat_zones:
+                    cat_zone_set = set(cat_zones)
+                    valid = list(dict.fromkeys(z for z in zones if z in cat_zone_set))
+                    if len(valid) != len(zones) or len(valid) < min(2, len(cat_zones)):
+                        zones = list(dict.fromkeys([*valid, *cat_zones]))
+                        loc["nss_zones"] = zones
             aliases = [str(a).strip() for a in (loc.get("aliases") or []) if str(a).strip()]
             ws.entities.locations[str(loc["loc_id"])] = LocationRecord(
                 loc_id=str(loc["loc_id"]),
@@ -825,7 +848,7 @@ class ShowrunnerArchitect:
                 aliases=aliases,
                 int_ext=_normalize_int_ext(loc.get("int_ext")),
                 description=str(loc.get("description") or ""),
-                nss_set_id=str(cat["set_id"]) if cat else str(loc.get("nss_set_id") or ""),
+                nss_set_id=str(cat["set_id"]) if cat else explicit_sid,
                 nss_size_m=size_m,
                 nss_walls=walls,
                 nss_zones=zones,

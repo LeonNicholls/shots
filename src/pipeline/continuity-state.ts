@@ -52,6 +52,8 @@ const ZONE_STOP_WORDS = new Set([
   'window', 'exterior', 'interior', 'sound', 'baffle', 'skyline', 'studio',
   'cable', 'bundle', 'chair', 'table', 'seattle', 'maine', 'cottage',
   'boatshed', 'office', 'sunroom',
+  'behind', 'beside', 'under', 'above', 'below', 'across', 'against',
+  'along', 'between', 'around', 'through', 'into', 'onto',
 ]);
 
 /**
@@ -108,6 +110,10 @@ export class ContinuityStateMachine {
   private alwaysOffScreenCharacters: Set<string>;
   private flashbackOnlyCharacters: Set<string>;
   private beatSetMap: Map<string, string>;
+  private beatSceneMap: Map<string, string>;
+  private explicitSetZones: Map<string, Set<string>>;
+  private observedSetZones: Map<string, Set<string>>;
+  private zoneToSets: Map<string, Set<string>>;
 
   constructor(
     beats: MetaBeat[],
@@ -115,6 +121,8 @@ export class ContinuityStateMachine {
     props: MetaProp[],
     characters?: { id: string; presence?: string }[],
     beatSetMap?: Map<string, string>,
+    setZonesMap?: Map<string, Iterable<string>>,
+    beatSceneMap?: Map<string, string>,
   ) {
     this.zoneIndex = buildZoneKeywordIndex(zones);
     this.zoneMetadata = new Map(zones.map(z => [z.id, z]));
@@ -133,7 +141,43 @@ export class ContinuityStateMachine {
       ...this.flashbackOnlyCharacters,
     ]);
     this.beatSetMap = beatSetMap || new Map();
+    this.beatSceneMap = beatSceneMap || new Map();
+    this.explicitSetZones = new Map();
+    this.observedSetZones = new Map();
+    this.zoneToSets = new Map();
+
+    if (setZonesMap) {
+      for (const [setKey, zoneIds] of setZonesMap) {
+        if (!setKey) continue;
+        for (const zid of zoneIds) {
+          this.recordZoneOwnership(setKey, zid, this.explicitSetZones);
+        }
+      }
+    }
+
+    for (const beat of beats) {
+      const setKey = this.beatSetMap.get(beat.beat_id);
+      if (!setKey) continue;
+      for (const zid of beat.zones || []) {
+        this.recordZoneOwnership(setKey, zid, this.observedSetZones);
+      }
+      for (const blk of beat.blocking || []) {
+        this.recordZoneOwnership(setKey, blk.start_zone, this.observedSetZones);
+        this.recordZoneOwnership(setKey, blk.end_zone, this.observedSetZones);
+        this.recordZoneOwnership(setKey, (blk as any).zone, this.observedSetZones);
+      }
+    }
+
     this.compile(beats, props);
+
+    for (const [beatId, state] of this.states) {
+      const setKey = this.beatSetMap.get(beatId);
+      if (!setKey) continue;
+      for (const actor of state.actors.values()) {
+        this.recordZoneOwnership(setKey, actor.zone, this.observedSetZones);
+        this.recordZoneOwnership(setKey, actor.start_zone, this.observedSetZones);
+      }
+    }
   }
 
   // -----------------------------------------------------------------------
@@ -215,6 +259,8 @@ export class ContinuityStateMachine {
     }
 
     let prevActors = baseState.actors;
+    const baseSetKey = this.beatSetMap.get(baseBeatId);
+    const baseSceneKey = this.beatSceneMap.get(baseBeatId);
     for (const db of directedBeats) {
       const subId = String(db?.beat_id || '').trim();
       if (!subId || subId === baseBeatId || this.states.has(subId)) continue;
@@ -278,6 +324,16 @@ export class ContinuityStateMachine {
         axis_of_action: ensureAxis(nextActors, baseState.axis_of_action),
         blocking_changed: blockingChanged,
       });
+      if (baseSetKey) {
+        this.beatSetMap.set(subId, baseSetKey);
+        for (const st of nextActors.values()) {
+          this.recordZoneOwnership(baseSetKey, st.zone, this.observedSetZones);
+          this.recordZoneOwnership(baseSetKey, st.start_zone, this.observedSetZones);
+        }
+      }
+      if (baseSceneKey) {
+        this.beatSceneMap.set(subId, baseSceneKey);
+      }
       insertAfterIdx++;
       this.beatOrder.splice(insertAfterIdx, 0, subId);
       prevActors = nextActors;
@@ -346,6 +402,10 @@ export class ContinuityStateMachine {
     instance.alwaysOffScreenCharacters = new Set();
     instance.flashbackOnlyCharacters = new Set();
     instance.beatSetMap = new Map();
+    instance.beatSceneMap = new Map();
+    instance.explicitSetZones = new Map();
+    instance.observedSetZones = new Map();
+    instance.zoneToSets = new Map();
 
     for (const raw of states) {
       instance.beatOrder.push(raw.beat_id);
@@ -451,6 +511,7 @@ export class ContinuityStateMachine {
     visualDetails: string,
     subject: string | undefined,
     beatId: string,
+    endBeatId?: string,
   ): string[] {
     const violations: string[] = [];
     const state = this.states.get(beatId);
@@ -458,13 +519,27 @@ export class ContinuityStateMachine {
 
     const actor = state.actors.get(subject);
     if (!actor) return violations; // subject is a prop or unknown — skip
+    const endActor =
+      endBeatId && endBeatId !== beatId
+        ? this.states.get(endBeatId)?.actors.get(subject)
+        : undefined;
 
     const detailsLower = visualDetails.toLowerCase();
+    const beatSetKey = this.beatSetMap.get(beatId);
 
     // Check if visual_details mentions a zone that contradicts the actor's position
     for (const [keyword, zoneIds] of this.zoneIndex) {
-      // If actor's active zone or transition start_zone matches any zone associated with this keyword, it is valid
-      if (zoneIds.has(actor.zone) || (actor.start_zone && zoneIds.has(actor.start_zone))) continue;
+      const scopedZoneIds = beatSetKey
+        ? new Set(Array.from(zoneIds).filter(zid => this.isZoneAllowedInSet(zid, beatSetKey)))
+        : zoneIds;
+      if (scopedZoneIds.size === 0) continue;
+
+      // If actor's active zone or transition start_zone (or end_beat zone) matches any zone associated with this keyword, it is valid
+      if (
+        scopedZoneIds.has(actor.zone) ||
+        (actor.start_zone && scopedZoneIds.has(actor.start_zone)) ||
+        (endActor && (scopedZoneIds.has(endActor.zone) || (endActor.start_zone && scopedZoneIds.has(endActor.start_zone))))
+      ) continue;
 
       const wordRegex = new RegExp(`\\b${keyword}\\b`, 'i');
       const match = wordRegex.exec(detailsLower);
@@ -487,7 +562,7 @@ export class ContinuityStateMachine {
             const otherLower = otherCharId.toLowerCase().replace(/_/g, ' ');
             const otherIdx = detailsLower.indexOf(otherLower);
             if (otherIdx !== -1) {
-              if (Math.abs(keywordIdx - otherIdx) < Math.abs(keywordIdx - subjectIdx) && zoneIds.has(otherActor.zone)) {
+              if (Math.abs(keywordIdx - otherIdx) < Math.abs(keywordIdx - subjectIdx) && scopedZoneIds.has(otherActor.zone)) {
                 closerOtherActor = true;
                 break;
               }
@@ -495,7 +570,7 @@ export class ContinuityStateMachine {
           }
           if (closerOtherActor) continue;
 
-          const sampleZone = Array.from(zoneIds)[0];
+          const sampleZone = Array.from(scopedZoneIds)[0];
           violations.push(
             `${subject} described near "${keyword}" (zone: ${sampleZone}) but blocking has them at ${actor.zone}`,
           );
@@ -504,7 +579,7 @@ export class ContinuityStateMachine {
     }
 
     // Check if visual_details describes actor standing/rising when posture is seated
-    if (actor.posture === 'seated') {
+    if (actor.posture === 'seated' && (!endActor || endActor.posture === 'seated')) {
       const standingKeywords = ['stands up', 'standing', 'rises', 'gets up', 'stands smoothly'];
       const subjectLower = subject.toLowerCase().replace(/_/g, ' ');
       const subjectIdx = detailsLower.indexOf(subjectLower);
@@ -630,13 +705,23 @@ export class ContinuityStateMachine {
     const prevWornBySet = new Map<string, Map<string, Map<string, string>>>();
     const prevRemovedBySet = new Map<string, Map<string, Set<string>>>();
     const prevExplicitConditionBySet = new Map<string, Map<string, string>>();
+    let lastSetKey: string | undefined;
+    let lastSceneKey: string | undefined;
 
     for (const beat of beats) {
       const beatId = beat.beat_id;
       this.beatOrder.push(beatId);
 
       const setKey = this.beatSetMap.get(beatId) || 'default';
-      const prevActors = prevActorsBySet.get(setKey) || null;
+      const sceneKey = this.beatSceneMap.get(beatId);
+      const isNewScene = Boolean(
+        (sceneKey && lastSceneKey && sceneKey !== lastSceneKey) ||
+        (!sceneKey && lastSetKey && lastSetKey !== setKey)
+      );
+      const hasExplicitBlocking = Boolean(beat.blocking && beat.blocking.length > 0);
+      const prevActors = (isNewScene && hasExplicitBlocking)
+        ? null
+        : (prevActorsBySet.get(setKey) || null);
       const prevWorn = prevWornBySet.get(setKey) || null;
       const prevRemoved = prevRemovedBySet.get(setKey) || null;
       const prevExplicitCond = prevExplicitConditionBySet.get(setKey) || null;
@@ -954,6 +1039,8 @@ export class ContinuityStateMachine {
       prevWornBySet.set(setKey, nextWornByChar);
       prevRemovedBySet.set(setKey, nextRemovedByChar);
       prevExplicitConditionBySet.set(setKey, explicitConditionByChar);
+      lastSetKey = setKey;
+      if (sceneKey) lastSceneKey = sceneKey;
     }
   }
 
@@ -1106,6 +1193,47 @@ export class ContinuityStateMachine {
       );
     }
     return parts.length > 0 ? parts.join(' | ') : undefined;
+  }
+
+  private normalizeZoneId(zoneId: string): string {
+    return zoneId.trim().replace(/^\{|\}$/g, '').toLowerCase();
+  }
+
+  private recordZoneOwnership(
+    setKey: string,
+    zoneId: string | undefined,
+    targetMap: Map<string, Set<string>>,
+  ): void {
+    if (!zoneId) return;
+    const zLower = this.normalizeZoneId(zoneId);
+    if (!zLower || zLower === 'unknown') return;
+    let setZones = targetMap.get(setKey);
+    if (!setZones) {
+      setZones = new Set();
+      targetMap.set(setKey, setZones);
+    }
+    setZones.add(zLower);
+
+    let owners = this.zoneToSets.get(zLower);
+    if (!owners) {
+      owners = new Set();
+      this.zoneToSets.set(zLower, owners);
+    }
+    owners.add(setKey);
+  }
+
+  private isZoneAllowedInSet(zoneId: string, setKey: string): boolean {
+    const zLower = this.normalizeZoneId(zoneId);
+    if (!zLower) return false;
+    const explicitForSet = this.explicitSetZones.get(setKey);
+    if (explicitForSet && explicitForSet.size > 0) {
+      return explicitForSet.has(zLower) || Boolean(this.observedSetZones.get(setKey)?.has(zLower));
+    }
+    const owningSets = this.zoneToSets.get(zLower);
+    if (owningSets && owningSets.size > 0 && !owningSets.has(setKey)) {
+      return false;
+    }
+    return true;
   }
 
   private deriveFacing(zoneId: string): string | undefined {

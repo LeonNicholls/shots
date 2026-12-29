@@ -1489,11 +1489,11 @@ describe('DirectorOrchestrator Location Reference Continuity', () => {
           {
             scene_id: 'scene_01',
             shots: [
-              { shot_id: 'shot_001', shot_type: 'WS', editorial_priority: 'should', visual_details: 'Opening wide' },
-              { shot_id: 'shot_014', shot_type: 'OTS', editorial_priority: 'should', dialogue: { speaker_id: 'MILLER', text: 'Spoken line' } },
-              { shot_id: 'shot_018', shot_type: 'INSERT', subject: 'BORDEAUX_BOTTLE', editorial_priority: 'must' },
-              { shot_id: 'shot_022', shot_type: 'INSERT', subject: 'BORDEAUX_BOTTLE', editorial_priority: 'must' },
-              { shot_id: 'shot_025', shot_type: 'CU', subject: 'JULIAN', editorial_priority: 'should', visual_details: 'Silent reaction' },
+              { shot_id: 'shot_001', shot_type: 'WS', director_priority: 'should', visual_details: 'Opening wide' },
+              { shot_id: 'shot_014', shot_type: 'OTS', director_priority: 'should', dialogue: { speaker_id: 'MILLER', text: 'Spoken line' } },
+              { shot_id: 'shot_018', shot_type: 'INSERT', subject: 'BORDEAUX_BOTTLE', director_priority: 'must' },
+              { shot_id: 'shot_022', shot_type: 'INSERT', subject: 'BORDEAUX_BOTTLE', director_priority: 'must' },
+              { shot_id: 'shot_025', shot_type: 'CU', subject: 'JULIAN', director_priority: 'should', visual_details: 'Silent reaction' },
             ],
             relational_blocking: {
               shots: [

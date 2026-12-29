@@ -67,6 +67,15 @@ export interface DirectorOrchestratorOptions {
   batchPollIntervalMs?: number;
   seriesVaultDir?: string;
   disableSeriesVault?: boolean;
+  ttsEngine?: "kokoro" | "gemini";
+  ttsModel?: string;
+  tableReadPath?: string;
+  tagMode?: "auto" | "llm" | "heuristic" | "none";
+  maxCostUsd?: number;
+  ttsConcurrency?: number;
+  geminiVoicesCatalog?: string;
+  refreshGeminiVoices?: boolean;
+  forceTts?: boolean;
 }
 
 export interface BatchImageSetup {

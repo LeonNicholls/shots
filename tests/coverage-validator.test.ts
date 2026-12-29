@@ -689,6 +689,93 @@ describe('CoverageValidator (Phase 1.75 Editor)', () => {
     expect(followUpMs?.end_beat).toBeUndefined();
   });
 
+  it('detects cross-zone and posture transitions when single-zone blocking omits end_zone (start_zone echoes zone)', async () => {
+    const { ContinuityStateMachine } = await import('../src/pipeline/continuity-state');
+    const llm = createMockLLMProvider();
+    const stateMachine = new ContinuityStateMachine(
+      [
+        {
+          beat_id: 'beat_01',
+          blocking: [
+            { character: 'CLAIRE', start_zone: 'waiting_chair_w_zone', posture: 'seated' },
+            { character: 'HASSAN', start_zone: 'officer_at_desk_zone', posture: 'seated' },
+          ],
+        },
+        {
+          beat_id: 'beat_02',
+          blocking: [
+            // Single-zone NSS blocking without `->`: start_zone equals zone (anxious_pacing_zone)
+            { character: 'CLAIRE', start_zone: 'anxious_pacing_zone', posture: 'standing' },
+            { character: 'HASSAN', start_zone: 'officer_at_desk_zone', posture: 'seated' },
+          ],
+        },
+      ] as any,
+      [
+        { id: 'waiting_chair_w_zone', posture: 'seated', furniture: 'Waiting chair' },
+        { id: 'anxious_pacing_zone', posture: 'standing', furniture: 'Open floor' },
+        { id: 'officer_at_desk_zone', posture: 'seated', furniture: 'Desk' },
+      ] as any,
+      [],
+    );
+
+    const validator = new CoverageValidator(llm, undefined, stateMachine);
+    const sequence = createBaseSequence();
+    sequence.characters = [
+      { id: 'CLAIRE', dna_prompt: 'Claire DNA', voice_ref_wav: 'voices/claire.wav' },
+      { id: 'HASSAN', dna_prompt: 'Hassan DNA', voice_ref_wav: 'voices/hassan.wav' },
+    ];
+    sequence.scenes[0].shots = [
+      {
+        shot_id: 'shot_001',
+        beat: 'beat_01',
+        subject: 'CLAIRE',
+        visual_details: 'Medium shot of Claire seated in the waiting chair.',
+        camera: {
+          shot_type: 'MS',
+          focal_length_mm: 50,
+          aperture: 'f/2.8',
+          camera_movement: 'static',
+          angle: 'eye_level',
+        },
+        target_duration_seconds: 3.0,
+        director_priority: 'must',
+      } as any,
+      {
+        shot_id: 'shot_002',
+        beat: 'beat_02',
+        subject: 'CLAIRE',
+        visual_details: 'Medium close-up of Claire standing near the desk.',
+        camera: {
+          shot_type: 'MCU',
+          focal_length_mm: 50,
+          aperture: 'f/2.8',
+          camera_movement: 'static',
+          angle: 'eye_level',
+        },
+        dialogue: {
+          speaker_id: 'CLAIRE',
+          text: 'I need a straight answer.',
+          emotion: 'tense',
+        },
+        target_duration_seconds: 3.0,
+        director_priority: 'must',
+      } as any,
+    ];
+
+    const result = await validator.validate(sequence);
+    const allShots = result.sequence.scenes[0].shots;
+    const beat02WideIdx = allShots.findIndex(
+      s => s.beat === 'beat_02' && ['WS', 'MWS', 'EWS'].includes((s.camera?.shot_type || '').toUpperCase()),
+    );
+    const prevShot = beat02WideIdx > 0 ? allShots[beat02WideIdx - 1] : undefined;
+
+    expect(beat02WideIdx).toBeGreaterThan(0);
+    expect(prevShot?.end_beat).toBe('beat_02');
+    expect(beat02WideIdx).toBeLessThan(
+      allShots.findIndex(s => s.beat === 'beat_02' && s.dialogue?.text),
+    );
+  });
+
   it('skips OTS injection on estranged beats across doorway/archway and interior zones, and places OTS after opening wide shots when valid', async () => {
     const { ContinuityStateMachine } = await import('../src/pipeline/continuity-state');
     const llm = createMockLLMProvider();
@@ -1745,6 +1832,170 @@ describe('CoverageValidator (Phase 1.75 Editor)', () => {
     expect(otsCount).toBeGreaterThanOrEqual(2);
     expect(dollyCount).toBeGreaterThanOrEqual(1);
     expect((closingShot.camera.camera_movement || 'static').toLowerCase()).toBe('static');
+  });
+
+  it('remaps reuse_source_shot_id through local re-indexing, clears dangling non-reuse refs, and preserves cross-scene asset_mode reuse refs', async () => {
+    const { ensureGlobalSequentialShotIds } = await import('../src/pipeline/director-shotlist-generator');
+    const validator = new CoverageValidator();
+    const sequence = createBaseSequence();
+    sequence.characters = [
+      { id: 'WALTER_ZIMMER', dna_prompt: '64yo bartender' },
+      { id: 'HASSAN_CALLAHAN', dna_prompt: '38yo sergeant' },
+    ] as any;
+    sequence.scenes = [
+      {
+        scene_id: 'scene_03',
+        location_id: 'INT. TAVERN - NIGHT',
+        beats: [{ beat_id: 'ep01_ch03_beat_2', description: 'Bar confrontation' }],
+        shots: [
+          {
+            shot_id: 'shot_046',
+            beat: 'ep01_ch03_beat_2',
+            subject: 'room.center',
+            visual_details: 'Wide shot of the tavern bar.',
+            camera: { shot_type: 'WS', focal_length_mm: 28, aperture: 'f/4.0', camera_movement: 'static', angle: 'frontal' },
+            target_duration_seconds: 3.5,
+            director_priority: 'must',
+          },
+          {
+            shot_id: 'shot_047',
+            beat: 'ep01_ch03_beat_2',
+            subject: 'WALTER_ZIMMER',
+            visual_details: 'Close-up on Walter Zimmer behind the bar delivering first chunk.',
+            camera: { shot_type: 'CU', focal_length_mm: 85, aperture: 'f/2.0', camera_movement: 'static', angle: '3q_frontal_left' },
+            dialogue: { speaker_id: 'WALTER_ZIMMER', text: 'Good. Heroes are hell on a fixed income.', emotion: 'dry' },
+            target_duration_seconds: 6.0,
+            director_priority: 'must',
+          },
+          {
+            shot_id: 'shot_048',
+            beat: 'ep01_ch03_beat_2',
+            subject: 'WALTER_ZIMMER',
+            reuse_source_shot_id: 'shot_047',
+            visual_details: 'Medium close-up on Walter Zimmer delivering second chunk.',
+            camera: { shot_type: 'MCU', focal_length_mm: 50, aperture: 'f/2.8', camera_movement: 'static', angle: 'profile_left' },
+            dialogue: { speaker_id: 'WALTER_ZIMMER', text: 'You want to shake Town Hall, count who is standing under it first.', emotion: 'dry' },
+            target_duration_seconds: 6.0,
+            director_priority: 'must',
+          },
+          {
+            shot_id: 'shot_049',
+            beat: 'ep01_ch03_beat_2',
+            subject: 'HASSAN_CALLAHAN',
+            reuse_source_shot_id: 'shot_999',
+            visual_details: 'Medium close-up on Hassan reacting silently.',
+            camera: { shot_type: 'MCU', focal_length_mm: 50, aperture: 'f/2.8', camera_movement: 'static', angle: '3q_frontal_right' },
+            target_duration_seconds: 3.0,
+            director_priority: 'should',
+          },
+          {
+            shot_id: 'shot_050',
+            beat: 'ep01_ch03_beat_2',
+            subject: 'room.center',
+            asset_mode: 'reuse',
+            reuse_source_shot_id: 'shot_001',
+            visual_details: 'Loop wake establishing shot reused from scene 1.',
+            camera: { shot_type: 'MWS', focal_length_mm: 35, aperture: 'f/4.0', camera_movement: 'static', angle: 'frontal' },
+            target_duration_seconds: 2.0,
+            director_priority: 'should',
+          },
+        ],
+      },
+    ] as any;
+
+    const res = await validator.validate(sequence);
+    const patchedScene3 = res.sequence.scenes[0];
+    const walterFirst = patchedScene3.shots.find((s: any) => s.dialogue?.text?.includes('Heroes are hell'))!;
+    const walterSecond = patchedScene3.shots.find((s: any) => s.dialogue?.text?.includes('shake Town Hall'))! as any;
+    const hassanShot = patchedScene3.shots.find((s: any) => s.visual_details?.includes('Hassan reacting silently'))! as any;
+    const loopShot = patchedScene3.shots.find((s: any) => s.visual_details?.includes('Loop wake establishing'))! as any;
+
+    expect(walterSecond.reuse_source_shot_id).toBe(walterFirst.shot_id);
+    expect(hassanShot.reuse_source_shot_id).toBeUndefined();
+    expect(loopShot.reuse_source_shot_id).toBe('shot_001');
+
+    // After global renumbering across preceding scenes, reuse_source_shot_id points to Walter CU's final global ID
+    const scene1 = { scene_id: 'scene_01', shots: [{ shot_id: 'shot_001', visual_details: 's1' }] };
+    const scene2 = { scene_id: 'scene_02', shots: [{ shot_id: 'shot_002', visual_details: 's2' }] };
+    ensureGlobalSequentialShotIds([scene1, scene2, patchedScene3]);
+    expect(walterSecond.reuse_source_shot_id).toBe(walterFirst.shot_id);
+    expect(walterFirst.shot_id).not.toBe('shot_001');
+    expect(loopShot.reuse_source_shot_id).toBe('shot_001');
+  });
+
+  it('inserts conspirator 2S shots immediately after turnBeat instead of appending after later beats', async () => {
+    const llm: LLMProvider = {
+      generateText: vi.fn().mockResolvedValue('Mock text'),
+      generateObject: vi.fn().mockImplementation(async (prompt: string) => {
+        if (String(prompt).toLowerCase().includes('relationship')) {
+          return {
+            pairs: [
+              {
+                character_a: 'SARAH',
+                character_b: 'MARK',
+                relationship: 'conspirators',
+                confidence: 0.9,
+                rationale: 'Shared complicit glance',
+              },
+            ],
+          };
+        }
+        return {
+          evaluations: [],
+          director_test_eval: {
+            can_shorten: true,
+            can_adjust_pauses: true,
+            can_change_perspective: true,
+            continuity_concealable: true,
+            audio_clean: true,
+          },
+        };
+      }),
+    };
+    const validator = new CoverageValidator(llm);
+    const sequence = createBaseSequence();
+    sequence.scenes[0].shots = [
+      {
+        shot_id: 'shot_001',
+        beat: 'beat_01',
+        subject: 'room.center',
+        visual_details: 'Wide establishing shot.',
+        camera: { shot_type: 'WS', focal_length_mm: 24, aperture: 'f/4.0', camera_movement: 'Static', angle: 'frontal' },
+        target_duration_seconds: 3.0,
+        director_priority: 'must',
+      } as any,
+      {
+        shot_id: 'shot_002',
+        beat: 'beat_01',
+        subject: 'SARAH',
+        dramatic_role: 'emotional_turn',
+        visual_details: 'SARAH stares at MARK across the desk.',
+        camera: { shot_type: 'CU', focal_length_mm: 85, aperture: 'f/2.0', camera_movement: 'Static', angle: 'frontal' },
+        dialogue: { speaker_id: 'SARAH', text: 'Sign it now.', emotion: 'cold' },
+        target_duration_seconds: 3.0,
+        director_priority: 'must',
+      } as any,
+      {
+        shot_id: 'shot_003',
+        beat: 'beat_02',
+        subject: 'MARK',
+        visual_details: 'MARK closes the binder.',
+        camera: { shot_type: 'MCU', focal_length_mm: 50, aperture: 'f/2.8', camera_movement: 'Static', angle: 'frontal' },
+        dialogue: { speaker_id: 'MARK', text: 'It is done.', emotion: 'quiet' },
+        target_duration_seconds: 3.0,
+        director_priority: 'must',
+      } as any,
+    ];
+
+    const res = await validator.validate(sequence);
+    const shots = res.sequence.scenes[0].shots;
+    const twoShotIdx = shots.findIndex(
+      (s: any) => s.camera?.shot_type === '2S' && s.visual_details?.includes('exchanging a glance'),
+    );
+    const firstBeat02Idx = shots.findIndex((s: any) => s.beat === 'beat_02');
+    expect(twoShotIdx).toBeGreaterThan(-1);
+    expect(shots[twoShotIdx].beat).toBe('beat_01');
+    expect(firstBeat02Idx).toBeGreaterThan(twoShotIdx);
   });
 });
 

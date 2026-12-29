@@ -192,6 +192,74 @@ describe("Director Atomic Tools", () => {
     expect(s2.stale_reasons.some((r) => r.includes("camera_movement='slow_dolly_in'"))).toBe(true);
   });
 
+  it("inspectDirectorRun treats clean REMEDIATED setup QA entries as pass and flags WARN/issues or failed checks", async () => {
+    const dirPath = path.join(tmpRoot, movieId, "director");
+    await fs.mkdir(dirPath, { recursive: true });
+    const seq = buildFixtureSequence(movieId);
+    seq.scenes[0].shots[1].camera_movement = "static";
+    const manifest = buildFixtureManifest(
+      movieId,
+      path.join(dirPath, "office_set_staged.blend"),
+    );
+    await writeJsonAtomic(path.join(dirPath, "director_sequence.json"), seq);
+    await writeJsonAtomic(path.join(dirPath, "render_manifest.json"), manifest);
+    await writeJsonAtomic(path.join(dirPath, "setup_qa_report.json"), {
+      shots: [
+        {
+          shot_id: "shot_001",
+          status: "REMEDIATED",
+          checks: { frustum_match: true, obstacle_match: true },
+          issues: [],
+          remediation_notes: ["Pushed actor out of chair"],
+        },
+        {
+          shot_id: "shot_002",
+          status: "WARN",
+          checks: { frustum_match: true, obstacle_match: true },
+          issues: ["Actor slightly near wall"],
+          remediation_notes: [],
+        },
+      ],
+    });
+    const shot1Dir = path.join(dirPath, "shots", "shot_001");
+    const shot2Dir = path.join(dirPath, "shots", "shot_002");
+    await fs.mkdir(shot1Dir, { recursive: true });
+    await fs.mkdir(shot2Dir, { recursive: true });
+    await fs.writeFile(path.join(shot1Dir, "beauty.png"), Buffer.from("b1"));
+    await fs.writeFile(path.join(shot2Dir, "beauty.png"), Buffer.from("b2"));
+
+    const report = await inspectDirectorRun({ outputDir: tmpRoot, movieId });
+    expect(report.summary.failed_setup_qa).toBe(1);
+    expect(report.failed_shots).toEqual(["shot_002"]);
+    expect(report.shots.find((s) => s.shot_id === "shot_001")!.setup_qa_status).toBe("pass");
+    const s2 = report.shots.find((s) => s.shot_id === "shot_002")!;
+    expect(s2.setup_qa_status).toBe("fail");
+    expect(s2.setup_qa_notes).toContain("Actor slightly near wall");
+
+    // A REMEDIATED entry with a false check must still fail
+    await writeJsonAtomic(path.join(dirPath, "setup_qa_report.json"), {
+      shots: [
+        {
+          shot_id: "shot_001",
+          status: "REMEDIATED",
+          checks: { frustum_match: false },
+          issues: [],
+          remediation_notes: ["Attempted auto-fit"],
+        },
+        {
+          shot_id: "shot_002",
+          status: "PASS",
+          checks: { frustum_match: true },
+          issues: [],
+        },
+      ],
+    });
+    const report2 = await inspectDirectorRun({ outputDir: tmpRoot, movieId });
+    expect(report2.summary.failed_setup_qa).toBe(1);
+    expect(report2.failed_shots).toEqual(["shot_001"]);
+    expect(report2.shots.find((s) => s.shot_id === "shot_001")!.setup_qa_status).toBe("fail");
+  });
+
   it("patchDirectorShot updates sequence and manifest atomically, invalidates downstream, and guards static camera_movement", async () => {
     const dirPath = path.join(tmpRoot, movieId, "director");
     await fs.mkdir(dirPath, { recursive: true });
@@ -389,11 +457,22 @@ with open(report_path, "w") as f:
     );
 
     // 1. Standalone filtered assets
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     const assetRes = await orchestrator.generateAssets(seq as any, {
       characterIds: ["LIEUTENANT"],
     });
+    const assetLogs = logSpy.mock.calls.map((args) => args.join(" ")).join("\n");
+    logSpy.mockClear();
     expect(assetRes.generated_characters).toEqual(["LIEUTENANT"]);
     expect(assetRes.generated_props).toEqual([]);
+    expect(assetRes.vault_dir).toBe(path.join(tmpRoot, movieId, "vault"));
+    expect(assetRes.saved_paths).toEqual([
+      path.join(tmpRoot, movieId, "vault", "characters", "LIEUTENANT", "dna_sheet.png"),
+      path.join(tmpRoot, movieId, "vault", "characters", "LIEUTENANT", "side_profile.png"),
+    ]);
+    expect(assetLogs).toContain(assetRes.vault_dir);
+    expect(assetLogs).toContain(assetRes.saved_paths[0]);
+    expect(assetLogs).toContain(assetRes.saved_paths[1]);
 
     // 2. Standalone location-ref
     const { MannequinEditor } = await import("../src/pipeline/mannequin-editor");
@@ -404,7 +483,14 @@ with open(report_path, "w") as f:
       seq as any,
       manifest as any,
     );
+    const locLogs = logSpy.mock.calls.map((args) => args.join(" ")).join("\n");
+    logSpy.mockRestore();
+    expect(locRes.output_dir).toBe(dirPath);
     expect(locRes.sets.office_set.generated).toBe(true);
+    expect(locRes.sets.office_set.saved_path).toBe(
+      path.join(dirPath, "location_ref_realistic.png"),
+    );
+    expect(locLogs).toContain(locRes.sets.office_set.saved_path);
     expect(refineSpy).toHaveBeenCalledTimes(1);
 
     // 3. generateStyle with skipAssets + skipLocationRef does not call refineRealism again

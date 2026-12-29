@@ -69,6 +69,14 @@ const DEFAULT_PRICING: PricingRecord = {
       "ltx-2.5": { unit_price: 0.0, unit_type: "free" },
       "minimax-h3": { unit_price: 0.0, unit_type: "free" },
     },
+    "gemini-tts": {
+      // Intro pre-2027 rates ($0.50/$9.00 per 1M for flash-tts, $0.50/$6.00 for flash-lite-tts).
+      // Standard rates starting Jan 1, 2027: $1.00/$18.00 (flash-tts) and $1.00/$12.00 (flash-lite-tts).
+      "gemini-3.8-flash-tts": { unit_price: 0.0005, unit_type: "1k_tokens_input" },
+      "gemini-3.8-flash-tts-out": { unit_price: 0.009, unit_type: "1k_tokens_output" },
+      "gemini-3.8-flash-lite-tts": { unit_price: 0.0005, unit_type: "1k_tokens_input" },
+      "gemini-3.8-flash-lite-tts-out": { unit_price: 0.006, unit_type: "1k_tokens_output" },
+    },
     "gemini-llm": {
       // unit_price is USD per 1k tokens; argon/carbon use Dec 1, 2026 Standard rates ($4/$20 per 1M; intro through Nov 30 is $2/$10)
       "gemini-omni-1.2-flash": {

@@ -11,6 +11,7 @@ Fix 3D framing, camera occlusions, eyelines, and shotlist metadata cleanly at th
 
 - Run `npx tsx src/cli.ts director status --movie-id <id> --json`.
 - Inspect `output/<movie_id>/director/setup_qa_report.json`, `setup_previews/`, and per-shot `shots/<shot_id>/beauty.png` + `shots/<shot_id>/metadata.json`.
+- For fast multi-set or multi-episode `setup_qa_report.json` sweeps, run `npx tsx src/cli.ts director setup --movie-id <id> --skip-preview-renders`. Fix recurring multi-shot `WARN` patterns (e.g., ActionZone overlaps or transition teleports) at the root cause in `blender/director_setup.py` or `src/pipeline/` rather than hand-patching individual shots or mutating canonical `blender/sets/*.blend`.
 
 ## Atomic Repair Primitives
 

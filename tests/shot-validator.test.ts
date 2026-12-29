@@ -1428,6 +1428,35 @@ describe('ShotValidator & Beat Matching', () => {
     const structuredWarnings = res.issues.filter(i => i.message.includes('Structured blocking contradiction'));
     expect(structuredWarnings.map(w => w.shot_id)).toEqual(['warn_unknown']);
   });
+
+  it('auto-corrects blocking_anchor room_center to room.center with zero warnings', async () => {
+    const validator = new ShotValidator(
+      ['CLAIRE'],
+      [],
+      undefined,
+      undefined,
+      new Set(['ep05_ch03_beat_1']),
+      undefined,
+      undefined,
+      ['anxious_pacing_zone', 'officer_at_desk_zone'],
+    );
+    const res = await validator.validate([
+      {
+        shot_id: 'shot_057',
+        beat: 'ep05_ch03_beat_1',
+        shot_type: 'WS',
+        subject: 'room.center',
+        blocking_anchor: 'room_center',
+        visual_details: 'Wide establishing shot of the waiting room.',
+        camera: { shot_type: 'WS', focal_length_mm: 28, aperture: 'f/4', camera_movement: 'static', angle: 'frontal' },
+        target_duration_seconds: 4.0,
+        director_priority: 'must',
+      } as any,
+    ]);
+    expect(res.shots[0].blocking_anchor).toBe('room.center');
+    const anchorWarnings = res.issues.filter(i => i.field === 'blocking_anchor' && i.severity === 'warning');
+    expect(anchorWarnings).toEqual([]);
+  });
 });
 
 

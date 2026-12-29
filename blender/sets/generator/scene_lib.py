@@ -7185,6 +7185,48 @@ def _is_backless_seat_object(c_obj) -> bool:
     return any(kw in joined for kw in ("stool", "bench", "ottoman", "pouf"))
 
 
+def _measure_chair_seat_pan_z(c_obj, top_z: float) -> float | None:
+    """Measure backed-chair seat cushion top Z from upward-facing central mesh polygons."""
+    ctx = getattr(bpy, "context", None)
+    if ctx is None or not hasattr(ctx, "evaluated_depsgraph_get") or top_z <= 0.45:
+        return None
+    try:
+        depsgraph = ctx.evaluated_depsgraph_get()
+        if depsgraph is None:
+            return None
+        cx = float(c_obj.matrix_world.translation.x)
+        cy = float(c_obj.matrix_world.translation.y)
+        max_z = min(0.65, top_z - 0.15)
+        if max_z < 0.25:
+            return None
+        up_polys = []
+        for node in [c_obj] + list(getattr(c_obj, "children_recursive", [])):
+            if getattr(node, "type", None) != "MESH":
+                continue
+            eval_obj = node.evaluated_get(depsgraph)
+            eval_mesh = eval_obj.to_mesh()
+            try:
+                mw = eval_obj.matrix_world
+                rot3 = mw.to_3x3()
+                for poly in eval_mesh.polygons:
+                    wn = (rot3 @ poly.normal).normalized()
+                    if wn.z > 0.80:
+                        wc = mw @ poly.center
+                        if abs(wc.x - cx) < 0.18 and abs(wc.y - cy) < 0.18 and 0.25 <= wc.z <= max_z:
+                            up_polys.append((float(wc.z), float(poly.area)))
+            finally:
+                eval_obj.to_mesh_clear()
+        if len(up_polys) < 4:
+            return None
+        area_by_bin: dict[float, float] = {}
+        for z_val, area_val in up_polys:
+            z_bin = round(z_val * 100.0) / 100.0
+            area_by_bin[z_bin] = area_by_bin.get(z_bin, 0.0) + area_val
+        return float(max(area_by_bin.items(), key=lambda kv: kv[1])[0])
+    except Exception:
+        return None
+
+
 def bind_zone_furniture(zone_empty, chair_obj=None, surface_obj=None):
     """Stamps explicit chair_object, surface_object, and seat_pan_z onto an Action Zone Empty for director_setup.py."""
     z_obj = bpy.data.objects.get(zone_empty) if isinstance(zone_empty, str) else zone_empty
@@ -7202,7 +7244,13 @@ def bind_zone_furniture(zone_empty, chair_obj=None, surface_obj=None):
                 if _is_backless_seat_object(c_obj) and 0.32 <= top_z <= 0.98:
                     est_pan = top_z
                 else:
-                    est_pan = bot_z + min(0.50, max(0.42, (top_z - bot_z) * 0.52))
+                    meas_pan = _measure_chair_seat_pan_z(c_obj, top_z)
+                    if meas_pan is not None:
+                        est_pan = meas_pan
+                    elif "office_chair" in str(c_obj.get("asset_file") or "").lower():
+                        est_pan = bot_z + (top_z - bot_z) * 0.39
+                    else:
+                        est_pan = bot_z + min(0.50, max(0.42, (top_z - bot_z) * 0.52))
                 z_obj["seat_pan_z"] = round(float(est_pan), 3)
     if surface_obj is not None:
         s_obj = bpy.data.objects.get(surface_obj) if isinstance(surface_obj, str) else surface_obj

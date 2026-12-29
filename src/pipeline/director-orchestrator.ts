@@ -69,11 +69,14 @@ import {
   generateRenderPreviewHtml as runGenerateRenderPreviewHtml,
   generateShotList as runGenerateShotList,
   generateStoryboard as runGenerateStoryboard,
+  generateStoryboardDetailed as runGenerateStoryboardDetailed,
   pruneMovieSequence as runPruneMovieSequence,
   pruneSequence as runPruneSequence,
   reconcileSequenceWithRenderMetadata as runReconcileSequenceWithRenderMetadata,
   renderFromBlender as runRenderFromBlender,
   setupBlenderScene as runSetupBlenderScene,
+  StoryboardStageOptions,
+  StoryboardStageResult,
 } from "./director/blender-stage";
 import {
   adjustDirectorCamera,
@@ -153,6 +156,10 @@ export type {
   GenerateLocationRefsResult,
 } from "./director/location-refs";
 export type { GenerateStyleOptions } from "./director/style-stage";
+export type {
+  StoryboardStageOptions,
+  StoryboardStageResult,
+} from "./director/blender-stage";
 export type {
   AtomicAssembleResult,
   AtomicAudioResult,
@@ -706,8 +713,27 @@ export class DirectorOrchestrator {
   async generateStoryboard(
     sequence: DirectorSequence,
     manifest: RenderManifest,
+    options?: StoryboardStageOptions,
   ): Promise<string> {
-    return runGenerateStoryboard(this.buildStageContext(), sequence, manifest);
+    return runGenerateStoryboard(
+      this.buildStageContext(),
+      sequence,
+      manifest,
+      options,
+    );
+  }
+
+  async generateStoryboardDetailed(
+    sequence: DirectorSequence,
+    manifest: RenderManifest,
+    options?: StoryboardStageOptions,
+  ): Promise<StoryboardStageResult> {
+    return runGenerateStoryboardDetailed(
+      this.buildStageContext(),
+      sequence,
+      manifest,
+      options,
+    );
   }
 
   async generateStyle(

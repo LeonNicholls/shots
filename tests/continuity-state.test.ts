@@ -364,3 +364,406 @@ describe('ContinuityStateMachine (held prop release & body-dressing lifecycle)',
     expect(sm.getActorPoseId('BOB', 'b2')).toBe('standing_arms_crossed');
   });
 });
+
+describe('ContinuityStateMachine cross-set zone scoping in validateShotBlocking', () => {
+  it('isolates zones across sets using beatSetMap alone (without setZonesMap)', () => {
+    const zones = [
+      { id: 'board_head_zone', posture: 'seated', furniture: 'head desk with brass receipt stamp, ledger drawer' },
+      { id: 'behind_bar_zone', posture: 'standing', furniture: 'service area behind the bar with a scanner' },
+      { id: 'bar_counter_center_zone', posture: 'standing', furniture: 'long mahogany bar counter' },
+      { id: 'intake_counter_zone', posture: 'standing', furniture: 'intake counter with desk phone and blotter' },
+      { id: 'office_threshold_zone', posture: 'standing', furniture: 'office threshold with radio console' },
+      { id: 'waiting_bench_zone', posture: 'seated', furniture: 'wooden waiting bench' },
+    ];
+    const beats: any[] = [
+      {
+        beat_id: 'ch01_b1',
+        characters: ['CLAIRE_EATON'],
+        blocking: [
+          { character: 'CLAIRE_EATON', start_zone: 'board_head_zone', posture: 'seated' },
+        ],
+      },
+      {
+        beat_id: 'ch03_b3',
+        characters: ['WALTER_ZIMMER', 'HASSAN_CALLAHAN'],
+        blocking: [
+          { character: 'WALTER_ZIMMER', start_zone: 'behind_bar_zone', posture: 'standing' },
+          { character: 'HASSAN_CALLAHAN', start_zone: 'bar_counter_center_zone', posture: 'standing' },
+        ],
+      },
+      {
+        beat_id: 'ch05_b2',
+        characters: ['HASSAN_CALLAHAN', 'FARAH_SALAZAR'],
+        blocking: [
+          { character: 'HASSAN_CALLAHAN', start_zone: 'intake_counter_zone', posture: 'standing' },
+          { character: 'FARAH_SALAZAR', start_zone: 'office_threshold_zone', posture: 'standing' },
+        ],
+      },
+    ];
+    const beatSetMap = new Map<string, string>([
+      ['ch01_b1', 'conference_boardroom'],
+      ['ch03_b3', 'the_precinct_tap_tavern'],
+      ['ch05_b2', 'police_waiting_room'],
+    ]);
+
+    const sm = new ContinuityStateMachine(beats, zones as any, [], undefined, beatSetMap);
+
+    // Tavern: "brass" must not match conference_boardroom's board_head_zone
+    expect(
+      sm.validateShotBlocking(
+        'Close-up on Walter Zimmer behind the bar beneath the warm brass sconce.',
+        'WALTER_ZIMMER',
+        'ch03_b3',
+      ),
+    ).toEqual([]);
+
+    // Tavern: "console" must not match police_waiting_room's office_threshold_zone
+    expect(
+      sm.validateShotBlocking(
+        'Hassan Callahan at the bar counter as the console crackles.',
+        'HASSAN_CALLAHAN',
+        'ch03_b3',
+      ),
+    ).toEqual([]);
+
+    // Waiting room: "behind" must not match the_precinct_tap_tavern's behind_bar_zone
+    expect(
+      sm.validateShotBlocking(
+        'Hassan Callahan stands motionless behind the intake counter.',
+        'HASSAN_CALLAHAN',
+        'ch05_b2',
+      ),
+    ).toEqual([]);
+
+    // Waiting room: "receipt" must not match conference_boardroom's board_head_zone
+    expect(
+      sm.validateShotBlocking(
+        'Farah Salazar slides the digital transmission receipt across the blotter.',
+        'FARAH_SALAZAR',
+        'ch05_b2',
+      ),
+    ).toEqual([]);
+  });
+
+  it('scopes unoccupied declared zones via setZonesMap and reports same-set zone on shared keywords', () => {
+    const zones = [
+      { id: 'board_head_zone', posture: 'seated', furniture: 'head desk with brass receipt stamp' },
+      { id: 'vault_alcove_zone', posture: 'standing', furniture: 'steel vault safe' },
+      { id: 'intake_counter_zone', posture: 'standing', furniture: 'intake counter with desk phone and blotter' },
+      { id: 'waiting_bench_zone', posture: 'seated', furniture: 'wooden waiting bench' },
+    ];
+    const beats: any[] = [
+      {
+        beat_id: 'b_board',
+        characters: ['CLAIRE_EATON'],
+        blocking: [
+          { character: 'CLAIRE_EATON', start_zone: 'board_head_zone', posture: 'seated' },
+        ],
+      },
+      {
+        beat_id: 'b_wait',
+        characters: ['FARAH_SALAZAR'],
+        blocking: [
+          { character: 'FARAH_SALAZAR', start_zone: 'waiting_bench_zone', posture: 'seated' },
+        ],
+      },
+    ];
+    const beatSetMap = new Map<string, string>([
+      ['b_board', 'conference_boardroom'],
+      ['b_wait', 'police_waiting_room'],
+    ]);
+    const setZonesMap = new Map<string, Iterable<string>>([
+      ['conference_boardroom', ['board_head_zone', 'vault_alcove_zone']],
+      ['police_waiting_room', ['intake_counter_zone', 'waiting_bench_zone']],
+    ]);
+
+    const sm = new ContinuityStateMachine(beats, zones as any, [], undefined, beatSetMap, setZonesMap);
+
+    // Unoccupied zone declared only in conference_boardroom must not leak into police_waiting_room
+    expect(
+      sm.validateShotBlocking(
+        'Farah Salazar checks the vault safe status on her phone.',
+        'FARAH_SALAZAR',
+        'b_wait',
+      ),
+    ).toEqual([]);
+
+    // Same-set contradiction on shared keyword "desk" must report intake_counter_zone, not board_head_zone
+    const violations = sm.validateShotBlocking(
+      'Farah Salazar studies the intake desk ledger.',
+      'FARAH_SALAZAR',
+      'b_wait',
+    );
+    expect(violations.some(v => v.includes('intake_counter_zone'))).toBe(true);
+    expect(violations.some(v => v.includes('board_head_zone'))).toBe(false);
+  });
+
+  it('propagates setKey to directed sub-beats created by upsertDirectedSubBeats', () => {
+    const zones = [
+      { id: 'board_head_zone', posture: 'seated', furniture: 'head desk with brass receipt stamp' },
+      { id: 'behind_bar_zone', posture: 'standing', furniture: 'service area behind the bar' },
+      { id: 'bar_counter_center_zone', posture: 'standing', furniture: 'long mahogany bar counter' },
+    ];
+    const beats: any[] = [
+      {
+        beat_id: 'b_board',
+        characters: ['CLAIRE_EATON'],
+        blocking: [
+          { character: 'CLAIRE_EATON', start_zone: 'board_head_zone', posture: 'seated' },
+        ],
+      },
+      {
+        beat_id: 'b_tavern',
+        characters: ['WALTER_ZIMMER'],
+        blocking: [
+          { character: 'WALTER_ZIMMER', start_zone: 'behind_bar_zone', posture: 'standing' },
+        ],
+      },
+    ];
+    const beatSetMap = new Map<string, string>([
+      ['b_board', 'conference_boardroom'],
+      ['b_tavern', 'the_precinct_tap_tavern'],
+    ]);
+
+    const sm = new ContinuityStateMachine(beats, zones as any, [], undefined, beatSetMap);
+    sm.upsertDirectedSubBeats(
+      'b_tavern',
+      [
+        {
+          beat_id: 'b_tavern',
+          actors: [{ id: 'WALTER_ZIMMER', zone: 'behind_bar_zone', posture: 'standing' }],
+        },
+        {
+          beat_id: 'b_tavern_sub2',
+          actors: [{ id: 'WALTER_ZIMMER', zone: 'bar_counter_center_zone', posture: 'standing' }],
+        },
+      ],
+      new Set(['behind_bar_zone', 'bar_counter_center_zone']),
+    );
+
+    expect(
+      sm.validateShotBlocking(
+        'Walter Zimmer polishes a glass beneath the warm brass sconce holding a receipt.',
+        'WALTER_ZIMMER',
+        'b_tavern_sub2',
+      ),
+    ).toEqual([]);
+  });
+
+  it('ignores spatial prepositions such as "behind" as zone furniture keywords in single-set fixtures', () => {
+    const zones = [
+      { id: 'behind_bar_zone', posture: 'standing', furniture: 'service area behind the bar' },
+      { id: 'bar_counter_center_zone', posture: 'standing', furniture: 'long mahogany bar counter' },
+    ];
+    const beats: any[] = [
+      {
+        beat_id: 'b1',
+        characters: ['HASSAN_CALLAHAN'],
+        blocking: [
+          { character: 'HASSAN_CALLAHAN', start_zone: 'bar_counter_center_zone', posture: 'standing' },
+        ],
+      },
+    ];
+
+    const sm = new ContinuityStateMachine(beats, zones as any, []);
+    expect(
+      sm.validateShotBlocking(
+        'Hassan Callahan stands behind the counter.',
+        'HASSAN_CALLAHAN',
+        'b1',
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe('ContinuityStateMachine scene-boundary actor carry-over', () => {
+  it('resets stale actor carry-over when revisiting a set with explicit opening blocking (with and without beatSceneMap)', () => {
+    const zones = [
+      { id: 'board_head_zone', posture: 'seated', furniture: 'head desk' },
+      { id: 'board_east_seat_zone', posture: 'seated', furniture: 'east seat' },
+      { id: 'board_west_seat_zone', posture: 'seated', furniture: 'west seat' },
+      { id: 'door_zone', posture: 'standing', furniture: 'entry door' },
+      { id: 'tavern_door_zone', posture: 'standing', furniture: 'tavern door' },
+      { id: 'behind_bar_zone', posture: 'standing', furniture: 'behind bar' },
+    ];
+    const beats: any[] = [
+      {
+        beat_id: 'ep01_ch02_beat_4',
+        characters: ['CLAIRE_EATON', 'HASSAN_CALLAHAN'],
+        blocking: [
+          { character: 'CLAIRE_EATON', start_zone: 'board_east_seat_zone', posture: 'seated' },
+          { character: 'HASSAN_CALLAHAN', start_zone: 'board_west_seat_zone', posture: 'standing' },
+        ],
+      },
+      {
+        beat_id: 'ep01_ch03_beat_1',
+        characters: ['HASSAN_CALLAHAN', 'WALTER_ZIMMER'],
+        blocking: [
+          { character: 'HASSAN_CALLAHAN', start_zone: 'tavern_door_zone', posture: 'standing' },
+          { character: 'WALTER_ZIMMER', start_zone: 'behind_bar_zone', posture: 'standing' },
+        ],
+      },
+      {
+        beat_id: 'ep01_ch04_beat_1',
+        characters: ['CLAIRE_EATON', 'FARAH_SALAZAR'],
+        blocking: [
+          { character: 'CLAIRE_EATON', start_zone: 'board_head_zone', posture: 'standing' },
+          { character: 'FARAH_SALAZAR', start_zone: 'door_zone', posture: 'standing' },
+        ],
+      },
+      {
+        beat_id: 'ep01_ch04_beat_2',
+        characters: ['CLAIRE_EATON', 'FARAH_SALAZAR'],
+        blocking: [
+          { character: 'CLAIRE_EATON', start_zone: 'board_head_zone', posture: 'standing' },
+          { character: 'FARAH_SALAZAR', start_zone: 'board_west_seat_zone', posture: 'leaning' },
+        ],
+      },
+      {
+        beat_id: 'ep01_ch04_beat_3',
+        characters: ['CLAIRE_EATON', 'FARAH_SALAZAR', 'HASSAN_CALLAHAN'],
+        blocking: [
+          { character: 'CLAIRE_EATON', start_zone: 'board_east_seat_zone', posture: 'standing' },
+          { character: 'FARAH_SALAZAR', start_zone: 'board_west_seat_zone', posture: 'standing' },
+          { character: 'HASSAN_CALLAHAN', start_zone: 'door_zone', posture: 'standing' },
+        ],
+      },
+    ];
+    const beatSetMap = new Map<string, string>([
+      ['ep01_ch02_beat_4', 'conference_boardroom'],
+      ['ep01_ch03_beat_1', 'the_precinct_tap_tavern'],
+      ['ep01_ch04_beat_1', 'conference_boardroom'],
+      ['ep01_ch04_beat_2', 'conference_boardroom'],
+      ['ep01_ch04_beat_3', 'conference_boardroom'],
+    ]);
+    const beatSceneMap = new Map<string, string>([
+      ['ep01_ch02_beat_4', 'scene_02'],
+      ['ep01_ch03_beat_1', 'scene_03'],
+      ['ep01_ch04_beat_1', 'scene_04'],
+      ['ep01_ch04_beat_2', 'scene_04'],
+      ['ep01_ch04_beat_3', 'scene_04'],
+    ]);
+
+    for (const sm of [
+      new ContinuityStateMachine(beats, zones as any, [], undefined, beatSetMap, undefined, beatSceneMap),
+      new ContinuityStateMachine(beats, zones as any, [], undefined, beatSetMap),
+    ]) {
+      const ch4b1 = sm.getState('ep01_ch04_beat_1')!;
+      const ch4b2 = sm.getState('ep01_ch04_beat_2')!;
+      const ch4b3 = sm.getState('ep01_ch04_beat_3')!;
+      expect(ch4b1.actors.has('HASSAN_CALLAHAN')).toBe(false);
+      expect(ch4b1.blocking_changed).toBe(false);
+      expect(ch4b2.actors.has('HASSAN_CALLAHAN')).toBe(false);
+      expect([...ch4b3.actors.keys()].sort()).toEqual(['CLAIRE_EATON', 'FARAH_SALAZAR', 'HASSAN_CALLAHAN']);
+      expect(new Set([...ch4b3.actors.values()].map(a => a.zone)).size).toBe(3);
+    }
+  });
+
+  it('resets stale actor carry-over across consecutive scenes on the same set when beatSceneMap is provided', () => {
+    const zones = [
+      { id: 'board_head_zone', posture: 'seated', furniture: 'head desk' },
+      { id: 'board_east_seat_zone', posture: 'seated', furniture: 'east seat' },
+      { id: 'door_zone', posture: 'standing', furniture: 'entry door' },
+    ];
+    const beats: any[] = [
+      {
+        beat_id: 's1_b1',
+        characters: ['CLAIRE_EATON', 'HASSAN_CALLAHAN'],
+        blocking: [
+          { character: 'CLAIRE_EATON', start_zone: 'board_head_zone', posture: 'seated' },
+          { character: 'HASSAN_CALLAHAN', start_zone: 'board_east_seat_zone', posture: 'seated' },
+        ],
+      },
+      {
+        beat_id: 's2_b1',
+        characters: ['CLAIRE_EATON', 'FARAH_SALAZAR'],
+        blocking: [
+          { character: 'CLAIRE_EATON', start_zone: 'board_head_zone', posture: 'seated' },
+          { character: 'FARAH_SALAZAR', start_zone: 'door_zone', posture: 'standing' },
+        ],
+      },
+    ];
+    const beatSetMap = new Map<string, string>([
+      ['s1_b1', 'conference_boardroom'],
+      ['s2_b1', 'conference_boardroom'],
+    ]);
+    const beatSceneMap = new Map<string, string>([
+      ['s1_b1', 'scene_01'],
+      ['s2_b1', 'scene_02'],
+    ]);
+
+    const sm = new ContinuityStateMachine(beats, zones as any, [], undefined, beatSetMap, undefined, beatSceneMap);
+    expect(sm.getState('s2_b1')!.actors.has('HASSAN_CALLAHAN')).toBe(false);
+    expect([...sm.getState('s2_b1')!.actors.keys()].sort()).toEqual(['CLAIRE_EATON', 'FARAH_SALAZAR']);
+  });
+
+  it('preserves actor carry-over for intercut scenes revisiting a set with empty blocking', () => {
+    const zones = [
+      { id: 'boatshed_chair_zone', posture: 'seated', furniture: 'canvas chair' },
+      { id: 'seattle_chair_zone', posture: 'seated', furniture: 'leather chair' },
+    ];
+    const beats: any[] = [
+      {
+        beat_id: 'cal_1',
+        characters: ['CAL'],
+        blocking: [{ character: 'CAL', start_zone: 'boatshed_chair_zone', posture: 'seated' }],
+      },
+      {
+        beat_id: 'nate_1',
+        characters: ['NATE'],
+        blocking: [{ character: 'NATE', start_zone: 'seattle_chair_zone', posture: 'seated' }],
+      },
+      {
+        beat_id: 'cal_2',
+        characters: ['CAL'],
+        blocking: [],
+      },
+    ];
+    const beatSetMap = new Map<string, string>([
+      ['cal_1', 'maine_boatshed_interview'],
+      ['nate_1', 'seattle_law_office_interview'],
+      ['cal_2', 'maine_boatshed_interview'],
+    ]);
+    const beatSceneMap = new Map<string, string>([
+      ['cal_1', 'scene_01'],
+      ['nate_1', 'scene_02'],
+      ['cal_2', 'scene_03'],
+    ]);
+
+    const sm = new ContinuityStateMachine(beats, zones as any, [], undefined, beatSetMap, undefined, beatSceneMap);
+    expect([...sm.getState('cal_2')!.actors.keys()]).toEqual(['CAL']);
+    expect(sm.getActorZone('CAL', 'cal_2')).toBe('boatshed_chair_zone');
+  });
+
+  it('allows rising/standing and end_beat zone descriptions on forward beat_transition shots', () => {
+    const zones = [
+      { id: 'officer_at_desk_zone', posture: 'seated', furniture: 'Precinct desk' },
+      { id: 'door_zone', posture: 'standing', furniture: 'Oak doorway' },
+    ];
+    const beats: any[] = [
+      {
+        beat_id: 'b1',
+        characters: ['HASSAN'],
+        blocking: [{ character: 'HASSAN', start_zone: 'officer_at_desk_zone', posture: 'seated' }],
+      },
+      {
+        beat_id: 'b2',
+        characters: ['HASSAN'],
+        blocking: [{ character: 'HASSAN', start_zone: 'door_zone', posture: 'standing' }],
+      },
+      {
+        beat_id: 'b3',
+        characters: ['HASSAN'],
+        blocking: [{ character: 'HASSAN', start_zone: 'officer_at_desk_zone', posture: 'seated' }],
+      },
+    ];
+    const sm = new ContinuityStateMachine(beats, zones as any, []);
+
+    // Still flagged when no endBeatId or when endBeatId is also seated
+    expect(sm.validateShotBlocking('HASSAN rises to standing near doorway.', 'HASSAN', 'b1').length).toBeGreaterThan(0);
+    expect(sm.validateShotBlocking('HASSAN rises to standing.', 'HASSAN', 'b1', 'b3').length).toBeGreaterThan(0);
+
+    // Allowed on forward transition b1 (seated) -> b2 (standing, door_zone)
+    expect(sm.validateShotBlocking('HASSAN rises to standing near doorway.', 'HASSAN', 'b1', 'b2')).toEqual([]);
+  });
+});

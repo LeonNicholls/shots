@@ -531,7 +531,7 @@ def heuristic_delivery_controls(
         if "speed_slow" not in prosody and "speed_fast" not in prosody:
             if any(k in prof for k in ("unhurried", "measured", "rationing", "slow", "deliberate")):
                 prosody.append("speed_slow")
-            elif any(k in prof for k in ("rapid", "brisk", "caffeinated", "urgency", "fast")):
+            elif any(k in prof for k in ("rapid", "caffeinated", "urgency", "fast")):
                 prosody.append("speed_fast")
         if "pitch_low" not in prosody and "pitch_high" not in prosody:
             if any(k in prof for k in ("baritone", "gravel", "low", "deep", "raspy", "rasp")):

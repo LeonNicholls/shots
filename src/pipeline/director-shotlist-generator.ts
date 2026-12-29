@@ -1121,11 +1121,30 @@ Generate the minimal director shot list JSON adhering to the target schema.
         }
       }
       const beatSetMap = new Map<string, string>();
+      const setZonesMap = new Map<string, Set<string>>();
+      const beatSceneMap = new Map<string, string>();
       if (fullMeta.scenes.length > 1) {
-        for (const s of fullMeta.scenes) {
+        for (let sIdx = 0; sIdx < fullMeta.scenes.length; sIdx++) {
+          const s = fullMeta.scenes[sIdx];
           const setKey = s.standing_set_id || s.location_id || s.scene_id || 'default';
+          const sceneKey = s.scene_id || `scene_${sIdx + 1}`;
           for (const b of s.beats) {
             beatSetMap.set(b.beat_id, setKey);
+            beatSceneMap.set(b.beat_id, sceneKey);
+          }
+          const zSet = setZonesMap.get(setKey) || new Set<string>();
+          for (const zid of s.set_zones || []) {
+            const clean = String(zid).trim().replace(/^\{|\}$/g, '');
+            if (clean) zSet.add(clean);
+          }
+          if (s.standing_set_id) {
+            for (const zid of setInventoryBySetId.get(s.standing_set_id)?.zones || []) {
+              const clean = String(zid).trim().replace(/^\{|\}$/g, '');
+              if (clean) zSet.add(clean);
+            }
+          }
+          if (zSet.size > 0) {
+            setZonesMap.set(setKey, zSet);
           }
         }
       }
@@ -1136,6 +1155,8 @@ Generate the minimal director shot list JSON adhering to the target schema.
         fullMeta.props,
         fullMeta.characters,
         beatSetMap,
+        setZonesMap,
+        beatSceneMap,
       );
       const states = stateMachine.getAllStates();
       const blockingChanges = states.filter(s => s.blocking_changed).length;
@@ -1260,6 +1281,10 @@ Generate the minimal director shot list JSON adhering to the target schema.
             }
           }
           console.log(`    🔗 Beat ID mapping: ${beatIdMap.size} LLM beats → NSS beats (${[...new Set(beatIdMap.values())].join(', ')})`);
+        }
+        const reconciledBaseline = reconcileDialogueShotBeats(scene.shots as any[], nssBeats);
+        if (reconciledBaseline > 0) {
+          console.log(`    🎯 Reconciled ${reconciledBaseline} dialogue shot(s) to authoritative NSS beats`);
         }
       }
 
@@ -1538,6 +1563,10 @@ Generate the minimal director shot list JSON adhering to the target schema.
             }
           }
         }
+        const reconciledDirected = reconcileDialogueShotBeats(scene.shots as any[], nssBeats);
+        if (reconciledDirected > 0) {
+          console.log(`    🎯 Reconciled ${reconciledDirected} dialogue shot(s) to authoritative NSS beats`);
+        }
       }
       normalizeMontageMetadataInSequence(directedSequence, fullMeta);
     }
@@ -1570,6 +1599,13 @@ Generate the minimal director shot list JSON adhering to the target schema.
       ) as any;
       if (scene.shots.length > beforeCount) {
         console.log(`    ✂️ Post-coverage monologue split (> ${maxShotDur}s): ${beforeCount} → ${scene.shots.length} shots`);
+      }
+      if (fullMeta?.scenes?.length) {
+        const allNssBeats = fullMeta.scenes.flatMap(s => s.beats);
+        const reconciledPostCov = reconcileDialogueShotBeats(scene.shots as any[], allNssBeats);
+        if (reconciledPostCov > 0) {
+          console.log(`    🎯 Post-coverage beat-order reconciliation adjusted ${reconciledPostCov} shot(s)`);
+        }
       }
     }
     if (patchedSequence.scenes.length > 1) {
@@ -1689,8 +1725,35 @@ Generate the minimal director shot list JSON adhering to the target schema.
 
       const sceneSetId = (scene as any).standing_set_id || matchedMetaScene?.standing_set_id;
       const scopedSetInv = sceneSetId ? setInventoryBySetId.get(sceneSetId) : undefined;
+      const scopedMetaZones = matchedMetaScenes.flatMap(ms => ms.set_zones || []);
+      const sceneMetaZoneIds = scopedMetaZones.length > 0 ? scopedMetaZones : metaZoneIds;
+      if (scopedSetInv && scopedSetInv.zones.length > 0) {
+        const setZoneSetLower = new Set(scopedSetInv.zones.map(z => z.trim().toLowerCase()));
+        const usedOrDeclared = new Set<string>();
+        for (const z of sceneMetaZoneIds) {
+          const clean = String(z).trim().replace(/^\{|\}$/g, '');
+          if (clean) usedOrDeclared.add(clean);
+        }
+        if (stateMachine) {
+          for (const bid of sceneKnownBeatIds) {
+            const st = stateMachine.getState(bid);
+            if (!st) continue;
+            for (const actor of st.actors.values()) {
+              if (actor.zone && actor.zone !== 'unknown') {
+                usedOrDeclared.add(actor.zone.trim().replace(/^\{|\}$/g, ''));
+              }
+            }
+          }
+        }
+        const missingZones = Array.from(usedOrDeclared).filter(z => !setZoneSetLower.has(z.toLowerCase()));
+        if (missingZones.length > 0) {
+          console.log(
+            `      ⚠️ Set "${sceneSetId}": NSS zone(s) not in 3D set ActionZones (${missingZones.join(', ')}); Blender setup will fall back to posture/tag matching (available: ${scopedSetInv.zones.join(', ')})`
+          );
+        }
+      }
       const validSetZoneIdsForScene = scopedSetInv
-        ? [...new Set([...(options?.setZoneIds || []), ...scopedSetInv.zones, ...metaZoneIds])]
+        ? [...new Set([...(options?.setZoneIds || []), ...scopedSetInv.zones, ...sceneMetaZoneIds])]
         : validSetZoneIds;
       const validSetPropIdsForScene = scopedSetInv
         ? [
@@ -2247,6 +2310,178 @@ export function matchBeatId(
 }
 
 /**
+ * Deterministically reconciles dialogue shots whose beat ID drifted onto an adjacent NSS beat
+ * back to their authoritative NSS beat based on speaker + dialogue text matching.
+ */
+export function reconcileDialogueShotBeats(
+  shots: Array<Record<string, any>>,
+  nssBeats: Array<{ beat_id: string; dialogue?: Array<{ speaker_id?: string; text?: string }> }>,
+): number {
+  if (!Array.isArray(shots) || !Array.isArray(nssBeats) || nssBeats.length < 2) {
+    return 0;
+  }
+  const normalizeText = (raw: string): string =>
+    String(raw || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+
+  const beatOrder = new Map<string, number>();
+  const entries: Array<{ beat_id: string; speaker: string; norm: string; words: Set<string> }> = [];
+  for (let idx = 0; idx < nssBeats.length; idx++) {
+    const b = nssBeats[idx];
+    beatOrder.set(b.beat_id, idx);
+    for (const d of b.dialogue || []) {
+      const norm = normalizeText(d?.text || '');
+      if (!norm) continue;
+      entries.push({
+        beat_id: b.beat_id,
+        speaker: String(d?.speaker_id || '').trim().toUpperCase(),
+        norm,
+        words: new Set(norm.split(' ').filter(Boolean)),
+      });
+    }
+  }
+  if (entries.length === 0) return 0;
+
+  const isTextMatch = (
+    normShot: string,
+    shotWords: Set<string>,
+    normNss: string,
+    nssWords: Set<string>,
+  ): boolean => {
+    if (normShot === normNss) return true;
+    if (Math.min(normShot.length, normNss.length) >= 18 && (normShot.includes(normNss) || normNss.includes(normShot))) {
+      return true;
+    }
+    const minWords = Math.min(shotWords.size, nssWords.size);
+    if (minWords >= 4) {
+      let shared = 0;
+      for (const w of shotWords) {
+        if (nssWords.has(w)) shared++;
+      }
+      if (shared / minWords >= 0.75) return true;
+    }
+    return false;
+  };
+
+  let reconciledCount = 0;
+  for (const shot of shots) {
+    const rawText = shot?.dialogue?.text;
+    if (typeof rawText !== 'string' || !rawText.trim()) continue;
+    const currentBeat = String(shot.beat || '');
+    if (/_sub\d+$/i.test(currentBeat)) continue;
+
+    const normShot = normalizeText(rawText);
+    if (!normShot) continue;
+    const shotWords = new Set(normShot.split(' ').filter(Boolean));
+    const shotSpeaker = String(shot.dialogue?.speaker_id || '').trim().toUpperCase();
+
+    const pool = shotSpeaker
+      ? entries.filter(e => e.speaker === shotSpeaker)
+      : entries;
+
+    const matchedSet = new Set<string>();
+    for (const entry of pool) {
+      if (isTextMatch(normShot, shotWords, entry.norm, entry.words)) {
+        matchedSet.add(entry.beat_id);
+      }
+    }
+    if (matchedSet.size === 0) continue;
+
+    const matched = Array.from(matchedSet).sort(
+      (a, b) => (beatOrder.get(a) ?? 999) - (beatOrder.get(b) ?? 999),
+    );
+    const target = matched.length === 1
+      ? matched[0]
+      : (matched.includes(currentBeat) ? currentBeat : matched[0]);
+
+    if (target && target !== currentBeat) {
+      shot.beat = target;
+      if (typeof shot.end_beat === 'string') {
+        const endOrd = beatOrder.get(shot.end_beat);
+        const targetOrd = beatOrder.get(target);
+        if (endOrd !== undefined && targetOrd !== undefined && endOrd < targetOrd) {
+          delete shot.end_beat;
+        }
+      }
+      reconciledCount++;
+    }
+  }
+
+  // Relocate non-dialogue forward transition shots stranded after the first shot of their end_beat
+  // (e.g. after dialogue shots from end_beat were reconciled forward past the transition).
+  const isNonDialogueShot = (s: Record<string, any>): boolean => {
+    const raw = s?.dialogue?.text;
+    return !(typeof raw === 'string' && raw.trim().length > 0);
+  };
+  const strandedTransitions: Array<Record<string, any>> = [];
+  for (let i = 0; i < shots.length; i++) {
+    const shot = shots[i];
+    if (!isNonDialogueShot(shot)) continue;
+    const b = String(shot.beat || '');
+    const eb = String(shot.end_beat || '');
+    if (!b || !eb || /_sub\d+$/i.test(b) || /_sub\d+$/i.test(eb)) continue;
+    const bOrd = beatOrder.get(b);
+    const ebOrd = beatOrder.get(eb);
+    if (bOrd === undefined || ebOrd === undefined || ebOrd <= bOrd) continue;
+    const firstDestIdx = shots.findIndex(s => String(s.beat || '') === eb);
+    if (firstDestIdx !== -1 && firstDestIdx < i) {
+      strandedTransitions.push(shot);
+    }
+  }
+  for (const shot of strandedTransitions) {
+    const currIdx = shots.indexOf(shot);
+    const firstDestIdx = shots.findIndex(s => String(s.beat || '') === String(shot.end_beat || ''));
+    if (currIdx !== -1 && firstDestIdx !== -1 && firstDestIdx < currIdx) {
+      shots.splice(currIdx, 1);
+      shots.splice(firstDestIdx, 0, shot);
+      reconciledCount++;
+    }
+  }
+
+  // Advance stale non-dialogue shots (without a forward end_beat) sandwiched after a later beat
+  // when all subsequent known-beat shots are at or after that high-water beat.
+  let highWaterOrd = -1;
+  let highWaterBeat = '';
+  for (let i = 0; i < shots.length; i++) {
+    const shot = shots[i];
+    const b = String(shot.beat || '');
+    if (!b || /_sub\d+$/i.test(b)) continue;
+    const currOrd = beatOrder.get(b);
+    if (currOrd === undefined) continue;
+    if (currOrd >= highWaterOrd) {
+      highWaterOrd = currOrd;
+      highWaterBeat = b;
+      continue;
+    }
+    if (!isNonDialogueShot(shot)) continue;
+    const eb = String(shot.end_beat || '');
+    const ebOrd = eb ? beatOrder.get(eb) : undefined;
+    if (ebOrd !== undefined && ebOrd > currOrd) continue;
+    let hasEarlierLaterShot = false;
+    for (let j = i + 1; j < shots.length; j++) {
+      const laterBeat = String(shots[j].beat || '');
+      if (!laterBeat || /_sub\d+$/i.test(laterBeat)) continue;
+      const laterOrd = beatOrder.get(laterBeat);
+      if (laterOrd !== undefined && laterOrd < highWaterOrd) {
+        hasEarlierLaterShot = true;
+        break;
+      }
+    }
+    if (!hasEarlierLaterShot && highWaterBeat) {
+      shot.beat = highWaterBeat;
+      if (ebOrd !== undefined && ebOrd < highWaterOrd) {
+        delete shot.end_beat;
+      }
+      reconciledCount++;
+    }
+  }
+
+  return reconciledCount;
+}
+
+/**
  * Splits dialogue shots exceeding `maxDurationSec` (default 11.5s, or >38 words) at sentence/clause
  * boundaries into multiple consecutive shots within LTX-2.5's single-take sweet spot, progressing
  * framing across distinct camera scales (e.g., MCU -> CU -> MS) while linking continuation chunks
@@ -2406,6 +2641,30 @@ export function splitLongMonologueShots<T extends Record<string, any>>(
     return norm === 'high' ? 'eye_level' : 'high';
   };
 
+  const SHOT_SCALE_PHRASE: Record<string, string> = {
+    CU: 'close-up',
+    MCU: 'medium close-up',
+    MS: 'medium shot',
+    MWS: 'medium wide shot',
+    WS: 'wide shot',
+  };
+  const SHOT_SCALE_PHRASE_RE = /\b(extreme\s+close[- ]?up|medium\s+close[- ]?up|medium\s+wide\s+shot|medium\s+shot|close[- ]?up|wide\s+shot|over[- ]the[- ]shoulder(?:\s+shot)?)\b/i;
+
+  const rewriteVisualDetailsShotScale = (
+    visualDetails: string | undefined,
+    targetShotType: string,
+  ): string | undefined => {
+    if (!visualDetails) return visualDetails;
+    const targetPhrase = SHOT_SCALE_PHRASE[targetShotType.toUpperCase()];
+    if (!targetPhrase) return visualDetails;
+    return visualDetails.replace(SHOT_SCALE_PHRASE_RE, (match) => {
+      if (match[0] && match[0] === match[0].toUpperCase() && match[0] !== match[0].toLowerCase()) {
+        return targetPhrase[0].toUpperCase() + targetPhrase.slice(1);
+      }
+      return targetPhrase;
+    });
+  };
+
   const expanded: T[] = [];
   const oldToFirstNewIdx = new Map<string, number>();
 
@@ -2484,6 +2743,9 @@ export function splitLongMonologueShots<T extends Record<string, any>>(
       };
       if (idx > 0) {
         clone.reuse_source_shot_id = shot.reuse_source_shot_id || sourceOldId;
+        if (framing.shot_type.toUpperCase() !== String(baseShotType).toUpperCase()) {
+          clone.visual_details = rewriteVisualDetailsShotScale(shot.visual_details, framing.shot_type);
+        }
         if (framingChanged) {
           delete clone.preferred_camera_override;
           if (clone.camera) {
@@ -2533,8 +2795,12 @@ export function ensureGlobalSequentialShotIds(scenes: any[]): void {
       shot.shot_id = newId;
     }
     for (const shot of scene.shots) {
-      if (shot.reuse_source_shot_id && oldToNew.has(shot.reuse_source_shot_id)) {
-        shot.reuse_source_shot_id = oldToNew.get(shot.reuse_source_shot_id);
+      if (shot.reuse_source_shot_id && shot.asset_mode !== 'reuse') {
+        if (oldToNew.has(shot.reuse_source_shot_id)) {
+          shot.reuse_source_shot_id = oldToNew.get(shot.reuse_source_shot_id);
+        } else {
+          delete shot.reuse_source_shot_id;
+        }
       }
     }
     if (Array.isArray(scene.relational_blocking?.shots)) {

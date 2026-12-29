@@ -1009,14 +1009,40 @@ npx tsx src/cli.ts director prune \
 
 npx tsx src/cli.ts director storyboard \
   --movie-id <movie_id> > log.txt 2>&1
+
+# Gemini 3.8 TTS reusing an existing table-read JSON (clips, voice cast, and inline vocal/pause tags)
+npx tsx src/cli.ts director storyboard \
+  --movie-id <movie_id> \
+  --tts-engine gemini \
+  --table-read projects/<proj>/exports/table_read_gemini/ep01_table_read.json \
+  --max-cost-usd 1.00 > log.txt 2>&1
+
+# Standalone expressive Gemini 3.8 TTS (native inline tags + Extended Voice Library)
+npx tsx src/cli.ts director storyboard \
+  --movie-id <movie_id> \
+  --tts-engine gemini \
+  --tag-mode llm \
+  --max-cost-usd 0.50 > log.txt 2>&1
 ```
 
 **Options (`director storyboard`):**
 | Flag | Default | Description |
 | ------------------- | ----------------------- | ------------------------------- |
 | `--movie-id <id>` | _(required)_ | Movie production ID. |
-| `--comfy-url <url>` | `http://localhost:8188` | ComfyUI URL for TTS generation. |
+| `--comfy-url <url>` | `http://localhost:8188` | ComfyUI URL for local Kokoro TTS generation. |
+| `--tts-engine <engine>` | `kokoro` (or `gemini` when `--table-read` is Gemini) | TTS engine (`kokoro` or `gemini`). |
+| `--tts-model <model>` | `gemini-3.8-flash-tts` | Gemini TTS model (`gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts`). |
+| `--table-read <path>` | _(none)_ | Path to a `*_table_read.json` file or directory to reuse audio clips, Gemini voice casting, and delivery tags. |
+| `--tag-mode <mode>` | `auto` | Gemini TTS inline tagging mode: `auto` (reuse existing tags/$0, LLM-tag untagged shots), `llm` (force fresh native Gemini 3.8 tags), `heuristic` ($0 deterministic), or `none`. |
+| `--max-cost-usd <amount>` | _(none)_ | Optional USD spend cap across tagging and Gemini TTS synthesis. |
+| `--tts-concurrency <n>` | `4` | Max concurrent Gemini TTS requests (`1`–`8`). |
+| `--gemini-voices-catalog <path>` | `references/gemini_tts_voices.json` | Cached Gemini Extended Voice Library catalog JSON. |
+| `--refresh-gemini-voices` | `false` | Refresh the Extended Voice Library cache via `GET /v1beta/voices` before casting. |
+| `--force-tts` | `false` | Force regenerating or re-importing `speech.mp3` even if cached. |
+| `--series-vault <dir>` | _(auto from `== SERIES ==`)_ | Shared series vault directory (locks Gemini voice IDs in `voices/gemini_voice_cast.json`, separate from Chatterbox `voice_cast.json`). |
+| `--no-series-vault` | `false` | Disable auto-resolved series vault and isolate assets to `output/<movie_id>/vault`. |
 | `--priority <level>` | _(all)_ | Filter non-dialogue coverage by editorial priority (`must`, `should`, `all`). |
+| `--json` | `false` | Emit structured JSON output including TTS reuse, cache, synthesis, and cost metrics. |
 
 **Output:** `output/<movie_id>/director/storyboard.mp4`
 

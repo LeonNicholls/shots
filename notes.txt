@@ -1622,39 +1622,52 @@ npx tsx src/cli.ts director shotlist \
 
 2. **Stage 3D sets & render Blender ground-truth plates** *(zero AI image/video cost)*:
    ```bash
-npx tsx src/cli.ts director setup --movie-id compliments_v4_ep01 > log.txt 2>&1
+npx tsx src/cli.ts director setup --movie-id quiet_title_ep01 > log.txt 2>&1
 
-npx tsx src/cli.ts director render --movie-id compliments_v4_ep01 --previz-video > log.txt 2>&1
-npx tsx src/cli.ts director render --movie-id compliments_v4_ep01 --render-engine CYCLES > log.txt 2>&1
+npx tsx src/cli.ts director render --movie-id quiet_title_ep01 --previz-video > log.txt 2>&1
+npx tsx src/cli.ts director render --movie-id quiet_title_ep01 --render-engine CYCLES > log.txt 2>&1
 
-npx tsx src/cli.ts director status --movie-id compliments_v4_ep01 > log.txt 2>&1
+npx tsx src/cli.ts director status --movie-id quiet_title_ep01 > log.txt 2>&1
    ```
    Check `status` for any `setup_qa_status == "fail"` or `sync_errors` (occlusions, eyelines, frustum misses) and fix camera/staging issues before paying for styling.
 
 3. **Optional zero-AI rough check & prune**:
    ```bash
-npx tsx src/cli.ts director storyboard --movie-id compliments_v4_ep01
+npx tsx src/cli.ts director storyboard --movie-id quiet_title_ep01 > log.txt 2>&1
+npx tsx src/cli.ts director storyboard \
+  --movie-id quiet_title_ep01 \
+  --tts-engine gemini \
+  --table-read projects/01_quiet_title_cinemas/exports/table_read_gemini/ep01_table_read.json \
+  --max-cost-usd 1.00 > log.txt 2>&1
+
+
    # Optional: keep only must-have shots before styling
-npx tsx src/cli.ts director prune --movie-id compliments_v4_ep01 --priority must
+npx tsx src/cli.ts director prune --movie-id quiet_title_ep01 --priority must > log.txt 2>&1
    ```
 
 4. **Lock pre-production lookdev plates** *(saved to the shared series vault for Ep 2–6)*:
    ```bash
-npx tsx src/cli.ts director assets --movie-id compliments_v4_ep01
-npx tsx src/cli.ts director location-ref --movie-id compliments_v4_ep01
+npx tsx src/cli.ts director assets --movie-id quiet_title_ep01 > log.txt 2>&1
+npx tsx src/cli.ts director location-ref --movie-id quiet_title_ep01 > log.txt 2>&1
    ```
-   Inspect `dna_sheet.png`, prop `reference.png`, and `location_ref_realistic*.png` before styling shots.
+   Inspect output/series/quiet_title `dna_sheet.png`, prop `reference.png`, and `location_ref_realistic*.png` before styling shots.
 
 5. **Style shot keyframes** *(skipping already-locked pre-prod; add `--batch` for Nano Banana batch savings, or `--shot <id>` to test one shot first)*:
    ```bash
-npx tsx src/cli.ts director style --movie-id compliments_v4_ep01 \
-  --skip-assets --skip-location-ref
-npx tsx src/cli.ts director status --movie-id compliments_v4_ep01
+npx tsx src/cli.ts director style --movie-id quiet_title_ep01 \
+  --skip-assets --skip-location-ref --batch --resolution 1K --force-render > log.txt 2>&1
+
+Fix shots:
+npx tsx src/cli.ts director style --movie-id quiet_title_ep01 \
+  --skip-assets --skip-location-ref --resolution 1K --force-render \
+  --shots shot_091,shot_094 > log.txt 2>&1
+
+npx tsx src/cli.ts director status --movie-id quiet_title_ep01 > log.txt 2>&1
    ```
 
 6. **Motion, audio & assembly**:
    ```bash
-npx tsx src/cli.ts director motion --movie-id compliments_v4_ep01 \
+npx tsx src/cli.ts director motion --movie-id quiet_title_ep01 \
   --video-model gemini-omni-1.1-flash \
   --silent-video-model ltx-2.5 \
   --video-resolution 360p \
@@ -1670,7 +1683,7 @@ npx tsx src/cli.ts director motion --movie-id compliments_v4_ep01 \
 - anamorphic_warm — wider warm halation + warm shadow/highlight tint (fits Compliments of the House's warm amber night palette well)
 
    ```bash
-npx tsx src/cli.ts director edit --movie-id compliments_v4_ep01 --lens-pass anamorphic_warm
+npx tsx src/cli.ts director edit --movie-id quiet_title_ep01 --lens-pass anamorphic_warm
    ```
 
 Full stage-gate reference: [director-producer/SKILL.md](file:///run/media/leon/oldlarge/Downloads/shots/.agents/skills/director-producer/SKILL.md).

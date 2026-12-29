@@ -116,7 +116,7 @@
       ],
       "chair_object": "officer_chair",
       "surface_object": "officer_desk",
-      "seat_pan_z": 0.468
+      "seat_pan_z": 0.46
     },
     {
       "name": "public_at_counter_zone",
@@ -1365,8 +1365,8 @@
     "CAM_anxious_pacing_to_officer_at_desk_OTS": {
       "background_wall": "North",
       "visible_features": [
-        "filing_cabinet_east",
         "north_pier",
+        "officer_chair",
         "reception_counter"
       ],
       "has_window": false,
@@ -1489,8 +1489,8 @@
     "CAM_entry_door_waiting_chair_w_two_shot": {
       "background_wall": "North",
       "visible_features": [
-        "filing_cabinet_east",
         "north_pier_end",
+        "officer_chair",
         "reception_counter"
       ],
       "has_window": false,
@@ -1506,9 +1506,9 @@
       "background_wall": "South",
       "visible_features": [
         "bulletin_board",
-        "officer_desk",
         "reception_counter",
         "secondary_desk",
+        "secondary_officer_chair",
         "south_pier",
         "south_pier_end"
       ],
@@ -1769,7 +1769,8 @@
       "visible_features": [
         "door_staff_door",
         "east_pier_end",
-        "north_pier"
+        "north_pier",
+        "secondary_officer_chair"
       ],
       "has_window": false,
       "has_exterior_window": false,
@@ -1957,7 +1958,8 @@
         "filing_cabinet_west",
         "north_pier",
         "officer_monitor_main",
-        "reception_counter"
+        "reception_counter",
+        "secondary_officer_chair"
       ],
       "has_window": false,
       "has_exterior_window": false,

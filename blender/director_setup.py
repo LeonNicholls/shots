@@ -139,6 +139,98 @@ _RAW_POSTURE_DEFAULT_POSES = {
     "crouch": "kneeling_one_knee_down",
 }
 _warned_invalid_pose_ids = set()
+_HEAD_AIM_BONE_NAMES = frozenset({"neck01", "neck02", "neck03", "head"})
+
+
+def _iter_action_fcurves(action):
+    """Yield F-curves from either legacy Action.fcurves or Blender 5.x slotted Actions."""
+    if action is None:
+        return []
+    direct = getattr(action, "fcurves", None)
+    if direct:
+        return list(direct)
+    out = []
+    for layer in getattr(action, "layers", ()) or ():
+        for strip in getattr(layer, "strips", ()) or ():
+            for bag in getattr(strip, "channelbags", ()) or ():
+                out.extend(getattr(bag, "fcurves", ()) or ())
+    return out
+
+
+def _backfill_armature_baseline_before_frame(arm_obj, first_frame, baseline):
+    """Keyframe untouched neutral baseline bones at frame 0 and (first_frame - 1).
+
+    Prevents Blender from backward-extrapolating a character's first pose preset
+    (e.g. sitting_typing_at_desk with root.loc.z=+0.315 at F161) onto earlier neutral shots.
+    Channels that already have a keyframe strictly before first_frame (head aim, walk stride,
+    hand hold) are left untouched.
+    """
+    ff = int(first_frame)
+    if arm_obj is None or not getattr(arm_obj, "pose", None) or ff <= 1:
+        return 0
+    bones_state = (baseline or {}).get("bones") or {}
+    if not bones_state:
+        return 0
+
+    anim = getattr(arm_obj, "animation_data", None)
+    act = getattr(anim, "action", None) if anim is not None else None
+    keyed_before = set()
+    for fc in _iter_action_fcurves(act):
+        dp = getattr(fc, "data_path", "")
+        if any(kp.co.x < ff for kp in getattr(fc, "keyframe_points", ()) or ()):
+            keyed_before.add(dp)
+
+    head_rot_keyed = any(
+        f'pose.bones["{hb}"].rotation_euler' in keyed_before
+        or f'pose.bones["{hb}"].rotation_quaternion' in keyed_before
+        for hb in _HEAD_AIM_BONE_NAMES
+    )
+    stamp_frames = [0] + ([ff - 1] if ff - 1 > 0 else [])
+    inserted = 0
+    for bn, bstate in bones_state.items():
+        pb = arm_obj.pose.bones.get(bn)
+        if pb is None:
+            continue
+        loc_dp = f'pose.bones["{bn}"].location'
+        b_rot_mode = bstate.get("rot_mode", pb.rotation_mode)
+        rot_prop = "rotation_quaternion" if b_rot_mode == "QUATERNION" else "rotation_euler"
+        rot_dp = f'pose.bones["{bn}"].{rot_prop}'
+
+        do_loc = loc_dp not in keyed_before
+        do_rot = (
+            rot_dp not in keyed_before
+            and f'pose.bones["{bn}"].rotation_euler' not in keyed_before
+            and f'pose.bones["{bn}"].rotation_quaternion' not in keyed_before
+            and not (head_rot_keyed and bn in _HEAD_AIM_BONE_NAMES)
+        )
+        if not do_loc and not do_rot:
+            continue
+
+        cur_loc = tuple(pb.location)
+        cur_rm = pb.rotation_mode
+        cur_re = tuple(pb.rotation_euler)
+        cur_rq = tuple(pb.rotation_quaternion)
+        try:
+            if do_loc and "loc" in bstate:
+                pb.location = bstate["loc"]
+                for sf in stamp_frames:
+                    pb.keyframe_insert(data_path="location", frame=sf)
+                    inserted += 1
+            if do_rot:
+                pb.rotation_mode = b_rot_mode
+                if rot_prop == "rotation_quaternion" and "rot_quat" in bstate:
+                    pb.rotation_quaternion = bstate["rot_quat"]
+                elif rot_prop == "rotation_euler" and "rot_euler" in bstate:
+                    pb.rotation_euler = bstate["rot_euler"]
+                for sf in stamp_frames:
+                    pb.keyframe_insert(data_path=rot_prop, frame=sf)
+                    inserted += 1
+        finally:
+            pb.location = cur_loc
+            pb.rotation_mode = cur_rm
+            pb.rotation_euler = cur_re
+            pb.rotation_quaternion = cur_rq
+    return inserted
 
 
 def resolve_actor_pose_id_for_shot(
@@ -1700,6 +1792,107 @@ def resolve_walk_origin_beat(beat_name, prev_beat_name, orig_z, start_z, is_dire
     return beat_name
 
 
+def resolve_transition_start_zone(b_actor, origin_actor, end_z, is_absent_start=False):
+    """Resolve origin zone for a beat-transition shot (`beat_name -> target_beat_name`).
+
+    When NSS omits an explicit `from_zone -> to_zone` arrow, continuity_state.json stores
+    `start_zone == zone` (the destination zone). For actors already present in the origin beat,
+    prefer `origin_actor["zone"]` whenever `b_actor["start_zone"]` is empty or echoes `end_z`.
+    For actors arriving in the target beat (`is_absent_start=True`), stay at
+    `b_actor["start_zone"] or end_z` so they never inherit an unrelated zone from another scene.
+    """
+    raw_sz = str((b_actor or {}).get("start_zone") or "").strip()
+    end_clean = str(end_z or "").strip()
+    if is_absent_start:
+        return raw_sz or end_clean
+    orig_z = str((origin_actor or {}).get("zone") or "").strip()
+    if raw_sz and (not end_clean or raw_sz.lower() != end_clean.lower()):
+        return raw_sz
+    return orig_z or raw_sz
+
+
+def compute_safe_headroom_z_drop(
+    base_z_drop,
+    cam_to_eye_dist,
+    lens_mm,
+    sensor_width_mm=36.0,
+    aspect=16.0 / 9.0,
+    max_eye_ndc_offset=0.22,
+):
+    """Clamp vertical look-at drop below eye level so close subjects keep upper-third headroom.
+
+    max_eye_ndc_offset=0.22 keeps eyes at or below ndc.y <= 0.72 even when a walking or rising
+    character moves close to a fixed-tripod panning camera.
+    """
+    dist = max(0.25, float(cam_to_eye_dist))
+    lens = max(12.0, float(lens_mm or 35.0))
+    sensor_h = float(sensor_width_mm) / float(aspect)
+    frame_h_m = 2.0 * dist * (sensor_h * 0.5 / lens)
+    max_drop = max(0.02, frame_h_m * float(max_eye_ndc_offset))
+    return min(float(base_z_drop), max_drop)
+
+
+def resolve_actor_overlap_xy(
+    mover_xy,
+    other_xys,
+    anchor_xy,
+    furniture_obstacles,
+    posture="standing",
+    room_bounds=None,
+    min_sep=0.55,
+    max_anchor_dist=1.25,
+):
+    """Find nearest collision-free XY coordinate keeping mover >= min_sep from other actors.
+
+    Tests 16 radial angles across progressive radii plus direct push-away vectors from the
+    closest overlapping actor. Enforces room_bounds (0.15m margin), zero furniture collisions,
+    and distance <= max_anchor_dist from anchor_xy (retrying once with 1.32m if none fit).
+    """
+    mx, my = float(mover_xy[0]), float(mover_xy[1])
+    others = [(float(ox), float(oy)) for ox, oy in (other_xys or ())]
+    if not others:
+        return (mx, my)
+    if all(math.hypot(mx - ox, my - oy) >= min_sep for ox, oy in others):
+        return (mx, my)
+
+    cand_pts = []
+    for radius in (0.18, 0.30, 0.45, 0.58, 0.72, 0.90, 1.10):
+        for k in range(16):
+            ang = math.radians(k * 22.5)
+            cand_pts.append((mx + radius * math.cos(ang), my + radius * math.sin(ang)))
+
+    closest_ox, closest_oy = min(others, key=lambda p: math.hypot(mx - p[0], my - p[1]))
+    dx, dy = mx - closest_ox, my - closest_oy
+    d_len = math.hypot(dx, dy)
+    ux, uy = (dx / d_len, dy / d_len) if d_len > 1e-4 else (1.0, 0.0)
+    for radius in (0.58, 0.72, 0.90):
+        cand_pts.append((closest_ox + radius * ux, closest_oy + radius * uy))
+
+    anchor_limits = (max_anchor_dist, 1.32) if (anchor_xy is not None and max_anchor_dist < 1.32) else (max_anchor_dist,)
+    margin = 0.15
+    for limit_dist in anchor_limits:
+        best_pt = None
+        best_disp = None
+        for cx, cy in cand_pts:
+            if room_bounds is not None:
+                rx_min, rx_max, ry_min, ry_max = room_bounds
+                if not (rx_min + margin <= cx <= rx_max - margin and ry_min + margin <= cy <= ry_max - margin):
+                    continue
+            if anchor_xy is not None and math.hypot(cx - float(anchor_xy[0]), cy - float(anchor_xy[1])) > limit_dist:
+                continue
+            if any(math.hypot(cx - ox, cy - oy) < min_sep for ox, oy in others):
+                continue
+            if find_furniture_collisions(cx, cy, furniture_obstacles or (), posture=posture):
+                continue
+            disp = math.hypot(cx - mx, cy - my)
+            if best_disp is None or disp < best_disp:
+                best_disp = disp
+                best_pt = (cx, cy)
+        if best_pt is not None:
+            return best_pt
+    return None
+
+
 def resolve_beat_axis_partner_target(cid, beat_name, beat_states_by_id, beat_order=None):
     """Resolves ('prop'|'zone', clean_name) from the beat's (or most recent prior beat's) axis_of_action."""
     if not beat_states_by_id or not beat_name:
@@ -2015,15 +2208,87 @@ def is_handheld_prop_insert(shot):
     vd = str((shot or {}).get("visual_details") or "").strip()
     if not vd:
         return False
+    # Ignore handwriting idioms such as "written in Hassan's blocky hand"
+    cleaned = re.sub(
+        r"\b(?:written|scrawled|printed|penned|inked|signed|lettered|jotted|noted)\s+in\s+[a-z0-9_'’ -]{0,30}\bhand\b",
+        "",
+        vd,
+        flags=re.IGNORECASE,
+    )
+    explicit_held = bool(
+        re.search(
+            r"\b(?:held\s+(?:in|by|up\s+by)|resting\s+in\s+[a-z0-9_'’ -]{0,25}\b(?:palm|hand))\b",
+            cleaned,
+            flags=re.IGNORECASE,
+        )
+    )
+    explicit_surface = bool(
+        re.search(
+            r"\b(?:resting|lying|laid|spread|flat|set|placed|sitting|taped|pinned|clamped)\s+"
+            r"(?:flat\s+)?(?:on|onto|across|beside|against)\s+(?:the\s+)?(?:[a-z0-9_-]+\s+){0,3}"
+            r"(?:table|desk|counter|blotter|bar|shelf|surface|bench|clipboard|register|podium|lectern)\b",
+            cleaned,
+            flags=re.IGNORECASE,
+        )
+    )
+    if explicit_surface and not explicit_held:
+        return False
     return bool(
         re.search(
             r"\b(?:in|into|from)\s+[a-z0-9_'’ -]{0,30}\b(?:open\s+)?(?:palm|hand|hands|fingers|grip|fist)\b"
             r"|\bheld\s+(?:in|by)\b"
             r"|\bresting\s+in\s+[a-z0-9_'’ -]{0,25}\b(?:palm|hand)\b",
-            vd,
+            cleaned,
             flags=re.IGNORECASE,
         )
     )
+
+
+_NON_DOCUMENT_OBJECT_TOKENS = frozenset({
+    "stamp", "reader", "scanner", "pad", "phone", "speakerphone", "radio",
+    "console", "register", "drawer", "vial", "bottle", "pouch", "bag", "key",
+    "keycard", "lamp", "mug", "cup", "teapot", "glass", "ring", "watch",
+    "camera", "drive", "usb", "pen", "pencil", "knife", "gun", "box", "case",
+    "tray", "machine", "device", "tool", "lock", "microphone", "mic",
+    "monitor", "screen", "clock", "ashtray", "lighter", "coin", "badge",
+})
+
+
+def resolve_insert_proxy_geometry(prop_id, prop_info=None):
+    """Return ((dx, dy, dz), mat_kind) for a fallback INSERT proxy prop mesh.
+
+    Guards non-document object tokens first (so e.g. BRASS_RECEIPT_STAMP or KEYCARD_READER
+    stay metallic) and falls back only to `prop_info["name"]`, never prose `prompt`.
+    """
+    id_tokens = set(re.findall(r"[a-z]+", str(prop_id or "").lower()))
+    if id_tokens & _NON_DOCUMENT_OBJECT_TOKENS:
+        return ((0.11, 0.065, 0.028), "metallic")
+    categories = (
+        ({"map", "blueprint", "plat", "chart", "poster", "scroll"}, (0.36, 0.26, 0.003), "paper"),
+        ({"folder", "folders", "dossier", "sleeve", "envelope", "clipboard", "folio"}, (0.24, 0.31, 0.010), "manila"),
+        ({"binder", "ledger", "notebook", "logbook", "log", "journal", "book", "manual"}, (0.24, 0.30, 0.032), "binder"),
+        ({"stub", "slip", "card", "ticket", "photo", "photograph", "polaroid", "note", "check", "cheque", "tag"}, (0.14, 0.09, 0.002), "paper"),
+        (
+            {
+                "sheet", "voucher", "vouchers", "stipulation", "document", "documents",
+                "letter", "form", "memo", "page", "paper", "deed", "contract", "filing",
+                "report", "warrant", "subpoena", "affidavit", "docket", "transcript",
+                "receipt", "invoice", "manifest",
+            },
+            (0.216, 0.279, 0.002),
+            "paper",
+        ),
+    )
+    for kw_set, dims, mat_kind in categories:
+        if id_tokens & kw_set:
+            return (dims, mat_kind)
+    if isinstance(prop_info, dict) and prop_info.get("name"):
+        name_tokens = set(re.findall(r"[a-z]+", str(prop_info["name"]).lower()))
+        if not (name_tokens & _NON_DOCUMENT_OBJECT_TOKENS):
+            for kw_set, dims, mat_kind in categories:
+                if name_tokens & kw_set:
+                    return (dims, mat_kind)
+    return ((0.11, 0.065, 0.028), "metallic")
 
 
 def resolve_handheld_holder_cid(shot, char_models, insert_only_proxy_props, voice_only_chars=None):
@@ -3824,6 +4089,102 @@ def _is_backless_seat_object(chair_obj) -> bool:
     return any(kw in joined for kw in ("stool", "bench", "ottoman", "pouf"))
 
 
+def measure_chair_seat_pan_z(chair_obj):
+    """Measure the world-space seat cushion top Z of a backed chair from upward-facing center polygons.
+
+    Returns None for flat proxy cubes, backless stools, or mock objects lacking mesh polygons.
+    """
+    if not bpy or chair_obj is None:
+        return None
+    ctx = getattr(bpy, "context", None)
+    if ctx is None or not hasattr(ctx, "evaluated_depsgraph_get"):
+        return None
+    try:
+        depsgraph = ctx.evaluated_depsgraph_get()
+        if depsgraph is None:
+            return None
+        all_nodes = [chair_obj] + list(getattr(chair_obj, "children_recursive", []))
+        chair_top_z = -1e9
+        for node in all_nodes:
+            if getattr(node, "type", None) != "MESH":
+                continue
+            bbox = getattr(node, "bound_box", None)
+            if bbox:
+                for corner in bbox:
+                    wz = float((node.matrix_world @ Vector(corner)).z)
+                    if wz > chair_top_z:
+                        chair_top_z = wz
+        if chair_top_z <= 0.45:
+            return None
+
+        cx = float(chair_obj.matrix_world.translation.x)
+        cy = float(chair_obj.matrix_world.translation.y)
+        max_z = min(0.65, chair_top_z - 0.15)
+        if max_z < 0.25:
+            return None
+
+        up_polys = []
+        for node in all_nodes:
+            if getattr(node, "type", None) != "MESH":
+                continue
+            eval_obj = node.evaluated_get(depsgraph)
+            eval_mesh = eval_obj.to_mesh()
+            try:
+                mw = eval_obj.matrix_world
+                rot3 = mw.to_3x3()
+                for poly in eval_mesh.polygons:
+                    wn = (rot3 @ poly.normal).normalized()
+                    if wn.z > 0.80:
+                        wc = mw @ poly.center
+                        if abs(wc.x - cx) < 0.18 and abs(wc.y - cy) < 0.18 and 0.25 <= wc.z <= max_z:
+                            up_polys.append((float(wc.z), float(poly.area)))
+            finally:
+                eval_obj.to_mesh_clear()
+
+        if len(up_polys) < 4:
+            return None
+        area_by_bin = {}
+        for z_val, area_val in up_polys:
+            z_bin = round(z_val * 100.0) / 100.0
+            area_by_bin[z_bin] = area_by_bin.get(z_bin, 0.0) + area_val
+        best_bin = max(area_by_bin.items(), key=lambda kv: kv[1])[0]
+        return float(best_bin)
+    except Exception:
+        return None
+
+
+def measure_evaluated_actor_z_bounds(actor_root):
+    """Return evaluated world-space (z_min, z_max) across all mesh children of actor_root."""
+    ctx = getattr(bpy, "context", None) if bpy else None
+    if actor_root is None or ctx is None or not hasattr(ctx, "evaluated_depsgraph_get"):
+        return None, None
+    try:
+        depsgraph = ctx.evaluated_depsgraph_get()
+        if depsgraph is None:
+            return None, None
+        z_min = 1e9
+        z_max = -1e9
+        found = False
+        for node in [actor_root] + list(getattr(actor_root, "children_recursive", [])):
+            if getattr(node, "type", None) != "MESH":
+                continue
+            eval_obj = node.evaluated_get(depsgraph)
+            bbox = getattr(eval_obj, "bound_box", None)
+            if not bbox:
+                continue
+            mw = eval_obj.matrix_world
+            for corner in bbox:
+                wz = float((mw @ Vector(corner)).z)
+                if wz < z_min:
+                    z_min = wz
+                if wz > z_max:
+                    z_max = wz
+                found = True
+        return (z_min, z_max) if found else (None, None)
+    except Exception:
+        return None, None
+
+
 def get_seat_height_for_zone(zone_loc, default_seat_z=0.48, zone_obj=None):
     """Determines the seat surface height (Z in world meters) for a seated action zone.
     Checks explicit seat_pan_z metadata, zone Z (> 0.1m), child 'seat' snap empties, or the top surface of
@@ -3879,6 +4240,12 @@ def get_seat_height_for_zone(zone_loc, default_seat_z=0.48, zone_obj=None):
             ):
                 if zone_spz is None or zone_spz < z_max - 0.12:
                     return float(z_max)
+
+            if not _is_backless_seat_object(chair_obj):
+                meas_pan_z = measure_chair_seat_pan_z(chair_obj)
+                if meas_pan_z is not None and 0.28 <= meas_pan_z <= 0.65:
+                    if zone_spz is None or abs(meas_pan_z - zone_spz) > 0.04:
+                        return float(meas_pan_z)
 
     if zone_spz is not None:
         return zone_spz
@@ -6435,16 +6802,19 @@ def main():
                 sx, sy, sz_surf = _resolve_proxy_surface_placement(
                     p_shot, spawn_xy, cand_zone_obj, initial_active_obstacles
                 )
-                spawn_xyz = (sx, sy, sz_surf)
+                spawn_xyz = (sx, sy, sz_surf + 0.001)
             try:
                 import bmesh as _bm_proxy
+                (px_dx, px_dy, px_dz), px_mat_kind = resolve_insert_proxy_geometry(
+                    p_subj, props_upper_map.get(p_id_u)
+                )
                 mesh_data = bpy.data.meshes.new(f"Prop_{p_subj}_Mesh")
                 bm = _bm_proxy.new()
                 _bm_proxy.ops.create_cube(bm, size=1.0)
                 for v in bm.verts:
-                    v.co.x *= 0.11
-                    v.co.y *= 0.065
-                    v.co.z = (v.co.z * 0.028) + 0.014
+                    v.co.x *= px_dx
+                    v.co.y *= px_dy
+                    v.co.z = (v.co.z + 0.5) * px_dz
                 bm.to_mesh(mesh_data)
                 bm.free()
                 proxy_obj = bpy.data.objects.new(f"Prop_{p_subj}", mesh_data)
@@ -6453,21 +6823,30 @@ def main():
                 proxy_obj["is_hero_prop"] = True
                 proxy_obj["is_movable_prop"] = True
                 proxy_obj["prop_id"] = p_subj
-                proxy_mat = bpy.data.materials.get("Mat_Proxy_Metallic_Prop")
+                _proxy_mat_specs = {
+                    "paper": ("Mat_Proxy_Paper_Prop", (0.90, 0.88, 0.83, 1.0), 0.0, 0.85),
+                    "manila": ("Mat_Proxy_Manila_Prop", (0.76, 0.68, 0.52, 1.0), 0.0, 0.82),
+                    "binder": ("Mat_Proxy_Binder_Prop", (0.22, 0.25, 0.30, 1.0), 0.0, 0.68),
+                    "metallic": ("Mat_Proxy_Metallic_Prop", (0.48, 0.50, 0.54, 1.0), 0.65, 0.35),
+                }
+                pm_name, pm_rgba, pm_metal, pm_rough = _proxy_mat_specs.get(px_mat_kind, _proxy_mat_specs["metallic"])
+                proxy_mat = bpy.data.materials.get(pm_name)
                 if proxy_mat is None:
-                    proxy_mat = bpy.data.materials.new("Mat_Proxy_Metallic_Prop")
-                    proxy_mat.use_nodes = True
+                    proxy_mat = bpy.data.materials.new(pm_name)
+                    if proxy_mat.node_tree is None and hasattr(proxy_mat, "use_nodes"):
+                        proxy_mat.use_nodes = True
                     bsdf = proxy_mat.node_tree.nodes.get("Principled BSDF")
                     if bsdf is not None:
-                        bsdf.inputs["Base Color"].default_value = (0.48, 0.50, 0.54, 1.0)
+                        bsdf.inputs["Base Color"].default_value = pm_rgba
                         if "Metallic" in bsdf.inputs:
-                            bsdf.inputs["Metallic"].default_value = 0.65
+                            bsdf.inputs["Metallic"].default_value = pm_metal
                         if "Roughness" in bsdf.inputs:
-                            bsdf.inputs["Roughness"].default_value = 0.35
+                            bsdf.inputs["Roughness"].default_value = pm_rough
                 proxy_obj.data.materials.append(proxy_mat)
                 insert_only_proxy_props[p_id_u] = proxy_obj
                 print(
-                    f"  📦 Spawned insert-only proxy prop 'Prop_{p_subj}' at "
+                    f"  📦 Spawned insert-only proxy prop 'Prop_{p_subj}' ({px_mat_kind} "
+                    f"{px_dx:.3f}x{px_dy:.3f}x{px_dz:.3f}m) at "
                     f"[{spawn_xyz[0]:.2f}, {spawn_xyz[1]:.2f}, {spawn_xyz[2]:.2f}] for {p_shot.get('shot_id')}"
                 )
             except Exception as px_err:
@@ -6675,12 +7054,18 @@ def main():
                 and not _shot_has_on_screen_dialogue(shots[idx + 1])
             )
             for _cid in char_models.keys():
-                _sp = get_actor_posture_for_beat(_cid, beat_n, shot.get("character_postures") or {})
+                _is_absent_s = is_actor_absent_from_beat(
+                    _cid, beat_n, beat_states_by_id, shot_subj=subj_norm, shot_char_postures=shot.get("character_postures") or {}
+                )
+                _is_absent_e = is_actor_absent_from_beat(
+                    _cid, end_beat_n, beat_states_by_id, shot_subj=subj_norm
+                )
                 _ep = get_actor_posture_for_beat(_cid, end_beat_n, {})
+                _sp = _ep if (_is_absent_s and not _is_absent_e) else get_actor_posture_for_beat(_cid, beat_n, shot.get("character_postures") or {})
                 _ba = beat_actor_map.get((_cid.upper(), end_beat_n)) or first_active_actors.get(_cid.upper()) or {}
-                _oa = beat_actor_map.get((_cid.upper(), beat_n)) or first_active_actors.get(_cid.upper()) or {}
-                _sz = (_ba.get("start_zone") or _oa.get("zone") or "").strip()
+                _oa = (beat_actor_map.get((_cid.upper(), beat_n)) or {}) if _is_absent_s else (beat_actor_map.get((_cid.upper(), beat_n)) or first_active_actors.get(_cid.upper()) or {})
                 _ez = (_ba.get("zone") or "").strip()
+                _sz = resolve_transition_start_zone(_ba, _oa, _ez, is_absent_start=_is_absent_s)
                 # If standing -> sitting across zones (chair is at destination _ez, not origin _sz) and the next shot
                 # is a non-dialogue opening shot of end_beat_n (e.g. shot_021 -> shot_022), defer the walk+sit to next shot.
                 if _sp == "standing" and _ep == "sitting" and _sz and _ez and _sz.lower() != _ez.lower() and next_opens_no_dlg:
@@ -7324,6 +7709,10 @@ def main():
             return None
         arm_ptr = arm_obj.as_pointer()
         if pose_id:
+            if arm_ptr not in posed_armatures:
+                baseline = _pose_lib_capture_baseline(arm_obj) if _pose_lib_capture_baseline is not None else None
+                if frame is not None and int(frame) > 1 and baseline:
+                    _backfill_armature_baseline_before_frame(arm_obj, int(frame), baseline)
             preset = _pose_lib_apply_by_id(
                 arm_obj,
                 pose_id,
@@ -8099,12 +8488,14 @@ def main():
         if next_shot_opens_end_beat and not next_shot_has_on_screen_dlg:
             shot_cp_check = shot.get("character_postures") or {}
             for _cid in char_models.keys():
+                if is_actor_absent_from_beat(_cid, beat_name, beat_states_by_id, shot_subj=shot.get("subject", "room.center"), shot_char_postures=shot_cp_check):
+                    continue
                 _sp = get_actor_posture_for_beat(_cid, beat_name, shot_cp_check)
                 _ep = get_actor_posture_for_beat(_cid, target_beat_name, {})
                 _ba = beat_actor_map.get((_cid.upper(), target_beat_name)) or first_active_actors.get(_cid.upper()) or {}
                 _oa = beat_actor_map.get((_cid.upper(), beat_name)) or first_active_actors.get(_cid.upper()) or {}
-                _sz = (_ba.get("start_zone") or _oa.get("zone") or "").strip()
                 _ez = (_ba.get("zone") or "").strip()
+                _sz = resolve_transition_start_zone(_ba, _oa, _ez, is_absent_start=False)
                 if _sp == "sitting" and _ep == "standing" and _sz and _ez and _sz.lower() != _ez.lower():
                     has_compound_posture_zone_split = True
                     posture_risen_beats.add((_cid.upper(), end_beat_name))
@@ -8137,6 +8528,7 @@ def main():
         current_torso_yaws = {}
         end_yaws = {}
         moving_actors_in_shot = set()
+        arriving_actors_in_shot = set()
         in_place_posture_risen_actors = set()
         stationary_actors_in_shot = []
         actor_walk_keyframes = {}
@@ -8159,15 +8551,26 @@ def main():
 
         for cid, variants in char_models.items():
             orig_z = ""
+            is_absent_start = is_actor_absent_from_beat(
+                cid, beat_name, beat_states_by_id, shot_subj=subj, shot_char_postures=shot_char_postures
+            )
+            is_absent_end = is_actor_absent_from_beat(
+                cid,
+                target_beat_name if is_beat_transition_shot else beat_name,
+                beat_states_by_id,
+                shot_subj=subj,
+                shot_char_postures=shot_char_postures,
+            )
+            is_arriving_on_transition = bool(is_beat_transition_shot and is_absent_start and not is_absent_end)
             if is_beat_transition_shot:
-                start_posture = get_actor_posture_for_beat(cid, beat_name, shot_char_postures)
                 end_posture = get_actor_posture_for_beat(cid, target_beat_name, {})
+                start_posture = end_posture if is_arriving_on_transition else get_actor_posture_for_beat(cid, beat_name, shot_char_postures)
                 b_actor = beat_actor_map.get((cid.upper(), target_beat_name)) or first_active_actors.get(cid.upper()) or {}
-                origin_actor = beat_actor_map.get((cid.upper(), beat_name)) or first_active_actors.get(cid.upper()) or {}
+                origin_actor = (beat_actor_map.get((cid.upper(), beat_name)) or {}) if is_absent_start else (beat_actor_map.get((cid.upper(), beat_name)) or first_active_actors.get(cid.upper()) or {})
                 orig_z = (origin_actor.get("zone") or "").strip()
-                start_z = (b_actor.get("start_zone") or orig_z).strip()
                 end_z = (b_actor.get("zone") or "").strip()
-                origin_beat_for_start = beat_name
+                start_z = resolve_transition_start_zone(b_actor, origin_actor, end_z, is_absent_start=is_absent_start)
+                origin_beat_for_start = target_beat_name if is_arriving_on_transition else beat_name
             elif is_first_shot_of_beat and idx > 0:
                 b_actor = beat_actor_map.get((cid.upper(), beat_name)) or first_active_actors.get(cid.upper()) or {}
                 origin_actor = beat_actor_map.get((cid.upper(), prev_beat_name)) or first_active_actors.get(cid.upper()) or {}
@@ -8221,22 +8624,14 @@ def main():
                 bool(end_z) and
                 (start_z.lower() != end_z.lower() or start_posture != end_posture)
             )
-            is_absent_start = is_actor_absent_from_beat(
-                cid, beat_name, beat_states_by_id, shot_subj=subj, shot_char_postures=shot_char_postures
-            )
-            is_absent_end = is_actor_absent_from_beat(
-                cid,
-                target_beat_name if is_beat_transition_shot else beat_name,
-                beat_states_by_id,
-                shot_subj=subj,
-                shot_char_postures=shot_char_postures,
-            )
             is_offscreen_char = (
                 is_montage_shot
                 or ((cid.upper() in voice_only_chars) and (subj.upper() != cid.upper()))
                 or (is_absent_start and is_absent_end)
             )
             hide_chars_for_prop = is_montage_shot or (is_prop_shot and stype != "2S" and cid != handheld_holder_cid)
+            if is_arriving_on_transition and not is_offscreen_char and not hide_chars_for_prop:
+                arriving_actors_in_shot.add(cid)
             vis_switch_frame = (
                 min(end_frame - 1, start_frame + 8)
                 if (start_posture == "standing" and end_posture == "sitting")
@@ -8556,13 +8951,16 @@ def main():
                                 if _ocid.upper() == cid.upper() or _ocid.upper() in voice_only_chars:
                                     continue
                                 _ob = beat_actor_map.get((_ocid.upper(), _eb)) or first_active_actors.get(_ocid.upper()) or {}
-                                _oo = beat_actor_map.get((_ocid.upper(), _sb)) or first_active_actors.get(_ocid.upper()) or {}
-                                _oz_s = (_ob.get("start_zone") or _oo.get("zone") or "").strip()
                                 _oz_e = (_ob.get("zone") or "").strip()
                                 if is_beat_transition_shot:
+                                    _o_abs_s = is_actor_absent_from_beat(_ocid, _sb, beat_states_by_id, shot_subj=subj, shot_char_postures=shot_char_postures)
+                                    _oo = (beat_actor_map.get((_ocid.upper(), _sb)) or {}) if _o_abs_s else (beat_actor_map.get((_ocid.upper(), _sb)) or first_active_actors.get(_ocid.upper()) or {})
+                                    _oz_s = resolve_transition_start_zone(_ob, _oo, _oz_e, is_absent_start=_o_abs_s)
                                     _op_s = get_actor_posture_for_beat(_ocid, _sb, shot_char_postures)
                                     _op_e = get_actor_posture_for_beat(_ocid, _eb, {})
                                 else:
+                                    _oo = beat_actor_map.get((_ocid.upper(), _sb)) or first_active_actors.get(_ocid.upper()) or {}
+                                    _oz_s = (_ob.get("start_zone") or _oo.get("zone") or "").strip()
                                     _op_s = get_actor_posture_for_beat(_ocid, _sb, {})
                                     _op_e = get_actor_posture_for_beat(_ocid, _eb, {} if _ob.get("posture") else shot_char_postures)
                                 if _oz_s and _oz_e and _oz_s.lower() == _oz_e.lower() and _op_s == _op_e:
@@ -8758,11 +9156,11 @@ def main():
 
                     eye_loc = get_character_eye_loc(cobj, hold_pos, end_posture)
                     if not is_offscreen_char:
-                        if is_active_start:
+                        if is_active_start and not is_absent_start:
                             current_eyes[cid] = eye_loc
                             current_yaws[cid] = hold_gaze_yaw
                             current_torso_yaws[cid] = hold_torso_yaw
-                        if is_active_end:
+                        if is_active_end and not is_absent_end:
                             end_eyes[cid] = eye_loc
                             end_yaws[cid] = hold_gaze_yaw
                     if not hide_chars_for_prop:
@@ -8919,6 +9317,7 @@ def main():
                     proxy_obj.location = (palm_pt.x, palm_pt.y, palm_pt.z)
                     proxy_obj.rotation_euler = (palm_eul.x, palm_eul.y, palm_eul.z)
                 else:
+                    proxy_obj.rotation_euler = (0.0, 0.0, 0.0)
                     px_xy = (proxy_obj.location.x, proxy_obj.location.y)
                     inter_cids = [str(c).strip().upper() for c in (shot.get("interacting_characters") or []) if c]
                     cand_cids = inter_cids + [
@@ -8939,7 +9338,7 @@ def main():
                         sx_p, sy_p, sz_p = _resolve_proxy_surface_placement(
                             shot, px_xy, cand_zone_obj, get_active_obstacle_boxes(furniture_obstacles)
                         )
-                        proxy_obj.location = (sx_p, sy_p, sz_p)
+                        proxy_obj.location = (sx_p, sy_p, sz_p + 0.001)
                 proxy_obj.keyframe_insert(data_path="location", frame=start_frame)
                 proxy_obj.keyframe_insert(data_path="location", frame=end_frame)
                 proxy_obj.keyframe_insert(data_path="rotation_euler", frame=start_frame)
@@ -9210,7 +9609,7 @@ def main():
                 )
 
         intermediate_cam_kfs = []
-        if moving_actors_in_shot and not is_prop_shot and not is_montage_shot:
+        if (moving_actors_in_shot or arriving_actors_in_shot) and not is_prop_shot and not is_montage_shot:
             if stype in ("MWS", "WS", "WIDE", "EWS", "2S") or is_room_subj:
                 # If all actors are in the West/North-West sector (e.g. walking from head_seat_zone to sideboard_zone),
                 # position the camera in the open South-West aisle so the central dining table never sits between
@@ -9249,7 +9648,7 @@ def main():
                         room_bounds=room_bounds,
                     )
 
-                if end_span > 2.5 and not is_room_subj and subj in end_eyes and subj not in moving_actors_in_shot:
+                if end_span > 2.5 and not is_room_subj and subj in end_eyes and subj not in moving_actors_in_shot and not arriving_actors_in_shot:
                     # Non-subject partner is walking away out of frame while subject stays put:
                     # hold camera framing steady so it does not pan in the opposite direction of the walk.
                     end_ft_loc = ft_loc.copy()
@@ -9521,12 +9920,14 @@ def main():
         if qa_next_shot_opens_end_beat and not qa_next_shot_has_on_screen_dlg:
             shot_cp_check = shot.get("character_postures") or {}
             for _cid in char_models.keys():
+                if is_actor_absent_from_beat(_cid, beat_name, beat_states_by_id, shot_subj=shot.get("subject", "room.center"), shot_char_postures=shot_cp_check):
+                    continue
                 _sp = get_actor_posture_for_beat(_cid, beat_name, shot_cp_check)
                 _ep = get_actor_posture_for_beat(_cid, target_beat_name, {})
                 _ba = beat_actor_map.get((_cid.upper(), target_beat_name)) or first_active_actors.get(_cid.upper()) or {}
                 _oa = beat_actor_map.get((_cid.upper(), beat_name)) or first_active_actors.get(_cid.upper()) or {}
-                _sz = (_ba.get("start_zone") or _oa.get("zone") or "").strip()
                 _ez = (_ba.get("zone") or "").strip()
+                _sz = resolve_transition_start_zone(_ba, _oa, _ez, is_absent_start=False)
                 if _sp == "sitting" and _ep == "standing" and _sz and _ez and _sz.lower() != _ez.lower():
                     qa_has_compound_posture_zone_split = True
                     qa_posture_risen_beats.add((_cid.upper(), end_beat_name))
@@ -9591,14 +9992,67 @@ def main():
         posture_ok = True
         actor_qa = {}
         active_eyes_start = {}
+        qa_arriving_actors = set()
         for cid, variants in char_models.items():
-            if is_actor_absent_from_beat(cid, beat_name, beat_states_by_id, shot_subj=subj, shot_char_postures=shot_char_postures):
-                if not (is_beat_transition_shot and not is_actor_absent_from_beat(cid, target_beat_name, beat_states_by_id, shot_subj=subj)):
-                    for p_type, vobj in variants.items():
-                        if not vobj.hide_render:
+            qa_is_absent_start = is_actor_absent_from_beat(
+                cid, beat_name, beat_states_by_id, shot_subj=subj, shot_char_postures=shot_char_postures
+            )
+            qa_is_absent_end = is_actor_absent_from_beat(
+                cid, target_beat_name if is_beat_transition_shot else beat_name, beat_states_by_id, shot_subj=subj
+            )
+            qa_is_arriving_on_transition = bool(
+                is_beat_transition_shot and qa_is_absent_start and not qa_is_absent_end
+            )
+            if qa_is_absent_start and not qa_is_arriving_on_transition:
+                for p_type, vobj in variants.items():
+                    if not vobj.hide_render:
+                        posture_ok = False
+                        issues.append(f"{cid} ({p_type}) is visible on beat '{beat_name}' despite absence from continuity_state")
+                continue
+            if qa_is_arriving_on_transition:
+                qa_arriving_actors.add(cid)
+                expected_posture = get_actor_posture_for_beat(cid, target_beat_name, {})
+                active_obj = variants.get(expected_posture) or next(iter(variants.values()), None)
+                for p_type, vobj in variants.items():
+                    if not vobj.hide_render:
+                        posture_ok = False
+                        issues.append(f"{cid} ({p_type}) is visible at start_frame of beat '{beat_name}' before arriving in '{target_beat_name}'")
+                if not is_prop_shot:
+                    scene_obj.frame_set(end_frame)
+                    _safe_view_layer_update()
+                    if not active_obj or active_obj.hide_render:
+                        posture_ok = False
+                        issues.append(f"{cid} expected visible ({expected_posture}) at end_frame of arrival transition but hide_render=True")
+                    elif expected_posture == "sitting":
+                        hip_z = active_obj.location.z + float(active_obj.get("hip_z_override", 0.83))
+                        if hip_z < 0.32 or hip_z > 0.98:
                             posture_ok = False
-                            issues.append(f"{cid} ({p_type}) is visible on beat '{beat_name}' despite absence from continuity_state")
-                    continue
+                            issues.append(f"{cid} sitting hip_z={round(hip_z, 2)}m outside grounded seat range [0.32, 0.98]")
+                        qa_pose_arr = str((shot_resolved_character_poses.get(shot_id) or {}).get(cid) or "").strip().lower()
+                        if not qa_pose_arr.startswith("lying_"):
+                            eval_z_min, _eval_z_max = measure_evaluated_actor_z_bounds(active_obj)
+                            if eval_z_min is not None and eval_z_min < -0.10:
+                                posture_ok = False
+                                issues.append(f"{cid} sitting mesh sinks below floor (mesh_z_min={round(eval_z_min, 2)}m < -0.10m)")
+                    if active_obj:
+                        end_loc_arr = active_obj.location.copy()
+                        end_torso_yaw_arr = round(math.degrees(active_obj.rotation_euler.z), 1)
+                        end_head_off_arr = float(active_obj.get("head_look_yaw_offset_deg", 0.0) or 0.0)
+                        end_yaw_arr = round(end_torso_yaw_arr + end_head_off_arr, 1)
+                        eye_pt_arr = get_character_eye_loc(active_obj, end_loc_arr, expected_posture)
+                        ndc_arr = world_to_camera_view(scene_obj, cam_obj, eye_pt_arr) if (world_to_camera_view and cam_obj) else Vector((0.5, 0.5, 1.0))
+                        actor_qa[cid] = {
+                            "expected_posture": expected_posture,
+                            "actual_object": active_obj.name,
+                            "start_loc": [round(v, 2) for v in end_loc_arr],
+                            "start_yaw_deg": end_yaw_arr,
+                            "start_torso_yaw_deg": end_torso_yaw_arr,
+                            "start_ndc": [round(ndc_arr.x, 3), round(ndc_arr.y, 3), round(ndc_arr.z, 3)],
+                            "arriving_on_transition": True,
+                        }
+                    scene_obj.frame_set(start_frame)
+                    _safe_view_layer_update()
+                continue
             if is_beat_transition_shot:
                 expected_posture = get_actor_posture_for_beat(cid, beat_name, shot_char_postures)
             elif is_first_shot_of_beat and idx > 0:
@@ -9651,6 +10105,12 @@ def main():
                     if hip_z < 0.32 or hip_z > 0.98:
                         posture_ok = False
                         issues.append(f"{cid} sitting hip_z={round(hip_z, 2)}m outside grounded seat range [0.32, 0.98]")
+                    qa_pose_s1 = str((shot_resolved_character_poses.get(shot_id) or {}).get(cid) or "").strip().lower()
+                    if not qa_pose_s1.startswith("lying_"):
+                        eval_z_min, _eval_z_max = measure_evaluated_actor_z_bounds(active_obj)
+                        if eval_z_min is not None and eval_z_min < -0.10:
+                            posture_ok = False
+                            issues.append(f"{cid} sitting mesh sinks below floor (mesh_z_min={round(eval_z_min, 2)}m < -0.10m)")
 
             if active_obj and not is_prop_shot:
                 start_loc = active_obj.location.copy()
@@ -9673,24 +10133,27 @@ def main():
         zone_ok = True
         transition_ok = True
         obstacle_ok = True
-        has_actor_movement = False
+        has_actor_movement = bool(qa_arriving_actors and not is_prop_shot)
         scene_obj.frame_set(end_frame)
         _safe_view_layer_update()
         active_eyes_end = {}
+        zone_anchor_xy_by_actor = {}
 
         for cid, variants in char_models.items():
             if is_prop_shot:
                 continue
-            if is_actor_absent_from_beat(cid, beat_name, beat_states_by_id, shot_subj=subj, shot_char_postures=shot_char_postures):
-                if not (is_beat_transition_shot and not is_actor_absent_from_beat(cid, target_beat_name, beat_states_by_id, shot_subj=subj)):
-                    continue
+            qa_is_absent_start = is_actor_absent_from_beat(cid, beat_name, beat_states_by_id, shot_subj=subj, shot_char_postures=shot_char_postures)
+            qa_is_absent_end = is_actor_absent_from_beat(cid, target_beat_name, beat_states_by_id, shot_subj=subj)
+            qa_is_arriving = bool(is_beat_transition_shot and qa_is_absent_start and not qa_is_absent_end)
+            if qa_is_absent_start and not qa_is_arriving:
+                continue
             if is_beat_transition_shot:
-                start_posture = get_actor_posture_for_beat(cid, beat_name, shot_char_postures)
                 expected_end_posture = get_actor_posture_for_beat(cid, target_beat_name, {})
+                start_posture = expected_end_posture if qa_is_arriving else get_actor_posture_for_beat(cid, beat_name, shot_char_postures)
                 b_actor = beat_actor_map.get((cid.upper(), target_beat_name)) or first_active_actors.get(cid.upper()) or {}
-                origin_actor = beat_actor_map.get((cid.upper(), beat_name)) or first_active_actors.get(cid.upper()) or {}
+                origin_actor = (beat_actor_map.get((cid.upper(), beat_name)) or {}) if qa_is_arriving else (beat_actor_map.get((cid.upper(), beat_name)) or first_active_actors.get(cid.upper()) or {})
                 raw_expected_zone = (b_actor.get("zone") or "").strip()
-                start_zone = (b_actor.get("start_zone") or origin_actor.get("zone") or "").strip()
+                start_zone = resolve_transition_start_zone(b_actor, origin_actor, raw_expected_zone, is_absent_start=qa_is_arriving)
             elif is_first_shot_of_beat and idx > 0:
                 b_actor = beat_actor_map.get((cid.upper(), beat_name)) or first_active_actors.get(cid.upper()) or {}
                 origin_actor = beat_actor_map.get((cid.upper(), qa_prev_beat_name)) or first_active_actors.get(cid.upper()) or {}
@@ -9840,6 +10303,7 @@ def main():
                         own_bench_qa = get_shared_bench_seat(expected_zone, z_loc, cid.upper(), zone_obj=z_obj)
                         if own_bench_qa is not None:
                             z_loc = Vector((own_bench_qa[0], own_bench_qa[1], z_loc.z))
+                    zone_anchor_xy_by_actor[cid] = (z_loc.x, z_loc.y)
                     dist_to_zone = Vector((end_loc.x - z_loc.x, end_loc.y - z_loc.y, 0.0)).length
                     if dist_to_zone > 1.35:
                         zone_ok = False
@@ -9865,6 +10329,96 @@ def main():
                     transition_ok = False
                     issues.append(f"{cid} expected walk transition {start_zone}->{raw_expected_zone} on {shot_id} but moved only {round(walk_dist, 2)}m")
 
+        # Actor-vs-actor overlap relaxation across all frames (start_frame .. end_frame)
+        if not is_prop_shot and not is_montage_shot and len(char_models) > 1:
+            overlap_remediated_frames = []
+            overlap_remediated_cids = set()
+            base_obs_ov = get_active_obstacle_boxes(furniture_obstacles)
+            for f_ov in range(start_frame, end_frame + 1):
+                scene_obj.frame_set(f_ov)
+                _safe_view_layer_update()
+                frame_moved = False
+                for _pass in range(3):
+                    vis_ov = []
+                    for c_ov, v_ov in char_models.items():
+                        vp_ov = next(((p_t, vo) for p_t, vo in v_ov.items() if not vo.hide_render), None)
+                        if vp_ov is not None:
+                            vis_ov.append((c_ov, vp_ov[0], vp_ov[1]))
+                    pair_fixed = False
+                    for i_a in range(len(vis_ov)):
+                        c_a, p_a, o_a = vis_ov[i_a]
+                        for i_b in range(i_a + 1, len(vis_ov)):
+                            c_b, p_b, o_b = vis_ov[i_b]
+                            d_ab = math.hypot(o_a.location.x - o_b.location.x, o_a.location.y - o_b.location.y)
+                            if d_ab >= 0.50:
+                                continue
+                            if p_a == "standing" and p_b != "standing":
+                                move_order = ((c_a, p_a, o_a), (c_b, p_b, o_b))
+                            elif p_b == "standing" and p_a != "standing":
+                                move_order = ((c_b, p_b, o_b), (c_a, p_a, o_a))
+                            else:
+                                move_order = ((c_b, p_b, o_b), (c_a, p_a, o_a))
+                            for m_cid, m_posture, m_obj in move_order:
+                                other_xys = [(ox.location.x, ox.location.y) for oc, _, ox in vis_ov if oc != m_cid]
+                                m_pose_id = str((shot_resolved_character_poses.get(shot_id) or {}).get(m_cid) or "").strip().lower()
+                                m_obs = base_obs_ov
+                                if m_pose_id.startswith("lying_") and m_obj.location.z >= 0.20:
+                                    m_obs = [
+                                        obs for obs in base_obs_ov
+                                        if not (set(_tokenize_object_name(obs.get("name") or "")) & _LYING_FURNITURE_TOKENS)
+                                    ]
+                                m_anchor = zone_anchor_xy_by_actor.get(m_cid) if f_ov == end_frame else (m_obj.location.x, m_obj.location.y)
+                                safe_xy = resolve_actor_overlap_xy(
+                                    (m_obj.location.x, m_obj.location.y),
+                                    other_xys,
+                                    m_anchor,
+                                    m_obs,
+                                    posture=m_posture,
+                                    room_bounds=room_bounds,
+                                )
+                                if safe_xy is not None and math.hypot(safe_xy[0] - m_obj.location.x, safe_xy[1] - m_obj.location.y) > 1e-4:
+                                    m_obj.location.x = safe_xy[0]
+                                    m_obj.location.y = safe_xy[1]
+                                    m_obj.keyframe_insert(data_path="location", frame=f_ov)
+                                    _safe_view_layer_update()
+                                    overlap_remediated_cids.add(m_cid)
+                                    frame_moved = True
+                                    pair_fixed = True
+                                    break
+                            if pair_fixed:
+                                break
+                        if pair_fixed:
+                            break
+                    if not pair_fixed:
+                        break
+                if frame_moved:
+                    overlap_remediated_frames.append(f_ov)
+            if overlap_remediated_cids:
+                auto_remediated = True
+                any_remediated = True
+                remediation_notes.append(
+                    f"Separated overlapping actors ({sorted(overlap_remediated_cids)}) on frames {overlap_remediated_frames}"
+                )
+                mid_f_ov = start_frame + 5
+                for sync_label, sync_f in (("start", start_frame), ("mid", mid_f_ov), ("end", end_frame)):
+                    if not (start_frame <= sync_f <= end_frame):
+                        continue
+                    scene_obj.frame_set(sync_f)
+                    _safe_view_layer_update()
+                    for m_cid in overlap_remediated_cids:
+                        m_vars = char_models.get(m_cid) or {}
+                        m_vis = next(((p_t, vo) for p_t, vo in m_vars.items() if not vo.hide_render), None)
+                        if m_vis is None:
+                            continue
+                        m_posture, m_obj = m_vis
+                        m_loc = m_obj.location.copy()
+                        if m_cid in actor_qa:
+                            actor_qa[m_cid][f"{sync_label}_loc"] = [round(v, 2) for v in m_loc]
+                        if sync_label == "start":
+                            active_eyes_start[m_cid] = get_character_eye_loc(m_obj, m_loc, m_posture)
+                        elif sync_label == "end":
+                            active_eyes_end[m_cid] = get_character_eye_loc(m_obj, m_loc, m_posture)
+
         # Return to start_frame to evaluate camera frustum & facing
         scene_obj.frame_set(start_frame)
         _safe_view_layer_update()
@@ -9885,14 +10439,14 @@ def main():
                 ] or list(active_eyes_start.values())
                 vis_end_eyes_30 = [
                     pt for c, pt in active_eyes_end.items()
-                    if not _is_offscreen_actor_in_beat(c, beat_name, subj)
+                    if not _is_offscreen_actor_in_beat(c, target_beat_name, subj)
                 ] or list(active_eyes_end.values())
                 vis_mid_eyes_30 = []
                 if has_actor_movement and start_frame + 5 < end_frame:
                     scene_obj.frame_set(start_frame + 5)
                     _safe_view_layer_update()
                     for cid_m30, var_m30 in char_models.items():
-                        if _is_offscreen_actor_in_beat(cid_m30, beat_name, subj):
+                        if _is_offscreen_actor_in_beat(cid_m30, target_beat_name, subj):
                             continue
                         vis_m_pair = next(((p_t, vo) for p_t, vo in var_m30.items() if not vo.hide_render), None)
                         if vis_m_pair is not None:
@@ -9994,6 +10548,35 @@ def main():
                         if (is_multi_30 and has_actor_movement and vis_end_eyes_30)
                         else start_ft_30
                     )
+                    mid_subj_ft_30 = None
+                    end_subj_ft_30 = None
+                    if not is_multi_30 and has_actor_movement and primary_cid_30:
+                        base_z_drop_30 = 0.05 if stype in ("CU", "ECU") else (0.12 if stype == "MCU" else 0.24)
+                        mid_subj_eye_30 = None
+                        if start_frame + 5 < end_frame:
+                            scene_obj.frame_set(start_frame + 5)
+                            _safe_view_layer_update()
+                            mid_p_30 = next(
+                                ((p_t, vo) for p_t, vo in char_models.get(primary_cid_30, {}).items() if not vo.hide_render),
+                                None,
+                            )
+                            if mid_p_30 is not None:
+                                mid_subj_eye_30 = get_character_eye_loc(
+                                    mid_p_30[1], mid_p_30[1].location.copy(), mid_p_30[0]
+                                )
+                            scene_obj.frame_set(start_frame)
+                            _safe_view_layer_update()
+                        end_subj_eye_30 = active_eyes_end.get(primary_cid_30)
+                        if mid_subj_eye_30 is not None:
+                            mid_drop_30 = compute_safe_headroom_z_drop(
+                                base_z_drop_30, (shifted_cam - mid_subj_eye_30).length, new_lens_30
+                            )
+                            mid_subj_ft_30 = mid_subj_eye_30 - Vector((0.0, 0.0, mid_drop_30))
+                        if end_subj_eye_30 is not None:
+                            end_drop_30 = compute_safe_headroom_z_drop(
+                                base_z_drop_30, (shifted_cam - end_subj_eye_30).length, new_lens_30
+                            )
+                            end_subj_ft_30 = end_subj_eye_30 - Vector((0.0, 0.0, end_drop_30))
                     for extra_f in sorted({start_frame + 5, end_frame} if (cam_move != "static" or has_actor_movement) else {end_frame}):
                         if not (start_frame < extra_f <= end_frame):
                             continue
@@ -10005,6 +10588,14 @@ def main():
                             else:
                                 frac_30 = (extra_f - start_frame) / max(1, end_frame - start_frame)
                                 extra_ft_30 = start_ft_30.lerp(end_cent_30, frac_30)
+                        elif not is_multi_30 and has_actor_movement and end_subj_ft_30 is not None:
+                            if extra_f == start_frame + 5 and mid_subj_ft_30 is not None:
+                                extra_ft_30 = mid_subj_ft_30
+                            elif extra_f == end_frame:
+                                extra_ft_30 = end_subj_ft_30
+                            else:
+                                frac_30 = (extra_f - start_frame) / max(1, end_frame - start_frame)
+                                extra_ft_30 = start_ft_30.lerp(end_subj_ft_30, frac_30)
                         else:
                             extra_ft_30 = start_ft_30
                         cam_obj.location = shifted_cam
@@ -10033,6 +10624,15 @@ def main():
         if cam_obj and world_to_camera_view:
             # 3A. Multi-Character / Establishing Shots (WS, WIDE, MWS, 2S, OTS, or room.center)
             if (stype in ("WS", "WIDE", "MWS", "2S", "OTS") or is_room_subj) and not is_prop_shot:
+                def _targets_inside_ndc(c_loc, f_loc, l_mm, targets, margin=0.04):
+                    return all(
+                        margin <= p_ndc[0] <= (1.0 - margin)
+                        and margin <= p_ndc[1] <= (1.0 - margin)
+                        and p_ndc[2] > 0.35
+                        for pt in targets
+                        for p_ndc in (_project_pinhole_ndc((c_loc.x, c_loc.y, c_loc.z), (f_loc.x, f_loc.y, f_loc.z), (pt.x, pt.y, pt.z), l_mm),)
+                    )
+
                 out_of_frame_chars = []
                 for cid, eye_pt in active_eyes_start.items():
                     if _is_offscreen_actor_in_beat(cid, beat_name, subj):
@@ -10056,6 +10656,8 @@ def main():
                 )
                 if out_of_frame_chars or talk_pair_violation:
                     # Auto-remediate: for talking 2S/OTS, preserve >=50mm & <=2.0m via solve_close_dialogue_pair_framing
+                    remediated_target_cids_3a = None
+                    upgraded_to_mcu_3a = False
                     all_target_eyes = [
                         pt for c, pt in active_eyes_start.items()
                         if not _is_offscreen_actor_in_beat(c, beat_name, subj)
@@ -10063,16 +10665,18 @@ def main():
                     if has_actor_movement and active_eyes_end:
                         all_target_eyes.extend(
                             pt for c, pt in active_eyes_end.items()
-                            if not _is_offscreen_actor_in_beat(c, beat_name, subj)
+                            if not _is_offscreen_actor_in_beat(c, target_beat_name, subj)
                         )
                     solved_3a = None
+                    other_cids_3a = []
                     if _shot_has_on_screen_dialogue(shot) and stype in ("2S", "OTS") and spk_3a_cid is not None:
                         spk_pt_3a = active_eyes_start[spk_3a_cid]
-                        other_pts_3a = [
-                            pt for c, pt in active_eyes_start.items()
+                        other_cids_3a = [
+                            c for c in active_eyes_start.keys()
                             if c != spk_3a_cid and not _is_offscreen_actor_in_beat(c, beat_name, subj)
                         ]
-                        part_pt_3a = other_pts_3a[0] if other_pts_3a else None
+                        part_3a_cid = other_cids_3a[0] if other_cids_3a else None
+                        part_pt_3a = active_eyes_start[part_3a_cid] if part_3a_cid is not None else None
                         solved_3a = solve_close_dialogue_pair_framing(
                             stype,
                             (spk_pt_3a.x, spk_pt_3a.y, spk_pt_3a.z),
@@ -10087,6 +10691,8 @@ def main():
                         new_cam_loc = Vector(solved_3a[0])
                         new_ft_loc = Vector(solved_3a[1])
                         new_lens = float(solved_3a[2])
+                        part_3a_cid = other_cids_3a[0] if other_cids_3a else None
+                        remediated_target_cids_3a = {spk_3a_cid, part_3a_cid} if part_3a_cid is not None else {spk_3a_cid}
                     elif _shot_has_on_screen_dialogue(shot) and spk_3a_cid is not None:
                         spk_pt_3a = active_eyes_start[spk_3a_cid]
                         other_pts_3a = [
@@ -10105,6 +10711,8 @@ def main():
                             vertical_angle=shot.get("angle"),
                             shot_index=idx,
                         )
+                        remediated_target_cids_3a = {spk_3a_cid}
+                        upgraded_to_mcu_3a = True
                         out_of_frame_chars = []
                     else:
                         new_cam_loc, new_ft_loc, new_lens = fit_camera_to_targets(
@@ -10115,7 +10723,10 @@ def main():
                             room_bounds=room_bounds,
                         )
                         depsgraph_3a = bpy.context.evaluated_depsgraph_get()
-                        if find_camera_to_target_obstruction(scene_obj, depsgraph_3a, new_cam_loc, all_target_eyes, check_chest=True) is not None:
+                        if (
+                            find_camera_to_target_obstruction(scene_obj, depsgraph_3a, new_cam_loc, all_target_eyes, check_chest=True) is not None
+                            or not _targets_inside_ndc(new_cam_loc, new_ft_loc, new_lens, all_target_eyes)
+                        ):
                             found_clear_3a = False
                             retry_cam, retry_ft, retry_lens = fit_camera_to_targets(
                                 cam_obj.location.copy(),
@@ -10125,18 +10736,28 @@ def main():
                                 allow_backup=False,
                                 room_bounds=room_bounds,
                             )
-                            if find_camera_to_target_obstruction(scene_obj, depsgraph_3a, retry_cam, all_target_eyes, check_chest=True) is None:
+                            if (
+                                _targets_inside_ndc(retry_cam, retry_ft, retry_lens, all_target_eyes)
+                                and find_camera_to_target_obstruction(scene_obj, depsgraph_3a, retry_cam, all_target_eyes, check_chest=True) is None
+                            ):
                                 new_cam_loc, new_ft_loc, new_lens = retry_cam, retry_ft, retry_lens
                                 found_clear_3a = True
                             if not found_clear_3a and room_bounds:
                                 min_rx_3a, max_rx_3a, min_ry_3a, max_ry_3a = room_bounds
                                 pad_x_3a = min(0.25, max(0.05, (max_rx_3a - min_rx_3a) * 0.04))
                                 pad_y_3a = min(0.25, max(0.05, (max_ry_3a - min_ry_3a) * 0.04))
+                                mid_rx_3a = 0.5 * (min_rx_3a + max_rx_3a)
+                                mid_ry_3a = 0.5 * (min_ry_3a + max_ry_3a)
+                                fallback_in_frustum_3a = None
                                 for cc_3a in (
                                     Vector((min_rx_3a + pad_x_3a, min_ry_3a + pad_y_3a, new_cam_loc.z)),
                                     Vector((max_rx_3a - pad_x_3a, min_ry_3a + pad_y_3a, new_cam_loc.z)),
                                     Vector((min_rx_3a + pad_x_3a, max_ry_3a - pad_y_3a, new_cam_loc.z)),
                                     Vector((max_rx_3a - pad_x_3a, max_ry_3a - pad_y_3a, new_cam_loc.z)),
+                                    Vector((mid_rx_3a, min_ry_3a + pad_y_3a, new_cam_loc.z)),
+                                    Vector((mid_rx_3a, max_ry_3a - pad_y_3a, new_cam_loc.z)),
+                                    Vector((min_rx_3a + pad_x_3a, mid_ry_3a, new_cam_loc.z)),
+                                    Vector((max_rx_3a - pad_x_3a, mid_ry_3a, new_cam_loc.z)),
                                 ):
                                     c_cam, c_ft, c_lens = fit_camera_to_targets(
                                         cc_3a,
@@ -10146,16 +10767,17 @@ def main():
                                         allow_backup=False,
                                         room_bounds=room_bounds,
                                     )
-                                    c_inside = all(
-                                        0.06 <= _project_pinhole_ndc((c_cam.x, c_cam.y, c_cam.z), (c_ft.x, c_ft.y, c_ft.z), (pt.x, pt.y, pt.z), c_lens)[0] <= 0.94
-                                        and 0.06 <= _project_pinhole_ndc((c_cam.x, c_cam.y, c_cam.z), (c_ft.x, c_ft.y, c_ft.z), (pt.x, pt.y, pt.z), c_lens)[1] <= 0.94
-                                        and _project_pinhole_ndc((c_cam.x, c_cam.y, c_cam.z), (c_ft.x, c_ft.y, c_ft.z), (pt.x, pt.y, pt.z), c_lens)[2] > 0.35
-                                        for pt in all_target_eyes
-                                    )
-                                    if c_inside and find_camera_to_target_obstruction(scene_obj, depsgraph_3a, c_cam, all_target_eyes, check_chest=True) is None:
-                                        new_cam_loc, new_ft_loc, new_lens = c_cam, c_ft, c_lens
-                                        found_clear_3a = True
-                                        break
+                                    c_inside = _targets_inside_ndc(c_cam, c_ft, c_lens, all_target_eyes, margin=0.06)
+                                    if c_inside:
+                                        if find_camera_to_target_obstruction(scene_obj, depsgraph_3a, c_cam, all_target_eyes, check_chest=True) is None:
+                                            new_cam_loc, new_ft_loc, new_lens = c_cam, c_ft, c_lens
+                                            found_clear_3a = True
+                                            break
+                                        if fallback_in_frustum_3a is None:
+                                            fallback_in_frustum_3a = (c_cam, c_ft, c_lens)
+                                if not found_clear_3a and fallback_in_frustum_3a is not None:
+                                    new_cam_loc, new_ft_loc, new_lens = fallback_in_frustum_3a
+                                    found_clear_3a = True
                             if not found_clear_3a:
                                 p_cid_3a = subj if subj in active_eyes_start else next(iter(active_eyes_start.keys()), None)
                                 p_eye_3a = active_eyes_start.get(p_cid_3a) or all_target_eyes[0]
@@ -10200,11 +10822,16 @@ def main():
                     _safe_view_layer_update()
                     auto_remediated = True
                     any_remediated = True
-                    remediation_notes.append(f"Auto-fitted camera to include {out_of_frame_chars} (lens={new_lens}mm)")
+                    if upgraded_to_mcu_3a and not out_of_frame_chars:
+                        remediation_notes.append(f"Auto-upgraded talking {stype} to MCU on {spk_3a_cid} (lens={new_lens}mm)")
+                    else:
+                        remediation_notes.append(f"Auto-fitted camera to include {out_of_frame_chars} (lens={new_lens}mm)")
 
                     # Re-verify NDC after auto-remediation
                     for cid, eye_pt in active_eyes_start.items():
                         if _is_offscreen_actor_in_beat(cid, beat_name, subj):
+                            continue
+                        if remediated_target_cids_3a is not None and cid not in remediated_target_cids_3a:
                             continue
                         ndc = world_to_camera_view(scene_obj, cam_obj, eye_pt)
                         if cid in actor_qa:
@@ -10220,7 +10847,7 @@ def main():
                             scene_obj.frame_set(check_frame)
                             _safe_view_layer_update()
                             for cid, variants in char_models.items():
-                                if _is_offscreen_actor_in_beat(cid, beat_name, subj):
+                                if _is_offscreen_actor_in_beat(cid, target_beat_name, subj):
                                     continue
                                 vis_pair = next(((p_t, vo) for p_t, vo in variants.items() if not vo.hide_render), None)
                                 if vis_pair is None:
@@ -10240,7 +10867,7 @@ def main():
                             if not _is_offscreen_actor_in_beat(c, beat_name, subj)
                         ] + [
                             pt for c, pt in active_eyes_end.items()
-                            if not _is_offscreen_actor_in_beat(c, beat_name, subj)
+                            if not _is_offscreen_actor_in_beat(c, target_beat_name, subj)
                         ]
                         if cam_move != "static" and move_target_eyes:
                             # Track each frame's active eye centroid with pan rotation rather than locking onto a single static target
@@ -10251,8 +10878,9 @@ def main():
                                 scene_obj.frame_set(f_kf)
                                 _safe_view_layer_update()
                                 f_eyes = []
+                                f_beat_check = target_beat_name if f_kf > start_frame else beat_name
                                 for cid_k, var_k in char_models.items():
-                                    if _is_offscreen_actor_in_beat(cid_k, beat_name, subj):
+                                    if _is_offscreen_actor_in_beat(cid_k, f_beat_check, subj):
                                         continue
                                     vp_k = next(((p_t, vo) for p_t, vo in var_k.items() if not vo.hide_render), None)
                                     if vp_k is not None:
@@ -10311,6 +10939,104 @@ def main():
                                 f"Auto-fitted moving {stype} camera to keep {sorted({h[0] for h in mid_end_out})} in frame (lens={new_lens}mm)"
                             )
                             mid_end_out = _scan_mid_end_frustum()
+                        if mid_end_out and room_bounds:
+                            min_rx_mv, max_rx_mv, min_ry_mv, max_ry_mv = room_bounds
+                            pad_x_mv = min(0.25, max(0.05, (max_rx_mv - min_rx_mv) * 0.04))
+                            pad_y_mv = min(0.25, max(0.05, (max_ry_mv - min_ry_mv) * 0.04))
+                            mid_rx_mv = 0.5 * (min_rx_mv + max_rx_mv)
+                            mid_ry_mv = 0.5 * (min_ry_mv + max_ry_mv)
+                            sample_frames_mv = sorted({f for f in (start_frame, start_frame + 5, end_frame) if start_frame <= f <= end_frame})
+                            f_eyes_by_frame = {}
+                            for f_kf in sample_frames_mv:
+                                scene_obj.frame_set(f_kf)
+                                _safe_view_layer_update()
+                                f_beat_mv = target_beat_name if f_kf > start_frame else beat_name
+                                f_eyes_mv = []
+                                for cid_k, var_k in char_models.items():
+                                    if _is_offscreen_actor_in_beat(cid_k, f_beat_mv, subj):
+                                        continue
+                                    vp_k = next(((p_t, vo) for p_t, vo in var_k.items() if not vo.hide_render), None)
+                                    if vp_k is not None:
+                                        f_eyes_mv.append(get_character_eye_loc(vp_k[1], vp_k[1].location.copy(), vp_k[0]))
+                                if f_eyes_mv:
+                                    f_eyes_by_frame[f_kf] = f_eyes_mv
+                            depsgraph_mv = bpy.context.evaluated_depsgraph_get()
+                            best_clear_mv = None
+                            best_fallback_mv = None
+                            cam_z_mv = cam_obj.location.z
+                            if f_eyes_by_frame:
+                                for p_cand in (
+                                    Vector((min_rx_mv + pad_x_mv, min_ry_mv + pad_y_mv, cam_z_mv)),
+                                    Vector((max_rx_mv - pad_x_mv, min_ry_mv + pad_y_mv, cam_z_mv)),
+                                    Vector((min_rx_mv + pad_x_mv, max_ry_mv - pad_y_mv, cam_z_mv)),
+                                    Vector((max_rx_mv - pad_x_mv, max_ry_mv - pad_y_mv, cam_z_mv)),
+                                    Vector((mid_rx_mv, min_ry_mv + pad_y_mv, cam_z_mv)),
+                                    Vector((mid_rx_mv, max_ry_mv - pad_y_mv, cam_z_mv)),
+                                    Vector((min_rx_mv + pad_x_mv, mid_ry_mv, cam_z_mv)),
+                                    Vector((max_rx_mv - pad_x_mv, mid_ry_mv, cam_z_mv)),
+                                ):
+                                    f_fts_mv = {}
+                                    frame_lenses_mv = []
+                                    for f_kf, f_eyes_mv in f_eyes_by_frame.items():
+                                        f_ft_init = sum(f_eyes_mv, Vector((0.0, 0.0, 0.0))) / len(f_eyes_mv) - Vector((0.0, 0.0, 0.16))
+                                        _, f_ft_mv, f_lens_mv = fit_camera_to_targets(
+                                            p_cand,
+                                            f_ft_init,
+                                            f_eyes_mv,
+                                            min(cam_obj.data.lens, 24.0),
+                                            allow_backup=False,
+                                            room_bounds=room_bounds,
+                                        )
+                                        f_fts_mv[f_kf] = f_ft_mv
+                                        frame_lenses_mv.append(f_lens_mv)
+                                    shared_lens_mv = min(frame_lenses_mv)
+                                    if all(
+                                        _targets_inside_ndc(p_cand, f_fts_mv[f_kf], shared_lens_mv, f_eyes_by_frame[f_kf], margin=0.04)
+                                        for f_kf in f_eyes_by_frame
+                                    ):
+                                        is_clear_mv = all(
+                                            find_camera_to_target_obstruction(scene_obj, depsgraph_mv, p_cand, f_eyes_by_frame[f_kf], check_chest=True) is None
+                                            for f_kf in f_eyes_by_frame
+                                        )
+                                        if is_clear_mv:
+                                            best_clear_mv = (p_cand, f_fts_mv, shared_lens_mv)
+                                            break
+                                        if best_fallback_mv is None:
+                                            best_fallback_mv = (p_cand, f_fts_mv, shared_lens_mv)
+                            chosen_mv = best_clear_mv or best_fallback_mv
+                            if chosen_mv is not None:
+                                best_cam_mv, best_fts_mv, best_lens_mv = chosen_mv
+                                cam_obj.location = best_cam_mv
+                                cam_obj.data.lens = best_lens_mv
+                                prev_rot_mv = None
+                                for f_kf in sorted(best_fts_mv.keys()):
+                                    f_ft_mv = best_fts_mv[f_kf]
+                                    look_at(cam_obj, f_ft_mv)
+                                    cur_r_mv = [cam_obj.rotation_euler[0], cam_obj.rotation_euler[1], cam_obj.rotation_euler[2]]
+                                    if prev_rot_mv is not None:
+                                        cur_r_mv = _unwrap_euler_rad(prev_rot_mv, cur_r_mv)
+                                        cam_obj.rotation_euler = tuple(cur_r_mv)
+                                    prev_rot_mv = cur_r_mv
+                                    cam_obj.keyframe_insert(data_path="location", frame=f_kf)
+                                    cam_obj.keyframe_insert(data_path="rotation_euler", frame=f_kf)
+                                    cam_obj.data.keyframe_insert(data_path="lens", frame=f_kf)
+                                    if ft_obj:
+                                        ft_obj.location = f_ft_mv
+                                        ft_obj.keyframe_insert(data_path="location", frame=f_kf)
+                                scene_obj.frame_set(start_frame)
+                                _safe_view_layer_update()
+                                for cid_s, eye_s in active_eyes_start.items():
+                                    if _is_offscreen_actor_in_beat(cid_s, beat_name, subj):
+                                        continue
+                                    ndc_s = world_to_camera_view(scene_obj, cam_obj, eye_s)
+                                    if cid_s in actor_qa:
+                                        actor_qa[cid_s]["start_ndc"] = [round(ndc_s.x, 3), round(ndc_s.y, 3), round(ndc_s.z, 3)]
+                                auto_remediated = True
+                                any_remediated = True
+                                remediation_notes.append(
+                                    f"Repositioned moving {stype} camera to perimeter point to keep {sorted({h[0] for h in mid_end_out})} in frame (lens={round(best_lens_mv, 1)}mm)"
+                                )
+                                mid_end_out = _scan_mid_end_frustum()
                     for cid, check_label, check_frame, c_ndc in mid_end_out:
                         frustum_ok = False
                         issues.append(
@@ -10537,23 +11263,69 @@ def main():
                     )
                     qa_subj_obj = char_models.get(subj, {}).get(qa_end_posture) or next(iter(char_models.get(subj, {}).values()), None)
                     if qa_subj_obj:
-                        for check_label, check_frame in (("mid", qa_mid_frame), ("end", end_frame)):
-                            scene_obj.frame_set(check_frame)
-                            _safe_view_layer_update()
-                            vis_p_type, vis_s_obj = next(
-                                ((p_t, vo) for p_t, vo in char_models.get(subj, {}).items() if not vo.hide_render),
-                                (qa_end_posture, qa_subj_obj),
-                            )
-                            c_eye = get_character_eye_loc(vis_s_obj, vis_s_obj.location.copy(), vis_p_type)
-                            c_ndc = world_to_camera_view(scene_obj, cam_obj, c_eye)
-                            if subj in actor_qa:
-                                actor_qa[subj][f"{check_label}_ndc"] = [round(c_ndc.x, 3), round(c_ndc.y, 3), round(c_ndc.z, 3)]
-                            if c_ndc.z <= 0.1 or c_ndc.x < 0.05 or c_ndc.x > 0.95 or c_ndc.y < 0.05 or c_ndc.y > 0.95:
-                                frustum_ok = False
-                                issues.append(
-                                    f"Subject {subj} eye outside {stype} {check_label}_frame frustum (F{check_frame}): "
-                                    f"ndc={[round(c_ndc.x, 2), round(c_ndc.y, 2), round(c_ndc.z, 2)]}"
+                        def _scan_subj_mid_end():
+                            out_hits = []
+                            for check_label, check_frame in (("mid", qa_mid_frame), ("end", end_frame)):
+                                scene_obj.frame_set(check_frame)
+                                _safe_view_layer_update()
+                                vis_p_type, vis_s_obj = next(
+                                    ((p_t, vo) for p_t, vo in char_models.get(subj, {}).items() if not vo.hide_render),
+                                    (qa_end_posture, qa_subj_obj),
                                 )
+                                c_eye = get_character_eye_loc(vis_s_obj, vis_s_obj.location.copy(), vis_p_type)
+                                c_ndc = world_to_camera_view(scene_obj, cam_obj, c_eye)
+                                if subj in actor_qa:
+                                    actor_qa[subj][f"{check_label}_ndc"] = [round(c_ndc.x, 3), round(c_ndc.y, 3), round(c_ndc.z, 3)]
+                                if c_ndc.z <= 0.1 or c_ndc.x < 0.05 or c_ndc.x > 0.95 or c_ndc.y < 0.05 or c_ndc.y > 0.95:
+                                    out_hits.append((check_label, check_frame, c_eye, c_ndc))
+                            return out_hits
+
+                        mid_end_hits_3b = _scan_subj_mid_end()
+                        if mid_end_hits_3b:
+                            base_z_drop_3b = 0.05 if stype in ("CU", "ECU") else (0.12 if stype == "MCU" else 0.24)
+                            scene_obj.frame_set(start_frame)
+                            _safe_view_layer_update()
+                            prev_rot_3b = [
+                                cam_obj.rotation_euler[0],
+                                cam_obj.rotation_euler[1],
+                                cam_obj.rotation_euler[2],
+                            ]
+                            for f_fix in (qa_mid_frame, end_frame):
+                                scene_obj.frame_set(f_fix)
+                                _safe_view_layer_update()
+                                vis_p_type, vis_s_obj = next(
+                                    ((p_t, vo) for p_t, vo in char_models.get(subj, {}).items() if not vo.hide_render),
+                                    (qa_end_posture, qa_subj_obj),
+                                )
+                                c_eye = get_character_eye_loc(vis_s_obj, vis_s_obj.location.copy(), vis_p_type)
+                                d_3b = (cam_obj.location - c_eye).length
+                                if d_3b < 0.55:
+                                    continue
+                                z_drop_3b = compute_safe_headroom_z_drop(base_z_drop_3b, d_3b, cam_obj.data.lens)
+                                tgt_3b = c_eye - Vector((0.0, 0.0, z_drop_3b))
+                                look_at(cam_obj, tgt_3b)
+                                unw_3b = _unwrap_euler_rad(
+                                    prev_rot_3b,
+                                    [cam_obj.rotation_euler[0], cam_obj.rotation_euler[1], cam_obj.rotation_euler[2]],
+                                )
+                                cam_obj.rotation_euler = tuple(unw_3b)
+                                prev_rot_3b = unw_3b
+                                cam_obj.keyframe_insert(data_path="rotation_euler", frame=f_fix)
+                                if ft_obj:
+                                    ft_obj.location = tgt_3b
+                                    ft_obj.keyframe_insert(data_path="location", frame=f_fix)
+                            mid_end_hits_3b = _scan_subj_mid_end()
+                            auto_remediated = True
+                            any_remediated = True
+                            remediation_notes.append(
+                                f"Adjusted {stype} mid/end aim to keep moving subject {subj} in frame"
+                            )
+                        for check_label, check_frame, _c_eye, c_ndc in mid_end_hits_3b:
+                            frustum_ok = False
+                            issues.append(
+                                f"Subject {subj} eye outside {stype} {check_label}_frame frustum (F{check_frame}): "
+                                f"ndc={[round(c_ndc.x, 2), round(c_ndc.y, 2), round(c_ndc.z, 2)]}"
+                            )
                         scene_obj.frame_set(start_frame)
                         _safe_view_layer_update()
 

@@ -2673,6 +2673,25 @@ def solve_blueprint(
                     cap_bounds: tuple[float, float] | None = None
                     if is_sofa:
                         cap_bounds = None
+                    elif (
+                        "office_chair" in asset.filename.lower()
+                        or any(
+                            k in lbl_l
+                            for k in (
+                                "office chair",
+                                "office_chair",
+                                "swivel chair",
+                                "desk chair",
+                                "executive chair",
+                                "task chair",
+                                "captain_chair",
+                                "judge_chair",
+                                "officer_chair",
+                                "receptionist_chair",
+                            )
+                        )
+                    ):
+                        cap_bounds = (1.30, 1.18)
                     elif any(k in lbl_l for k in ("armchair", "club chair", "wingback", "lounge chair")):
                         cap_bounds = (1.18, 0.96)
                     elif any(k in lbl_l for k in ("chair", "stool")):
@@ -2715,6 +2734,25 @@ def solve_blueprint(
                     is_sofa = any(k in id_lbl_l for k in ("sofa", "couch", "settee", "loveseat")) and "table" not in id_lbl_l
                     if is_sofa:
                         lo_m, hi_m, target_max = 1.10, 2.45, 1.90
+                    elif (
+                        "office_chair" in asset.filename.lower()
+                        or any(
+                            k in lbl_l
+                            for k in (
+                                "office chair",
+                                "office_chair",
+                                "swivel chair",
+                                "desk chair",
+                                "executive chair",
+                                "task chair",
+                                "captain_chair",
+                                "judge_chair",
+                                "officer_chair",
+                                "receptionist_chair",
+                            )
+                        )
+                    ):
+                        lo_m, hi_m, target_max = 0.45, 1.30, 1.18
                     elif any(k in lbl_l for k in ("armchair", "club chair", "wingback", "lounge chair")):
                         lo_m, hi_m, target_max = 0.45, 1.12, 0.96
                     elif any(k in lbl_l for k in ("chair", "stool")):

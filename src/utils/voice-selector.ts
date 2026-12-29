@@ -20,18 +20,58 @@ export interface VoiceEntry {
   locale: string;
 }
 
-function normalizeAgeBucket(ageStr?: string, dnaPrompt?: string): string | undefined {
-  const combined = `${ageStr || ''} ${dnaPrompt || ''}`.toLowerCase();
+function numericAgeToBucket(age: number): string | undefined {
+  if (!Number.isFinite(age) || age <= 0) return undefined;
+  if (age < 13) return 'child';
+  if (age <= 19) return 'teens';
+  if (age <= 29) return 'twenties';
+  if (age <= 39) return 'thirties';
+  if (age <= 49) return 'forties';
+  if (age <= 59) return 'fifties';
+  if (age <= 69) return 'sixties';
+  return 'seventies';
+}
+
+export function normalizeAgeBucket(ageStr?: string, dnaPrompt?: string): string | undefined {
+  const ageClean = String(ageStr || '').trim().toLowerCase();
+  const explicitAgeNum = ageClean.match(/(?:^|\b)(\d{1,2})\b(?!s)/);
+  if (explicitAgeNum) {
+    const parsed = Number.parseInt(explicitAgeNum[1], 10);
+    const bucket = numericAgeToBucket(parsed);
+    if (bucket) return bucket;
+  }
+
+  const dnaLow = String(dnaPrompt || '').toLowerCase();
+  const dnaAgeMatch =
+    dnaLow.match(/\b(\d{1,2})[\s-]+(?:year|yr)s?[\s-]+old\b/) ||
+    dnaLow.match(/\bage(?:d)?\s+(\d{1,2})\b(?!s)/);
+  if (dnaAgeMatch) {
+    const parsed = Number.parseInt(dnaAgeMatch[1], 10);
+    const bucket = numericAgeToBucket(parsed);
+    if (bucket) return bucket;
+  }
+
+  const combined = `${ageClean} ${dnaLow}`.replace(
+    /\b\d{1,2}[\s-]+(?:year|yr)s?[\s-]+old\b/g,
+    ' ',
+  );
+  if (/\b(child|kid|toddler)\b/.test(combined)) return 'child';
+  if (/\b(teen|teens|teenager|adolescent)\b/.test(combined)) return 'teens';
   if (/\b(20s|twenties|twenty|young)\b/.test(combined)) return 'twenties';
   if (/\b(30s|thirties|thirty)\b/.test(combined)) return 'thirties';
   if (/\b(40s|forties|forty)\b/.test(combined)) return 'forties';
   if (/\b(50s|fifties|fifty)\b/.test(combined)) return 'fifties';
   if (/\b(60s|sixties|sixty)\b/.test(combined)) return 'sixties';
-  if (/\b(70s|seventies|seventy|80s|eighties|elderly|old)\b/.test(combined)) return 'seventies';
+  if (
+    /\b(70s|seventies|seventy|80s|eighties|elderly|aged|senior|octogenarian|septuagenarian)\b/.test(combined) ||
+    /\bold\s+(?:man|woman|lady|gentleman)\b/.test(combined)
+  ) {
+    return 'seventies';
+  }
   return undefined;
 }
 
-function normalizeGenderBucket(sexStr?: string, dnaPrompt?: string): string | undefined {
+export function normalizeGenderBucket(sexStr?: string, dnaPrompt?: string): string | undefined {
   const combined = `${sexStr || ''} ${dnaPrompt || ''}`.toLowerCase();
   if (/\b(female|woman|girl|she|her|feminine)\b/.test(combined)) return 'female_feminine';
   if (/\b(male|man|boy|he|him|his|masculine|baritone|tenor)\b/.test(combined)) return 'male_masculine';

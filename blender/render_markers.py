@@ -79,7 +79,8 @@ def _get_or_create_emission_material(color_name):
         return bpy.data.materials[mat_name]
     mat = bpy.data.materials.new(mat_name)
     mat.diffuse_color = rgba
-    mat.use_nodes = True
+    if mat.node_tree is None and hasattr(mat, "use_nodes"):
+        mat.use_nodes = True
     nodes = mat.node_tree.nodes
     nodes.clear()
     output = nodes.new('ShaderNodeOutputMaterial')
@@ -102,7 +103,8 @@ def _get_or_create_holdout_material():
     if mat_name in bpy.data.materials:
         return bpy.data.materials[mat_name]
     mat = bpy.data.materials.new(mat_name)
-    mat.use_nodes = True
+    if mat.node_tree is None and hasattr(mat, "use_nodes"):
+        mat.use_nodes = True
     nodes = mat.node_tree.nodes
     nodes.clear()
     output = nodes.new('ShaderNodeOutputMaterial')
@@ -133,7 +135,8 @@ def get_or_create_depth_material():
         return bpy.data.materials[mat_name]
 
     mat = bpy.data.materials.new(mat_name)
-    mat.use_nodes = True
+    if mat.node_tree is None and hasattr(mat, "use_nodes"):
+        mat.use_nodes = True
     nodes = mat.node_tree.nodes
     nodes.clear()
 
@@ -182,7 +185,7 @@ def _infer_mannequin_color_from_materials(obj):
                 if abs(dc[0] - rgba[0]) < 0.15 and abs(dc[1] - rgba[1]) < 0.15 and abs(dc[2] - rgba[2]) < 0.15:
                     return color
             # Check BSDF Principled node base_color (for manually colored mannequins)
-            if mat.use_nodes and mat.node_tree:
+            if mat.node_tree:
                 for node in mat.node_tree.nodes:
                     if node.type == 'BSDF_PRINCIPLED':
                         bc = node.inputs[0].default_value
@@ -1040,7 +1043,7 @@ def _enhance_glass_prop_materials(sequence_props=None):
             if any(k in m.name.lower() for k in ("wine_fill", "liquid", "ruby")):
                 continue
             for mat in getattr(m.data, "materials", []):
-                if not mat or not getattr(mat, "use_nodes", False) or not mat.node_tree:
+                if not mat or not mat.node_tree:
                     continue
                 mat_lower = mat.name.lower()
                 if any(w in mat_lower for w in ("window", "pane", "curtain", "porthole", "transom", "partition", "door", "wine", "ruby")):

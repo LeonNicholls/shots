@@ -8,6 +8,7 @@ import {
   mergeStructuralCharacters,
   normalizeCinematographyLock,
   partitionScenesByStructuralMeta,
+  reconcileDialogueShotBeats,
   resolveMetaScenesForScene,
   saveSeriesCinematographyLock,
   splitLongMonologueShots,
@@ -23,6 +24,7 @@ import path from 'node:path';
 import { LLMProvider } from '../src/types/providers';
 import { RoughCutEditor } from '../src/pipeline/rough-cut-editor';
 import { DirectorSequence, DirectorCharacterSchema } from '../src/schemas/director-sequence';
+import { compileFullSource } from '../scripts/generator/compile';
 
 describe('splitLongMonologueShots', () => {
   it('preserves monologues up to 11.5s and 38 words as a single continuous take without unnecessary splitting', () => {
@@ -1434,6 +1436,248 @@ Checking the tray and speakerphone.
       covSpy.mockRestore();
       await fs.rm(tmpOut, { recursive: true, force: true });
     }
+  });
+});
+
+describe('reconcileDialogueShotBeats', () => {
+  it('snaps drifted, split, and merged dialogue shots to authoritative NSS beats without shifting valid repeated lines or _sub beats', () => {
+    const nssBeats: any[] = [
+      {
+        beat_id: 'ep01_ch03_beat_1',
+        dialogue: [],
+      },
+      {
+        beat_id: 'ep01_ch03_beat_2',
+        dialogue: [
+          { speaker_id: 'HASSAN_CALLAHAN', text: 'Copy.' },
+          { speaker_id: 'WALTER_ZIMMER', text: 'Running the shift, huh?' },
+        ],
+      },
+      {
+        beat_id: 'ep01_ch03_beat_3',
+        dialogue: [
+          { speaker_id: 'WALTER_ZIMMER', text: "Cold coffee beats a cold grave, doesn't it? Town Hall likes its deaths tidy." },
+          { speaker_id: 'HASSAN_CALLAHAN', text: "Nobody's playing hero." },
+          { speaker_id: 'WALTER_ZIMMER', text: 'Good. Heroes are hell on a fixed income.' },
+          { speaker_id: 'WALTER_ZIMMER', text: 'You want to shake Town Hall, count who is standing under it first.' },
+        ],
+      },
+      {
+        beat_id: 'ep01_ch03_beat_4',
+        dialogue: [
+          { speaker_id: 'SHERIFF_BRADY', text: "Callahan, you copy? Storm's eating the county line. Keep your house quiet till the plows run." },
+          { speaker_id: 'HASSAN_CALLAHAN', text: 'Copy.' },
+        ],
+      },
+    ];
+
+    const shots: any[] = [
+      // Single-line drift (placed on beat_2, belongs on beat_3)
+      {
+        shot_id: 'shot_063',
+        beat: 'ep01_ch03_beat_2',
+        dialogue: { speaker_id: 'HASSAN_CALLAHAN', text: "Nobody's playing hero." },
+      },
+      // Split monologue chunk drift (placed on beat_2, belongs on beat_3)
+      {
+        shot_id: 'shot_062',
+        beat: 'ep01_ch03_beat_2',
+        end_beat: 'ep01_ch03_beat_2',
+        dialogue: { speaker_id: 'WALTER_ZIMMER', text: "Cold coffee beats a cold grave, doesn't it?" },
+      },
+      // Merged two-line shot drift (placed on beat_2, belongs on beat_3)
+      {
+        shot_id: 'shot_068',
+        beat: 'ep01_ch03_beat_2',
+        dialogue: { speaker_id: 'WALTER_ZIMMER', text: 'Good. Heroes are hell on a fixed income. You want to shake Town Hall, count who is standing under it first.' },
+      },
+      // Drift with end_beat earlier than target (placed on beat_3, belongs on beat_4)
+      {
+        shot_id: 'shot_070',
+        beat: 'ep01_ch03_beat_3',
+        end_beat: 'ep01_ch03_beat_3',
+        dialogue: { speaker_id: 'SHERIFF_BRADY', text: "Callahan, you copy? Storm's eating the county line. Keep your house quiet till the plows run." },
+      },
+      // Repeated short line already on a valid beat (must NOT jump back to beat_2)
+      {
+        shot_id: 'shot_072',
+        beat: 'ep01_ch03_beat_4',
+        dialogue: { speaker_id: 'HASSAN_CALLAHAN', text: 'Copy.' },
+      },
+      // Kinetic sub-beat must NOT be rewritten
+      {
+        shot_id: 'shot_sub',
+        beat: 'ep01_ch03_beat_2_sub2',
+        dialogue: { speaker_id: 'WALTER_ZIMMER', text: 'Running the shift, huh?' },
+      },
+    ];
+
+    const reconciled = reconcileDialogueShotBeats(shots, nssBeats);
+    expect(reconciled).toBe(4);
+    expect(shots[0].beat).toBe('ep01_ch03_beat_3');
+    expect(shots[1].beat).toBe('ep01_ch03_beat_3');
+    expect(shots[1].end_beat).toBeUndefined();
+    expect(shots[2].beat).toBe('ep01_ch03_beat_3');
+    expect(shots[3].beat).toBe('ep01_ch03_beat_4');
+    expect(shots[3].end_beat).toBeUndefined();
+    expect(shots[4].beat).toBe('ep01_ch03_beat_4');
+    expect(shots[5].beat).toBe('ep01_ch03_beat_2_sub2');
+  });
+
+  it('relocates stranded non-dialogue transition shots before end_beat and advances sandwiched stale non-dialogue shots', () => {
+    const nssBeats: any[] = [
+      {
+        beat_id: 'ep01_ch02_beat_3',
+        dialogue: [{ speaker_id: 'CLAIRE_EATON', text: 'Sign the overtime sheet.' }],
+      },
+      {
+        beat_id: 'ep01_ch02_beat_4',
+        dialogue: [
+          { speaker_id: 'HASSAN_CALLAHAN', text: 'Roads are closed. County is not coming.' },
+          { speaker_id: 'CLAIRE_EATON', text: 'The maintenance log stays in my binder.' },
+        ],
+      },
+    ];
+
+    const shots: any[] = [
+      {
+        shot_id: 'shot_043',
+        beat: 'ep01_ch02_beat_3',
+        dialogue: { speaker_id: 'CLAIRE_EATON', text: 'Sign the overtime sheet.' },
+      },
+      // Dialogue shots from beat_4 drifted onto beat_3 and will be reconciled to beat_4
+      {
+        shot_id: 'shot_044',
+        beat: 'ep01_ch02_beat_3',
+        dialogue: { speaker_id: 'HASSAN_CALLAHAN', text: 'Roads are closed. County is not coming.' },
+      },
+      // Sandwiched stale non-dialogue reaction shot between beat_4 shots
+      {
+        shot_id: 'shot_045',
+        beat: 'ep01_ch02_beat_3',
+        shot_type: 'CU',
+        dialogue: null,
+      },
+      {
+        shot_id: 'shot_046',
+        beat: 'ep01_ch02_beat_4',
+        dialogue: { speaker_id: 'CLAIRE_EATON', text: 'The maintenance log stays in my binder.' },
+      },
+      // Stranded non-dialogue beat_3 -> beat_4 transition shot (mirrors shot_048)
+      {
+        shot_id: 'shot_048',
+        beat: 'ep01_ch02_beat_3',
+        end_beat: 'ep01_ch02_beat_4',
+        shot_type: 'MS',
+        dialogue: null,
+      },
+      {
+        shot_id: 'shot_049',
+        beat: 'ep01_ch02_beat_4',
+        shot_type: 'CU',
+        dialogue: null,
+      },
+    ];
+
+    const reconciled = reconcileDialogueShotBeats(shots, nssBeats);
+    expect(reconciled).toBeGreaterThanOrEqual(3);
+    expect(shots.map(s => s.shot_id)).toEqual([
+      'shot_043',
+      'shot_048',
+      'shot_044',
+      'shot_045',
+      'shot_046',
+      'shot_049',
+    ]);
+    expect(shots.find(s => s.shot_id === 'shot_048')?.beat).toBe('ep01_ch02_beat_3');
+    expect(shots.find(s => s.shot_id === 'shot_048')?.end_beat).toBe('ep01_ch02_beat_4');
+    expect(shots.find(s => s.shot_id === 'shot_045')?.beat).toBe('ep01_ch02_beat_4');
+  });
+});
+
+describe('splitLongMonologueShots visual_details shot-scale sync', () => {
+  it('rewrites shot-scale phrasing on continuation chunks to match their new shot_type', () => {
+    const shots = [
+      {
+        shot_id: 'shot_068',
+        beat: 'ep01_ch03_beat_3',
+        shot_type: 'CU',
+        camera: { shot_type: 'CU', angle: '3q_frontal_right', focal_length_mm: 85, aperture: 'f/2.0', camera_movement: 'static' },
+        subject: 'WALTER_ZIMMER',
+        visual_details: 'Sustained close-up on Walter Zimmer behind the bar, eyes sharp and unblinking beneath the warm brass sconce as he presses his advantage.',
+        dialogue: {
+          speaker_id: 'WALTER_ZIMMER',
+          text: 'Good heroes are hell on a fixed income and nobody around here retires clean when Town Hall audits the ledger. Meadowbrook takes its draft every Friday night whether your incident sheet looks pretty or not. You want to shake Town Hall, count who is standing under it first before you sign anything.',
+        },
+        target_duration_seconds: 24.0,
+      },
+    ];
+
+    const split = splitLongMonologueShots(shots, 10.0, 28);
+    expect(split.length).toBeGreaterThanOrEqual(3);
+    expect(split[0].shot_type).toBe('CU');
+    expect(split[0].visual_details).toContain('Sustained close-up on Walter Zimmer');
+    expect(split[1].shot_type).toBe('MCU');
+    expect(split[1].visual_details).toContain('Sustained medium close-up on Walter Zimmer');
+    expect(split[2].shot_type).toBe('MS');
+    expect(split[2].visual_details).toContain('Sustained medium shot on Walter Zimmer');
+  });
+});
+
+describe('compileFullSource voice_only inference', () => {
+  it('marks unblocked off-screen-only speakers as voice_only while keeping action-tagged silent actors on-camera', () => {
+    const src = `Title: Voicemail Safeguard
+Author: Test
+Format: NoosphereScreenplay v0.2
+
+/*== CAST ==
+@NADIA_CALLAHAN
+  dna: Nadia Callahan, grounded thriller character in neutral wardrobe and expression
+  scope: episode
+
+@CLAIRE_EATON
+  dna: 49-year-old woman in tailored charcoal blazer, calm neutral expression.
+  scope: series
+
+@SILENT_WITNESS
+  dna: 55-year-old man in grey overcoat, calm neutral expression.
+  scope: episode
+
+== ZONES ==
+{desk_zone}
+  posture: seated
+  furniture: wooden desk
+
+== SETS ==
+#OFFICE
+  slug: INT. Office - NIGHT
+  set_id: executive_office
+  desc: Small walnut municipal office
+  zones: {desk_zone}
+==*/
+
+#OFFICE
+
+>> beat_1
+  blocking:
+    @CLAIRE_EATON: {desk_zone} seated
+
+@CLAIRE_EATON listens as @SILENT_WITNESS watches from the corner.
+
+NADIA_CALLAHAN (V.O.)
+Leave the ledger untouched.
+
+CLAIRE_EATON
+Not tonight.
+`;
+
+    const meta = compileFullSource(src, { draft: true });
+    const nadia = meta.characters.find(c => c.id === 'NADIA_CALLAHAN');
+    const claire = meta.characters.find(c => c.id === 'CLAIRE_EATON');
+    const witness = meta.characters.find(c => c.id === 'SILENT_WITNESS');
+    expect(nadia?.presence).toBe('voice_only');
+    expect(claire?.presence).toBeUndefined();
+    expect(witness?.presence).toBeUndefined();
   });
 });
 

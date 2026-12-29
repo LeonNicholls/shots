@@ -2534,7 +2534,9 @@ def _dispatch(args: argparse.Namespace, logger: logging.Logger) -> int:
 
                         ep_enrich_rev = (
                             {
-                                si: enrich_scene_for_nss(scene_by_idx_rev[si], ws_after, router)
+                                si: enrich_scene_for_nss(
+                                    scene_by_idx_rev[si], ws_after, router, catalog_path=args.catalog
+                                )
                                 for si in ep_indices
                                 if si in scene_by_idx_rev
                             }

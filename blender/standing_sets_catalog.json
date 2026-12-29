@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-24T19:27:23.302189+00:00",
+  "generated_at": "2026-12-28T21:57:44.248748+00:00",
   "set_count": 80,
   "tier_counts": {
     "legacy_procedural": 6,
@@ -72834,7 +72834,7 @@
           ],
           "chair_object": "judge_chair",
           "surface_object": "executive_desk",
-          "seat_pan_z": 0.468
+          "seat_pan_z": 0.46
         },
         {
           "name": "judge_standing_zone",
@@ -74192,6 +74192,7 @@
         "CAM_before_desk_standing_to_judge_standing_OTS": {
           "background_wall": "North",
           "visible_features": [
+            "judge_chair",
             "north_pier_end"
           ],
           "has_window": false,
@@ -74251,6 +74252,7 @@
         "CAM_judge_at_desk_CU": {
           "background_wall": "North",
           "visible_features": [
+            "judge_chair",
             "north_pier_end"
           ],
           "has_window": false,
@@ -74265,6 +74267,7 @@
         "CAM_judge_at_desk_MCU": {
           "background_wall": "North",
           "visible_features": [
+            "judge_chair",
             "north_pier_end"
           ],
           "has_window": false,
@@ -74491,8 +74494,8 @@
         "CAM_judge_standing_visitor_chair_w_two_shot": {
           "background_wall": "West",
           "visible_features": [
-            "bookshelf_north_w",
             "executive_desk",
+            "judge_chair",
             "north_pier_end",
             "wainscot_west",
             "west_pier_end"
@@ -74606,6 +74609,7 @@
         "CAM_visitor_chair_e_to_judge_standing_OTS": {
           "background_wall": "North",
           "visible_features": [
+            "judge_chair",
             "north_pier_end"
           ],
           "has_window": false,
@@ -74687,6 +74691,7 @@
         "CAM_visitor_chair_w_to_judge_standing_OTS": {
           "background_wall": "North",
           "visible_features": [
+            "judge_chair",
             "north_pier_end"
           ],
           "has_window": false,
@@ -77631,7 +77636,7 @@
           ],
           "chair_object": "receptionist_chair",
           "surface_object": "reception_desk",
-          "seat_pan_z": 0.468
+          "seat_pan_z": 0.46
         },
         {
           "name": "standing_in_lobby_zone",
@@ -79724,6 +79729,7 @@
             "logo_accent_wall",
             "north_pier",
             "reception_desk",
+            "receptionist_chair",
             "window_nw_glass_partition"
           ],
           "has_window": true,
@@ -79806,7 +79812,8 @@
           "visible_features": [
             "door_inner_office_door",
             "logo_accent_wall",
-            "north_pier_end"
+            "north_pier_end",
+            "receptionist_chair"
           ],
           "has_window": false,
           "has_exterior_window": false,
@@ -82958,11 +82965,11 @@
         "CAM_bullpen_aisle_to_detective_pair2_n_OTS": {
           "background_wall": "North",
           "visible_features": [
+            "captain_chair",
             "captain_desk",
             "chair_pair2_n",
             "east_pier_end",
-            "monitor_pair2_n",
-            "north_pier_end"
+            "monitor_pair2_n"
           ],
           "has_window": false,
           "has_exterior_window": false,
@@ -83414,6 +83421,7 @@
         "CAM_evidence_board_CU": {
           "background_wall": "North",
           "visible_features": [
+            "captain_chair",
             "north_pier_end",
             "north_sill",
             "north_window_blinds",
@@ -89883,7 +89891,7 @@
           ],
           "chair_object": "officer_chair",
           "surface_object": "officer_desk",
-          "seat_pan_z": 0.468
+          "seat_pan_z": 0.46
         },
         {
           "name": "public_at_counter_zone",
@@ -91132,8 +91140,8 @@
         "CAM_anxious_pacing_to_officer_at_desk_OTS": {
           "background_wall": "North",
           "visible_features": [
-            "filing_cabinet_east",
             "north_pier",
+            "officer_chair",
             "reception_counter"
           ],
           "has_window": false,
@@ -91256,8 +91264,8 @@
         "CAM_entry_door_waiting_chair_w_two_shot": {
           "background_wall": "North",
           "visible_features": [
-            "filing_cabinet_east",
             "north_pier_end",
+            "officer_chair",
             "reception_counter"
           ],
           "has_window": false,
@@ -91273,9 +91281,9 @@
           "background_wall": "South",
           "visible_features": [
             "bulletin_board",
-            "officer_desk",
             "reception_counter",
             "secondary_desk",
+            "secondary_officer_chair",
             "south_pier",
             "south_pier_end"
           ],
@@ -91536,7 +91544,8 @@
           "visible_features": [
             "door_staff_door",
             "east_pier_end",
-            "north_pier"
+            "north_pier",
+            "secondary_officer_chair"
           ],
           "has_window": false,
           "has_exterior_window": false,
@@ -91724,7 +91733,8 @@
             "filing_cabinet_west",
             "north_pier",
             "officer_monitor_main",
-            "reception_counter"
+            "reception_counter",
+            "secondary_officer_chair"
           ],
           "has_window": false,
           "has_exterior_window": false,

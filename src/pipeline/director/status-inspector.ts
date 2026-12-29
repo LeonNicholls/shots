@@ -301,10 +301,14 @@ export async function inspectDirectorRun(options: {
       const checksOk = sqEntry.checks
         ? Object.values(sqEntry.checks).every(Boolean)
         : true;
-      const hasErrors =
-        Array.isArray(sqEntry.errors) && sqEntry.errors.length > 0;
+      const hasIssues =
+        (Array.isArray(sqEntry.errors) && sqEntry.errors.length > 0) ||
+        (Array.isArray(sqEntry.issues) && sqEntry.issues.length > 0);
+      const rawStatus = String(sqEntry.status || "PASS").toUpperCase();
       const isPass =
-        (sqEntry.status || "PASS") === "PASS" && checksOk && !hasErrors;
+        (rawStatus === "PASS" || rawStatus === "REMEDIATED") &&
+        checksOk &&
+        !hasIssues;
       setupQaStatus = isPass ? "pass" : "fail";
       if (!isPass) {
         const failedChecks = Object.entries(sqEntry.checks || {})
@@ -313,7 +317,11 @@ export async function inspectDirectorRun(options: {
         if (failedChecks.length > 0) {
           setupQaNotes.push(`failed_checks: ${failedChecks.join(", ")}`);
         }
-        for (const note of sqEntry.remediation_notes || sqEntry.errors || []) {
+        for (const note of [
+          ...(sqEntry.issues || []),
+          ...(sqEntry.errors || []),
+          ...(sqEntry.remediation_notes || []),
+        ]) {
           setupQaNotes.push(String(note));
         }
       }

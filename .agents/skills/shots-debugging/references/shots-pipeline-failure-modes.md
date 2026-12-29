@@ -29,6 +29,14 @@
   - **Symptom:** Schema validation fails or shot-level actor placements override beat-level relational blocking.
   - **Root Cause:** A shot referencing a global `beat` also carried a shot-specific `actors` array.
   - **Fix:** Strip shot-specific `actors` overrides from beat-referenced shots via the deduplication sanitizer.
+- **Cross-Set Zone Carryover False Positives (`ContinuityStateMachine`):**
+  - **Symptom:** Multi-set episodes flag valid action zones as invalid or warn that an actor jumped across unrelated sets.
+  - **Root Cause:** Zone ownership and actor state were checked globally instead of scoped to the active set/scene.
+  - **Fix:** Scope actor state and allowed zones per set/scene (`beatSceneMap`, `explicitSetZones`, `observedSetZones`), and pass `endBeatId` to `validateShotBlocking()` so valid forward `beat -> end_beat` zone/posture transitions pass cleanly.
+- **Off-Screen-Only `V.O.`/`O.S.` Speakers Leaking Into 3D Blocking:**
+  - **Symptom:** Remote/phone speakers who never appear on camera get placeholder `dna:`/`wardrobe_default` entries and spawn inside 3D sets.
+  - **Root Cause:** Per-scene export did not track episode-wide on-camera vs. off-screen-only cues.
+  - **Fix:** Track episode-wide cues in `export_episode_to_nss()` to emit `presence: voice_only` (stripping placeholder `dna:`/`wardrobe_default`), backed up by `compileFull()` in `scripts/generator/compile.ts` promoting unblocked off-screen-only speakers to `presence: "voice_only"`.
 
 ---
 
@@ -62,6 +70,18 @@
   - **Symptom:** Editing a Blender script or `.blend` file and re-running `render` produces no change in `beauty.png`.
   - **Root Cause:** `render_scene.py` and `render_markers.py` compute a content hash and skip rendering if `metadata.json` matches.
   - **Fix:** Pass `--force-render` when debugging Blender staging, camera, or lighting changes.
+- **Beat-Transition Silent Teleports & Mid-Air Sits (`start_zone == zone`):**
+  - **Symptom:** On beat-transition shots, present actors teleport or sit mid-air, or newly arriving actors inherit an unrelated zone from an earlier scene.
+  - **Root Cause:** When NSS omits an explicit `from -> to` arrow, `continuity_state.json` stores `start_zone == zone`.
+  - **Fix:** Route transition origin resolution through `resolve_transition_start_zone()` (prefer `origin_actor["zone"]` for present actors; stay at target `start_zone`/`end_z` when `is_absent_start=True`).
+- **Adjacent ActionZone Actor Overlaps After Furniture Pushout:**
+  - **Symptom:** Characters placed at nearby ActionZones (e.g. bar counter vs. adjacent bar stool) overlap (`< 0.45m` XY) after furniture collision pushout moves them without checking actor-vs-actor separation.
+  - **Root Cause:** Per-actor obstacle resolution did not enforce pairwise separation across actors.
+  - **Fix:** Run `resolve_actor_overlap_xy()` in QA Check 2 across `start_frame..end_frame` (moving standing before sitting to `>= 0.55m`, respecting `room_bounds`, furniture obstacles, and zone anchor distance) rather than mutating canonical `blender/sets/*.blend`.
+- **Blender 5.3+ `Material.use_nodes` Deprecation Warning:**
+  - **Symptom:** Setup logs emit deprecation warnings when assigning `mat.use_nodes = True`.
+  - **Root Cause:** Blender 5.3 initializes material node trees by default and deprecates unconditional `use_nodes` writes.
+  - **Fix:** Guard with `if mat.node_tree is None and hasattr(mat, "use_nodes"): mat.use_nodes = True`.
 
 ---
 

@@ -445,6 +445,65 @@ class TestArchitectAndForks(unittest.TestCase):
         self.assertEqual(len(res["selected"]), 2)
         self.assertAlmostEqual(res["selected"][0]["quality_score"], 0.87)
 
+    def test_architect_grounds_modern_catalog_zones_in_prompt_and_world_state(self) -> None:
+        cat_path = REPO_ROOT / "blender" / "standing_sets_catalog.json"
+        catalog = json.loads(cat_path.read_text(encoding="utf-8"))
+        from scripts.feature_writer.fountain.nss_exporter import _catalog_usable_zones
+
+        pwr_zones = set(_catalog_usable_zones(catalog["sets"]["police_waiting_room"]))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "arch_zone_ground"
+            ProjectStore.init_project(proj, slug="zone_ground", genre="crime", budget_tier="bottle_series")
+
+            def _world_handler(_model, _pkt):
+                return {
+                    "text": json.dumps(
+                        {
+                            "immutable_facts": ["Storm locks the county roads."],
+                            "locations": [
+                                {
+                                    "loc_id": "police_waiting_room",
+                                    "canonical_name": "Municipal Precinct Waiting Room",
+                                    "int_ext": "INT.",
+                                    "description": "Cinderblock precinct waiting room.",
+                                    "aliases": [],
+                                    "nss_set_id": "police_waiting_room",
+                                    "nss_size_m": [6.5, 5.5, 2.9],
+                                    "nss_walls": {"north": "n", "south": "s", "east": "e", "west": "w"},
+                                    "nss_zones": ["intake_counter_zone", "waiting_bench_zone", "entry_door_zone"],
+                                    "nss_lighting_preset": "interrogation_box",
+                                    "nss_cinematic_trope": "bureaucratic_detention_standoff",
+                                }
+                            ],
+                        }
+                    ),
+                    "input_tokens": 50,
+                    "output_tokens": 50,
+                }
+
+            prov = MockProvider(handlers={"architect_02_world": _world_handler})
+            router = ModelRouter(provider=prov)
+            arch = ShowrunnerArchitect(router, proj, catalog_path=cat_path)
+            charter = {
+                "format_type": "limited_series",
+                "premise": "A small-town cover-up unfolds during an overnight blizzard.",
+                "max_unique_locations": 3,
+                "prefer_catalog_sets": True,
+                "concept_brief": {"suggested_sets": ["police_waiting_room"]},
+            }
+            world = arch.generate_world_rules(charter)
+            world_call = next(c for c in prov.calls if c["purpose"] == "architect_02_world")
+            self.assertIn("police_waiting_room:", world_call["dynamic_suffix"])
+            self.assertIn("officer_at_desk_zone", world_call["dynamic_suffix"])
+
+            ws = WorldState.load(proj)
+            saved_zones = ws.entities.locations["police_waiting_room"].nss_zones
+            self.assertTrue(set(saved_zones).issubset(pwr_zones), msg=f"Invalid zones saved: {saved_zones}")
+            self.assertNotIn("intake_counter_zone", saved_zones)
+            self.assertNotIn("waiting_bench_zone", saved_zones)
+            self.assertEqual(world["locations"][0]["nss_zones"], saved_zones)
+
 
 if __name__ == "__main__":
     unittest.main()

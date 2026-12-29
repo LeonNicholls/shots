@@ -1752,6 +1752,309 @@ class TestBedEdgeSeating(unittest.TestCase):
             )
         )
 
+    def test_resolve_transition_start_zone(self):
+        import director_setup
+        # Single-zone NSS blocking (start_zone echoes destination zone) falls back to origin beat's zone
+        self.assertEqual(
+            director_setup.resolve_transition_start_zone(
+                {"start_zone": "anxious_pacing_zone", "zone": "anxious_pacing_zone"},
+                {"zone": "waiting_chair_w_zone"},
+                "anxious_pacing_zone",
+                is_absent_start=False,
+            ),
+            "waiting_chair_w_zone",
+        )
+        # Explicit from_zone -> to_zone arrow preserves b_actor.start_zone
+        self.assertEqual(
+            director_setup.resolve_transition_start_zone(
+                {"start_zone": "door_zone", "zone": "board_south_seat_zone"},
+                {"zone": "board_east_seat_zone"},
+                "board_south_seat_zone",
+                is_absent_start=False,
+            ),
+            "door_zone",
+        )
+        # Arriving actor ignores stale origin_actor.zone and stays at target start_zone or end_z
+        self.assertEqual(
+            director_setup.resolve_transition_start_zone(
+                {"start_zone": "door_zone", "zone": "door_zone"},
+                {"zone": "behind_bar_zone"},
+                "door_zone",
+                is_absent_start=True,
+            ),
+            "door_zone",
+        )
+        # Stationary actor returns end_z when origin matches destination
+        self.assertEqual(
+            director_setup.resolve_transition_start_zone(
+                {"start_zone": "board_west_seat_zone", "zone": "board_west_seat_zone"},
+                {"zone": "board_west_seat_zone"},
+                "board_west_seat_zone",
+                is_absent_start=False,
+            ),
+            "board_west_seat_zone",
+        )
+
+    def test_compute_safe_headroom_z_drop(self):
+        import director_setup
+        # Normal MS distance keeps full 0.24m drop
+        self.assertAlmostEqual(
+            director_setup.compute_safe_headroom_z_drop(0.24, 2.29, 35.0),
+            0.24,
+            places=4,
+        )
+        # Close MS end-frame (shot_064: dist=1.085m) clamps drop to keep upper-third headroom (~0.138m)
+        close_drop = director_setup.compute_safe_headroom_z_drop(0.24, 1.085, 35.0)
+        self.assertLess(close_drop, 0.16)
+        self.assertAlmostEqual(close_drop, 0.1381, places=3)
+        # Close rising MS (shot_112: dist=1.494m) clamps drop (~0.190m)
+        rise_drop = director_setup.compute_safe_headroom_z_drop(0.24, 1.494, 35.0)
+        self.assertLess(rise_drop, 0.21)
+        self.assertAlmostEqual(rise_drop, 0.1901, places=3)
+
+    def test_resolve_actor_overlap_xy(self):
+        import director_setup
+        tavern_bounds = (-4.5, 4.5, -4.5, 4.5)
+        bar_stool_obs = [
+            {
+                "name": "BarStool_2",
+                "kind": "chair",
+                "x_min": -0.35,
+                "x_max": 0.05,
+                "y_min": 0.40,
+                "y_max": 0.80,
+            }
+        ]
+
+        # Case 1: two standing tavern actors overlapping near bar_counter_center_zone / bar_stool_west_zone
+        safe_standing = director_setup.resolve_actor_overlap_xy(
+            mover_xy=(-0.64, 0.60),
+            other_xys=[(-0.58, 0.68)],
+            anchor_xy=(-0.64, 0.60),
+            furniture_obstacles=bar_stool_obs,
+            posture="standing",
+            room_bounds=tavern_bounds,
+        )
+        self.assertIsNotNone(safe_standing)
+        self.assertGreaterEqual(math.hypot(safe_standing[0] - (-0.58), safe_standing[1] - 0.68), 0.55)
+        self.assertLessEqual(math.hypot(safe_standing[0] - (-0.64), safe_standing[1] - 0.60), 1.25)
+        self.assertEqual(
+            director_setup.find_furniture_collisions(safe_standing[0], safe_standing[1], bar_stool_obs, posture="standing"),
+            [],
+        )
+
+        # Case 2: standing actor at bar_counter_center_zone vs seated actor at bar_stool_west_zone (0.44m apart)
+        safe_vs_seated = director_setup.resolve_actor_overlap_xy(
+            mover_xy=(-0.58, 0.68),
+            other_xys=[(-0.15, 0.60)],
+            anchor_xy=(-0.58, 0.68),
+            furniture_obstacles=bar_stool_obs,
+            posture="standing",
+            room_bounds=tavern_bounds,
+        )
+        self.assertIsNotNone(safe_vs_seated)
+        self.assertGreaterEqual(math.hypot(safe_vs_seated[0] - (-0.15), safe_vs_seated[1] - 0.60), 0.55)
+        self.assertLessEqual(math.hypot(safe_vs_seated[0] - (-0.58), safe_vs_seated[1] - 0.68), 1.25)
+        self.assertEqual(
+            director_setup.find_furniture_collisions(safe_vs_seated[0], safe_vs_seated[1], bar_stool_obs, posture="standing"),
+            [],
+        )
+
+    def test_backfill_armature_baseline_before_frame(self):
+        import types
+        import director_setup
+
+        class _FakeKP:
+            def __init__(self, x):
+                self.co = types.SimpleNamespace(x=x)
+
+        class _FakeFC:
+            def __init__(self, data_path, xs):
+                self.data_path = data_path
+                self.keyframe_points = [_FakeKP(x) for x in xs]
+
+        class _FakePoseBone:
+            def __init__(self, name, loc=(0.0, 0.0, 0.0), rot_mode="XYZ", rot_euler=(0.0, 0.0, 0.0), rot_quat=(1.0, 0.0, 0.0, 0.0)):
+                self.name = name
+                self.location = loc
+                self.rotation_mode = rot_mode
+                self.rotation_euler = rot_euler
+                self.rotation_quaternion = rot_quat
+                self.inserted = []
+
+            def keyframe_insert(self, data_path="", frame=0):
+                val = getattr(self, data_path)
+                self.inserted.append((data_path, frame, tuple(val)))
+
+        bones = {
+            "root": _FakePoseBone("root", loc=(0.0, 0.0, 0.315)),
+            "head": _FakePoseBone("head", rot_euler=(0.2, 0.0, 0.0)),
+            "spine01": _FakePoseBone("spine01", rot_mode="QUATERNION", rot_quat=(0.9, 0.1, 0.0, 0.0)),
+        }
+        # head rotation was already keyed at F1 (head-aim); root & spine01 have no keyframes before F161
+        fake_action = types.SimpleNamespace(
+            fcurves=[_FakeFC('pose.bones["head"].rotation_euler', [1.0, 10.0])]
+        )
+        fake_arm = types.SimpleNamespace(
+            pose=types.SimpleNamespace(bones=bones),
+            animation_data=types.SimpleNamespace(action=fake_action),
+        )
+        baseline = {
+            "bones": {
+                "root": {"loc": (0.0, 0.0, 0.0), "rot_mode": "XYZ", "rot_euler": (0.0, 0.0, 0.0), "rot_quat": (1.0, 0.0, 0.0, 0.0)},
+                "head": {"loc": (0.0, 0.0, 0.0), "rot_mode": "XYZ", "rot_euler": (0.0, 0.0, 0.0), "rot_quat": (1.0, 0.0, 0.0, 0.0)},
+                "spine01": {"loc": (0.0, 0.0, 0.0), "rot_mode": "QUATERNION", "rot_euler": (0.0, 0.0, 0.0), "rot_quat": (1.0, 0.0, 0.0, 0.0)},
+            }
+        }
+        count = director_setup._backfill_armature_baseline_before_frame(fake_arm, 161, baseline)
+        self.assertGreater(count, 0)
+        # root gets baseline (0,0,0) stamped at frames 0 and 160, then its current value (0,0,0.315) is preserved
+        self.assertIn(("location", 0, (0.0, 0.0, 0.0)), bones["root"].inserted)
+        self.assertIn(("location", 160, (0.0, 0.0, 0.0)), bones["root"].inserted)
+        self.assertEqual(bones["root"].location, (0.0, 0.0, 0.315))
+        # head rotation was already keyed before F161, so it must NOT be overwritten
+        self.assertFalse(any(dp == "rotation_euler" for dp, _, _ in bones["head"].inserted))
+        # spine01 quaternion baseline stamped cleanly
+        self.assertIn(("rotation_quaternion", 0, (1.0, 0.0, 0.0, 0.0)), bones["spine01"].inserted)
+        self.assertIn(("rotation_quaternion", 160, (1.0, 0.0, 0.0, 0.0)), bones["spine01"].inserted)
+        self.assertEqual(bones["spine01"].rotation_quaternion, (0.9, 0.1, 0.0, 0.0))
+
+    def test_get_seat_height_prefers_measured_cushion_when_stale(self):
+        import types
+        import unittest.mock as mock
+        import director_setup
+
+        class _V:
+            def __init__(self, xyz):
+                self.x, self.y, self.z = float(xyz[0]), float(xyz[1]), float(xyz[2])
+
+        class _Mat:
+            def __init__(self, xyz):
+                self.translation = _V(xyz)
+
+            def __matmul__(self, pt):
+                return _V((self.translation.x + pt.x, self.translation.y + pt.y, self.translation.z + pt.z))
+
+        chair = types.SimpleNamespace(
+            name="chair_north",
+            type="EMPTY",
+            matrix_world=_Mat((0.0, 2.6, 0.0)),
+            children_recursive=[],
+            get=lambda k, d=None: {"asset_file": "office_chair.glb"}.get(k, d),
+        )
+        zone = types.SimpleNamespace(
+            name="board_head_zone",
+            get=lambda k, d=None: {"seat_pan_z": 0.50, "chair_object": "chair_north"}.get(k, d),
+        )
+        orig_bpy = director_setup.bpy
+        try:
+            director_setup.bpy = types.SimpleNamespace(data=types.SimpleNamespace(objects=[chair]))
+            with mock.patch.object(director_setup, "find_chair_for_zone", return_value=chair), \
+                 mock.patch.object(director_setup, "measure_chair_seat_pan_z", return_value=0.42):
+                # |0.42 - 0.50| = 0.08 > 0.04 -> prefers measured cushion top (0.42m)
+                self.assertAlmostEqual(
+                    director_setup.get_seat_height_for_zone(_V((0.0, 2.6, 0.0)), zone_obj=zone),
+                    0.42,
+                    places=3,
+                )
+            with mock.patch.object(director_setup, "find_chair_for_zone", return_value=chair), \
+                 mock.patch.object(director_setup, "measure_chair_seat_pan_z", return_value=0.48):
+                # |0.48 - 0.50| = 0.02 <= 0.04 -> preserves explicit zone seat_pan_z (0.50m)
+                self.assertAlmostEqual(
+                    director_setup.get_seat_height_for_zone(_V((0.0, 2.6, 0.0)), zone_obj=zone),
+                    0.50,
+                    places=3,
+                )
+            with mock.patch.object(director_setup, "find_chair_for_zone", return_value=chair), \
+                 mock.patch.object(director_setup, "measure_chair_seat_pan_z", return_value=None):
+                # No mesh measurement available -> preserves explicit zone seat_pan_z (0.50m)
+                self.assertAlmostEqual(
+                    director_setup.get_seat_height_for_zone(_V((0.0, 2.6, 0.0)), zone_obj=zone),
+                    0.50,
+                    places=3,
+                )
+        finally:
+            director_setup.bpy = orig_bpy
+
+    def test_is_handheld_prop_insert_ignores_handwriting_and_surface_resting(self):
+        import director_setup
+        # shot_032 phrasing: handwriting idiom + explicitly resting on the walnut table
+        self.assertFalse(
+            director_setup.is_handheld_prop_insert({
+                "visual_details": (
+                    "Close insert on the Precinct Incident Sheet resting on the walnut table "
+                    "with 20:15 and 20:20 written in Hassan's blocky hand and the classification box left blank."
+                )
+            })
+        )
+        # Pure handwriting idiom even without surface clause
+        self.assertFalse(
+            director_setup.is_handheld_prop_insert({
+                "visual_details": "Macro insert on the ledger entry scrawled in her tight hand."
+            })
+        )
+        # Genuine handheld prompts
+        self.assertTrue(
+            director_setup.is_handheld_prop_insert({
+                "visual_details": "Close insert of the brass key resting in Claire's open palm."
+            })
+        )
+        self.assertTrue(
+            director_setup.is_handheld_prop_insert({
+                "visual_details": "Macro insert of the evidence pouch held in his hand beneath fluorescent light."
+            })
+        )
+
+    def test_resolve_insert_proxy_geometry(self):
+        import director_setup
+        # Non-document tokens guard against ID/prompt false positives
+        self.assertEqual(
+            director_setup.resolve_insert_proxy_geometry(
+                "BRASS_RECEIPT_STAMP",
+                {"name": "Brass Receipt Stamp", "prompt": "Heavy brass stamp pressing a manila form"},
+            ),
+            ((0.11, 0.065, 0.028), "metallic"),
+        )
+        self.assertEqual(
+            director_setup.resolve_insert_proxy_geometry(
+                "KEYCARD_READER",
+                {"name": "Keycard Reader", "prompt": "Electronic reader with printed entry log tape"},
+            ),
+            ((0.11, 0.065, 0.028), "metallic"),
+        )
+        # prop_id wins even if prompt mentions a brass stamp
+        self.assertEqual(
+            director_setup.resolve_insert_proxy_geometry(
+                "PRECINCT_INCIDENT_SHEET",
+                {"name": "Incident Sheet", "prompt": "Paper sheet stamped with a brass stamp"},
+            ),
+            ((0.216, 0.279, 0.002), "paper"),
+        )
+        self.assertEqual(
+            director_setup.resolve_insert_proxy_geometry("PENSION_STUB"),
+            ((0.14, 0.09, 0.002), "paper"),
+        )
+        self.assertEqual(
+            director_setup.resolve_insert_proxy_geometry("HARDSHIP_FOLDERS"),
+            ((0.24, 0.31, 0.010), "manila"),
+        )
+        self.assertEqual(
+            director_setup.resolve_insert_proxy_geometry("NOVEMBER_BINDER"),
+            ((0.24, 0.30, 0.032), "binder"),
+        )
+        self.assertEqual(
+            director_setup.resolve_insert_proxy_geometry("PLAT_MAP_ROLL_42"),
+            ((0.36, 0.26, 0.003), "paper"),
+        )
+        self.assertEqual(
+            director_setup.resolve_insert_proxy_geometry("LOG_2021_B"),
+            ((0.24, 0.30, 0.032), "binder"),
+        )
+        self.assertEqual(
+            director_setup.resolve_insert_proxy_geometry("BRASS_KEY"),
+            ((0.11, 0.065, 0.028), "metallic"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
