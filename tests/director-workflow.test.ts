@@ -1072,6 +1072,181 @@ describe('DirectorOrchestrator Location Reference Continuity', () => {
       expect(mockManifest.shots[0].video_path).toContain('upscaled_video.mp4');
     });
 
+    it('should auto-resolve RelayVSR 4x in generateMotion when videoUpscaler is relayvsr without videoUpscale', async () => {
+      const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
+      const { Motion } = await import('../src/pipelines/blender3d/motion');
+      const { ComfyVideoProvider } = await import('../src/pipeline/providers/comfy-video-provider');
+
+      const mockLLM = {
+        apiKey: 'test-key',
+        generateText: vi.fn(),
+        generateObject: vi.fn(),
+      };
+
+      const orchestrator = new DirectorOrchestrator(mockLLM as any, undefined, undefined, undefined, {
+        outputDir: '/tmp/test_director_motion',
+        movieId: 'movie-relay-test',
+        videoUpscaler: 'relayvsr',
+      });
+
+      const mockSequence = {
+        movie_id: 'movie-relay-test',
+        metadata: { title: 'Test', global_style: 'Noir' },
+        characters: [],
+        locations: [],
+        props: [],
+        scenes: [
+          {
+            scene_id: 'scene_01',
+            location_id: 'LOC_1',
+            synopsis: 'Test scene',
+            shots: [
+              {
+                shot_id: 'shot_001',
+                camera_movement: 'static',
+                target_duration_seconds: 4.0,
+              },
+            ],
+          },
+        ],
+      };
+
+      const mockManifest = {
+        movie_id: 'movie-relay-test',
+        scene_id: 'scene_01',
+        blend_file: 'test.blend',
+        shots: [
+          {
+            shot_id: 'shot_001',
+            styled_path: 'shots/shot_001/styled_base.png',
+          },
+        ],
+      };
+
+      (fs.readFile as any).mockResolvedValue(Buffer.from('dummy_styled'));
+      (fs.mkdir as any).mockResolvedValue(undefined);
+      (fs.writeFile as any).mockResolvedValue(undefined);
+
+      vi.spyOn(Motion.prototype, 'generateMotion')
+        .mockResolvedValue('/tmp/test_director_motion/movie-relay-test/director/shots/shot_001/raw_video.mp4');
+      const upscaleSpy = vi.spyOn(ComfyVideoProvider.prototype, 'upscaleVideo')
+        .mockResolvedValue('/tmp/test_director_motion/movie-relay-test/director/shots/shot_001/RelayVSR_00001_.mp4');
+      vi.spyOn((orchestrator as any).shotAssembler, 'assembleShot')
+        .mockResolvedValue(undefined);
+
+      await orchestrator.generateMotion(mockSequence as any, mockManifest as any, {
+        shotId: 'shot_001',
+        videoUpscaler: 'relayvsr',
+      });
+
+      expect(upscaleSpy).toHaveBeenCalledWith(
+        '/tmp/test_director_motion/movie-relay-test/director/shots/shot_001/raw_video.mp4',
+        4,
+        { upscaler: 'relayvsr' }
+      );
+      expect(mockManifest.shots[0].video_path).toContain('RelayVSR_00001_.mp4');
+    });
+
+    it('should batch final-stage RelayVSR upscaling along shot boundaries and fall back cleanly on batch error', async () => {
+      const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
+      const { ComfyVideoProvider } = await import('../src/pipeline/providers/comfy-video-provider');
+      const { execa } = await import('execa');
+      const mockedExeca = execa as any;
+
+      const orchestrator = new DirectorOrchestrator({ apiKey: 'test-key' } as any, undefined, undefined, undefined, {
+        outputDir: '/tmp/test_director_relay_batch',
+        movieId: 'movie-relay-batch',
+        videoUpscaler: 'relayvsr',
+        upscaleStage: 'final',
+      });
+
+      const mockSequence = {
+        movie_id: 'movie-relay-batch',
+        metadata: { title: 'Test', global_style: 'Noir' },
+        characters: [],
+        locations: [],
+        props: [],
+        scenes: [
+          {
+            scene_id: 'scene_01',
+            location_id: 'LOC_1',
+            synopsis: 'Test scene',
+            shots: [
+              { shot_id: 'shot_001', camera_movement: 'static', target_duration_seconds: 8.0 },
+              { shot_id: 'shot_002', camera_movement: 'static', target_duration_seconds: 8.0 },
+            ],
+          },
+        ],
+      };
+
+      const mockManifest = {
+        movie_id: 'movie-relay-batch',
+        scene_id: 'scene_01',
+        blend_file: 'test.blend',
+        shots: [
+          { shot_id: 'shot_001', video_path: 'shots/shot_001/motion.mp4' },
+          { shot_id: 'shot_002', video_path: 'shots/shot_002/motion.mp4' },
+        ],
+      };
+
+      (fsSync.existsSync as any).mockImplementation((p: string) =>
+        !String(p).includes('audio_meta.json') && !String(p).includes('speech.mp3')
+      );
+      (fs.mkdir as any).mockResolvedValue(undefined);
+      (fs.writeFile as any).mockResolvedValue(undefined);
+      (fs.rm as any).mockResolvedValue(undefined);
+      (fs.readFile as any).mockResolvedValue('{}');
+      vi.spyOn((orchestrator as any).shotAssembler, 'assembleShot').mockResolvedValue(undefined);
+
+      mockedExeca.mockImplementation(async (cmd: string) => {
+        if (cmd === 'ffprobe') {
+          return {
+            stdout: JSON.stringify({
+              streams: [{ codec_type: 'video', duration: '8.0', avg_frame_rate: '24/1', nb_frames: '192' }],
+              format: { duration: '8.0' },
+            }),
+            stderr: '',
+          };
+        }
+        return { stdout: '', stderr: '' };
+      });
+
+      const upscaleSpy = vi.spyOn(ComfyVideoProvider.prototype, 'upscaleVideo')
+        .mockResolvedValueOnce('/tmp/upscaled_batch_0.mp4')
+        .mockResolvedValueOnce('/tmp/upscaled_batch_1.mp4');
+
+      try {
+        await orchestrator.assembleOutputs(mockSequence as any, mockManifest as any, {
+          upscaleStage: 'final',
+          videoUpscaler: 'relayvsr',
+        });
+
+        expect(upscaleSpy).toHaveBeenCalledTimes(2);
+        expect(upscaleSpy).toHaveBeenNthCalledWith(1, expect.stringContaining('batch_000.mp4'), 4, { upscaler: 'relayvsr' });
+        expect(upscaleSpy).toHaveBeenNthCalledWith(2, expect.stringContaining('batch_001.mp4'), 4, { upscaler: 'relayvsr' });
+
+        // Fallback path when a batch fails: runs un-upscaled full concat rather than mixing 4x and 1x
+        upscaleSpy.mockReset();
+        upscaleSpy
+          .mockResolvedValueOnce('/tmp/upscaled_batch_0.mp4')
+          .mockRejectedValueOnce(new Error('ComfyUI crashed'));
+        mockedExeca.mockClear();
+
+        await orchestrator.assembleOutputs(mockSequence as any, mockManifest as any, {
+          upscaleStage: 'final',
+          videoUpscaler: 'relayvsr',
+        });
+
+        const finalFallbackCall = mockedExeca.mock.calls.find(
+          (args: any[]) => args[0] === 'ffmpeg' && Array.isArray(args[1]) && args[1].some((a: string) => a.includes('concat_list_final.txt'))
+        );
+        expect(finalFallbackCall).toBeDefined();
+      } finally {
+        mockedExeca.mockReset();
+        mockedExeca.mockResolvedValue({ stdout: '', stderr: '' });
+      }
+    });
+
     it('should recover styled_path from disk in generateMotion if missing from manifestShot', async () => {
       const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
       const { Motion } = await import('../src/pipelines/blender3d/motion');

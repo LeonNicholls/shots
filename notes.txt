@@ -1682,6 +1682,8 @@ npx tsx src/cli.ts director motion --movie-id quiet_title_ep01 \
 - 35mm_gritty — heavier grain, slight contrast lift, slightly desaturated
 - anamorphic_warm — wider warm halation + warm shadow/highlight tint (fits Compliments of the House's warm amber night palette well)
 
+npx tsx src/cli.ts director assemble --movie-id quiet_title_ep01 --video-upscaler relayvsr --lens-pass 35mm_subtle
+
    ```bash
 npx tsx src/cli.ts director edit --movie-id quiet_title_ep01 --lens-pass anamorphic_warm
    ```

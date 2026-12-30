@@ -392,6 +392,29 @@ describe("CLI generate command", () => {
     process.argv = originalArgv;
   });
 
+  it("should auto-resolve --video-upscaler relayvsr to 4x in generate", async () => {
+    const originalArgv = process.argv;
+    process.argv = [
+      "node",
+      "cli.ts",
+      "generate",
+      "--input",
+      "test.md",
+      "--video-upscaler",
+      "relayvsr",
+    ];
+
+    const mod = await import("../src/cli.ts?test=gen_relay_" + Date.now());
+    await mod.parsePromise;
+
+    expect(mockOrchestrator.generateShots).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ videoUpscale: 4, videoUpscaler: "relayvsr" }),
+    );
+
+    process.argv = originalArgv;
+  });
+
   it("should pass --resolution 512 with nano-banana-2 to generateShots", async () => {
     const originalArgv = process.argv;
     process.argv = [
@@ -1226,6 +1249,44 @@ describe("CLI director motion command", () => {
 
     process.argv = originalArgv;
   });
+
+  it("should auto-resolve --video-upscaler relayvsr to 4x in director motion", async () => {
+    const originalArgv = process.argv;
+    process.argv = [
+      "node",
+      "cli.ts",
+      "director",
+      "motion",
+      "--movie-id",
+      "test-movie",
+      "--video-upscaler",
+      "relayvsr",
+    ];
+
+    const mod = await import("../src/cli.ts?test=motion_relay_" + Date.now());
+    await mod.parsePromise;
+
+    expect(DirectorOrchestrator).toHaveBeenCalledWith(
+      expect.anything(),
+      undefined,
+      expect.anything(),
+      expect.anything(),
+      expect.objectContaining({
+        videoUpscale: 4,
+        videoUpscaler: "relayvsr",
+      }),
+    );
+    expect(mockDirectorOrchestrator.generateMotion).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.anything(),
+      expect.objectContaining({
+        videoUpscale: 4,
+        videoUpscaler: "relayvsr",
+      }),
+    );
+
+    process.argv = originalArgv;
+  });
 });
 
 describe("CLI atomic director subcommands & --json output", () => {
@@ -1784,6 +1845,114 @@ describe("CLI atomic director subcommands & --json output", () => {
       if (savedThinkingModel === undefined)
         delete process.env.OLLAMA_THINKING_MODEL;
       else process.env.OLLAMA_THINKING_MODEL = savedThinkingModel;
+    }
+  });
+
+  it("should support --video-upscaler relayvsr on director video and director assemble", async () => {
+    const originalArgv = process.argv;
+    try {
+      process.argv = [
+        "node",
+        "cli.ts",
+        "director",
+        "video",
+        "--movie-id",
+        "test-movie",
+        "--video-upscaler",
+        "relayvsr",
+        "--video-upscale",
+        "4",
+      ];
+      await (
+        await import("../src/cli.ts?test=video_relay_" + Date.now())
+      ).parsePromise;
+
+      expect(mockDirectorOrchestrator.generateVideoOnly).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.anything(),
+        expect.objectContaining({
+          videoUpscale: 4,
+          videoUpscaler: "relayvsr",
+        }),
+      );
+
+      vi.clearAllMocks();
+      (DirectorOrchestrator as any).mockImplementation(function () {
+        return mockDirectorOrchestrator;
+      });
+
+      process.argv = [
+        "node",
+        "cli.ts",
+        "director",
+        "assemble",
+        "--movie-id",
+        "test-movie",
+        "--video-upscaler",
+        "relayvsr",
+      ];
+      await (
+        await import("../src/cli.ts?test=assemble_relay_" + Date.now())
+      ).parsePromise;
+
+      expect(mockDirectorOrchestrator.assembleOutputs).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.anything(),
+        expect.objectContaining({
+          upscaleStage: "final",
+          finalUpscale: 4,
+          videoUpscaler: "relayvsr",
+        }),
+      );
+    } finally {
+      process.argv = originalArgv;
+    }
+  });
+
+  it("should reject invalid --video-upscaler and non-4x scale with relayvsr", async () => {
+    const originalArgv = process.argv;
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      process.argv = [
+        "node",
+        "cli.ts",
+        "director",
+        "assemble",
+        "--movie-id",
+        "test-movie",
+        "--video-upscaler",
+        "foo",
+      ];
+      await (
+        await import("../src/cli.ts?test=bad_upscaler_" + Date.now())
+      ).parsePromise;
+
+      expect(mockDirectorOrchestrator.assembleOutputs).not.toHaveBeenCalled();
+      expect(errSpy).toHaveBeenCalledWith(expect.stringContaining('Invalid --video-upscaler "foo"'));
+
+      errSpy.mockClear();
+
+      process.argv = [
+        "node",
+        "cli.ts",
+        "director",
+        "assemble",
+        "--movie-id",
+        "test-movie",
+        "--video-upscaler",
+        "relayvsr",
+        "--video-upscale",
+        "2",
+      ];
+      await (
+        await import("../src/cli.ts?test=bad_scale_" + Date.now())
+      ).parsePromise;
+
+      expect(mockDirectorOrchestrator.assembleOutputs).not.toHaveBeenCalled();
+      expect(errSpy).toHaveBeenCalledWith(expect.stringContaining("exact 4x"));
+    } finally {
+      process.argv = originalArgv;
+      errSpy.mockRestore();
     }
   });
 });

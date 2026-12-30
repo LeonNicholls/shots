@@ -1,6 +1,7 @@
 import { exec } from "node:child_process";
 import fsSync from "node:fs";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { execa } from "execa";
@@ -15,9 +16,16 @@ import {
 } from "../../schemas/render-manifest";
 import {
   VideoModel,
+  VideoUpscalerEngine,
   isGeminiOmniModel,
+  resolveVideoUpscaleConfig,
   supportsThreeFrameVideo,
 } from "../../types/video-model";
+import {
+  RELAYVSR_BATCH_TARGET_SEC,
+  packDurationBatches,
+  probeVideoMetadata,
+} from "../../utils/video-upscale-utils";
 import { withFileLock, writeJsonAtomic } from "../../utils/atomic-json";
 import { buildEDL, exportFCPXML, exportOTIO } from "../../utils/edl-builder";
 import {
@@ -61,6 +69,7 @@ export interface GenerateMotionOptions {
   shotId?: string;
   videoUpscale?: number;
   upscale?: number;
+  videoUpscaler?: VideoUpscalerEngine;
   upscaleStage?: "shot" | "final";
   lensPass?: LensPassPreset;
   previzVideo?: boolean;
@@ -112,11 +121,13 @@ options?: GenerateMotionOptions,
 
   const apiKey = ctx.llmProvider?.apiKey || process.env.GEMINI_API_KEY || "";
 
-  const videoUpscaleFactor =
-    options?.videoUpscale ??
-    options?.upscale ??
-    ctx.options.videoUpscale ??
-    ctx.options.upscale;
+  const upscaleConfig = resolveVideoUpscaleConfig({
+    videoUpscale: options?.videoUpscale ?? ctx.options.videoUpscale,
+    upscale: options?.upscale ?? ctx.options.upscale,
+    videoUpscaler: options?.videoUpscaler ?? ctx.options.videoUpscaler,
+  });
+  const videoUpscaleEngine = upscaleConfig.engine;
+  const videoUpscaleFactor = upscaleConfig.scale;
   const upscaleStage = options?.upscaleStage ?? ctx.options.upscaleStage ?? "shot";
   const lensPass: LensPassPreset =
     options?.lensPass ?? ctx.options.lensPass ?? "none";
@@ -127,8 +138,12 @@ options?: GenerateMotionOptions,
   const cinematographyLock =
     sequence.metadata?.cinematography_lock?.trim() || undefined;
   if (videoUpscaler && videoUpscaleFactor) {
+    const label =
+      videoUpscaleEngine === "relayvsr"
+        ? "RelayVSR x4"
+        : `RTX Video Upscaling (${videoUpscaleFactor}x)`;
     console.log(
-      `  🔍 RTX Video Upscaling: ENABLED (${videoUpscaleFactor}x via ComfyUI, stage=${upscaleStage})`,
+      `  🔍 ${label}: ENABLED via ComfyUI (stage=${upscaleStage})`,
     );
   }
 
@@ -1192,14 +1207,25 @@ options?: GenerateMotionOptions,
         videoUpscaleFactor &&
         videoUpscaleFactor > 1
       ) {
+        const label =
+          videoUpscaleEngine === "relayvsr"
+            ? "RelayVSR x4"
+            : `${videoUpscaleFactor}x via ComfyUI RTX Video Super Resolution`;
         console.log(
-          `\n🔍 Upscaling video for shot ${shot.shot_id} (${videoUpscaleFactor}x via ComfyUI RTX Video Super Resolution)...`,
+          `\n🔍 Upscaling video for shot ${shot.shot_id} (${label})...`,
         );
         try {
-          rawVideoUrlOrPath = await videoUpscaler.upscaleVideo(
-            rawVideoUrlOrPath,
-            videoUpscaleFactor,
-          );
+          rawVideoUrlOrPath =
+            videoUpscaleEngine === "relayvsr"
+              ? await videoUpscaler.upscaleVideo(
+                  rawVideoUrlOrPath,
+                  videoUpscaleFactor,
+                  { upscaler: "relayvsr" },
+                )
+              : await videoUpscaler.upscaleVideo(
+                  rawVideoUrlOrPath,
+                  videoUpscaleFactor,
+                );
         } catch (upscaleErr) {
           console.error(
             `⚠️ Video upscaling failed for shot ${shot.shot_id}: ${(upscaleErr as Error).message}. Proceeding with base resolution video.`,
@@ -1414,6 +1440,8 @@ options?: GenerateMotionOptions,
       lensPass,
       finalUpscale: upscaleStage === "final" ? videoUpscaleFactor : undefined,
       videoUpscaler: upscaleStage === "final" ? videoUpscaler : undefined,
+      videoUpscalerEngine:
+        upscaleStage === "final" ? videoUpscaleEngine : undefined,
     },
   );
 
@@ -1445,102 +1473,255 @@ async function concatenateDirectorMovie(
     lensPass?: LensPassPreset;
     finalUpscale?: number;
     videoUpscaler?: ComfyVideoProvider;
+    videoUpscalerEngine?: VideoUpscalerEngine;
   },
 ): Promise<void> {
   if (assembledShotPaths.length > 0) {
-    const concatListPath = path.join(outDir, "concat_list_final.txt");
-    const concatContent = assembledShotPaths
-      .map((p) => `file '${path.resolve(p).replace(/'/g, "'\\''")}'`)
-      .join("\n");
-    await fs.writeFile(concatListPath, concatContent);
-
     const lensPass = finishingOptions?.lensPass ?? "none";
+    const engine: VideoUpscalerEngine =
+      finishingOptions?.videoUpscalerEngine ?? "rtx";
     const needsFinalUpscale = Boolean(
       finishingOptions?.videoUpscaler &&
         finishingOptions.finalUpscale &&
         finishingOptions.finalUpscale > 1,
     );
-    const baseConcatPath = needsFinalUpscale
-      ? path.join(outDir, "final_movie_pre_finish.mp4")
-      : finalMoviePath;
+    const postUpscaleLensFilter =
+      lensPass !== "none" ? buildLensPassFilterChain(lensPass) : null;
 
-    const lensFilter =
-      !needsFinalUpscale && lensPass !== "none"
-        ? buildLensPassFilterChain(lensPass)
-        : null;
+    const writeConcatList = async (
+      listPath: string,
+      paths: string[],
+    ): Promise<void> => {
+      const content = paths
+        .map((p) => `file '${path.resolve(p).replace(/'/g, "'\\''")}'`)
+        .join("\n");
+      await fs.writeFile(listPath, content);
+    };
 
-    const concatArgs: string[] = [
-      "-y",
-      "-f",
-      "concat",
-      "-safe",
-      "0",
-      "-i",
-      concatListPath,
-    ];
-    if (lensFilter) {
-      concatArgs.push("-filter_complex", lensFilter, "-map", "[vout]", "-map", "0:a?");
-    }
-    concatArgs.push(
-      "-c:v",
-      "libx264",
-      "-pix_fmt",
-      "yuv420p",
-      "-r",
-      "24",
-      "-c:a",
-      "aac",
-      "-ar",
-      "48000",
-      "-ac",
-      "2",
-      "-b:a",
-      "192k",
-      baseConcatPath,
-    );
-    await execa("ffmpeg", concatArgs);
-
-    if (needsFinalUpscale && finishingOptions?.videoUpscaler && finishingOptions.finalUpscale) {
-      console.log(
-        `  🔍 Upscaling final cut (${finishingOptions.finalUpscale}x via ComfyUI RTX VSR)...`,
-      );
-      let upscaledCutPath = baseConcatPath;
-      try {
-        upscaledCutPath = await finishingOptions.videoUpscaler.upscaleVideo(
-          baseConcatPath,
-          finishingOptions.finalUpscale,
-        );
-      } catch (upscaleErr) {
-        console.warn(
-          `  ⚠️ Final-cut upscaling failed: ${(upscaleErr as Error).message}. Proceeding with base resolution cut.`,
-        );
+    const runNormalizedConcat = async (
+      listPath: string,
+      targetPath: string,
+      filter: string | null,
+    ): Promise<void> => {
+      const args: string[] = [
+        "-y",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        listPath,
+      ];
+      if (filter) {
+        args.push("-filter_complex", filter, "-map", "[vout]", "-map", "0:a?");
       }
+      args.push(
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-r",
+        "24",
+        "-c:a",
+        "aac",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-b:a",
+        "192k",
+        targetPath,
+      );
+      await execa("ffmpeg", args);
+    };
 
-      const postUpscaleLensFilter =
-        lensPass !== "none" ? buildLensPassFilterChain(lensPass) : null;
-      if (postUpscaleLensFilter) {
-        await execa("ffmpeg", [
-          "-y",
-          "-i",
-          upscaledCutPath,
-          "-filter_complex",
-          postUpscaleLensFilter,
-          "-map",
-          "[vout]",
-          "-map",
-          "0:a?",
-          "-c:v",
-          "libx264",
-          "-pix_fmt",
-          "yuv420p",
-          "-r",
-          "24",
-          "-c:a",
-          "copy",
-          finalMoviePath,
-        ]);
-      } else if (path.resolve(upscaledCutPath) !== path.resolve(finalMoviePath)) {
-        await fs.copyFile(upscaledCutPath, finalMoviePath);
+    const concatListPath = path.join(outDir, "concat_list_final.txt");
+    await writeConcatList(concatListPath, assembledShotPaths);
+
+    let handledBatchedRelayVsr = false;
+    if (
+      needsFinalUpscale &&
+      engine === "relayvsr" &&
+      finishingOptions?.videoUpscaler &&
+      finishingOptions.finalUpscale &&
+      assembledShotPaths.length > 1
+    ) {
+      const probed = await Promise.all(
+        assembledShotPaths.map(async (p) => {
+          const meta = await probeVideoMetadata(p);
+          return {
+            path: p,
+            durationSec: meta?.durationSec ?? 5,
+            ok: meta !== null,
+          };
+        }),
+      );
+      const anyProbed = probed.some((item) => item.ok);
+      if (anyProbed) {
+        const batches = packDurationBatches(probed, RELAYVSR_BATCH_TARGET_SEC);
+        if (batches.length > 1) {
+          handledBatchedRelayVsr = true;
+          const tmpSuffix = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+          const batchTempDir = path.join(
+            os.tmpdir(),
+            `relayvsr_batches_${tmpSuffix}`,
+          );
+          try {
+            await fs.mkdir(batchTempDir, { recursive: true });
+            console.log(
+              `  🔍 Upscaling final cut in ${batches.length} shot-boundary batch(es) (RelayVSR x4 via ComfyUI)...`,
+            );
+            const upscaledBatchPaths: string[] = [];
+            for (let i = 0; i < batches.length; i++) {
+              const batchListPath = path.join(
+                batchTempDir,
+                `batch_${String(i).padStart(3, "0")}_list.txt`,
+              );
+              const batchInputPath = path.join(
+                batchTempDir,
+                `batch_${String(i).padStart(3, "0")}.mp4`,
+              );
+              await writeConcatList(
+                batchListPath,
+                batches[i].map((b) => b.path),
+              );
+              await runNormalizedConcat(batchListPath, batchInputPath, null);
+              const upscaledBatchPath =
+                await finishingOptions.videoUpscaler.upscaleVideo(
+                  batchInputPath,
+                  finishingOptions.finalUpscale,
+                  { upscaler: "relayvsr" },
+                );
+              upscaledBatchPaths.push(upscaledBatchPath);
+            }
+
+            const upscaledListPath = path.join(
+              batchTempDir,
+              "upscaled_batches_list.txt",
+            );
+            await writeConcatList(upscaledListPath, upscaledBatchPaths);
+            if (postUpscaleLensFilter) {
+              await execa("ffmpeg", [
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                upscaledListPath,
+                "-filter_complex",
+                postUpscaleLensFilter,
+                "-map",
+                "[vout]",
+                "-map",
+                "0:a?",
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                "-r",
+                "24",
+                "-c:a",
+                "copy",
+                finalMoviePath,
+              ]);
+            } else {
+              await execa("ffmpeg", [
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                upscaledListPath,
+                "-c:v",
+                "copy",
+                "-c:a",
+                "copy",
+                "-movflags",
+                "+faststart",
+                finalMoviePath,
+              ]);
+            }
+          } catch (upscaleErr) {
+            console.warn(
+              `  ⚠️ Final-cut RelayVSR upscaling failed: ${(upscaleErr as Error).message}. Proceeding with base resolution cut.`,
+            );
+            await runNormalizedConcat(
+              concatListPath,
+              finalMoviePath,
+              postUpscaleLensFilter,
+            );
+          } finally {
+            await fs
+              .rm(batchTempDir, { recursive: true, force: true })
+              .catch(() => {});
+          }
+        }
+      }
+    }
+
+    if (!handledBatchedRelayVsr) {
+      const baseConcatPath = needsFinalUpscale
+        ? path.join(outDir, "final_movie_pre_finish.mp4")
+        : finalMoviePath;
+
+      const lensFilter = !needsFinalUpscale ? postUpscaleLensFilter : null;
+      await runNormalizedConcat(concatListPath, baseConcatPath, lensFilter);
+
+      if (
+        needsFinalUpscale &&
+        finishingOptions?.videoUpscaler &&
+        finishingOptions.finalUpscale
+      ) {
+        const label =
+          engine === "relayvsr"
+            ? "RelayVSR x4"
+            : `${finishingOptions.finalUpscale}x via ComfyUI RTX VSR`;
+        console.log(`  🔍 Upscaling final cut (${label})...`);
+        let upscaledCutPath = baseConcatPath;
+        try {
+          upscaledCutPath =
+            engine === "relayvsr"
+              ? await finishingOptions.videoUpscaler.upscaleVideo(
+                  baseConcatPath,
+                  finishingOptions.finalUpscale,
+                  { upscaler: "relayvsr" },
+                )
+              : await finishingOptions.videoUpscaler.upscaleVideo(
+                  baseConcatPath,
+                  finishingOptions.finalUpscale,
+                );
+        } catch (upscaleErr) {
+          console.warn(
+            `  ⚠️ Final-cut upscaling failed: ${(upscaleErr as Error).message}. Proceeding with base resolution cut.`,
+          );
+        }
+
+        if (postUpscaleLensFilter) {
+          await execa("ffmpeg", [
+            "-y",
+            "-i",
+            upscaledCutPath,
+            "-filter_complex",
+            postUpscaleLensFilter,
+            "-map",
+            "[vout]",
+            "-map",
+            "0:a?",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-r",
+            "24",
+            "-c:a",
+            "copy",
+            finalMoviePath,
+          ]);
+        } else if (path.resolve(upscaledCutPath) !== path.resolve(finalMoviePath)) {
+          await fs.copyFile(upscaledCutPath, finalMoviePath);
+        }
       }
     }
 
@@ -1643,6 +1824,7 @@ export async function generateShotVideos(
     shotId?: string;
     videoUpscale?: number;
     upscale?: number;
+    videoUpscaler?: VideoUpscalerEngine;
     upscaleStage?: "shot" | "final";
     previzVideo?: boolean;
   },
@@ -1652,11 +1834,13 @@ export async function generateShotVideos(
   const allSceneShots = (sequence.scenes || []).flatMap((sc) =>
     (sc.shots || []).map((shot) => ({ scene: sc, shot })),
   );
-  const videoUpscaleFactor =
-    options?.videoUpscale ??
-    options?.upscale ??
-    ctx.options.videoUpscale ??
-    ctx.options.upscale;
+  const upscaleConfig = resolveVideoUpscaleConfig({
+    videoUpscale: options?.videoUpscale ?? ctx.options.videoUpscale,
+    upscale: options?.upscale ?? ctx.options.upscale,
+    videoUpscaler: options?.videoUpscaler ?? ctx.options.videoUpscaler,
+  });
+  const videoUpscaleEngine = upscaleConfig.engine;
+  const videoUpscaleFactor = upscaleConfig.scale;
   const upscaleStage = options?.upscaleStage ?? ctx.options.upscaleStage ?? "shot";
   const videoUpscaler =
     videoUpscaleFactor && videoUpscaleFactor > 1
@@ -1901,10 +2085,17 @@ export async function generateShotVideos(
         videoUpscaleFactor > 1
       ) {
         try {
-          rawVideoPath = await videoUpscaler.upscaleVideo(
-            rawVideoPath,
-            videoUpscaleFactor,
-          );
+          rawVideoPath =
+            videoUpscaleEngine === "relayvsr"
+              ? await videoUpscaler.upscaleVideo(
+                  rawVideoPath,
+                  videoUpscaleFactor,
+                  { upscaler: "relayvsr" },
+                )
+              : await videoUpscaler.upscaleVideo(
+                  rawVideoPath,
+                  videoUpscaleFactor,
+                );
         } catch (err) {
           console.warn(
             `⚠️ Video upscaling failed for ${shot.shot_id}: ${(err as Error).message}`,
@@ -2144,6 +2335,7 @@ export async function assembleDirectorOutputs(
     skipAmbient?: boolean;
     lensPass?: LensPassPreset;
     finalUpscale?: number;
+    videoUpscaler?: VideoUpscalerEngine;
     upscaleStage?: "shot" | "final";
   },
 ): Promise<AtomicAssembleResult> {
@@ -2258,11 +2450,23 @@ export async function assembleDirectorOutputs(
       options?.lensPass ?? ctx.options.lensPass ?? "none";
     const upscaleStage =
       options?.upscaleStage ?? ctx.options.upscaleStage ?? "shot";
-    const finalUpscaleFactor =
+    const resolvedUpscalerEngine =
+      options?.videoUpscaler ?? ctx.options.videoUpscaler;
+    const rawFinalUpscale =
       options?.finalUpscale ??
       (upscaleStage === "final"
         ? ctx.options.videoUpscale ?? ctx.options.upscale
         : undefined);
+    const shouldResolveFinalUpscale =
+      rawFinalUpscale !== undefined ||
+      (upscaleStage === "final" && resolvedUpscalerEngine === "relayvsr");
+    const finalUpscaleConfig = shouldResolveFinalUpscale
+      ? resolveVideoUpscaleConfig({
+          videoUpscale: rawFinalUpscale,
+          videoUpscaler: resolvedUpscalerEngine,
+        })
+      : { engine: resolvedUpscalerEngine ?? "rtx", scale: undefined };
+    const finalUpscaleFactor = finalUpscaleConfig.scale;
     const finalVideoUpscaler =
       finalUpscaleFactor && finalUpscaleFactor > 1
         ? ctx.createVideoUpscaler()
@@ -2277,6 +2481,7 @@ export async function assembleDirectorOutputs(
         lensPass,
         finalUpscale: finalUpscaleFactor,
         videoUpscaler: finalVideoUpscaler,
+        videoUpscalerEngine: finalUpscaleConfig.engine,
       },
     );
   }

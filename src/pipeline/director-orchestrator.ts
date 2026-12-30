@@ -62,6 +62,7 @@ import {
   isVeoModel,
   VideoModel,
   VideoResolution,
+  VideoUpscalerEngine,
 } from "../types/video-model";
 import { ShotAssembler, LensPassPreset } from "../utils/shot-assembler";
 import { DirectorShotlistGenerator } from "./director-shotlist-generator";
@@ -487,6 +488,9 @@ export class DirectorOrchestrator {
         this.options.outputDir || "./output",
         "comfy_assets",
       ),
+      ...(this.options.videoUpscaler
+        ? { videoUpscaler: this.options.videoUpscaler }
+        : {}),
     });
   }
 
@@ -863,6 +867,7 @@ export class DirectorOrchestrator {
       shotId?: string;
       videoUpscale?: number;
       upscale?: number;
+      videoUpscaler?: VideoUpscalerEngine;
       upscaleStage?: "shot" | "final";
       previzVideo?: boolean;
     },
@@ -897,6 +902,7 @@ export class DirectorOrchestrator {
       skipAmbient?: boolean;
       lensPass?: LensPassPreset;
       finalUpscale?: number;
+      videoUpscaler?: VideoUpscalerEngine;
       upscaleStage?: "shot" | "final";
     },
   ): Promise<AtomicAssembleResult> {

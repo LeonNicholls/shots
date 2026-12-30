@@ -441,12 +441,19 @@ export class TrackedImageProvider implements ImageProvider {
 }
 
 export class TrackedVideoProvider implements VideoProvider {
+  upscaleVideo?: VideoProvider["upscaleVideo"];
+
   constructor(
     private inner: VideoProvider,
     private runContext: RunContext,
     private providerName: string = "gemini-video",
     private modelName: string = "veo-3.1",
-  ) {}
+  ) {
+    if (typeof inner.upscaleVideo === "function") {
+      this.upscaleVideo = (video, scale, options) =>
+        this.inner.upscaleVideo!(video, scale, options);
+    }
+  }
 
   async generateVideo(
     image: Buffer,

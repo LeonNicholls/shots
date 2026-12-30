@@ -1,5 +1,14 @@
 import { z } from 'zod';
 import type { LightingAnchor } from '../utils/lighting-harmonizer';
+import type { VideoUpscalerEngine } from './video-model';
+
+export interface VideoUpscaleOptions {
+  upscaler?: VideoUpscalerEngine;
+  workflowPath?: string;
+  timeout?: number;
+  outputFilename?: string;
+  seed?: number;
+}
 
 /**
  * Interface for LLM providers that can generate structured JSON objects.
@@ -214,8 +223,8 @@ export interface VideoProvider {
    */
   upscaleVideo?(
     video: string | Buffer,
-    scale: number,
-    options?: { workflowPath?: string; timeout?: number; outputFilename?: string }
+    scale?: number,
+    options?: VideoUpscaleOptions
   ): Promise<string>;
 
   /**

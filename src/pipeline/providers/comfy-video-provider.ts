@@ -5,7 +5,19 @@ import { promisify } from "node:util";
 import os from "node:os";
 import { ComfyClient } from "../../utils/comfy-client";
 import { getComfyWorkflowState, recordComfyWorkflow } from "../../utils/comfy-workflow-tracker";
-import { VideoProvider } from "../../types/providers";
+import { VideoProvider, VideoUpscaleOptions } from "../../types/providers";
+import {
+  RELAYVSR_MAX_DURATION_SEC,
+  RELAYVSR_SCALE,
+  VideoUpscalerEngine,
+  resolveVideoUpscaleConfig,
+} from "../../types/video-model";
+import {
+  computeBalancedChunkRanges,
+  probeVideoMetadata,
+  splitVideoIntoChunks,
+  stitchUpscaledChunks,
+} from "../../utils/video-upscale-utils";
 
 const execAsync = promisify(exec);
 
@@ -14,6 +26,12 @@ const execAsync = promisify(exec);
  * via `/free { unload_models: false }` before forcing a full model unload reboot.
  */
 export const LTX25_FULL_REBOOT_INTERVAL = 5;
+
+/**
+ * Maximum number of consecutive RelayVSR runs sharing resident ComfyUI model weights
+ * via `/free { unload_models: false }` before forcing a full model unload reboot.
+ */
+export const RELAYVSR_FULL_REBOOT_INTERVAL = 5;
 
 /**
  * Resizes an image buffer to exact width x height using FFmpeg Lanczos scaling.
@@ -141,6 +159,7 @@ export interface ComfyVideoProviderConfig {
   url: string;
   output_path: string;
   videoModel?: string;
+  videoUpscaler?: VideoUpscalerEngine;
 }
 
 /**
@@ -763,28 +782,44 @@ export class ComfyVideoProvider implements VideoProvider {
   }
 
   /**
-   * Upscales a video using ComfyUI RTX Video Super Resolution.
-   * Node 1: RTXVideoSuperResolution ("resize_type.scale": scale)
-   * Node 6: LoadVideo ("file": input_filename)
-   * Node 7: GetVideoComponents
-   * Node 8: CreateVideo
-   * Node 9: SaveVideo ("filename_prefix": "rtx_upscaled_video_ComfyUI")
+   * Upscales a video using ComfyUI RTX Video Super Resolution or RelayVSR (4x).
+   *
+   * RTX (`comfy/rtx_video_upscale.json`):
+   *   Node 1: RTXVideoSuperResolution ("resize_type.scale": scale)
+   *   Node 6: LoadVideo ("file": input_filename)
+   *   Node 9: SaveVideo ("filename_prefix": "rtx_upscaled_video_ComfyUI")
+   *
+   * RelayVSR (`comfy/relayvsr_video_upscale_x4.json`, fixed 4x, fps & audio passthrough, <= 15s per pass):
+   *   Node 1: LoadVideo ("file": input_filename)
+   *   Node 108:6: KSampler (optional "seed")
+   *   Node 106: SaveVideo ("filename_prefix": "RelayVSR")
+   *
+   * Videos longer than 15s passed to RelayVSR are automatically split into balanced frame-exact
+   * video-only chunks, upscaled sequentially while keeping model weights resident via `/free`,
+   * then stream-copy concatenated with the original untouched audio stream remuxed.
    *
    * @param videoInput Path to the input video file or Buffer containing video data.
-   * @param scale The multiplier to scale the video by (e.g. 2 for 2x).
+   * @param scale The multiplier to scale the video by (defaults to 4 for RelayVSR, 2 for RTX).
    * @param options Optional configuration overrides.
    * @returns Path to the upscaled video file on disk.
    */
   async upscaleVideo(
     videoInput: string | Buffer,
-    scale: number = 2,
-    options?: { workflowPath?: string; timeout?: number; outputFilename?: string }
+    scale?: number,
+    options?: VideoUpscaleOptions
   ): Promise<string> {
     if (!this.outputPath) {
       throw new Error('COMFYUI_OUTPUT_PATH is not configured.');
     }
 
-    if (scale <= 1) {
+    const engine: VideoUpscalerEngine = options?.upscaler ?? this.config.videoUpscaler ?? "rtx";
+    const resolved = resolveVideoUpscaleConfig({
+      videoUpscale: scale ?? (engine === "relayvsr" ? RELAYVSR_SCALE : 2),
+      videoUpscaler: engine,
+    });
+    const effectiveScale = resolved.scale ?? (engine === "relayvsr" ? RELAYVSR_SCALE : 2);
+
+    if (effectiveScale <= 1) {
       if (typeof videoInput === 'string') {
         return videoInput;
       }
@@ -794,6 +829,86 @@ export class ComfyVideoProvider implements VideoProvider {
       return tmpPath;
     }
 
+    if (engine === "relayvsr") {
+      let tempSourcePath: string | undefined;
+      let tempChunkDir: string | undefined;
+      try {
+        let sourcePath: string;
+        if (typeof videoInput === 'string') {
+          sourcePath = videoInput;
+        } else {
+          const tmpSuffix = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+          tempSourcePath = path.join(os.tmpdir(), `relayvsr_source_${tmpSuffix}.mp4`);
+          await fs.writeFile(tempSourcePath, videoInput);
+          sourcePath = tempSourcePath;
+        }
+
+        const meta = await probeVideoMetadata(sourcePath);
+        if (meta && meta.durationSec > RELAYVSR_MAX_DURATION_SEC) {
+          const chunks = computeBalancedChunkRanges(
+            meta.durationSec,
+            meta.nbFrames,
+            RELAYVSR_MAX_DURATION_SEC
+          );
+          console.log(
+            `✂️ Video duration (${meta.durationSec.toFixed(2)}s) exceeds RelayVSR ${RELAYVSR_MAX_DURATION_SEC}s limit; splitting into ${chunks.length} balanced chunks...`
+          );
+
+          const tmpSuffix = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+          tempChunkDir = path.join(os.tmpdir(), `relayvsr_chunks_${tmpSuffix}`);
+          const chunkPaths = await splitVideoIntoChunks(sourcePath, chunks, tempChunkDir);
+          const upscaledChunkPaths: string[] = [];
+
+          for (let i = 0; i < chunkPaths.length; i++) {
+            console.log(`🔍 Upscaling RelayVSR chunk ${i + 1}/${chunkPaths.length}...`);
+            const chunkOutName = `upscaled_chunk_${String(i).padStart(3, "0")}.mp4`;
+            const upscaledChunkPath = await this.runSingleUpscalePass(
+              chunkPaths[i],
+              "relayvsr",
+              RELAYVSR_SCALE,
+              options,
+              tempChunkDir,
+              chunkOutName
+            );
+            upscaledChunkPaths.push(upscaledChunkPath);
+          }
+
+          const localVideoPath = path.join(
+            this.outputPath,
+            options?.outputFilename || `RelayVSR_stitched_${tmpSuffix}.mp4`
+          );
+          await stitchUpscaledChunks(
+            upscaledChunkPaths,
+            sourcePath,
+            meta.hasAudio,
+            localVideoPath,
+            tempChunkDir
+          );
+          return localVideoPath;
+        }
+
+        return await this.runSingleUpscalePass(videoInput, "relayvsr", RELAYVSR_SCALE, options);
+      } finally {
+        if (tempChunkDir) {
+          await fs.rm(tempChunkDir, { recursive: true, force: true }).catch(() => {});
+        }
+        if (tempSourcePath) {
+          await fs.unlink(tempSourcePath).catch(() => {});
+        }
+      }
+    }
+
+    return this.runSingleUpscalePass(videoInput, "rtx", effectiveScale, options);
+  }
+
+  private async runSingleUpscalePass(
+    videoInput: string | Buffer,
+    engine: VideoUpscalerEngine,
+    scale: number,
+    options?: VideoUpscaleOptions,
+    outputDirOverride?: string,
+    outputFilenameOverride?: string
+  ): Promise<string> {
     const maxRetries = 2;
     let lastError: any;
 
@@ -803,9 +918,25 @@ export class ComfyVideoProvider implements VideoProvider {
           console.log(`  🔄 Retrying ComfyUI video upscaling (Attempt ${attempt}/${maxRetries})...`);
         }
 
-        // 0. Reboot ComfyUI to clear memory
-        await this.reboot();
-        recordComfyWorkflow(this.config.url, "rtx-upscale", true);
+        // 0. Clear ComfyUI memory (keep RelayVSR weights resident across consecutive runs/chunks up to interval)
+        if (engine === "relayvsr") {
+          const prevWorkflowState = getComfyWorkflowState(this.config.url);
+          const canReuseLoadedModels =
+            attempt === 1 &&
+            prevWorkflowState?.tag === "relayvsr-upscale" &&
+            prevWorkflowState.consecutiveCount < RELAYVSR_FULL_REBOOT_INTERVAL &&
+            typeof (this.client as any).freeCache === "function";
+          if (canReuseLoadedModels) {
+            await (this.client as any).freeCache();
+            recordComfyWorkflow(this.config.url, "relayvsr-upscale", false);
+          } else {
+            await this.reboot();
+            recordComfyWorkflow(this.config.url, "relayvsr-upscale", true);
+          }
+        } else {
+          await this.reboot();
+          recordComfyWorkflow(this.config.url, "rtx-upscale", true);
+        }
 
         let videoBuffer: Buffer;
         let ext = '.mp4';
@@ -824,17 +955,33 @@ export class ComfyVideoProvider implements VideoProvider {
         await this.client.uploadFile(videoBuffer, inputFilename);
 
         // 2. Load Workflow
-        const workflowPath = options?.workflowPath || path.resolve('comfy/rtx_video_upscale.json');
+        const defaultWorkflow =
+          engine === "relayvsr"
+            ? 'comfy/relayvsr_video_upscale_x4.json'
+            : 'comfy/rtx_video_upscale.json';
+        const workflowPath = options?.workflowPath || path.resolve(defaultWorkflow);
         const workflow = JSON.parse(await fs.readFile(workflowPath, 'utf-8'));
 
         // 3. Inject Parameters
-        // Node 1: RTXVideoSuperResolution
-        this.client.setNodeParameter(workflow, '1', 'resize_type.scale', scale);
+        if (engine === "relayvsr") {
+          // Node 1: LoadVideo
+          this.client.setNodeParameter(workflow, '1', 'file', inputFilename);
 
-        // Node 6: LoadVideo
-        this.client.setNodeParameter(workflow, '6', 'file', inputFilename);
+          // Node 108:6: KSampler (optional deterministic seed override)
+          if (typeof options?.seed === 'number' && workflow['108:6']) {
+            this.client.setNodeParameter(workflow, '108:6', 'seed', options.seed);
+          }
 
-        console.log(`🔍 Upscaling video with ComfyUI RTX Video Super Resolution (${scale}x)...`);
+          console.log(`🔍 Upscaling video with ComfyUI RelayVSR (4x)...`);
+        } else {
+          // Node 1: RTXVideoSuperResolution
+          this.client.setNodeParameter(workflow, '1', 'resize_type.scale', scale);
+
+          // Node 6: LoadVideo
+          this.client.setNodeParameter(workflow, '6', 'file', inputFilename);
+
+          console.log(`🔍 Upscaling video with ComfyUI RTX Video Super Resolution (${scale}x)...`);
+        }
 
         // 4. Queue Prompt
         const promptId = await this.client.queuePrompt(workflow);
@@ -848,6 +995,8 @@ export class ComfyVideoProvider implements VideoProvider {
         const outputs = history?.outputs || {};
 
         let videoFilename: string | undefined;
+        let videoSubfolder: string | undefined;
+        let videoType: string | undefined;
         for (const id of Object.keys(outputs).reverse()) {
           const nodeOutput = outputs[id];
           const files = nodeOutput.gifs || nodeOutput.videos || nodeOutput.images;
@@ -860,22 +1009,33 @@ export class ComfyVideoProvider implements VideoProvider {
             ) || files[0];
 
             videoFilename = videoFile.filename;
+            videoSubfolder = videoFile.subfolder;
+            videoType = videoFile.type;
             break;
           }
         }
 
         if (!videoFilename) {
           console.error('❌ ComfyUI History Outputs:', JSON.stringify(outputs, null, 2));
-          throw new Error('No video output found in ComfyUI history for RTX video upscale');
+          throw new Error(
+            engine === "relayvsr"
+              ? 'No video output found in ComfyUI history for RelayVSR video upscale'
+              : 'No video output found in ComfyUI history for RTX video upscale'
+          );
         }
 
-        // 7. Download upscaled video
+        // 7. Download upscaled video (preserve subfolder/type when present)
         console.log(`📥 Downloading upscaled video from ComfyUI: ${videoFilename}`);
-        const upscaledBuffer = await this.client.getFile(videoFilename);
+        const upscaledBuffer =
+          videoSubfolder || (videoType && videoType !== 'output')
+            ? await this.client.getFile(videoFilename, videoSubfolder || '', videoType || 'output')
+            : await this.client.getFile(videoFilename);
 
         // 8. Save to local output directory
-        const localVideoPath = path.join(this.outputPath, options?.outputFilename || videoFilename);
-        await fs.mkdir(this.outputPath, { recursive: true });
+        const targetDir = outputDirOverride || this.outputPath;
+        const targetFilename = outputFilenameOverride || options?.outputFilename || path.basename(videoFilename);
+        const localVideoPath = path.join(targetDir, targetFilename);
+        await fs.mkdir(targetDir, { recursive: true });
         await fs.writeFile(localVideoPath, upscaledBuffer);
 
         return localVideoPath;
@@ -883,6 +1043,9 @@ export class ComfyVideoProvider implements VideoProvider {
         lastError = error;
         console.warn(`    ⚠️ ComfyUI video upscaling failed on attempt ${attempt}: ${error instanceof Error ? error.message : error}`);
         if (attempt === maxRetries) {
+          if (engine === "relayvsr") {
+            recordComfyWorkflow(this.config.url, "unknown", true);
+          }
           throw error;
         }
         await new Promise(r => setTimeout(r, 10000));

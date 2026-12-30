@@ -14,6 +14,10 @@ import { FalVideoProvider } from "./pipeline/providers/fal-video-provider";
 import {
   VideoModel,
   VideoResolution,
+  VideoUpscalerEngine,
+  VALID_VIDEO_UPSCALERS,
+  isValidVideoUpscaler,
+  resolveVideoUpscaleConfig,
   isVeoModel,
   getVeoModelId,
   isGeminiOmniModel,
@@ -198,6 +202,31 @@ async function runDirectorCliAction(
   safeExit(0);
 }
 
+function parseVideoUpscaleCliOptions(
+  options: { videoUpscale?: number; upscale?: number; videoUpscaler?: string },
+  allowUpscaleAlias: boolean,
+): { videoUpscale?: number; videoUpscaler?: VideoUpscalerEngine } {
+  let explicitEngine: VideoUpscalerEngine | undefined;
+  if (options.videoUpscaler !== undefined) {
+    const raw = String(options.videoUpscaler).trim().toLowerCase();
+    if (!isValidVideoUpscaler(raw)) {
+      throw new Error(
+        `Invalid --video-upscaler "${options.videoUpscaler}". Valid engines: ${VALID_VIDEO_UPSCALERS.join(", ")}`,
+      );
+    }
+    explicitEngine = raw;
+  }
+  const resolved = resolveVideoUpscaleConfig({
+    videoUpscale: options.videoUpscale,
+    upscale: allowUpscaleAlias ? options.upscale : undefined,
+    videoUpscaler: explicitEngine,
+  });
+  return {
+    videoUpscale: resolved.scale,
+    videoUpscaler: explicitEngine,
+  };
+}
+
 const program = new Command();
 
 program
@@ -275,8 +304,12 @@ program
   )
   .option(
     "--video-upscale <scale>",
-    "Upscale factor for generated videos using local ComfyUI RTX Video Super Resolution (e.g., 2 for 2x)",
+    "Upscale factor for generated videos using ComfyUI (rtx: e.g. 2 for 2x; relayvsr: fixed 4x, <=15s per pass with auto-chunking)",
     (val) => parseFloat(val),
+  )
+  .option(
+    "--video-upscaler <engine>",
+    `Video upscaler engine: ${VALID_VIDEO_UPSCALERS.join(" or ")} (default: rtx)`,
   )
   .option(
     "--storyboard",
@@ -457,8 +490,13 @@ program
     // Validate video model and resolution combination
     const videoModel = options.videoModel as VideoModel;
     const videoResolution = options.videoResolution as VideoResolution;
+    let videoUpscaleConfig: {
+      videoUpscale?: number;
+      videoUpscaler?: VideoUpscalerEngine;
+    };
     try {
       validateModelResolution(videoModel, videoResolution);
+      videoUpscaleConfig = parseVideoUpscaleCliOptions(options, false);
     } catch (error) {
       console.error(`❌ ${error instanceof Error ? error.message : error}`);
       safeExit(1);
@@ -878,7 +916,10 @@ program
           contextual: !!options.contextual,
           resolution: imageResolution,
           upscale: options.upscale,
-          videoUpscale: options.videoUpscale,
+          videoUpscale: videoUpscaleConfig.videoUpscale,
+          ...(videoUpscaleConfig.videoUpscaler
+            ? { videoUpscaler: videoUpscaleConfig.videoUpscaler }
+            : {}),
           blockingMode: options.blockingMode,
           shotPipeline: options.shotPipeline,
           phases: options.phases,
@@ -1123,8 +1164,12 @@ program
   )
   .option(
     "--video-upscale <scale>",
-    "Upscale factor for generated videos using local ComfyUI RTX Video Super Resolution (e.g., 2 for 2x)",
+    "Upscale factor for generated videos using ComfyUI (rtx: e.g. 2 for 2x; relayvsr: fixed 4x, <=15s per pass with auto-chunking)",
     (val) => parseFloat(val),
+  )
+  .option(
+    "--video-upscaler <engine>",
+    `Video upscaler engine: ${VALID_VIDEO_UPSCALERS.join(" or ")} (default: rtx)`,
   )
   .option(
     "--storyboard",
@@ -1572,8 +1617,13 @@ program
     // Validate video model and resolution combination
     const videoModel = options.videoModel as VideoModel;
     const videoResolution = options.videoResolution as VideoResolution;
+    let regenVideoUpscaleConfig: {
+      videoUpscale?: number;
+      videoUpscaler?: VideoUpscalerEngine;
+    };
     try {
       validateModelResolution(videoModel, videoResolution);
+      regenVideoUpscaleConfig = parseVideoUpscaleCliOptions(options, false);
     } catch (error) {
       console.error(`❌ ${error instanceof Error ? error.message : error}`);
       safeExit(1);
@@ -1907,7 +1957,10 @@ program
           contextual: !!options.contextual,
           resolution: imageResolution,
           upscale: options.upscale,
-          videoUpscale: options.videoUpscale,
+          videoUpscale: regenVideoUpscaleConfig.videoUpscale,
+          ...(regenVideoUpscaleConfig.videoUpscaler
+            ? { videoUpscaler: regenVideoUpscaleConfig.videoUpscaler }
+            : {}),
           blockingMode: options.blockingMode,
           shotPipeline: options.shotPipeline,
           phases: options.phases,
@@ -3153,11 +3206,15 @@ addSeriesVaultOptions(
     )
     .option(
       "--video-upscale <scale>",
-      "Upscale factor for generated videos using local ComfyUI RTX Video Super Resolution (e.g., 2 for 2x)",
+      "Upscale factor for generated videos using ComfyUI (rtx: e.g. 2 for 2x; relayvsr: fixed 4x, <=15s per pass with auto-chunking)",
       (val) => parseFloat(val),
     )
     .option("--upscale <scale>", "Alias for --video-upscale", (val) =>
       parseFloat(val),
+    )
+    .option(
+      "--video-upscaler <engine>",
+      `Video upscaler engine: ${VALID_VIDEO_UPSCALERS.join(" or ")} (default: rtx)`,
     )
     .option(
       "--upscale-stage <stage>",
@@ -3251,6 +3308,7 @@ addSeriesVaultOptions(
         );
       }
       const lensPass: LensPassPreset = lensPassRaw;
+      const videoUpscaleConfig = parseVideoUpscaleCliOptions(options, true);
       const upscaleStage: "shot" | "final" =
         String(options.upscaleStage || "shot").trim().toLowerCase() === "final"
           ? "final"
@@ -3322,7 +3380,10 @@ addSeriesVaultOptions(
           silentVideoModel,
           silentVideoProvider,
           videoResolution,
-          videoUpscale: options.videoUpscale || options.upscale,
+          videoUpscale: videoUpscaleConfig.videoUpscale,
+          ...(videoUpscaleConfig.videoUpscaler
+            ? { videoUpscaler: videoUpscaleConfig.videoUpscaler }
+            : {}),
           upscaleStage,
           lensPass,
           exportPrevizVideo: Boolean(options.previzVideo),
@@ -3361,7 +3422,10 @@ addSeriesVaultOptions(
       );
       const motionOpts = {
         shotId: options.shot || options.shots,
-        videoUpscale: options.videoUpscale || options.upscale,
+        videoUpscale: videoUpscaleConfig.videoUpscale,
+        ...(videoUpscaleConfig.videoUpscaler
+          ? { videoUpscaler: videoUpscaleConfig.videoUpscaler }
+          : {}),
         upscaleStage,
         lensPass,
         previzVideo: Boolean(options.previzVideo),
@@ -4245,9 +4309,17 @@ addSeriesVaultOptions(
     )
     .option("--cutaway-video-model <model>", "Alias for --silent-video-model")
     .option("--video-resolution <res>", "Video output resolution", "720p")
-    .option("--video-upscale <scale>", "Upscale factor", (v) => parseFloat(v))
+    .option(
+      "--video-upscale <scale>",
+      "Upscale factor (rtx: e.g. 2 for 2x; relayvsr: fixed 4x, <=15s per pass)",
+      (v) => parseFloat(v),
+    )
     .option("--upscale <scale>", "Alias for --video-upscale", (v) =>
       parseFloat(v),
+    )
+    .option(
+      "--video-upscaler <engine>",
+      `Video upscaler engine: ${VALID_VIDEO_UPSCALERS.join(" or ")} (default: rtx)`,
     )
     .option(
       "--upscale-stage <stage>",
@@ -4292,6 +4364,7 @@ addSeriesVaultOptions(
         );
       }
       const lensPass: LensPassPreset = lensPassRaw;
+      const videoUpscaleConfig = parseVideoUpscaleCliOptions(options, true);
       const upscaleStage: "shot" | "final" =
         String(options.upscaleStage || "shot").trim().toLowerCase() === "final"
           ? "final"
@@ -4343,7 +4416,10 @@ addSeriesVaultOptions(
           silentVideoModel,
           silentVideoProvider,
           videoResolution,
-          videoUpscale: options.videoUpscale || options.upscale,
+          videoUpscale: videoUpscaleConfig.videoUpscale,
+          ...(videoUpscaleConfig.videoUpscaler
+            ? { videoUpscaler: videoUpscaleConfig.videoUpscaler }
+            : {}),
           upscaleStage,
           lensPass,
           exportPrevizVideo: Boolean(options.previzVideo),
@@ -4362,7 +4438,10 @@ addSeriesVaultOptions(
       );
       const res = await orchestrator.generateVideoOnly(sequence, manifest, {
         shotId: options.shot || options.shots,
-        videoUpscale: options.videoUpscale || options.upscale,
+        videoUpscale: videoUpscaleConfig.videoUpscale,
+        ...(videoUpscaleConfig.videoUpscaler
+          ? { videoUpscaler: videoUpscaleConfig.videoUpscaler }
+          : {}),
         upscaleStage,
         previzVideo: Boolean(options.previzVideo),
       });
@@ -4484,6 +4563,19 @@ directorCmd
   .option("--shots <ids>", "Alias for --shot")
   .option("--skip-ambient", "Skip ambient audio mixing", false)
   .option(
+    "--video-upscale <scale>",
+    "Upscale factor for final movie via ComfyUI (rtx: e.g. 2 for 2x; relayvsr: fixed 4x, <=15s per pass with shot-boundary batching)",
+    (v) => parseFloat(v),
+  )
+  .option("--upscale <scale>", "Alias for --video-upscale", (v) =>
+    parseFloat(v),
+  )
+  .option(
+    "--video-upscaler <engine>",
+    `Video upscaler engine: ${VALID_VIDEO_UPSCALERS.join(" or ")} (default: rtx)`,
+  )
+  .option("--comfy-url <url>", "ComfyUI URL for upscaling", "http://localhost:8188")
+  .option(
     "--lens-pass <preset>",
     `Unified finishing optical lens pass on final movie (${VALID_LENS_PASS_PRESETS.join(", ")})`,
     "none",
@@ -4506,6 +4598,7 @@ directorCmd
           );
         }
         const lensPass: LensPassPreset = lensPassRaw;
+        const videoUpscaleConfig = parseVideoUpscaleCliOptions(options, true);
         const orchestrator = new DirectorOrchestrator(
           {} as any,
           undefined,
@@ -4516,6 +4609,12 @@ directorCmd
             movieId: options.movieId,
             skipAmbient: options.skipAmbient,
             lensPass,
+            comfyUrl: options.comfyUrl,
+            upscaleStage: "final",
+            videoUpscale: videoUpscaleConfig.videoUpscale,
+            ...(videoUpscaleConfig.videoUpscaler
+              ? { videoUpscaler: videoUpscaleConfig.videoUpscaler }
+              : {}),
           },
         );
         const { sequence, manifest } = await loadDirectorSequenceAndManifest(
@@ -4527,6 +4626,11 @@ directorCmd
           assembleMovie: options.assembleMovie,
           skipAmbient: options.skipAmbient,
           lensPass,
+          upscaleStage: "final",
+          finalUpscale: videoUpscaleConfig.videoUpscale,
+          ...(videoUpscaleConfig.videoUpscaler
+            ? { videoUpscaler: videoUpscaleConfig.videoUpscaler }
+            : {}),
         });
         const allFailed =
           res.failed_shots.length > 0 && res.assembled_shots.length === 0;

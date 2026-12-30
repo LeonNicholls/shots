@@ -1,13 +1,23 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { ComfyVideoProvider, getLTX25Dimensions, sanitizeZeroHumanPromptForDistilledCFG1, rewriteNegatedLensGazeForCFG1, LTX25_FULL_REBOOT_INTERVAL } from "../src/pipeline/providers/comfy-video-provider";
+import { ComfyVideoProvider, getLTX25Dimensions, sanitizeZeroHumanPromptForDistilledCFG1, rewriteNegatedLensGazeForCFG1, LTX25_FULL_REBOOT_INTERVAL, RELAYVSR_FULL_REBOOT_INTERVAL } from "../src/pipeline/providers/comfy-video-provider";
 import { sanitizeZeroCharacterPropActionText } from "../src/pipeline/director-orchestrator";
 import { ComfyClient } from "../src/utils/comfy-client";
 import { recordComfyWorkflow, resetComfyWorkflowTracker } from "../src/utils/comfy-workflow-tracker";
+import * as videoUpscaleUtils from "../src/utils/video-upscale-utils";
 import fs from "node:fs/promises";
 import path from "node:path";
 
 vi.mock("../src/utils/comfy-client");
 vi.mock("node:fs/promises");
+vi.mock("../src/utils/video-upscale-utils", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../src/utils/video-upscale-utils")>();
+  return {
+    ...actual,
+    probeVideoMetadata: vi.fn(),
+    splitVideoIntoChunks: vi.fn(),
+    stitchUpscaledChunks: vi.fn(),
+  };
+});
 
 describe("ComfyVideoProvider", () => {
   let provider: ComfyVideoProvider;
@@ -747,6 +757,145 @@ describe("ComfyVideoProvider", () => {
     it("should throw error if output path is missing", async () => {
       const invalidProvider = new ComfyVideoProvider({ url: "http://localhost:8188" } as any);
       await expect(invalidProvider.upscaleVideo("/tmp/test.mp4", 2)).rejects.toThrow("COMFYUI_OUTPUT_PATH");
+    });
+
+    describe("RelayVSR x4 workflow", () => {
+      beforeEach(() => {
+        (fs.rm as any).mockResolvedValue(undefined);
+        (fs.unlink as any).mockResolvedValue(undefined);
+        (fs.readFile as any).mockImplementation((filePath: string) => {
+          if (filePath.includes("relayvsr_video_upscale_x4.json")) {
+            return Promise.resolve(JSON.stringify({
+              "1": { inputs: { file: "input.mp4" } },
+              "106": { inputs: { filename_prefix: "RelayVSR", video: ["108:105", 0] } },
+              "108:6": { inputs: { seed: 42 } },
+            }));
+          }
+          return Promise.resolve(Buffer.from("raw-video-file-content"));
+        });
+        mockClient.getHistory.mockResolvedValue({
+          outputs: {
+            "106": {
+              videos: [{ filename: "RelayVSR_00001_.mp4", subfolder: "", type: "output" }],
+            },
+          },
+        });
+        (videoUpscaleUtils.probeVideoMetadata as any).mockResolvedValue({
+          durationSec: 8.5,
+          fps: 24,
+          nbFrames: 204,
+          hasAudio: true,
+        });
+      });
+
+      it("should upscale <= 15s videos in a single RelayVSR pass, defaulting scale to 4 and reusing weights", async () => {
+        const videoPath = "/tmp/short.mp4";
+        const firstPath = await provider.upscaleVideo(videoPath, undefined, { upscaler: "relayvsr" });
+        const secondPath = await provider.upscaleVideo(videoPath, undefined, { upscaler: "relayvsr", seed: 1234 });
+
+        expect(firstPath).toBe(path.join("/tmp/comfy-video-output", "RelayVSR_00001_.mp4"));
+        expect(secondPath).toBe(path.join("/tmp/comfy-video-output", "RelayVSR_00001_.mp4"));
+        expect(mockClient.reboot).toHaveBeenCalledTimes(1);
+        expect(mockClient.freeCache).toHaveBeenCalledTimes(1);
+        expect(mockClient.setNodeParameter).toHaveBeenCalledWith(
+          expect.anything(),
+          "1",
+          "file",
+          expect.stringMatching(/^upscale_video_input_.*\.mp4$/)
+        );
+        expect(mockClient.setNodeParameter).not.toHaveBeenCalledWith(
+          expect.anything(),
+          "1",
+          "resize_type.scale",
+          expect.anything()
+        );
+        expect(mockClient.setNodeParameter).toHaveBeenCalledWith(
+          expect.anything(),
+          "108:6",
+          "seed",
+          1234
+        );
+        expect(mockClient.getFile).toHaveBeenCalledWith("RelayVSR_00001_.mp4");
+        expect(videoUpscaleUtils.splitVideoIntoChunks).not.toHaveBeenCalled();
+        expect(videoUpscaleUtils.stitchUpscaledChunks).not.toHaveBeenCalled();
+      });
+
+      it("should pass subfolder and type to getFile when ComfyUI returns nested output", async () => {
+        mockClient.getHistory.mockResolvedValueOnce({
+          outputs: {
+            "106": {
+              videos: [{ filename: "RelayVSR_00002_.mp4", subfolder: "video", type: "output" }],
+            },
+          },
+        });
+        const resultPath = await provider.upscaleVideo("/tmp/short.mp4", 4, { upscaler: "relayvsr" });
+        expect(mockClient.getFile).toHaveBeenCalledWith("RelayVSR_00002_.mp4", "video", "output");
+        expect(resultPath).toBe(path.join("/tmp/comfy-video-output", "RelayVSR_00002_.mp4"));
+      });
+
+      it("should split, sequentially upscale with resident weights, stitch with original audio, and clean up for > 15s videos", async () => {
+        (videoUpscaleUtils.probeVideoMetadata as any).mockResolvedValueOnce({
+          durationSec: 35,
+          fps: 24,
+          nbFrames: 840,
+          hasAudio: true,
+        });
+        (videoUpscaleUtils.splitVideoIntoChunks as any).mockResolvedValueOnce([
+          "/tmp/chunk_000.mp4",
+          "/tmp/chunk_001.mp4",
+          "/tmp/chunk_002.mp4",
+        ]);
+        (videoUpscaleUtils.stitchUpscaledChunks as any).mockResolvedValueOnce(
+          path.join("/tmp/comfy-video-output", "stitched.mp4")
+        );
+
+        const resultPath = await provider.upscaleVideo("/tmp/long_35s.mp4", undefined, {
+          upscaler: "relayvsr",
+          outputFilename: "stitched.mp4",
+        });
+
+        expect(resultPath).toBe(path.join("/tmp/comfy-video-output", "stitched.mp4"));
+        expect(videoUpscaleUtils.splitVideoIntoChunks).toHaveBeenCalledTimes(1);
+        expect(mockClient.reboot).toHaveBeenCalledTimes(1);
+        expect(mockClient.freeCache).toHaveBeenCalledTimes(2);
+        expect(videoUpscaleUtils.stitchUpscaledChunks).toHaveBeenCalledWith(
+          expect.arrayContaining([expect.stringContaining("upscaled_chunk_000.mp4")]),
+          "/tmp/long_35s.mp4",
+          true,
+          path.join("/tmp/comfy-video-output", "stitched.mp4"),
+          expect.stringContaining("relayvsr_chunks_")
+        );
+        expect(fs.rm).toHaveBeenCalledWith(
+          expect.stringContaining("relayvsr_chunks_"),
+          { recursive: true, force: true }
+        );
+        expect(RELAYVSR_FULL_REBOOT_INTERVAL).toBe(5);
+      });
+
+      it("should reject non-4x scale > 1 and pass through scale <= 1", async () => {
+        await expect(
+          provider.upscaleVideo("/tmp/short.mp4", 2, { upscaler: "relayvsr" })
+        ).rejects.toThrow(/exact 4x/i);
+
+        const passThrough = await provider.upscaleVideo("/tmp/short.mp4", 1, { upscaler: "relayvsr" });
+        expect(passThrough).toBe("/tmp/short.mp4");
+        expect(mockClient.queuePrompt).not.toHaveBeenCalled();
+      });
+
+      it("should reboot and reset workflow tag on retry/terminal failure", async () => {
+        mockClient.queuePrompt
+          .mockRejectedValueOnce(new Error("Transient OOM"))
+          .mockResolvedValueOnce("test-prompt-id");
+
+        vi.useFakeTimers();
+        const promise = provider.upscaleVideo("/tmp/short.mp4", 4, { upscaler: "relayvsr" });
+        await vi.advanceTimersByTimeAsync(10000);
+        await promise;
+        vi.useRealTimers();
+
+        expect(mockClient.reboot).toHaveBeenCalledTimes(2);
+        expect(mockClient.freeCache).not.toHaveBeenCalled();
+      });
     });
   });
 });

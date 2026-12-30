@@ -31,7 +31,7 @@ import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
 import { PromptSanitizer } from '../utils/prompt-sanitizer';
 import { PromptOptimizer } from './prompt-optimizer';
-import { VideoModel, isVeoModel, isGeminiOmniModel, isMiniMaxH3Model, isLTX25Model } from '../types/video-model';
+import { VideoModel, VideoUpscalerEngine, isVeoModel, isGeminiOmniModel, isMiniMaxH3Model, isLTX25Model, resolveVideoUpscaleConfig } from '../types/video-model';
 import { ImageModel } from '../types/image-model';
 
 const execPromise = promisify(exec);
@@ -2299,7 +2299,7 @@ Lighting & Style: Uniform 5600K studio softbox illumination, balanced depth of f
   /**
    * Phase 4: Shot Generation
    */
-  async generateShots(sequence: MovieSequence, options?: { imagesOnly?: boolean, blockingOnly?: boolean, locationsOnly?: boolean, noBlockingDiagrams?: boolean, contextual?: boolean, resolution?: string, storyboard?: boolean, mannequinEdit?: boolean, renderEngine?: string, skipAmbient?: boolean, blockingMode?: string, variations?: number, videoType?: VideoType, videoModel?: VideoModel, videoResolution?: string }): Promise<void> {
+  async generateShots(sequence: MovieSequence, options?: { imagesOnly?: boolean, blockingOnly?: boolean, locationsOnly?: boolean, noBlockingDiagrams?: boolean, contextual?: boolean, resolution?: string, storyboard?: boolean, mannequinEdit?: boolean, renderEngine?: string, skipAmbient?: boolean, blockingMode?: string, variations?: number, videoType?: VideoType, videoModel?: VideoModel, videoResolution?: string, videoUpscale?: number, videoUpscaler?: VideoUpscalerEngine }): Promise<void> {
     if (options?.locationsOnly) {
       console.log('🎥 Skipping Phase 4: Shot Generation (Location Mode)');
       return;
@@ -4578,7 +4578,7 @@ STRICT REQUIREMENT: The dialogue must be spoken at a natural pace. Maintain real
     }
   }
 
-  private async processShotMedia(shot: MovieShot, scene: MovieScene, sequence: MovieSequence, buffer: Buffer, options?: { imagesOnly?: boolean, storyboard?: boolean, videoModel?: VideoModel, videoResolution?: string, mannequinEdit?: boolean, skipAmbient?: boolean, videoType?: VideoType }): Promise<void> {
+  private async processShotMedia(shot: MovieShot, scene: MovieScene, sequence: MovieSequence, buffer: Buffer, options?: { imagesOnly?: boolean, storyboard?: boolean, videoModel?: VideoModel, videoResolution?: string, videoUpscale?: number, videoUpscaler?: VideoUpscalerEngine, mannequinEdit?: boolean, skipAmbient?: boolean, videoType?: VideoType }): Promise<void> {
     const movieDir = path.join(this.outputBaseDir, sequence.movie_id);
     const shotDir = path.join(movieDir, 'vault', 'shots', scene.scene_id, shot.shot_id);
     if (!this.vaultManager) throw new Error('VaultManager not initialized');
@@ -4766,9 +4766,16 @@ STRICT REQUIREMENT: The dialogue must be spoken at a natural pace. Maintain real
       }
 
       let tempVideoPath = await this.videoProvider.generateVideo(buffer, videoPrompt, videoOptions);
-      if (options?.videoUpscale && options.videoUpscale > 1 && this.videoProvider.upscaleVideo) {
-        console.log(`    🔍 Upscaling video for ${shot.shot_id} (${options.videoUpscale}x via ComfyUI RTX Video Super Resolution)...`);
-        tempVideoPath = await this.videoProvider.upscaleVideo(tempVideoPath, options.videoUpscale);
+      const upscaleConfig = resolveVideoUpscaleConfig({
+        videoUpscale: options?.videoUpscale,
+        videoUpscaler: options?.videoUpscaler,
+      });
+      if (upscaleConfig.scale && upscaleConfig.scale > 1 && this.videoProvider.upscaleVideo) {
+        const engineLabel = upscaleConfig.engine === 'relayvsr' ? 'RelayVSR x4' : `RTX Video Super Resolution ${upscaleConfig.scale}x`;
+        console.log(`    🔍 Upscaling video for ${shot.shot_id} (${engineLabel} via ComfyUI)...`);
+        tempVideoPath = upscaleConfig.engine === 'relayvsr'
+          ? await this.videoProvider.upscaleVideo(tempVideoPath, upscaleConfig.scale, { upscaler: 'relayvsr' })
+          : await this.videoProvider.upscaleVideo(tempVideoPath, upscaleConfig.scale);
       }
       const finalVideoPath = path.join(shotDir, path.basename(tempVideoPath));
       await fs.rename(tempVideoPath, finalVideoPath);

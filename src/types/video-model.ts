@@ -167,3 +167,45 @@ export function getVideoDimensions(resolution?: VideoResolution | string, isPort
     }
   }
 }
+
+export type VideoUpscalerEngine = "rtx" | "relayvsr";
+
+export const VALID_VIDEO_UPSCALERS: readonly VideoUpscalerEngine[] = [
+  "rtx",
+  "relayvsr",
+];
+
+export const RELAYVSR_SCALE = 4;
+export const RELAYVSR_MAX_DURATION_SEC = 15;
+
+export function isValidVideoUpscaler(
+  value: string,
+): value is VideoUpscalerEngine {
+  return (VALID_VIDEO_UPSCALERS as readonly string[]).includes(value);
+}
+
+export function resolveVideoUpscaleConfig(options: {
+  videoUpscale?: number;
+  upscale?: number;
+  videoUpscaler?: VideoUpscalerEngine;
+}): { engine: VideoUpscalerEngine; scale?: number } {
+  const engine: VideoUpscalerEngine = options.videoUpscaler ?? "rtx";
+  const explicitScale = options.videoUpscale ?? options.upscale;
+
+  if (engine === "relayvsr") {
+    if (explicitScale === undefined) {
+      return { engine: "relayvsr", scale: RELAYVSR_SCALE };
+    }
+    if (explicitScale <= 1) {
+      return { engine: "relayvsr", scale: explicitScale };
+    }
+    if (explicitScale !== RELAYVSR_SCALE) {
+      throw new Error(
+        `RelayVSR only supports exact 4x video upscaling (got ${explicitScale}x). Omit --video-upscale, pass --video-upscale 4, or use --video-upscaler rtx for arbitrary scale factors.`,
+      );
+    }
+    return { engine: "relayvsr", scale: RELAYVSR_SCALE };
+  }
+
+  return { engine: "rtx", scale: explicitScale };
+}

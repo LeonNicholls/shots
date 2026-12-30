@@ -7,7 +7,11 @@ import {
   VideoProvider,
 } from "../../types/providers";
 import { DirectorSequence } from "../../schemas/director-sequence";
-import { VideoModel, VideoResolution } from "../../types/video-model";
+import {
+  VideoModel,
+  VideoResolution,
+  VideoUpscalerEngine,
+} from "../../types/video-model";
 import { ShotAssembler, LensPassPreset } from "../../utils/shot-assembler";
 import { DirectorShotlistGenerator } from "../director-shotlist-generator";
 import { PromptOptimizer } from "../prompt-optimizer";
@@ -28,6 +32,7 @@ export interface DirectorOrchestratorOptions {
   resolution?: string;
   upscale?: number;
   videoUpscale?: number;
+  videoUpscaler?: VideoUpscalerEngine;
   upscaleStage?: "shot" | "final";
   lensPass?: LensPassPreset;
   exportPrevizVideo?: boolean;
