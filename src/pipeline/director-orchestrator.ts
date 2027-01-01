@@ -41,7 +41,10 @@ function detectLlmProviderName(
 import { OmniFlashProvider } from "../pipelines/blender3d/providers/omni-flash-provider";
 import { VeoProvider } from "../pipelines/blender3d/providers/veo-provider";
 import { DirectorSequence } from "../schemas/director-sequence";
-import { DirectorStatusReport } from "../schemas/director-tool-output";
+import {
+  DirectorQaReport,
+  DirectorStatusReport,
+} from "../schemas/director-tool-output";
 import { RenderManifest } from "../schemas/render-manifest";
 import {
   getImageModelId,
@@ -65,6 +68,7 @@ import {
   VideoUpscalerEngine,
 } from "../types/video-model";
 import { ShotAssembler, LensPassPreset } from "../utils/shot-assembler";
+import type { DeflickerMode } from "../utils/video-finishing";
 import { DirectorShotlistGenerator } from "./director-shotlist-generator";
 import {
   generateRenderPreviewHtml as runGenerateRenderPreviewHtml,
@@ -109,6 +113,10 @@ import {
   type GenerateSoundOptions,
   type GenerateSoundResult,
 } from "./director/sound-stage";
+import {
+  runDirectorQa,
+  type RunDirectorQaOptions,
+} from "./director/qa-stage";
 import {
   DirectorShotPatch,
   patchDirectorShot,
@@ -956,6 +964,13 @@ export class DirectorOrchestrator {
       videoUpscaler?: VideoUpscalerEngine;
       upscaleStage?: "shot" | "final";
       autoTrim?: boolean;
+      levelDialogue?: boolean;
+      masterAudio?: boolean;
+      targetLufs?: number;
+      ceilingDbtp?: number;
+      deflicker?: DeflickerMode;
+      matchShots?: boolean;
+      matchShotsStrength?: number;
     },
   ): Promise<AtomicAssembleResult> {
     return assembleDirectorOutputs(
@@ -964,5 +979,14 @@ export class DirectorOrchestrator {
       manifest,
       options,
     );
+  }
+
+  async runQa(
+    options: Omit<RunDirectorQaOptions, "outputDir">,
+  ): Promise<DirectorQaReport> {
+    return runDirectorQa({
+      ...options,
+      outputDir: this.options.outputDir || "./output",
+    });
   }
 }

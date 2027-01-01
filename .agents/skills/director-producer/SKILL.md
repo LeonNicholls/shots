@@ -31,7 +31,9 @@ Drive the Shots `director` pipeline as an explicit stage-gate producer over dete
    - Standard run: `npx tsx src/cli.ts director motion --movie-id <id> --video-model gemini-omni-1.2-flash --silent-video-model ltx-2.5 --video-resolution 360p --video-upscale 2 --upscale-stage final --lens-pass 35mm_subtle [--previz-video] --json`
    - Granular repair: use `director video --shot <id> --json`, `director audio --shot <id> --json`, and `director assemble --movie-id <id> --lens-pass 35mm_subtle --json`.
 7. **Rough-Cut Edit & NLE Export**
-   - `npx tsx src/cli.ts director edit --movie-id <id> --json`
+   - `npx tsx src/cli.ts director edit --movie-id <id> [--lens-pass 35mm_subtle] [--deflicker auto] --json`
+8. **Zero-LLM Delivery Signal QA Gate**
+   - `npx tsx src/cli.ts director qa --movie-id <id> --target all --json` (verifies black dropouts, freezes, pops, shimmer, intra-scene cut seams, BT.709 color tags, A/V drift, BS.1770-4 LUFS/dBTP, clicks, chops, and HF-floor steps; writes `qa_report.json`).
 
 ## Cost & Routing Rules
 

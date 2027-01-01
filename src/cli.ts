@@ -38,6 +38,11 @@ import {
   isValidLensPassPreset,
 } from "./utils/shot-assembler";
 import {
+  VALID_DEFLICKER_MODES,
+  isValidDeflickerMode,
+  type DeflickerMode,
+} from "./utils/video-finishing";
+import {
   DEFAULT_MUSIC_MODEL,
   DEFAULT_SFX_MODEL,
   VALID_MUSIC_MODELS,
@@ -3312,6 +3317,23 @@ addSeriesVaultOptions(
       "--no-assemble-movie",
       "Skip full-movie final_movie.mp4 concatenation when regenerating a single --shot",
     )
+    .option("--no-level-dialogue", "Disable per-clip active-RMS dialogue leveling (-18 dBFS)")
+    .option("--no-master-audio", "Disable final two-pass BS.1770-4 audio mastering")
+    .option("--target-lufs <db>", "Integrated loudness target in LUFS (default -16.5)", parseFloat, -16.5)
+    .option("--ceiling-dbtp <db>", "True-peak ceiling in dBTP (default -1.6)", parseFloat, -1.6)
+    .option(
+      "--deflicker <mode>",
+      `Cut-aware per-shot FFmpeg deflicker mode (${VALID_DEFLICKER_MODES.join("|")})`,
+      "auto",
+    )
+    .option("--no-match-shots", "Disable per-scene post-video exposure/WB shot matching")
+    .option(
+      "--match-shots-strength <n>",
+      "Strength for per-scene shot color matching (0..1)",
+      parseFloat,
+      0.75,
+    )
+    .option("--no-video-signal-qa", "Disable deterministic pre-VLM video signal QA gate")
     .option("--json", "Emit structured JSON output on stdout", false),
 ).action(async (options) => {
   await runDirectorCliAction(
@@ -3440,6 +3462,28 @@ addSeriesVaultOptions(
           tagMode,
           ...(options.tableRead ? { tableReadPath: options.tableRead } : {}),
           autoTrim: options.autoTrim !== false,
+          levelDialogue: options.levelDialogue !== false,
+          masterAudio: options.masterAudio !== false,
+          ...(typeof options.targetLufs === "number" && Number.isFinite(options.targetLufs)
+            ? { targetLufs: options.targetLufs }
+            : {}),
+          ...(typeof options.ceilingDbtp === "number" && Number.isFinite(options.ceilingDbtp)
+            ? { ceilingDbtp: options.ceilingDbtp }
+            : {}),
+          deflicker: (() => {
+            const raw = String(options.deflicker || "auto").trim().toLowerCase();
+            if (!isValidDeflickerMode(raw)) {
+              throw new Error(
+                `Invalid --deflicker mode "${options.deflicker}". Valid modes: ${VALID_DEFLICKER_MODES.join(", ")}`,
+              );
+            }
+            return raw as DeflickerMode;
+          })(),
+          matchShots: options.matchShots !== false,
+          ...(typeof options.matchShotsStrength === "number" && Number.isFinite(options.matchShotsStrength)
+            ? { matchShotsStrength: options.matchShotsStrength }
+            : {}),
+          videoSignalQa: options.videoSignalQa !== false,
           minPriority: options.priority as
             | "must"
             | "should"
@@ -3463,6 +3507,20 @@ addSeriesVaultOptions(
         previzVideo: Boolean(options.previzVideo),
         assembleMovie: options.assembleMovie,
         tagMode,
+        levelDialogue: options.levelDialogue !== false,
+        masterAudio: options.masterAudio !== false,
+        ...(typeof options.targetLufs === "number" && Number.isFinite(options.targetLufs)
+          ? { targetLufs: options.targetLufs }
+          : {}),
+        ...(typeof options.ceilingDbtp === "number" && Number.isFinite(options.ceilingDbtp)
+          ? { ceilingDbtp: options.ceilingDbtp }
+          : {}),
+        deflicker: String(options.deflicker || "auto").trim().toLowerCase() as DeflickerMode,
+        matchShots: options.matchShots !== false,
+        ...(typeof options.matchShotsStrength === "number" && Number.isFinite(options.matchShotsStrength)
+          ? { matchShotsStrength: options.matchShotsStrength }
+          : {}),
+        videoSignalQa: options.videoSignalQa !== false,
         ...(options.tableRead ? { tableReadPath: options.tableRead } : {}),
       };
 
@@ -3744,6 +3802,26 @@ addSeriesVaultOptions(
     .option("--music-volume <vol>", "Playback volume multiplier for scene score (default 0.30)", parseFloat)
     .option("--no-duck-music", "Disable sidechain ducking of music under dialogue/SFX")
     .option(
+      "--lens-pass <preset>",
+      `Unified finishing optical lens pass applied in the single segment encode (${VALID_LENS_PASS_PRESETS.join(", ")})`,
+      "none",
+    )
+    .option(
+      "--deflicker <mode>",
+      `Cut-aware per-shot FFmpeg deflicker mode (${VALID_DEFLICKER_MODES.join("|")})`,
+      "auto",
+    )
+    .option("--no-match-shots", "Disable per-scene exposure/WB shot matching")
+    .option(
+      "--match-shots-strength <n>",
+      "Strength for per-scene shot color matching (0..1)",
+      parseFloat,
+      0.75,
+    )
+    .option("--no-master-audio", "Disable final two-pass BS.1770-4 audio mastering")
+    .option("--target-lufs <db>", "Integrated loudness target in LUFS (default -16.5)", parseFloat, -16.5)
+    .option("--ceiling-dbtp <db>", "True-peak ceiling in dBTP (default -1.6)", parseFloat, -1.6)
+    .option(
       "--dry-run",
       "Compute multi-track EDL, OTIO, and FCPXML without rendering edited_movie.mp4",
       false,
@@ -3755,6 +3833,18 @@ addSeriesVaultOptions(
     options.movieId,
     Boolean(options.json),
     async () => {
+      const lensPassRaw = String(options.lensPass || "none").trim();
+      if (!isValidLensPassPreset(lensPassRaw)) {
+        throw new Error(
+          `Invalid --lens-pass preset "${lensPassRaw}". Valid presets: ${VALID_LENS_PASS_PRESETS.join(", ")}`,
+        );
+      }
+      const deflickerRaw = String(options.deflicker || "auto").trim().toLowerCase();
+      if (!isValidDeflickerMode(deflickerRaw)) {
+        throw new Error(
+          `Invalid --deflicker mode "${options.deflicker}". Valid modes: ${VALID_DEFLICKER_MODES.join(", ")}`,
+        );
+      }
       const dirPath = path.join(options.output, options.movieId, "director");
       const sequencePath = path.join(dirPath, "director_sequence.json");
       const manifestPath = path.join(dirPath, "render_manifest.json");
@@ -3791,6 +3881,19 @@ addSeriesVaultOptions(
           ? { musicVolume: options.musicVolume }
           : {}),
         duckMusic: options.duckMusic !== false,
+        lensPass: lensPassRaw as LensPassPreset,
+        deflicker: deflickerRaw as DeflickerMode,
+        matchShots: options.matchShots !== false,
+        ...(typeof options.matchShotsStrength === "number" && Number.isFinite(options.matchShotsStrength)
+          ? { matchShotsStrength: options.matchShotsStrength }
+          : {}),
+        masterAudio: options.masterAudio !== false,
+        ...(typeof options.targetLufs === "number" && Number.isFinite(options.targetLufs)
+          ? { targetLufs: options.targetLufs }
+          : {}),
+        ...(typeof options.ceilingDbtp === "number" && Number.isFinite(options.ceilingDbtp)
+          ? { ceilingDbtp: options.ceilingDbtp }
+          : {}),
         dryRun: options.dryRun,
       });
 
@@ -4774,6 +4877,22 @@ directorCmd
   .option("--skip-room-tone", "Skip mixing scene room tone from audio/sound_manifest.json", false)
   .option("--music-volume <vol>", "Playback volume multiplier for scene score (default 0.30)", parseFloat)
   .option("--no-duck-music", "Disable sidechain ducking of music under dialogue/SFX")
+  .option("--no-level-dialogue", "Disable per-clip active-RMS dialogue leveling (-18 dBFS)")
+  .option("--no-master-audio", "Disable final two-pass BS.1770-4 audio mastering")
+  .option("--target-lufs <db>", "Integrated loudness target in LUFS (default -16.5)", parseFloat, -16.5)
+  .option("--ceiling-dbtp <db>", "True-peak ceiling in dBTP (default -1.6)", parseFloat, -1.6)
+  .option(
+    "--deflicker <mode>",
+    `Cut-aware per-shot FFmpeg deflicker mode (${VALID_DEFLICKER_MODES.join("|")})`,
+    "auto",
+  )
+  .option("--no-match-shots", "Disable per-scene exposure/WB shot matching")
+  .option(
+    "--match-shots-strength <n>",
+    "Strength for per-scene shot color matching (0..1)",
+    parseFloat,
+    0.75,
+  )
   .option(
     "--video-upscale <scale>",
     "Upscale factor for final movie via ComfyUI (rtx: e.g. 2 for 2x; relayvsr: fixed 4x, <=15s per pass with shot-boundary batching)",
@@ -4813,6 +4932,12 @@ directorCmd
             `Invalid --lens-pass preset "${lensPassRaw}". Valid presets: ${VALID_LENS_PASS_PRESETS.join(", ")}`,
           );
         }
+        const deflickerRaw = String(options.deflicker || "auto").trim().toLowerCase();
+        if (!isValidDeflickerMode(deflickerRaw)) {
+          throw new Error(
+            `Invalid --deflicker mode "${options.deflicker}". Valid modes: ${VALID_DEFLICKER_MODES.join(", ")}`,
+          );
+        }
         const lensPass: LensPassPreset = lensPassRaw;
         const videoUpscaleConfig = parseVideoUpscaleCliOptions(options, true);
         const orchestrator = new DirectorOrchestrator(
@@ -4826,6 +4951,19 @@ directorCmd
             skipAmbient: options.skipAmbient,
             autoTrim: options.autoTrim !== false,
             lensPass,
+            levelDialogue: options.levelDialogue !== false,
+            masterAudio: options.masterAudio !== false,
+            ...(typeof options.targetLufs === "number" && Number.isFinite(options.targetLufs)
+              ? { targetLufs: options.targetLufs }
+              : {}),
+            ...(typeof options.ceilingDbtp === "number" && Number.isFinite(options.ceilingDbtp)
+              ? { ceilingDbtp: options.ceilingDbtp }
+              : {}),
+            deflicker: deflickerRaw as DeflickerMode,
+            matchShots: options.matchShots !== false,
+            ...(typeof options.matchShotsStrength === "number" && Number.isFinite(options.matchShotsStrength)
+              ? { matchShotsStrength: options.matchShotsStrength }
+              : {}),
             comfyUrl: options.comfyUrl,
             upscaleStage: "final",
             videoUpscale: videoUpscaleConfig.videoUpscale,
@@ -4850,6 +4988,19 @@ directorCmd
             : {}),
           duckMusic: options.duckMusic !== false,
           autoTrim: options.autoTrim !== false,
+          levelDialogue: options.levelDialogue !== false,
+          masterAudio: options.masterAudio !== false,
+          ...(typeof options.targetLufs === "number" && Number.isFinite(options.targetLufs)
+            ? { targetLufs: options.targetLufs }
+            : {}),
+          ...(typeof options.ceilingDbtp === "number" && Number.isFinite(options.ceilingDbtp)
+            ? { ceilingDbtp: options.ceilingDbtp }
+            : {}),
+          deflicker: deflickerRaw as DeflickerMode,
+          matchShots: options.matchShots !== false,
+          ...(typeof options.matchShotsStrength === "number" && Number.isFinite(options.matchShotsStrength)
+            ? { matchShotsStrength: options.matchShotsStrength }
+            : {}),
           lensPass,
           upscaleStage: "final",
           finalUpscale: videoUpscaleConfig.videoUpscale,
@@ -4871,6 +5022,81 @@ directorCmd
             error: f.error,
           })),
           humanSuccessMessage: `✅ Assembly complete (${res.assembled_shots.length} shot(s)${res.final_movie_path ? ` -> ${res.final_movie_path}` : ""}).`,
+        };
+      },
+    );
+  });
+
+directorCmd
+  .command("qa")
+  .description(
+    "Run zero-LLM signal-level video & audio QA (flicker, pops, black/freeze, cut seams, BS.1770-4 LUFS/dBTP, clicks, chops, HF-floor steps, BT.709 tags)",
+  )
+  .requiredOption("--movie-id <id>", "Movie production ID")
+  .option("-o, --output <dir>", "Output root directory", "./output")
+  .option("--shot <id>", "Inspect only a specific shot ID")
+  .option(
+    "--target <target>",
+    "QA scope: all, shots, final, or edited",
+    "all",
+  )
+  .option(
+    "--strict",
+    "Treat missing BT.709 tags and large cut-seam jumps as failures",
+    false,
+  )
+  .option(
+    "--strict-flash",
+    "Treat WCAG flash-rate violations as failures",
+    false,
+  )
+  .option(
+    "--min-snr-db <db>",
+    "Minimum active-speech Dialogue SNR in dB against scene score bed",
+    parseFloat,
+  )
+  .option("--json", "Emit structured JSON output on stdout", false)
+  .action(async (options) => {
+    await runDirectorCliAction(
+      "qa",
+      options.movieId,
+      Boolean(options.json),
+      async () => {
+        const targetRaw = String(options.target || "all").trim().toLowerCase();
+        if (!["all", "shots", "final", "edited"].includes(targetRaw)) {
+          throw new Error(
+            `Invalid --target "${options.target}". Expected all, shots, final, or edited.`,
+          );
+        }
+        const orchestrator = new DirectorOrchestrator(
+          {} as any,
+          undefined,
+          undefined,
+          undefined,
+          { outputDir: options.output, movieId: options.movieId },
+        );
+        const report = await orchestrator.runQa({
+          movieId: options.movieId,
+          shotId: options.shot,
+          target: targetRaw as "all" | "shots" | "final" | "edited",
+          strict: Boolean(options.strict),
+          strictFlash: Boolean(options.strictFlash),
+          ...(typeof options.minSnrDb === "number" && Number.isFinite(options.minSnrDb)
+            ? { minSnrDb: options.minSnrDb }
+            : {}),
+        });
+        return {
+          ok: report.passed,
+          data: report as unknown as Record<string, unknown>,
+          warnings: report.warnings,
+          failed_shots: report.shots
+            .filter((s) => !s.passed)
+            .map((s) => ({
+              shot_id: s.shot_id,
+              phase: "qa",
+              error: s.defects.join("; "),
+            })),
+          humanSuccessMessage: `🔎 Signal QA for ${options.movieId}: ${report.passed ? "PASS" : "FAIL"} (shots=${report.summary.shots_checked}/${report.summary.shots_failed} failed, seams=${report.summary.cut_seams_checked}/${report.summary.cut_seams_flagged} flagged, deliveries=${report.summary.deliveries_checked}/${report.summary.deliveries_failed} failed)`,
         };
       },
     );

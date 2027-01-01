@@ -3,6 +3,14 @@ import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import {
+  computeMasteringGainPlan,
+  decodeAudioToF32Stereo,
+  measureAudioLoudness,
+  type AudioLoudnessMetrics,
+  type AudioMasteringPlan,
+} from "./audio-signal-qa";
+import { withAtomicMediaOutput } from "./media-io";
 
 export const SceneSoundEntrySchema = z.object({
   scene_id: z.string(),
@@ -292,47 +300,130 @@ export async function mixTimelineSoundBed(
     `${masterInputs.join("")}amix=inputs=${masterInputs.length}:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[aout]`,
   );
 
-  const inPlace = absInput === absOutput;
-  const targetOut = inPlace
-    ? path.join(
-        path.dirname(absOutput),
-        `.mix_${process.pid}_${Math.random().toString(36).slice(2, 8)}.mp4`,
-      )
-    : absOutput;
+  await withAtomicMediaOutput(
+    absOutput,
+    async (stagedOut) => {
+      await execa("ffmpeg", [
+        "-hide_banner",
+        "-y",
+        ...inputArgs,
+        "-filter_complex",
+        filters.join(";"),
+        "-map",
+        "0:v",
+        "-map",
+        "[aout]",
+        "-c:v",
+        "copy",
+        "-c:a",
+        "aac",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-b:a",
+        "256k",
+        "-movflags",
+        "+faststart+write_colr",
+        stagedOut,
+      ]);
+    },
+    { requireVideo: true, requireAudio: true },
+  );
+  return true;
+}
 
-  try {
-    await execa("ffmpeg", [
-      "-hide_banner",
-      "-y",
-      ...inputArgs,
-      "-filter_complex",
-      filters.join(";"),
-      "-map",
-      "0:v",
-      "-map",
-      "[aout]",
-      "-c:v",
-      "copy",
-      "-c:a",
-      "aac",
-      "-ar",
-      "48000",
-      "-ac",
-      "2",
-      "-b:a",
-      "192k",
-      "-movflags",
-      "+faststart",
-      targetOut,
-    ]);
-    if (inPlace) {
-      await fs.rename(targetOut, absOutput);
-    }
-    return true;
-  } catch (err) {
-    if (inPlace) {
-      await fs.unlink(targetOut).catch(() => {});
-    }
-    throw err;
+export interface AudioMasteringOptions {
+  /** Integrated BS.1770-4 loudness target in LUFS (default: -16.5). */
+  targetLufs?: number;
+  /** Maximum true-peak ceiling in dBTP leaving AAC overshoot headroom (default: -1.6). */
+  ceilingDbtp?: number;
+  /** Maximum absolute static gain adjustment in dB (default: 18). */
+  maxGainDb?: number;
+}
+
+export interface AudioMasteringResult {
+  applied: boolean;
+  before: AudioLoudnessMetrics;
+  plan: AudioMasteringPlan;
+  after?: AudioLoudnessMetrics;
+}
+
+/**
+ * Performs a single two-pass static BS.1770-4 audio mastering pass onto
+ * `inputVideoPath` while stream-copying the video (`-c:v copy`). Avoids
+ * single-pass dynamic `loudnorm` hiss pumping and skips near-silent mixes.
+ */
+export async function masterMovieAudio(
+  inputVideoPath: string,
+  outputVideoPath: string,
+  options: AudioMasteringOptions = {},
+): Promise<AudioMasteringResult> {
+  const absInput = path.resolve(inputVideoPath);
+  const absOutput = path.resolve(outputVideoPath);
+  const hasAudio = await hasAudioStream(absInput);
+  if (!hasAudio) {
+    const empty = measureAudioLoudness(new Float32Array(0), 48000);
+    const plan = computeMasteringGainPlan(empty, options);
+    return { applied: false, before: empty, plan };
   }
+
+  const decoded = await decodeAudioToF32Stereo(absInput);
+  const before = measureAudioLoudness(decoded.samples, decoded.sampleRate);
+  const plan = computeMasteringGainPlan(before, options);
+
+  if (!plan.needsProcessing) {
+    if (absInput !== absOutput) {
+      await fs.copyFile(absInput, absOutput);
+    }
+    return { applied: false, before, plan };
+  }
+
+  const ceilingLin = Math.pow(10, plan.ceilingDbtp / 20);
+  const afChain = [
+    `volume=${plan.gainDb.toFixed(2)}dB`,
+    `alimiter=limit=${ceilingLin.toFixed(4)}:level=false:attack=5:release=50`,
+  ].join(",");
+
+  await withAtomicMediaOutput(
+    absOutput,
+    async (stagedOut) => {
+      await execa("ffmpeg", [
+        "-hide_banner",
+        "-y",
+        "-i",
+        absInput,
+        "-map",
+        "0:v",
+        "-map",
+        "0:a:0",
+        "-c:v",
+        "copy",
+        "-af",
+        afChain,
+        "-c:a",
+        "aac",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-b:a",
+        "256k",
+        "-movflags",
+        "+faststart+write_colr",
+        stagedOut,
+      ]);
+    },
+    { requireVideo: true, requireAudio: true },
+  );
+
+  let after: AudioLoudnessMetrics | undefined;
+  try {
+    const decodedAfter = await decodeAudioToF32Stereo(absOutput);
+    after = measureAudioLoudness(decodedAfter.samples, decodedAfter.sampleRate);
+  } catch {
+    after = undefined;
+  }
+
+  return { applied: true, before, plan, after };
 }

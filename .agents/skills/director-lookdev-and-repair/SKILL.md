@@ -32,4 +32,6 @@ Inspect `shots/<shot_id>/turns/qa_report.json` alongside `beauty.png` and `style
 - **Re-run Chatterbox VC / TTS / `silencedetect` trim without regenerating video:**
   `npx tsx src/cli.ts director audio --movie-id <id> --shot <shot_id> [--use-tts] [--no-auto-trim] --json`
 - **Re-mux shot(s) & concat movie (zero AI calls):**
-  `npx tsx src/cli.ts director assemble --movie-id <id> [--shot <shot_id> --no-assemble-movie] --json`
+  `npx tsx src/cli.ts director assemble --movie-id <id> [--shot <shot_id> --no-assemble-movie] [--deflicker auto] [--no-match-shots] [--target-lufs -16.5] [--ceiling-dbtp -1.6] --json`
+- **Run zero-LLM signal QA triage (writes `qa_report.json` & `shots/<shot_id>/signal_qa.json`):**
+  `npx tsx src/cli.ts director qa --movie-id <id> [--shot <shot_id>] [--target all|shots|final|edited] [--strict] [--min-snr-db <db>] --json`

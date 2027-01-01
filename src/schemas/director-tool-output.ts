@@ -94,7 +94,106 @@ export const DirectorStatusReportSchema = z.object({
   }),
   failed_shots: z.array(z.string()),
   stale_shots: z.array(z.string()),
+  delivery_qa_passed: z.boolean().nullable().optional(),
   shots: z.array(DirectorShotStatusSchema),
 });
 
 export type DirectorStatusReport = z.infer<typeof DirectorStatusReportSchema>;
+
+export const ShotSignalQaSummarySchema = z.object({
+  shot_id: z.string(),
+  scene_id: z.string(),
+  media_path: z.string(),
+  passed: z.boolean(),
+  hard_pre_gate_failed: z.boolean(),
+  frame_count: z.number(),
+  duration_sec: z.number(),
+  av_drift_sec: z.number().nullable(),
+  bt709_complete: z.boolean(),
+  black_frame_ratio: z.number(),
+  frozen_frame_ratio: z.number(),
+  pop_event_count: z.number(),
+  mean_shimmer: z.number(),
+  p99_shimmer: z.number(),
+  mean_luma: z.number(),
+  tint_rg: z.number(),
+  tint_bg: z.number(),
+  audio_lufs: z.number().nullable(),
+  audio_true_peak_dbtp: z.number().nullable(),
+  audio_click_count: z.number().nullable(),
+  audio_hf_steps: z.number().nullable(),
+  dialogue_snr_min_db: z.number().nullable().optional(),
+  defects: z.array(z.string()),
+  warnings: z.array(z.string()),
+});
+
+export type ShotSignalQaSummary = z.infer<typeof ShotSignalQaSummarySchema>;
+
+export const CutSeamQaSchema = z.object({
+  scene_id: z.string(),
+  from_shot_id: z.string(),
+  to_shot_id: z.string(),
+  mae: z.number(),
+  blur3_mae: z.number(),
+  blur12_mae: z.number(),
+  psnr_db: z.number(),
+  delta_mean_luma: z.number(),
+  delta_tint_rg: z.number(),
+  delta_tint_bg: z.number(),
+  tint_delta_mag: z.number(),
+  passed: z.boolean(),
+  warnings: z.array(z.string()),
+});
+
+export type CutSeamQa = z.infer<typeof CutSeamQaSchema>;
+
+export const MovieDeliveryQaSchema = z.object({
+  kind: z.enum(["final", "edited"]),
+  file_path: z.string(),
+  passed: z.boolean(),
+  frame_count: z.number(),
+  duration_sec: z.number(),
+  av_drift_sec: z.number().nullable(),
+  bt709_complete: z.boolean(),
+  cut_frames: z.array(z.number()),
+  black_frame_ratio: z.number(),
+  frozen_frame_ratio: z.number(),
+  pop_event_count: z.number(),
+  mean_shimmer: z.number(),
+  max_general_flash_rate: z.number(),
+  max_red_flash_rate: z.number(),
+  audio_lufs: z.number().nullable(),
+  audio_true_peak_dbtp: z.number().nullable(),
+  audio_clipped_samples: z.number().nullable(),
+  audio_click_count: z.number().nullable(),
+  audio_sof_chop: z.boolean().nullable(),
+  audio_eof_chop: z.boolean().nullable(),
+  audio_hf_steps: z.number().nullable(),
+  defects: z.array(z.string()),
+  warnings: z.array(z.string()),
+});
+
+export type MovieDeliveryQa = z.infer<typeof MovieDeliveryQaSchema>;
+
+export const DirectorQaReportSchema = z.object({
+  movie_id: z.string(),
+  director_dir: z.string(),
+  target: z.enum(["all", "shots", "final", "edited"]),
+  strict: z.boolean(),
+  passed: z.boolean(),
+  summary: z.object({
+    shots_checked: z.number(),
+    shots_failed: z.number(),
+    cut_seams_checked: z.number(),
+    cut_seams_flagged: z.number(),
+    deliveries_checked: z.number(),
+    deliveries_failed: z.number(),
+  }),
+  shots: z.array(ShotSignalQaSummarySchema),
+  cut_seams: z.array(CutSeamQaSchema),
+  deliveries: z.array(MovieDeliveryQaSchema),
+  defects: z.array(z.string()),
+  warnings: z.array(z.string()),
+});
+
+export type DirectorQaReport = z.infer<typeof DirectorQaReportSchema>;

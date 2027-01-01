@@ -1,6 +1,12 @@
 import { execa } from 'execa';
 import path from 'node:path';
 import fs from 'node:fs/promises';
+import {
+  BT709_SETPARAMS_FILTER,
+  buildH264DeliveryArgs,
+  withAtomicMediaOutput,
+  type H264EncodingProfile,
+} from './media-io';
 
 export type LensPassPreset = 'none' | '35mm_subtle' | '35mm_gritty' | 'anamorphic_warm';
 
@@ -65,7 +71,7 @@ export function buildLensPassFilterChain(
   return [
     `[0:v]scale=${width}:${height}:flags=lanczos,setsar=1,split[base][hi]`,
     `[hi]eq=brightness=-0.35:contrast=1.8,gblur=sigma=${cfg.sigma}[glow]`,
-    `[base][glow]blend=all_mode=screen:all_opacity=${cfg.halationOpacity}${cfg.colorGrade},vignette=${cfg.vignetteAngle},noise=alls=${cfg.grainStrength}:allf=t+u,format=yuv420p[vout]`,
+    `[base][glow]blend=all_mode=screen:all_opacity=${cfg.halationOpacity}${cfg.colorGrade},vignette=${cfg.vignetteAngle},noise=alls=${cfg.grainStrength}:allf=t+u,${BT709_SETPARAMS_FILTER},format=yuv420p[vout]`,
   ].join(';');
 }
 
@@ -92,6 +98,18 @@ export interface ShotAssemblyOptions {
   midFramePath?: string;
   endFramePath?: string;
   keepVideoAudio?: boolean;
+  /** Optional static gain (dB) applied to voice track before diegetic filters for active-RMS leveling. */
+  voiceGainDb?: number;
+  /** When true (and no diegetic voiceFilter is active), use unity 1.0 multiplier instead of legacy 1.5 boost. */
+  normalizeVoiceUnity?: boolean;
+  /** Apply cut-aware FFmpeg temporal deflicker (`deflicker=mode=pm:size=5`) to this shot. */
+  videoDeflicker?: boolean;
+  /** Optional FFmpeg exposure/WB color-match filter string chained onto this shot's video stream. */
+  videoColorFilter?: string;
+  /** Optional explicit BT.709 H.264 encoding profile (`intermediate` or `print`). */
+  encodingProfile?: H264EncodingProfile;
+  /** When true, stages FFmpeg output to a sibling temp file, probes it, and renames atomically. */
+  atomicOutput?: boolean;
 }
 
 export interface SpeechPause {
@@ -578,6 +596,12 @@ export class ShotAssembler {
         ? Math.round(options.dialogueOffsetSec * 1000)
         : 0;
       const delayFilter = delayMs > 0 ? `,adelay=${delayMs}|${delayMs}` : '';
+      const voiceGainFilter =
+        options.voiceGainDb !== undefined &&
+        Number.isFinite(options.voiceGainDb) &&
+        Math.abs(options.voiceGainDb) >= 0.1
+          ? `,volume=${options.voiceGainDb.toFixed(2)}dB`
+          : '';
 
       if (options.voiceFilter === 'radio') {
         const hissIdx = currentInputIdx;
@@ -588,7 +612,7 @@ export class ShotAssembler {
         currentInputIdx++;
 
         filters.push(
-          `[${voiceIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,highpass=f=480:poles=2,lowpass=f=2500:poles=2,equalizer=f=1600:width_type=o:width=1.1:g=5,acompressor=threshold=-20dB:ratio=4:attack=3:release=40:makeup=3,asoftclip=type=tanh:threshold=0.75${delayFilter},volume=0.95[voice_core]`
+          `[${voiceIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo${voiceGainFilter},highpass=f=480:poles=2,lowpass=f=2500:poles=2,equalizer=f=1600:width_type=o:width=1.1:g=5,acompressor=threshold=-20dB:ratio=4:attack=3:release=40:makeup=3,asoftclip=type=tanh:threshold=0.75${delayFilter},volume=0.95[voice_core]`
         );
         filters.push(
           `[${hissIdx}:a]aformat=sample_fmts=fltp:channel_layouts=stereo,highpass=f=600:poles=2,lowpass=f=2400:poles=2,volume=0.35[radio_hiss]`
@@ -599,7 +623,7 @@ export class ShotAssembler {
         filters.push('[voice_core][radio_hiss][radio_ptt]amix=inputs=3:duration=first:normalize=0[voice]');
       } else {
         let acousticFilter = '';
-        let voiceVol = 1.5;
+        let voiceVol = options.normalizeVoiceUnity ? 1.0 : 1.5;
         if (options.voiceFilter === 'speakerphone') {
           acousticFilter = ',highpass=f=300:poles=2,lowpass=f=3400:poles=2,acompressor=threshold=-18dB:ratio=3:attack=5:release=50:makeup=2';
           voiceVol = 1.1;
@@ -610,7 +634,7 @@ export class ShotAssembler {
           acousticFilter = ',highpass=f=120:poles=1,lowpass=f=1350:poles=2,aecho=0.8:0.7:28|52:0.28|0.16';
           voiceVol = 0.85;
         }
-        filters.push(`[${voiceIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo${acousticFilter}${delayFilter},volume=${voiceVol}[voice]`);
+        filters.push(`[${voiceIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo${voiceGainFilter}${acousticFilter}${delayFilter},volume=${voiceVol}[voice]`);
       }
       amixInputs.push('[voice]');
     }
@@ -675,10 +699,10 @@ export class ShotAssembler {
       }
     }
 
-    // Handle xfade filter for start→end frame storyboards
+    // Handle xfade filter for start→end frame storyboards or per-shot finishing filters
     const xfadeFilter = (options as any)?._xfadeFilter as string | undefined;
     const videoMapOverride = (options as any)?._videoMapOverride as string[] | undefined;
-    const videoMapArgs = videoMapOverride
+    let videoMapArgs = videoMapOverride
       ? ['-map', ...videoMapOverride]
       : ['-map', '0:v'];
 
@@ -686,6 +710,21 @@ export class ShotAssembler {
       filterComplex = filterComplex
         ? `${xfadeFilter};${filterComplex}`
         : xfadeFilter;
+    } else if (
+      !options._isStillImage &&
+      (options.videoDeflicker || options.videoColorFilter)
+    ) {
+      const vChainParts: string[] = [];
+      if (options.videoDeflicker) {
+        vChainParts.push('deflicker=mode=pm:size=5');
+      }
+      if (options.videoColorFilter && options.videoColorFilter.trim()) {
+        vChainParts.push(options.videoColorFilter.trim());
+      }
+      vChainParts.push(BT709_SETPARAMS_FILTER, 'format=yuv420p');
+      const vGraph = `[0:v]${vChainParts.join(',')}[vout]`;
+      filterComplex = filterComplex ? `${vGraph};${filterComplex}` : vGraph;
+      videoMapArgs = ['-map', '[vout]'];
     }
 
     // Determine duration / trim flags
@@ -714,25 +753,45 @@ export class ShotAssembler {
       durationArgs = ['-shortest'];
     }
 
-    // Build the complete argument array
-    const args: string[] = [
-      '-hide_banner',
-      ...inputArgs,
-      ...(filterComplex ? ['-filter_complex', filterComplex] : []),
-      ...videoMapArgs,
-      ...audioMapArgs,
-      '-c:v', 'libx264',
-      ...(options._isStillImage ? ['-tune', 'stillimage'] : []),
-      '-pix_fmt', 'yuv420p',
-      ...durationArgs,
-      '-y',
-      absoluteOutputPath,
-    ];
+    const videoCodecArgs = options.encodingProfile
+      ? buildH264DeliveryArgs(options.encodingProfile, {
+          stillImage: options._isStillImage,
+        })
+      : [
+          '-c:v',
+          'libx264',
+          ...(options._isStillImage ? ['-tune', 'stillimage'] : []),
+          '-pix_fmt',
+          'yuv420p',
+        ];
 
-    console.log(`🎬 FFmpeg Command: ffmpeg ${args.join(' ')}`);
+    const runWithTarget = async (targetPath: string) => {
+      // Build the complete argument array
+      const args: string[] = [
+        '-hide_banner',
+        ...inputArgs,
+        ...(filterComplex ? ['-filter_complex', filterComplex] : []),
+        ...videoMapArgs,
+        ...audioMapArgs,
+        ...videoCodecArgs,
+        ...durationArgs,
+        '-y',
+        targetPath,
+      ];
+
+      console.log(`🎬 FFmpeg Command: ffmpeg ${args.join(' ')}`);
+      await execa('ffmpeg', args);
+    };
 
     try {
-      await execa('ffmpeg', args);
+      if (options.atomicOutput) {
+        await withAtomicMediaOutput(absoluteOutputPath, runWithTarget, {
+          requireVideo: true,
+          requireAudio: true,
+        });
+      } else {
+        await runWithTarget(absoluteOutputPath);
+      }
       return absoluteOutputPath;
     } catch (error) {
       console.error('❌ Shot assembly failed:', error);

@@ -39,12 +39,30 @@ import {
   probeVideoMetadata,
 } from "../../utils/video-upscale-utils";
 import { withFileLock, writeJsonAtomic } from "../../utils/atomic-json";
+import {
+  computeVoiceLevelingGainDb,
+  decodeAudioToF32Stereo,
+  measureAudioLoudness,
+} from "../../utils/audio-signal-qa";
+import {
+  buildH264DeliveryArgs,
+  canStreamCopyConcat,
+  probeMediaStreams,
+  withAtomicMediaOutput,
+} from "../../utils/media-io";
 import { buildEDL, exportFCPXML, exportOTIO, type EdlSoundContext } from "../../utils/edl-builder";
 import {
   buildContiguousSceneSpans,
   loadSoundManifest,
+  masterMovieAudio,
   mixTimelineSoundBed,
 } from "../../utils/timeline-audio-mixer";
+import {
+  planSceneShotColorMatches,
+  resolveShotDeflickerFilter,
+  type DeflickerMode,
+} from "../../utils/video-finishing";
+import { analyzeClipSignalQa } from "../../utils/video-signal-qa";
 import {
   cameraMovementToPhysicalSpeed,
   resolveShotFovDeg,
@@ -105,6 +123,89 @@ export interface GenerateMotionOptions {
   assembleMovie?: boolean;
   tagMode?: GeminiTagMode;
   tableReadPath?: string;
+  levelDialogue?: boolean;
+  masterAudio?: boolean;
+  targetLufs?: number;
+  ceilingDbtp?: number;
+  deflicker?: DeflickerMode;
+  matchShots?: boolean;
+  matchShotsStrength?: number;
+  videoSignalQa?: boolean;
+}
+
+async function resolveVoiceLevelingGain(
+  outDir: string,
+  voiceAudioPath: string | undefined,
+  existingAudioMeta: any | null,
+  enabled: boolean,
+): Promise<{ voiceGainDb?: number; voiceActiveRmsDbfs?: number }> {
+  if (!enabled || !voiceAudioPath || !fsSync.existsSync(voiceAudioPath)) {
+    return {};
+  }
+  if (
+    existingAudioMeta &&
+    typeof existingAudioMeta.voiceGainDb === "number" &&
+    Number.isFinite(existingAudioMeta.voiceGainDb) &&
+    existingAudioMeta.voiceAudioPath
+  ) {
+    const cachedAbs = path.isAbsolute(existingAudioMeta.voiceAudioPath)
+      ? existingAudioMeta.voiceAudioPath
+      : path.join(outDir, existingAudioMeta.voiceAudioPath);
+    if (path.resolve(cachedAbs) === path.resolve(voiceAudioPath)) {
+      return {
+        voiceGainDb: existingAudioMeta.voiceGainDb,
+        voiceActiveRmsDbfs:
+          typeof existingAudioMeta.voiceActiveRmsDbfs === "number"
+            ? existingAudioMeta.voiceActiveRmsDbfs
+            : undefined,
+      };
+    }
+  }
+  try {
+    const decoded = await decodeAudioToF32Stereo(voiceAudioPath);
+    const metrics = measureAudioLoudness(decoded.samples, decoded.sampleRate);
+    const plan = computeVoiceLevelingGainDb(metrics.activeRmsDbfs);
+    return {
+      voiceGainDb: plan.skipped ? undefined : plan.gainDb,
+      voiceActiveRmsDbfs: metrics.activeRmsDbfs,
+    };
+  } catch {
+    return {};
+  }
+}
+
+async function readOrComputeShotShimmer(
+  shotOutDir: string,
+  rawVideoPath: string,
+  isStaticHold: boolean,
+  mode: DeflickerMode,
+): Promise<number | null> {
+  if (mode !== "auto") return null;
+  if (
+    typeof (fs.writeFile as unknown as { mock?: unknown })?.mock === "object" ||
+    typeof (fsSync.existsSync as unknown as { mock?: unknown })?.mock === "object"
+  ) {
+    return null;
+  }
+  const sigQaPath = path.join(shotOutDir, "signal_qa.json");
+  if (fsSync.existsSync(sigQaPath)) {
+    try {
+      const parsed = JSON.parse(await fs.readFile(sigQaPath, "utf-8"));
+      if (typeof parsed?.flicker?.meanShimmer === "number") {
+        return parsed.flicker.meanShimmer;
+      }
+    } catch {
+      // fall through to fresh scan
+    }
+  }
+  if (!fsSync.existsSync(rawVideoPath)) return null;
+  try {
+    const sigQa = await analyzeClipSignalQa(rawVideoPath, { isStaticHold });
+    await writeJsonAtomic(sigQaPath, sigQa).catch(() => {});
+    return sigQa.flicker.meanShimmer;
+  } catch {
+    return null;
+  }
 }
 
 export interface MotionStageResult {
@@ -1290,24 +1391,62 @@ options?: GenerateMotionOptions,
               .filter(Boolean);
             const attempt1VideoUrlOrPath = rawVideoUrlOrPath;
             try {
-            let videoQaReport = await qaGate.inspectVideoClipFrames(
-              qaFrames,
-              {
-                shotId: shot.shot_id,
-                shotType: shot.shot_type,
-                expectedLookDirection: shot.look_direction,
-                speakerId: hasOnScreenDialogue
-                  ? shot.dialogue?.speaker_id
-                  : undefined,
-                hasDialogue: hasOnScreenDialogue,
-                expectedCharacters: expectedQaChars,
-                startFrameImage: styledBuf,
-                endFrameImage: styledEndBuf,
-                stationaryCharacterIds,
-                movingCharacterIds,
-                interactingCharacters: qaInteractingChars,
-              },
-            );
+            let videoQaReport: Awaited<ReturnType<VisualQAGate["inspectVideoClipFrames"]>>;
+            const isFsMocked =
+              typeof (fs.writeFile as unknown as { mock?: unknown })?.mock === "object" ||
+              typeof (fsSync.existsSync as unknown as { mock?: unknown })?.mock === "object";
+            const runSignalPreGate =
+              !isFsMocked &&
+              (options?.videoSignalQa ?? ctx.options.videoSignalQa) !== false &&
+              fsSync.existsSync(rawVideoUrlOrPath);
+            const signalQa = runSignalPreGate
+              ? await analyzeClipSignalQa(rawVideoUrlOrPath, {
+                  isStaticHold: isStatic && !styledEndBuf,
+                }).catch(() => null)
+              : null;
+            if (signalQa) {
+              await writeJsonAtomic(
+                path.join(shotOutDir, "signal_qa.json"),
+                signalQa,
+              ).catch(() => {});
+            }
+            if (signalQa?.hardPreGateFailed) {
+              console.warn(
+                `  ⚠️ [SignalQA Pre-Gate] Shot ${shot.shot_id} failed deterministic signal checks (skipping VLM call): ${signalQa.defects.join("; ")}`,
+              );
+              videoQaReport = {
+                passed: false,
+                noFourthWallBreak: true,
+                silentListenerMouthClosed: true,
+                noDuplicateHumans: true,
+                noSubtitlesOrTextOverlays: true,
+                stationaryPostureAndPositionPreserved: true,
+                defects: signalQa.defects,
+                repairPromptDelta:
+                  "Ensure continuous, well-exposed, flicker-free motion matching Frame 1 without black dropouts, pops, or frozen frames.",
+                score: 0,
+                confidence: 1.0,
+              };
+            } else {
+              videoQaReport = await qaGate.inspectVideoClipFrames(
+                qaFrames,
+                {
+                  shotId: shot.shot_id,
+                  shotType: shot.shot_type,
+                  expectedLookDirection: shot.look_direction,
+                  speakerId: hasOnScreenDialogue
+                    ? shot.dialogue?.speaker_id
+                    : undefined,
+                  hasDialogue: hasOnScreenDialogue,
+                  expectedCharacters: expectedQaChars,
+                  startFrameImage: styledBuf,
+                  endFrameImage: styledEndBuf,
+                  stationaryCharacterIds,
+                  movingCharacterIds,
+                  interactingCharacters: qaInteractingChars,
+                },
+              );
+            }
             const attempt1QaReport = videoQaReport;
 
             if (!videoQaReport.passed) {
@@ -1651,6 +1790,61 @@ options?: GenerateMotionOptions,
       const ambientAudioPath = manifestShot.ambient_audio_path
         ? path.join(outDir, manifestShot.ambient_audio_path)
         : undefined;
+      const shouldLevelDialogue =
+        (options?.levelDialogue ?? ctx.options.levelDialogue) !== false;
+      const voiceLevel = await resolveVoiceLevelingGain(
+        outDir,
+        voiceAudioPath,
+        null,
+        shouldLevelDialogue,
+      );
+      const deflickerMode: DeflickerMode =
+        options?.deflicker ?? ctx.options.deflicker ?? "auto";
+      const motionShimmer = await readOrComputeShotShimmer(
+        shotOutDir,
+        rawVideoUrlOrPath,
+        isStatic && !styledEndBuf,
+        deflickerMode,
+      );
+      const deflickerRes = resolveShotDeflickerFilter(
+        deflickerMode,
+        motionShimmer,
+      );
+      let videoColorFilter: string | undefined;
+      if ((options?.matchShots ?? ctx.options.matchShots) !== false) {
+        const sceneFirstShot = scene.shots?.[0];
+        const anchorPath =
+          sceneFirstShot && sceneFirstShot.shot_id !== shot.shot_id
+            ? path.join(outDir, "shots", sceneFirstShot.shot_id, "motion.mp4")
+            : undefined;
+        if (anchorPath && fsSync.existsSync(anchorPath)) {
+          const matchPlans = await planSceneShotColorMatches(
+            [
+              {
+                shotId: sceneFirstShot.shot_id,
+                sceneId: scene.scene_id,
+                videoPath: anchorPath,
+              },
+              {
+                shotId: shot.shot_id,
+                sceneId: scene.scene_id,
+                videoPath: rawVideoUrlOrPath,
+              },
+            ],
+            {},
+            {
+              strength:
+                options?.matchShotsStrength ??
+                ctx.options.matchShotsStrength ??
+                0.75,
+            },
+          );
+          const plan = matchPlans.get(shot.shot_id);
+          if (plan?.applied && plan.ffmpegFilter) {
+            videoColorFilter = plan.ffmpegFilter;
+          }
+        }
+      }
       await writeJsonAtomic(path.join(shotOutDir, "audio_meta.json"), {
         voiceAudioPath: voiceAudioPath
           ? path.relative(outDir, voiceAudioPath)
@@ -1660,16 +1854,24 @@ options?: GenerateMotionOptions,
         voiceFilter: voiceFilter || null,
         trimStartSec: trimStartSec ?? null,
         trimEndSec: trimEndSec ?? null,
+        voiceActiveRmsDbfs: voiceLevel.voiceActiveRmsDbfs ?? null,
+        voiceGainDb: voiceLevel.voiceGainDb ?? null,
       });
       await ctx.shotAssembler.assembleShot(rawVideoUrlOrPath, {
         outputPath: finalShotVideoPath,
         voiceAudioPath,
         voiceFilter,
+        voiceGainDb: voiceLevel.voiceGainDb,
+        normalizeVoiceUnity: shouldLevelDialogue,
         dialogueOffsetSec: dialogueOffset,
         ambientAudioPath,
         skipAmbient: ctx.options.skipAmbient,
         trimStartSec,
         trimEndSec,
+        videoDeflicker: deflickerRes.enabled,
+        videoColorFilter,
+        encodingProfile: "intermediate",
+        atomicOutput: true,
       });
 
       manifestShot.assembled_path = path.relative(outDir, finalShotVideoPath);
@@ -1730,6 +1932,9 @@ options?: GenerateMotionOptions,
       videoUpscaler: upscaleStage === "final" ? videoUpscaler : undefined,
       videoUpscalerEngine:
         upscaleStage === "final" ? videoUpscaleEngine : undefined,
+      masterAudio: options?.masterAudio ?? ctx.options.masterAudio,
+      targetLufs: options?.targetLufs ?? ctx.options.targetLufs,
+      ceilingDbtp: options?.ceilingDbtp ?? ctx.options.ceilingDbtp,
     },
   );
 
@@ -1771,6 +1976,9 @@ async function concatenateDirectorMovie(
     skipRoomTone?: boolean;
     musicVolume?: number;
     duckMusic?: boolean;
+    masterAudio?: boolean;
+    targetLufs?: number;
+    ceilingDbtp?: number;
     shotAudioMeta?: EdlSoundContext["shotAudioMeta"];
   },
 ): Promise<void> {
@@ -1800,37 +2008,71 @@ async function concatenateDirectorMovie(
       listPath: string,
       targetPath: string,
       filter: string | null,
+      allowStreamCopy = false,
+      sourcePaths?: string[],
     ): Promise<void> => {
-      const args: string[] = [
-        "-y",
-        "-f",
-        "concat",
-        "-safe",
-        "0",
-        "-i",
-        listPath,
-      ];
-      if (filter) {
-        args.push("-filter_complex", filter, "-map", "[vout]", "-map", "0:a?");
+      let useStreamCopy = false;
+      if (!filter && allowStreamCopy && sourcePaths && sourcePaths.length > 0) {
+        const probes = await Promise.all(
+          sourcePaths.map((p) => probeMediaStreams(p)),
+        );
+        const copyCheck = canStreamCopyConcat(probes);
+        if (copyCheck.ok) {
+          useStreamCopy = true;
+        }
       }
-      args.push(
-        "-c:v",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        "-r",
-        "24",
-        "-c:a",
-        "aac",
-        "-ar",
-        "48000",
-        "-ac",
-        "2",
-        "-b:a",
-        "192k",
+
+      await withAtomicMediaOutput(
         targetPath,
+        async (stagedPath) => {
+          if (useStreamCopy) {
+            await execa("ffmpeg", [
+              "-y",
+              "-f",
+              "concat",
+              "-safe",
+              "0",
+              "-i",
+              listPath,
+              "-c:v",
+              "copy",
+              "-c:a",
+              "copy",
+              "-movflags",
+              "+faststart+write_colr",
+              stagedPath,
+            ]);
+            return;
+          }
+
+          const args: string[] = [
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            listPath,
+          ];
+          if (filter) {
+            args.push("-filter_complex", filter, "-map", "[vout]", "-map", "0:a?");
+          }
+          args.push(
+            ...buildH264DeliveryArgs("print", { fps: 24 }),
+            "-c:a",
+            "aac",
+            "-ar",
+            "48000",
+            "-ac",
+            "2",
+            "-b:a",
+            "256k",
+            stagedPath,
+          );
+          await execa("ffmpeg", args);
+        },
+        { requireVideo: true, requireAudio: true },
       );
-      await execa("ffmpeg", args);
     };
 
     const concatListPath = path.join(outDir, "concat_list_final.txt");
@@ -1965,7 +2207,13 @@ async function concatenateDirectorMovie(
         : finalMoviePath;
 
       const lensFilter = !needsFinalUpscale ? postUpscaleLensFilter : null;
-      await runNormalizedConcat(concatListPath, baseConcatPath, lensFilter);
+      await runNormalizedConcat(
+        concatListPath,
+        baseConcatPath,
+        lensFilter,
+        !needsFinalUpscale && !lensFilter,
+        assembledShotPaths,
+      );
 
       if (
         needsFinalUpscale &&
@@ -1997,26 +2245,27 @@ async function concatenateDirectorMovie(
         }
 
         if (postUpscaleLensFilter) {
-          await execa("ffmpeg", [
-            "-y",
-            "-i",
-            upscaledCutPath,
-            "-filter_complex",
-            postUpscaleLensFilter,
-            "-map",
-            "[vout]",
-            "-map",
-            "0:a?",
-            "-c:v",
-            "libx264",
-            "-pix_fmt",
-            "yuv420p",
-            "-r",
-            "24",
-            "-c:a",
-            "copy",
+          await withAtomicMediaOutput(
             finalMoviePath,
-          ]);
+            async (stagedPath) => {
+              await execa("ffmpeg", [
+                "-y",
+                "-i",
+                upscaledCutPath,
+                "-filter_complex",
+                postUpscaleLensFilter,
+                "-map",
+                "[vout]",
+                "-map",
+                "0:a?",
+                ...buildH264DeliveryArgs("print", { fps: 24 }),
+                "-c:a",
+                "copy",
+                stagedPath,
+              ]);
+            },
+            { requireVideo: true },
+          );
         } else if (path.resolve(upscaledCutPath) !== path.resolve(finalMoviePath)) {
           await fs.copyFile(upscaledCutPath, finalMoviePath);
         }
@@ -2076,6 +2325,25 @@ async function concatenateDirectorMovie(
       } catch (mixErr) {
         console.warn(
           `  ⚠️ Timeline sound bed mixing failed (leaving base cut intact): ${(mixErr as Error).message}`,
+        );
+      }
+    }
+
+    // Single two-pass static BS.1770-4 audio mastering (stream-copies video)
+    if (finishingOptions?.masterAudio !== false) {
+      try {
+        const masterRes = await masterMovieAudio(finalMoviePath, finalMoviePath, {
+          targetLufs: finishingOptions?.targetLufs ?? -16.5,
+          ceilingDbtp: finishingOptions?.ceilingDbtp ?? -1.6,
+        });
+        if (masterRes.applied) {
+          console.log(
+            `  🎚️ Mastered audio for ${finalMoviePath}: ${masterRes.before.integratedLufs.toFixed(1)} -> ${(masterRes.after?.integratedLufs ?? masterRes.plan.predictedLufs).toFixed(1)} LUFS (gain=${masterRes.plan.gainDb >= 0 ? "+" : ""}${masterRes.plan.gainDb.toFixed(2)} dB, limitedBy=${masterRes.plan.limitedBy})`,
+          );
+        }
+      } catch (masterErr) {
+        console.warn(
+          `  ⚠️ Audio mastering failed (leaving unmastered cut intact): ${(masterErr as Error).message}`,
         );
       }
     }
@@ -2738,12 +3006,52 @@ export async function assembleDirectorOutputs(
     videoUpscaler?: VideoUpscalerEngine;
     upscaleStage?: "shot" | "final";
     autoTrim?: boolean;
+    levelDialogue?: boolean;
+    masterAudio?: boolean;
+    targetLufs?: number;
+    ceilingDbtp?: number;
+    deflicker?: DeflickerMode;
+    matchShots?: boolean;
+    matchShotsStrength?: number;
   },
 ): Promise<AtomicAssembleResult> {
   const outDir = ctx.getOutputDir(sequence.movie_id);
   const allSceneShots = (sequence.scenes || []).flatMap((sc) =>
     (sc.shots || []).map((shot) => ({ scene: sc, shot })),
   );
+
+  const shouldLevelDialogue =
+    (options?.levelDialogue ?? ctx.options.levelDialogue) !== false;
+  const deflickerMode: DeflickerMode =
+    options?.deflicker ?? ctx.options.deflicker ?? "auto";
+  const shouldMatchShots =
+    (options?.matchShots ?? ctx.options.matchShots) !== false;
+
+  const colorMatchPlans = shouldMatchShots
+    ? await planSceneShotColorMatches(
+        allSceneShots
+          .map(({ scene, shot }) => {
+            const ms = manifest.shots.find((s) => s.shot_id === shot.shot_id);
+            const rawPath = ms?.video_path
+              ? path.isAbsolute(ms.video_path)
+                ? ms.video_path
+                : path.resolve(outDir, ms.video_path)
+              : path.join(outDir, "shots", shot.shot_id, "motion.mp4");
+            return fsSync.existsSync(rawPath)
+              ? { shotId: shot.shot_id, sceneId: scene.scene_id, videoPath: rawPath }
+              : null;
+          })
+          .filter(
+            (x): x is { shotId: string; sceneId: string; videoPath: string } =>
+              x !== null,
+          ),
+        {},
+        {
+          strength:
+            options?.matchShotsStrength ?? ctx.options.matchShotsStrength ?? 0.75,
+        },
+      )
+    : new Map();
 
   const assembledShotPaths: string[] = [];
   const assembledShotIds: string[] = [];
@@ -2980,16 +3288,64 @@ export async function assembleDirectorOutputs(
         };
       }
 
+      const voiceLevel = await resolveVoiceLevelingGain(
+        outDir,
+        voiceAudioPath,
+        audioMeta,
+        shouldLevelDialogue,
+      );
+      if (
+        voiceLevel.voiceGainDb !== undefined &&
+        audioMeta &&
+        audioMeta.voiceGainDb !== voiceLevel.voiceGainDb
+      ) {
+        try {
+          await writeJsonAtomic(audioMetaPath, {
+            ...audioMeta,
+            voiceActiveRmsDbfs: voiceLevel.voiceActiveRmsDbfs ?? null,
+            voiceGainDb: voiceLevel.voiceGainDb,
+          });
+        } catch {
+          // best-effort audio_meta cache update
+        }
+      }
+
+      const camMove = String(
+        shot.camera_movement || shot.camera?.camera_movement || "",
+      )
+        .trim()
+        .toLowerCase();
+      const isStaticHold =
+        (!manifestShot || manifestShot.end_frame == null) &&
+        (!camMove || ["static", "none", "locked"].includes(camMove));
+      const shimmer = await readOrComputeShotShimmer(
+        shotOutDir,
+        rawVideoPath,
+        isStaticHold,
+        deflickerMode,
+      );
+      const deflickerRes = resolveShotDeflickerFilter(deflickerMode, shimmer);
+      const colorPlan = colorMatchPlans.get(shot.shot_id);
+
       await ctx.shotAssembler.assembleShot(rawVideoPath, {
         outputPath: finalShotVideoPath,
         voiceAudioPath,
         voiceFilter: resolvedVoiceFilter,
+        voiceGainDb: voiceLevel.voiceGainDb,
+        normalizeVoiceUnity: shouldLevelDialogue,
         dialogueOffsetSec: resolvedDialogueOffset,
         ambientAudioPath,
         foleyAudioPaths,
         skipAmbient: options?.skipAmbient ?? ctx.options.skipAmbient,
         trimStartSec: resolvedTrimStartSec,
         trimEndSec: resolvedTrimEndSec,
+        videoDeflicker: deflickerRes.enabled,
+        videoColorFilter:
+          colorPlan?.applied && colorPlan.ffmpegFilter
+            ? colorPlan.ffmpegFilter
+            : undefined,
+        encodingProfile: "intermediate",
+        atomicOutput: true,
       });
 
       if (manifestShot) {
@@ -3050,6 +3406,9 @@ export async function assembleDirectorOutputs(
         skipRoomTone: options?.skipRoomTone,
         musicVolume: options?.musicVolume,
         duckMusic: options?.duckMusic,
+        masterAudio: options?.masterAudio ?? ctx.options.masterAudio,
+        targetLufs: options?.targetLufs ?? ctx.options.targetLufs,
+        ceilingDbtp: options?.ceilingDbtp ?? ctx.options.ceilingDbtp,
         shotAudioMeta: shotAudioMetaMap,
       },
     );

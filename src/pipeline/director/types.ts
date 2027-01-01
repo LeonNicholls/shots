@@ -13,6 +13,7 @@ import {
   VideoUpscalerEngine,
 } from "../../types/video-model";
 import { ShotAssembler, LensPassPreset } from "../../utils/shot-assembler";
+import type { DeflickerMode } from "../../utils/video-finishing";
 import { DirectorShotlistGenerator } from "../director-shotlist-generator";
 import { PromptOptimizer } from "../prompt-optimizer";
 import {
@@ -81,6 +82,14 @@ export interface DirectorOrchestratorOptions {
   geminiVoicesCatalog?: string;
   refreshGeminiVoices?: boolean;
   forceTts?: boolean;
+  levelDialogue?: boolean;
+  masterAudio?: boolean;
+  targetLufs?: number;
+  ceilingDbtp?: number;
+  deflicker?: DeflickerMode;
+  matchShots?: boolean;
+  matchShotsStrength?: number;
+  videoSignalQa?: boolean;
 }
 
 export interface BatchImageSetup {

@@ -5,13 +5,33 @@ import path from 'node:path';
 import type { DirectorSequence, DirectorShot } from '../schemas/director-sequence';
 import type { RenderManifest, RenderManifestShot } from '../schemas/render-manifest';
 import type { CutawayDecision, EditDecision, EditDecisionList, EDLAudioTrack } from '../schemas/edl-schema';
-import { ShotAssembler, trimRepeatedSpeechTail, type SpeechBounds, type WhisperWordTimestamp } from '../utils/shot-assembler';
+import {
+  buildLensPassFilterChain,
+  ShotAssembler,
+  trimRepeatedSpeechTail,
+  type LensPassPreset,
+  type SpeechBounds,
+  type WhisperWordTimestamp,
+} from '../utils/shot-assembler';
 import {
   buildContiguousSceneSpans,
   loadSoundManifest,
+  masterMovieAudio,
   mixTimelineSoundBed,
   type SoundManifest,
 } from '../utils/timeline-audio-mixer';
+import {
+  BT709_SETPARAMS_FILTER,
+  buildH264DeliveryArgs,
+  canStreamCopyConcat,
+  probeMediaStreams,
+  withAtomicMediaOutput,
+} from '../utils/media-io';
+import {
+  planSceneShotColorMatches,
+  resolveShotDeflickerFilter,
+  type DeflickerMode,
+} from '../utils/video-finishing';
 import { hasDirectorSpeakableDialogue } from './director-orchestrator';
 
 export interface RoughCutOptions {
@@ -41,6 +61,20 @@ export interface RoughCutOptions {
   musicVolume?: number;
   /** Sidechain-duck music under dialogue/SFX bus (default: true) */
   duckMusic?: boolean;
+  /** Unified finishing optical lens pass preset applied in the single segment encode */
+  lensPass?: LensPassPreset;
+  /** Cut-aware per-shot FFmpeg temporal deflicker mode (default: 'auto') */
+  deflicker?: DeflickerMode;
+  /** Apply conservative per-scene exposure/WB shot matching (default: true) */
+  matchShots?: boolean;
+  /** Strength for per-scene shot color matching in [0, 1] (default: 0.75) */
+  matchShotsStrength?: number;
+  /** Apply single two-pass BS.1770-4 audio mastering onto edited_movie.mp4 (default: true) */
+  masterAudio?: boolean;
+  /** Integrated loudness target in LUFS for mastering (default: -16.5) */
+  targetLufs?: number;
+  /** True-peak ceiling in dBTP for mastering (default: -1.6) */
+  ceilingDbtp?: number;
 }
 
 export interface RoughCutShotSummary {
@@ -1811,6 +1845,24 @@ export class RoughCutEditor {
     }
 
     const segmentPaths: string[] = [];
+    const lensPass: LensPassPreset = options.lensPass ?? 'none';
+    const deflickerMode: DeflickerMode = options.deflicker ?? 'auto';
+    const shouldMatchShots = options.matchShots !== false;
+
+    const colorMatchPlans = shouldMatchShots
+      ? await planSceneShotColorMatches(
+          edl.decisions
+            .map((d) => {
+              const ps = spineById.get(d.shot_id);
+              return ps?.absSourcePath
+                ? { shotId: d.shot_id, sceneId: d.scene_id, videoPath: ps.absSourcePath }
+                : null;
+            })
+            .filter((x): x is { shotId: string; sceneId: string; videoPath: string } => x !== null),
+          {},
+          { strength: options.matchShotsStrength ?? 0.75 },
+        )
+      : new Map();
 
     for (const decision of edl.decisions) {
       const ps = spineById.get(decision.shot_id);
@@ -1819,6 +1871,24 @@ export class RoughCutEditor {
       const shotOutDir = path.join(outDir, 'shots', decision.shot_id);
       await fs.mkdir(shotOutDir, { recursive: true });
       const segmentOutPath = path.join(shotOutDir, 'edited_spine.mp4');
+
+      // Read cached shimmer metric for auto deflicker (zero extra decode)
+      let cachedShimmer: number | null = null;
+      if (deflickerMode === 'auto') {
+        const sigQaPath = path.join(shotOutDir, 'signal_qa.json');
+        if (fsSync.existsSync(sigQaPath)) {
+          try {
+            const sigQa = JSON.parse(await fs.readFile(sigQaPath, 'utf-8'));
+            if (typeof sigQa?.flicker?.meanShimmer === 'number') {
+              cachedShimmer = sigQa.flicker.meanShimmer;
+            }
+          } catch {
+            cachedShimmer = null;
+          }
+        }
+      }
+      const deflickerRes = resolveShotDeflickerFilter(deflickerMode, cachedShimmer);
+      const colorPlan = colorMatchPlans.get(decision.shot_id);
 
       const validCutaways = (decision.cutaways || []).filter((c) => {
         if (!c.source_path) return false;
@@ -1848,10 +1918,13 @@ export class RoughCutEditor {
         decision.transition_out === 'fade_to_black' && durNum >= 1.5
           ? `,fade=t=out:st=${(durNum - 0.5).toFixed(4)}:d=0.5`
           : '';
+      const deflickerFilter = deflickerRes.filter ? `,${deflickerRes.filter}` : '';
+      const colorFilter =
+        colorPlan?.applied && colorPlan.ffmpegFilter ? `,${colorPlan.ffmpegFilter}` : '';
 
-      // Base V1 video trimmed to [source_in_s, source_out_s]
+      // Base V1 video trimmed to [source_in_s, source_out_s] with per-shot finishing
       filters.push(
-        `[0:v]trim=start=${srcIn}:end=${srcOut},${setPtsExpr},fps=24,scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2,format=yuv420p${fadeFilter}[v0]`,
+        `[0:v]trim=start=${srcIn}:end=${srcOut},${setPtsExpr}${deflickerFilter}${colorFilter},fps=24,scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2,format=yuv420p${fadeFilter}[v0]`,
       );
 
       let lastVLabel = '[v0]';
@@ -1882,6 +1955,19 @@ export class RoughCutEditor {
         lastVLabel = nextVLabel;
       }
 
+      if (lensPass !== 'none') {
+        const lensChain = buildLensPassFilterChain(lensPass, { width, height });
+        if (lensChain) {
+          filters.push(
+            lensChain.replace(/^\[0:v\]/, lastVLabel).replace(/\[vout\]$/, '[vfinal]'),
+          );
+          lastVLabel = '[vfinal]';
+        }
+      } else {
+        filters.push(`${lastVLabel}${BT709_SETPARAMS_FILTER},format=yuv420p[vfinal]`);
+        lastVLabel = '[vfinal]';
+      }
+
       // Continuous V1 audio trimmed to [source_in_s, source_out_s]
       // with boundary afade smoothing (default 180ms) so room-tone shifts between takes never butt-cut abruptly
       const isSilentClosingHold =
@@ -1902,69 +1988,98 @@ export class RoughCutEditor {
         filters.push(`[${nullIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[aout]`);
       }
 
-      const args: string[] = [
-        '-hide_banner',
-        '-y',
-        ...inputArgs,
-        '-filter_complex',
-        filters.join(';'),
-        '-map',
-        lastVLabel,
-        '-map',
-        '[aout]',
-        '-c:v',
-        'libx264',
-        '-pix_fmt',
-        'yuv420p',
-        '-r',
-        '24',
-        '-c:a',
-        'aac',
-        '-ar',
-        '48000',
-        '-ac',
-        '2',
-        '-b:a',
-        '192k',
-        '-t',
-        clipDur,
+      await withAtomicMediaOutput(
         segmentOutPath,
-      ];
-
-      await execa('ffmpeg', args);
+        async (stagedSeg) => {
+          const args: string[] = [
+            '-hide_banner',
+            '-y',
+            ...inputArgs,
+            '-filter_complex',
+            filters.join(';'),
+            '-map',
+            lastVLabel,
+            '-map',
+            '[aout]',
+            ...buildH264DeliveryArgs('print', { fps: 24 }),
+            '-c:a',
+            'aac',
+            '-ar',
+            '48000',
+            '-ac',
+            '2',
+            '-b:a',
+            '256k',
+            '-t',
+            clipDur,
+            stagedSeg,
+          ];
+          await execa('ffmpeg', args);
+        },
+        { requireVideo: true, requireAudio: true },
+      );
       segmentPaths.push(segmentOutPath);
     }
 
     const concatListPath = path.join(outDir, 'concat_list_edited.txt');
-    const concatContent = segmentPaths.map((p) => `file '${path.resolve(p)}'`).join('\n');
+    const concatContent = segmentPaths
+      .map((p) => `file '${path.resolve(p).replace(/'/g, "'\\''")}'`)
+      .join('\n');
     await fs.writeFile(concatListPath, concatContent, 'utf-8');
 
     const editedMoviePath = path.join(outDir, 'edited_movie.mp4');
-    await execa('ffmpeg', [
-      '-hide_banner',
-      '-y',
-      '-f',
-      'concat',
-      '-safe',
-      '0',
-      '-i',
-      concatListPath,
-      '-c:v',
-      'libx264',
-      '-pix_fmt',
-      'yuv420p',
-      '-r',
-      '24',
-      '-c:a',
-      'aac',
-      '-ar',
-      '48000',
-      '-ac',
-      '2',
-      '-b:a',
-      '192k',
+    const segProbes = await Promise.all(segmentPaths.map((p) => probeMediaStreams(p)));
+    const copyCheck = canStreamCopyConcat(segProbes);
+
+    await withAtomicMediaOutput(
       editedMoviePath,
-    ]);
+      async (stagedMovie) => {
+        if (copyCheck.ok) {
+          await execa('ffmpeg', [
+            '-hide_banner',
+            '-y',
+            '-f',
+            'concat',
+            '-safe',
+            '0',
+            '-i',
+            concatListPath,
+            '-c:v',
+            'copy',
+            '-c:a',
+            'copy',
+            '-movflags',
+            '+faststart+write_colr',
+            stagedMovie,
+          ]);
+        } else {
+          console.warn(
+            `  ⚠️ Stream-copy concat unavailable (${copyCheck.mismatchReason}); re-encoding edited movie once with print profile.`,
+          );
+          await execa('ffmpeg', [
+            '-hide_banner',
+            '-y',
+            '-f',
+            'concat',
+            '-safe',
+            '0',
+            '-i',
+            concatListPath,
+            ...buildH264DeliveryArgs('print', { fps: 24 }),
+            '-c:a',
+            'aac',
+            '-ar',
+            '48000',
+            '-ac',
+            '2',
+            '-b:a',
+            '256k',
+            stagedMovie,
+          ]);
+        }
+      },
+      { requireVideo: true, requireAudio: true },
+    );
 
     // Mix continuous scene room tone & score beds (with dialogue sidechain ducking) when sound_manifest.json exists
     if (!options.skipMusic || !options.skipRoomTone) {
@@ -1989,6 +2104,25 @@ export class RoughCutEditor {
         if (mixed) {
           console.log(`  🎵 Mixed timeline room tone & score beds into ${editedMoviePath}`);
         }
+      }
+    }
+
+    // Single two-pass static BS.1770-4 audio mastering (stream-copies video)
+    if (options.masterAudio !== false) {
+      try {
+        const masterRes = await masterMovieAudio(editedMoviePath, editedMoviePath, {
+          targetLufs: options.targetLufs ?? -16.5,
+          ceilingDbtp: options.ceilingDbtp ?? -1.6,
+        });
+        if (masterRes.applied) {
+          console.log(
+            `  🎚️ Mastered audio for ${editedMoviePath}: ${masterRes.before.integratedLufs.toFixed(1)} -> ${(masterRes.after?.integratedLufs ?? masterRes.plan.predictedLufs).toFixed(1)} LUFS (gain=${masterRes.plan.gainDb >= 0 ? '+' : ''}${masterRes.plan.gainDb.toFixed(2)} dB, limitedBy=${masterRes.plan.limitedBy})`,
+          );
+        }
+      } catch (masterErr) {
+        console.warn(
+          `  ⚠️ Audio mastering failed (leaving unmastered cut intact): ${(masterErr as Error).message}`,
+        );
       }
     }
 

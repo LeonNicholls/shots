@@ -566,6 +566,9 @@ export async function inspectDirectorRun(options: {
 
   const charEntries = Object.values(vaultCharacters);
   const propEntries = Object.values(vaultProps);
+  const deliveryQa = await readJsonSafe<{ passed?: boolean }>(
+    path.join(directorDir, "qa_report.json"),
+  );
 
   const report: DirectorStatusReport = {
     movie_id: options.movieId,
@@ -617,6 +620,8 @@ export async function inspectDirectorRun(options: {
     },
     failed_shots: Array.from(new Set(failedShots)),
     stale_shots: Array.from(new Set(staleShots)),
+    delivery_qa_passed:
+      typeof deliveryQa?.passed === "boolean" ? deliveryQa.passed : null,
     shots: shotStatuses,
   };
 
