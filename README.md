@@ -263,8 +263,10 @@ For any testing or debugging find ways to limit the use of cloud-based models. U
    OLLAMA_THINKING_MODEL=muse-glimmer-1.5     # Local LLM for thinking/planning, Overlord blueprints, and tool loops
    OLLAMA_LLM_MODEL=qwen4:35b-a3b-q4_K_M               # Local LLM for workhorse prose and PromptOptimizer when PROMPT_OPTIMIZER_PROVIDER=ollama
    OLLAMA_VISION_MODEL=qwen4:35b-a3b-q4_K_M   # Local VLM for VisualQAGate when QA_PROVIDER=ollama (with gemini-decision-2 pre-gate)
+   # COMFY_VISION_MODEL=qwen3.5               # Local ComfyUI Qwen 3.5 model label when QA_PROVIDER=comfyui
+   # COMFY_VISION_MAX_IMAGE_DIM=1920          # Optional max dimension for ComfyUI Qwen 3.5 composite QA grids
    # PROMPT_OPTIMIZER_PROVIDER=ollama         # Set to 'ollama' to run per-shot prompt optimization locally
-   # QA_PROVIDER=ollama                       # Set to 'ollama' to run Visual QA escalation locally
+   # QA_PROVIDER=ollama                       # Set to 'ollama' or 'comfyui' (comfy/image_to_text_qwen3_5.json) to run Visual QA escalation locally
    DIRECTOR_STYLE_BATCH=1                     # Default multi-shot `director style` runs to Gemini Batch API (50% off images; override with --no-batch)
 
    # Cloud Providers & APIs
@@ -302,8 +304,10 @@ For any testing or debugging find ways to limit the use of cloud-based models. U
    | `PROMPT_OPTIMIZER_PROVIDER`              | Provider for `PromptOptimizer` (`gemini` or `ollama`).                                                                     | `gemini`                                          |
    | `OLLAMA_THINKING_MODEL`                  | Local Ollama thinking/planning model for Director shotlist, Overlord planner, and Script Writer Stage 1.                 | `muse-glimmer-1.5`                                |
    | `OLLAMA_LLM_MODEL`                       | Local Ollama text model used when `PROMPT_OPTIMIZER_PROVIDER=ollama`.                                                      | `qwen4:35b-a3b-q4_K_M`                            |
-   | `QA_PROVIDER`                            | Default Visual QA escalation provider (`gemini` or `ollama`, both fronted by `gemini-decision-2`).                         | `gemini`                                          |
+   | `QA_PROVIDER`                            | Default Visual QA escalation provider (`gemini`, `ollama`, or `comfyui`, all optionally fronted by `gemini-decision-2`). | `gemini`                                          |
    | `OLLAMA_VISION_MODEL`                    | Local Ollama vision model used when `--qa-provider ollama` / `QA_PROVIDER=ollama`.                                         | `qwen4:35b-a3b-q4_K_M`                            |
+   | `COMFY_VISION_MODEL`                     | Model label used when `--qa-provider comfyui` / `QA_PROVIDER=comfyui` (`comfy/image_to_text_qwen3_5.json`).                | `qwen3.5`                                         |
+   | `COMFY_VISION_MAX_IMAGE_DIM`             | Max image dimension (px) for single frames (default `1024`) or composite labeled QA grids (default `1920`) in `ComfyVisionProvider`. | `1024` / `1920`                             |
    | `DIRECTOR_STYLE_BATCH`                   | When `1`, defaults multi-shot `director style` runs to `--batch` (50% off Nano Banana; override with `--no-batch`).        | `0` (`.env` sets `1`)                             |
    | `OVERLORD_SPLIT_PLANNER_BUILDER`         | Splits Project Overlord into Phase 1a planner (`GEMINI_THINKING_MODEL`) and Phase 1b–5 builder (`OVERLORD_BUILDER_MODEL`). | `1` (enabled)                                     |
    | `OVERLORD_PROVIDER`                      | Default model provider for Project Overlord (`gemini`, `ollama`, or `ollama-cloud`; overridden by `--provider`).           | `gemini`                                          |
@@ -1070,7 +1074,7 @@ npx tsx src/cli.ts director style \
   --resolution 2K \
   --upscale 2 \
   [--qa] \
-  [--qa-provider gemini|ollama] \
+  [--qa-provider gemini|ollama|comfyui] \
   [--force-render] \
   [--shot <shot_id> | --shots <id1,id2,...>] > log.txt 2>&1
 ```
@@ -1082,7 +1086,7 @@ npx tsx src/cli.ts director style \
 | `--image-model <model>` | `nano-banana-3` | Image model: `nano-banana-3` (or `gemini-nano-banana-3`), `nano-banana-2.1` (or `gemini-nano-banana-2.1`), `nano-banana-2`, `nano-banana-pro` (or `gemini-3-pro-image`), `nano-banana-2-lite` (or `gemini-3.1-flash-lite-image`), `flux-2-dev` (local ComfyUI), `qwen-image-2.1` (local ComfyUI), `openai-gpt-image-2`. |
 | `--resolution <res>` | `2K` (`1K` for `nano-banana-2-lite`) | Base generation image resolution: `512`, `1K`, `2K`, `4K` (use `--resolution 1K` for cheap drafts; `512` is supported by `nano-banana-2`, `flux-2-dev`, and `qwen-image-2.1`; `qwen-image-2.1` supports up to `2K`; `nano-banana-2-lite` supports `1K` only). |
 | `--upscale <scale>` | _(disabled / 1x)_ | Upscale factor for generated images using local ComfyUI RTX Video Super Resolution (e.g., `2` for 2x upscaling). Saves AI model tokens while leveraging the local RTX GPU. |
-| `--comfy-url <url>` | `http://localhost:8188` | ComfyUI URL for upscaling and local models (defaults to `COMFY_URL` environment variable or `http://localhost:8188`). |
+| `--comfy-url <url>` | `http://localhost:8188` | ComfyUI URL for upscaling and local models (defaults to `COMFYUI_URL` / `COMFY_URL` environment variable or `http://localhost:8188`). |
 | `--no-comfy-free-cache` | `false` (per-pass `/free` cache clear enabled) | Disable per-pass ComfyUI `/free` cache clearing so ComfyUI manages its own memory natively (retries still unload VRAM on failure). |
 | `--shot <id>` / `--shots <ids>` | _(all shots)_ | Style only specific shot ID(s), single or comma-separated (e.g. `shot_001` or `shot_003,shot_008,shot_009`). |
 | `--priority <level>` | _(all)_ | Filter non-dialogue coverage by editorial priority (`must`, `should`, `all`). |
@@ -1090,8 +1094,8 @@ npx tsx src/cli.ts director style \
 | `--interactive` | `false` | Interactive styling mode: pauses after each turn image is saved to allow visual verification, retry, or acceptance before proceeding. |
 | `--qa` / `--no-qa` | `true` (enabled) | Enable or disable automated Visual QA gate and hard-invariant validation. |
 | `--no-decision-qa` | `false` (Decision gate enabled) | Disable the Tier-0 `gemini-decision-2` pre-gate in Visual QA and escalate directly to `--qa-model`. |
-| `--qa-provider <name>` | `gemini` | Visual QA provider: `gemini` (cloud) or `ollama` (local `qwen4:35b-a3b-q4_K_M`, fronted by `gemini-decision-2` pre-gate). |
-| `--qa-model <model>` | _(auto)_ | Explicit model for Visual QA (`gemini-helium` or `qwen4:35b-a3b-q4_K_M`). |
+| `--qa-provider <name>` | `gemini` | Visual QA provider: `gemini` (cloud), `ollama` (local `qwen4:35b-a3b-q4_K_M`), or `comfyui` (local Qwen 3.5 via `comfy/image_to_text_qwen3_5.json` using a composite labeled grid). |
+| `--qa-model <model>` | _(auto)_ | Explicit model or `provider:model` spec for Visual QA (`gemini-helium`, `qwen4:35b-a3b-q4_K_M`, or `comfyui:qwen3.5`). |
 | `--style-passes <passes>` | `auto` | Style pass mode (`auto`, `1`, `2`, `3`): `auto` uses 1 pass when re-anchoring static cutbacks to pose-matched camera plates and 2 passes with character+location lighting anchors otherwise. |
 | `--batch` / `--no-batch` | `false` (`true` when `DIRECTOR_STYLE_BATCH=1` for multi-shot runs) | Use the Gemini Batch API for 50% lower Nano Banana image costs across pre-production sheets, multi-set location refs, and shot styling waves (incompatible with `--interactive`). |
 | `--batch-min-size <number>` | `2` | Minimum queued requests required to submit a Batch API job; smaller flushes fall back to real-time so lone stragglers don't add a full batch wait (set `1` to force batching single-request tails). |

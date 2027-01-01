@@ -2175,4 +2175,194 @@ describe('VisualQAGate', () => {
       expect(res.passed).toBe(false);
     });
   });
+
+  describe('ComfyUI Qwen 3.5 QA provider', () => {
+    function createMockComfyVision() {
+      return {
+        analyzeImages: vi.fn(),
+        unloadIfUsed: vi.fn().mockResolvedValue(undefined),
+      };
+    }
+
+    it('inspects character replacement steps via composite grid and delegates onBeforeComfyCall + unloadIfUsed', async () => {
+      const mockComfy = createMockComfyVision();
+      const onBeforeComfyCall = vi.fn().mockResolvedValue(undefined);
+      mockComfy.analyzeImages.mockResolvedValueOnce(
+        '<think>checking panel 1</think>\n```json\n' +
+          JSON.stringify({
+            targetReplaced: true,
+            noResidualPlaceholderArtifacts: true,
+            noDuplicateHumans: true,
+            compositionPreserved: true,
+            wardrobeMatched: true,
+            identityMatched: true,
+            orientationAndPoseMatched: true,
+            scaleAndFootprintMatched: true,
+            noDuplicatePropsOrHumans: true,
+            propsReplacedAndMatched: true,
+            noDuplicateProps: true,
+            lightingConsistent: true,
+            defects: [],
+            repairPromptDelta: null,
+            score: 94,
+            confidence: 0.91,
+          }) +
+          '\n```',
+      );
+
+      const gate = new VisualQAGate({
+        provider: 'comfyui',
+        useDecisionGate: false,
+        comfyVisionProvider: mockComfy as any,
+        onBeforeComfyCall,
+      });
+
+      const report = await gate.inspectCharacterReplacement(
+        Buffer.from('candidate'),
+        {
+          stepIndex: 1,
+          targetColor: 'green',
+          characterId: 'ALICE',
+          inputImage: Buffer.from('prev'),
+          characterSheet: Buffer.from('sheet'),
+          priorStyledReference: Buffer.from('prior'),
+        },
+      );
+
+      expect(onBeforeComfyCall).toHaveBeenCalledTimes(1);
+      expect(mockComfy.analyzeImages).toHaveBeenCalledTimes(1);
+      const [items, prompt, opts] = mockComfy.analyzeImages.mock.calls[0];
+      expect(items).toHaveLength(4);
+      expect(items[0].label).toContain('PANEL 1');
+      expect(prompt).toContain('composite contact sheet');
+      expect(opts).toMatchObject({ maxLength: 1024, temperature: 0.15 });
+      expect(report.passed).toBe(true);
+      expect(report.score).toBe(94);
+
+      await gate.unloadIfUsed();
+      expect(mockComfy.unloadIfUsed).toHaveBeenCalledTimes(1);
+    });
+
+    it('retries once with maxLength=1536 and a seed when Qwen 3.5 returns invalid JSON', async () => {
+      const mockComfy = createMockComfyVision();
+      mockComfy.analyzeImages
+        .mockResolvedValueOnce('{"characterCountDetected": 1, "passed": true') // truncated JSON
+        .mockResolvedValueOnce(
+          JSON.stringify({
+            characterCountDetected: 1,
+            passed: true,
+            identityMatched: true,
+            scaleAndOrientationMatched: true,
+            propsReplacedAndMatched: true,
+            noDuplicateProps: true,
+            noDuplicateCharacters: true,
+            lightingConsistent: true,
+            repairPromptDelta: null,
+            defects: [],
+            warnings: [],
+            score: 91,
+            confidence: 0.88,
+          }),
+        );
+
+      const gate = new VisualQAGate({
+        provider: 'comfyui',
+        useDecisionGate: false,
+        comfyVisionProvider: mockComfy as any,
+      });
+
+      const report = await gate.inspectFinalShot(Buffer.from('final'), {
+        shotId: 'shot_001',
+        expectedCharacters: [{ id: 'ALICE', screenSide: 'center' }],
+        inputBeautyImage: Buffer.from('beauty'),
+      });
+
+      expect(report.passed).toBe(true);
+      expect(report.score).toBe(91);
+      expect(mockComfy.analyzeImages).toHaveBeenCalledTimes(2);
+      expect(mockComfy.analyzeImages.mock.calls[0][2]).toMatchObject({
+        maxLength: 1024,
+        temperature: 0.15,
+      });
+      const retryOpts = mockComfy.analyzeImages.mock.calls[1][2];
+      expect(retryOpts.maxLength).toBe(1536);
+      expect(retryOpts.temperature).toBe(0.1);
+      expect(typeof retryOpts.seed).toBe('number');
+    });
+
+    it('inspects video clip frames via ComfyUI Qwen 3.5 and supports hybrid gemini-decision-2 pre-gate', async () => {
+      const mockComfy = createMockComfyVision();
+      const decisionEval = vi.fn().mockResolvedValueOnce({
+        answers: {
+          noFourthWallBreak: { type: 'noul', noul: 0.99, confidence: 0.99 },
+          silentListenerMouthClosed: { type: 'noul', noul: 0.99, confidence: 0.99 },
+          noDuplicateHumans: { type: 'noul', noul: 0.99, confidence: 0.99 },
+          noSubtitlesOrTextOverlays: { type: 'noul', noul: 0.99, confidence: 0.99 },
+          stationaryPostureAndPositionPreserved: { type: 'noul', noul: 0.99, confidence: 0.99 },
+          qualityScore: { type: 'score', score: 4 },
+        },
+        usage: { total_input_tokens: 100, total_output_tokens: 0, total_tokens: 100 },
+        model: 'gemini-decision-2',
+      });
+      const mockDecision = {
+        isAvailable: () => true,
+        supportsVision: () => true,
+        evaluate: decisionEval,
+      };
+
+      const hybridGate = new VisualQAGate({
+        provider: 'comfyui',
+        comfyVisionProvider: mockComfy as any,
+        decisionProvider: mockDecision as any,
+        useDecisionGate: true,
+      });
+
+      const fastPass = await hybridGate.inspectVideoClipFrames(
+        [Buffer.from('frame1')],
+        {
+          shotId: 'shot_010',
+          shotType: 'CU',
+          expectedCharacters: [{ id: 'ALICE', screenSide: 'center' }],
+        },
+      );
+      expect(fastPass.passed).toBe(true);
+      expect(fastPass.score).toBe(100);
+      expect(decisionEval).toHaveBeenCalledTimes(1);
+      expect(mockComfy.analyzeImages).not.toHaveBeenCalled();
+
+      mockComfy.analyzeImages.mockResolvedValueOnce(
+        JSON.stringify({
+          passed: false,
+          noFourthWallBreak: false,
+          silentListenerMouthClosed: true,
+          noDuplicateHumans: true,
+          noSubtitlesOrTextOverlays: true,
+          stationaryPostureAndPositionPreserved: true,
+          defects: ['Subject stares directly into the camera lens.'],
+          repairPromptDelta: 'Keep eyeline directed frame_left.',
+          score: 65,
+          confidence: 0.9,
+        }),
+      );
+
+      const directGate = new VisualQAGate({
+        provider: 'comfyui',
+        useDecisionGate: false,
+        comfyVisionProvider: mockComfy as any,
+      });
+      const videoRes = await directGate.inspectVideoClipFrames(
+        [Buffer.from('f1'), Buffer.from('f2')],
+        {
+          shotId: 'shot_010',
+          shotType: 'CU',
+          startFrameImage: Buffer.from('start'),
+          endFrameImage: Buffer.from('end'),
+          expectedCharacters: [{ id: 'ALICE', screenSide: 'center' }],
+        },
+      );
+      expect(videoRes.passed).toBe(false);
+      expect(videoRes.noFourthWallBreak).toBe(false);
+      expect(mockComfy.analyzeImages.mock.calls[0][0]).toHaveLength(4);
+    });
+  });
 });

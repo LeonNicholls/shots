@@ -1054,6 +1054,49 @@ describe("CLI director style command", () => {
     }
   });
 
+  it("should pass qaProvider comfyui and default qwen3.5 qaModel for director style --qa-provider comfyui", async () => {
+    const originalArgv = process.argv;
+    const savedEnv = {
+      QA_PROVIDER: process.env.QA_PROVIDER,
+      COMFY_VISION_MODEL: process.env.COMFY_VISION_MODEL,
+    };
+    delete process.env.QA_PROVIDER;
+    delete process.env.COMFY_VISION_MODEL;
+
+    try {
+      process.argv = [
+        "node",
+        "cli.ts",
+        "director",
+        "style",
+        "--movie-id",
+        "test-movie",
+        "--qa-provider",
+        "comfyui",
+      ];
+
+      const mod = await import("../src/cli.ts?test=" + (Date.now() + 99));
+      await mod.parsePromise;
+
+      expect(DirectorOrchestrator).toHaveBeenCalledWith(
+        expect.anything(),
+        undefined,
+        undefined,
+        undefined,
+        expect.objectContaining({
+          qaProvider: "comfyui",
+          qaModel: "qwen3.5",
+        }),
+      );
+    } finally {
+      process.argv = originalArgv;
+      for (const [k, v] of Object.entries(savedEnv)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    }
+  });
+
   it("should allow explicit --fast-model override for both ollama and gemini optimizer providers", async () => {
     const originalArgv = process.argv;
     const savedEnv = {

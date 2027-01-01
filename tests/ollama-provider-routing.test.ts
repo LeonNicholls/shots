@@ -630,6 +630,40 @@ describe("Ollama Provider Routing, Cloud Support & Tier-0 Decision Parity", () =
       ).toThrow(/GEMINI_API_KEY/);
     });
 
+    it("resolves comfyui Visual QA provider via flag, env, and comfyui:model prefix without GEMINI_API_KEY", () => {
+      const viaFlag = resolveDirectorLlmBundle({
+        provider: "ollama",
+        qaProvider: "comfyui",
+        needsGeminiMedia: false,
+      });
+      expect(viaFlag.qaProvider).toBe("comfyui");
+      expect(viaFlag.qaModel).toBe("qwen3.5");
+
+      const viaPrefix = resolveDirectorLlmBundle({
+        provider: "ollama",
+        qaModel: "comfyui:qwen3.5_9b",
+        needsGeminiMedia: false,
+      });
+      expect(viaPrefix.qaProvider).toBe("comfyui");
+      expect(viaPrefix.qaModel).toBe("qwen3.5_9b");
+
+      const prevQa = process.env.QA_PROVIDER;
+      process.env.QA_PROVIDER = "comfyui";
+      try {
+        const viaEnv = resolveDirectorLlmBundle({
+          skipWorkhorse: true,
+          skipThinking: true,
+          skipFast: true,
+          needsGeminiMedia: false,
+        });
+        expect(viaEnv.qaProvider).toBe("comfyui");
+        expect(viaEnv.qaModel).toBe("qwen3.5");
+      } finally {
+        if (prevQa === undefined) delete process.env.QA_PROVIDER;
+        else process.env.QA_PROVIDER = prevQa;
+      }
+    });
+
     it("supports DirectorOrchestrator with Ollama Cloud fast provider without claiming GPU semaphore", async () => {
       const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), "shots-ollama-orch-"));
       try {

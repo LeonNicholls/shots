@@ -1655,11 +1655,11 @@ npx tsx src/cli.ts director location-ref --movie-id quiet_title_ep01 > log.txt 2
 5. **Style shot keyframes** *(skipping already-locked pre-prod; add `--batch` for Nano Banana batch savings, or `--shot <id>` to test one shot first)*:
    ```bash
 npx tsx src/cli.ts director style --movie-id quiet_title_ep01 \
-  --skip-assets --skip-location-ref --batch --resolution 1K --force-render > log.txt 2>&1
+  --skip-assets --skip-location-ref --batch --resolution 1K --force-render --qa-provider comfyui > log.txt 2>&1
 
 Fix shots:
 npx tsx src/cli.ts director style --movie-id quiet_title_ep01 \
-  --skip-assets --skip-location-ref --resolution 1K --force-render \
+  --skip-assets --skip-location-ref --resolution 1K --force-render --qa-provider comfyui \
   --shots shot_091,shot_094 > log.txt 2>&1
 
 npx tsx src/cli.ts director status --movie-id quiet_title_ep01 > log.txt 2>&1

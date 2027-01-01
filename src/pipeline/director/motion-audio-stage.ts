@@ -75,6 +75,8 @@ import { resolveVoiceRef } from "./voice-utils";
 import { RoughCutEditor, RoughCutOptions, RoughCutResult } from "../rough-cut-editor";
 import { filterActiveLimbInteractingCharacters } from "../shot-validator";
 import { VisualQAGate } from "../visual-qa-gate";
+import { DEFAULT_COMFY_VISION_MODEL } from "../providers/comfy-vision-provider";
+import type { QaProviderChoice } from "../providers/llm-factory";
 
 const execAsync = promisify(exec);
 
@@ -1218,22 +1220,34 @@ options?: GenerateMotionOptions,
             shotOutDir,
           );
           if (qaFrames.length > 0) {
-            const resolvedQaProvider =
+            const resolvedQaProvider: QaProviderChoice =
               ctx.options.qaProvider ||
-              (process.env.QA_PROVIDER as "gemini" | "ollama" | undefined) ||
+              (process.env.QA_PROVIDER as QaProviderChoice | undefined) ||
               (apiKey ? "gemini" : "ollama");
+            const resolvedQaModel =
+              ctx.options.qaModel ||
+              (resolvedQaProvider === "comfyui"
+                ? process.env.COMFY_VISION_MODEL || DEFAULT_COMFY_VISION_MODEL
+                : resolvedQaProvider === "ollama"
+                  ? process.env.OLLAMA_VISION_MODEL || "qwen4:35b-a3b-q4_K_M"
+                  : process.env.GEMINI_MODEL || "gemini-helium");
             const qaGate = new VisualQAGate({
               provider: resolvedQaProvider,
               apiKey,
-              model:
-                ctx.options.qaModel ||
-                (resolvedQaProvider === "ollama"
-                  ? process.env.OLLAMA_VISION_MODEL || "qwen4:35b-a3b-q4_K_M"
-                  : process.env.GEMINI_MODEL || "gemini-helium"),
+              model: resolvedQaModel,
               useDecisionGate: ctx.options.qaDecisionGate,
               decisionProvider: ctx.options.decisionProvider,
               decisionProviderType: ctx.options.decisionProviderType,
               decisionModel: ctx.options.decisionModel,
+              comfyUrl:
+                ctx.options.comfyUrl ||
+                process.env.COMFYUI_URL ||
+                process.env.COMFY_URL,
+              comfyOutputPath: process.env.COMFYUI_OUTPUT_PATH,
+              onBeforeComfyCall: ctx.isOllamaFastLlm
+                ? () =>
+                    ctx.promptOptimizer.unloadIfUsed?.() ?? Promise.resolve()
+                : undefined,
             });
             const expectedQaChars = charactersInFrame.map((c: any) => ({
               id: String(c.character_id || ""),

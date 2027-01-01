@@ -16,6 +16,12 @@ import {
 import type { DecisionProvider } from "./providers/decision-provider";
 import { OllamaDecisionProvider } from "./providers/ollama-decision-provider";
 import {
+  ComfyVisionProvider,
+  DEFAULT_COMFY_VISION_MODEL,
+  type LabeledVisionImage,
+} from "./providers/comfy-vision-provider";
+import type { QaProviderChoice } from "./providers/llm-factory";
+import {
   createOllamaClient,
   extractJsonPayload,
   isOllamaLevelThinkModel,
@@ -161,7 +167,7 @@ export interface VideoQAReport {
 }
 
 export interface VisualQAGateOptions {
-  provider?: "gemini" | "ollama";
+  provider?: QaProviderChoice;
   apiKey?: string;
   model?: string;
   pixelThreshold?: number;
@@ -174,6 +180,11 @@ export interface VisualQAGateOptions {
   ollamaHost?: string;
   ollamaCloudHost?: string;
   ollamaApiKey?: string;
+  comfyUrl?: string;
+  comfyOutputPath?: string;
+  comfyWorkflowPath?: string;
+  comfyVisionProvider?: ComfyVisionProvider;
+  onBeforeComfyCall?: () => Promise<void>;
 }
 
 const normalizeConfidence = z.preprocess(
@@ -407,7 +418,7 @@ interface GeminiCacheDecision {
 }
 
 export class VisualQAGate {
-  private providerType: "gemini" | "ollama";
+  private providerType: QaProviderChoice;
   private geminiAi: any = null;
   private modelName: string;
   private pixelThreshold: number;
@@ -420,6 +431,8 @@ export class VisualQAGate {
   private ollamaNoThinkModels = new Set<string>();
   private ollamaLevelThinkModels = new Set<string>();
   private ollamaInvokedSinceUnload = false;
+  private comfyVisionProvider: ComfyVisionProvider | null = null;
+  private onBeforeComfyCall?: () => Promise<void>;
   private warmGeminiPrefixWrites = new Map<string, number>();
 
   constructor(options: VisualQAGateOptions = {}) {
@@ -432,6 +445,7 @@ export class VisualQAGate {
     this.ollamaHost = options.ollamaHost;
     this.ollamaCloudHost = options.ollamaCloudHost;
     this.ollamaApiKey = options.ollamaApiKey;
+    this.onBeforeComfyCall = options.onBeforeComfyCall;
 
     const key = options.apiKey || process.env.GEMINI_API_KEY || "";
     if (this.providerType === "gemini") {
@@ -440,6 +454,18 @@ export class VisualQAGate {
       }
       this.modelName =
         options.model || process.env.GEMINI_MODEL || "gemini-helium";
+    } else if (this.providerType === "comfyui") {
+      this.modelName =
+        options.model ||
+        process.env.COMFY_VISION_MODEL ||
+        DEFAULT_COMFY_VISION_MODEL;
+      this.comfyVisionProvider =
+        options.comfyVisionProvider ??
+        new ComfyVisionProvider({
+          url: options.comfyUrl,
+          outputPath: options.comfyOutputPath,
+          workflowPath: options.comfyWorkflowPath,
+        });
     } else {
       this.modelName =
         options.model || process.env.OLLAMA_VISION_MODEL || "qwen4:35b-a3b-q4_K_M";
@@ -631,10 +657,14 @@ export class VisualQAGate {
   }
 
   /**
-   * Unloads a local Ollama vision QA model from GPU VRAM (`keep_alive: 0`) if it was invoked
+   * Unloads a local Ollama or ComfyUI vision QA model from GPU VRAM if it was invoked
    * since the last unload. Safe no-op for Gemini QA and Ollama Cloud models.
    */
   public async unloadIfUsed(): Promise<void> {
+    if (this.providerType === "comfyui") {
+      await this.comfyVisionProvider?.unloadIfUsed();
+      return;
+    }
     if (!this.ollamaInvokedSinceUnload) {
       return;
     }
@@ -966,6 +996,47 @@ export class VisualQAGate {
     }
   }
 
+  private async callComfyVisionJson<S extends z.ZodTypeAny>(
+    items: LabeledVisionImage[],
+    prompt: string,
+    schema: S,
+    label: string,
+  ): Promise<z.output<S>> {
+    if (!this.comfyVisionProvider) {
+      throw new Error("ComfyVisionProvider is not configured");
+    }
+    await this.onBeforeComfyCall?.();
+
+    const firstRaw = await this.comfyVisionProvider.analyzeImages(
+      items,
+      prompt,
+      {
+        maxLength: 1024,
+        temperature: 0.15,
+      },
+    );
+    const firstJsonText = this.extractOllamaJsonText(firstRaw);
+    try {
+      return schema.parse(JSON.parse(firstJsonText));
+    } catch (firstErr) {
+      console.warn(
+        `[VisualQAGate] ComfyUI Qwen 3.5 (${label}) returned invalid JSON on attempt 1 (${firstErr instanceof Error ? firstErr.message : String(firstErr)}); retrying with max_length=1536...`,
+      );
+      const retryPrompt = `${prompt}\n\nSTRICT OUTPUT FORMAT: Return ONLY a single valid raw JSON object matching the schema above. No markdown code fences, no preamble, no explanation, and no trailing text.`;
+      const retryRaw = await this.comfyVisionProvider.analyzeImages(
+        items,
+        retryPrompt,
+        {
+          maxLength: 1536,
+          temperature: 0.1,
+          seed: Math.floor(Math.random() * 1_000_000_000) + 1,
+        },
+      );
+      const retryJsonText = this.extractOllamaJsonText(retryRaw);
+      return schema.parse(JSON.parse(retryJsonText));
+    }
+  }
+
   /**
    * Inspects an intermediate character replacement step image against hard invariants.
    */
@@ -1019,6 +1090,13 @@ export class VisualQAGate {
     // 3. Multimodal LLM inspection if provider is available
     if (this.providerType === "gemini" && this.geminiAi) {
       return await this.inspectCharacterReplacementGemini(
+        stepImage,
+        context,
+        residualCheck,
+        preGate.focusHintsText,
+      );
+    } else if (this.providerType === "comfyui") {
+      return await this.inspectCharacterReplacementComfy(
         stepImage,
         context,
         residualCheck,
@@ -1889,6 +1967,173 @@ Respond strictly with JSON containing:
     }
   }
 
+  private async inspectCharacterReplacementComfy(
+    stepImage: Buffer,
+    context: CharacterStepQAContext,
+    residualCheck: ResidualColorCheckResult,
+    focusHintsText?: string,
+  ): Promise<StepQAReport> {
+    const items: LabeledVisionImage[] = [
+      { buffer: stepImage, label: "PANEL 1: SHOT TO EVALUATE" },
+    ];
+    let refDesc =
+      "PANEL 1 (SHOT TO EVALUATE): Current step output image being graded.\n";
+
+    if (context.inputImage) {
+      const idx = items.length + 1;
+      items.push({
+        buffer: context.inputImage,
+        label: `PANEL ${idx}: PREVIOUS STEP (BEFORE ${context.targetColor.toUpperCase()})`,
+      });
+      refDesc += `PANEL ${idx} (PREVIOUS STEP): Layout before replacing ${context.targetColor.toUpperCase()}. Untargeted colored mannequins in this panel are expected to remain untouched until their own step.\n`;
+    }
+    if (context.characterSheet) {
+      const idx = items.length + 1;
+      items.push({
+        buffer: context.characterSheet,
+        label: `PANEL ${idx}: REF SHEET FOR ${context.characterId}`,
+      });
+      refDesc += `PANEL ${idx} (CHARACTER REF SHEET): Canonical face, hair, and clothing reference for ${context.characterId} ONLY — IGNORE its standing turnaround pose/views when grading PANEL 1's pose.\n`;
+    }
+    if (context.priorStyledReference) {
+      const idx = items.length + 1;
+      items.push({
+        buffer: context.priorStyledReference,
+        label: `PANEL ${idx}: PRIOR STYLED SHOT (LIGHTING REF)`,
+      });
+      refDesc += `PANEL ${idx} (PRIOR STYLED SHOT): Sequential lighting, white-balance, and wardrobe continuity reference.\n`;
+    }
+    if (context.expectedProps && context.expectedProps.length > 0) {
+      for (const prop of context.expectedProps) {
+        if (!prop.referenceImage) continue;
+        const idx = items.length + 1;
+        items.push({
+          buffer: prop.referenceImage,
+          label: `PANEL ${idx}: PROP REF FOR ${prop.id}`,
+        });
+        refDesc += `PANEL ${idx} (PROP REF SHEET): Canonical appearance for prop ${prop.id}.\n`;
+      }
+    }
+
+    const isEnvironmentOnlyStep =
+      context.targetColor.toLowerCase() === "none" ||
+      context.characterId.toLowerCase() === "environment";
+    const hasBox = Array.isArray(context.box2d) && context.box2d.length === 4;
+    const boxLine = hasBox
+      ? `\nExpected 2D bounding box: horizontal ${Math.round(context.box2d![0] * 100)}%-${Math.round(context.box2d![2] * 100)}%, vertical ${Math.round(context.box2d![1] * 100)}%-${Math.round(context.box2d![3] * 100)}% (head crown must stay at ~${Math.round(context.box2d![1] * 100)}% from top edge).`
+      : "";
+    const facingLine = context.facingDirection
+      ? `\nExpected facing orientation: "${context.facingDirection}"${context.screenSide ? ` on ${context.screenSide} side` : ""}.`
+      : "";
+
+    const gridNote =
+      "IMPORTANT: The input image is a single composite contact sheet containing labeled panels with dark header banners above each panel. Evaluate ONLY 'PANEL 1: SHOT TO EVALUATE'. NEVER grade poses or views shown on a multi-panel character reference sheet as defects in PANEL 1.";
+
+    const roleHeader = isEnvironmentOnlyStep
+      ? `You are a film production QA supervisor. ${gridNote}\nAnalyze the 0-character environment/prop image (PANEL 1). There are ZERO (0) human characters expected in this shot. Upgrading 3D prop materials, glass, labels, and sediment in-place is required.`
+      : `You are a film production QA supervisor. ${gridNote}\nAnalyze PANEL 1 where the ${context.targetColor.toUpperCase()} mannequin was to be replaced with character "${context.characterId}".\n${context.inputImage ? `Compare PANEL 1 against PANEL 2 (PREVIOUS STEP): untargeted colored mannequins present in PANEL 2 (colors other than ${context.targetColor.toUpperCase()}) MUST remain untouched until their own turn — do NOT flag untargeted colored mannequins as residual artifacts or duplicates.` : ""}\nExpected wardrobe: "${context.wardrobe || "standard attire"}".${context.condition ? `\nExpected beat condition/dressing (OVERRIDES reference sheet default state): "${context.condition}".` : ""}\nExpected posture: "${context.posture || "standing"}".${facingLine}${boxLine}${context.priorStyledReference ? "\nCompare PANEL 1 against the PRIOR STYLED SHOT panel for color temperature, exposure brightness, and key-light consistency." : ""}`;
+
+    const schemaBlock = `Respond strictly with a single valid JSON object matching:
+{
+  "targetReplaced": boolean,
+  "noResidualPlaceholderArtifacts": boolean,
+  "noDuplicateHumans": boolean,
+  "compositionPreserved": boolean,
+  "wardrobeMatched": boolean,
+  "identityMatched": boolean,
+  "orientationAndPoseMatched": boolean,
+  "scaleAndFootprintMatched": boolean,
+  "noDuplicatePropsOrHumans": boolean,
+  "propsReplacedAndMatched": boolean,
+  "noDuplicateProps": boolean,
+  "lightingConsistent": boolean,
+  "defects": string[],
+  "repairPromptDelta": string | null,
+  "score": number (0-100),
+  "confidence": number (0.0-1.0)
+}`;
+
+    const prompt = `${roleHeader}\n\n${refDesc}\n${schemaBlock}\n\nPlease evaluate PANEL 1 (SHOT TO EVALUATE) for compliance.${focusHintsText ? `\n\n[DECISION PRE-GATE FOCUS HINTS]\nPay close attention to these flagged/uncertain invariants: ${focusHintsText}` : ""}`;
+
+    try {
+      const validated = await this.callComfyVisionJson(
+        items,
+        prompt,
+        StepQAResponseSchema,
+        "step_qa",
+      );
+
+      const passed =
+        validated.targetReplaced &&
+        validated.noResidualPlaceholderArtifacts &&
+        validated.noDuplicateHumans &&
+        validated.compositionPreserved &&
+        validated.wardrobeMatched &&
+        validated.identityMatched &&
+        validated.orientationAndPoseMatched &&
+        validated.scaleAndFootprintMatched &&
+        validated.noDuplicatePropsOrHumans &&
+        validated.propsReplacedAndMatched &&
+        validated.noDuplicateProps &&
+        validated.lightingConsistent &&
+        validated.defects.length === 0;
+
+      const repairPromptDelta = passed
+        ? validated.repairPromptDelta
+        : this.buildStepRepairPromptDelta(validated, context);
+
+      return {
+        passed,
+        hardInvariants: {
+          targetReplaced: validated.targetReplaced,
+          noResidualPlaceholderArtifacts:
+            validated.noResidualPlaceholderArtifacts,
+          noDuplicateHumans: validated.noDuplicateHumans,
+          compositionPreserved: validated.compositionPreserved,
+          wardrobeMatched: validated.wardrobeMatched,
+          identityMatched: validated.identityMatched,
+          orientationAndPoseMatched: validated.orientationAndPoseMatched,
+          scaleAndFootprintMatched: validated.scaleAndFootprintMatched,
+          noDuplicatePropsOrHumans: validated.noDuplicatePropsOrHumans,
+          propsReplacedAndMatched: validated.propsReplacedAndMatched,
+          noDuplicateProps: validated.noDuplicateProps,
+          lightingConsistent: validated.lightingConsistent,
+        },
+        defects: validated.defects,
+        repairPromptDelta,
+        score: validated.score,
+        confidence: validated.confidence,
+        residualColorCheck: residualCheck,
+      };
+    } catch (e) {
+      const errMsg = e instanceof Error ? e.message : String(e);
+      console.warn(`[VisualQAGate] ComfyUI Qwen 3.5 QA failed:`, e);
+      const fallbackPass = !residualCheck.hasResidualColor;
+      return {
+        passed: fallbackPass,
+        hardInvariants: {
+          targetReplaced: fallbackPass,
+          noResidualPlaceholderArtifacts: fallbackPass,
+          noDuplicateHumans: fallbackPass,
+          compositionPreserved: fallbackPass,
+          wardrobeMatched: fallbackPass,
+          identityMatched: fallbackPass,
+          orientationAndPoseMatched: fallbackPass,
+          scaleAndFootprintMatched: fallbackPass,
+          noDuplicatePropsOrHumans: fallbackPass,
+          propsReplacedAndMatched: fallbackPass,
+          noDuplicateProps: fallbackPass,
+          lightingConsistent: fallbackPass,
+        },
+        defects: [`QA gate unavailable: ${errMsg}`],
+        repairPromptDelta: null,
+        score: fallbackPass ? 100 : 0,
+        confidence: 0,
+        residualColorCheck: residualCheck,
+      };
+    }
+  }
+
   private finalizeShotQAReport(
     validated: z.infer<typeof ShotQAResponseSchema>,
     expectedCount: number,
@@ -2327,6 +2572,85 @@ Respond strictly with JSON containing:
         console.warn(`[VisualQAGate] Gemini Final Shot QA failed:`, e);
         // Fail-safe on transient QA API errors so valid realism/continuity images are preserved
         // and raw API timeout errors are never injected into image generation prompts.
+        return {
+          passed: true,
+          characterCountExpected: expectedCount,
+          characterCountDetected: expectedCount,
+          identityMatched: true,
+          scaleAndOrientationMatched: true,
+          propsReplacedAndMatched: true,
+          noDuplicateProps: true,
+          noDuplicateCharacters: true,
+          lightingConsistent: true,
+          repairPromptDelta: null,
+          defects: [`Final shot QA gate unavailable: ${errMsg}`],
+          score: 100,
+          confidence: 0,
+        };
+      }
+    }
+
+    if (this.providerType === "comfyui") {
+      try {
+        const items: LabeledVisionImage[] = [
+          { buffer: finalImage, label: "PANEL 1: FINAL SHOT TO EVALUATE" },
+        ];
+        let refDesc =
+          "PANEL 1 (FINAL SHOT TO EVALUATE): Evaluate ONLY this panel.\n";
+
+        if (context.inputBeautyImage) {
+          const idx = items.length + 1;
+          items.push({
+            buffer: context.inputBeautyImage,
+            label: `PANEL ${idx}: 3D PREVIS BEAUTY RENDER`,
+          });
+          refDesc += `PANEL ${idx} (3D PREVIS BEAUTY RENDER): Ground truth for camera framing, scale, poses, and props.\n`;
+        }
+        if (context.characterSheets && context.characterSheets.size > 0) {
+          for (const [charId, sheetBuf] of context.characterSheets.entries()) {
+            if (!sheetBuf) continue;
+            const idx = items.length + 1;
+            items.push({
+              buffer: sheetBuf,
+              label: `PANEL ${idx}: REF SHEET FOR ${charId}`,
+            });
+            refDesc += `PANEL ${idx} (CHARACTER REF SHEET FOR ${charId}): Face, hair, and wardrobe reference ONLY — IGNORE its standing turnaround pose.\n`;
+          }
+        }
+        if (context.referenceImage) {
+          const idx = items.length + 1;
+          items.push({
+            buffer: context.referenceImage,
+            label: `PANEL ${idx}: PRIOR STYLED SHOT (LIGHTING REF)`,
+          });
+          refDesc += `PANEL ${idx} (PRIOR STYLED SHOT): Sequential lighting and color-temperature continuity reference.\n`;
+        }
+        if (context.expectedProps && context.expectedProps.length > 0) {
+          for (const prop of context.expectedProps) {
+            if (!prop.referenceImage) continue;
+            const idx = items.length + 1;
+            items.push({
+              buffer: prop.referenceImage,
+              label: `PANEL ${idx}: PROP REF FOR ${prop.id}`,
+            });
+            refDesc += `PANEL ${idx} (PROP REF SHEET): Canonical appearance for ${prop.id}.\n`;
+          }
+        }
+
+        const gridNote =
+          "IMPORTANT: The input image is a single composite contact sheet with dark header banners above each panel identifying its role. Evaluate ONLY 'PANEL 1: FINAL SHOT TO EVALUATE'. Never grade poses or panels shown on a character reference sheet as defects in PANEL 1.";
+        const prompt = `${gridNote}\n\n${systemInstruction}\n\n${refDesc}\n${finalShotContextBlock}\n\nEvaluate final shot compliance (PANEL 1 only).${finalShotFocusHint}`;
+
+        const validated = await this.callComfyVisionJson(
+          items,
+          prompt,
+          ShotQAResponseSchema,
+          "final_shot_qa",
+        );
+        return this.finalizeShotQAReport(validated, expectedCount);
+      } catch (e) {
+        const errMsg = e instanceof Error ? e.message : String(e);
+        console.warn(`[VisualQAGate] ComfyUI Qwen 3.5 Final Shot QA failed:`, e);
         return {
           passed: true,
           characterCountExpected: expectedCount,
@@ -2854,6 +3178,72 @@ Respond strictly in JSON with keys:
       } catch (e) {
         const errMsg = e instanceof Error ? e.message : String(e);
         console.warn(`[VisualQAGate] Gemini Video Clip QA failed:`, e);
+        return {
+          passed: true,
+          noFourthWallBreak: true,
+          silentListenerMouthClosed: true,
+          noDuplicateHumans: true,
+          noSubtitlesOrTextOverlays: true,
+          stationaryPostureAndPositionPreserved: true,
+          defects: [`Video QA gate unavailable: ${errMsg}`],
+          repairPromptDelta: null,
+          score: 100,
+          confidence: 0,
+        };
+      }
+    }
+
+    if (this.providerType === "comfyui") {
+      try {
+        const items: LabeledVisionImage[] = [];
+        const frameLabels: string[] = [];
+
+        if (context.startFrameImage) {
+          const idx = items.length + 1;
+          items.push({
+            buffer: context.startFrameImage,
+            label: "FRAME 0: LOCKED START FRAME",
+          });
+          frameLabels.push(
+            `PANEL ${idx}: frame_0_reference (LOCKED STARTING FRAME).`,
+          );
+        }
+        if (context.endFrameImage) {
+          const idx = items.length + 1;
+          items.push({
+            buffer: context.endFrameImage,
+            label: "FINAL FRAME: LOCKED END FRAME",
+          });
+          frameLabels.push(
+            `PANEL ${idx}: final_frame_reference (LOCKED FINAL FRAME).`,
+          );
+        }
+        for (let i = 0; i < frameBuffers.length; i++) {
+          const idx = items.length + 1;
+          const pct = Math.round(((i + 1) / (frameBuffers.length + 1)) * 100);
+          items.push({
+            buffer: frameBuffers[i],
+            label: `VIDEO FRAME ${i + 1} (${pct}%)`,
+          });
+          frameLabels.push(
+            `PANEL ${idx}: video_frame_${i + 1} (sampled at ${pct}% duration).`,
+          );
+        }
+
+        const gridNote =
+          "IMPORTANT: The input image is a single composite contact sheet with dark header banners above each panel identifying whether it is FRAME 0, FINAL FRAME, or a sampled VIDEO FRAME.";
+        const prompt = `${gridNote}\n\n${systemInstruction}\n\n${frameLabels.join("\n")}\n\nEvaluate video mid-frame compliance against the critical invariants.${videoFocusHint}`;
+
+        const validated = await this.callComfyVisionJson(
+          items,
+          prompt,
+          VideoQAResponseSchema,
+          "video_qa",
+        );
+        return this.finalizeVideoQAReport(validated, stationaryIds);
+      } catch (e) {
+        const errMsg = e instanceof Error ? e.message : String(e);
+        console.warn(`[VisualQAGate] ComfyUI Qwen 3.5 Video Clip QA failed:`, e);
         return {
           passed: true,
           noFourthWallBreak: true,

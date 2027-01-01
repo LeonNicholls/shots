@@ -2926,7 +2926,7 @@ addSeriesVaultOptions(
     .option(
       "--comfy-url <url>",
       "ComfyUI URL for upscaling and local models",
-      process.env.COMFY_URL || "http://localhost:8188",
+      process.env.COMFYUI_URL || process.env.COMFY_URL || "http://localhost:8188",
     )
     .option(
       "--no-comfy-free-cache",
@@ -2965,7 +2965,7 @@ addSeriesVaultOptions(
     )
     .option(
       "--qa-provider <provider>",
-      "Visual QA provider: gemini (default), ollama (qwen4:35b-a3b-q4_K_M), or ollama-cloud",
+      "Visual QA provider: gemini (default), ollama (qwen4:35b-a3b-q4_K_M), ollama-cloud, or comfyui (local Qwen 3.5)",
     )
     .option(
       "--qa-model <model>",
@@ -3231,7 +3231,11 @@ addSeriesVaultOptions(
       "Use exported EEVEE previz.mp4 for Omni photo+video editing on animated shots",
       false,
     )
-    .option("--comfy-url <url>", "ComfyUI URL for TTS", "http://localhost:8188")
+    .option(
+      "--comfy-url <url>",
+      "ComfyUI URL for TTS",
+      process.env.COMFYUI_URL || process.env.COMFY_URL || "http://localhost:8188",
+    )
     .option("--skip-ambient", "Skip ambient audio generation", false)
     .option(
       "--shot <id>",
@@ -3286,7 +3290,7 @@ addSeriesVaultOptions(
     .option("--no-decision-qa", "Disable Tier-0 decision pre-gate for Video QA")
     .option(
       "--qa-provider <provider>",
-      "Video QA provider: gemini, ollama, or ollama-cloud",
+      "Video QA provider: gemini, ollama, ollama-cloud, or comfyui (local Qwen 3.5)",
     )
     .option("--qa-model <model>", "Video QA model or provider:model spec")
     .option(
@@ -4086,7 +4090,7 @@ addSeriesVaultOptions(
     .option(
       "--comfy-url <url>",
       "ComfyUI URL",
-      process.env.COMFY_URL || "http://localhost:8188",
+      process.env.COMFYUI_URL || process.env.COMFY_URL || "http://localhost:8188",
     )
     .option(
       "--provider <provider>",
@@ -4199,7 +4203,7 @@ addSeriesVaultOptions(
     .option(
       "--comfy-url <url>",
       "ComfyUI URL",
-      process.env.COMFY_URL || "http://localhost:8188",
+      process.env.COMFYUI_URL || process.env.COMFY_URL || "http://localhost:8188",
     )
     .option(
       "--provider <provider>",
@@ -4215,7 +4219,7 @@ addSeriesVaultOptions(
     )
     .option(
       "--qa-provider <provider>",
-      "Visual QA provider override: gemini, ollama, or ollama-cloud",
+      "Visual QA provider override: gemini, ollama, ollama-cloud, or comfyui (local Qwen 3.5)",
     )
     .option("--qa-model <model>", "Visual QA model or provider:model spec")
     .option(

@@ -30,6 +30,13 @@ export function recordComfyWorkflow(url: string, tag: string, resetCount = false
 }
 
 /**
+ * Removes tracked ComfyUI workflow state for a given server URL (e.g. after unloading models).
+ */
+export function clearComfyWorkflowState(url: string): void {
+  workflowStateByUrl.delete(normalizeComfyUrl(url));
+}
+
+/**
  * Clears all tracked ComfyUI workflow state (primarily for unit test isolation).
  */
 export function resetComfyWorkflowTracker(): void {

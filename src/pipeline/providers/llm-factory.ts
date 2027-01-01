@@ -4,6 +4,7 @@ import { OllamaLLMProvider } from "./ollama-llm-provider";
 import { GeminiDecisionProvider } from "./gemini-decision-provider";
 import { OllamaDecisionProvider } from "./ollama-decision-provider";
 import type { DecisionProvider } from "./decision-provider";
+import { DEFAULT_COMFY_VISION_MODEL } from "./comfy-vision-provider";
 import {
   DirectorLlmProviderChoice,
   ensureOllamaCloudTag,
@@ -11,6 +12,8 @@ import {
   parseModelSpec,
   resolveOllamaEndpoint,
 } from "./ollama-client";
+
+export type QaProviderChoice = "gemini" | "ollama" | "comfyui";
 
 export type CanonicalLlmProviderTag =
   | "gemini-llm"
@@ -48,7 +51,7 @@ export interface DirectorLlmBundle {
   fastModel: string;
   fastProviderName: CanonicalLlmProviderTag;
   fastIsCloud: boolean;
-  qaProvider: DirectorLlmProviderChoice;
+  qaProvider: QaProviderChoice;
   qaModel: string;
   decisionProviderType: DirectorLlmProviderChoice;
   decisionModel: string;
@@ -204,6 +207,51 @@ function resolveTierSpec(
   return { provider, model, isCloud };
 }
 
+function resolveQaTierSpec(
+  explicitSpec: string | undefined,
+  explicitProviderFlag: string | undefined,
+  defaultProvider: DirectorLlmProviderChoice,
+  defaultForceCloud: boolean,
+): {
+  provider: QaProviderChoice;
+  model: string;
+  isCloud: boolean;
+} {
+  const flagLow = explicitProviderFlag?.trim().toLowerCase() || "";
+  const specRaw = explicitSpec?.trim() || "";
+  const specLow = specRaw.toLowerCase();
+
+  const flagIsComfy = flagLow === "comfyui" || flagLow === "comfy";
+  const specIsBareComfy = specLow === "comfyui" || specLow === "comfy";
+  const specHasComfyPrefix =
+    specLow.startsWith("comfyui:") || specLow.startsWith("comfy:");
+
+  if (flagIsComfy || specIsBareComfy || specHasComfyPrefix) {
+    let model = "";
+    if (specHasComfyPrefix) {
+      model = specRaw.slice(specRaw.indexOf(":") + 1).trim();
+    } else if (!specIsBareComfy && specRaw) {
+      model = specRaw;
+    }
+    return {
+      provider: "comfyui",
+      model:
+        model ||
+        process.env.COMFY_VISION_MODEL ||
+        DEFAULT_COMFY_VISION_MODEL,
+      isCloud: false,
+    };
+  }
+
+  return resolveTierSpec(
+    explicitSpec,
+    explicitProviderFlag,
+    defaultProvider,
+    defaultForceCloud,
+    "qa",
+  );
+}
+
 function buildLlmInstance(
   provider: DirectorLlmProviderChoice,
   model: string,
@@ -271,12 +319,11 @@ export function resolveDirectorLlmBundle(
     (!hasExplicitProviderFlag
       ? process.env.QA_PROVIDER || undefined
       : undefined);
-  const qa = resolveTierSpec(
+  const qa = resolveQaTierSpec(
     opts.qaModel,
     envQaProvider,
     defaultProvider,
     defaultForceCloud,
-    "qa",
   );
 
   const decision = resolveTierSpec(

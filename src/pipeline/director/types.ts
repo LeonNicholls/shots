@@ -23,7 +23,7 @@ import { ComfyImageProvider } from "../providers/comfy-image-provider";
 import { ComfyVideoProvider } from "../providers/comfy-video-provider";
 import { VisualQAGate } from "../visual-qa-gate";
 import type { DecisionProvider } from "../providers/decision-provider";
-import type { CanonicalLlmProviderTag } from "../providers/llm-factory";
+import type { CanonicalLlmProviderTag, QaProviderChoice } from "../providers/llm-factory";
 
 export interface DirectorOrchestratorOptions {
   outputDir?: string;
@@ -52,7 +52,7 @@ export interface DirectorOrchestratorOptions {
   autoTrim?: boolean;
   minPriority?: "must" | "should" | "all";
   qaEnabled?: boolean;
-  qaProvider?: "gemini" | "ollama";
+  qaProvider?: QaProviderChoice;
   qaModel?: string;
   qaDecisionGate?: boolean;
   decisionProvider?: DecisionProvider;

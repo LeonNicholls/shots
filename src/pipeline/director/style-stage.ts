@@ -32,6 +32,8 @@ import {
 } from "../providers/gemini-batch-image-provider";
 import { filterActiveLimbInteractingCharacters } from "../shot-validator";
 import { VisualQAGate } from "../visual-qa-gate";
+import { DEFAULT_COMFY_VISION_MODEL } from "../providers/comfy-vision-provider";
+import type { QaProviderChoice } from "../providers/llm-factory";
 import { isOllamaCloudModel } from "../providers/ollama-client";
 import { resolveCharacterPoseId } from "../pose-selector";
 import { generateRenderPreviewHtml, pruneSequence } from "./blender-stage";
@@ -431,17 +433,19 @@ options?: GenerateStyleOptions,
 
   // Create VisualQAGate for automated visual invariant validation
   let qaGate: VisualQAGate | undefined = undefined;
-  const resolvedQaProvider =
+  const resolvedQaProvider: QaProviderChoice =
     stageCtx.options.qaProvider ||
-    (process.env.QA_PROVIDER as "gemini" | "ollama" | undefined) ||
+    (process.env.QA_PROVIDER as QaProviderChoice | undefined) ||
     (stageCtx.llmProvider.apiKey || process.env.GEMINI_API_KEY
       ? "gemini"
       : "ollama");
   const resolvedQaModel =
     stageCtx.options.qaModel ||
-    (resolvedQaProvider === "ollama"
-      ? process.env.OLLAMA_VISION_MODEL || "qwen4:35b-a3b-q4_K_M"
-      : process.env.GEMINI_MODEL || "gemini-helium");
+    (resolvedQaProvider === "comfyui"
+      ? process.env.COMFY_VISION_MODEL || DEFAULT_COMFY_VISION_MODEL
+      : resolvedQaProvider === "ollama"
+        ? process.env.OLLAMA_VISION_MODEL || "qwen4:35b-a3b-q4_K_M"
+        : process.env.GEMINI_MODEL || "gemini-helium");
   if (stageCtx.options.qaEnabled !== false) {
     qaGate = new VisualQAGate({
       provider: resolvedQaProvider,
@@ -451,6 +455,15 @@ options?: GenerateStyleOptions,
       decisionProvider: stageCtx.options.decisionProvider,
       decisionProviderType: stageCtx.options.decisionProviderType,
       decisionModel: stageCtx.options.decisionModel,
+      comfyUrl:
+        stageCtx.options.comfyUrl ||
+        process.env.COMFYUI_URL ||
+        process.env.COMFY_URL,
+      comfyOutputPath: process.env.COMFYUI_OUTPUT_PATH,
+      onBeforeComfyCall: stageCtx.isOllamaFastLlm
+        ? () =>
+            stageCtx.promptOptimizer.unloadIfUsed?.() ?? Promise.resolve()
+        : undefined,
     });
   }
 
@@ -458,8 +471,9 @@ options?: GenerateStyleOptions,
   const batchSetup = stageCtx.createBatchImageSetup(outDir, options);
   const gpuSemaphore = batchSetup ? new AsyncSemaphore(1) : undefined;
   const llmSemaphore = batchSetup ? new AsyncSemaphore(6) : undefined;
-  const isOllamaQa =
-    resolvedQaProvider === "ollama" && !isOllamaCloudModel(resolvedQaModel);
+  const isLocalGpuQa =
+    (resolvedQaProvider === "ollama" && !isOllamaCloudModel(resolvedQaModel)) ||
+    resolvedQaProvider === "comfyui";
   const batchPromptOptimizer = llmSemaphore
     ? stageCtx.wrapPromptOptimizerForBatch(
         stageCtx.promptOptimizer,
@@ -470,7 +484,7 @@ options?: GenerateStyleOptions,
     batchSetup && qaGate
       ? stageCtx.wrapQaGateForBatch(
           qaGate,
-          isOllamaQa ? gpuSemaphore! : llmSemaphore!,
+          isLocalGpuQa ? gpuSemaphore! : llmSemaphore!,
         )
       : qaGate;
 
