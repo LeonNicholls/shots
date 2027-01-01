@@ -39,7 +39,12 @@ import {
   probeVideoMetadata,
 } from "../../utils/video-upscale-utils";
 import { withFileLock, writeJsonAtomic } from "../../utils/atomic-json";
-import { buildEDL, exportFCPXML, exportOTIO } from "../../utils/edl-builder";
+import { buildEDL, exportFCPXML, exportOTIO, type EdlSoundContext } from "../../utils/edl-builder";
+import {
+  buildContiguousSceneSpans,
+  loadSoundManifest,
+  mixTimelineSoundBed,
+} from "../../utils/timeline-audio-mixer";
 import {
   cameraMovementToPhysicalSpeed,
   resolveShotFovDeg,
@@ -1762,6 +1767,11 @@ async function concatenateDirectorMovie(
     finalUpscale?: number;
     videoUpscaler?: ComfyVideoProvider;
     videoUpscalerEngine?: VideoUpscalerEngine;
+    skipMusic?: boolean;
+    skipRoomTone?: boolean;
+    musicVolume?: number;
+    duckMusic?: boolean;
+    shotAudioMeta?: EdlSoundContext["shotAudioMeta"];
   },
 ): Promise<void> {
   if (assembledShotPaths.length > 0) {
@@ -2017,8 +2027,64 @@ async function concatenateDirectorMovie(
       `✅ Final movie assembly complete: ${finalMoviePath}${lensPass !== "none" ? ` (lens-pass=${lensPass})` : ""}`,
     );
 
+    const soundManifest = await loadSoundManifest(outDir);
+    if (
+      soundManifest &&
+      !(finishingOptions?.skipMusic && finishingOptions?.skipRoomTone)
+    ) {
+      const shotToScene = new Map<string, string>();
+      for (const sc of sequence.scenes || []) {
+        for (const sh of sc.shots || []) {
+          shotToScene.set(sh.shot_id, sc.scene_id);
+        }
+      }
+      const spanItems: Array<{ sceneId: string; durationSec: number }> = [];
+      for (const shotPath of assembledShotPaths) {
+        const shotId = path.basename(path.dirname(shotPath));
+        const sceneId = shotToScene.get(shotId);
+        if (!sceneId) continue;
+        const meta = await probeVideoMetadata(shotPath);
+        const shotObj = sequence.scenes
+          .find((sc) => sc.scene_id === sceneId)
+          ?.shots.find((sh) => sh.shot_id === shotId);
+        spanItems.push({
+          sceneId,
+          durationSec:
+            meta?.durationSec ?? shotObj?.target_duration_seconds ?? 3.0,
+        });
+      }
+      const sceneSpans = buildContiguousSceneSpans(spanItems);
+      try {
+        const mixed = await mixTimelineSoundBed(
+          finalMoviePath,
+          finalMoviePath,
+          soundManifest,
+          sceneSpans,
+          {
+            baseDir: outDir,
+            skipMusic: finishingOptions?.skipMusic,
+            skipRoomTone: finishingOptions?.skipRoomTone,
+            musicVolume: finishingOptions?.musicVolume,
+            duckMusic: finishingOptions?.duckMusic,
+          },
+        );
+        if (mixed) {
+          console.log(
+            `  🎵 Mixed timeline room tone & score beds into ${finalMoviePath}`,
+          );
+        }
+      } catch (mixErr) {
+        console.warn(
+          `  ⚠️ Timeline sound bed mixing failed (leaving base cut intact): ${(mixErr as Error).message}`,
+        );
+      }
+    }
+
     try {
-      const edl = buildEDL(sequence, [manifest]);
+      const edl = buildEDL(sequence, [manifest], {
+        soundManifest,
+        shotAudioMeta: finishingOptions?.shotAudioMeta,
+      });
       await fs.writeFile(
         path.join(outDir, "edl.json"),
         JSON.stringify(edl, null, 2),
@@ -2662,6 +2728,11 @@ export async function assembleDirectorOutputs(
     shotId?: string;
     assembleMovie?: boolean;
     skipAmbient?: boolean;
+    skipSfx?: boolean;
+    skipMusic?: boolean;
+    skipRoomTone?: boolean;
+    musicVolume?: number;
+    duckMusic?: boolean;
     lensPass?: LensPassPreset;
     finalUpscale?: number;
     videoUpscaler?: VideoUpscalerEngine;
@@ -2677,6 +2748,7 @@ export async function assembleDirectorOutputs(
   const assembledShotPaths: string[] = [];
   const assembledShotIds: string[] = [];
   const failedShots: Array<{ shot_id: string; error: string }> = [];
+  const shotAudioMetaMap: NonNullable<EdlSoundContext["shotAudioMeta"]> = {};
 
   for (const { scene, shot } of allSceneShots) {
     const manifestShot = manifest.shots.find((s) => s.shot_id === shot.shot_id);
@@ -2882,12 +2954,39 @@ export async function assembleDirectorOutputs(
         }
       }
 
+      const foleyAudioPaths =
+        !options?.skipSfx && Array.isArray(audioMeta?.foleyAudioPaths)
+          ? audioMeta.foleyAudioPaths
+              .map((cue: any) => {
+                if (!cue?.path) return null;
+                const absPath = path.isAbsolute(cue.path)
+                  ? cue.path
+                  : path.join(outDir, cue.path);
+                if (!fsSync.existsSync(absPath)) return null;
+                return {
+                  path: absPath,
+                  offsetSec:
+                    typeof cue.offsetSec === "number" ? cue.offsetSec : 0,
+                  volume:
+                    typeof cue.volume === "number" ? cue.volume : 0.6,
+                };
+              })
+              .filter(Boolean)
+          : undefined;
+
+      if (audioMeta?.foleyAudioPaths) {
+        shotAudioMetaMap[shot.shot_id] = {
+          foleyAudioPaths: audioMeta.foleyAudioPaths,
+        };
+      }
+
       await ctx.shotAssembler.assembleShot(rawVideoPath, {
         outputPath: finalShotVideoPath,
         voiceAudioPath,
         voiceFilter: resolvedVoiceFilter,
         dialogueOffsetSec: resolvedDialogueOffset,
         ambientAudioPath,
+        foleyAudioPaths,
         skipAmbient: options?.skipAmbient ?? ctx.options.skipAmbient,
         trimStartSec: resolvedTrimStartSec,
         trimEndSec: resolvedTrimEndSec,
@@ -2947,6 +3046,11 @@ export async function assembleDirectorOutputs(
         finalUpscale: finalUpscaleFactor,
         videoUpscaler: finalVideoUpscaler,
         videoUpscalerEngine: finalUpscaleConfig.engine,
+        skipMusic: options?.skipMusic,
+        skipRoomTone: options?.skipRoomTone,
+        musicVolume: options?.musicVolume,
+        duckMusic: options?.duckMusic,
+        shotAudioMeta: shotAudioMetaMap,
       },
     );
   }

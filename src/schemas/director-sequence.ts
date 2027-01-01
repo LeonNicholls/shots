@@ -48,6 +48,8 @@ export const GenerationProvenanceSchema = z.object({
 export const SoundEffectSchema = z.object({
   description: z.string().describe('Description of the sound effect'),
   offset_s: z.number().optional().describe('Offset in seconds from shot start'),
+  duration_s: z.number().min(0.5).max(30).optional().describe('Target duration in seconds for generated SFX'),
+  volume: z.number().min(0).max(2).optional().describe('Optional playback mix volume multiplier'),
 });
 
 export const ShotAudioSchema = z.object({
@@ -316,6 +318,10 @@ export const DirectorSceneSchema = z.object({
   spielberg_analysis: SpielbergAnalysisSchema.optional().describe('Spielberg 10-step analysis persisted for iteration'),
   coverage_report: SceneCoverageReportSchema.optional().describe('Editorial coverage validation summary'),
   world_states: z.array(BeatWorldStateSchema).optional().describe('Authoritative per-beat world state snapshots'),
+  room_tone_prompt: z.string().optional().describe('Scene-level ambient room tone description for MOSS-SoundEffect v2.0 / Stable Audio'),
+  score_cue: z.string().optional().describe('Scene-level continuous music/score cue for MiniMax Music 3 / AceStep 1.5'),
+  score_lyrics: z.string().optional().describe('Optional explicit lyrics or bracketed section tags for scene score'),
+  score_instrumental: z.boolean().optional().describe('Whether scene score should be strictly instrumental (default true when lyrics omitted)'),
   shots: z.array(DirectorShotSchema).describe('List of shots composing the scene'),
 });
 

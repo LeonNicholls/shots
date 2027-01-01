@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { ComfyAudioProvider } from '../src/pipeline/providers/comfy-audio-provider';
+import {
+  ComfyAudioProvider,
+  buildInstrumentalLyricsTags,
+} from '../src/pipeline/providers/comfy-audio-provider';
 import { ComfyClient } from '../src/utils/comfy-client';
 import { recordComfyWorkflow, resetComfyWorkflowTracker } from '../src/utils/comfy-workflow-tracker';
 import fs from 'node:fs/promises';
@@ -288,6 +291,217 @@ describe('ComfyAudioProvider', () => {
     await provider.convertAudioVoice('/tmp/d.mp3', '/tmp/ref.wav');
     expect(mockClient.reboot).toHaveBeenCalledTimes(2);
     expect(callOrder).toEqual(['reboot', 'queuePrompt']);
+
+    readFileSpy.mockRestore();
+    writeFileSpy.mockRestore();
+    mkdirSpy.mockRestore();
+  });
+
+  it('generates SFX with MOSS-SoundEffect v2.0, clamps seconds to [1, 30], downloads subfolder output, and reboots across workflows', async () => {
+    const callOrder: string[] = [];
+    mockClient.reboot.mockImplementation(async () => {
+      callOrder.push('reboot');
+    });
+    mockClient.queuePrompt.mockImplementation(async () => {
+      callOrder.push('queuePrompt');
+      return 'prompt-moss';
+    });
+    mockClient.waitForCompletion.mockResolvedValue(true);
+    mockClient.getHistory.mockResolvedValue({
+      outputs: {
+        '3': {
+          audio: [{ filename: 'sfx_00001_.mp3', subfolder: 'audio', type: 'output' }],
+        },
+      },
+    });
+    mockClient.getFile.mockResolvedValue(Buffer.from('moss-mp3'));
+
+    const mockMossWorkflow = {
+      '1': { inputs: { model: 'MOSS-SoundEffect-v2.0' }, class_type: 'MossSfxLoader' },
+      '2': {
+        inputs: {
+          prompt: '',
+          negative_prompt: 'music, voice',
+          seconds: 3,
+          steps: 50,
+          cfg_scale: 4,
+          sigma_shift: 5,
+          seed: 1,
+          keep_loaded: true,
+          unload_other_models: true,
+          moss_model: ['1', 0],
+        },
+        class_type: 'MossSfxGenerate',
+      },
+      '3': { inputs: { filename_prefix: 'sfx' }, class_type: 'SaveAudioAdvanced' },
+    };
+
+    const readFileSpy = vi.spyOn(fs, 'readFile').mockResolvedValue(JSON.stringify(mockMossWorkflow));
+    const writeFileSpy = vi.spyOn(fs, 'writeFile').mockResolvedValue(undefined);
+    const mkdirSpy = vi.spyOn(fs, 'mkdir').mockResolvedValue(undefined as any);
+
+    recordComfyWorkflow(config.url, 'ltx-2.5', false);
+    const out1 = await provider.generateSfx({
+      prompt: 'heavy glass tumbler placed on oak table',
+      duration_seconds: 99,
+      seed: 4242,
+      filename_prefix: 'shot_001_sfx',
+    });
+
+    expect(mockClient.reboot).toHaveBeenCalledTimes(1);
+    expect(callOrder).toEqual(['reboot', 'queuePrompt']);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '2', 'prompt', 'heavy glass tumbler placed on oak table');
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '2', 'negative_prompt', 'music, voice');
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '2', 'seconds', 30);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '2', 'seed', 4242);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '3', 'filename_prefix', 'shot_001_sfx');
+    expect(mockClient.getFile).toHaveBeenCalledWith('sfx_00001_.mp3', 'audio', 'output');
+    expect(out1).toContain('sfx_00001_.mp3');
+
+    // Consecutive MOSS run should keep weights resident (no second reboot)
+    await provider.generateSfx({ prompt: 'door latch click', duration_seconds: 0 });
+    expect(mockClient.reboot).toHaveBeenCalledTimes(1);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '2', 'seconds', 1);
+
+    readFileSpy.mockRestore();
+    writeFileSpy.mockRestore();
+    mkdirSpy.mockRestore();
+  });
+
+  it('generates SFX with stable-audio workflow when explicitly requested', async () => {
+    mockClient.queuePrompt.mockResolvedValue('prompt-sa');
+    mockClient.waitForCompletion.mockResolvedValue(true);
+    mockClient.getHistory.mockResolvedValue({
+      outputs: { '19': { audio: [{ filename: 'sa_001.mp3' }] } },
+    });
+    mockClient.getFile.mockResolvedValue(Buffer.from('sa-mp3'));
+
+    const mockSaWorkflow = {
+      '3': { inputs: { seed: 1, steps: 50, cfg: 4.98 } },
+      '6': { inputs: { text: '' } },
+      '7': { inputs: { text: '' } },
+      '11': { inputs: { seconds: 1 } },
+      '19': { inputs: { filename_prefix: 'audio' } },
+    };
+
+    const readFileSpy = vi.spyOn(fs, 'readFile').mockResolvedValue(JSON.stringify(mockSaWorkflow));
+    const writeFileSpy = vi.spyOn(fs, 'writeFile').mockResolvedValue(undefined);
+    const mkdirSpy = vi.spyOn(fs, 'mkdir').mockResolvedValue(undefined as any);
+
+    const out = await provider.generateSfx({
+      model: 'stable-audio',
+      prompt: 'rain pattering on metal roof',
+      negative_prompt: 'speech',
+      duration_seconds: 8,
+      seed: 777,
+    });
+
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '6', 'text', 'rain pattering on metal roof');
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '7', 'text', 'speech');
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '11', 'seconds', 8);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '3', 'seed', 777);
+    expect(mockClient.getFile).toHaveBeenCalledWith('sa_001.mp3');
+    expect(out).toContain('sa_001.mp3');
+
+    readFileSpy.mockRestore();
+    writeFileSpy.mockRestore();
+    mkdirSpy.mockRestore();
+  });
+
+  it('generates music with MiniMax Music 3, preserves tiled VAE switch, clamps max_duration to [10, 300], and handles subfolder output', async () => {
+    const callOrder: string[] = [];
+    mockClient.reboot.mockImplementation(async () => {
+      callOrder.push('reboot');
+    });
+    mockClient.queuePrompt.mockImplementation(async () => {
+      callOrder.push('queuePrompt');
+      return 'prompt-mm3';
+    });
+    mockClient.waitForCompletion.mockResolvedValue(true);
+    mockClient.getHistory.mockResolvedValue({
+      outputs: {
+        '35': {
+          audio: [{ filename: 'music_00001_.mp3', subfolder: 'audio', type: 'output' }],
+        },
+      },
+    });
+    mockClient.getFile.mockResolvedValue(Buffer.from('mm3-mp3'));
+
+    const mockMm3Workflow = {
+      '35': { inputs: { filename_prefix: 'music' }, class_type: 'SaveAudioAdvanced' },
+      '37:9': { inputs: { steps: 30, cfg: 1.7 }, class_type: 'KSampler' },
+      '37:13': {
+        inputs: { caption: '', lyrics: '', max_duration: 60, cfg_scale: 1.7, top_k: 50 },
+        class_type: 'MiniMaxMusic3TextEncode',
+      },
+      '37:38': { inputs: { seed: 123 }, class_type: 'SeedNode' },
+      '37:43': { inputs: { switch: true }, class_type: 'ComfySwitchNode' },
+    };
+
+    const readFileSpy = vi.spyOn(fs, 'readFile').mockResolvedValue(JSON.stringify(mockMm3Workflow));
+    const writeFileSpy = vi.spyOn(fs, 'writeFile').mockResolvedValue(undefined);
+    const mkdirSpy = vi.spyOn(fs, 'mkdir').mockResolvedValue(undefined as any);
+
+    recordComfyWorkflow(config.url, 'moss-sfx-2', false);
+    const out = await provider.generateMusic({
+      tags: 'brooding cello underscore',
+      caption: '### Global Metadata\nBrooding chamber underscore...',
+      duration_seconds: 420,
+      seed: 987654,
+      filename_prefix: 'score_scene_01',
+    });
+
+    expect(mockClient.reboot).toHaveBeenCalledTimes(1);
+    expect(callOrder).toEqual(['reboot', 'queuePrompt']);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '37:13', 'caption', '### Global Metadata\nBrooding chamber underscore...');
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '37:13', 'lyrics', buildInstrumentalLyricsTags(300));
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '37:13', 'max_duration', 300);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '37:38', 'seed', 987654);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '35', 'filename_prefix', 'score_scene_01');
+    const queuedWorkflow = mockClient.queuePrompt.mock.calls[0][0];
+    expect(queuedWorkflow['37:43'].inputs.switch).toBe(true);
+    expect(mockClient.getFile).toHaveBeenCalledWith('music_00001_.mp3', 'audio', 'output');
+    expect(out).toContain('music_00001_.mp3');
+
+    readFileSpy.mockRestore();
+    writeFileSpy.mockRestore();
+    mkdirSpy.mockRestore();
+  });
+
+  it('generates music with AceStep 1.5 workflow when explicitly requested', async () => {
+    mockClient.queuePrompt.mockResolvedValue('prompt-ace');
+    mockClient.waitForCompletion.mockResolvedValue(true);
+    mockClient.getHistory.mockResolvedValue({
+      outputs: { '107': { audio: [{ filename: 'ace_001.mp3' }] } },
+    });
+    mockClient.getFile.mockResolvedValue(Buffer.from('ace-mp3'));
+
+    const mockAceWorkflow = {
+      '3': { inputs: { seed: 31 } },
+      '94': { inputs: { tags: '', seed: 31, bpm: 120, keyscale: 'C minor', duration: 60 } },
+      '98': { inputs: { seconds: 60 } },
+      '107': { inputs: { filename_prefix: 'music' } },
+    };
+
+    const readFileSpy = vi.spyOn(fs, 'readFile').mockResolvedValue(JSON.stringify(mockAceWorkflow));
+    const writeFileSpy = vi.spyOn(fs, 'writeFile').mockResolvedValue(undefined);
+    const mkdirSpy = vi.spyOn(fs, 'mkdir').mockResolvedValue(undefined as any);
+
+    const out = await provider.generateMusic({
+      model: 'acestep-1.5',
+      tags: 'minimalist synth tension pulse',
+      duration_seconds: 45,
+      bpm: 88,
+      key_scale: 'D minor',
+      seed: 101,
+    });
+
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '94', 'tags', 'minimalist synth tension pulse');
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '94', 'bpm', 88);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '94', 'keyscale', 'D minor');
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '98', 'seconds', 45);
+    expect(mockClient.setNodeParameter).toHaveBeenCalledWith(expect.any(Object), '3', 'seed', 101);
+    expect(out).toContain('ace_001.mp3');
 
     readFileSpy.mockRestore();
     writeFileSpy.mockRestore();

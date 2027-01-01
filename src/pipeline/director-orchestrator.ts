@@ -105,6 +105,11 @@ import {
 } from "./director/motion-audio-stage";
 import { hasAudioStream as runHasAudioStream } from "./director/voice-utils";
 import {
+  generateDirectorSound,
+  type GenerateSoundOptions,
+  type GenerateSoundResult,
+} from "./director/sound-stage";
+import {
   DirectorShotPatch,
   patchDirectorShot,
   PatchDirectorShotResult,
@@ -154,6 +159,10 @@ export type {
   DirectorShotPatch,
   PatchDirectorShotResult,
 } from "./director/shot-patcher";
+export type {
+  GenerateSoundOptions,
+  GenerateSoundResult,
+} from "./director/sound-stage";
 export type {
   GenerateAssetsOptions,
   GenerateAssetsResult,
@@ -917,6 +926,19 @@ export class DirectorOrchestrator {
     );
   }
 
+  async generateSound(
+    sequence: DirectorSequence,
+    manifest: RenderManifest,
+    options?: GenerateSoundOptions,
+  ): Promise<GenerateSoundResult> {
+    return generateDirectorSound(
+      this.buildStageContext(),
+      sequence,
+      manifest,
+      options,
+    );
+  }
+
   async assembleOutputs(
     sequence: DirectorSequence,
     manifest: RenderManifest,
@@ -924,6 +946,11 @@ export class DirectorOrchestrator {
       shotId?: string;
       assembleMovie?: boolean;
       skipAmbient?: boolean;
+      skipSfx?: boolean;
+      skipMusic?: boolean;
+      skipRoomTone?: boolean;
+      musicVolume?: number;
+      duckMusic?: boolean;
       lensPass?: LensPassPreset;
       finalUpscale?: number;
       videoUpscaler?: VideoUpscalerEngine;

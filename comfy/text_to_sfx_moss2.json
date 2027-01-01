@@ -1,0 +1,57 @@
+{
+  "1": {
+    "inputs": {
+      "model": "MOSS-SoundEffect-v2.0",
+      "memory_mode": "standard (everything on GPU)",
+      "dit_dtype": "float32 (original)",
+      "disable_torch_compile": true,
+      "manual_model_path": ""
+    },
+    "class_type": "MossSfxLoader",
+    "_meta": {
+      "title": "MOSS SFX Loader",
+      "cnr_id": "comfyui-moss-sfx",
+      "ver": "d40dc3e11d63e3f16caa24cdfdf62339d19e11f6"
+    }
+  },
+  "2": {
+    "inputs": {
+      "prompt": "A dog barking loudly in a park.",
+      "negative_prompt": "music, voice",
+      "seconds": 3,
+      "steps": 50,
+      "cfg_scale": 4,
+      "sigma_shift": 5,
+      "seed": 131729876236618,
+      "keep_loaded": true,
+      "unload_other_models": true,
+      "moss_model": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "MossSfxGenerate",
+    "_meta": {
+      "title": "MOSS SFX Generate",
+      "cnr_id": "comfyui-moss-sfx",
+      "ver": "d40dc3e11d63e3f16caa24cdfdf62339d19e11f6"
+    }
+  },
+  "3": {
+    "inputs": {
+      "filename_prefix": "sfx",
+      "format": "mp3",
+      "format.quality": "V0",
+      "audio": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "SaveAudioAdvanced",
+    "_meta": {
+      "title": "Save Audio (Advanced)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  }
+}

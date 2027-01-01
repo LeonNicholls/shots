@@ -565,6 +565,7 @@ export class ShotAssembler {
     // Count how many -i inputs are in the video input args
     let currentInputIdx = inputArgs.filter(a => a === '-i').length;
 
+    const hasFoley = Boolean(options.foleyAudioPaths && options.foleyAudioPaths.length > 0);
     const filters: string[] = [];
     const amixInputs: string[] = [];
 
@@ -648,7 +649,9 @@ export class ShotAssembler {
     let filterComplex = '';
 
     if (amixInputs.length > 1) {
-      filterComplex = `${filters.join(';')};${amixInputs.join('')}amix=inputs=${amixInputs.length}:duration=longest:dropout_transition=2,volume=1.8,apad[a]`;
+      filterComplex = hasFoley
+        ? `${filters.join(';')};${amixInputs.join('')}amix=inputs=${amixInputs.length}:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.95,apad[a]`
+        : `${filters.join(';')};${amixInputs.join('')}amix=inputs=${amixInputs.length}:duration=longest:dropout_transition=2,volume=1.8,apad[a]`;
       audioMapArgs = ['-map', '[a]', '-c:a', 'aac', '-ar', '48000', '-ac', '2', '-b:a', '192k'];
     } else if (amixInputs.length === 1) {
       filterComplex = `${filters.join(';')};${amixInputs[0]}aresample=async=1,apad[a]`;

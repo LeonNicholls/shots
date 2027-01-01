@@ -3,7 +3,29 @@ import path from 'node:path';
 import { ComfyClient } from '../../utils/comfy-client';
 import { getComfyWorkflowState, recordComfyWorkflow } from '../../utils/comfy-workflow-tracker';
 import { AudioProvider } from '../../types/providers';
+import {
+  DEFAULT_MUSIC_MODEL,
+  DEFAULT_SFX_MODEL,
+  type MusicGenerationOptions,
+  type SfxGenerationOptions,
+} from '../../types/audio-model';
 import { MMAudioProvider } from './mmaudio-provider';
+
+export type { MusicGenerationOptions, SfxGenerationOptions };
+
+/**
+ * Generates a duration-appropriate sequence of bracketed structural tags
+ * for instrumental MiniMax Music 3 cues when explicit lyrics are omitted.
+ */
+export function buildInstrumentalLyricsTags(durationSec: number): string {
+  if (durationSec < 25) {
+    return '[Intro]\n\n[Instrumental]\n\n[Outro]';
+  }
+  if (durationSec <= 75) {
+    return '[Intro]\n\n[Instrumental]\n\n[Bridge]\n\n[Instrumental]\n\n[Outro]';
+  }
+  return '[Intro]\n\n[Instrumental]\n\n[Verse]\n\n[Instrumental]\n\n[Bridge]\n\n[Solo]\n\n[Instrumental]\n\n[Outro]';
+}
 
 export interface ComfyAudioProviderConfig {
   url: string;
@@ -40,20 +62,55 @@ export class ComfyAudioProvider implements AudioProvider {
   }
 
   /**
-   * Unloads resident non-audio ComfyUI models (e.g. LTX 2.5 transformer/VAEs) before queueing
-   * Chatterbox VC or Kokoro TTS so custom audio nodes allocating directly on CUDA do not collide
-   * with DynamicVRAM video weights.
+   * Unloads resident ComfyUI models when switching workflow families (e.g. LTX 2.5 <-> Chatterbox VC
+   * <-> MOSS-SoundEffect v2.0 <-> MiniMax Music 3) so consecutive runs of the same model stay hot
+   * in VRAM while cross-model switches release CUDA memory cleanly.
    */
-  private async prepareVramForAudioWorkflow(): Promise<void> {
+  private async prepareVramForAudioWorkflow(workflowTag: string = 'comfy-audio'): Promise<void> {
     const prev = getComfyWorkflowState(this.baseUrl);
     if (
       prev &&
-      prev.tag !== 'comfy-audio' &&
+      prev.tag !== workflowTag &&
       typeof (this.client as any).reboot === 'function'
     ) {
       await this.client.reboot();
     }
-    recordComfyWorkflow(this.baseUrl, 'comfy-audio', true);
+    recordComfyWorkflow(this.baseUrl, workflowTag, true);
+  }
+
+  private async extractAndDownloadAudioOutput(
+    history: any,
+    outputDir: string,
+    contextLabel: string,
+  ): Promise<string> {
+    const outputs = history?.outputs || {};
+    let audioEntry: { filename: string; subfolder?: string; type?: string } | undefined;
+    for (const id of Object.keys(outputs).reverse()) {
+      if (outputs[id]?.audio && outputs[id].audio.length > 0) {
+        audioEntry = outputs[id].audio[0];
+        break;
+      }
+    }
+
+    if (!audioEntry?.filename) {
+      console.error('❌ ComfyUI History Outputs:', JSON.stringify(outputs, null, 2));
+      throw new Error(`No audio output found in ComfyUI history${contextLabel ? ` for ${contextLabel}` : ''}`);
+    }
+
+    const audioBuffer =
+      audioEntry.subfolder || (audioEntry.type && audioEntry.type !== 'output')
+        ? await this.client.getFile(
+            audioEntry.filename,
+            audioEntry.subfolder || '',
+            audioEntry.type || 'output',
+          )
+        : await this.client.getFile(audioEntry.filename);
+
+    const localAudioPath = path.join(outputDir, audioEntry.filename);
+    await fs.mkdir(outputDir, { recursive: true });
+    await fs.writeFile(localAudioPath, audioBuffer);
+
+    return localAudioPath;
   }
 
   /**
@@ -370,14 +427,154 @@ export class ComfyAudioProvider implements AudioProvider {
   }
 
   /**
-   * Generates music from a score_cue prompt using the AceStep 1.5 workflow.
-   *
-   * @param options Music generation options including tags (the score_cue text),
-   *   duration, BPM, key/scale, and output directory.
-   * @returns Path to the generated music MP3 file.
+   * Generates a sound effect or ambient soundscape using MOSS-SoundEffect v2.0 (default)
+   * or Stable Audio Open via local ComfyUI.
+   */
+  async generateSfx(options: SfxGenerationOptions): Promise<string> {
+    const model = options.model ?? DEFAULT_SFX_MODEL;
+    const seed =
+      options.seed !== undefined
+        ? options.seed
+        : Math.floor(Math.random() * 1_000_000_000_000_000);
+    const outputDir = options.output_dir || this.outputPath;
+
+    if (model === 'moss-sfx-2') {
+      await this.prepareVramForAudioWorkflow('moss-sfx-2');
+      const workflowPath = path.resolve('comfy/text_to_sfx_moss2.json');
+      const workflow = JSON.parse(await fs.readFile(workflowPath, 'utf-8'));
+
+      const seconds = Math.min(30, Math.max(1, Math.round(options.duration_seconds ?? 3)));
+      this.client.setNodeParameter(workflow, '2', 'prompt', options.prompt);
+      this.client.setNodeParameter(
+        workflow,
+        '2',
+        'negative_prompt',
+        options.negative_prompt ?? 'music, voice',
+      );
+      this.client.setNodeParameter(workflow, '2', 'seconds', seconds);
+      this.client.setNodeParameter(workflow, '2', 'seed', seed);
+      if (options.steps !== undefined) {
+        this.client.setNodeParameter(workflow, '2', 'steps', options.steps);
+      }
+      if (options.cfg_scale !== undefined) {
+        this.client.setNodeParameter(workflow, '2', 'cfg_scale', options.cfg_scale);
+      }
+      if (options.sigma_shift !== undefined) {
+        this.client.setNodeParameter(workflow, '2', 'sigma_shift', options.sigma_shift);
+      }
+      if (options.filename_prefix) {
+        this.client.setNodeParameter(workflow, '3', 'filename_prefix', options.filename_prefix);
+      }
+
+      console.log(`🔊 Queueing SFX generation (MOSS-SoundEffect v2.0, ${seconds}s): "${options.prompt.slice(0, 80)}"`);
+      const promptId = await this.client.queuePrompt(workflow);
+      await this.client.waitForCompletion(promptId);
+      const history = await this.client.getHistory(promptId);
+      return await this.extractAndDownloadAudioOutput(
+        history,
+        outputDir,
+        'SFX generation (MOSS-SoundEffect v2.0)',
+      );
+    }
+
+    // stable-audio fallback
+    await this.prepareVramForAudioWorkflow('stable-audio');
+    const workflowPath = path.resolve('comfy/text_to_audio.json');
+    const workflow = JSON.parse(await fs.readFile(workflowPath, 'utf-8'));
+
+    const seconds = Math.min(47, Math.max(1, Math.round(options.duration_seconds ?? 3)));
+    this.client.setNodeParameter(workflow, '6', 'text', options.prompt);
+    this.client.setNodeParameter(workflow, '7', 'text', options.negative_prompt ?? '');
+    this.client.setNodeParameter(workflow, '11', 'seconds', seconds);
+    this.client.setNodeParameter(workflow, '3', 'seed', seed);
+    if (options.steps !== undefined) {
+      this.client.setNodeParameter(workflow, '3', 'steps', options.steps);
+    }
+    if (options.cfg_scale !== undefined) {
+      this.client.setNodeParameter(workflow, '3', 'cfg', options.cfg_scale);
+    }
+    if (options.filename_prefix) {
+      this.client.setNodeParameter(workflow, '19', 'filename_prefix', options.filename_prefix);
+    }
+
+    console.log(`🔊 Queueing SFX generation (Stable Audio, ${seconds}s): "${options.prompt.slice(0, 80)}"`);
+    const promptId = await this.client.queuePrompt(workflow);
+    await this.client.waitForCompletion(promptId);
+    const history = await this.client.getHistory(promptId);
+    return await this.extractAndDownloadAudioOutput(
+      history,
+      outputDir,
+      'SFX generation (Stable Audio)',
+    );
+  }
+
+  /**
+   * Generates music from a score_cue / structured caption using MiniMax Music 3 (default)
+   * or AceStep 1.5 via local ComfyUI.
    */
   async generateMusic(options: MusicGenerationOptions): Promise<string> {
-    const { tags, duration_seconds, seed, bpm, key_scale, output_dir } = options;
+    const model = options.model ?? DEFAULT_MUSIC_MODEL;
+    const outputDir = options.output_dir || this.outputPath;
+
+    if (model === 'minimax-music-3') {
+      await this.prepareVramForAudioWorkflow('minimax-music-3');
+      const workflowPath = path.resolve('comfy/audio_minimax_music_3.json');
+      const workflow = JSON.parse(await fs.readFile(workflowPath, 'utf-8'));
+
+      const caption = (options.caption || options.tags || '').trim();
+      const maxDuration = Math.min(300, Math.max(10, Math.ceil(options.duration_seconds)));
+      const lyrics =
+        options.lyrics !== undefined
+          ? options.lyrics
+          : options.instrumental === false
+            ? ''
+            : buildInstrumentalLyricsTags(maxDuration);
+      const seed =
+        options.seed !== undefined
+          ? options.seed
+          : Math.floor(Math.random() * 1_000_000_000_000_000);
+
+      // Node 37:13: MiniMaxMusic3TextEncode
+      this.client.setNodeParameter(workflow, '37:13', 'caption', caption);
+      this.client.setNodeParameter(workflow, '37:13', 'lyrics', lyrics);
+      this.client.setNodeParameter(workflow, '37:13', 'max_duration', maxDuration);
+      if (options.cfg_scale !== undefined) {
+        this.client.setNodeParameter(workflow, '37:13', 'cfg_scale', options.cfg_scale);
+      }
+      if (options.top_k !== undefined) {
+        this.client.setNodeParameter(workflow, '37:13', 'top_k', options.top_k);
+      }
+
+      // Node 37:38: SeedNode (feeds both 37:13 and 37:9)
+      this.client.setNodeParameter(workflow, '37:38', 'seed', seed);
+
+      // Node 37:9: KSampler optional overrides
+      if (options.steps !== undefined) {
+        this.client.setNodeParameter(workflow, '37:9', 'steps', options.steps);
+      }
+      if (options.cfg_scale !== undefined) {
+        this.client.setNodeParameter(workflow, '37:9', 'cfg', options.cfg_scale);
+      }
+
+      // Node 35: SaveAudioAdvanced optional filename prefix
+      if (options.filename_prefix) {
+        this.client.setNodeParameter(workflow, '35', 'filename_prefix', options.filename_prefix);
+      }
+
+      console.log(`🎵 Queueing music generation (MiniMax Music 3, max ${maxDuration}s): "${caption.slice(0, 80)}..."`);
+      const promptId = await this.client.queuePrompt(workflow);
+      await this.client.waitForCompletion(promptId);
+      const history = await this.client.getHistory(promptId);
+      return await this.extractAndDownloadAudioOutput(
+        history,
+        outputDir,
+        'music generation (MiniMax Music 3)',
+      );
+    }
+
+    // AceStep 1.5 path
+    await this.prepareVramForAudioWorkflow('acestep-1.5');
+    const { tags, duration_seconds, seed, bpm, key_scale } = options;
 
     // 1. Load Workflow
     const workflowPath = path.resolve('comfy/text_to_music.json');
@@ -401,6 +598,9 @@ export class ComfyAudioProvider implements AudioProvider {
 
     // Node 98: EmptyAceStep1.5LatentAudio — seconds
     this.client.setNodeParameter(workflow, '98', 'seconds', duration_seconds);
+    if (options.filename_prefix) {
+      this.client.setNodeParameter(workflow, '107', 'filename_prefix', options.filename_prefix);
+    }
 
     // 3. Queue Prompt
     console.log(`🎵 Queueing music generation (AceStep 1.5): "${tags.slice(0, 80)}..."`);
@@ -409,53 +609,17 @@ export class ComfyAudioProvider implements AudioProvider {
     // 4. Wait for Completion
     await this.client.waitForCompletion(promptId);
 
-    // 5. Get Filename from History
+    // 5. Get History & Download
     const history = await this.client.getHistory(promptId);
-    const outputs = history.outputs;
-
-    let audioFilename: string | undefined;
-    for (const id of Object.keys(outputs).reverse()) {
-      if (outputs[id].audio && outputs[id].audio.length > 0) {
-        audioFilename = outputs[id].audio[0].filename;
-        break;
-      }
-    }
-
-    if (!audioFilename) {
-      console.error('❌ ComfyUI History Outputs:', JSON.stringify(outputs, null, 2));
-      throw new Error('No audio output found in ComfyUI history for music generation');
-    }
-
-    // 6. Download the audio from ComfyUI
-    console.log(`📥 Downloading generated music: ${audioFilename}`);
-    const audioBuffer = await this.client.getFile(audioFilename);
-
-    // 7. Save to output directory
-    const outputPath = output_dir || this.outputPath;
-    const localAudioPath = path.join(outputPath, audioFilename);
-    await fs.mkdir(outputPath, { recursive: true });
-    await fs.writeFile(localAudioPath, audioBuffer);
-
-    return localAudioPath;
+    return await this.extractAndDownloadAudioOutput(
+      history,
+      outputDir,
+      'music generation',
+    );
   }
 
   async close(): Promise<void> {
     await this.client.close();
   }
-}
-
-export interface MusicGenerationOptions {
-  /** Score cue text — the prompt describing the desired music. */
-  tags: string;
-  /** Duration in seconds. */
-  duration_seconds: number;
-  /** Random seed for reproducibility. */
-  seed?: number;
-  /** Beats per minute. */
-  bpm?: number;
-  /** Musical key and scale (e.g. "E minor"). */
-  key_scale?: string;
-  /** Output directory for the generated file. */
-  output_dir?: string;
 }
 

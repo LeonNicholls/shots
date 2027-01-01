@@ -6,6 +6,12 @@ import type { DirectorSequence, DirectorShot } from '../schemas/director-sequenc
 import type { RenderManifest, RenderManifestShot } from '../schemas/render-manifest';
 import type { CutawayDecision, EditDecision, EditDecisionList, EDLAudioTrack } from '../schemas/edl-schema';
 import { ShotAssembler, trimRepeatedSpeechTail, type SpeechBounds, type WhisperWordTimestamp } from '../utils/shot-assembler';
+import {
+  buildContiguousSceneSpans,
+  loadSoundManifest,
+  mixTimelineSoundBed,
+  type SoundManifest,
+} from '../utils/timeline-audio-mixer';
 import { hasDirectorSpeakableDialogue } from './director-orchestrator';
 
 export interface RoughCutOptions {
@@ -27,6 +33,14 @@ export interface RoughCutOptions {
   audioCrossfadeSec?: number;
   /** Mix a subtle continuous room-tone bed across V1 spine cuts so room tone shifts never feel abrupt (default: true) */
   roomToneBed?: boolean;
+  /** Skip mixing scene-level music from audio/sound_manifest.json */
+  skipMusic?: boolean;
+  /** Skip mixing scene-level room tone from audio/sound_manifest.json */
+  skipRoomTone?: boolean;
+  /** Playback volume multiplier for continuous scene music (default: 0.30) */
+  musicVolume?: number;
+  /** Sidechain-duck music under dialogue/SFX bus (default: true) */
+  duckMusic?: boolean;
 }
 
 export interface RoughCutShotSummary {
@@ -1093,6 +1107,9 @@ export class RoughCutEditor {
     const dialogueSpineClips = probedSpine.filter((p) => p.classified.role === 'spine_dialogue');
     this.assignCutawaysToDialogueSpine(cutawayItems, dialogueSpineClips, outDir);
 
+    // Load optional sound_manifest.json once for EDL stem hydration and final timeline mixing
+    const soundManifest = await loadSoundManifest(outDir);
+
     // Build EDL decisions and schedule V2 cutaway timings on each spine clip
     const decisions: EditDecision[] = [];
     const shotSummaries = new Map<string, RoughCutShotSummary>();
@@ -1116,7 +1133,28 @@ export class RoughCutEditor {
         nextSpineClip,
       );
 
-      const audioTracks = this.buildSpineAudioTracks(shot, manifestShot, ps.sourceInSec);
+      let foleyMeta: Array<{ path: string; offsetSec?: number; volume?: number }> | undefined;
+      const audioMetaPath = path.join(outDir, 'shots', shot.shot_id, 'audio_meta.json');
+      if (fsSync.existsSync(audioMetaPath)) {
+        try {
+          const parsedMeta = JSON.parse(await fs.readFile(audioMetaPath, 'utf-8'));
+          if (Array.isArray(parsedMeta?.foleyAudioPaths)) {
+            foleyMeta = parsedMeta.foleyAudioPaths;
+          }
+        } catch {
+          // ignore unreadable audio_meta.json
+        }
+      }
+
+      const audioTracks = this.buildSpineAudioTracks(
+        shot,
+        manifestShot,
+        ps.sourceInSec,
+        shotSceneId,
+        soundManifest,
+        foleyMeta,
+        options,
+      );
 
       decisions.push({
         shot_id: shot.shot_id,
@@ -1178,7 +1216,7 @@ export class RoughCutEditor {
     const allSpineExist = probedSpine.length > 0 && probedSpine.every((p) => Boolean(p.absSourcePath));
     if (!options.dryRun && allSpineExist) {
       const resolution = manifest?.resolution ?? [1280, 704];
-      editedMoviePath = await this.renderEditedMovie(edl, probedSpine, outDir, resolution, options);
+      editedMoviePath = await this.renderEditedMovie(edl, probedSpine, outDir, resolution, options, soundManifest);
     }
 
     const placedCutawayCount = decisions.reduce((acc, d) => acc + (d.cutaways?.length ?? 0), 0);
@@ -1752,6 +1790,7 @@ export class RoughCutEditor {
     outDir: string,
     defaultResolution: [number, number],
     options: RoughCutOptions = {},
+    preloadedSoundManifest?: SoundManifest | null,
   ): Promise<string> {
     const audioCrossfadeSec = Math.max(0, options.audioCrossfadeSec ?? 0.18);
     const spineById = new Map<string, ProbedSpineClip>();
@@ -1927,6 +1966,32 @@ export class RoughCutEditor {
       editedMoviePath,
     ]);
 
+    // Mix continuous scene room tone & score beds (with dialogue sidechain ducking) when sound_manifest.json exists
+    if (!options.skipMusic || !options.skipRoomTone) {
+      const soundManifest =
+        preloadedSoundManifest !== undefined
+          ? preloadedSoundManifest
+          : await loadSoundManifest(outDir);
+      if (soundManifest) {
+        const sceneSpans = buildContiguousSceneSpans(
+          edl.decisions.map((d) => ({
+            sceneId: d.scene_id,
+            durationSec: Math.max(0, d.record_out_s - d.record_in_s),
+          })),
+        );
+        const mixed = await mixTimelineSoundBed(editedMoviePath, editedMoviePath, soundManifest, sceneSpans, {
+          baseDir: outDir,
+          skipMusic: options.skipMusic,
+          skipRoomTone: options.skipRoomTone,
+          musicVolume: options.musicVolume,
+          duckMusic: options.duckMusic,
+        });
+        if (mixed) {
+          console.log(`  🎵 Mixed timeline room tone & score beds into ${editedMoviePath}`);
+        }
+      }
+    }
+
     return editedMoviePath;
   }
 
@@ -1974,8 +2039,14 @@ export class RoughCutEditor {
     shot: DirectorShot,
     manifestShot: RenderManifestShot | undefined,
     sourceInSec: number,
+    sceneId?: string,
+    soundManifest?: SoundManifest | null,
+    foleyMeta?: Array<{ path: string; offsetSec?: number; volume?: number }>,
+    options: RoughCutOptions = {},
   ): EDLAudioTrack[] {
     const tracks: EDLAudioTrack[] = [];
+    const sceneSound = sceneId ? soundManifest?.scenes?.[sceneId] : undefined;
+
     if (manifestShot?.voice_audio_path) {
       tracks.push({
         type: 'dialogue',
@@ -1989,6 +2060,32 @@ export class RoughCutEditor {
         type: 'ambient',
         path: manifestShot.ambient_audio_path,
         volume: 0.2,
+        offset_s: 0,
+      });
+    } else if (!options.skipRoomTone && sceneSound?.room_tone_path) {
+      tracks.push({
+        type: 'ambient',
+        path: sceneSound.room_tone_path,
+        volume: 0.15,
+        offset_s: 0,
+      });
+    }
+    if (foleyMeta && foleyMeta.length > 0) {
+      for (const cue of foleyMeta) {
+        if (!cue?.path) continue;
+        tracks.push({
+          type: 'foley',
+          path: cue.path,
+          volume: cue.volume ?? 0.6,
+          offset_s: Math.max(0, Number(((cue.offsetSec ?? 0) - sourceInSec).toFixed(4))),
+        });
+      }
+    }
+    if (!options.skipMusic && sceneSound?.score_path) {
+      tracks.push({
+        type: 'music',
+        path: sceneSound.score_path,
+        volume: options.musicVolume ?? 0.3,
         offset_s: 0,
       });
     }

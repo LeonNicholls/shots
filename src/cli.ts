@@ -37,6 +37,16 @@ import {
   VALID_LENS_PASS_PRESETS,
   isValidLensPassPreset,
 } from "./utils/shot-assembler";
+import {
+  DEFAULT_MUSIC_MODEL,
+  DEFAULT_SFX_MODEL,
+  VALID_MUSIC_MODELS,
+  VALID_SFX_MODELS,
+  isValidMusicModel,
+  isValidSfxModel,
+  type MusicModel,
+  type SfxModel,
+} from "./types/audio-model";
 import { VideoType, parseVideoType } from "./types/video-type";
 import { LLMProvider, VideoProvider } from "./types/providers";
 import fs from "node:fs/promises";
@@ -3729,6 +3739,10 @@ addSeriesVaultOptions(
       parseFloat,
       180,
     )
+    .option("--skip-music", "Skip mixing scene score from audio/sound_manifest.json", false)
+    .option("--skip-room-tone", "Skip mixing scene room tone from audio/sound_manifest.json", false)
+    .option("--music-volume <vol>", "Playback volume multiplier for scene score (default 0.30)", parseFloat)
+    .option("--no-duck-music", "Disable sidechain ducking of music under dialogue/SFX")
     .option(
       "--dry-run",
       "Compute multi-track EDL, OTIO, and FCPXML without rendering edited_movie.mp4",
@@ -3771,6 +3785,12 @@ addSeriesVaultOptions(
           typeof options.crossfadeMs === "number"
             ? options.crossfadeMs / 1000
             : 0.18,
+        skipMusic: Boolean(options.skipMusic),
+        skipRoomTone: Boolean(options.skipRoomTone),
+        ...(typeof options.musicVolume === "number" && Number.isFinite(options.musicVolume)
+          ? { musicVolume: options.musicVolume }
+          : {}),
+        duckMusic: options.duckMusic !== false,
         dryRun: options.dryRun,
       });
 
@@ -4597,6 +4617,148 @@ addSeriesVaultOptions(
   );
 });
 
+addSeriesVaultOptions(
+  directorCmd
+    .command("sound")
+    .description(
+      "Generate batched scene room tones, per-shot spot SFX (MOSS-SoundEffect v2.0 / Stable Audio), and scene score beds (MiniMax Music 3 / AceStep 1.5)",
+    )
+    .requiredOption("--movie-id <id>", "Movie production ID")
+    .option("-o, --output <dir>", "Output root directory", "./output")
+    .option("--shot <id>", "Target specific shot ID(s), comma-separated")
+    .option("--shots <ids>", "Alias for --shot")
+    .option("--scene <id>", "Target specific scene ID(s), comma-separated")
+    .option(
+      "--comfy-url <url>",
+      "ComfyUI URL for local SFX/music models",
+      process.env.COMFYUI_URL || process.env.COMFY_URL || "http://localhost:8188",
+    )
+    .option("--no-sfx", "Skip per-shot spot SFX generation")
+    .option("--no-room-tone", "Skip scene-level 30s room-tone bed generation")
+    .option("--no-music", "Skip scene-level score/music generation")
+    .option(
+      "--sfx-model <model>",
+      `SFX model: ${VALID_SFX_MODELS.join(" or ")} (default: ${DEFAULT_SFX_MODEL})`,
+      DEFAULT_SFX_MODEL,
+    )
+    .option(
+      "--music-model <model>",
+      `Music model: ${VALID_MUSIC_MODELS.join(" or ")} (default: ${DEFAULT_MUSIC_MODEL})`,
+      DEFAULT_MUSIC_MODEL,
+    )
+    .option("--no-spot", "Skip automatic LLM spotting of missing SFX/room-tone/score cues")
+    .option("--no-rewrite-music", "Skip music-caption-rewriter structured caption expansion for MiniMax Music 3")
+    .option("--force-sfx", "Regenerate cached room tones and spot SFX", false)
+    .option("--force-music", "Regenerate cached scene score tracks", false)
+    .option(
+      "--provider <provider>",
+      "Default LLM provider for spotting/caption rewriting: gemini (default), ollama, or ollama-cloud",
+    )
+    .option(
+      "--fast-model <name>",
+      "Fast model or provider:model spec for spotting and MiniMax caption rewriting",
+    )
+    .option("--json", "Emit structured JSON output on stdout", false),
+).action(async (options) => {
+  await runDirectorCliAction(
+    "sound",
+    options.movieId,
+    Boolean(options.json),
+    async () => {
+      const sfxModelRaw = String(options.sfxModel || DEFAULT_SFX_MODEL).trim().toLowerCase();
+      if (!isValidSfxModel(sfxModelRaw)) {
+        throw new Error(
+          `Invalid --sfx-model "${options.sfxModel}". Valid models: ${VALID_SFX_MODELS.join(", ")}`,
+        );
+      }
+      const sfxModel: SfxModel = sfxModelRaw;
+
+      const musicModelRaw = String(options.musicModel || DEFAULT_MUSIC_MODEL).trim().toLowerCase();
+      if (!isValidMusicModel(musicModelRaw)) {
+        throw new Error(
+          `Invalid --music-model "${options.musicModel}". Valid models: ${VALID_MUSIC_MODELS.join(", ")}`,
+        );
+      }
+      const musicModel: MusicModel = musicModelRaw;
+
+      const skipFast =
+        options.spot === false &&
+        (options.rewriteMusic === false || musicModel !== "minimax-music-3");
+      const llmBundle = resolveDirectorLlmBundle({
+        provider: options.provider,
+        fastModel: options.fastModel,
+        skipWorkhorse: true,
+        skipThinking: true,
+        skipQa: true,
+        skipFast,
+        needsGeminiMedia: false,
+      });
+
+      const audioProvider = new ComfyAudioProvider({
+        url: options.comfyUrl,
+        output_path: path.join(options.output, "comfy_assets"),
+      });
+      const orchestrator = new DirectorOrchestrator(
+        llmBundle.llmProvider,
+        undefined,
+        audioProvider,
+        undefined,
+        {
+          outputDir: options.output,
+          movieId: options.movieId,
+          ...extractSeriesVaultOptions(options),
+          comfyUrl: options.comfyUrl,
+          llmProviderName: llmBundle.llmProviderName,
+          model: llmBundle.model,
+          fastProviderName: llmBundle.fastProviderName,
+          fastModel: llmBundle.fastModel,
+          fastLlmProvider: llmBundle.fastLlmProvider,
+        },
+      );
+      const { sequence, manifest } = await loadDirectorSequenceAndManifest(
+        options.output,
+        options.movieId,
+      );
+      const res = await orchestrator.generateSound(sequence, manifest, {
+        shotId: options.shot || options.shots,
+        sceneId: options.scene,
+        sfx: options.sfx !== false,
+        roomTone: options.roomTone !== false,
+        music: options.music !== false,
+        sfxModel,
+        musicModel,
+        spot: options.spot !== false,
+        rewriteMusic: options.rewriteMusic !== false,
+        forceSfx: Boolean(options.forceSfx),
+        forceMusic: Boolean(options.forceMusic),
+      });
+      const totalProduced =
+        res.generated_room_tones.length +
+        res.generated_sfx_shots.length +
+        res.generated_scores.length;
+      const allFailed = res.failed_items.length > 0 && totalProduced === 0;
+      return {
+        ok: !allFailed,
+        data: {
+          sfx_model: sfxModel,
+          music_model: musicModel,
+          spotted_scenes: res.spotted_scenes,
+          generated_room_tones: res.generated_room_tones,
+          generated_sfx_shots: res.generated_sfx_shots,
+          generated_scores: res.generated_scores,
+          sound_manifest_path: res.sound_manifest_path,
+        },
+        failed_shots: res.failed_items.map((f) => ({
+          shot_id: f.id,
+          phase: `sound_${f.phase}`,
+          error: f.error,
+        })),
+        humanSuccessMessage: `✅ Sound generation complete (${res.generated_room_tones.length} room tone(s), ${res.generated_sfx_shots.length} SFX shot(s), ${res.generated_scores.length} score(s), ${res.failed_items.length} failed). Manifest: ${res.sound_manifest_path}`,
+      };
+    },
+  );
+});
+
 directorCmd
   .command("assemble")
   .description(
@@ -4607,6 +4769,11 @@ directorCmd
   .option("--shot <id>", "Assemble only specific shot ID(s), comma-separated")
   .option("--shots <ids>", "Alias for --shot")
   .option("--skip-ambient", "Skip ambient audio mixing", false)
+  .option("--skip-sfx", "Skip per-shot spot SFX mixing from audio_meta.json", false)
+  .option("--skip-music", "Skip mixing scene score from audio/sound_manifest.json", false)
+  .option("--skip-room-tone", "Skip mixing scene room tone from audio/sound_manifest.json", false)
+  .option("--music-volume <vol>", "Playback volume multiplier for scene score (default 0.30)", parseFloat)
+  .option("--no-duck-music", "Disable sidechain ducking of music under dialogue/SFX")
   .option(
     "--video-upscale <scale>",
     "Upscale factor for final movie via ComfyUI (rtx: e.g. 2 for 2x; relayvsr: fixed 4x, <=15s per pass with shot-boundary batching)",
@@ -4675,6 +4842,13 @@ directorCmd
           shotId: options.shot || options.shots,
           assembleMovie: options.assembleMovie,
           skipAmbient: options.skipAmbient,
+          skipSfx: Boolean(options.skipSfx),
+          skipMusic: Boolean(options.skipMusic),
+          skipRoomTone: Boolean(options.skipRoomTone),
+          ...(typeof options.musicVolume === "number" && Number.isFinite(options.musicVolume)
+            ? { musicVolume: options.musicVolume }
+            : {}),
+          duckMusic: options.duckMusic !== false,
           autoTrim: options.autoTrim !== false,
           lensPass,
           upscaleStage: "final",

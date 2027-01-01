@@ -11,6 +11,21 @@
 import type { DirectorSequence, DirectorShot } from '../schemas/director-sequence';
 import type { RenderManifest, RenderManifestShot } from '../schemas/render-manifest';
 import type { EditDecision, EditDecisionList, EDLAudioTrack } from '../schemas/edl-schema';
+import type { SoundManifest } from './timeline-audio-mixer';
+
+export interface EdlSoundContext {
+  soundManifest?: SoundManifest | null;
+  shotAudioMeta?: Record<
+    string,
+    {
+      foleyAudioPaths?: Array<{
+        path: string;
+        offsetSec?: number;
+        volume?: number;
+      }>;
+    }
+  >;
+}
 
 // ---------------------------------------------------------------------------
 // Public API
@@ -23,6 +38,7 @@ import type { EditDecision, EditDecisionList, EDLAudioTrack } from '../schemas/e
 export function buildEDL(
   sequence: DirectorSequence,
   manifests?: RenderManifest[],
+  soundContext?: EdlSoundContext,
 ): EditDecisionList {
   // Index manifest shots by shot_id for O(1) lookup
   const manifestIndex = new Map<string, RenderManifestShot>();
@@ -56,8 +72,8 @@ export function buildEDL(
       // Map transition_out to EDL transition enum
       const transitionOut = mapTransition(shot.transition_out);
 
-      // Build audio tracks from manifest paths
-      const audioTracks = buildAudioTracks(shot, manifestShot);
+      // Build audio tracks from manifest paths and optional sound context
+      const audioTracks = buildAudioTracks(shot, manifestShot, scene.scene_id, soundContext);
 
       decisions.push({
         shot_id: shot.shot_id,
@@ -460,8 +476,12 @@ function mapTransition(
 function buildAudioTracks(
   shot: DirectorShot,
   manifestShot?: RenderManifestShot,
+  sceneId?: string,
+  soundContext?: EdlSoundContext,
 ): EDLAudioTrack[] {
   const tracks: EDLAudioTrack[] = [];
+  const sceneSound = sceneId ? soundContext?.soundManifest?.scenes?.[sceneId] : undefined;
+  const foleyMeta = soundContext?.shotAudioMeta?.[shot.shot_id]?.foleyAudioPaths;
 
   if (manifestShot?.voice_audio_path) {
     tracks.push({
@@ -479,22 +499,45 @@ function buildAudioTracks(
       volume: 0.20,
       offset_s: 0,
     });
+  } else if (sceneSound?.room_tone_path) {
+    tracks.push({
+      type: 'ambient',
+      path: sceneSound.room_tone_path,
+      volume: 0.15,
+      offset_s: 0,
+    });
   }
 
-  // Foley and sound effects from the shot's audio metadata
-  if (shot.audio?.foley_cues) {
+  // Foley and sound effects from audio_meta.json or shot audio metadata
+  if (foleyMeta && foleyMeta.length > 0) {
+    for (const cue of foleyMeta) {
+      tracks.push({
+        type: 'foley',
+        path: cue.path,
+        volume: cue.volume ?? 0.6,
+        offset_s: cue.offsetSec ?? 0,
+      });
+    }
+  } else if (shot.audio?.foley_cues) {
     for (const cue of shot.audio.foley_cues) {
       tracks.push({
         type: 'foley',
         path: undefined,
-        volume: 1.0,
+        volume: cue.volume ?? 1.0,
         offset_s: cue.offset_s ?? 0,
       });
     }
   }
 
-  // Score cue from audio metadata
-  if (shot.audio?.score_cue) {
+  // Score cue from sound manifest or audio metadata
+  if (sceneSound?.score_path) {
+    tracks.push({
+      type: 'music',
+      path: sceneSound.score_path,
+      volume: 0.30,
+      offset_s: 0,
+    });
+  } else if (shot.audio?.score_cue) {
     tracks.push({
       type: 'music',
       path: undefined,

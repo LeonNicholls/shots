@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { LightingAnchor } from '../utils/lighting-harmonizer';
 import type { VideoUpscalerEngine } from './video-model';
+import type { MusicGenerationOptions, SfxGenerationOptions } from './audio-model';
 
 export interface VideoUpscaleOptions {
   upscaler?: VideoUpscalerEngine;
@@ -276,6 +277,16 @@ export interface AudioProvider {
    * @returns A promise that resolves to the path of the generated ambient audio file.
    */
   generateAmbientAudio(videoPath: string, prompt: string, negativePrompt?: string): Promise<string>;
+
+  /**
+   * Generates a sound effect or ambient bed from text (e.g. MOSS-SoundEffect v2.0 or Stable Audio).
+   */
+  generateSfx?(options: SfxGenerationOptions): Promise<string>;
+
+  /**
+   * Generates a music or score cue from text/caption (e.g. MiniMax Music 3 or AceStep 1.5).
+   */
+  generateMusic?(options: MusicGenerationOptions): Promise<string>;
 
   /**
    * Closes any active connections or resources.

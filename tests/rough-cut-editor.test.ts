@@ -1557,6 +1557,110 @@ describe('RoughCutEditor (director edit)', () => {
     expect(roleOf('shot_002')).toBe('dropped');
     expect(roleOf('shot_004')).toBe('cutaway_v2');
   });
+
+  it('hydrates ambient, foley, and music tracks from sound_manifest.json and audio_meta.json while respecting skip flags', async () => {
+    const fs = await import('fs');
+    const os = await import('os');
+    const path = await import('path');
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rough-cut-stems-'));
+    try {
+      const audioDir = path.join(tmpDir, 'audio');
+      const shot1Dir = path.join(tmpDir, 'shots', 'shot_001');
+      fs.mkdirSync(audioDir, { recursive: true });
+      fs.mkdirSync(shot1Dir, { recursive: true });
+
+      fs.writeFileSync(
+        path.join(audioDir, 'sound_manifest.json'),
+        JSON.stringify({
+          movie_id: 'test_stems',
+          sfx_model: 'moss-sfx-2',
+          music_model: 'minimax-music-3',
+          scenes: {
+            scene_01: {
+              scene_id: 'scene_01',
+              shot_ids: ['shot_001'],
+              duration_sec: 5,
+              room_tone_path: 'audio/room_tone_scene_01.mp3',
+              score_path: 'audio/score_scene_01.mp3',
+            },
+          },
+        }),
+      );
+      fs.writeFileSync(
+        path.join(shot1Dir, 'audio_meta.json'),
+        JSON.stringify({
+          foleyAudioPaths: [
+            { path: 'shots/shot_001/sfx_0.mp3', offsetSec: 1.5, volume: 0.6 },
+          ],
+        }),
+      );
+
+      const seq: DirectorSequence = {
+        movie_id: 'test_stems',
+        metadata: { title: 'Stem Test', global_style: 'Noir' },
+        characters: [{ id: 'ALICE', dna_prompt: 'Woman.', sex: 'female', age: '30s', voice_ref_wav: 'v.wav' }],
+        locations: [{ id: 'loc', location_prompt: 'Office.' }],
+        scenes: [
+          {
+            scene_id: 'scene_01',
+            location_id: 'loc',
+            shots: [
+              {
+                shot_id: 'shot_001',
+                shot_type: 'MCU',
+                asset_mode: 'generate',
+                subject: 'ALICE',
+                visual_details: 'Alice speaks.',
+                dialogue: { speaker_id: 'ALICE', text: 'Check the ledger.', emotion: 'calm' },
+                target_duration_seconds: 5,
+              },
+            ],
+          },
+        ],
+      };
+      const manifest: RenderManifest = {
+        movie_id: 'test_stems',
+        scene_id: 'scene_01',
+        blend_file: 's.blend',
+        render_engine: 'EEVEE',
+        resolution: [1280, 720],
+        shots: [
+          {
+            shot_id: 'shot_001',
+            marker_name: 'M1',
+            marker_frame: 1,
+            camera_name: 'CAM_1',
+            beauty_path: 'b.png',
+            depth_path: 'd.png',
+            metadata_path: 'm.json',
+            voice_audio_path: 'shots/shot_001/speech.mp3',
+            assembled_path: 'shots/shot_001/final_shot.mp4',
+          },
+        ],
+      };
+
+      const editor = new RoughCutEditor();
+      const fullRes = await editor.editMovie(seq, manifest, tmpDir, { dryRun: true });
+      const tracks = fullRes.edl.decisions[0].audio_tracks;
+      expect(tracks.find((t) => t.type === 'dialogue')?.path).toBe('shots/shot_001/speech.mp3');
+      expect(tracks.find((t) => t.type === 'ambient')?.path).toBe('audio/room_tone_scene_01.mp3');
+      expect(tracks.find((t) => t.type === 'foley')?.path).toBe('shots/shot_001/sfx_0.mp3');
+      expect(tracks.find((t) => t.type === 'foley')?.volume).toBe(0.6);
+      expect(tracks.find((t) => t.type === 'music')?.path).toBe('audio/score_scene_01.mp3');
+
+      const skippedRes = await editor.editMovie(seq, manifest, tmpDir, {
+        dryRun: true,
+        skipMusic: true,
+        skipRoomTone: true,
+      });
+      const skippedTracks = skippedRes.edl.decisions[0].audio_tracks;
+      expect(skippedTracks.find((t) => t.type === 'ambient')).toBeUndefined();
+      expect(skippedTracks.find((t) => t.type === 'music')).toBeUndefined();
+      expect(skippedTracks.find((t) => t.type === 'foley')?.path).toBe('shots/shot_001/sfx_0.mp3');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });
 
 
