@@ -1667,6 +1667,18 @@ npx tsx src/cli.ts director status --movie-id quiet_title_ep01 > log.txt 2>&1
 
 6. **Motion, audio & assembly**:
    ```bash
+npx tsx src/cli.ts director motion \
+  --movie-id quiet_title_ep01 \
+  --shots shot_003,shot_040,shot_044,shot_058 \
+  --video-model ltx-2.5 \
+  --video-resolution 720p \
+  --no-assemble-movie > log.txt 2>&1
+
+npx tsx src/cli.ts director motion \
+  --movie-id quiet_title_ep01 \
+  --video-model ltx-2.5 \
+  --video-resolution 720p > log.txt 2>&1  
+
 npx tsx src/cli.ts director motion --movie-id quiet_title_ep01 \
   --video-model gemini-omni-1.1-flash \
   --silent-video-model ltx-2.5 \
@@ -1685,7 +1697,7 @@ npx tsx src/cli.ts director motion --movie-id quiet_title_ep01 \
 npx tsx src/cli.ts director assemble --movie-id quiet_title_ep01 --video-upscaler relayvsr --lens-pass 35mm_subtle
 
    ```bash
-npx tsx src/cli.ts director edit --movie-id quiet_title_ep01 --lens-pass anamorphic_warm
+npx tsx src/cli.ts director edit --movie-id quiet_title_ep01 > log.txt 2>&1
    ```
 
 Full stage-gate reference: [director-producer/SKILL.md](file:///run/media/leon/oldlarge/Downloads/shots/.agents/skills/director-producer/SKILL.md).

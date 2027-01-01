@@ -2621,6 +2621,75 @@ describe('MannequinEditor and GeminiImageProvider Edit Mode', () => {
       // Step 3 (refineRealism) on moving end frame must NOT include styled-base-start-frame in reference images
       const realismEndRefs = editSpy.mock.calls[2][1];
       expect(realismEndRefs).toEqual([Buffer.from('julian-sheet'), Buffer.from('miller-sheet')]);
+
+      // When an empty locationStyleReference plate is provided on a moving mid/end frame,
+      // refineRealism attaches the empty set plate while STILL excluding intraShotStyleReference
+      const emptySetPlate = Buffer.from('empty-location-ref-plate');
+      editSpy.mockClear();
+      editSpy
+        .mockResolvedValueOnce(cleanStartBuf)
+        .mockResolvedValueOnce(cleanStartBuf)
+        .mockResolvedValueOnce(cleanStartBuf);
+
+      await mannequinEditor.editShot(
+        beforeEndBuf,
+        {
+          camera: { name: 'CAM_MWS_room_center', focal_length_mm: 16.6 },
+          characters_in_frame: [
+            {
+              character_id: 'JULIAN',
+              mannequin_color: 'green',
+              screen_side: 'center',
+              role_in_shot: 'subject',
+              facing_camera: true,
+              posture: 'standing',
+              z_local: -5.302,
+              box_2d: [0.5227, 0.4438, 0.5674, 0.7104],
+            },
+            {
+              character_id: 'MILLER',
+              mannequin_color: 'red',
+              screen_side: 'center',
+              role_in_shot: 'subject',
+              facing_camera: false,
+              facing_direction: 'three-quarter back-right (facing back-right away from camera, rear 3/4 view)',
+              posture: 'standing',
+              z_local: -3.945,
+              box_2d: millerEndBox,
+            },
+          ],
+        },
+        { scene_id: 'scene_01', shots: [], scene_bible: { cast: [] } } as any,
+        {
+          movie_id: 'm1',
+          characters: [
+            { id: 'JULIAN', dna_prompt: 'Patrician man in charcoal turtleneck and tweed blazer.' },
+            { id: 'MILLER', dna_prompt: 'Police lieutenant in khaki-tan cotton trench coat.' },
+          ],
+        } as any,
+        {
+          shot_id: 'shot_034',
+          shot_type: 'MWS',
+          subject: 'MILLER',
+          visual_details: 'Re-establishing wide shot as MILLER walks into position at sideboard_zone.',
+        } as any,
+        new Map([
+          ['JULIAN', Buffer.from('julian-sheet')],
+          ['MILLER', Buffer.from('miller-sheet')],
+        ]),
+        {
+          frameRole: 'mid',
+          intraShotStyleReference: Buffer.from('styled-base-start-frame'),
+          locationStyleReference: emptySetPlate,
+        } as any
+      );
+      const realismMidRefs = editSpy.mock.calls[2][1];
+      expect(realismMidRefs).toEqual([
+        Buffer.from('julian-sheet'),
+        Buffer.from('miller-sheet'),
+        emptySetPlate,
+      ]);
+      expect(realismMidRefs).not.toContainEqual(Buffer.from('styled-base-start-frame'));
     });
 
     it('detects composite glass carafe + bottom red wine cylinder (shot_035 regression), preserves full-height vessel box_2d without false occlusion, and erases salmon-pink top cap during pre-compositing', async () => {
@@ -4523,6 +4592,41 @@ describe('MannequinEditor and GeminiImageProvider Edit Mode', () => {
       const res = await (mannequinEditor as any).getMannequinIdPassBounds(idBuf, 'green', beautyBuf);
       expect(res.visible).toBe(true);
       expect(res.occludedInBeauty).toBeUndefined();
+    });
+
+    it('detects bright bounce-lit cyan mannequin while still culling peach and cool-white drywall', async () => {
+      const W = 200;
+      const H = 120;
+      const idCanvas = createCanvas(W, H);
+      const ictx = idCanvas.getContext('2d');
+      ictx.fillStyle = 'rgb(0, 0, 0)';
+      ictx.fillRect(0, 0, W, H);
+      ictx.fillStyle = 'rgb(0, 255, 255)';
+      ictx.fillRect(60, 20, 40, 60);
+      const idBuf = idCanvas.toBuffer('image/png');
+
+      const makeBeauty = (rgb: string) => {
+        const c = createCanvas(W, H);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = 'rgb(200, 160, 140)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = rgb;
+        ctx.fillRect(60, 20, 40, 60);
+        return c.toBuffer('image/png');
+      };
+
+      const mannequinEditor = new MannequinEditor({} as any);
+      const cyanRes = await (mannequinEditor as any).getMannequinIdPassBounds(idBuf, 'cyan', makeBeauty('rgb(186, 224, 220)'));
+      expect(cyanRes.visible).toBe(true);
+      expect(cyanRes.occludedInBeauty).toBeUndefined();
+
+      const peachRes = await (mannequinEditor as any).getMannequinIdPassBounds(idBuf, 'cyan', makeBeauty('rgb(235, 185, 155)'));
+      expect(peachRes.visible).toBe(false);
+      expect(peachRes.occludedInBeauty).toBe(true);
+
+      const drywallRes = await (mannequinEditor as any).getMannequinIdPassBounds(idBuf, 'cyan', makeBeauty('rgb(220, 228, 232)'));
+      expect(drywallRes.visible).toBe(false);
+      expect(drywallRes.occludedInBeauty).toBe(true);
     });
   });
 

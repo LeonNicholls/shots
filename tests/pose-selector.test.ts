@@ -9,6 +9,7 @@ import {
   populateSequenceCharacterPoses,
   resolveCharacterPoseId,
   resolvePosePromptMetadata,
+  sanitizePosePromptDescription,
   selectPoseForActor,
 } from '../src/pipeline/pose-selector';
 import { buildDirectorVideoPrompt } from '../src/pipeline/director/prompts';
@@ -598,5 +599,65 @@ describe('pose-selector', () => {
     expect(step1Prompt).not.toContain('SEATED ARM & HAND GRAVITY GROUNDING');
     expect(step1Extra).toContain(`ACTIVE POSE LOCK (sitting_chin_on_hand — ${chinMeta.label})`);
     expect(step1Extra).not.toContain('SEATED ARM & HAND GRAVITY GROUNDING LOCK');
+  });
+
+  it('sanitizes camera-gaze and turntable framing boilerplate from pose prompt descriptions', () => {
+    const tuckMeta = resolvePosePromptMetadata('upper_tucking_hair_behind_ear');
+    expect(tuckMeta?.description).toBeTruthy();
+    expect(tuckMeta!.description!.toLowerCase()).toContain('right hand is raised');
+    expect(tuckMeta!.description!).not.toMatch(/\bcamera\b|\blens\b|head turned back/i);
+
+    expect(
+      sanitizePosePromptDescription('The figure stands facing the camera with feet hip-width apart.'),
+    ).toBe('The figure stands with feet hip-width apart.');
+
+    expect(
+      sanitizePosePromptDescription(
+        'Framed from the waist up, the figure holds a phone with the head turned back toward the camera.',
+      ),
+    ).toBe('The figure holds a phone.');
+  });
+
+  it('rejects dog-eared + behind false positives while preserving true tucking-hair and hands-behind-head cues', () => {
+    expect(
+      selectPoseForActor({
+        characterId: 'WALTER_ZIMMER',
+        posture: 'standing',
+        shotType: 'MCU',
+        shotVisualDetails:
+          "Medium close-up of Walter Zimmer: Reverse close framing past Hassan's foreground shoulder onto Walter standing dominant behind the bar, the brass cash register drawer popped open against a dog-eared yellowed pension stub taped to the register.",
+        isSubject: true,
+      }),
+    ).toBeUndefined();
+
+    expect(
+      selectPoseForActor({
+        characterId: 'ALICE',
+        posture: 'standing',
+        shotType: 'MCU',
+        shotVisualDetails: 'Alice tucks her hair behind her ear.',
+        isSubject: true,
+      }),
+    ).toBe('upper_tucking_hair_behind_ear');
+
+    expect(
+      selectPoseForActor({
+        characterId: 'ALICE',
+        posture: 'sitting',
+        shotType: 'MS',
+        shotVisualDetails: 'Alice leans back with hands behind her head.',
+        isSubject: true,
+      }),
+    ).toBe('sitting_seated_hands_behind_head');
+
+    expect(
+      selectPoseForActor({
+        characterId: 'ALICE',
+        posture: 'standing',
+        shotType: 'MS',
+        shotVisualDetails: 'Alice stands with hands behind her head.',
+        isSubject: true,
+      }),
+    ).toBe('standing_hands_behind_head');
   });
 });

@@ -145,14 +145,68 @@ export function rewriteNegatedLensGazeForCFG1(prompt: string): string {
       "(gaze directed steadily off-axis toward the conversation partner)"
     )
     .replace(
-      /\s*(?:—|--|-)\s*(?:NEVER|never|NOT)\s+(?:turn\s+(?:their\s+|his\s+|her\s+)?eyes\s+or\s+head\s+to\s+look|look(?:ing|s)?|stare|staring)\s+(?:directly\s+)?into\s+(?:the\s+)?camera\s+lens\b/gi,
+      /\s*(?:—|--|-)\s*(?:NEVER|never|NOT)\s+(?:turn\s+(?:their\s+|his\s+|her\s+)?eyes\s+or\s+head\s+to\s+look|look(?:ing|s)?|stare|staring)\s+(?:directly\s+)?into\s+(?:the\s+)?camera\s+lens(?:\s+or\s+(?:face|facing|look(?:ing)?\s+(?:directly\s+)?at|stare|staring\s+at)\s+(?:the\s+)?(?:viewer|camera(?:\s+lens)?))?\b/gi,
       ", gaze held steadily off-axis toward the off-camera conversation partner"
     )
     .replace(
-      /(?:[,;]\s*)?\b(?:NEVER|never|NOT)\s+(?:turn\s+(?:their\s+|his\s+|her\s+)?eyes\s+or\s+head\s+to\s+look|look(?:ing|s)?|stare|staring)\s+(?:directly\s+)?into\s+(?:the\s+)?camera\s+lens\b/gi,
+      /(?:[,;]\s*)?\b(?:NEVER|never|NOT)\s+(?:turn\s+(?:their\s+|his\s+|her\s+)?eyes\s+or\s+head\s+to\s+look|look(?:ing|s)?|stare|staring)\s+(?:directly\s+)?into\s+(?:the\s+)?camera\s+lens(?:\s+or\s+(?:face|facing|look(?:ing)?\s+(?:directly\s+)?at|stare|staring\s+at)\s+(?:the\s+)?(?:viewer|camera(?:\s+lens)?))?\b/gi,
+      ", gaze held steadily off-axis toward the off-camera conversation partner"
+    )
+    .replace(
+      /(?:[,;]\s*|\s*(?:—|--|-)\s*)?\b(?:NEVER|never|NOT)\s+(?:face|facing)\s+(?:the\s+)?viewer\b/gi,
       ", gaze held steadily off-axis toward the off-camera conversation partner"
     )
     .replace(/,\s*,+/g, ",");
+}
+
+/**
+ * Distilled CFG=1 video workflows run positive-only without negative guidance,
+ * so negated speech prohibitions ("NEVER animate X speaking or mouthing any words",
+ * "0 SPOKEN WORDS") trigger phantom mouthing on silent / off-screen VO shots.
+ * Rewrites silent-listener clauses into purely affirmative closed-lip stillness phrasing.
+ * Leaves active on-screen speaker prompts completely untouched.
+ */
+export function rewriteNegatedSpeechForCFG1(prompt: string): string {
+  if (
+    /\[AUDIO & ON-SCREEN SPEECH\]/i.test(prompt) ||
+    /\bACTIVE ON-SCREEN SPEAKER\b/i.test(prompt)
+  ) {
+    return prompt;
+  }
+  return prompt
+    .replace(
+      /SILENT LISTENER LOCK:\s*([^\n]+?)\s+listens?\s+silently\s+with\s+mouth,\s*jaw,\s*and\s+lips\s+completely\s+closed\s+and\s+motionless\s+throughout\s+the\s+entire\s+([\d.]+s)\s+shot\.\s*No\s+character\s+in\s+frame\s+speaks\s+or\s+mouths\s+any\s+words\.?/gi,
+      "SILENT STILLNESS LOCK: $1 holds calm, quiet composure with gently sealed lips and a relaxed, motionless jaw throughout the entire $2 shot.",
+    )
+    .replace(
+      /—\s*SPEECH ROLE\s+for\s+([^:\n]+):\s*SILENT LISTENER\s*\(0\s+SPOKEN\s+WORDS\)\.\s*Mouth,\s*lips,\s*jaw,\s*and\s+throat\s+MUST\s+remain\s+completely\s+closed\s+and\s+motionless\s+throughout\s+the\s+entire\s+shot;\s*NEVER\s+animate\s+[^.\n]*?\bspeaking\s+or\s+mouthing\s+any\s+words\.?/gi,
+      "— FACIAL STILLNESS for $1: Calm, quiet composure with gently sealed lips and a completely relaxed, motionless jaw throughout the entire shot.",
+    )
+    .replace(
+      /zero\s+speech,\s*zero\s+phantom\s+mouthing,\s*zero\s+theatrical\s+mugging/gi,
+      "calm, quiet closed-lip composure with a relaxed jaw",
+    )
+    .replace(
+      /No\s+character\s+in\s+frame\s+speaks\s+or\s+mouths\s+any\s+words\.?/gi,
+      "Every visible character maintains gently sealed lips and a relaxed, motionless jaw.",
+    )
+    .replace(
+      /(?:;\s*)?\bNEVER\s+animate\s+[^.\n]*?\bspeaking\s+or\s+mouthing\s+any\s+words\.?/gi,
+      " with gently sealed lips and a motionless jaw throughout.",
+    )
+    .replace(
+      /No\s+dialogue\.\s*There\s+is\s+no\s+spoken\s+audio\s+in\s+this\s+shot\.\s*Ambient\s+room\s+tone\s+only\.?/gi,
+      "Quiet ambient room tone only.",
+    )
+    .replace(/\bSpeech\s+conveyed\s+(?:solely\s+)?through\b/gi, "Emotion conveyed solely through")
+    .replace(
+      /\bSilent\s+listener\s+with\s+(?:0|zero)\s+spoken\s+words\.?/gi,
+      "Calm, quiet composure with gently sealed lips.",
+    )
+    .replace(/\(\s*(?:0|zero)\s+spoken\s+words\s*\)/gi, "(quiet closed-lip stillness)")
+    .replace(/\[SILENT LISTENER\s*[—–-]\s*LIPS CLOSED\]/gi, "[QUIET STILLNESS — LIPS GENTLY SEALED]")
+    .replace(/\bSILENT LISTENER LOCK:/gi, "SILENT STILLNESS LOCK:")
+    .replace(/\bCommunicates\s+through\b/gi, "Conveys quiet presence through");
 }
 
 export interface ComfyVideoProviderConfig {
@@ -525,9 +579,11 @@ export class ComfyVideoProvider implements VideoProvider {
         }
 
         // Node 251:252: PrimitiveStringMultiline (Prompt)
-        // Strip negated overlay/composite phrases and negated lens-gaze triggers from positive prompt for CFG=1 distilled LTX 2.5
-        let effectivePrompt = rewriteNegatedLensGazeForCFG1(
-          sanitizeZeroHumanPromptForDistilledCFG1(prompt)
+        // Strip negated overlay/composite phrases, negated lens-gaze triggers, and negated speech triggers for CFG=1 distilled LTX 2.5
+        let effectivePrompt = rewriteNegatedSpeechForCFG1(
+          rewriteNegatedLensGazeForCFG1(
+            sanitizeZeroHumanPromptForDistilledCFG1(prompt)
+          )
         )
           .replace(
             /\s*(?:—|--|-)\s*no\s+split-screen\s+composite,\s*no\s+close-up\s+face\s+overlay,\s*and\s+no\s+cross-dissolve\.?/gi,

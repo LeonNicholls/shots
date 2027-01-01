@@ -354,7 +354,60 @@ export class RoughCutEditor {
     outDir?: string,
   ): ClassifiedShot[] {
     const scenes = sequence.scenes || [];
-    const shots = scenes.flatMap((sc) => sc.shots || []);
+    const shots: DirectorShot[] = [];
+    const sceneRanges: Array<{
+      sceneId: string;
+      startIdx: number;
+      endIdx: number;
+      firstDialogueIdx: number;
+      lastDialogueIdx: number;
+      beats: string[];
+    }> = [];
+    const sceneMetaByShotIdx: Array<{
+      sceneId: string;
+      startIdx: number;
+      endIdx: number;
+      firstDialogueIdx: number;
+      lastDialogueIdx: number;
+    }> = [];
+    const beatToSceneRange = new Map<string, (typeof sceneRanges)[number]>();
+
+    for (const sc of scenes) {
+      const scShots = sc.shots || [];
+      if (scShots.length === 0) continue;
+      const startIdx = shots.length;
+      let firstDialogueIdx = -1;
+      let lastDialogueIdx = -1;
+      const scBeats: string[] = [];
+      for (let local = 0; local < scShots.length; local++) {
+        const s = scShots[local];
+        const flatIdx = startIdx + local;
+        shots.push(s);
+        if (hasDirectorSpeakableDialogue(s.dialogue)) {
+          if (firstDialogueIdx === -1) firstDialogueIdx = flatIdx;
+          lastDialogueIdx = flatIdx;
+        }
+        if (s.beat && !scBeats.includes(s.beat)) {
+          scBeats.push(s.beat);
+        }
+      }
+      const endIdx = shots.length - 1;
+      const range = {
+        sceneId: sc.scene_id,
+        startIdx,
+        endIdx,
+        firstDialogueIdx,
+        lastDialogueIdx,
+        beats: scBeats,
+      };
+      sceneRanges.push(range);
+      for (let k = startIdx; k <= endIdx; k++) {
+        sceneMetaByShotIdx[k] = range;
+      }
+      for (const b of scBeats) {
+        if (!beatToSceneRange.has(b)) beatToSceneRange.set(b, range);
+      }
+    }
     if (shots.length === 0) {
       return [];
     }
@@ -367,25 +420,7 @@ export class RoughCutEditor {
 
     const propIds = new Set((sequence.props || []).map((p) => p.id.toUpperCase()));
 
-    // Locate first and last dialogue shot indices
-    let firstDialogueIdx = -1;
-    let lastDialogueIdx = -1;
-    for (let i = 0; i < shots.length; i++) {
-      if (hasDirectorSpeakableDialogue(shots[i].dialogue)) {
-        if (firstDialogueIdx === -1) firstDialogueIdx = i;
-        lastDialogueIdx = i;
-      }
-    }
-
-    // Identify distinct beats and determine early setup beats (before the first posture/zone convergence or mid-scene pivot)
-    const distinctBeats: string[] = [];
-    for (const s of shots) {
-      if (s.beat && !distinctBeats.includes(s.beat)) {
-        distinctBeats.push(s.beat);
-      }
-    }
-
-    // Detect beats where a character changes posture (e.g. sitting -> standing) or zone across consecutive beats
+    // Detect beats where a character changes posture (e.g. sitting -> standing) or zone across consecutive beats within the SAME scene
     const postureShiftTargetBeats = new Map<string, { charId: string; fromPosture: string; toPosture: string }>();
     const zoneShiftTargetBeats = new Set<string>();
     const worldStates = scenes.flatMap((sc) => (Array.isArray(sc.world_states) ? sc.world_states : []));
@@ -428,42 +463,51 @@ export class RoughCutEditor {
       beatPostures.set(s.beat, existing);
     }
 
-    for (let bIdx = 1; bIdx < distinctBeats.length; bIdx++) {
-      const prevBeat = distinctBeats[bIdx - 1];
-      const currBeat = distinctBeats[bIdx];
-      const prevMap = beatPostures.get(prevBeat) ?? {};
-      const currMap = beatPostures.get(currBeat) ?? {};
-      for (const [cid, currPost] of Object.entries(currMap)) {
-        const prevPost = prevMap[cid];
-        if (prevPost && currPost && prevPost !== currPost) {
-          postureShiftTargetBeats.set(currBeat, {
-            charId: cid,
-            fromPosture: prevPost,
-            toPosture: currPost,
-          });
+    for (const range of sceneRanges) {
+      for (let bIdx = 1; bIdx < range.beats.length; bIdx++) {
+        const prevBeat = range.beats[bIdx - 1];
+        const currBeat = range.beats[bIdx];
+        const prevMap = beatPostures.get(prevBeat) ?? {};
+        const currMap = beatPostures.get(currBeat) ?? {};
+        for (const [cid, currPost] of Object.entries(currMap)) {
+          const prevPost = prevMap[cid];
+          if (prevPost && currPost && prevPost !== currPost) {
+            postureShiftTargetBeats.set(currBeat, {
+              charId: cid,
+              fromPosture: prevPost,
+              toPosture: currPost,
+            });
+          }
         }
-      }
 
-      const prevZMap = beatZones.get(prevBeat) ?? {};
-      const currZMap = beatZones.get(currBeat) ?? {};
-      for (const [cid, currZone] of Object.entries(currZMap)) {
-        const prevZone = prevZMap[cid];
-        if (prevZone && currZone && prevZone !== currZone) {
-          zoneShiftTargetBeats.add(currBeat);
+        const prevZMap = beatZones.get(prevBeat) ?? {};
+        const currZMap = beatZones.get(currBeat) ?? {};
+        for (const [cid, currZone] of Object.entries(currZMap)) {
+          const prevZone = prevZMap[cid];
+          if (prevZone && currZone && prevZone !== currZone) {
+            zoneShiftTargetBeats.add(currBeat);
+          }
         }
       }
     }
 
-    // Select one transitional V1 bridge shot per posture-shift or cross-zone beat
+    // Select one transitional V1 bridge shot per posture-shift or cross-zone beat (scoped within its scene)
     const promotedTransitionIndices = new Set<number>();
     for (const [targetBeat, shift] of postureShiftTargetBeats.entries()) {
-      const firstDlgInTarget = shots.findIndex(
-        (s) => s.beat === targetBeat && hasDirectorSpeakableDialogue(s.dialogue),
-      );
-      const searchEnd = firstDlgInTarget !== -1 ? firstDlgInTarget : shots.length;
+      const range = beatToSceneRange.get(targetBeat);
+      const searchStart = range ? range.startIdx : 0;
+      const sceneEnd = range ? range.endIdx + 1 : shots.length;
+      let firstDlgInTarget = -1;
+      for (let k = searchStart; k < sceneEnd; k++) {
+        if (shots[k].beat === targetBeat && hasDirectorSpeakableDialogue(shots[k].dialogue)) {
+          firstDlgInTarget = k;
+          break;
+        }
+      }
+      const searchEnd = firstDlgInTarget !== -1 ? firstDlgInTarget : sceneEnd;
       let transitionIdx = -1;
       let reestablishingIdx = -1;
-      for (let i = 0; i < searchEnd; i++) {
+      for (let i = searchStart; i < searchEnd; i++) {
         const s = shots[i];
         if (hasDirectorSpeakableDialogue(s.dialogue)) continue;
         if (s.end_beat === targetBeat || (s.dramatic_role === 'beat_transition' && shots[i + 1]?.beat === targetBeat)) {
@@ -499,13 +543,20 @@ export class RoughCutEditor {
     // Also promote dedicated cross-zone beat_transition bridges or cross-zone re-establishing/walk shots unless they flip >90 degrees to an opposite wall (which causes flf2v cross-fades)
     for (const targetBeat of zoneShiftTargetBeats) {
       if (postureShiftTargetBeats.has(targetBeat)) continue;
-      const firstDlgInTarget = shots.findIndex(
-        (s) => s.beat === targetBeat && hasDirectorSpeakableDialogue(s.dialogue),
-      );
-      const searchEnd = firstDlgInTarget !== -1 ? firstDlgInTarget : shots.length;
+      const range = beatToSceneRange.get(targetBeat);
+      const searchStart = range ? range.startIdx : 0;
+      const sceneEnd = range ? range.endIdx + 1 : shots.length;
+      let firstDlgInTarget = -1;
+      for (let k = searchStart; k < sceneEnd; k++) {
+        if (shots[k].beat === targetBeat && hasDirectorSpeakableDialogue(shots[k].dialogue)) {
+          firstDlgInTarget = k;
+          break;
+        }
+      }
+      const searchEnd = firstDlgInTarget !== -1 ? firstDlgInTarget : sceneEnd;
       let transitionIdx = -1;
       let reestablishingIdx = -1;
-      for (let i = 0; i < searchEnd; i++) {
+      for (let i = searchStart; i < searchEnd; i++) {
         const s = shots[i];
         if (hasDirectorSpeakableDialogue(s.dialogue)) continue;
         if (s.end_beat === targetBeat && s.dramatic_role === 'beat_transition') {
@@ -528,13 +579,18 @@ export class RoughCutEditor {
       }
     }
 
-    // Early setup beats (Beat 1): beats prior to the first posture/blocking convergence or in the first 35% of beats
-    const firstShiftBeatIdx = distinctBeats.findIndex((b) => postureShiftTargetBeats.has(b));
-    const setupBeatCutoff =
-      firstShiftBeatIdx > 0
-        ? firstShiftBeatIdx
-        : Math.max(1, Math.floor(distinctBeats.length * 0.38));
-    const earlySetupBeats = new Set<string>(distinctBeats.slice(0, setupBeatCutoff));
+    // Early setup beats scoped per scene: beats prior to the scene's first posture shift or first 38% of beats
+    const earlySetupBeats = new Set<string>();
+    for (const range of sceneRanges) {
+      const sceneFirstShiftIdx = range.beats.findIndex((b) => postureShiftTargetBeats.has(b));
+      const sceneSetupCutoff =
+        sceneFirstShiftIdx > 0
+          ? sceneFirstShiftIdx
+          : Math.max(1, Math.floor(range.beats.length * 0.38));
+      for (const b of range.beats.slice(0, sceneSetupCutoff)) {
+        earlySetupBeats.add(b);
+      }
+    }
 
     // Track beats that have consecutive same-speaker dialogue shots (e.g. split monologues shot_007 -> shot_008)
     // so bespoke prop inserts in those beats are preserved to bridge the same-speaker cut
@@ -569,11 +625,18 @@ export class RoughCutEditor {
 
     const seenGenericInsertSubjects = new Set<string>();
     const seenReactionPerPrecedingDialogue = new Set<string>();
+    const seenOpeningBookendByScene = new Set<string>();
     const results: ClassifiedShot[] = [];
     let lastSeenDialogueShotId = 'opening';
+    let currentSceneId: string | undefined;
 
     for (let i = 0; i < shots.length; i++) {
       const shot = shots[i];
+      const sceneMeta = sceneMetaByShotIdx[i];
+      if (sceneMeta.sceneId !== currentSceneId) {
+        currentSceneId = sceneMeta.sceneId;
+        lastSeenDialogueShotId = `scene_opening_${sceneMeta.sceneId}`;
+      }
       const manifestShot = manifestIndex.get(shot.shot_id);
       const hasDialogue = hasDirectorSpeakableDialogue(shot.dialogue);
 
@@ -632,14 +695,24 @@ export class RoughCutEditor {
         (subjUpper !== '' && propIds.has(subjUpper)) ||
         (!isCharacterSubject && (roleLower === 'accent' || (roleLower === 'climax' && !hasDialogue)));
 
-      // 2. Opening establishing / master bookend shots before first dialogue stay on V1
-      const isBeforeFirstDialogue = firstDialogueIdx === -1 || i < firstDialogueIdx;
+      // 2. Per-scene opening establishing / master bookend shots before scene's first dialogue stay on V1
+      const localIdx = i - sceneMeta.startIdx;
+      const isBeforeFirstDialogue =
+        sceneMeta.firstDialogueIdx === -1 || i < sceneMeta.firstDialogueIdx;
+      const isOpeningBookendEligible =
+        localIdx === 0 ||
+        roleLower === 'establishing' ||
+        roleLower === 'master' ||
+        (shot.director_priority === 'must' &&
+          roleLower !== 'beat_transition' &&
+          !seenOpeningBookendByScene.has(sceneMeta.sceneId));
       if (
         isBeforeFirstDialogue &&
         !isReaction &&
         !isPropOrInsert &&
-        (i === 0 || roleLower === 'establishing' || roleLower === 'master' || shot.director_priority === 'must')
+        isOpeningBookendEligible
       ) {
+        seenOpeningBookendByScene.add(sceneMeta.sceneId);
         results.push({
           index: i,
           shot,
@@ -650,15 +723,16 @@ export class RoughCutEditor {
         continue;
       }
 
-      // 3. Closing resolution / silent realization bookend shots after final dialogue stay on V1
-      const isAfterLastDialogue = lastDialogueIdx !== -1 && i > lastDialogueIdx;
+      // 3. Per-scene closing resolution / silent realization bookend shots after scene's final dialogue stay on V1
+      const isAfterLastDialogue =
+        sceneMeta.lastDialogueIdx !== -1 && i > sceneMeta.lastDialogueIdx;
       if (
         isAfterLastDialogue &&
         !isPropOrInsert &&
         ((shot.director_priority === 'must' && !isReaction) ||
           roleLower === 'resolution' ||
           (Boolean(shot.transition_out) && shot.transition_out !== 'cut') ||
-          (i === shots.length - 1 && !isReaction))
+          (i === sceneMeta.endIdx && !isReaction))
       ) {
         results.push({
           index: i,
@@ -707,12 +781,20 @@ export class RoughCutEditor {
         continue;
       }
 
-      // 5. Prop Inserts / Accents -> Track V2 Cutaway (suppressed in early setup beats unless needed to bridge same-speaker dialogue pairs)
+      // 5. Prop Inserts / Accents -> Track V2 Cutaway (suppressed in early setup beats unless pivotal/climax or needed to bridge same-speaker dialogue pairs)
       if (isPropOrInsert) {
         const isGenericInsert = /^Insert close-up shot of .* as .* interacts with/i.test(visualDetails);
+        const isPivotalBespokeInsert =
+          !isGenericInsert && (roleLower === 'pivot' || roleLower === 'climax');
         const neededForSameSpeakerBridge =
           !isGenericInsert && Boolean(shot.beat && beatsWithSameSpeakerPairs.has(shot.beat));
-        if (!options.keepDuplicates && shot.beat && earlySetupBeats.has(shot.beat) && !neededForSameSpeakerBridge) {
+        if (
+          !options.keepDuplicates &&
+          shot.beat &&
+          earlySetupBeats.has(shot.beat) &&
+          !neededForSameSpeakerBridge &&
+          !isPivotalBespokeInsert
+        ) {
           results.push({
             index: i,
             shot,

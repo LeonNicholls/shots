@@ -10819,6 +10819,51 @@ def main():
                         cam_obj.data.keyframe_insert(data_path="lens", frame=end_frame)
                         if ft_obj:
                             ft_obj.keyframe_insert(data_path="location", frame=end_frame)
+                    else:
+                        prev_rot_3a = [
+                            cam_obj.rotation_euler[0],
+                            cam_obj.rotation_euler[1],
+                            cam_obj.rotation_euler[2],
+                        ]
+                        for extra_f in sorted({start_frame + 5, end_frame}):
+                            if not (start_frame < extra_f <= end_frame):
+                                continue
+                            scene_obj.frame_set(extra_f)
+                            _safe_view_layer_update()
+                            if ft_obj:
+                                extra_ft_3a = ft_obj.location.copy()
+                            else:
+                                active_pts_3a = []
+                                for _cid_3a, _vars_3a in char_models.items():
+                                    if _is_offscreen_actor_in_beat(_cid_3a, target_beat_name, subj):
+                                        continue
+                                    _vp_3a = next(
+                                        ((p_t, vo) for p_t, vo in _vars_3a.items() if not vo.hide_render),
+                                        None,
+                                    )
+                                    if _vp_3a is not None:
+                                        active_pts_3a.append(
+                                            get_character_eye_loc(_vp_3a[1], _vp_3a[1].location.copy(), _vp_3a[0])
+                                        )
+                                extra_ft_3a = (
+                                    (sum(active_pts_3a, Vector((0.0, 0.0, 0.0))) / len(active_pts_3a))
+                                    if active_pts_3a
+                                    else new_ft_loc
+                                )
+                            cam_obj.location = new_cam_loc
+                            cam_obj.data.lens = new_lens
+                            look_at(cam_obj, extra_ft_3a)
+                            unw_3a = _unwrap_euler_rad(
+                                prev_rot_3a,
+                                [cam_obj.rotation_euler[0], cam_obj.rotation_euler[1], cam_obj.rotation_euler[2]],
+                            )
+                            cam_obj.rotation_euler = tuple(unw_3a)
+                            prev_rot_3a = unw_3a
+                            cam_obj.keyframe_insert(data_path="location", frame=extra_f)
+                            cam_obj.keyframe_insert(data_path="rotation_euler", frame=extra_f)
+                            cam_obj.data.keyframe_insert(data_path="lens", frame=extra_f)
+                        scene_obj.frame_set(start_frame)
+                        _safe_view_layer_update()
                     _safe_view_layer_update()
                     auto_remediated = True
                     any_remediated = True

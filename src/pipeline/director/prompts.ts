@@ -21,7 +21,14 @@ import {
   isMiniMaxH3Model,
   isGeminiOmniModel,
   isLTX25Model,
+  supportsGeminiInlineDialogueTags,
 } from "../../types/video-model";
+import type { VoiceFilterMode } from "../../utils/shot-assembler";
+import {
+  GEMINI_TTS_INLINE_TAGS,
+  resolveGeminiDialogueDelivery,
+  stripGeminiInlineTags,
+} from "../../utils/gemini-tts-tagger";
 
 /**
  * Reconciles reversed `left`/`right` screen-side phrases in `visual_details`
@@ -245,7 +252,7 @@ export function hasDirectorSpeakableDialogue(
   dialogue?: DirectorDialogue,
 ): boolean {
   if (!dialogue?.text) return false;
-  const stripped = dialogue.text
+  const stripped = stripGeminiInlineTags(dialogue.text)
     .replace(/\(.*?\)/g, "")
     .replace(/[^\p{L}\p{N}]/gu, "")
     .trim();
@@ -299,8 +306,172 @@ export function isDialogueSpeakerVisibleInShot(
 }
 
 /**
- * Determines whether an off-screen voice-over track should have the telephone/speakerphone
- * acoustic bandpass + compression filter applied during shot assembly.
+ * Determines which diegetic acoustic filter (if any) should be applied to an
+ * off-screen voice-over track so remote speakers sound grounded in a radio,
+ * telephone handset, speakerphone/intercom, or adjacent room instead of a
+ * disembodied studio narrator.
+ */
+export function resolveOffScreenVoiceFilter(
+  shot: DirectorShot,
+  scene?: DirectorScene,
+  sequence?: DirectorSequence,
+  speakerChar?: DirectorCharacter,
+): Exclude<VoiceFilterMode, "none"> | undefined {
+  const speakerId = shot.dialogue?.speaker_id;
+  const isVoiceOnlyOrOffScreen =
+    speakerChar?.presence === "voice_only" ||
+    speakerChar?.presence === "off_screen";
+  const shotOwnCommsText = [
+    shot.dialogue?.emotion || "",
+    shot.subject || "",
+    shot.visual_details || "",
+    shot.dialogue?.text || "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const hasExplicitShotDevice =
+    /\b(?:speakerphone|telephone|landline|desk\s+phone|phone|receiver|over\s+the\s+line|on\s+the\s+line|radio|scanner|dispatch|walkie|handset|shoulder\s+radio|radio\s+console|intercom|comms)\b/i.test(
+      shotOwnCommsText,
+    );
+
+  // In-room speakers talking over a prop insert or reaction shot stay dry unless a device is explicitly cited
+  if (
+    !isVoiceOnlyOrOffScreen &&
+    speakerId &&
+    Array.isArray(scene?.world_states) &&
+    scene.world_states.length > 0 &&
+    !hasExplicitShotDevice
+  ) {
+    const speakerInAnyWorldState = scene.world_states.some((ws) =>
+      Boolean(findWorldStateActor(ws, speakerId)),
+    );
+    if (speakerInAnyWorldState) {
+      return undefined;
+    }
+  }
+
+  const classifyText = (
+    text: string,
+  ): Exclude<VoiceFilterMode, "none"> | undefined => {
+    if (!text) return undefined;
+    const mentionsCommsDevice =
+      /\b(?:speakerphone|telephone|landline|desk\s+phone|phone|receiver|over\s+the\s+line|on\s+the\s+line|radio|scanner|dispatch|walkie|shoulder\s+radio|radio\s+console|intercom|comms)\b/i.test(
+        text,
+      );
+    if (
+      /\b(?:alcove|next\s+room|other\s+room|adjacent\s+room|hallway|behind\s+the\s+door|through\s+the\s+door(?:way)?|pass-through\s+sill)\b/i.test(
+        text,
+      ) &&
+      !mentionsCommsDevice
+    ) {
+      return "off_room";
+    }
+    const isPhoneSpecific =
+      /\b(?:phone\s+handset|landline|desk\s+phone|telephone)\b/i.test(text);
+    if (
+      /\b(?:radio|scanner|dispatch|walkie|shoulder\s+radio|radio\s+console|static|crackl(?:es?|ing)|squelch|comms)\b/i.test(
+        text,
+      ) ||
+      (/\bhandset\b/i.test(text) && !isPhoneSpecific)
+    ) {
+      return "radio";
+    }
+    if (/\b(?:speakerphone|intercom)\b/i.test(text)) {
+      return "speakerphone";
+    }
+    if (
+      /\b(?:telephone|landline|desk\s+phone|phone|receiver|over\s+the\s+line|on\s+the\s+line|call)\b/i.test(
+        text,
+      )
+    ) {
+      return "telephone";
+    }
+    return undefined;
+  };
+
+  // 1. Direct descriptors on the shot itself
+  const directShotText = [
+    shot.dialogue?.emotion || "",
+    shot.subject || "",
+    shot.visual_details || "",
+    shot.dialogue?.text || "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const directMatch = classifyText(directShotText);
+  if (directMatch) return directMatch;
+
+  // 2. Same-speaker shots in the same scene (keeps multi-shot radio/phone exchanges consistent)
+  if (speakerId && Array.isArray(scene?.shots)) {
+    const sameSpeakerUpper = speakerId.trim().toUpperCase();
+    const sameSpeakerText = scene.shots
+      .filter(
+        (s) =>
+          s.shot_id !== shot.shot_id &&
+          String(s.dialogue?.speaker_id || "")
+            .trim()
+            .toUpperCase() === sameSpeakerUpper,
+      )
+      .map((s) => `${s.visual_details || ""} ${s.dialogue?.text || ""}`)
+      .join(" ");
+    const sameSpeakerMatch = classifyText(sameSpeakerText);
+    if (sameSpeakerMatch) return sameSpeakerMatch;
+  }
+
+  // 2b. Speaker's default voice profile (e.g. "over speakerphone") when scene shots don't name a specific device
+  const profileMatch = classifyText(speakerChar?.voice_profile || "");
+  if (profileMatch) return profileMatch;
+
+  // 3. Scene-referenced comms props (unanchored IDs match BOARDROOM_LANDLINE, RADIO_CONSOLE, etc.)
+  const sceneVisualCorpus = (scene?.shots || [])
+    .map((s) => `${s.subject || ""} ${s.visual_details || ""}`)
+    .join(" ");
+  const classifyPropId = (
+    propId: string,
+  ): Exclude<VoiceFilterMode, "none"> | undefined => {
+    if (/(?:RADIO|SCANNER|DISPATCH|COMMS)/i.test(propId)) return "radio";
+    if (/(?:SPEAKERPHONE|INTERCOM)/i.test(propId)) return "speakerphone";
+    if (/(?:LANDLINE|TELEPHONE|PHONE)/i.test(propId)) return "telephone";
+    return undefined;
+  };
+  for (const prop of sequence?.props || []) {
+    const pid = String(prop.id || "").trim();
+    if (!pid) continue;
+    const propKind = classifyPropId(pid);
+    if (!propKind) continue;
+    const readable = pid.replace(/_/g, " ");
+    if (
+      new RegExp(`\\b(?:${pid}|${readable})\\b`, "i").test(sceneVisualCorpus)
+    ) {
+      return propKind;
+    }
+  }
+
+  // 4. Fallback for speakers absent from scene world_states when sequence defines a comms prop
+  if (
+    speakerId &&
+    Array.isArray(scene?.world_states) &&
+    scene.world_states.length > 0 &&
+    !scene.world_states.some((ws) => Boolean(findWorldStateActor(ws, speakerId)))
+  ) {
+    const sceneMatch = classifyText(sceneVisualCorpus);
+    if (sceneMatch) return sceneMatch;
+    for (const prop of sequence?.props || []) {
+      const propKind = classifyPropId(String(prop.id || "").trim());
+      if (propKind) return propKind;
+    }
+  }
+
+  // 5. Default for bare voice_only characters with no device cues
+  if (speakerChar?.presence === "voice_only") {
+    return "speakerphone";
+  }
+  return undefined;
+}
+
+/**
+ * Determines whether an off-screen voice-over track should have any diegetic
+ * acoustic filter applied during shot assembly.
  */
 export function shouldApplySpeakerphoneFilter(
   shot: DirectorShot,
@@ -308,41 +479,16 @@ export function shouldApplySpeakerphoneFilter(
   sequence?: DirectorSequence,
   speakerChar?: DirectorCharacter,
 ): boolean {
-  if (speakerChar?.presence === "voice_only") {
-    return true;
-  }
-  const combinedDescriptors = [
-    shot.dialogue?.emotion || "",
-    speakerChar?.voice_profile || "",
-    shot.subject || "",
-    shot.visual_details || "",
-  ].join(" ");
-  if (
-    /\b(?:speakerphone|telephone|phone|radio|intercom|filtered|transmitted|comms)\b/i.test(
-      combinedDescriptors,
-    )
-  ) {
-    return true;
-  }
-  const hasCommsProp = (sequence?.props || []).some((p) =>
-    /^(?:SPEAKERPHONE|TELEPHONE|PHONE|RADIO|INTERCOM)$/i.test(
-      String(p.id || "").trim(),
-    ),
+  return Boolean(
+    resolveOffScreenVoiceFilter(shot, scene, sequence, speakerChar),
   );
-  if (
-    hasCommsProp &&
-    shot.dialogue?.speaker_id &&
-    Array.isArray(scene?.world_states) &&
-    scene.world_states.length > 0
-  ) {
-    const speakerInAnyWorldState = scene.world_states.some((ws) =>
-      Boolean(findWorldStateActor(ws, shot.dialogue!.speaker_id)),
-    );
-    if (!speakerInAnyWorldState) {
-      return true;
-    }
-  }
-  return false;
+}
+
+function isMeasuredOrSlowDeliveryStyle(style?: string): boolean {
+  return Boolean(
+    style &&
+      /\b(?:slow|slowly|unhurried|measured|deliberate)\b/i.test(style),
+  );
 }
 
 /**
@@ -355,20 +501,49 @@ export function buildVocalPerformanceVideoPrompt(
   shot: DirectorShot,
   speakerChar: DirectorCharacter | undefined,
   durationSeconds: number,
+  options?: {
+    videoModel?: VideoModel | string;
+    useInlineDialogueTags?: boolean;
+  },
 ): string {
   const speakerId = shot.dialogue?.speaker_id || speakerChar?.id || "SPEAKER";
   const duration = Math.max(2.0, durationSeconds || 5.0);
   const durationStr = duration.toFixed(2);
   const speechEndStr = Math.max(1.5, duration - 0.6).toFixed(1);
-  const spokenLineText = normalizeMultiCharDialogueText(
-    shot.dialogue?.text || "",
-    false,
-  );
+  const useInlineTags =
+    options?.useInlineDialogueTags ??
+    supportsGeminiInlineDialogueTags(options?.videoModel);
+  const delivery = resolveGeminiDialogueDelivery(shot.dialogue, {
+    useInlineTags,
+    videoModel: options?.videoModel,
+  });
+  const spokenLineText = normalizeMultiCharDialogueText(delivery.text, false);
   const voiceProfile = sanitizeVoiceProfileDescription(
     speakerChar?.voice_profile,
   );
   const emotionText = shot.dialogue?.emotion?.trim();
-
+  const deliveryStyle = delivery.style.trim();
+  const isMeasuredOrSlowStyle = isMeasuredOrSlowDeliveryStyle(deliveryStyle);
+  const paceSpec = isMeasuredOrSlowStyle
+    ? "pace: natural real-time conversational tempo"
+    : "pace: brisk, natural conversational tempo";
+  const actionPacePhrase = isMeasuredOrSlowStyle
+    ? "at a natural real-time conversational tempo, visibly articulating the spoken line from the first word through the final word (completing the line at natural real-time speaking speed)"
+    : "at a brisk, natural conversational tempo, visibly articulating the spoken line from the first word through the final word (completing the line at natural real-time speaking speed without dragging or slowing down syllables)";
+  const styleIncludesEmotion = Boolean(
+    emotionText &&
+      deliveryStyle &&
+      deliveryStyle.toLowerCase().includes(emotionText.toLowerCase()),
+  );
+  const vocalParts = [`vocal timbre: ${voiceProfile}`];
+  if (emotionText && !styleIncludesEmotion) {
+    vocalParts.push(`emotional tone: ${emotionText}`);
+  }
+  if (deliveryStyle) {
+    vocalParts.push(`delivery style: ${deliveryStyle}`);
+  }
+  vocalParts.push(paceSpec);
+  const vocalSpec = `(${vocalParts.join("; ")})`;
   const rawDna = String(speakerChar?.dna_prompt || "").trim();
   const isGenericDna =
     !rawDna ||
@@ -384,9 +559,6 @@ export function buildVocalPerformanceVideoPrompt(
     .filter(Boolean)
     .join(", ");
 
-  const vocalSpec = emotionText
-    ? `(vocal timbre: ${voiceProfile}; emotional tone: ${emotionText}; pace: brisk, natural conversational tempo)`
-    : `(vocal timbre: ${voiceProfile}; pace: brisk, natural conversational tempo)`;
   const emotionClause = emotionText
     ? ` with expressive ${emotionText} emotional intensity, dynamic pitch variation, and authentic dramatic energy`
     : " with expressive dramatic energy and dynamic pitch variation";
@@ -404,7 +576,7 @@ export function buildVocalPerformanceVideoPrompt(
     `FORMAT MODE\nSingle continuous take, ${durationStr} seconds, 16x9 widescreen, real time, no cuts, no speed ramps.`,
     `OPTICS\n27° diagonal field of view, MCU framing. MCU — 27° FOV (Intimate portrait).`,
     `CAMERA\nStatic shot, camera movement velocity 0 km/h. Zero digital camera shake, zero optical drift.`,
-    `ACTION TIMING\n0.0–${speechEndStr}s — Immediate dialogue delivery from Frame 1 (NO initial silent hold): Starting immediately at 0.0s, ${speakerId} speaks directly${emotionClause} at a brisk, natural conversational tempo, visibly articulating the spoken line from the first word through the final word (completing the line at natural real-time speaking speed without dragging or slowing down syllables).${actingEngine}${actingTics}\n${speechEndStr}–${durationStr}s — Post-speech cushion: ${speakerId} finishes the final word by ${speechEndStr}s, closes their lips completely, and holds a composed silent expression through ${durationStr}s so the dialogue is never cut off.\nSINGLE-UTTERANCE LOCK: Do NOT quote or split dialogue words inside ACTION TIMING. The spoken line is delivered ONCE and ONLY ONCE as specified in the AUDIO section, after which the speaker keeps their lips closed.`,
+    `ACTION TIMING\n0.0–${speechEndStr}s — Immediate dialogue delivery from Frame 1 (NO initial silent hold): Starting immediately at 0.0s, ${speakerId} speaks directly${emotionClause} ${actionPacePhrase}.${actingEngine}${actingTics}\n${speechEndStr}–${durationStr}s — Post-speech cushion: ${speakerId} finishes the final word by ${speechEndStr}s, closes their lips completely, and holds a composed silent expression through ${durationStr}s so the dialogue is never cut off.\nSINGLE-UTTERANCE LOCK: Do NOT quote or split dialogue words inside ACTION TIMING. The spoken line is delivered ONCE and ONLY ONCE as specified in the AUDIO section, after which the speaker keeps their lips closed.`,
     `PHYSICS\nGravity, mass, and inertia respected throughout. Realistic weight transfer and natural facial muscle articulation.`,
     `LIGHTING\nSingle motivated lighting logic: directional key light creating soft chiaroscuro.`,
     `AUDIO\nDiegetic environmental SFX only.\n[AUDIO & ON-SCREEN SPEECH]\nThe on-screen character ${speakerId} is the SOLE active speaker on-camera ${vocalSpec}, speaking directly with visible, natural mouth, lip, and jaw movement synchronized to their continuous spoken line: "${spokenLineText}".\nSINGLE-UTTERANCE LOCK: ${speakerId} speaks this exact line ONCE and ONLY ONCE from start to finish, then closes their lips and holds silence for any remaining duration. Do NOT repeat any sentence, clause, or phrase.\nSTRICT REQUIREMENT: ${speakerId} must visibly articulate the words on-camera with natural mouth movement${emotionClause}. Maintain natural pacing. No singing, and no closed-mouth speech. No music.\nSTRICT REQUIREMENT: Environmental SFX only. NO background score, NO music.`,
@@ -482,27 +654,77 @@ export function normalizeMultiCharDialogueText(
   isMultiChar: boolean,
 ): string {
   if (!text) return text;
-  let cleaned = text
-    .trim()
-    .replace(/^\s*[-–—]+\s*(?=[A-Za-z0-9])/g, "")
-    .replace(/^[a-z]/, (ch) => ch.toUpperCase())
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\b(1[89]\d{2}|20\d{2})\b/g, (m) => yearToSpokenWords(m))
-    .replace(/[,;:]+$/, ".");
-  if (isMultiChar) {
-    cleaned = cleaned
-      .replace(/\s*(?:\.{3,}|…)\s+(?=[A-Za-z0-9])/g, ", ")
-      .replace(/\s*(?:—|--)\s+(?=[A-Za-z0-9])/g, ", ")
-      .replace(/,\s*,+/g, ", ");
+  const tokens = text.trim().split(/(<[^<>]+>)/g);
+  const isTag = (tok: string) => /^<[^<>]+>$/.test(tok);
+
+  // Strip leading closed-caption hyphens even before a leading inline tag (e.g. "- <sigh> well")
+  let strippedLeadingHyphen = false;
+  for (let i = 0; i < tokens.length; i++) {
+    if (!tokens[i] || isTag(tokens[i])) continue;
+    if (/^\s*$/.test(tokens[i])) continue;
+    if (!strippedLeadingHyphen) {
+      tokens[i] = tokens[i].replace(/^\s*[-–—]+\s*(?=[A-Za-z0-9]|$)/, "");
+      strippedLeadingHyphen = true;
+    }
+    break;
   }
-  return cleaned.trim();
+  if (!strippedLeadingHyphen) {
+    // Handles strings like "- <sigh> well" where token[0] is "- "
+    for (let i = 0; i < tokens.length; i++) {
+      if (isTag(tokens[i])) break;
+      if (/^\s*[-–—]+\s*$/.test(tokens[i])) {
+        tokens[i] = "";
+        break;
+      }
+    }
+  }
+
+  let firstSpokenIdx = -1;
+  let lastSpokenIdx = -1;
+  for (let i = 0; i < tokens.length; i++) {
+    if (!tokens[i] || isTag(tokens[i])) continue;
+    if (tokens[i].trim().length > 0) {
+      if (firstSpokenIdx === -1) firstSpokenIdx = i;
+      lastSpokenIdx = i;
+    }
+  }
+
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (!tok || isTag(tok)) continue;
+    let seg = tok;
+    if (i === firstSpokenIdx) {
+      seg = seg.replace(/^\s*[a-z]/, (ch) => ch.toUpperCase());
+    }
+    seg = seg
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\b(1[89]\d{2}|20\d{2})\b/g, (m) => yearToSpokenWords(m));
+    if (i === lastSpokenIdx) {
+      seg = seg.replace(/[,;:]+(\s*)$/, ".$1");
+    }
+    if (isMultiChar) {
+      const hasMoreSpoken = i < lastSpokenIdx;
+      const lookahead = hasMoreSpoken ? "(?=[A-Za-z0-9]|$)" : "(?=[A-Za-z0-9])";
+      seg = seg
+        .replace(new RegExp(`\\s*(?:\\.{3,}|…)\\s*${lookahead}`, "g"), ", ")
+        .replace(new RegExp(`\\s*(?:—|--)\\s*${lookahead}`, "g"), ", ")
+        .replace(/,\s*,+/g, ", ");
+    }
+    tokens[i] = seg;
+  }
+
+  return tokens
+    .join("")
+    .replace(/\s{2,}/g, " ")
+    .replace(/,\s*,+/g, ", ")
+    .trim();
 }
 
 function stripVocalProfileFromActingText(text: string): string {
   if (!text) return "";
   return text
-    .replace(/Vocal profile:\s*(?:[^.(;]*|\([^)]*\))*[.;]*\s*/gi, "")
+    .replace(/Vocal profile:\s*(?:[^.(]*|\([^)]*\))*\.?\s*/gi, "")
     .replace(/\.\s*\./g, ".")
     .replace(/\s{2,}/g, " ")
     .trim();
@@ -541,6 +763,10 @@ function sanitizeSilentListenerActingText(text: unknown): string {
         : String(text);
   return stripVocalProfileFromActingText(str)
     .replace(/[^.;]*\bbefore speaking\b[^.;]*[.;]?/gi, "")
+    .replace(
+      /[^.!?]*\b(?:speaks?|speaking|vocal\s+profile|raises?\s+(?:his|her|their)\s+volume)\b[^.!?]*[.!?]?/gi,
+      "",
+    )
     .replace(
       /\bas his throat constricts\b/gi,
       "while his lower face, jaw, and sealed lips remain completely motionless",
@@ -1138,6 +1364,49 @@ export function sanitizeUnheldTabletopVesselText(text: string): string {
 }
 
 /**
+ * Strips raw screenplay prop-handling sentences or participial clauses when a shot's
+ * 3D viewport has `props_in_frame: []` (so Frame 1 has empty hands and empty tabletops).
+ */
+export function sanitizeUnrenderedPropBusinessText(text: string): string {
+  if (!text) return text;
+  const propObjectPattern =
+    "(?:mug|cup|handkerchief|cloth|dust\\s+sheet|sheet|tarp|cover|binder|folder|ledger|overlays?|roll\\s+\\d+|receipt|document|papers?|files?|vial|pills?|capsules?)";
+  const actionVerbSentenceRe = new RegExp(
+    `^(?:He|She|They|[A-Z][a-z]+)\\s+(?:holds?|wipes?|pulls?|draws?|drapes?|folds?|unfolds?|flips?|stacks?|aligns?|sets?\\s+down|picks?\\s+up|lifts?|opens?|closes?)\\b[^.]*\\b${propObjectPattern}\\b[^.]*\\.?$`,
+    "i",
+  );
+  const participialClauseRe = new RegExp(
+    `,?\\s*(?:and\\s+)?(?:holding|wiping|pulling|drawing|draping|folding|blotting|sliding|aligning)\\b[^.;]*\\b${propObjectPattern}\\b[^.;]*`,
+    "gi",
+  );
+  const sentences = text
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const kept: string[] = [];
+  for (const s of sentences) {
+    if (actionVerbSentenceRe.test(s)) continue;
+    const stripped = s
+      .replace(participialClauseRe, "")
+      .replace(/\s+,/g, ",")
+      .replace(/\s+([.!?])/g, "$1")
+      .replace(/,\s*([.!?])/g, "$1")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    if (stripped.length >= 6) kept.push(stripped);
+  }
+  if (kept.length > 0) {
+    return kept.join(" ");
+  }
+  // Fallback gracefully if stripping removed everything: keep text before first prop-handling clause
+  const fallback = text
+    .replace(participialClauseRe, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return fallback && !actionVerbSentenceRe.test(fallback) ? fallback : "";
+}
+
+/**
  * When a shot has 0 characters visible in the 3D viewport (`characters_in_frame: []`),
  * Frame 1 (`styled_base.png`) is a pure still-life composition containing 0 human bodies,
  * 0 hands, 0 fingers, and 0 sleeves. This sanitizer strips character hand/finger/limb/penlight
@@ -1332,19 +1601,37 @@ export function computeMinimumDialogueShotDurationSeconds(
     maxDurationSec?: number;
   },
 ): number {
-  const cleanText = String(dialogueText || "")
+  const rawText = String(dialogueText || "");
+  let inlineTagSec = 0;
+  const tagRe = /<([^<>]+)>/g;
+  let tagMatch: RegExpExecArray | null;
+  while ((tagMatch = tagRe.exec(rawText)) !== null) {
+    const normalized = tagMatch[1].trim().toLowerCase().replace(/\s+/g, " ");
+    if (!GEMINI_TTS_INLINE_TAGS.has(normalized)) continue;
+    if (normalized === "long pause") {
+      inlineTagSec += 0.75;
+    } else if (normalized === "short pause") {
+      inlineTagSec += 0.35;
+    } else {
+      inlineTagSec += 0.25;
+    }
+  }
+  const cleanText = rawText
+    .replace(/<[^<>]+>/g, " ")
     .replace(/\(.*?\)/g, "")
+    .replace(/\s+/g, " ")
     .trim();
-  if (!cleanText) return 3.0;
-  const words = cleanText.split(/\s+/).filter(Boolean);
-  if (words.length === 0) return 3.0;
+  if (!cleanText && inlineTagSec === 0) return 3.0;
+  const words = cleanText ? cleanText.split(/\s+/).filter(Boolean) : [];
+  if (words.length === 0 && inlineTagSec === 0) return 3.0;
   const alphaNumChars = cleanText.replace(/[^a-zA-Z0-9]/g, "").length;
   const effectiveWordUnits = Math.max(words.length, alphaNumChars / 4.6);
   const withoutTrailingPunct = cleanText.replace(/[.?!…—-]+$/, "");
   const internalPauses = (
     withoutTrailingPunct.match(/(?:\.{2,}|…|—|--|[.,;?!:])/g) || []
   ).length;
-  const speakingSec = effectiveWordUnits / 2.5 + internalPauses * 0.35;
+  const speakingSec =
+    effectiveWordUnits / 2.5 + internalPauses * 0.35 + inlineTagSec;
   const handleBudget = Math.max(
     1.2,
     (options?.handlePreSec ?? 0.25) + (options?.handlePostSec ?? 0.5),
@@ -1557,6 +1844,7 @@ export function buildCharacterActingPrompt(
   shot: DirectorShot,
   metaEntry?: { screen_side?: string; posture?: string; [key: string]: any },
   visibleCharacterCount = 1,
+  options?: { isMeasuredOrSlowStyle?: boolean },
 ): string {
   const parts: string[] = [];
   const name = char.id;
@@ -1675,8 +1963,13 @@ export function buildCharacterActingPrompt(
   if (hasDialogue) {
     if (shot.dialogue!.speaker_id === name) {
       const speakerEmotion = shot.dialogue?.emotion?.trim();
+      const isMeasuredOrSlow =
+        options?.isMeasuredOrSlowStyle ??
+        isMeasuredOrSlowDeliveryStyle(shot.dialogue?.gemini_style);
       const speakerEmotionClause = speakerEmotion
-        ? ` with expressive ${speakerEmotion} delivery and brisk conversational energy (never slow or monotone)`
+        ? isMeasuredOrSlow
+          ? ` with expressive ${speakerEmotion} delivery and natural conversational energy (never monotone)`
+          : ` with expressive ${speakerEmotion} delivery and brisk conversational energy (never slow or monotone)`
         : "";
       if (isWideOrDistant) {
         parts.push(
@@ -1707,6 +2000,7 @@ export function buildDirectorVideoPrompt(
   sequence: DirectorSequence,
   options?: {
     videoModel?: VideoModel | string;
+    useInlineDialogueTags?: boolean;
     hasMidFrame?: boolean;
     hasEndFrame?: boolean;
     charactersInFrame?: Array<{ character_id: string; [key: string]: any }>;
@@ -1912,6 +2206,16 @@ export function buildDirectorVideoPrompt(
       ? `${String(rawEdge).trim().toLowerCase().replace(/_/g, "-")} edge`
       : "outer frame edge";
   };
+  const inferLimbHandednessFromEdge = (cid: string): "left" | "right" | null => {
+    const rawEdge =
+      options?.offscreenCharacterDirections?.[cid]?.screen_edge ||
+      options?.offscreenCharacterDirections?.[cid.toUpperCase()]?.screen_edge;
+    if (!rawEdge) return null;
+    const normalized = String(rawEdge).replace(/_/g, " ");
+    if (/\bleft\b/i.test(normalized)) return "left";
+    if (/\bright\b/i.test(normalized)) return "right";
+    return null;
+  };
 
   const charCountHeader = hasLimbInteraction
     ? `[MACRO PROP & LIMB INSERT — 0 FULL BODIES / FACES; LIMBS ONLY: ${interactingCharacters.map((c) => c.id).join(", ")}]`
@@ -1936,7 +2240,14 @@ ${charCountHeader}. ${cleanSceneContext}. Single continuous ${durationStr}-secon
           (c as any).wardrobe,
         );
         const entryEdge = formatLimbEntryEdge(c.id);
-        return `- ${c.id} (limb entering from ${entryEdge}): ${dnaText}`;
+        const handedness =
+          interactingCharacters.length === 1
+            ? inferLimbHandednessFromEdge(c.id)
+            : null;
+        const limbLabel = handedness
+          ? `single ${handedness} hand/limb entering from ${entryEdge}`
+          : `limb entering from ${entryEdge}`;
+        return `- ${c.id} (${limbLabel}): ${dnaText}`;
       })
       .join("\n");
     refLines.push(
@@ -2043,10 +2354,27 @@ ${charCountHeader}. ${cleanSceneContext}. Single continuous ${durationStr}-secon
     }
   }
   const blockingLines: string[] = hasLimbInteraction
-    ? [
-        `Frame 1 establishes the tight macro prop plate with ONLY ${interactingCharacters.map((c) => `${c.id}'s single interacting limb (${formatLimbEntryEdge(c.id)})`).join(" and ")} already positioned at the prop per the start image.`,
-        `Preserve the exact Frame 1 limb count, handedness, and entry edge throughout the shot with subtle natural finger/skin steadiness; no additional hands, faces, heads, or torsos enter the frame.`,
-      ]
+    ? (() => {
+        if (interactingCharacters.length === 1) {
+          const singleChar = interactingCharacters[0];
+          const entryEdge = formatLimbEntryEdge(singleChar.id);
+          const handedness = inferLimbHandednessFromEdge(singleChar.id);
+          const handDesc = handedness
+            ? `single ${handedness} hand/limb (${entryEdge})`
+            : `single interacting limb (${entryEdge})`;
+          const handLockClause = handedness
+            ? `keep ONLY this single ${handedness} hand at the ${entryEdge}; NEVER introduce a second or opposite hand or describe a new hand reaching into frame.`
+            : `keep ONLY this single limb at the ${entryEdge}; NEVER introduce a second or opposite hand or describe a new hand reaching into frame.`;
+          return [
+            `Frame 1 establishes the tight macro prop plate with ONLY ${singleChar.id}'s ${handDesc} already resting at the prop in Frame 1 — ${handLockClause}`,
+            `Preserve the exact Frame 1 limb count, handedness, and entry edge throughout the shot with subtle natural finger/skin steadiness; no additional hands, faces, heads, or torsos enter the frame.`,
+          ];
+        }
+        return [
+          `Frame 1 establishes the tight macro prop plate with ONLY ${interactingCharacters.map((c) => `${c.id}'s single interacting limb (${formatLimbEntryEdge(c.id)})`).join(" and ")} already positioned at the prop per the start image.`,
+          `Preserve the exact Frame 1 limb count, handedness, and entry edge throughout the shot with subtle natural finger/skin steadiness; no additional hands, faces, heads, or torsos enter the frame.`,
+        ];
+      })()
     : isZeroCharacters
       ? [
           `The first visible frame is a pure still-life composition containing 0 human characters, 0 hands, and 0 fingers.`,
@@ -2109,9 +2437,17 @@ ${charCountHeader}. ${cleanSceneContext}. Single continuous ${durationStr}-secon
                   ? `looking ${shot.look_direction.replace(/_/g, " ")}${pitchClause}`
                   : "facing scene action";
       const rawZ = metaEntry?.camera_local?.z_local ?? metaEntry?.z_local;
+      const isStaticMultiWideOrOts =
+        visibleCharacters.length >= 2 &&
+        ["WS", "MWS", "2S", "OTS"].includes(
+          (shot.shot_type || "").toUpperCase(),
+        ) &&
+        !hasEndFrame;
       const zDist =
         typeof rawZ === "number"
-          ? `(${Math.abs(rawZ).toFixed(1)}m from camera)`
+          ? isStaticMultiWideOrOts && Math.abs(rawZ) >= 3.0
+            ? `(${Math.abs(rawZ).toFixed(1)}m from camera — distant background figure at their small Frame-1 scale; keep the closer foreground on screen ${metaEntry?.screen_side || "left/right"} completely empty and unobstructed with no additional foreground figure)`
+            : `(${Math.abs(rawZ).toFixed(1)}m from camera)`
           : "";
       const poseMeta = resolvePosePromptMetadata(
         resolveCharacterPoseId(
@@ -2325,6 +2661,9 @@ ${charCountHeader}. ${cleanSceneContext}. Single continuous ${durationStr}-secon
     );
   } else if (!isPropInsertShot) {
     cleanAction = sanitizeUnheldTabletopVesselText(cleanAction);
+    if (Array.isArray(options?.propsInFrame) && options.propsInFrame.length === 0) {
+      cleanAction = sanitizeUnrenderedPropBusinessText(cleanAction);
+    }
     if (visibleCharIds && visibleCharIds.size > 0) {
       for (const cid of allCharacterIds) {
         if (!visibleCharIds.has(cid)) {
@@ -2524,7 +2863,7 @@ ${charCountHeader}. ${cleanSceneContext}. Single continuous ${durationStr}-secon
   }
   const dramaticIntent = cleanIntent ? ` Dramatic intent: ${cleanIntent}.` : "";
   const dialogueWordCount = hasOnScreenDialogue
-    ? String(shot.dialogue?.text || "")
+    ? stripGeminiInlineTags(shot.dialogue?.text || "")
         .replace(/\(.*?\)/g, "")
         .trim()
         .split(/\s+/)
@@ -2534,9 +2873,24 @@ ${charCountHeader}. ${cleanSceneContext}. Single continuous ${durationStr}-secon
     hasOnScreenDialogue && (Boolean(isOmni) || dialogueWordCount >= 4);
   const speechEndStr = Math.max(1.5, duration - 0.6).toFixed(1);
   const rawDialogueEmotion = shot.dialogue?.emotion?.trim();
+  const useInlineTags =
+    options?.useInlineDialogueTags ??
+    supportsGeminiInlineDialogueTags(options?.videoModel);
+  const delivery = hasOnScreenDialogue
+    ? resolveGeminiDialogueDelivery(shot.dialogue, {
+        useInlineTags,
+        videoModel: options?.videoModel,
+      })
+    : { text: "", style: "", hasInlineTags: false };
+  const deliveryStyle = delivery.style.trim();
+  const isMeasuredOrSlowStyle = isMeasuredOrSlowDeliveryStyle(deliveryStyle);
   const actionEmotionClause = rawDialogueEmotion
-    ? ` with ${rawDialogueEmotion} emotional intensity at a brisk, natural conversational tempo`
-    : " at a brisk, natural conversational tempo";
+    ? isMeasuredOrSlowStyle
+      ? ` with ${rawDialogueEmotion} emotional intensity at a natural real-time conversational tempo`
+      : ` with ${rawDialogueEmotion} emotional intensity at a brisk, natural conversational tempo`
+    : isMeasuredOrSlowStyle
+      ? " at a natural real-time conversational tempo"
+      : " at a brisk, natural conversational tempo";
 
   if (hasActiveSitToStand && hasMidFrame && hasEndFrame) {
     const midTimeStr = (duration / 2).toFixed(1);
@@ -2682,15 +3036,36 @@ ${charCountHeader}. ${cleanSceneContext}. Single continuous ${durationStr}-secon
       : speaker;
     const isMultiChar = visibleCharacters.length > 1;
     const spokenLineText = normalizeMultiCharDialogueText(
-      shot.dialogue!.text,
+      delivery.text,
       isMultiChar,
     );
     const emotionText = shot.dialogue?.emotion?.trim();
-    const vocalSpec = emotionText
-      ? `(vocal timbre: ${voiceProfile}; emotional tone: ${emotionText}; pace: brisk, natural conversational tempo)`
-      : `(vocal timbre: ${voiceProfile})`;
+    const paceSpec = isMeasuredOrSlowStyle
+      ? "pace: natural real-time conversational tempo"
+      : "pace: brisk, natural conversational tempo";
+    const vocalSpec = (() => {
+      if (!emotionText && !deliveryStyle) {
+        return `(vocal timbre: ${voiceProfile})`;
+      }
+      const styleIncludesEmotion = Boolean(
+        emotionText &&
+          deliveryStyle &&
+          deliveryStyle.toLowerCase().includes(emotionText.toLowerCase()),
+      );
+      const specParts = [`vocal timbre: ${voiceProfile}`];
+      if (emotionText && !styleIncludesEmotion) {
+        specParts.push(`emotional tone: ${emotionText}`);
+      }
+      if (deliveryStyle) {
+        specParts.push(`delivery style: ${deliveryStyle}`);
+      }
+      specParts.push(paceSpec);
+      return `(${specParts.join("; ")})`;
+    })();
     const emotionRequirement = emotionText
-      ? ` with expressive ${emotionText} vocal inflection, dynamic pitch variation, and authentic emotional energy at a brisk, natural real-time conversational tempo (never slow, flat, or monotone)`
+      ? isMeasuredOrSlowStyle
+        ? ` with expressive ${emotionText} vocal inflection, dynamic pitch variation, and authentic emotional energy at a natural real-time conversational tempo (never flat or monotone)`
+        : ` with expressive ${emotionText} vocal inflection, dynamic pitch variation, and authentic emotional energy at a brisk, natural real-time conversational tempo (never slow, flat, or monotone)`
       : "";
     audioLines.push(`[AUDIO & ON-SCREEN SPEECH]`);
     audioLines.push(
@@ -2738,6 +3113,7 @@ ${charCountHeader}. ${cleanSceneContext}. Single continuous ${durationStr}-secon
           shot,
           inFrameMap.get(c.id),
           visibleCharacters.length,
+          { isMeasuredOrSlowStyle },
         ),
       );
     }
@@ -2784,14 +3160,18 @@ STRICT REQUIREMENT: This is a tight macro still-life insert framing focused pure
       const rawHeldIds = Array.isArray(cWs?.props_held) ? cWs.props_held : [];
       // Filter out tabletop vessels (wine glasses, decanters, bottles, candles) in non-insert character shots
       // because 3D character mannequins are rendered with empty hands while vessels sit on the table/sideboard.
+      // When the 3D viewport explicitly reports `propsInFrame: []`, suppress held props so we don't
+      // contradict SURFACE & EMPTY-HAND LOCK.
       const heldIds = isPropInsertShot
         ? rawHeldIds
-        : rawHeldIds.filter(
-            (pid) =>
-              !/(?:^|_)(?:GLASS|DECANTER|BOTTLE|CANDLE|CHALICE|GOBLET|PENLIGHT|FLASHLIGHT|PENCIL|PEN|NOTEPAD|NOTEBOOK|MAGNIFYING)(?:$|_)/i.test(
-                pid,
-              ),
-          );
+        : Array.isArray(options?.propsInFrame) && options.propsInFrame.length === 0
+          ? []
+          : rawHeldIds.filter(
+              (pid) =>
+                !/(?:^|_)(?:GLASS|DECANTER|BOTTLE|CANDLE|CHALICE|GOBLET|PENLIGHT|FLASHLIGHT|PENCIL|PEN|NOTEPAD|NOTEBOOK|MAGNIFYING)(?:$|_)/i.test(
+                  pid,
+                ),
+            );
       if (heldIds.length > 0) {
         const specs = heldIds
           .map((pid) => {

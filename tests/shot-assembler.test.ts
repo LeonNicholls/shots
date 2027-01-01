@@ -105,5 +105,43 @@ describe('ShotAssembler', () => {
     const argsStr = args.join(' ');
     expect(argsStr).toContain('highpass=f=300:poles=2,lowpass=f=3400:poles=2');
     expect(argsStr).toContain('acompressor=threshold=-18dB:ratio=3:attack=5:release=50:makeup=2');
+    expect(argsStr).toContain('volume=1.1[voice]');
+  });
+
+  it('should apply distinct radio, telephone, and off_room FFmpeg DSP filter chains', async () => {
+    const { execa } = await import('execa');
+
+    await assembler.assembleShot('video.mp4', {
+      outputPath: 'radio.mp4',
+      voiceAudioPath: 'brady_vo.mp3',
+      voiceFilter: 'radio',
+    });
+    const radioArgs = (execa as any).mock.calls[0][1].join(' ');
+    expect(radioArgs).toContain('highpass=f=480:poles=2,lowpass=f=2500:poles=2');
+    expect(radioArgs).toContain('anoisesrc=color=pink');
+    expect(radioArgs).toContain('anoisesrc=color=white:d=0.07');
+    expect(radioArgs).toContain('[voice_core][radio_hiss][radio_ptt]amix=inputs=3:duration=first:normalize=0[voice]');
+
+    (execa as any).mockClear();
+    await assembler.assembleShot('video.mp4', {
+      outputPath: 'phone.mp4',
+      voiceAudioPath: 'hassan_vo.mp3',
+      voiceFilter: 'telephone',
+    });
+    const phoneArgs = (execa as any).mock.calls[0][1].join(' ');
+    expect(phoneArgs).toContain('highpass=f=420:poles=2,lowpass=f=2900:poles=2');
+    expect(phoneArgs).toContain('equalizer=f=1450');
+    expect(phoneArgs).toContain('volume=0.95[voice]');
+
+    (execa as any).mockClear();
+    await assembler.assembleShot('video.mp4', {
+      outputPath: 'alcove.mp4',
+      voiceAudioPath: 'pease_vo.mp3',
+      voiceFilter: 'off_room',
+    });
+    const offRoomArgs = (execa as any).mock.calls[0][1].join(' ');
+    expect(offRoomArgs).toContain('lowpass=f=1350:poles=2');
+    expect(offRoomArgs).toContain('aecho=0.8:0.7:28|52:0.28|0.16');
+    expect(offRoomArgs).toContain('volume=0.85[voice]');
   });
 });

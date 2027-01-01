@@ -9,6 +9,7 @@ import {
   buildDirectorVideoPrompt,
   generateGeoSpatialLayout,
   buildCharacterActingPrompt,
+  resolveOffScreenVoiceFilter,
   sanitizeVoiceProfileDescription,
 } from '../src/pipeline/director-orchestrator';
 import { sanitizeOptimizedVideoPrompt } from '../src/pipeline/prompt-optimizer';
@@ -293,5 +294,367 @@ describe('Higgsfield CINEDANCE V4 & Director Pipeline Enhancements', () => {
     expect(prompt).toContain('Physical Choreography');
     expect(prompt).toContain('[VERBATIM CINEMATOGRAPHY LOCK]');
     expect(prompt).toContain(lock);
+  });
+
+  it('preserves Gemini TTS inline tags for Omni and LTX 2.5 while stripping them for Veo and LTX 2.3', async () => {
+    const {
+      buildVocalPerformanceVideoPrompt,
+      computeMinimumDialogueShotDurationSeconds,
+      normalizeMultiCharDialogueText,
+    } = await import('../src/pipeline/director/prompts');
+
+    // Tag-safe normalization (single-char and multi-char)
+    expect(
+      normalizeMultiCharDialogueText('- <sigh> well... <short pause> I see, <throat-clearing>', false),
+    ).toBe('<sigh> Well... <short pause> I see. <throat-clearing>');
+    expect(
+      normalizeMultiCharDialogueText('Wait... <short pause> did you hear that?', true),
+    ).toBe('Wait, <short pause> did you hear that?');
+    expect(
+      normalizeMultiCharDialogueText('Hold on... <short pause>', true),
+    ).toBe('Hold on... <short pause>');
+    expect(
+      normalizeMultiCharDialogueText('Back in 1982, <chuckle> we knew.', false),
+    ).toBe('Back in nineteen eighty-two, <chuckle> we knew.');
+
+    // Duration guard ignores tag text length while adding pause/vocal time budgets
+    const plainDur = computeMinimumDialogueShotDurationSeconds('Wait. Did you hear that?');
+    const pauseDur = computeMinimumDialogueShotDurationSeconds(
+      'Wait. <long pause> Did you hear that?',
+    );
+    const vocalDur = computeMinimumDialogueShotDurationSeconds(
+      '<throat-clearing> <short pause> Wait. Did you hear that?',
+    );
+    expect(pauseDur).toBeGreaterThanOrEqual(plainDur);
+    expect(vocalDur).toBeGreaterThanOrEqual(plainDur);
+    expect(
+      computeMinimumDialogueShotDurationSeconds(
+        'One two three four five six seven eight nine ten.',
+      ),
+    ).toBe(
+      computeMinimumDialogueShotDurationSeconds(
+        'One two three four five six seven eight nine ten.',
+      ),
+    );
+    expect(
+      computeMinimumDialogueShotDurationSeconds(
+        'Yes, I know that. <long pause> <long pause> <long pause>',
+      ),
+    ).toBeGreaterThan(computeMinimumDialogueShotDurationSeconds('Yes, I know that.'));
+
+    const taggedShot: DirectorShot = {
+      ...sampleSequence.scenes[0].shots[0],
+      dialogue: {
+        speaker_id: 'ROCO',
+        text: 'Wait... you really think that holds up?',
+        emotion: 'dry',
+        gemini_text: 'Wait... <short pause> you really <chuckle> think that holds up?',
+        gemini_style: 'dry, measured',
+      },
+    };
+    const scene = sampleSequence.scenes[0];
+
+    const omniPrompt = buildDirectorVideoPrompt(taggedShot, scene, sampleSequence, {
+      videoModel: 'gemini-omni-1.2-flash',
+      charactersInFrame: [{ character_id: 'ROCO' }],
+    });
+    expect(omniPrompt).toContain('"Wait... <short pause> you really <chuckle> think that holds up?"');
+    expect(omniPrompt).toContain('delivery style: dry, measured');
+    expect(omniPrompt).toContain('pace: natural real-time conversational tempo');
+    expect(omniPrompt).not.toContain('never render tags as on-screen text');
+    expect(omniPrompt.split('\n\nACTION TIMING\n')[1]?.split('\n\nPHYSICS\n')[0] || '').not.toContain('<short pause>');
+
+    const ltx25Prompt = buildDirectorVideoPrompt(taggedShot, scene, sampleSequence, {
+      videoModel: 'ltx-2.5',
+      charactersInFrame: [{ character_id: 'ROCO' }, { character_id: 'JAX' }],
+    });
+    expect(ltx25Prompt).toContain('"Wait, you really <chuckle> think that holds up?"');
+    expect(ltx25Prompt).not.toContain('<short pause>');
+    expect(ltx25Prompt).toContain('delivery style: dry, measured');
+    expect(ltx25Prompt).toContain('pace: natural real-time conversational tempo');
+    expect(ltx25Prompt).toContain('at a natural real-time conversational tempo (never flat or monotone)');
+    expect(ltx25Prompt).not.toContain('brisk, natural real-time conversational tempo');
+    expect(ltx25Prompt).not.toContain('brisk, natural conversational tempo');
+
+    const ltx25SinglePrompt = buildDirectorVideoPrompt(taggedShot, scene, sampleSequence, {
+      videoModel: 'ltx-2.5',
+      charactersInFrame: [{ character_id: 'ROCO' }],
+    });
+    expect(ltx25SinglePrompt).toContain('"Wait... you really <chuckle> think that holds up?"');
+    expect(ltx25SinglePrompt).not.toContain('<short pause>');
+
+    const veoPrompt = buildDirectorVideoPrompt(taggedShot, scene, sampleSequence, {
+      videoModel: 'veo-3.1-fast',
+      charactersInFrame: [{ character_id: 'ROCO' }],
+    });
+    expect(veoPrompt).toContain('"Wait... you really think that holds up?"');
+    expect(veoPrompt).not.toContain('<short pause>');
+    expect(veoPrompt).not.toContain('<chuckle>');
+    expect(veoPrompt).not.toContain('delivery style:');
+
+    const ltx23Prompt = buildDirectorVideoPrompt(taggedShot, scene, sampleSequence, {
+      videoModel: 'ltx-2.3',
+      charactersInFrame: [{ character_id: 'ROCO' }],
+    });
+    expect(ltx23Prompt).toContain('"Wait... you really think that holds up?"');
+    expect(ltx23Prompt).not.toContain('<short pause>');
+
+    // Vocal booth off-screen VO pass
+    const voOmni = buildVocalPerformanceVideoPrompt(
+      taggedShot,
+      sampleSequence.characters[0],
+      6.0,
+      { videoModel: 'gemini-omni-1.2-flash' },
+    );
+    expect(voOmni).toContain('"Wait... <short pause> you really <chuckle> think that holds up?"');
+    expect(voOmni).toContain('delivery style: dry, measured');
+
+    const voLtx25 = buildVocalPerformanceVideoPrompt(
+      taggedShot,
+      sampleSequence.characters[0],
+      6.0,
+      { videoModel: 'ltx-2.5' },
+    );
+    expect(voLtx25).toContain('"Wait... you really <chuckle> think that holds up?"');
+    expect(voLtx25).not.toContain('<short pause>');
+    expect(voLtx25).toContain('at a natural real-time conversational tempo');
+    expect(voLtx25).not.toContain('brisk, natural conversational tempo');
+
+    const voVeo = buildVocalPerformanceVideoPrompt(
+      taggedShot,
+      sampleSequence.characters[0],
+      6.0,
+      { videoModel: 'veo-3.1-fast' },
+    );
+    expect(voVeo).not.toContain('<short pause>');
+    expect(voVeo).toContain('"Wait... you really think that holds up?"');
+  });
+
+  it('omits brisk and never-slow wording in buildCharacterActingPrompt and full LTX 2.5 prompt for measured/slow gemini_style', () => {
+    const rocoChar = sampleSequence.characters[0];
+    const measuredShot: DirectorShot = {
+      ...sampleSequence.scenes[0].shots[0],
+      dialogue: {
+        speaker_id: 'ROCO',
+        text: "It's a mess, Walt. Just tell me the plow's blocked.",
+        emotion: 'exhausted',
+        gemini_text: "<sigh> It's a mess, Walt... <short pause> Just tell me the plow's blocked.",
+        gemini_style: 'measured, thoughtful, understated, restrained',
+      },
+    };
+    const angryShot: DirectorShot = {
+      ...sampleSequence.scenes[0].shots[0],
+      dialogue: {
+        speaker_id: 'ROCO',
+        text: 'Where is the tax revenue?',
+        emotion: 'impatient',
+        gemini_style: 'angry tone',
+      },
+    };
+
+    const measuredActing = buildCharacterActingPrompt(rocoChar, measuredShot);
+    expect(measuredActing).toContain('with expressive exhausted delivery and natural conversational energy (never monotone)');
+    expect(measuredActing).not.toMatch(/\bbrisk\b/i);
+    expect(measuredActing).not.toMatch(/\bnever slow\b/i);
+
+    const angryActing = buildCharacterActingPrompt(rocoChar, angryShot);
+    expect(angryActing).toContain('with expressive impatient delivery and brisk conversational energy (never slow or monotone)');
+
+    const scene: DirectorScene = {
+      ...sampleSequence.scenes[0],
+      shots: [measuredShot],
+    };
+    const fullLtxPrompt = buildDirectorVideoPrompt(measuredShot, scene, sampleSequence, {
+      videoModel: 'ltx-2.5',
+      charactersInFrame: [{ character_id: 'ROCO', screen_side: 'center', posture: 'standing' }],
+    });
+    expect(fullLtxPrompt).not.toMatch(/\bbrisk\b/i);
+    expect(fullLtxPrompt).not.toMatch(/\bnever slow\b/i);
+  });
+
+  it('infers single left hand/limb from bottom_left edge on single-limb prop INSERT shots', () => {
+    const insertShot: DirectorShot = {
+      shot_id: 'shot_100',
+      beat: 'b_ins',
+      shot_type: 'INSERT',
+      camera_movement: 'static',
+      lens_mm: 65,
+      visual_details: 'Macro insert close-up of the vial. Roco fingers align capsules.',
+      subject: 'FOOD_TRAY',
+      interacting_characters: ['ROCO'],
+      target_duration_seconds: 5.5,
+      director_priority: 'must',
+    };
+    const scene: DirectorScene = {
+      ...sampleSequence.scenes[0],
+      shots: [insertShot],
+    };
+    const prompt = buildDirectorVideoPrompt(insertShot, scene, sampleSequence, {
+      videoModel: 'ltx-2.5',
+      charactersInFrame: [],
+      propsInFrame: [{ prop_id: 'FOOD_TRAY', screen_side: 'center' }],
+      offscreenCharacterDirections: {
+        ROCO: { screen_edge: 'bottom_left', posture: 'standing' },
+      },
+    });
+    expect(prompt).toContain('single left hand/limb entering from bottom-left edge');
+    expect(prompt).toContain("ROCO's single left hand/limb (bottom-left edge)");
+    expect(prompt).toContain('NEVER introduce a second or opposite hand');
+  });
+
+  it('sanitizes unrendered prop business and suppresses held props when propsInFrame is empty', () => {
+    const emptyPropShot: DirectorShot = {
+      shot_id: 'shot_011',
+      beat: 'b_empty',
+      shot_type: 'MS',
+      camera_movement: 'static',
+      lens_mm: 50,
+      visual_details:
+        "Medium shot of Roco standing at the east side of the board table. He holds Pease's chipped mug, wiping it dry with his folded linen handkerchief, pulling Roll 42 flush over the overlays, and drawing a pale dust sheet across the table edge.",
+      subject: 'ROCO',
+      look_direction: 'frame_left',
+      character_postures: { ROCO: 'standing' },
+      target_duration_seconds: 5.5,
+      director_priority: 'must',
+    };
+    const scene: DirectorScene = {
+      ...sampleSequence.scenes[0],
+      world_states: [
+        {
+          beat_id: 'b_empty',
+          actors: {
+            ROCO: {
+              character_id: 'ROCO',
+              zone: 'east_zone',
+              posture: 'standing',
+              props_held: ['FOOD_TRAY'],
+            },
+          },
+          props: {},
+          blocking_changed: false,
+        },
+      ],
+      shots: [emptyPropShot],
+    };
+    const prompt = buildDirectorVideoPrompt(emptyPropShot, scene, sampleSequence, {
+      videoModel: 'ltx-2.5',
+      charactersInFrame: [{ character_id: 'ROCO', screen_side: 'center', posture: 'standing', z_local: -2.8 }],
+      propsInFrame: [],
+    });
+    expect(prompt).toContain('Medium shot of Roco standing at the east side of the board table.');
+    expect(prompt).not.toMatch(/chipped mug|handkerchief|dust sheet|Roll 42/i);
+    expect(prompt).toContain('ROCO has EMPTY HANDS');
+    expect(prompt).not.toContain('holds ONLY [FOOD_TRAY]');
+  });
+
+  it('adds distant-background and empty-foreground lock for >= 3m characters on static multi-character OTS/wide shots', () => {
+    const otsShot: DirectorShot = {
+      shot_id: 'shot_033',
+      beat: 'b_ots',
+      shot_type: 'OTS',
+      camera_movement: 'static',
+      lens_mm: 15,
+      visual_details: 'Dirty over-the-shoulder shot past Roco onto Jax across the table.',
+      subject: 'JAX',
+      look_direction: 'frame_right',
+      character_postures: { ROCO: 'sitting', JAX: 'standing' },
+      target_duration_seconds: 10.5,
+      director_priority: 'must',
+    };
+    const scene: DirectorScene = {
+      ...sampleSequence.scenes[0],
+      shots: [otsShot],
+    };
+    const prompt = buildDirectorVideoPrompt(otsShot, scene, sampleSequence, {
+      videoModel: 'ltx-2.5',
+      lensMm: 15,
+      charactersInFrame: [
+        { character_id: 'ROCO', screen_side: 'center', posture: 'sitting', z_local: -1.337 },
+        { character_id: 'JAX', screen_side: 'left', posture: 'standing', z_local: -3.669 },
+      ],
+    });
+    expect(prompt).toContain(
+      'distant background figure at their small Frame-1 scale; keep the closer foreground on screen left completely empty and unobstructed with no additional foreground figure',
+    );
+    expect(prompt).not.toContain('on screen center, sitting, (1.3m from camera — distant background');
+  });
+
+  it('strips full semicolon vocal profile sentences on silent listeners so speaks never leaks', () => {
+    const char = {
+      ...sampleSequence.characters[0],
+      acting_profile:
+        'Character acting as ROCO. Vocal profile: Dry, guarded baritone; speaks like a man rationing oxygen on hour sixteen of a double shift.',
+    };
+    const silentShot: DirectorShot = {
+      ...sampleSequence.scenes[0].shots[0],
+      dialogue: {
+        speaker_id: 'JAX',
+        text: 'Stop everything.',
+        emotion: 'tense',
+        off_screen: true,
+      },
+    };
+    const acting = buildCharacterActingPrompt(char, silentShot, {
+      screen_side: 'center',
+      posture: 'standing',
+    });
+    expect(acting).not.toMatch(/\bVocal profile\b|\bspeaks\b|\brationing oxygen\b/i);
+  });
+
+  it('classifies off-screen voice filters across off_room, telephone, radio, speakerphone, and dry in-room', () => {
+    const seq: DirectorSequence = {
+      movie_id: 'filter_test',
+      metadata: { title: 'Filter Test', global_style: 'Noir' },
+      characters: [
+        { id: 'PEASE', dna_prompt: 'Chairman', presence: 'voice_only' },
+        { id: 'BRADY', dna_prompt: 'Sheriff', presence: 'voice_only', voice_profile: 'Static-clipped radio baritone.' },
+        { id: 'NINA', dna_prompt: 'Tech', presence: 'voice_only', voice_profile: 'Tinny over speakerphone.' },
+        { id: 'VANCE', dna_prompt: 'Caller', presence: 'voice_only', voice_profile: 'Filtered baritone over speakerphone.' },
+        { id: 'HASSAN', dna_prompt: 'Officer', presence: 'on_screen' },
+      ],
+      locations: [{ id: 'loc', location_prompt: 'Room.' }],
+      props: [
+        { id: 'BOARDROOM_LANDLINE', prompt: 'Corded office landline telephone' },
+        { id: 'RADIO_CONSOLE', prompt: 'Dispatch radio console' },
+      ],
+      scenes: [],
+    };
+    const s1: DirectorScene = {
+      scene_id: 'scene_01',
+      location_id: 'loc',
+      synopsis: '',
+      world_states: [{ beat_id: 'b1', actors: { CLAIRE: { character_id: 'CLAIRE', zone: 'z1', posture: 'sitting' } }, props: {}, blocking_changed: false }],
+      shots: [
+        { shot_id: 's1', beat: 'b1', shot_type: 'MCU', visual_details: 'Off-screen Pease speaks from the alcove.', dialogue: { speaker_id: 'PEASE', text: 'Check the roll.', off_screen: true }, target_duration_seconds: 4 },
+        { shot_id: 's2', beat: 'b1', shot_type: 'MCU', visual_details: 'Corded boardroom landline receiver held to ear.', dialogue: { speaker_id: 'HASSAN', text: 'Precinct.', off_screen: true }, target_duration_seconds: 4 },
+        { shot_id: 's3', beat: 'b1', shot_type: 'MCU', visual_details: 'Claire listens tightly.', dialogue: { speaker_id: 'HASSAN', text: 'You touch anything?', off_screen: true }, target_duration_seconds: 4 },
+      ],
+    };
+    const s5: DirectorScene = {
+      scene_id: 'scene_05',
+      location_id: 'loc',
+      synopsis: '',
+      world_states: [{ beat_id: 'b1', actors: { HASSAN: { character_id: 'HASSAN', zone: 'z1', posture: 'sitting' } }, props: {}, blocking_changed: false }],
+      shots: [
+        { shot_id: 'r1', beat: 'b1', shot_type: 'INSERT', visual_details: 'Tight insert on the dispatch radio console speaker grille.', dialogue: { speaker_id: 'NINA', text: 'Photos are up.', off_screen: true }, target_duration_seconds: 4 },
+        { shot_id: 'r2', beat: 'b1', shot_type: 'CU', visual_details: 'Claire freezes in place.', dialogue: { speaker_id: 'NINA', text: 'Not a fall.', off_screen: true }, target_duration_seconds: 4 },
+        { shot_id: 'i1', beat: 'b1', shot_type: 'INSERT', visual_details: 'Macro insert on the pill vial.', dialogue: { speaker_id: 'HASSAN', text: 'Two short.', off_screen: true }, target_duration_seconds: 4 },
+      ],
+    };
+    const c = (id: string) => seq.characters.find((x) => x.id === id)!;
+    expect(resolveOffScreenVoiceFilter(s1.shots[0], s1, seq, c('PEASE'))).toBe('off_room');
+    expect(resolveOffScreenVoiceFilter(s1.shots[1], s1, seq, c('HASSAN'))).toBe('telephone');
+    expect(resolveOffScreenVoiceFilter(s1.shots[2], s1, seq, c('HASSAN'))).toBe('telephone');
+    expect(resolveOffScreenVoiceFilter(s5.shots[0], s5, seq, c('NINA'))).toBe('radio');
+    expect(resolveOffScreenVoiceFilter(s5.shots[1], s5, seq, c('NINA'))).toBe('radio');
+    expect(resolveOffScreenVoiceFilter(s5.shots[2], s5, seq, c('HASSAN'))).toBeUndefined();
+    expect(
+      resolveOffScreenVoiceFilter(
+        { shot_id: 'v1', beat: 'b1', shot_type: 'MCU', visual_details: 'Dana listens.', dialogue: { speaker_id: 'VANCE', text: 'Pay up.', off_screen: true }, target_duration_seconds: 4 },
+        { scene_id: 'sv', location_id: 'loc', synopsis: '', shots: [] },
+        seq,
+        c('VANCE'),
+      ),
+    ).toBe('speakerphone');
   });
 });

@@ -1134,17 +1134,35 @@ export class MannequinEditor {
 
     switch (colorName.toLowerCase()) {
       case 'red':
-        return r > 40 && r > g * 1.45 && r > b * 1.45 && r - Math.max(g, b) >= 20;
+        return (
+          (r > 40 && r > g * 1.45 && r > b * 1.45 && r - Math.max(g, b) >= 20) ||
+          (r >= 175 && r - Math.max(g, b) >= 28)
+        );
       case 'green':
-        return g > 35 && g > r * 1.35 && g > b * 1.35 && g - Math.max(r, b) >= 15;
+        return (
+          (g > 35 && g > r * 1.35 && g > b * 1.35 && g - Math.max(r, b) >= 15) ||
+          (g >= 175 && g - Math.max(r, b) >= 22)
+        );
       case 'blue':
-        return b > 35 && b > r * 1.35 && b > g * 1.35 && b - Math.max(r, g) >= 15;
+        return (
+          (b > 35 && b > r * 1.35 && b > g * 1.35 && b - Math.max(r, g) >= 15) ||
+          (b >= 175 && b - Math.max(r, g) >= 22)
+        );
       case 'yellow':
-        return r > 45 && g > 45 && r > b * 1.45 && g > b * 1.45 && Math.min(r, g) - b >= 20;
+        return (
+          (r > 45 && g > 45 && r > b * 1.45 && g > b * 1.45 && Math.min(r, g) - b >= 20) ||
+          (Math.min(r, g) >= 175 && Math.min(r, g) - b >= 28)
+        );
       case 'purple':
-        return r > 35 && b > 35 && r > g * 1.35 && b > g * 1.35 && Math.min(r, b) - g >= 15;
+        return (
+          (r > 35 && b > 35 && r > g * 1.35 && b > g * 1.35 && Math.min(r, b) - g >= 15) ||
+          (Math.min(r, b) >= 175 && Math.min(r, b) - g >= 22)
+        );
       case 'cyan':
-        return g > 35 && b > 35 && g > r * 1.35 && b > r * 1.35 && Math.min(g, b) - r >= 15;
+        return (
+          (g > 35 && b > 35 && g > r * 1.35 && b > r * 1.35 && Math.min(g, b) - r >= 15) ||
+          (Math.min(g, b) >= 175 && Math.min(g, b) - r >= 22)
+        );
       default:
         return false;
     }
@@ -7527,7 +7545,6 @@ Keep image_1's exact camera framing, perspective, furniture positions/orientatio
         ? (options as any).intraShotStyleReference
         : undefined;
     const locationStyleRef: Buffer | undefined =
-      !isMovingFrameRole &&
       !intraShotStyleRef &&
       !(this.isQwenImage() && isTightCloseUpShot) &&
       Buffer.isBuffer((options as any)?.locationStyleReference)

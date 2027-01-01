@@ -34,6 +34,8 @@ export interface LLMProvider {
   readonly apiKey?: string;
   /** Optional usage metadata from the most recent provider call (including thought tokens). */
   getLastUsageMetadata?(): LLMUsageMetadata | undefined;
+  /** Optional best-effort local GPU VRAM unload hook (e.g. Ollama keep_alive: 0 before ComfyUI). */
+  unload?(): Promise<void>;
   /**
    * Generates a structured object based on a prompt and a Zod schema.
    * @param prompt The prompt for the LLM.

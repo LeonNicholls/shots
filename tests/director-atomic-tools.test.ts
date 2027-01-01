@@ -538,4 +538,197 @@ with open(report_path, "w") as f:
     expect(assembleRes.assembled_shots).toEqual(["shot_001"]);
     expect(assembleRes.final_movie_path).toBeNull();
   });
+
+  it("writes audio_meta.json from generateMotionDetailed and infers VC offset/auto-trim in assembleDirectorOutputs when absent", async () => {
+    const tmpRoot = await fs.mkdtemp(
+      path.join(os.tmpdir(), "shots_audio_parity_"),
+    );
+    const movieId = "audio_parity";
+    const dirPath = path.join(tmpRoot, movieId, "director");
+    const shot1Dir = path.join(dirPath, "shots", "shot_001");
+    const shot2Dir = path.join(dirPath, "shots", "shot_002");
+    const shot3Dir = path.join(dirPath, "shots", "shot_003");
+    await fs.mkdir(shot1Dir, { recursive: true });
+    await fs.mkdir(shot2Dir, { recursive: true });
+    await fs.mkdir(shot3Dir, { recursive: true });
+
+    const seq = {
+      movie_id: movieId,
+      title: "Audio Parity Test",
+      characters: [
+        { id: "ALICE", dna_prompt: "Detective.", voice_ref_wav: "voices/alice.wav" },
+        { id: "DISPATCH", dna_prompt: "Off-screen voice.", presence: "voice_only", voice_ref_wav: "voices/disp.wav" },
+      ],
+      locations: [{ id: "LOC", location_prompt: "Office." }],
+      props: [],
+      scenes: [
+        {
+          scene_id: "scene_01",
+          slug: "INT. OFFICE - NIGHT",
+          location_id: "LOC",
+          shots: [
+            {
+              shot_id: "shot_001",
+              beat: "b1",
+              shot_type: "MCU",
+              camera_movement: "static",
+              target_duration_seconds: 5.0,
+              handle_pre_seconds: 0.25,
+              visual_details: "Alice speaks.",
+              dialogue: { speaker_id: "ALICE", text: "Hello there.", emotion: "calm" },
+              audio: { dialogue_timing: { start_offset_s: 0.8, estimated_duration_s: 2.0 } },
+            },
+            {
+              shot_id: "shot_002",
+              beat: "b1",
+              shot_type: "MCU",
+              camera_movement: "static",
+              target_duration_seconds: 5.0,
+              handle_pre_seconds: 0.25,
+              visual_details: "Alice replies.",
+              dialogue: { speaker_id: "ALICE", text: "Still waiting.", emotion: "calm" },
+              audio: { dialogue_timing: { start_offset_s: 0.8, estimated_duration_s: 2.0 } },
+            },
+            {
+              shot_id: "shot_003",
+              beat: "b1",
+              shot_type: "MCU",
+              camera_movement: "static",
+              target_duration_seconds: 4.0,
+              handle_pre_seconds: 0.25,
+              visual_details: "Alice listens to radio.",
+              dialogue: { speaker_id: "DISPATCH", text: "Copy that.", emotion: "calm", off_screen: true },
+              audio: { dialogue_timing: { start_offset_s: 0.25, estimated_duration_s: 1.5 } },
+            },
+          ],
+        },
+      ],
+    };
+
+    const rawVideo = path.join(dirPath, "raw.mp4");
+    await fs.writeFile(rawVideo, Buffer.from("fake-mp4"));
+    await fs.writeFile(path.join(shot1Dir, "styled_base.png"), Buffer.from("img"));
+    await fs.writeFile(path.join(shot1Dir, "metadata.json"), JSON.stringify({ characters_in_frame: [{ character_id: "ALICE", screen_side: "center", posture: "standing" }] }));
+    await fs.writeFile(path.join(shot2Dir, "speech.mp3"), Buffer.from("vc-mp3"));
+    await fs.writeFile(path.join(shot2Dir, "metadata.json"), JSON.stringify({ characters_in_frame: [{ character_id: "ALICE", screen_side: "center", posture: "standing" }] }));
+    await fs.writeFile(path.join(shot3Dir, "speech.mp3"), Buffer.from("vo-vc-mp3"));
+    await fs.writeFile(path.join(shot3Dir, "metadata.json"), JSON.stringify({ characters_in_frame: [{ character_id: "ALICE", screen_side: "center", posture: "standing" }] }));
+
+    const manifest = {
+      movie_id: movieId,
+      shots: [
+        { shot_id: "shot_001", marker_name: "shot_001", marker_frame: 1, styled_path: "shots/shot_001/styled_base.png", metadata_path: "shots/shot_001/metadata.json", video_path: "raw.mp4" },
+        { shot_id: "shot_002", marker_name: "shot_002", marker_frame: 10, metadata_path: "shots/shot_002/metadata.json", video_path: "raw.mp4", voice_audio_path: "shots/shot_002/speech.mp3" },
+        { shot_id: "shot_003", marker_name: "shot_003", marker_frame: 20, metadata_path: "shots/shot_003/metadata.json", video_path: "raw.mp4", voice_audio_path: "shots/shot_003/speech.mp3" },
+      ],
+    };
+    await fs.writeFile(path.join(dirPath, "director_sequence.json"), JSON.stringify(seq, null, 2));
+    await fs.writeFile(path.join(dirPath, "render_manifest.json"), JSON.stringify(manifest, null, 2));
+
+    const mockAudio = {
+      convertVoice: vi.fn().mockResolvedValue(path.join(shot1Dir, "converted.mp3")),
+      generateTTS: vi.fn(),
+      generateSpeech: vi.fn(),
+      close: vi.fn(),
+    };
+    await fs.writeFile(path.join(shot1Dir, "converted.mp3"), Buffer.from("vc-1"));
+    const mockVideo = { generateVideo: vi.fn().mockResolvedValue(rawVideo), close: vi.fn() };
+    const orchestrator = new DirectorOrchestrator(
+      { apiKey: "k", generateText: vi.fn(), generateObject: vi.fn() } as any,
+      undefined,
+      mockAudio as any,
+      mockVideo as any,
+      {
+        outputDir: tmpRoot,
+        movieId,
+        videoModel: "ltx-2.5" as any,
+        qaEnabled: false,
+        optimizePrompts: false,
+        tagMode: "none",
+      },
+    );
+
+    vi.spyOn(orchestrator as any, "hasAudioStream").mockResolvedValue(true);
+    const boundsSpy = vi
+      .spyOn((orchestrator as any).shotAssembler, "detectSpeechBounds")
+      .mockResolvedValue({
+        speechStartSec: 1.2,
+        speechEndSec: 3.4,
+        totalDurationSec: 5.0,
+      });
+    vi.spyOn((orchestrator as any).shotAssembler, "detectWhisperWordTimestamps").mockResolvedValue(null);
+    const assembleShotSpy = vi
+      .spyOn((orchestrator as any).shotAssembler, "assembleShot")
+      .mockImplementation(async (_v: any, opts: any) => {
+        await fs.writeFile(opts.outputPath, Buffer.from("final"));
+        return opts.outputPath;
+      });
+
+    // 1. generateMotionDetailed writes audio_meta.json with VC offset=0 and trim window
+    await orchestrator.generateMotionDetailed(seq as any, manifest as any, {
+      shotId: "shot_001",
+      assembleMovie: false,
+    });
+    const meta1 = JSON.parse(await fs.readFile(path.join(shot1Dir, "audio_meta.json"), "utf-8"));
+    expect(meta1.usedVoiceConversion).toBe(true);
+    expect(meta1.dialogueOffset).toBe(0);
+    expect(meta1.trimStartSec).toBeCloseTo(0.95, 2);
+    expect(meta1.trimEndSec).toBeCloseTo(3.75, 2);
+
+    // 2. assembleOutputs without audio_meta.json on on-screen VC shot_002 infers VC offset=0 + trims + writes audio_meta.json
+    assembleShotSpy.mockClear();
+    boundsSpy.mockClear();
+    await orchestrator.assembleOutputs(seq as any, manifest as any, {
+      shotId: "shot_002",
+      assembleMovie: false,
+    });
+    expect(boundsSpy).toHaveBeenCalledTimes(1);
+    expect(assembleShotSpy.mock.calls[0][1]).toEqual(
+      expect.objectContaining({
+        dialogueOffsetSec: 0,
+        trimStartSec: expect.closeTo(0.95, 2),
+        trimEndSec: expect.closeTo(3.75, 2),
+      }),
+    );
+    const meta2 = JSON.parse(await fs.readFile(path.join(shot2Dir, "audio_meta.json"), "utf-8"));
+    expect(meta2.usedVoiceConversion).toBe(true);
+    expect(meta2.dialogueOffset).toBe(0);
+
+    // 3. autoTrim: false skips trimming while keeping dialogueOffsetSec: 0
+    await fs.unlink(path.join(shot2Dir, "audio_meta.json"));
+    assembleShotSpy.mockClear();
+    boundsSpy.mockClear();
+    await orchestrator.assembleOutputs(seq as any, manifest as any, {
+      shotId: "shot_002",
+      assembleMovie: false,
+      autoTrim: false,
+    });
+    expect(boundsSpy).not.toHaveBeenCalled();
+    expect(assembleShotSpy.mock.calls[0][1]).toEqual(
+      expect.objectContaining({
+        dialogueOffsetSec: 0,
+        trimStartSec: undefined,
+        trimEndSec: undefined,
+      }),
+    );
+
+    // 4. Off-screen vocal-booth shot_003 (no speech_tts_raw.mp3) uses offset=0, radio filter, and does NOT trim
+    assembleShotSpy.mockClear();
+    boundsSpy.mockClear();
+    await orchestrator.assembleOutputs(seq as any, manifest as any, {
+      shotId: "shot_003",
+      assembleMovie: false,
+    });
+    expect(boundsSpy).not.toHaveBeenCalled();
+    expect(assembleShotSpy.mock.calls[0][1]).toEqual(
+      expect.objectContaining({
+        dialogueOffsetSec: 0,
+        voiceFilter: "radio",
+        trimStartSec: undefined,
+        trimEndSec: undefined,
+      }),
+    );
+
+    await fs.rm(tmpRoot, { recursive: true, force: true });
+  });
 });

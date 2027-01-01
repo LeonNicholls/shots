@@ -5,11 +5,17 @@ import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
 
 vi.mock('node:fs/promises');
-vi.mock('node:fs', () => {
+vi.mock('node:fs', async () => {
+  const actual = await vi.importActual<typeof import('node:fs')>('node:fs');
   const existsSync = vi.fn();
   const statSync = vi.fn(() => ({ mtimeMs: 1000, size: 100 }));
   const mkdirSync = vi.fn();
-  const readFileSync = vi.fn(() => '');
+  const readFileSync = vi.fn((p: any, enc?: any) => {
+    if (String(p).endsWith('audio_control_tags.json')) {
+      return actual.readFileSync(p, enc || 'utf-8');
+    }
+    return '';
+  });
   const writeFileSync = vi.fn();
   const appendFileSync = vi.fn();
   const copyFileSync = vi.fn();
@@ -1574,7 +1580,7 @@ describe('DirectorOrchestrator Location Reference Continuity', () => {
       });
 
       expect(prompt).toContain('— MILLER: on screen left, standing, three-quarter back-right, (1.8m from camera).');
-      expect(prompt).toContain('— JULIAN: on screen right, sitting, frontal torso view (gaze directed off-axis — NOT looking into the camera lens), (3.4m from camera)');
+      expect(prompt).toContain('— JULIAN: on screen right, sitting, frontal torso view (gaze directed off-axis — NOT looking into the camera lens), (3.4m from camera — distant background figure at their small Frame-1 scale; keep the closer foreground on screen right completely empty and unobstructed with no additional foreground figure)');
       expect(prompt).toContain('STRICT SPATIAL LOCK');
       expect(prompt).toContain('107° diagonal field of view');
     });
@@ -4753,6 +4759,538 @@ CHARACTER ACTING & EYE LIFE
       expect(writtenAssets.some((p) => p.includes('BOB') && p.endsWith('dna_sheet.png'))).toBe(true);
       expect(writtenAssets.some((p) => p.includes('BOB') && p.endsWith('side_profile.png'))).toBe(true);
       expect(writtenAssets.some((p) => p.includes('KEYCARD') && p.endsWith('reference.png'))).toBe(true);
+    });
+  });
+
+  describe('Gemini TTS Inline Dialogue Tags in director motion & video', () => {
+    const baseSceneAndManifest = (movieId: string, shots: any[]) => ({
+      sequence: {
+        movie_id: movieId,
+        metadata: { title: 'Inline Tag Test', global_style: 'Noir' },
+        characters: [
+          {
+            id: 'ALICE',
+            dna_prompt: 'Woman in navy coat',
+            voice_ref_wav: 'voices/alice.wav',
+            voice_profile: 'Low, crisp alto',
+            presence: 'on_camera',
+          },
+          {
+            id: 'VANCE',
+            dna_prompt: 'Man on phone',
+            voice_ref_wav: 'voices/vance.wav',
+            voice_profile: 'Gravelly baritone',
+            presence: 'voice_only',
+          },
+        ],
+        locations: [{ id: 'ROOM', location_prompt: 'Dim office' }],
+        props: [],
+        scenes: [
+          {
+            scene_id: 'scene_01',
+            location_id: 'ROOM',
+            synopsis: 'Tense exchange.',
+            shots,
+          },
+        ],
+      },
+      manifest: {
+        movie_id: movieId,
+        scene_id: 'scene_01',
+        blend_file: 'test.blend',
+        shots: shots.map((s) => ({
+          shot_id: s.shot_id,
+          beauty_path: `shots/${s.shot_id}/beauty.png`,
+          styled_path: `shots/${s.shot_id}/styled_base.png`,
+          metadata_path: `shots/${s.shot_id}/metadata.json`,
+        })),
+      },
+    });
+
+    const wireBasicFs = (metadataChars: Array<{ character_id: string; screen_side: string; posture: string }>, extraReadFileSync?: (p: string) => string) => {
+      vi.mocked(fsSync.existsSync).mockReturnValue(true);
+      (fsSync as any).statSync = vi.fn(() => ({
+        mtimeMs: 1000,
+        size: 100,
+        isFile: () => true,
+        isDirectory: () => false,
+      }));
+      if (extraReadFileSync) {
+        vi.mocked(fsSync.readFileSync).mockImplementation((p: any) => extraReadFileSync(String(p)));
+      }
+      vi.mocked(fs.readFile).mockImplementation(async (p: any) => {
+        const s = String(p);
+        if (s.endsWith('metadata.json')) {
+          return JSON.stringify({ characters_in_frame: metadataChars });
+        }
+        return Buffer.from('fake-img');
+      });
+      vi.mocked(fs.mkdir).mockResolvedValue(undefined as any);
+      vi.mocked(fs.writeFile).mockResolvedValue(undefined);
+      vi.mocked(fs.copyFile).mockResolvedValue(undefined);
+      vi.mocked(fs.unlink).mockResolvedValue(undefined);
+    };
+
+    it('auto mode reuses pre-tagged gemini_text at $0 without calling LLM tagging', async () => {
+      const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
+      const { sequence, manifest } = baseSceneAndManifest('inline-reuse', [
+        {
+          shot_id: 'shot_001',
+          shot_type: 'MCU',
+          camera_movement: 'static',
+          target_duration_seconds: 5.0,
+          visual_details: 'Alice looks up.',
+          dialogue: {
+            speaker_id: 'ALICE',
+            text: 'Wait... you knew all along.',
+            emotion: 'cold',
+            gemini_text: 'Wait... <short pause> you knew <sigh> all along.',
+            gemini_style: 'cold, restrained',
+          },
+        },
+      ]);
+      wireBasicFs([{ character_id: 'ALICE', screen_side: 'center', posture: 'standing' }]);
+
+      const mockLLM = { apiKey: 'k', generateText: vi.fn(), generateObject: vi.fn() };
+      const mockVideo = { generateVideo: vi.fn().mockResolvedValue('/tmp/out/raw.mp4'), close: vi.fn() };
+      const orchestrator = new DirectorOrchestrator(mockLLM as any, undefined, undefined, mockVideo as any, {
+        outputDir: '/tmp/out',
+        movieId: 'inline-reuse',
+        videoModel: 'gemini-omni-1.2-flash' as any,
+        qaEnabled: false,
+        optimizePrompts: false,
+      });
+      vi.spyOn((orchestrator as any).shotAssembler, 'assembleShot').mockResolvedValue('/tmp/out/final.mp4');
+
+      const res = await orchestrator.generateMotionDetailed(sequence as any, manifest as any);
+      expect(res.tagMode).toBe('auto');
+      expect(mockLLM.generateObject).not.toHaveBeenCalled();
+      expect(mockVideo.generateVideo).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        expect.stringContaining('"Wait... <short pause> you knew <sigh> all along."'),
+        expect.anything(),
+      );
+    });
+
+    it('auto mode batch-tags untagged shots scoped to --shot and persists them to director_sequence.json', async () => {
+      const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
+      const { sequence, manifest } = baseSceneAndManifest('inline-batch-tag', [
+        {
+          shot_id: 'shot_001',
+          shot_type: 'MCU',
+          camera_movement: 'static',
+          target_duration_seconds: 4.0,
+          visual_details: 'Alice exhales.',
+          dialogue: { speaker_id: 'ALICE', text: 'Leave the key on the desk.', emotion: 'weary' },
+        },
+        {
+          shot_id: 'shot_002',
+          shot_type: 'MCU',
+          camera_movement: 'static',
+          target_duration_seconds: 4.0,
+          visual_details: 'Alice turns away.',
+          dialogue: { speaker_id: 'ALICE', text: 'Do not follow me.', emotion: 'sharp' },
+        },
+      ]);
+      wireBasicFs([{ character_id: 'ALICE', screen_side: 'center', posture: 'standing' }]);
+
+      const mockLLM = {
+        apiKey: 'k',
+        generateText: vi.fn(),
+        generateObject: vi.fn().mockResolvedValue({
+          lines: [
+            {
+              shot_id: 'shot_001',
+              gemini_text: '<sigh> Leave the key on the desk.',
+              gemini_style: 'weary, quiet',
+            },
+          ],
+        }),
+      };
+      const mockVideo = { generateVideo: vi.fn().mockResolvedValue('/tmp/out/raw.mp4'), close: vi.fn() };
+      const orchestrator = new DirectorOrchestrator(mockLLM as any, undefined, undefined, mockVideo as any, {
+        outputDir: '/tmp/out',
+        movieId: 'inline-batch-tag',
+        videoModel: 'ltx-2.5' as any,
+        qaEnabled: false,
+        optimizePrompts: false,
+      });
+      vi.spyOn((orchestrator as any).shotAssembler, 'assembleShot').mockResolvedValue('/tmp/out/final.mp4');
+
+      await orchestrator.generateMotionDetailed(sequence as any, manifest as any, {
+        shotId: 'shot_001',
+        assembleMovie: false,
+      });
+
+      expect(mockLLM.generateObject).toHaveBeenCalledTimes(1);
+      const tagPrompt = mockLLM.generateObject.mock.calls[0][0] as string;
+      expect(tagPrompt).toContain('shot_001');
+      expect(tagPrompt).not.toContain('shot_002');
+      expect((sequence.scenes[0].shots[0].dialogue as any).gemini_text).toBe('<sigh> Leave the key on the desk.');
+      expect((sequence.scenes[0].shots[1].dialogue as any).gemini_text).toBeUndefined();
+      expect(mockVideo.generateVideo).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        expect.stringContaining('"<sigh> Leave the key on the desk."'),
+        expect.anything(),
+      );
+      const seqWrites = vi.mocked(fs.writeFile).mock.calls.filter(([p]) =>
+        String(p).includes('director_sequence.json'),
+      );
+      expect(seqWrites.length).toBeGreaterThan(0);
+      expect(String(seqWrites[seqWrites.length - 1][1])).toContain('<sigh> Leave the key on the desk.');
+    });
+
+    it('imports --table-read metadata without changing voice conversion or fallback TTS', async () => {
+      const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
+      const { sequence, manifest } = baseSceneAndManifest('inline-tr', [
+        {
+          shot_id: 'shot_001',
+          shot_type: 'MCU',
+          camera_movement: 'static',
+          target_duration_seconds: 4.0,
+          visual_details: 'Alice speaks.',
+          dialogue: { speaker_id: 'ALICE', text: 'I found the ledger.', emotion: 'calm' },
+        },
+      ]);
+      wireBasicFs(
+        [{ character_id: 'ALICE', screen_side: 'center', posture: 'standing' }],
+        (p) => {
+          if (p.endsWith('ep01_table_read.json')) {
+            return JSON.stringify({
+              engine: 'gemini',
+              episode_num: 1,
+              cue_sheet: [
+                {
+                  line_id: 'L0001',
+                  segment_type: 'dialogue',
+                  speaker: 'ALICE',
+                  text: 'I found the ledger.',
+                  gemini_text: '<breath> I found <short pause> the ledger.',
+                  gemini_style: 'hushed, tense',
+                },
+              ],
+            });
+          }
+          return '';
+        },
+      );
+
+      const mockLLM = { apiKey: 'k', generateText: vi.fn(), generateObject: vi.fn() };
+      const mockVideo = { generateVideo: vi.fn().mockResolvedValue('/tmp/out/raw.mp4'), close: vi.fn() };
+      const mockAudio = {
+        convertVoice: vi.fn().mockRejectedValue(new Error('vc unavailable')),
+        generateTTS: vi.fn().mockResolvedValue(Buffer.from('tts')),
+        generateSpeech: vi.fn().mockResolvedValue('/tmp/tts.mp3'),
+        close: vi.fn(),
+      };
+      const orchestrator = new DirectorOrchestrator(
+        mockLLM as any,
+        undefined,
+        mockAudio as any,
+        mockVideo as any,
+        {
+          outputDir: '/tmp/out',
+          movieId: 'inline-tr',
+          videoModel: 'gemini-omni-1.2-flash' as any,
+          qaEnabled: false,
+          optimizePrompts: false,
+        },
+      );
+      vi.spyOn(orchestrator as any, 'hasAudioStream').mockResolvedValue(true);
+      vi.spyOn((orchestrator as any).shotAssembler, 'assembleShot').mockResolvedValue('/tmp/out/final.mp4');
+
+      await orchestrator.generateMotionDetailed(sequence as any, manifest as any, {
+        tableReadPath: '/tmp/ep01_table_read.json',
+      });
+
+      expect(mockLLM.generateObject).not.toHaveBeenCalled();
+      expect(mockVideo.generateVideo).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        expect.stringContaining('"<breath> I found <short pause> the ledger."'),
+        expect.anything(),
+      );
+      // Fallback TTS must still receive plain untagged dialogue.text
+      expect(mockAudio.generateTTS).toHaveBeenCalledWith(
+        'I found the ledger.',
+        expect.anything(),
+      );
+    });
+
+    it('supports --tag-mode none without wiping persisted gemini_text and skips tagging on unsupported models', async () => {
+      const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
+      const { sequence, manifest } = baseSceneAndManifest('inline-none-veo', [
+        {
+          shot_id: 'shot_001',
+          shot_type: 'MCU',
+          camera_movement: 'static',
+          target_duration_seconds: 4.0,
+          visual_details: 'Alice speaks.',
+          dialogue: {
+            speaker_id: 'ALICE',
+            text: 'No tags here.',
+            emotion: 'calm',
+            gemini_text: '<sigh> No tags here.',
+            gemini_style: 'weary',
+          },
+        },
+      ]);
+      wireBasicFs([{ character_id: 'ALICE', screen_side: 'center', posture: 'standing' }]);
+
+      const mockLLM = { apiKey: 'k', generateText: vi.fn(), generateObject: vi.fn() };
+      const mockVideo = { generateVideo: vi.fn().mockResolvedValue('/tmp/out/raw.mp4'), close: vi.fn() };
+      const orchestratorNone = new DirectorOrchestrator(mockLLM as any, undefined, undefined, mockVideo as any, {
+        outputDir: '/tmp/out',
+        movieId: 'inline-none-veo',
+        videoModel: 'gemini-omni-1.2-flash' as any,
+        qaEnabled: false,
+        optimizePrompts: false,
+      });
+      vi.spyOn((orchestratorNone as any).shotAssembler, 'assembleShot').mockResolvedValue('/tmp/out/final.mp4');
+
+      await orchestratorNone.generateMotionDetailed(sequence as any, manifest as any, {
+        tagMode: 'none',
+      });
+      expect(mockLLM.generateObject).not.toHaveBeenCalled();
+      expect(mockVideo.generateVideo.mock.calls[0][1]).not.toContain('<sigh>');
+      expect(mockVideo.generateVideo.mock.calls[0][1]).toContain('"No tags here."');
+      // Persisted gemini_text remains intact
+      expect((sequence.scenes[0].shots[0].dialogue as any).gemini_text).toBe('<sigh> No tags here.');
+
+      // Unsupported model (veo-3.1-fast) skips tagging and sends plain text even in default auto mode
+      mockVideo.generateVideo.mockClear();
+      const { sequence: seqVeo, manifest: manVeo } = baseSceneAndManifest('inline-veo', [
+        {
+          shot_id: 'shot_001',
+          shot_type: 'MCU',
+          camera_movement: 'static',
+          target_duration_seconds: 4.0,
+          visual_details: 'Alice speaks.',
+          dialogue: { speaker_id: 'ALICE', text: 'Plain veo line.', emotion: 'calm' },
+        },
+      ]);
+      const orchestratorVeo = new DirectorOrchestrator(mockLLM as any, undefined, undefined, mockVideo as any, {
+        outputDir: '/tmp/out',
+        movieId: 'inline-veo',
+        videoModel: 'veo-3.1-fast' as any,
+        qaEnabled: false,
+        optimizePrompts: false,
+      });
+      vi.spyOn((orchestratorVeo as any).shotAssembler, 'assembleShot').mockResolvedValue('/tmp/out/final.mp4');
+      await orchestratorVeo.generateMotionDetailed(seqVeo as any, manVeo as any);
+      expect(mockLLM.generateObject).not.toHaveBeenCalled();
+      expect(mockVideo.generateVideo.mock.calls[0][1]).toContain('"Plain veo line."');
+    });
+
+    it('tags off-screen VO vocal-booth pass on LTX 2.5 while keeping Chatterbox convertVoice and fallback TTS untouched', async () => {
+      const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
+      const { sequence, manifest } = baseSceneAndManifest('inline-vo', [
+        {
+          shot_id: 'shot_001',
+          shot_type: 'MCU',
+          camera_movement: 'static',
+          target_duration_seconds: 4.0,
+          visual_details: 'Alice listens.',
+          dialogue: {
+            speaker_id: 'VANCE',
+            text: 'Check the trunk.',
+            emotion: 'cold',
+            gemini_text: '<chuckle> Check <short pause> the trunk.',
+            gemini_style: 'cold, amused',
+          },
+        },
+      ]);
+      wireBasicFs([{ character_id: 'ALICE', screen_side: 'center', posture: 'sitting' }]);
+
+      const mockLLM = { apiKey: 'k', generateText: vi.fn(), generateObject: vi.fn() };
+      const mockMainVideo = { generateVideo: vi.fn().mockResolvedValue('/tmp/vo_booth.mp4'), close: vi.fn() };
+      const mockSilentVideo = { generateVideo: vi.fn().mockResolvedValue('/tmp/alice_silent.mp4'), close: vi.fn() };
+      const mockAudio = {
+        convertVoice: vi.fn().mockResolvedValue('/tmp/vo_vc.mp3'),
+        convertAudioVoice: vi.fn(),
+        generateTTS: vi.fn(),
+        generateSpeech: vi.fn(),
+        close: vi.fn(),
+      };
+      const orchestrator = new DirectorOrchestrator(
+        mockLLM as any,
+        undefined,
+        mockAudio as any,
+        mockMainVideo as any,
+        {
+          outputDir: '/tmp/out',
+          movieId: 'inline-vo',
+          videoModel: 'ltx-2.5' as any,
+          silentVideoProvider: mockSilentVideo as any,
+          silentVideoModel: 'ltx-2.5' as any,
+          qaEnabled: false,
+          optimizePrompts: false,
+        },
+      );
+      vi.spyOn(orchestrator as any, 'hasAudioStream').mockResolvedValue(true);
+      vi.spyOn((orchestrator as any).shotAssembler, 'getAudioDurationSeconds').mockResolvedValue(4.0);
+      vi.spyOn((orchestrator as any).shotAssembler, 'assembleShot').mockResolvedValue('/tmp/out/final.mp4');
+
+      await orchestrator.generateMotionDetailed(sequence as any, manifest as any);
+      expect(mockMainVideo.generateVideo).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        expect.stringContaining('"<chuckle> Check... the trunk."'),
+        expect.objectContaining({ hasDialogue: true, resolution: '360p' }),
+      );
+      expect(mockAudio.convertVoice).toHaveBeenCalledWith('/tmp/vo_booth.mp4', expect.stringContaining('vance.wav'));
+      expect(mockSilentVideo.generateVideo).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        expect.stringContaining('No dialogue.'),
+        expect.objectContaining({ hasDialogue: false }),
+      );
+    });
+
+    it('supports inline tags in generateVideoOnly (director video)', async () => {
+      const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
+      const { sequence, manifest } = baseSceneAndManifest('inline-video-only', [
+        {
+          shot_id: 'shot_001',
+          shot_type: 'MCU',
+          camera_movement: 'static',
+          target_duration_seconds: 4.0,
+          visual_details: 'Alice speaks.',
+          dialogue: {
+            speaker_id: 'ALICE',
+            text: 'Look behind you.',
+            emotion: 'tense',
+            gemini_text: '<gasp> Look behind you.',
+            gemini_style: 'whispered, urgent',
+          },
+        },
+      ]);
+      wireBasicFs([{ character_id: 'ALICE', screen_side: 'center', posture: 'standing' }]);
+
+      const mockLLM = { apiKey: 'k', generateText: vi.fn(), generateObject: vi.fn() };
+      const mockVideo = { generateVideo: vi.fn().mockResolvedValue('/tmp/out/raw.mp4'), close: vi.fn() };
+      const orchestrator = new DirectorOrchestrator(mockLLM as any, undefined, undefined, mockVideo as any, {
+        outputDir: '/tmp/out',
+        movieId: 'inline-video-only',
+        videoModel: 'gemini-omni-1.2-flash' as any,
+        qaEnabled: false,
+        optimizePrompts: false,
+      });
+
+      const res = await orchestrator.generateVideoOnly(sequence as any, manifest as any);
+      expect(res.generated_shots).toEqual(['shot_001']);
+      expect(mockVideo.generateVideo).toHaveBeenCalledWith(
+        expect.any(Buffer),
+        expect.stringContaining('"<gasp> Look behind you."'),
+        expect.anything(),
+      );
+    });
+
+    it('forwards TrackedLLMProvider.unload and unloads local Ollama before LTX 2.5 generateVideo (skipping on cloud Gemini Omni)', async () => {
+      const { TrackedLLMProvider } = await import('../src/governance/tracked-provider');
+      const { DirectorOrchestrator } = await import('../src/pipeline/director-orchestrator');
+
+      const innerUnload = vi.fn().mockResolvedValue(undefined);
+      const mockRunContext = {
+        runId: 'run-unload-test',
+        ledger: {
+          reserve: vi.fn().mockReturnValue({ allowed: true }),
+          reconcile: vi.fn(),
+          getPricing: vi.fn().mockReturnValue({}),
+        },
+      };
+      const tracked = new TrackedLLMProvider(
+        { generateObject: vi.fn(), generateText: vi.fn(), unload: innerUnload } as any,
+        mockRunContext as any,
+        'ollama-llm',
+        'qwen4:35b-a3b-q4_K_M',
+      );
+      await tracked.unload();
+      expect(innerUnload).toHaveBeenCalledTimes(1);
+
+      const events: string[] = [];
+      const fastUnload = vi.fn().mockImplementation(async () => {
+        events.push('ollama_unload');
+      });
+      const mockFastLlm = {
+        generateText: vi.fn().mockResolvedValue('Optimized LTX prompt'),
+        generateObject: vi.fn(),
+        getModel: () => 'qwen4:35b-a3b-q4_K_M',
+        getProviderName: () => 'ollama-llm',
+        unload: fastUnload,
+      };
+      const mockLtxVideo = {
+        generateVideo: vi.fn().mockImplementation(async () => {
+          events.push('video_generate');
+          return '/tmp/out/raw.mp4';
+        }),
+        close: vi.fn(),
+      };
+      const { sequence, manifest } = baseSceneAndManifest('vram-handoff-ltx', [
+        {
+          shot_id: 'shot_001',
+          shot_type: 'MCU',
+          camera_movement: 'static',
+          target_duration_seconds: 4.0,
+          visual_details: 'Alice listens.',
+        },
+      ]);
+      wireBasicFs([{ character_id: 'ALICE', screen_side: 'center', posture: 'standing' }]);
+
+      const ltxOrchestrator = new DirectorOrchestrator(
+        { apiKey: 'k', generateText: vi.fn(), generateObject: vi.fn() } as any,
+        undefined,
+        undefined,
+        mockLtxVideo as any,
+        {
+          outputDir: '/tmp/out',
+          movieId: 'vram-handoff-ltx',
+          videoModel: 'ltx-2.5' as any,
+          fastLlmProvider: mockFastLlm as any,
+          fastProviderName: 'ollama-llm',
+          qaEnabled: false,
+          optimizePrompts: true,
+        },
+      );
+      vi.spyOn((ltxOrchestrator as any).promptOptimizer, 'loadGuide').mockResolvedValue('LTX Guide');
+      vi.spyOn((ltxOrchestrator as any).promptOptimizer, 'loadFromDiskCache').mockResolvedValue(null);
+      vi.spyOn((ltxOrchestrator as any).promptOptimizer, 'saveToDiskCache').mockResolvedValue(undefined);
+      vi.spyOn((ltxOrchestrator as any).shotAssembler, 'assembleShot').mockResolvedValue('/tmp/out/final.mp4');
+
+      await ltxOrchestrator.generateMotionDetailed(sequence as any, manifest as any);
+      expect(events).toEqual(['ollama_unload', 'video_generate']);
+
+      // Cloud video model (Gemini Omni): skip unloading local Ollama before generateVideo
+      events.length = 0;
+      fastUnload.mockClear();
+      mockFastLlm.generateText.mockClear();
+      const mockOmniVideo = {
+        generateVideo: vi.fn().mockImplementation(async () => {
+          events.push('omni_generate');
+          return '/tmp/out/omni.mp4';
+        }),
+        close: vi.fn(),
+      };
+      const omniOrchestrator = new DirectorOrchestrator(
+        { apiKey: 'k', generateText: vi.fn(), generateObject: vi.fn() } as any,
+        undefined,
+        undefined,
+        mockOmniVideo as any,
+        {
+          outputDir: '/tmp/out',
+          movieId: 'vram-handoff-omni',
+          videoModel: 'gemini-omni-1.2-flash' as any,
+          fastLlmProvider: mockFastLlm as any,
+          fastProviderName: 'ollama-llm',
+          qaEnabled: false,
+          optimizePrompts: true,
+        },
+      );
+      vi.spyOn((omniOrchestrator as any).promptOptimizer, 'loadGuide').mockResolvedValue('Omni Guide');
+      vi.spyOn((omniOrchestrator as any).promptOptimizer, 'loadFromDiskCache').mockResolvedValue(null);
+      vi.spyOn((omniOrchestrator as any).promptOptimizer, 'saveToDiskCache').mockResolvedValue(undefined);
+      vi.spyOn((omniOrchestrator as any).shotAssembler, 'assembleShot').mockResolvedValue('/tmp/out/final.mp4');
+
+      await omniOrchestrator.generateMotionDetailed(sequence as any, manifest as any);
+      expect(fastUnload).not.toHaveBeenCalled();
+      expect(events).toEqual(['omni_generate']);
     });
   });
 });

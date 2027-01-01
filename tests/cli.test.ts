@@ -1287,6 +1287,133 @@ describe("CLI director motion command", () => {
 
     process.argv = originalArgv;
   });
+
+  it("should parse --tag-mode (default auto, none, invalid rejection) and --table-read on director motion", async () => {
+    const originalArgv = process.argv;
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      process.argv = [
+        "node",
+        "cli.ts",
+        "director",
+        "motion",
+        "--movie-id",
+        "test-movie",
+        "--video-model",
+        "gemini-omni-1.2-flash",
+        "--table-read",
+        "/tmp/ep01_table_read.json",
+      ];
+      await (
+        await import("../src/cli.ts?test=motion_tag_auto_" + Date.now())
+      ).parsePromise;
+
+      expect(DirectorOrchestrator).toHaveBeenCalledWith(
+        expect.anything(),
+        undefined,
+        expect.anything(),
+        expect.anything(),
+        expect.objectContaining({
+          tagMode: "auto",
+          tableReadPath: "/tmp/ep01_table_read.json",
+        }),
+      );
+      expect(mockDirectorOrchestrator.generateMotion).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.anything(),
+        expect.objectContaining({
+          tagMode: "auto",
+          tableReadPath: "/tmp/ep01_table_read.json",
+        }),
+      );
+
+      vi.clearAllMocks();
+      (DirectorOrchestrator as any).mockImplementation(function () {
+        return mockDirectorOrchestrator;
+      });
+      process.argv = [
+        "node",
+        "cli.ts",
+        "director",
+        "motion",
+        "--movie-id",
+        "test-movie",
+        "--tag-mode",
+        "none",
+      ];
+      await (
+        await import("../src/cli.ts?test=motion_tag_none_" + Date.now())
+      ).parsePromise;
+      expect(mockDirectorOrchestrator.generateMotion).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.anything(),
+        expect.objectContaining({ tagMode: "none" }),
+      );
+
+      vi.clearAllMocks();
+      (DirectorOrchestrator as any).mockImplementation(function () {
+        return mockDirectorOrchestrator;
+      });
+      errSpy.mockClear();
+      process.argv = [
+        "node",
+        "cli.ts",
+        "director",
+        "motion",
+        "--movie-id",
+        "test-movie",
+        "--tag-mode",
+        "bogus",
+      ];
+      await (
+        await import("../src/cli.ts?test=motion_tag_bad_" + Date.now())
+      ).parsePromise;
+      expect(mockDirectorOrchestrator.generateMotion).not.toHaveBeenCalled();
+      expect(errSpy).toHaveBeenCalledWith(
+        expect.stringContaining('Invalid --tag-mode "bogus"'),
+      );
+    } finally {
+      process.argv = originalArgv;
+      errSpy.mockRestore();
+    }
+  });
+
+  it("should parse --tag-mode and --table-read on director video", async () => {
+    const originalArgv = process.argv;
+    mockDirectorOrchestrator.generateVideoOnly = vi
+      .fn()
+      .mockResolvedValue({ generated_shots: ["shot_001"], failed_shots: [] });
+    try {
+      process.argv = [
+        "node",
+        "cli.ts",
+        "director",
+        "video",
+        "--movie-id",
+        "test-movie",
+        "--video-model",
+        "ltx-2.5",
+        "--tag-mode",
+        "heuristic",
+        "--table-read",
+        "/tmp/ep01_table_read.json",
+      ];
+      await (
+        await import("../src/cli.ts?test=video_tag_mode_" + Date.now())
+      ).parsePromise;
+
+      expect(mockDirectorOrchestrator.generateVideoOnly).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.anything(),
+        expect.objectContaining({
+          tagMode: "heuristic",
+          tableReadPath: "/tmp/ep01_table_read.json",
+        }),
+      );
+    } finally {
+      process.argv = originalArgv;
+    }
+  });
 });
 
 describe("CLI atomic director subcommands & --json output", () => {

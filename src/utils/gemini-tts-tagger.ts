@@ -1,6 +1,11 @@
 import { z } from "zod";
-import type { DirectorSequence, DirectorShot } from "../schemas/director-sequence";
+import type {
+  DirectorDialogue,
+  DirectorSequence,
+  DirectorShot,
+} from "../schemas/director-sequence";
 import type { LLMProvider } from "../types/providers";
+import { isLTX25Model, type VideoModel } from "../types/video-model";
 import {
   AudioDeliveryControls,
   AudioDeliveryControlsSchema,
@@ -74,9 +79,119 @@ const LlmTaggingResponseSchema = z.object({
   ),
 });
 
-function extractSpokenWords(text: string): string[] {
+export function extractGeminiSpokenWords(text: string): string[] {
   const withoutTags = stripGeminiInlineTags(text);
   return (withoutTags.match(WORD_TOKEN_RE) || []).map((w) => w.toLowerCase());
+}
+
+/**
+ * Returns true if `text` contains at least one official Gemini 3.8 TTS inline tag (`<...>`).
+ */
+export function hasGeminiInlineTags(text?: string | null): boolean {
+  const raw = String(text || "");
+  if (!raw.includes("<")) return false;
+  let match: RegExpExecArray | null;
+  const re = /<([^<>]+)>/g;
+  while ((match = re.exec(raw)) !== null) {
+    const normalized = match[1].trim().toLowerCase().replace(/\s+/g, " ");
+    if (GEMINI_TTS_INLINE_TAGS.has(normalized)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Replaces Gemini TTS pause tags (`<short pause>`, `<long pause>`) with ellipses (`...`)
+ * for video models such as LTX 2.5 that literally speak the words "short pause" aloud,
+ * while keeping vocal burst tags (`<sigh>`, `<gasp>`, `<chuckle>`, etc.) intact.
+ */
+export function replacePauseTagsWithEllipsis(text: string): string {
+  const raw = String(text || "");
+  if (!raw || !/<(?:short|long)\s+pause>/i.test(raw)) {
+    return raw;
+  }
+
+  return raw
+    // Preserve ? and ! before a pause tag so question/exclamation intonation remains.
+    .replace(/([?!])\s*<(?:short|long)\s+pause>\s*/gi, "$1 ... ")
+    // Fold preceding ellipsis / sentence / clause punctuation directly into a single ellipsis.
+    .replace(/(?:\.{3,}|…|[.,;:]|—|--)\s*<(?:short|long)\s+pause>\s*/gi, "... ")
+    // Replace bare pause tags (leading, mid-sentence, or trailing).
+    .replace(/\s*<(?:short|long)\s+pause>\s*/gi, (match, offset: number, full: string) => {
+      const before = full.slice(0, offset);
+      const after = full.slice(offset + match.length);
+      if (!before.trim()) {
+        return after ? "... " : "...";
+      }
+      if (!after.trim()) {
+        return "...";
+      }
+      return "... ";
+    })
+    // Clean any trailing whitespace left before end-of-string.
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+/**
+ * Resolves the spoken text and turn-level delivery style for a shot's dialogue.
+ * When `useInlineTags` is true, prefers validated `gemini_text` (or derived `audio_controls`)
+ * with official allowlisted `<...>` tags; otherwise returns clean plain spoken words.
+ * For LTX 2.5, pause tags (`<short pause>`, `<long pause>`) are translated to `...` so the
+ * model pauses naturally instead of speaking the tag words aloud.
+ */
+export function resolveGeminiDialogueDelivery(
+  dialogue:
+    | Pick<DirectorDialogue, "text" | "gemini_text" | "gemini_style" | "audio_controls">
+    | undefined,
+  options: { useInlineTags: boolean; videoModel?: VideoModel | string },
+): { text: string; style: string; hasInlineTags: boolean } {
+  if (!dialogue?.text) {
+    return { text: "", style: "", hasInlineTags: false };
+  }
+  if (!options.useInlineTags) {
+    return {
+      text: stripGeminiInlineTags(dialogue.text),
+      style: "",
+      hasInlineTags: false,
+    };
+  }
+
+  const hasControls = Boolean(
+    dialogue.audio_controls && Object.keys(dialogue.audio_controls).length > 0,
+  );
+  const derivedFromControls = hasControls
+    ? formatGeminiSpeechTurn(dialogue.text, dialogue.audio_controls)
+    : undefined;
+
+  let text: string;
+  if (dialogue.gemini_text && dialogue.gemini_text.trim()) {
+    text = sanitizeGeminiTaggedText(
+      dialogue.text,
+      dialogue.gemini_text,
+      dialogue.audio_controls,
+    ).text;
+  } else if (derivedFromControls) {
+    text = derivedFromControls.text;
+  } else {
+    text = stripGeminiInlineTags(dialogue.text);
+  }
+
+  if (options.videoModel && isLTX25Model(options.videoModel)) {
+    text = replacePauseTagsWithEllipsis(text);
+  }
+
+  const style =
+    typeof dialogue.gemini_style === "string" && dialogue.gemini_style.trim()
+      ? dialogue.gemini_style.trim()
+      : derivedFromControls?.style || "";
+
+  return {
+    text,
+    style,
+    hasInlineTags: hasGeminiInlineTags(text),
+  };
 }
 
 function wordArraysEqual(a: string[], b: string[]): boolean {
@@ -126,8 +241,8 @@ export function sanitizeGeminiTaggedText(
       .replace(/\s+/g, " ")
       .trim();
 
-    const origWords = extractSpokenWords(cleanOriginal);
-    const candWords = extractSpokenWords(filtered);
+    const origWords = extractGeminiSpokenWords(cleanOriginal);
+    const candWords = extractGeminiSpokenWords(filtered);
     if (wordArraysEqual(origWords, candWords)) {
       return { text: filtered, preserved: true };
     }
@@ -413,7 +528,10 @@ export async function annotateSequenceForGeminiTts(
     return { taggedShots, llmTaggedShots, heuristicTaggedShots, costUsd: Number(costUsd.toFixed(6)) };
   }
 
-  if (!options.llmProvider) {
+  const isUnconfiguredGemini =
+    options.llmProvider?.constructor?.name === "GeminiLLMProvider" &&
+    !String(options.llmProvider.apiKey || "").trim();
+  if (!options.llmProvider || isUnconfiguredGemini) {
     console.warn(
       `  ⚠️ Gemini TTS tag-mode='${mode}' requested without an LLM provider; falling back to heuristic tagging.`,
     );
@@ -498,10 +616,15 @@ export async function annotateSequenceForGeminiTts(
         systemInstruction,
         { thinkingLevel: "MINIMAL" },
       );
+      if (!result || !Array.isArray(result.lines)) {
+        throw new Error(
+          "Malformed or empty LLM tagging response (expected lines array).",
+        );
+      }
       costUsd += estimateLlmCallCostUsd(
         options.llmProvider,
         systemInstruction.length + prompt.length,
-        JSON.stringify(result).length,
+        JSON.stringify(result || {}).length,
       );
 
       const appliedIds = new Set<string>();

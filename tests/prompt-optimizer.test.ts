@@ -4,6 +4,7 @@ import {
   PromptOptimizationContext,
   sanitizeOptimizedVideoPrompt,
   sanitizeDialogueActionTimingWindow,
+  restoreStrippedInlineDialogueTags,
   parseDirectorVideoPromptSections,
   assembleStructuredDirectorVideoPrompt,
 } from '../src/pipeline/prompt-optimizer';
@@ -1873,6 +1874,189 @@ describe('PromptOptimizer', () => {
         cinematographyLock: lock,
       });
       expect(imageResult).toContain(lock);
+    });
+
+    it('preserves Gemini TTS inline vocal tags in CineDance v4 prompts and restores stripped tags in free-form LTX prose', async () => {
+      const taggedLine = 'Wait... <short pause> did you hear that? <gasp> Someone is here.';
+      const restored = restoreStrippedInlineDialogueTags(
+        'A tense close-up in a dim hallway. She whispers, "Wait... did you hear that? Someone is here."',
+        {
+          preserveInlineDialogueTags: true,
+          dialogueText: taggedLine,
+          charactersInFrame: [{ character_id: 'ALICE' }],
+        }
+      );
+      expect(restored).toContain(`"${taggedLine}"`);
+
+      // Multi-char restores tags while replacing ellipsis before tag with comma
+      const restoredMulti = restoreStrippedInlineDialogueTags(
+        'She turns sharply. "Wait, did you hear that? Someone is here."',
+        {
+          preserveInlineDialogueTags: true,
+          dialogueText: taggedLine,
+          charactersInFrame: [
+            { character_id: 'ALICE', screen_side: 'left' },
+            { character_id: 'BOB', screen_side: 'right' },
+          ],
+        }
+      );
+      expect(restoredMulti).toContain('"Wait, <short pause> did you hear that? <gasp> Someone is here."');
+
+      // Does not leak inline tags into ACTION TIMING and sends style + preservation lock to LLM
+      const optimizer = new PromptOptimizer(mockLLM, { cacheDir: testCacheDir });
+      vi.spyOn(optimizer, 'loadGuide').mockResolvedValue('LTX Guide');
+      const basePrompt = [
+        'SCENE CONTEXT',
+        'EXACT 1 CHARACTER — NO DUPLICATES: ALICE. Interior scene. Single continuous 5.00-second shot, real time, no cuts.',
+        '',
+        'FIRST FRAME AND SPATIAL BLOCKING',
+        '— ALICE: on screen center, standing, [ACTIVE ON-SCREEN SPEAKER].',
+        '',
+        'ACTION TIMING',
+        '0.0–4.4s — Alice leans in and speaks quietly.',
+        '4.4–5.0s — Post-speech cushion.',
+        '',
+        'AUDIO',
+        '[AUDIO & ON-SCREEN SPEECH]',
+        `The on-screen character ALICE speaks: "${taggedLine}".`,
+      ].join('\n');
+      (mockLLM.generateText as any).mockResolvedValue(
+        `A continuous take. Alice speaks: "Wait... did you hear that? Someone is here."`
+      );
+      const optimized = await optimizer.optimizeVideoPrompt(basePrompt, 'ltx-2.5', {
+        shotType: 'MCU',
+        durationSeconds: 5.0,
+        hasDialogue: true,
+        isSpeakerInFrame: true,
+        speakerId: 'ALICE',
+        dialogueText: taggedLine,
+        dialogueEmotion: 'nervous',
+        dialogueStyle: 'whispered, nervous',
+        preserveInlineDialogueTags: true,
+        charactersInFrame: [{ character_id: 'ALICE' }],
+      });
+      const sentUserPrompt = (mockLLM.generateText as any).mock.calls[0][0] as string;
+      expect(sentUserPrompt).toContain('Vocal Delivery Style: "whispered, nervous"');
+      expect(sentUserPrompt).toContain('INLINE VOCAL TAGS LOCK');
+      expect(optimized).toContain(`"${taggedLine}"`);
+
+      // Also verify sanitizeOptimizedVideoPrompt invokes restoreStrippedInlineDialogueTags
+      const san = sanitizeOptimizedVideoPrompt(
+        'AUDIO\nShe says: "Wait... did you hear that? Someone is here."',
+        {
+          preserveInlineDialogueTags: true,
+          dialogueText: taggedLine,
+          charactersInFrame: [{ character_id: 'ALICE' }],
+        }
+      );
+      expect(san).toContain(`"${taggedLine}"`);
+
+      // Does not alter unrelated dialogue quotes when preserveInlineDialogueTags is false
+      const unchanged = restoreStrippedInlineDialogueTags(
+        'She says: "Wait... did you hear that? Someone is here."',
+        {
+          preserveInlineDialogueTags: false,
+          dialogueText: taggedLine,
+        }
+      );
+      expect(unchanged).not.toContain('<short pause>');
+    });
+
+    it('invokes onBeforeLlmCall and unloadIfUsed only on live cache-miss calls, and omits brisk/never slow for measured styles', async () => {
+      const unloadMock = vi.fn().mockResolvedValue(undefined);
+      const onBeforeLlmCall = vi.fn().mockResolvedValue(undefined);
+      const localLlm = {
+        generateText: vi.fn().mockResolvedValue('AUDIO\nAlice speaks: "Take your time."'),
+        generateObject: vi.fn(),
+        unload: unloadMock,
+      };
+      const optimizer = new PromptOptimizer(localLlm as any, {
+        cacheDir: testCacheDir,
+        onBeforeLlmCall,
+      });
+      vi.spyOn(optimizer, 'loadGuide').mockResolvedValue('LTX Guide');
+
+      const basePrompt = [
+        'SCENE CONTEXT',
+        'EXACT 1 CHARACTER — NO DUPLICATES: ALICE. Interior scene. Single continuous 6.00-second shot, real time, no cuts.',
+        'AUDIO',
+        '[AUDIO & ON-SCREEN SPEECH]',
+        'The on-screen character ALICE speaks: "Take your time.".',
+      ].join('\n');
+
+      const ctx = {
+        shotType: 'MCU',
+        durationSeconds: 6.0,
+        hasDialogue: true,
+        isSpeakerInFrame: true,
+        speakerId: 'ALICE',
+        dialogueText: 'Take your time.',
+        dialogueEmotion: 'exhausted',
+        dialogueStyle: 'measured, thoughtful, understated, restrained',
+        charactersInFrame: [{ character_id: 'ALICE' }],
+      };
+
+      // Cache miss: runs onBeforeLlmCall and sends measured/natural pace wording
+      await optimizer.optimizeVideoPrompt(basePrompt, 'ltx-2.5', ctx);
+      expect(onBeforeLlmCall).toHaveBeenCalledTimes(1);
+      const sentUserPrompt = localLlm.generateText.mock.calls[0][0] as string;
+      expect(sentUserPrompt).not.toMatch(/\bbrisk\b/i);
+      expect(sentUserPrompt).not.toMatch(/\bnever slow\b/i);
+      expect(sentUserPrompt).toContain('ACTION TIMING SPEECH WINDOW & NATURAL CONVERSATIONAL PACE');
+
+      // unloadIfUsed fires once after live call, then becomes a no-op
+      await optimizer.unloadIfUsed();
+      expect(unloadMock).toHaveBeenCalledTimes(1);
+      await optimizer.unloadIfUsed();
+      expect(unloadMock).toHaveBeenCalledTimes(1);
+
+      // Memory cache hit: neither onBeforeLlmCall nor unloadIfUsed fires
+      await optimizer.optimizeVideoPrompt(basePrompt, 'ltx-2.5', ctx);
+      expect(onBeforeLlmCall).toHaveBeenCalledTimes(1);
+      await optimizer.unloadIfUsed();
+      expect(unloadMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('deterministically reconciles opposite handedness on single-limb macro inserts', () => {
+      const basePrompt = [
+        'SCENE CONTEXT',
+        '[MACRO PROP & LIMB INSERT — 0 FULL BODIES / FACES; LIMBS ONLY: HASSAN_CALLAHAN]. Macro prop & hand/limb interaction.',
+        '',
+        'ACTIVE REFERENCES',
+        '[CHARACTER LIMB INVENTORY]',
+        '- HASSAN_CALLAHAN (single left hand/limb entering from bottom-left edge): navy sleeve cuff',
+        'STRICT REQUIREMENT: Only the listed character limb(s) appear.',
+        '',
+        'FIRST FRAME AND SPATIAL BLOCKING',
+        "Frame 1 establishes the tight macro prop plate with ONLY HASSAN_CALLAHAN's single left hand/limb (bottom-left edge).",
+        '',
+        'ACTION TIMING',
+        '[0.0–5.50s] Hassan aligns the capsules with his left hand.',
+        '',
+        'AUDIO',
+        'Ambient room tone only.',
+      ].join('\n');
+
+      const llmOutput = [
+        'ACTION TIMING',
+        "[0.0–5.50s] Hassan's right hand pinches the capsule. Right fingers steady the vial.",
+        '',
+        'PHYSICS',
+        'Right wrist rests naturally on the wood table.',
+        '',
+        'CHARACTER ACTING & EYE LIFE',
+        'HASSAN_CALLAHAN: only the right hand, fingers, and sleeve cuff are visible.',
+      ].join('\n');
+
+      const merged = assembleStructuredDirectorVideoPrompt(basePrompt, llmOutput, {
+        shotType: 'INSERT',
+        interactingCharacters: ['HASSAN_CALLAHAN'],
+        charactersInFrame: [],
+      });
+      expect(merged).toContain("Hassan's left hand pinches the capsule. Left fingers steady the vial.");
+      expect(merged).toContain('Left wrist rests naturally on the wood table.');
+      expect(merged).toContain('only the left hand, fingers, and sleeve cuff are visible.');
+      expect(merged).not.toMatch(/\bright\s+(?:hand|fingers|wrist)\b/i);
     });
   });
 });

@@ -241,6 +241,10 @@ export class TrackedLLMProvider implements LLMProvider {
       throw error;
     }
   }
+
+  async unload(): Promise<void> {
+    await this.inner.unload?.();
+  }
 }
 
 export class TrackedImageProvider implements ImageProvider {

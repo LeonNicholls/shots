@@ -1462,6 +1462,101 @@ describe('RoughCutEditor (director edit)', () => {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('keeps opening establishing and closing resolution bookends per scene in multi-scene episodes', () => {
+    const multiSeq: DirectorSequence = {
+      movie_id: 'test_multi_scene_bookends',
+      metadata: { title: 'Multi Scene', global_style: 'Neo-noir' },
+      characters: [
+        { id: 'CLAIRE', dna_prompt: 'Woman in blazer.', sex: 'female', age: 45 },
+        { id: 'HASSAN', dna_prompt: 'Officer in uniform.', sex: 'male', age: 38 },
+      ],
+      locations: [{ id: 'loc', location_prompt: 'Room.' }],
+      props: [],
+      scenes: [
+        {
+          scene_id: 'scene_01',
+          location_id: 'loc',
+          synopsis: 'Scene 1',
+          shots: [
+            { shot_id: 's1_open', beat: 's1_b1', shot_type: 'WS', dramatic_role: 'master', director_priority: 'must', camera_movement: 'static', visual_details: 'Wide master.', target_duration_seconds: 4 },
+            { shot_id: 's1_dlg', beat: 's1_b1', shot_type: 'MCU', subject: 'CLAIRE', camera_movement: 'static', visual_details: 'Claire speaks.', dialogue: { speaker_id: 'CLAIRE', text: 'First line.' }, target_duration_seconds: 4 },
+            { shot_id: 's1_close', beat: 's1_b1', shot_type: 'CU', subject: 'CLAIRE', dramatic_role: 'resolution', director_priority: 'must', camera_movement: 'static', visual_details: 'Silent hold.', target_duration_seconds: 3 },
+          ],
+        },
+        {
+          scene_id: 'scene_02',
+          location_id: 'loc',
+          synopsis: 'Scene 2',
+          shots: [
+            { shot_id: 's2_open', beat: 's2_b1', shot_type: 'WS', dramatic_role: 'establishing', director_priority: 'must', camera_movement: 'static', visual_details: 'Tavern establishing.', target_duration_seconds: 4 },
+            { shot_id: 's2_trans', beat: 's2_b1', end_beat: 's2_b2', shot_type: 'MWS', dramatic_role: 'beat_transition', director_priority: 'must', camera_movement: 'static', visual_details: 'Hassan crosses.', target_duration_seconds: 3 },
+            { shot_id: 's2_dlg', beat: 's2_b2', shot_type: 'MCU', subject: 'HASSAN', camera_movement: 'static', visual_details: 'Hassan speaks.', dialogue: { speaker_id: 'HASSAN', text: 'Second line.' }, target_duration_seconds: 4 },
+            { shot_id: 's2_pad', beat: 's2_b2', shot_type: 'MS', subject: 'HASSAN', dramatic_role: 'setup', director_priority: 'should', camera_movement: 'static', visual_details: 'Static padding.', target_duration_seconds: 3 },
+            { shot_id: 's2_dlg2', beat: 's2_b2', shot_type: 'MCU', subject: 'CLAIRE', camera_movement: 'static', visual_details: 'Claire answers.', dialogue: { speaker_id: 'CLAIRE', text: 'Noted.' }, target_duration_seconds: 3 },
+            { shot_id: 's2_close', beat: 's2_b2', shot_type: 'CU', subject: 'HASSAN', dramatic_role: 'resolution', director_priority: 'must', camera_movement: 'static', visual_details: 'Scene 2 hold.', target_duration_seconds: 3 },
+          ],
+        },
+        {
+          scene_id: 'scene_03',
+          location_id: 'loc',
+          synopsis: 'Scene 3',
+          shots: [
+            { shot_id: 's3_open', beat: 's3_b1', shot_type: 'WS', dramatic_role: 'establishing', director_priority: 'must', camera_movement: 'static', visual_details: 'Final room wide.', target_duration_seconds: 4 },
+            { shot_id: 's3_dlg', beat: 's3_b1', shot_type: 'MCU', subject: 'CLAIRE', camera_movement: 'static', visual_details: 'Claire replies.', dialogue: { speaker_id: 'CLAIRE', text: 'Third line.' }, target_duration_seconds: 4 },
+            { shot_id: 's3_close', beat: 's3_b1', shot_type: 'CU', subject: 'CLAIRE', dramatic_role: 'resolution', director_priority: 'must', camera_movement: 'static', visual_details: 'Final hold.', target_duration_seconds: 3 },
+          ],
+        },
+      ],
+    };
+
+    const editor = new RoughCutEditor();
+    const classified = editor.classifyShots(multiSeq);
+    const roleOf = (id: string) => classified.find((c) => c.shot.shot_id === id)?.role;
+
+    expect(roleOf('s1_open')).toBe('spine_bookend');
+    expect(roleOf('s1_close')).toBe('spine_bookend');
+    expect(roleOf('s2_open')).toBe('spine_bookend');
+    expect(roleOf('s2_pad')).toBe('dropped');
+    expect(roleOf('s2_close')).toBe('spine_bookend');
+    expect(roleOf('s3_open')).toBe('spine_bookend');
+    expect(roleOf('s3_close')).toBe('spine_bookend');
+  });
+
+  it('preserves early-beat bespoke pivot inserts while still suppressing cosmetic accent inserts', () => {
+    const seq: DirectorSequence = {
+      movie_id: 'test_pivot_insert',
+      metadata: { title: 'Pivot Test', global_style: 'Neo-noir' },
+      characters: [{ id: 'CLAIRE', dna_prompt: 'Woman in blazer.', sex: 'female', age: 45 }],
+      locations: [{ id: 'loc', location_prompt: 'Boardroom.' }],
+      props: [
+        { id: 'RX_404_VIAL', prompt: 'Amber pill vial.' },
+        { id: 'BRASS_STAMP', prompt: 'Brass receipt stamp.' },
+      ],
+      scenes: [
+        {
+          scene_id: 'scene_01',
+          location_id: 'loc',
+          synopsis: 'Opening clue',
+          shots: [
+            { shot_id: 'shot_001', beat: 'b1', shot_type: 'WS', dramatic_role: 'master', camera_movement: 'static', visual_details: 'Wide master.', target_duration_seconds: 4 },
+            { shot_id: 'shot_002', beat: 'b1', shot_type: 'INSERT', subject: 'BRASS_STAMP', dramatic_role: 'accent', camera_movement: 'static', visual_details: 'Macro insert of brass stamp.', target_duration_seconds: 2 },
+            { shot_id: 'shot_003', beat: 'b1', shot_type: 'MCU', subject: 'CLAIRE', camera_movement: 'static', visual_details: 'Claire speaks.', dialogue: { speaker_id: 'CLAIRE', text: 'Look at the dosage on that prescription vial.' }, target_duration_seconds: 6 },
+            { shot_id: 'shot_004', beat: 'b1', shot_type: 'INSERT', subject: 'RX_404_VIAL', dramatic_role: 'pivot', camera_movement: 'static', visual_details: 'Macro insert of the amber Rx-404 vial.', target_duration_seconds: 2.5 },
+            { shot_id: 'shot_005', beat: 'b2', shot_type: 'MCU', subject: 'CLAIRE', camera_movement: 'static', visual_details: 'Claire continues.', dialogue: { speaker_id: 'CLAIRE', text: 'Two capsules short.' }, target_duration_seconds: 4 },
+            { shot_id: 'shot_006', beat: 'b3', shot_type: 'MCU', subject: 'CLAIRE', camera_movement: 'static', visual_details: 'Claire concludes.', dialogue: { speaker_id: 'CLAIRE', text: 'Lock the room.' }, target_duration_seconds: 4 },
+          ],
+        },
+      ],
+    };
+
+    const editor = new RoughCutEditor();
+    const classified = editor.classifyShots(seq);
+    const roleOf = (id: string) => classified.find((c) => c.shot.shot_id === id)?.role;
+
+    expect(roleOf('shot_002')).toBe('dropped');
+    expect(roleOf('shot_004')).toBe('cutaway_v2');
+  });
 });
 
 

@@ -1,10 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   annotateSequenceForGeminiTts,
+  hasGeminiInlineTags,
   heuristicGeminiDelivery,
+  replacePauseTagsWithEllipsis,
+  resolveGeminiDialogueDelivery,
   sanitizeGeminiTaggedText,
   stripGeminiInlineTags,
 } from "../src/utils/gemini-tts-tagger";
+import { supportsGeminiInlineDialogueTags } from "../src/types/video-model";
 
 describe("gemini-tts-tagger", () => {
   it("preserves official Gemini 3.8 inline tags and strips unknown/Higgs tags", () => {
@@ -154,5 +158,127 @@ describe("gemini-tts-tagger", () => {
     expect(resNone.costUsd).toBe(0);
     expect(seqNone.scenes[0].shots[0].dialogue.gemini_text).toBe("Already tagged line.");
     expect(seqNone.scenes[0].shots[0].dialogue.gemini_style).toBe("");
+  });
+
+  it("gates inline tags strictly to Gemini Omni and LTX 2.5", () => {
+    expect(supportsGeminiInlineDialogueTags("ltx-2.5")).toBe(true);
+    expect(supportsGeminiInlineDialogueTags("gemini-omni-1.2-flash")).toBe(true);
+    expect(supportsGeminiInlineDialogueTags("gemini-omni-1.1-flash")).toBe(true);
+    expect(supportsGeminiInlineDialogueTags("gemini-omni-flash-preview")).toBe(true);
+    expect(supportsGeminiInlineDialogueTags("ltx-2.3")).toBe(false);
+    expect(supportsGeminiInlineDialogueTags("veo-3.1-fast")).toBe(false);
+    expect(supportsGeminiInlineDialogueTags("minimax-h3")).toBe(false);
+    expect(supportsGeminiInlineDialogueTags("seedance-2.0")).toBe(false);
+    expect(supportsGeminiInlineDialogueTags(undefined)).toBe(false);
+  });
+
+  it("resolves inline tags vs stripped text, filters allowlist, and falls back on malformed LLM output", async () => {
+    expect(hasGeminiInlineTags("Wait... <short pause> no.")).toBe(true);
+    expect(hasGeminiInlineTags("Wait... <door slams> no.")).toBe(false);
+
+    const inlineRes = resolveGeminiDialogueDelivery(
+      {
+        text: "Wait... did you hear that?",
+        gemini_text: "Wait... <short pause> <door slams> <SIGH> did you hear that?",
+        gemini_style: "  hushed, nervous  ",
+      },
+      { useInlineTags: true },
+    );
+    expect(inlineRes.text).toBe("Wait... <short pause> <sigh> did you hear that?");
+    expect(inlineRes.style).toBe("hushed, nervous");
+    expect(inlineRes.hasInlineTags).toBe(true);
+
+    const driftedRes = resolveGeminiDialogueDelivery(
+      {
+        text: "Keep the file closed.",
+        gemini_text: "<sigh> Keep that ledger locked.",
+        audio_controls: { emotion: "anger", prosody: ["long_pause"] },
+      },
+      { useInlineTags: true },
+    );
+    expect(driftedRes.text).toContain("Keep the file closed.");
+    expect(driftedRes.text).toContain("<long pause>");
+    expect(driftedRes.style).toBeTruthy();
+
+    const plainRes = resolveGeminiDialogueDelivery(
+      {
+        text: "Wait... <sigh> no.",
+        gemini_text: "Wait... <short pause> <sigh> no.",
+        gemini_style: "weary",
+      },
+      { useInlineTags: false },
+    );
+    expect(plainRes).toEqual({ text: "Wait... no.", style: "", hasInlineTags: false });
+
+    const seq = {
+      movie_id: "malformed_llm",
+      metadata: { title: "Test", global_style: "Noir" },
+      characters: [{ id: "A", dna_prompt: "woman", voice_ref_wav: "a.wav" }],
+      locations: [{ id: "R", location_prompt: "room" }],
+      props: [],
+      scenes: [
+        {
+          scene_id: "S1",
+          location_id: "R",
+          shots: [
+            {
+              shot_id: "shot_001",
+              shot_type: "MCU",
+              visual_details: "A speaks.",
+              target_duration_seconds: 3,
+              dialogue: {
+                speaker_id: "A",
+                text: "Wait... stop right there before you leave the room.",
+                emotion: "impatient",
+              },
+            },
+          ],
+        },
+      ],
+    } as any;
+    const undefinedLlm = {
+      generateObject: vi.fn().mockResolvedValue(undefined),
+      generateText: vi.fn(),
+    };
+    const res = await annotateSequenceForGeminiTts(seq, {
+      mode: "llm",
+      llmProvider: undefinedLlm as any,
+    });
+    expect(res.heuristicTaggedShots).toBe(1);
+    expect(seq.scenes[0].shots[0].dialogue.gemini_text).toContain("<short pause>");
+  });
+
+  it("replaces pause tags with ellipses for LTX 2.5 while preserving vocal bursts and Gemini Omni pause tags", () => {
+    expect(replacePauseTagsWithEllipsis("Wait. <short pause> No.")).toBe("Wait... No.");
+    expect(replacePauseTagsWithEllipsis("Wait; <short pause> no.")).toBe("Wait... no.");
+    expect(replacePauseTagsWithEllipsis("Wait... <short pause> no.")).toBe("Wait... no.");
+    expect(replacePauseTagsWithEllipsis("Really? <short pause> Fine.")).toBe("Really? ... Fine.");
+    expect(replacePauseTagsWithEllipsis("I found <short pause> the ledger.")).toBe("I found... the ledger.");
+    expect(replacePauseTagsWithEllipsis("<short pause> Well.")).toBe("... Well.");
+    expect(replacePauseTagsWithEllipsis("I see. <long pause>")).toBe("I see...");
+    expect(replacePauseTagsWithEllipsis("<sigh> Wait. <short pause> <chuckle> Fine.")).toBe(
+      "<sigh> Wait... <chuckle> Fine.",
+    );
+
+    const dialogue = {
+      text: "Wait. You knew all along.",
+      gemini_text: "<sigh> Wait. <short pause> You knew <long pause> all along.",
+      gemini_style: "weary, measured",
+    };
+
+    const ltxRes = resolveGeminiDialogueDelivery(dialogue, {
+      useInlineTags: true,
+      videoModel: "ltx-2.5",
+    });
+    expect(ltxRes.text).toBe("<sigh> Wait... You knew... all along.");
+    expect(ltxRes.text).not.toContain("<short pause>");
+    expect(ltxRes.text).not.toContain("<long pause>");
+    expect(ltxRes.hasInlineTags).toBe(true);
+
+    const omniRes = resolveGeminiDialogueDelivery(dialogue, {
+      useInlineTags: true,
+      videoModel: "gemini-omni-1.2-flash",
+    });
+    expect(omniRes.text).toBe("<sigh> Wait. <short pause> You knew <long pause> all along.");
   });
 });

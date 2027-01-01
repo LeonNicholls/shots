@@ -137,6 +137,12 @@ import {
 import { GeminiImageProvider } from "./providers/gemini-image-provider";
 import { RoughCutOptions, RoughCutResult } from "./rough-cut-editor";
 import { VisualQAGate } from "./visual-qa-gate";
+import { ComfyClient } from "../utils/comfy-client";
+import {
+  getComfyWorkflowState,
+  recordComfyWorkflow,
+} from "../utils/comfy-workflow-tracker";
+import type { GeminiTagMode } from "../utils/gemini-tts-tagger";
 
 export * from "./director/prompts";
 export type { DirectorOrchestratorOptions } from "./director/types";
@@ -175,6 +181,7 @@ export class DirectorOrchestrator {
   private silentVideoProvider?: VideoProvider;
   private promptOptimizer: PromptOptimizer;
   private readonly isOllamaFastLlm: boolean;
+  private readonly effectiveFastLlm: LLMProvider;
   public runContext?: RunContext;
 
   // Pre-production asset caches (same pattern as orchestrator.ts)
@@ -265,9 +272,23 @@ export class DirectorOrchestrator {
       effectiveThinkingLlm,
       options.decisionProvider,
     );
+    this.effectiveFastLlm = effectiveFastLlm;
     this.shotAssembler = new ShotAssembler();
     this.promptOptimizer = new PromptOptimizer(effectiveFastLlm, {
       enabled: options.optimizePrompts !== false,
+      ...(this.isOllamaFastLlm
+        ? {
+            onBeforeLlmCall: async () => {
+              const comfyUrl = this.options.comfyUrl || process.env.COMFY_URL;
+              if (!comfyUrl) return;
+              const prev = getComfyWorkflowState(comfyUrl);
+              if (!prev || prev.tag === "ollama-llm") return;
+              const comfyClient = new ComfyClient({ baseUrl: comfyUrl });
+              await comfyClient.reboot();
+              recordComfyWorkflow(comfyUrl, "ollama-llm", true);
+            },
+          }
+        : {}),
     });
     if (!this.audioProvider && options.comfyUrl) {
       this.audioProvider = new ComfyAudioProvider({
@@ -537,6 +558,7 @@ export class DirectorOrchestrator {
     return {
       options: this.options,
       llmProvider: this.llmProvider,
+      fastLlmProvider: this.effectiveFastLlm,
       imageProvider: this.imageProvider,
       audioProvider: this.audioProvider,
       videoProvider: this.videoProvider,
@@ -870,6 +892,8 @@ export class DirectorOrchestrator {
       videoUpscaler?: VideoUpscalerEngine;
       upscaleStage?: "shot" | "final";
       previzVideo?: boolean;
+      tagMode?: GeminiTagMode;
+      tableReadPath?: string;
     },
   ): Promise<AtomicVideoResult> {
     return generateShotVideos(
@@ -904,6 +928,7 @@ export class DirectorOrchestrator {
       finalUpscale?: number;
       videoUpscaler?: VideoUpscalerEngine;
       upscaleStage?: "shot" | "final";
+      autoTrim?: boolean;
     },
   ): Promise<AtomicAssembleResult> {
     return assembleDirectorOutputs(

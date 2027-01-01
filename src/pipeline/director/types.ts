@@ -93,6 +93,7 @@ export interface BatchImageSetup {
 export interface DirectorStageContext {
   options: DirectorOrchestratorOptions;
   llmProvider: LLMProvider;
+  fastLlmProvider?: LLMProvider;
   imageProvider?: ImageProvider;
   audioProvider?: AudioProvider;
   videoProvider?: VideoProvider;

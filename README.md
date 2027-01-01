@@ -1143,6 +1143,8 @@ npx tsx src/cli.ts director motion \
 | `--priority <level>` | _(all)_ | Filter non-dialogue coverage by editorial priority (`must`, `should`, `all`). |
 | `--use-tts` | `false` | Force standalone TTS audio generation instead of preserving native video audio. |
 | `--use-vc` | `false` | Run Chatterbox voice conversion on the video's native audio stream. |
+| `--tag-mode <mode>` | `auto` | Gemini TTS inline vocal/pause tagging mode for **Gemini Omni** and **LTX 2.5** dialogue audio (`auto`, `llm`, `heuristic`, `none`). On Gemini Omni, all vocal and pause tags are kept verbatim; on LTX 2.5, vocal burst tags (`<sigh>`, `<gasp>`, `<chuckle>`, etc.) are kept while `<short pause>` / `<long pause>` are converted to `...` so the model does not speak the tag words aloud. Default `auto` reuses existing `gemini_text`/`gemini_style` from `storyboard`/`--table-read` at `$0` and LLM-tags only untagged eligible shots. Does not alter Chatterbox VC or fallback TTS voice replacement. |
+| `--table-read <path>` | _(none)_ | Path to an existing `*_table_read.json` file or directory to import inline dialogue tags and delivery style metadata (without importing audio clips or altering voice replacement). |
 | `--no-auto-trim` | `false` (auto-trim enabled) | Disable automatic `silencedetect` trimming of leading/trailing dead air on voice-converted dialogue video clips. |
 | `--assemble-movie` | `false` | Force full-movie `final_movie.mp4` concatenation even when regenerating a single `--shot`. |
 | `--no-optimize-prompts` | `false` (optimization enabled) | Disable Gemini 3.7 prompt optimization for video generation models. |

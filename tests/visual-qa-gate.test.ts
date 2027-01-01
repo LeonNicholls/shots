@@ -2109,5 +2109,70 @@ describe('VisualQAGate', () => {
       });
       expect(mockGenerateContent.mock.calls[4][0].config.httpOptions?.extraBody).toBeUndefined();
     });
+
+    it('enforces closed-mouth silentListenerMouthClosed check on 1-character silent/VO shots in both Decision and Gemini paths', async () => {
+      const img = createCleanPng();
+      const decisionEval = vi.fn().mockResolvedValue({
+        answers: {
+          noFourthWallBreak: { answer: 'yes', confidence: 0.99 },
+          silentListenerMouthClosed: { answer: 'yes', confidence: 0.99 },
+          noDuplicateHumans: { answer: 'yes', confidence: 0.99 },
+          noSubtitlesOrTextOverlays: { answer: 'yes', confidence: 0.99 },
+          stationaryPostureAndPositionPreserved: { answer: 'yes', confidence: 0.99 },
+          qualityScore: { score: 4, confidence: 0.95 },
+        },
+      });
+      const decisionGate = new VisualQAGate({
+        provider: 'gemini',
+        apiKey: 'test-key',
+        useDecisionGate: true,
+        decisionProvider: {
+          isAvailable: () => true,
+          supportsVision: () => true,
+          evaluate: decisionEval,
+        } as any,
+      });
+
+      await decisionGate.inspectVideoClipFrames([img], {
+        shotId: 'shot_038',
+        shotType: 'CU',
+        hasDialogue: false,
+        expectedCharacters: [{ id: 'HASSAN_CALLAHAN', screenSide: 'center', posture: 'standing' }],
+      });
+      const questions = decisionEval.mock.calls[0][1];
+      expect(questions.silentListenerMouthClosed.instructions).toContain('ZERO on-screen speakers');
+
+      mockGenerateContent.mockClear();
+      mockGenerateContent.mockResolvedValueOnce({
+        text: JSON.stringify({
+          passed: false,
+          noFourthWallBreak: true,
+          silentListenerMouthClosed: false,
+          noDuplicateHumans: true,
+          noSubtitlesOrTextOverlays: true,
+          stationaryPostureAndPositionPreserved: true,
+          defects: ['Character mouth opens as if talking during off-screen VO.'],
+          repairPromptDelta: 'Keep lips gently sealed and jaw relaxed.',
+          score: 50,
+          confidence: 0.92,
+        }),
+      });
+      const geminiOnlyGate = new VisualQAGate({
+        provider: 'gemini',
+        apiKey: 'test-key',
+        useDecisionGate: false,
+      });
+      const res = await geminiOnlyGate.inspectVideoClipFrames([img], {
+        shotId: 'shot_038',
+        shotType: 'CU',
+        hasDialogue: false,
+        expectedCharacters: [{ id: 'HASSAN_CALLAHAN', screenSide: 'center', posture: 'standing' }],
+      });
+      const sysPrompt = String(mockGenerateContent.mock.calls[0][0].config.systemInstruction);
+      expect(sysPrompt).toContain('Active On-Screen Speaker: NONE');
+      expect(sysPrompt).toContain('ZERO on-screen speakers');
+      expect(res.silentListenerMouthClosed).toBe(false);
+      expect(res.passed).toBe(false);
+    });
   });
 });

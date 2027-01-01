@@ -62,6 +62,7 @@ Clearly describe ambient sound, music, speech, or singing.
 
 * Place spoken dialogue in **quotation marks**
 * Specify language and accent if needed
+* **LTX-2.5 Gemini TTS Inline Vocal & Pause Tags**: For LTX-2.5, preserve official Gemini TTS inline angle-bracket vocal burst tags (e.g., `<sigh>`, `<breath>`, `<gasp>`, `<chuckle>`, `<throat-clearing>`) verbatim inside the quoted dialogue so the native audio track performs expressive vocalizations. Translate `<short pause>` and `<long pause>` to `...` (on single-speaker lines; `, ` on multi-character lines) because LTX-2.5 speaks angle-bracket pause tag words aloud. Never move or copy inline tags into visual action descriptions.
 
 ---
 

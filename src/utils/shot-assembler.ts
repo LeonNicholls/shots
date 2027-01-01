@@ -75,10 +75,12 @@ export interface FoleyCueOption {
   volume?: number;
 }
 
+export type VoiceFilterMode = 'none' | 'speakerphone' | 'radio' | 'telephone' | 'off_room';
+
 export interface ShotAssemblyOptions {
   outputPath: string;
   voiceAudioPath?: string;
-  voiceFilter?: 'none' | 'speakerphone';
+  voiceFilter?: VoiceFilterMode;
   dialogueOffsetSec?: number;
   ambientAudioPath?: string;
   foleyAudioPaths?: FoleyCueOption[];
@@ -566,19 +568,50 @@ export class ShotAssembler {
     const filters: string[] = [];
     const amixInputs: string[] = [];
 
-    // 1. Add Voice Input (with optional start offset delay and acoustic filter)
+    // 1. Add Voice Input (with optional start offset delay and diegetic acoustic filter)
     if (options.voiceAudioPath) {
+      const voiceIdx = currentInputIdx;
       inputArgs.push('-i', path.resolve(options.voiceAudioPath));
+      currentInputIdx++;
       const delayMs = options.dialogueOffsetSec && options.dialogueOffsetSec > 0
         ? Math.round(options.dialogueOffsetSec * 1000)
         : 0;
       const delayFilter = delayMs > 0 ? `,adelay=${delayMs}|${delayMs}` : '';
-      const acousticFilter = options.voiceFilter === 'speakerphone'
-        ? ',highpass=f=300:poles=2,lowpass=f=3400:poles=2,acompressor=threshold=-18dB:ratio=3:attack=5:release=50:makeup=2'
-        : '';
-      filters.push(`[${currentInputIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo${acousticFilter}${delayFilter},volume=1.5[voice]`);
+
+      if (options.voiceFilter === 'radio') {
+        const hissIdx = currentInputIdx;
+        inputArgs.push('-f', 'lavfi', '-i', 'anoisesrc=color=pink:sample_rate=48000:amplitude=0.012');
+        currentInputIdx++;
+        const pttIdx = currentInputIdx;
+        inputArgs.push('-f', 'lavfi', '-i', 'anoisesrc=color=white:d=0.07:sample_rate=48000:amplitude=0.18');
+        currentInputIdx++;
+
+        filters.push(
+          `[${voiceIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,highpass=f=480:poles=2,lowpass=f=2500:poles=2,equalizer=f=1600:width_type=o:width=1.1:g=5,acompressor=threshold=-20dB:ratio=4:attack=3:release=40:makeup=3,asoftclip=type=tanh:threshold=0.75${delayFilter},volume=0.95[voice_core]`
+        );
+        filters.push(
+          `[${hissIdx}:a]aformat=sample_fmts=fltp:channel_layouts=stereo,highpass=f=600:poles=2,lowpass=f=2400:poles=2,volume=0.35[radio_hiss]`
+        );
+        filters.push(
+          `[${pttIdx}:a]aformat=sample_fmts=fltp:channel_layouts=stereo,highpass=f=900:poles=2,lowpass=f=2800:poles=2,afade=t=out:st=0.02:d=0.05${delayFilter},volume=0.35[radio_ptt]`
+        );
+        filters.push('[voice_core][radio_hiss][radio_ptt]amix=inputs=3:duration=first:normalize=0[voice]');
+      } else {
+        let acousticFilter = '';
+        let voiceVol = 1.5;
+        if (options.voiceFilter === 'speakerphone') {
+          acousticFilter = ',highpass=f=300:poles=2,lowpass=f=3400:poles=2,acompressor=threshold=-18dB:ratio=3:attack=5:release=50:makeup=2';
+          voiceVol = 1.1;
+        } else if (options.voiceFilter === 'telephone') {
+          acousticFilter = ',highpass=f=420:poles=2,lowpass=f=2900:poles=2,equalizer=f=1450:width_type=o:width=1.2:g=4,acompressor=threshold=-18dB:ratio=3.5:attack=4:release=45:makeup=2';
+          voiceVol = 0.95;
+        } else if (options.voiceFilter === 'off_room') {
+          acousticFilter = ',highpass=f=120:poles=1,lowpass=f=1350:poles=2,aecho=0.8:0.7:28|52:0.28|0.16';
+          voiceVol = 0.85;
+        }
+        filters.push(`[${voiceIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo${acousticFilter}${delayFilter},volume=${voiceVol}[voice]`);
+      }
       amixInputs.push('[voice]');
-      currentInputIdx++;
     }
 
     // 2. Add Ambient / Room Tone Input

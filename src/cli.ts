@@ -3253,6 +3253,15 @@ addSeriesVaultOptions(
       false,
     )
     .option(
+      "--tag-mode <mode>",
+      "Gemini TTS inline vocal/pause tagging mode for Omni/LTX 2.5 dialogue (auto, llm, heuristic, none)",
+      "auto",
+    )
+    .option(
+      "--table-read <path>",
+      "Path to an existing *_table_read.json file or directory to reuse inline dialogue tags and delivery style",
+    )
+    .option(
       "--no-auto-trim",
       "Disable automatic silence-detection trimming on voice-converted dialogue video clips",
     )
@@ -3301,6 +3310,13 @@ addSeriesVaultOptions(
         options.cutawayVideoModel) as VideoModel | undefined;
       const videoResolution = (options.videoResolution ||
         "720p") as VideoResolution;
+      const tagModeRaw = String(options.tagMode || "auto").trim().toLowerCase();
+      if (!["auto", "llm", "heuristic", "none"].includes(tagModeRaw)) {
+        throw new Error(
+          `Invalid --tag-mode "${options.tagMode}". Expected "auto", "llm", "heuristic", or "none".`,
+        );
+      }
+      const tagMode = tagModeRaw as "auto" | "llm" | "heuristic" | "none";
       const lensPassRaw = String(options.lensPass || "none").trim();
       if (!isValidLensPassPreset(lensPassRaw)) {
         throw new Error(
@@ -3330,7 +3346,7 @@ addSeriesVaultOptions(
         decisionModel: options.decisionModel,
         skipWorkhorse: true,
         skipThinking: true,
-        skipFast: options.optimizePrompts === false,
+        skipFast: options.optimizePrompts === false && tagMode !== "llm",
         skipQa: options.qa === false,
         needsGeminiMedia: needsGeminiVideo,
       });
@@ -3407,6 +3423,8 @@ addSeriesVaultOptions(
           decisionModel: llmBundle.decisionModel,
           useTts: options.useTts,
           useVc: options.useVc,
+          tagMode,
+          ...(options.tableRead ? { tableReadPath: options.tableRead } : {}),
           autoTrim: options.autoTrim !== false,
           minPriority: options.priority as
             | "must"
@@ -3430,6 +3448,8 @@ addSeriesVaultOptions(
         lensPass,
         previzVideo: Boolean(options.previzVideo),
         assembleMovie: options.assembleMovie,
+        tagMode,
+        ...(options.tableRead ? { tableReadPath: options.tableRead } : {}),
       };
 
       if (
@@ -3449,6 +3469,7 @@ addSeriesVaultOptions(
           data: {
             final_movie_path: detailed.finalMoviePath,
             assembled_shots: detailed.assembledShots,
+            tag_mode: detailed.tagMode ?? tagMode,
           },
           failed_shots: detailed.failedShots.map((f) => ({
             shot_id: f.shot_id,
@@ -4332,6 +4353,15 @@ addSeriesVaultOptions(
       false,
     )
     .option("--comfy-url <url>", "ComfyUI URL", "http://localhost:8188")
+    .option(
+      "--tag-mode <mode>",
+      "Gemini TTS inline vocal/pause tagging mode for Omni/LTX 2.5 dialogue (auto, llm, heuristic, none)",
+      "auto",
+    )
+    .option(
+      "--table-read <path>",
+      "Path to an existing *_table_read.json file or directory to reuse inline dialogue tags and delivery style",
+    )
     .option("--no-optimize-prompts", "Disable prompt optimization")
     .option(
       "--provider <provider>",
@@ -4357,6 +4387,13 @@ addSeriesVaultOptions(
         options.cutawayVideoModel) as VideoModel | undefined;
       const videoResolution = (options.videoResolution ||
         "720p") as VideoResolution;
+      const tagModeRaw = String(options.tagMode || "auto").trim().toLowerCase();
+      if (!["auto", "llm", "heuristic", "none"].includes(tagModeRaw)) {
+        throw new Error(
+          `Invalid --tag-mode "${options.tagMode}". Expected "auto", "llm", "heuristic", or "none".`,
+        );
+      }
+      const tagMode = tagModeRaw as "auto" | "llm" | "heuristic" | "none";
       const lensPassRaw = String(options.lensPass || "none").trim();
       if (!isValidLensPassPreset(lensPassRaw)) {
         throw new Error(
@@ -4382,7 +4419,7 @@ addSeriesVaultOptions(
         optimizerProvider: options.optimizerProvider,
         skipWorkhorse: true,
         skipThinking: true,
-        skipFast: options.optimizePrompts === false,
+        skipFast: options.optimizePrompts === false && tagMode !== "llm",
         skipQa: true,
         needsGeminiMedia: needsGeminiVideo,
       });
@@ -4425,6 +4462,8 @@ addSeriesVaultOptions(
           exportPrevizVideo: Boolean(options.previzVideo),
           comfyUrl: options.comfyUrl,
           optimizePrompts: options.optimizePrompts !== false,
+          tagMode,
+          ...(options.tableRead ? { tableReadPath: options.tableRead } : {}),
           llmProviderName: llmBundle.llmProviderName,
           model: llmBundle.model,
           fastProviderName: llmBundle.fastProviderName,
@@ -4444,6 +4483,8 @@ addSeriesVaultOptions(
           : {}),
         upscaleStage,
         previzVideo: Boolean(options.previzVideo),
+        tagMode,
+        ...(options.tableRead ? { tableReadPath: options.tableRead } : {}),
       });
       const allFailed =
         res.failed_shots.length > 0 && res.generated_shots.length === 0;
@@ -4584,6 +4625,10 @@ directorCmd
     "--no-assemble-movie",
     "Skip full-movie final_movie.mp4 concatenation when assembling single shots",
   )
+  .option(
+    "--no-auto-trim",
+    "Disable speech-bounds auto-trimming fallback when audio_meta.json is missing",
+  )
   .option("--json", "Emit structured JSON output on stdout", false)
   .action(async (options) => {
     await runDirectorCliAction(
@@ -4608,6 +4653,7 @@ directorCmd
             outputDir: options.output,
             movieId: options.movieId,
             skipAmbient: options.skipAmbient,
+            autoTrim: options.autoTrim !== false,
             lensPass,
             comfyUrl: options.comfyUrl,
             upscaleStage: "final",
@@ -4625,6 +4671,7 @@ directorCmd
           shotId: options.shot || options.shots,
           assembleMovie: options.assembleMovie,
           skipAmbient: options.skipAmbient,
+          autoTrim: options.autoTrim !== false,
           lensPass,
           upscaleStage: "final",
           finalUpscale: videoUpscaleConfig.videoUpscale,

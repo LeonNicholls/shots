@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ComfyClient } from '../../utils/comfy-client';
-import { recordComfyWorkflow } from '../../utils/comfy-workflow-tracker';
+import { getComfyWorkflowState, recordComfyWorkflow } from '../../utils/comfy-workflow-tracker';
 import { AudioProvider } from '../../types/providers';
 import { MMAudioProvider } from './mmaudio-provider';
 
@@ -40,13 +40,30 @@ export class ComfyAudioProvider implements AudioProvider {
   }
 
   /**
+   * Unloads resident non-audio ComfyUI models (e.g. LTX 2.5 transformer/VAEs) before queueing
+   * Chatterbox VC or Kokoro TTS so custom audio nodes allocating directly on CUDA do not collide
+   * with DynamicVRAM video weights.
+   */
+  private async prepareVramForAudioWorkflow(): Promise<void> {
+    const prev = getComfyWorkflowState(this.baseUrl);
+    if (
+      prev &&
+      prev.tag !== 'comfy-audio' &&
+      typeof (this.client as any).reboot === 'function'
+    ) {
+      await this.client.reboot();
+    }
+    recordComfyWorkflow(this.baseUrl, 'comfy-audio', true);
+  }
+
+  /**
    * Converts the voice in a video to match a target voice file.
    * @param videoPath The path to the source video with dialog.
    * @param targetVoicePath The path to the target voice audio file.
    * @returns A promise that resolves to the path of the converted audio file.
    */
   async convertVoice(videoPath: string, targetVoicePath: string): Promise<string> {
-    recordComfyWorkflow(this.baseUrl, 'comfy-audio', true);
+    await this.prepareVramForAudioWorkflow();
     // 1. Upload the video and target voice to ComfyUI
     const videoFilename = `ref_video_${Date.now()}${path.extname(videoPath)}`;
     const voiceFilename = `target_voice_${Date.now()}${path.extname(targetVoicePath)}`;
@@ -114,7 +131,7 @@ export class ComfyAudioProvider implements AudioProvider {
    * @returns A promise that resolves to the path of the converted audio file.
    */
   async convertAudioVoice(sourceAudioPath: string, targetVoicePath: string): Promise<string> {
-    recordComfyWorkflow(this.baseUrl, 'comfy-audio', true);
+    await this.prepareVramForAudioWorkflow();
     const sourceAudioFilename = `ref_audio_${Date.now()}${path.extname(sourceAudioPath) || '.wav'}`;
     const voiceFilename = `target_voice_${Date.now()}${path.extname(targetVoicePath) || '.wav'}`;
 
@@ -213,7 +230,7 @@ export class ComfyAudioProvider implements AudioProvider {
    * Generates audio for a single text string via the Kokoro TTS ComfyUI workflow.
    */
   private async generateSpeechSingle(text: string, voiceRefWav: string): Promise<string> {
-    recordComfyWorkflow(this.baseUrl, 'comfy-audio', true);
+    await this.prepareVramForAudioWorkflow();
     // 1. Load Workflow
     const workflowPath = path.resolve('comfy/text_to_speech.json');
     const workflow = JSON.parse(await fs.readFile(workflowPath, 'utf-8'));

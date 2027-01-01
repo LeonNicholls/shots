@@ -1657,6 +1657,9 @@ options?: GenerateStyleOptions,
               outputDir: path.join(turnsDir, "mid"),
               continuityReference: undefined,
               fallbackContinuityReference: shotLocationRefBuf || styledBuf,
+              ...(shotLocationRefBuf
+                ? { locationStyleReference: shotLocationRefBuf }
+                : {}),
               propReferences: stageCtx.propBuffers,
               characterProfileReferences: stageCtx.characterProfileBuffers,
               ...(cinematographyLock ? { cinematographyLock } : {}),
@@ -1753,6 +1756,9 @@ options?: GenerateStyleOptions,
               continuityReference: undefined,
               fallbackContinuityReference:
                 shotLocationRefBuf || styledMidBuf || styledBuf,
+              ...(shotLocationRefBuf
+                ? { locationStyleReference: shotLocationRefBuf }
+                : {}),
               propReferences: stageCtx.propBuffers,
               characterProfileReferences: stageCtx.characterProfileBuffers,
               ...(cinematographyLock ? { cinematographyLock } : {}),
@@ -2915,6 +2921,9 @@ async function runBatchStyleWaves(stageCtx: DirectorStageContext, params: {
               continuityReference: undefined,
               fallbackContinuityReference:
                 ctx.shotLocationRefBuf || ctx.styledBuf,
+              ...(ctx.shotLocationRefBuf
+                ? { locationStyleReference: ctx.shotLocationRefBuf }
+                : {}),
               propReferences: stageCtx.propBuffers,
               characterProfileReferences: stageCtx.characterProfileBuffers,
               ...(cinematographyLock ? { cinematographyLock } : {}),
@@ -3023,6 +3032,9 @@ async function runBatchStyleWaves(stageCtx: DirectorStageContext, params: {
               continuityReference: undefined,
               fallbackContinuityReference:
                 ctx.shotLocationRefBuf || ctx.styledMidBuf || ctx.styledBuf,
+              ...(ctx.shotLocationRefBuf
+                ? { locationStyleReference: ctx.shotLocationRefBuf }
+                : {}),
               propReferences: stageCtx.propBuffers,
               characterProfileReferences: stageCtx.characterProfileBuffers,
               ...(cinematographyLock ? { cinematographyLock } : {}),

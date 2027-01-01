@@ -1,0 +1,236 @@
+[INFO] Using RAM pressure cache.
+[INFO] ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.
+[INFO] Starting server
+
+[INFO] To see the GUI go to: http://127.0.0.1:8188
+FETCH ComfyRegistry Data [DONE]
+[INFO] [ComfyUI-Manager] default cache updated: https://api.comfy.org/nodes
+FETCH DATA from: https://raw.githubusercontent.com/ltdrdata/ComfyUI-Manager/main/custom-node-list.json [DONE]
+[INFO] [ComfyUI-Manager] All startup tasks have been completed.
+[WARNING] [DEPRECATION WARNING] Detected import of deprecated legacy API: /scripts/ui.js. This is likely caused by a custom node extension using outdated APIs. Please update your extensions or contact the extension author for an updated version.
+[WARNING] [DEPRECATION WARNING] Detected import of deprecated legacy API: /extensions/core/groupNode.js. This is likely caused by a custom node extension using outdated APIs. Please update your extensions or contact the extension author for an updated version.
+[WARNING] [DEPRECATION WARNING] Detected import of deprecated legacy API: /extensions/core/widgetInputs.js. This is likely caused by a custom node extension using outdated APIs. Please update your extensions or contact the extension author for an updated version.
+[WARNING] [DEPRECATION WARNING] GET /rgthree/common/{file} was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/rgthree/common/{file} instead.
+[WARNING] [DEPRECATION WARNING] GET /rgthree/common/{subdir}/{file} was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/rgthree/common/{subdir}/{file} instead.
+[WARNING] [DEPRECATION WARNING] GET /rgthree/config.js was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/rgthree/config.js instead.
+[WARNING] [DEPRECATION WARNING] GET /rgthree/comfyui/{subdir}/{file} was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/rgthree/comfyui/{subdir}/{file} instead.
+[WARNING] [DEPRECATION WARNING] GET /rgthree/logo_markup.svg was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/rgthree/logo_markup.svg instead.
+[WARNING] [DEPRECATION WARNING] GET /rgthree/api/incompatible-extensions was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/rgthree/api/incompatible-extensions instead.
+[WARNING] [DEPRECATION WARNING] Detected import of deprecated legacy API: /scripts/ui/components/button.js. This is likely caused by a custom node extension using outdated APIs. Please update your extensions or contact the extension author for an updated version.
+[WARNING] [DEPRECATION WARNING] POST /reslyf/settings was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/reslyf/settings instead.
+[RES4LYF] Disabled debug logging
+[RES4LYF] Enabled colored log tags
+[WARNING] [DEPRECATION WARNING] Detected import of deprecated legacy API: /scripts/ui/components/buttonGroup.js. This is likely caused by a custom node extension using outdated APIs. Please update your extensions or contact the extension author for an updated version.
+[WARNING] [DEPRECATION WARNING] GET /manager/startup_alerts was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/manager/startup_alerts instead.
+[INFO] got prompt
+[INFO] Found quantization metadata version 1
+[INFO] Using MixedPrecisionOps for text encoder
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/text_encoders/qwen3.5_9b_int8_convrot.safetensors']
+[INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[INFO] Requested to load Qwen35TEModel_
+[INFO] Model Qwen35TEModel_ prepared for dynamic VRAM loading. 9295MB Staged. 0 patches attached. Force pre-loaded 222 weights: 822 KB.
+[INFO] Requested to load KVCacheModel
+[INFO] Model KVCacheModel prepared for dynamic VRAM loading. 361MB Staged. 0 patches attached.
+Generating tokens:  93%|███████████████████████████████████████████████████████████████████████████████████████████████████████▏       | 238/256 [00:01<00:00, 133.37it/s]
+[INFO] Comfy model compiler graph breaks: 3, rogues: 0
+[INFO] Prompt executed in 7.39 seconds
+[WARNING] [DEPRECATION WARNING] POST /free was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/free instead.
+[INFO] Using RAM pressure cache.
+[WARNING] [DEPRECATION WARNING] POST /upload/image was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/upload/image instead.
+[WARNING] [DEPRECATION WARNING] POST /prompt was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/prompt instead.
+[INFO] got prompt
+[WARNING] [DEPRECATION WARNING] GET /history/{prompt_id} was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/history/{prompt_id} instead.
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-audio-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-video-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[INFO] Found quantization metadata version 1
+[INFO] Using MixedPrecisionOps for text encoder
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors']
+[INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[INFO] Requested to load LTXAVTEModel_
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Found quantization metadata version 1
+[INFO] Detected mixed precision quantization
+[INFO] Using mixed precision operations
+[INFO] Native ops: convrot_w4a4, w3a8_int8, float8_e4m3fn, w6a8_int8, w5a8_int8, asym_w4a8_int8, int8_tensorwise, float8_e5m2 , emulated ops: nvfp4, mxfp8
+[INFO] model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[INFO] model_type FLUX
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors']
+[INFO] Requested to load LTXAV
+[INFO] Model LTXAV prepared for dynamic VRAM loading. 20484MB Staged. 0 patches attached. Force pre-loaded 608 weights: 3303 KB.
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:08<00:00,  1.06s/it]
+[INFO] Comfy model compiler graph breaks: 0, rogues: 0
+[INFO] Requested to load AudioVAE
+[INFO] loaded completely;  693.46 MB loaded, full load: True
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Prompt executed in 412.99 seconds
+[WARNING] [DEPRECATION WARNING] GET /view was called without the /api prefix. Unprefixed API routes are deprecated and will be removed; use /api/view instead.
+[INFO] Using RAM pressure cache.
+[INFO] got prompt
+[INFO] HTTP Request: HEAD https://huggingface.co/ResembleAI/chatterbox/resolve/main/s3gen.pt "HTTP/1.1 302 Found"
+[INFO] HTTP Request: HEAD https://huggingface.co/ResembleAI/chatterbox/resolve/main/conds.pt "HTTP/1.1 302 Found"
+/home/leon/comfy_env/lib/python3.12/site-packages/diffusers/models/lora.py:391: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+[INFO] input frame rate=25
+[INFO] Prompt executed in 2.63 seconds
+[INFO] Using RAM pressure cache.
+[INFO] Using RAM pressure cache.
+[INFO] got prompt
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-audio-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-video-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[INFO] Found quantization metadata version 1
+[INFO] Using MixedPrecisionOps for text encoder
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors']
+[INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[INFO] Requested to load LTXAVTEModel_
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Found quantization metadata version 1
+[INFO] Detected mixed precision quantization
+[INFO] Using mixed precision operations
+[INFO] Native ops: convrot_w4a4, w3a8_int8, float8_e4m3fn, w6a8_int8, w5a8_int8, asym_w4a8_int8, int8_tensorwise, float8_e5m2 , emulated ops: nvfp4, mxfp8
+[INFO] model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[INFO] model_type FLUX
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors']
+[INFO] Requested to load LTXAV
+[INFO] Model LTXAV prepared for dynamic VRAM loading. 20484MB Staged. 0 patches attached. Force pre-loaded 608 weights: 3303 KB.
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [01:03<00:00,  7.91s/it]
+[INFO] Comfy model compiler graph breaks: 0, rogues: 0
+[INFO] Requested to load AudioVAE
+[INFO] loaded completely;  693.46 MB loaded, full load: True
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Prompt executed in 370.78 seconds
+[INFO] got prompt
+[INFO] Using RAM pressure cache.
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-audio-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-video-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[INFO] Found quantization metadata version 1
+[INFO] Using MixedPrecisionOps for text encoder
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors']
+[INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[INFO] Requested to load LTXAVTEModel_
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Found quantization metadata version 1
+[INFO] Detected mixed precision quantization
+[INFO] Using mixed precision operations
+[INFO] Native ops: convrot_w4a4, w3a8_int8, float8_e4m3fn, w6a8_int8, w5a8_int8, asym_w4a8_int8, int8_tensorwise, float8_e5m2 , emulated ops: nvfp4, mxfp8
+[INFO] model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[INFO] model_type FLUX
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors']
+[INFO] Requested to load LTXAV
+[INFO] Model LTXAV prepared for dynamic VRAM loading. 20484MB Staged. 0 patches attached. Force pre-loaded 608 weights: 3303 KB.
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [01:00<00:00,  7.59s/it]
+[INFO] Comfy model compiler graph breaks: 0, rogues: 0
+[INFO] Requested to load AudioVAE
+[INFO] loaded completely;  693.46 MB loaded, full load: True
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Prompt executed in 362.42 seconds
+[INFO] Using RAM pressure cache.
+[INFO] got prompt
+[INFO] HTTP Request: HEAD https://huggingface.co/ResembleAI/chatterbox/resolve/main/s3gen.pt "HTTP/1.1 302 Found"
+[INFO] HTTP Request: HEAD https://huggingface.co/ResembleAI/chatterbox/resolve/main/conds.pt "HTTP/1.1 302 Found"
+/home/leon/comfy_env/lib/python3.12/site-packages/diffusers/models/lora.py:391: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+[INFO] input frame rate=25
+[WARNING] Reference mel length is not equal to 2 * reference token length.
+
+[INFO] Prompt executed in 2.88 seconds
+[INFO] Using RAM pressure cache.
+[INFO] got prompt
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-audio-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-video-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[INFO] Found quantization metadata version 1
+[INFO] Using MixedPrecisionOps for text encoder
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors']
+[INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[INFO] Requested to load LTXAVTEModel_
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Found quantization metadata version 1
+[INFO] Detected mixed precision quantization
+[INFO] Using mixed precision operations
+[INFO] Native ops: convrot_w4a4, w3a8_int8, float8_e4m3fn, w6a8_int8, w5a8_int8, asym_w4a8_int8, int8_tensorwise, float8_e5m2 , emulated ops: nvfp4, mxfp8
+[INFO] model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[INFO] model_type FLUX
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors']
+[INFO] Requested to load LTXAV
+[INFO] Model LTXAV prepared for dynamic VRAM loading. 20484MB Staged. 0 patches attached. Force pre-loaded 608 weights: 3303 KB.
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:24<00:00,  3.06s/it]
+[INFO] Comfy model compiler graph breaks: 0, rogues: 0
+[INFO] Requested to load AudioVAE
+[INFO] loaded completely;  693.46 MB loaded, full load: True
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Prompt executed in 287.52 seconds
+[INFO] Using RAM pressure cache.
+[INFO] got prompt
+[INFO] HTTP Request: HEAD https://huggingface.co/ResembleAI/chatterbox/resolve/main/s3gen.pt "HTTP/1.1 302 Found"
+[INFO] HTTP Request: HEAD https://huggingface.co/ResembleAI/chatterbox/resolve/main/conds.pt "HTTP/1.1 302 Found"
+/home/leon/comfy_env/lib/python3.12/site-packages/diffusers/models/lora.py:391: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+[INFO] input frame rate=25
+[WARNING] Reference mel length is not equal to 2 * reference token length.
+
+[INFO] Prompt executed in 2.32 seconds
+[INFO] Using RAM pressure cache.
+[INFO] Using RAM pressure cache.
+[INFO] got prompt
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-audio-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/vae/ltx-2.5-video-vae-bf16.safetensors']
+[INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.bfloat16
+[INFO] Found quantization metadata version 1
+[INFO] Using MixedPrecisionOps for text encoder
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors']
+[INFO] CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[INFO] Requested to load LTXAVTEModel_
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Model LTXAVTEModel_ prepared for dynamic VRAM loading. 14612MB Staged. 0 patches attached. Force pre-loaded 293 weights: 1535 KB.
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Found quantization metadata version 1
+[INFO] Detected mixed precision quantization
+[INFO] Using mixed precision operations
+[INFO] Native ops: convrot_w4a4, w3a8_int8, float8_e4m3fn, w6a8_int8, w5a8_int8, asym_w4a8_int8, int8_tensorwise, float8_e5m2 , emulated ops: nvfp4, mxfp8
+[INFO] model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[INFO] model_type FLUX
+[INFO] Model storage policy: fast_disk=False paths=['/run/media/leon/newlarge/ComfyUI/models/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors']
+[INFO] Requested to load LTXAV
+[INFO] Model LTXAV prepared for dynamic VRAM loading. 20484MB Staged. 0 patches attached. Force pre-loaded 608 weights: 3303 KB.
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:37<00:00,  4.65s/it]
+[INFO] Comfy model compiler graph breaks: 0, rogues: 0
+[INFO] Requested to load AudioVAE
+[INFO] loaded completely;  693.46 MB loaded, full load: True
+[INFO] Requested to load CausalDiffusionVAE
+[INFO] loaded completely;  1403.92 MB loaded, full load: True
+[INFO] Prompt executed in 298.81 seconds
+[INFO] Using RAM pressure cache.
+[INFO] got prompt
+[INFO] HTTP Request: HEAD https://huggingface.co/ResembleAI/chatterbox/resolve/main/s3gen.pt "HTTP/1.1 302 Found"
+[INFO] HTTP Request: HEAD https://huggingface.co/ResembleAI/chatterbox/resolve/main/conds.pt "HTTP/1.1 302 Found"
+/home/leon/comfy_env/lib/python3.12/site-packages/diffusers/models/lora.py:391: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+[INFO] input frame rate=25
+[WARNING] Reference mel length is not equal to 2 * reference token length.
+
+[INFO] Prompt executed in 2.41 seconds

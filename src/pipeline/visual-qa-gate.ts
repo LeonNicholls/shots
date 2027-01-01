@@ -419,6 +419,7 @@ export class VisualQAGate {
   private ollamaApiKey?: string;
   private ollamaNoThinkModels = new Set<string>();
   private ollamaLevelThinkModels = new Set<string>();
+  private ollamaInvokedSinceUnload = false;
   private warmGeminiPrefixWrites = new Map<string, number>();
 
   constructor(options: VisualQAGateOptions = {}) {
@@ -596,6 +597,9 @@ export class VisualQAGate {
               : {}),
           };
           try {
+            if (!isDirectCloud) {
+              this.ollamaInvokedSinceUnload = true;
+            }
             return await client.chat(payload as any);
           } catch (err) {
             if (
@@ -624,6 +628,34 @@ export class VisualQAGate {
         label: `visual-qa:${this.modelName}`,
       },
     );
+  }
+
+  /**
+   * Unloads a local Ollama vision QA model from GPU VRAM (`keep_alive: 0`) if it was invoked
+   * since the last unload. Safe no-op for Gemini QA and Ollama Cloud models.
+   */
+  public async unloadIfUsed(): Promise<void> {
+    if (!this.ollamaInvokedSinceUnload) {
+      return;
+    }
+    this.ollamaInvokedSinceUnload = false;
+    const { client, wireModel, isCloud } = createOllamaClient(this.modelName, {
+      host: this.ollamaHost,
+      cloudHost: this.ollamaCloudHost,
+      apiKey: this.ollamaApiKey,
+    });
+    if (isCloud) {
+      return;
+    }
+    try {
+      await client.chat({
+        model: wireModel,
+        messages: [],
+        keep_alive: 0,
+      });
+    } catch {
+      // Best-effort VRAM flush
+    }
   }
 
   /**
@@ -2553,10 +2585,14 @@ Respond strictly with JSON containing:
         : isWideFraming
           ? `Expected Eyeline / Gaze Direction: Characters should orient toward their conversation partner across the room. NOTE FOR WIDE / MEDIUM-WIDE FRAMING (${context.shotType}): If a distant or seated character at the head of a table already faces generally down the table in frame_0_reference, maintaining that same frame_0_reference head/torso seating orientation while speaking is ACCEPTABLE and must NOT be flagged as a fourth-wall break unless they break their scene posture to stare into the lens.`
           : "Expected Eyeline / Gaze Direction: Characters must look at their conversation partner, NEVER directly into the camera lens at the viewer.";
+    const isAllSilentListeners =
+      expectedCount >= 1 && !context.hasDialogue && !context.speakerId;
     const listenerRule =
       expectedCount > 1 && context.speakerId
         ? `Active Speaker: ${context.speakerId}. All other visible characters MUST keep their mouths/jaws closed as silent listeners.`
-        : "";
+        : isAllSilentListeners
+          ? "Active On-Screen Speaker: NONE (0 on-screen speakers — silent / off-screen VO shot). ALL visible character(s) MUST keep their mouths, lips, and jaws completely closed across every sampled frame."
+          : "";
     const stationaryIds =
       context.stationaryCharacterIds &&
       context.stationaryCharacterIds.length > 0
@@ -2585,7 +2621,11 @@ ${listenerRule}${stationaryRule}${movingRule}
 
 CRITICAL VIDEO INVARIANTS:
 1. noFourthWallBreak: Do the characters maintain an off-axis narrative eyeline toward their conversation partner without turning their head and pupils to stare directly into the camera lens at the viewer? (Must be true; on wide/medium-wide shots where a distant character sits at the head of a table facing down the table in frame_0_reference, preserving that frame_0_reference orientation is true)
-2. silentListenerMouthClosed: If 2+ characters are present and an active speaker is specified (${context.speakerId || "none"}), do silent listener(s) keep their mouth and jaw closed instead of speaking or mouthing dialogue? (Must be true)
+2. silentListenerMouthClosed: ${
+      isAllSilentListeners
+        ? "There are ZERO on-screen speakers in this shot (silent / off-screen VO shot). Do ALL visible character(s) keep their mouths, lips, and jaws closed across every sampled frame instead of opening their mouth or showing visible teeth/talking articulation? (Must be true — if any visible character opens their mouth as if talking in any sampled frame, set silentListenerMouthClosed = false and passed = false)"
+        : `If 2+ characters are present and an active speaker is specified (${context.speakerId || "none"}), do silent listener(s) keep their mouth and jaw closed instead of speaking or mouthing dialogue? (Must be true)`
+    }
 3. noDuplicateHumans: ${
       isLimbInsert
         ? `This is a macro prop + interacting-limb INSERT (expectedCount = 0 full bodies/faces; interacting limb(s) ONLY: ${interactingIds.join(", ")}). Frame 1 intentionally shows ONLY the listed character's hand/fingers/forearm/sleeve or boot interacting with the prop — do NOT flag the intentional Frame 1 interacting limb(s) as a defect. Set noDuplicateHumans = false ONLY if a face, head, neck, torso, full-body human figure, or an unrequested extra/duplicate hand/limb not present in frame_0_reference enters or spawns in the frame.`
@@ -2597,7 +2637,7 @@ CRITICAL VIDEO INVARIANTS:
 5. stationaryPostureAndPositionPreserved: Do stationary characters (${stationaryIds.length > 0 ? stationaryIds.join(", ") : "all seated or stationary standing characters"}) maintain their exact starting posture, floor position, and full-frame camera scale from frame_0_reference without walking across the room, standing up from a chair, or dissolving into a split-screen / superimposed close-up face overlay?${movingIds.length > 0 ? ` (Note: ${movingIds.join(", ")} is an active walking character and IS expected to walk across the floor toward final_frame_reference; only evaluate floor-position lock on ${stationaryIds.length > 0 ? stationaryIds.join(", ") : "non-moving characters"})` : ""} (Must be true — if a stationary character walks away from their starting spot, stands up from a seated posture, or shifts into a split-screen / foreground close-up overlay, set stationaryPostureAndPositionPreserved = false)
 
 If any invariant is false, set passed = false, list the specific defect(s) in "defects", and provide a concise "repairPromptDelta" instruction to append to the video prompt on retry.
-IMPORTANT: Because distilled video diffusion models run at CFG=1 (positive-prompt only), NEVER include negative trigger words like "subtitles", "captions", "text overlays", "typography", "walking", "pacing", "close-up", or "split-screen" inside "repairPromptDelta", and NEVER instruct a character to change their orientation to "in profile" if they are in three-quarter view in frame_0_reference — always phrase "repairPromptDelta" in purely positive visual terms preserving the exact unified shot scale and exact torso/head orientation of frame_0_reference (e.g., "Maintain a single unified medium-wide room composition matching frame_0_reference across the entire 16:9 frame. Keep the character anchored in their exact frame_0_reference posture and 3/4 orientation at their starting coordinates with subtle upper-body breathing.").
+IMPORTANT: Because distilled video diffusion models run at CFG=1 (positive-prompt only), NEVER include negative trigger words like "subtitles", "captions", "text overlays", "typography", "walking", "pacing", "close-up", "split-screen", "speaking", "talking", or "mouthing" inside "repairPromptDelta", and NEVER instruct a character to change their orientation to "in profile" if they are in three-quarter view in frame_0_reference — always phrase "repairPromptDelta" in purely positive visual terms preserving the exact unified shot scale, gently sealed lips/relaxed jaw on silent characters, and exact torso/head orientation of frame_0_reference (e.g., "Maintain a single unified medium-wide room composition matching frame_0_reference across the entire 16:9 frame. Keep the character anchored in their exact frame_0_reference posture and 3/4 orientation at their starting coordinates with gently sealed lips, relaxed jaw, and subtle upper-body breathing.").
 
 SCORING & SEVERITY RULES:
 - Return "score" strictly as an integer from 0 to 100 (e.g., 95 for a clean pass, 50-75 for a single defect, 0-45 for severe or multiple defects; NEVER return a 0.0-1.0 float and NEVER return 100 when passed is false).
@@ -2669,7 +2709,9 @@ Respond strictly in JSON with keys:
             instructions:
               expectedCount > 1 && context.speakerId
                 ? `Active speaker is ${context.speakerId}. Do all silent listeners keep their mouths and jaws closed?`
-                : "Is the frame free of silent listeners erroneously mouthing dialogue?",
+                : isAllSilentListeners
+                  ? "There are ZERO on-screen speakers in this shot. Do all visible characters keep their mouths and lips completely closed across every sampled video frame (never opening their mouth as if talking)?"
+                  : "Is the frame free of silent listeners erroneously mouthing dialogue?",
           },
           noDuplicateHumans: {
             type: "noul",

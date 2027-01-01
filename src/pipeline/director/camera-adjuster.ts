@@ -191,16 +191,16 @@ export async function adjustDirectorCamera(
   }
   if (options.bindCamera) scriptArgs.push("--bind-camera", options.bindCamera);
   if (options.offsetLocal)
-    scriptArgs.push("--offset-local", options.offsetLocal);
+    scriptArgs.push(`--offset-local=${options.offsetLocal}`);
   if (options.offsetWorld)
-    scriptArgs.push("--offset-world", options.offsetWorld);
+    scriptArgs.push(`--offset-world=${options.offsetWorld}`);
   if (options.setLocation)
-    scriptArgs.push("--set-location", options.setLocation);
+    scriptArgs.push(`--set-location=${options.setLocation}`);
   if (options.lensMm !== undefined)
     scriptArgs.push("--lens-mm", String(options.lensMm));
   if (options.aimActor) scriptArgs.push("--aim-actor", options.aimActor);
-  if (options.aimPoint) scriptArgs.push("--aim-point", options.aimPoint);
-  if (options.aimOffset) scriptArgs.push("--aim-offset", options.aimOffset);
+  if (options.aimPoint) scriptArgs.push(`--aim-point=${options.aimPoint}`);
+  if (options.aimOffset) scriptArgs.push(`--aim-offset=${options.aimOffset}`);
   if (options.saveAs) scriptArgs.push("--save-as", path.resolve(options.saveAs));
   if (options.allowSourceEdit) scriptArgs.push("--allow-source-edit");
 

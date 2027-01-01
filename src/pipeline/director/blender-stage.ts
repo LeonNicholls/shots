@@ -363,6 +363,9 @@ ctx: DirectorStageContext,
     : path.resolve(outDir, `${stagedSetId}_staged.blend`);
 
   let cmd = `"${blenderPath}" --background "${inputBlendPath}" --python-exit-code 1 --python "${setupScript}" -- --sequence "${sequencePath}" --blend "${inputBlendPath}" --out-dir "${outDir}" --save-as "${saveAsPath}"`;
+  if (options?.setId || allDistinctSetIds.length > 1) {
+    cmd += ` --set-id "${stagedSetId}"`;
+  }
   if (options?.skipPreviewRenders) {
     cmd += ` --skip-preview-renders`;
   }

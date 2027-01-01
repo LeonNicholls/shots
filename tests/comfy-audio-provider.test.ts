@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ComfyAudioProvider } from '../src/pipeline/providers/comfy-audio-provider';
 import { ComfyClient } from '../src/utils/comfy-client';
+import { recordComfyWorkflow, resetComfyWorkflowTracker } from '../src/utils/comfy-workflow-tracker';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -24,6 +25,7 @@ describe('ComfyAudioProvider', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    resetComfyWorkflowTracker();
     provider = new ComfyAudioProvider(config);
     mockClient = (provider as any).client;
   });
@@ -227,6 +229,65 @@ describe('ComfyAudioProvider', () => {
     expect(queuedWorkflow['8']).toBeUndefined();
     expect(queuedWorkflow['9']).toBeUndefined();
     expect(outPath).toContain('vc_output_001.flac');
+
+    readFileSpy.mockRestore();
+    writeFileSpy.mockRestore();
+    mkdirSpy.mockRestore();
+  });
+
+  it('reboots ComfyUI before Chatterbox VC when switching from a non-audio workflow (e.g. ltx-2.5), and skips reboot on consecutive audio runs or fresh state', async () => {
+    const callOrder: string[] = [];
+    mockClient.reboot.mockImplementation(async () => {
+      callOrder.push('reboot');
+    });
+    mockClient.uploadFile.mockResolvedValue({ name: 'uploaded.bin' });
+    mockClient.queuePrompt.mockImplementation(async () => {
+      callOrder.push('queuePrompt');
+      return 'prompt-vc';
+    });
+    mockClient.waitForCompletion.mockResolvedValue(true);
+    mockClient.getHistory.mockResolvedValue({
+      outputs: { '6': { audio: [{ filename: 'vc_out.mp3' }] } },
+    });
+    mockClient.getFile.mockResolvedValue(Buffer.from('audio-bytes'));
+
+    const mockWorkflow = {
+      '1': { inputs: { audio: '' } },
+      '2': { inputs: { audio: '' } },
+      '3': { inputs: { reference_voice: ['8', 1], target_voice: ['1', 0] } },
+      '8': { inputs: { video: ['9', 0] } },
+      '9': { inputs: { file: '' } },
+    };
+    const readFileSpy = vi.spyOn(fs, 'readFile').mockImplementation(async (p: any) => {
+      if (String(p).includes('video_to_audio_vc.json')) {
+        return JSON.stringify(mockWorkflow) as any;
+      }
+      return Buffer.from('raw-bytes') as any;
+    });
+    const writeFileSpy = vi.spyOn(fs, 'writeFile').mockResolvedValue(undefined);
+    const mkdirSpy = vi.spyOn(fs, 'mkdir').mockResolvedValue(undefined as any);
+
+    // Fresh tracker state: no reboot
+    await provider.convertVoice('/tmp/a.mp4', '/tmp/ref.wav');
+    expect(mockClient.reboot).not.toHaveBeenCalled();
+
+    // Switching from ltx-2.5 -> convertVoice must reboot BEFORE queuePrompt
+    callOrder.length = 0;
+    recordComfyWorkflow(config.url, 'ltx-2.5', false);
+    await provider.convertVoice('/tmp/b.mp4', '/tmp/ref.wav');
+    expect(mockClient.reboot).toHaveBeenCalledTimes(1);
+    expect(callOrder).toEqual(['reboot', 'queuePrompt']);
+
+    // Consecutive comfy-audio run: no reboot
+    await provider.convertVoice('/tmp/c.mp4', '/tmp/ref.wav');
+    expect(mockClient.reboot).toHaveBeenCalledTimes(1);
+
+    // Switching from ltx-2.5 -> convertAudioVoice must reboot BEFORE queuePrompt
+    callOrder.length = 0;
+    recordComfyWorkflow(config.url, 'ltx-2.5', false);
+    await provider.convertAudioVoice('/tmp/d.mp3', '/tmp/ref.wav');
+    expect(mockClient.reboot).toHaveBeenCalledTimes(2);
+    expect(callOrder).toEqual(['reboot', 'queuePrompt']);
 
     readFileSpy.mockRestore();
     writeFileSpy.mockRestore();

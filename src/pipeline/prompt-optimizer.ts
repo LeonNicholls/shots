@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { LLMProvider } from '../types/providers';
 import { ImageModel, getImageModelId, isQwenImageModel } from '../types/image-model';
 import { VideoModel, isLTX25Model, isMiniMaxH3Model, isVeoModel, isGeminiOmniModel } from '../types/video-model';
+import { extractGeminiSpokenWords, hasGeminiInlineTags } from '../utils/gemini-tts-tagger';
 
 /**
  * Contextual metadata provided alongside generic prompts to aid optimization.
@@ -18,6 +19,8 @@ export interface PromptOptimizationContext {
   speakerId?: string;
   dialogueText?: string;
   dialogueEmotion?: string;
+  dialogueStyle?: string;
+  preserveInlineDialogueTags?: boolean;
   isSpeakerInFrame?: boolean;
   cameraMovement?: string;
   shotType?: string;
@@ -106,14 +109,34 @@ export class PromptOptimizer {
   private enabled: boolean;
   private referencesDir: string;
   private cacheDir?: string;
+  private onBeforeLlmCall?: () => Promise<void>;
+  private llmInvokedSinceUnload = false;
 
   constructor(
     private llmProvider?: LLMProvider,
-    options?: { enabled?: boolean; referencesDir?: string; cacheDir?: string }
+    options?: {
+      enabled?: boolean;
+      referencesDir?: string;
+      cacheDir?: string;
+      onBeforeLlmCall?: () => Promise<void>;
+    }
   ) {
     this.enabled = options?.enabled !== false;
     this.referencesDir = options?.referencesDir || path.join(process.cwd(), 'references');
     this.cacheDir = options?.cacheDir !== undefined ? options.cacheDir : path.join(process.cwd(), 'output', '.cache', 'prompts');
+    this.onBeforeLlmCall = options?.onBeforeLlmCall;
+  }
+
+  /**
+   * Unloads any local LLM weights (e.g. Ollama keep_alive: 0) only if a non-cached LLM call
+   * actually ran since the last unload. Safe no-op on cache hits and cloud LLM providers.
+   */
+  public async unloadIfUsed(): Promise<void> {
+    if (!this.llmInvokedSinceUnload) {
+      return;
+    }
+    this.llmInvokedSinceUnload = false;
+    await this.llmProvider?.unload?.();
   }
 
   /**
@@ -338,7 +361,7 @@ RULES:
     - CINEDANCE V4 SKELETON: Follow the rigid sectioned structure: SCENE CONTEXT (EXACT N CHARACTERS), ACTIVE REFERENCES, LOCATION MAP (GEO SPATIAL LAYOUT), FIRST FRAME AND SPATIAL BLOCKING, FORMAT MODE, OPTICS, CAMERA, ACTION TIMING, PHYSICS, LIGHTING, AUDIO, CHARACTER ACTING & EYE LIFE, POSITIVE CONSTRAINTS.
     - FIRST-FRAME OCCUPANCY LOCK: State directly that frame 1 already contains all required characters in their locked positions. No empty opening frame, no delayed reveals.
     - CAST & IN-FRAME CHARACTERS: Strictly describe ONLY the characters listed in [CAST_FIXED] or visible in the camera reference image. NEVER introduce, hallucinate, or place off-screen characters (e.g. other characters from the screenplay or scene cast who are not in the shot framing) into the background or periphery.
-    - ON-SCREEN DIALOGUE & SPEECH ARTICULATION: When the dialogue speaker is an in-frame visible character (SINGLE QUOTE RULE — NO REPEATED SPEECH), the prompt MUST explicitly describe that character speaking their line on-camera with visible, natural mouth, lip, and jaw movement in synchrony with the spoken words in the AUDIO section. IMMEDIATE SPEECH ONSET AT 0.0s & BRISK CONVERSATIONAL TEMPO (NO INITIAL SILENT HOLD, NO SLOW DRAGGED DELIVERY): On shots with spoken dialogue, NEVER write an "[0.0–1.0s] Initial hold" or delay speech onset until 1.0s — the active speaker MUST begin articulating their spoken line immediately at 0.0s ([0.0–<dur - 0.6>s]) at a brisk, natural real-time conversational pace with expressive emotional prosody and dynamic pitch variation (completing the line naturally without dragging or slowing down syllables), followed by a [<dur - 0.6>–<dur>s] post-speech cushion where they close their lips after finishing the final word so the sentence is never cut off at the end of the clip. Preserve the shot's emotional delivery tone (e.g. arrogant, boastful, condescending, puzzled, panicked) in ACTION TIMING, AUDIO, and CHARACTER ACTING. The quoted spoken dialogue ("...") MUST appear EXACTLY ONCE in the entire prompt — exclusively inside the AUDIO section. NEVER wrap vocal timbre or voice_profile descriptions in quotation marks or label them "voice (verbatim)" — quotation marks ("...") are strictly reserved for the exact words spoken aloud by the character. NEVER quote, split, or copy spoken dialogue sentences or clauses into ACTION TIMING (in ACTION TIMING, describe ONLY physical movements, posture, gaze, emotional intensity, and jaw/lip articulation without quoting any words). Quoting dialogue in both ACTION TIMING and AUDIO causes LTX-2.5 to repeat the dialogue twice. State explicitly in AUDIO that the speaker delivers the line once from start to finish and then keeps their lips closed in silence for any remaining duration.
+    - ON-SCREEN DIALOGUE & SPEECH ARTICULATION: When the dialogue speaker is an in-frame visible character (SINGLE QUOTE RULE — NO REPEATED SPEECH), the prompt MUST explicitly describe that character speaking their line on-camera with visible, natural mouth, lip, and jaw movement in synchrony with the spoken words in the AUDIO section. IMMEDIATE SPEECH ONSET AT 0.0s & BRISK CONVERSATIONAL TEMPO (NO INITIAL SILENT HOLD, NO SLOW DRAGGED DELIVERY): On shots with spoken dialogue, NEVER write an "[0.0–1.0s] Initial hold" or delay speech onset until 1.0s — the active speaker MUST begin articulating their spoken line immediately at 0.0s ([0.0–<dur - 0.6>s]) at a brisk, natural real-time conversational pace with expressive emotional prosody and dynamic pitch variation (completing the line naturally without dragging or slowing down syllables), followed by a [<dur - 0.6>–<dur>s] post-speech cushion where they close their lips after finishing the final word so the sentence is never cut off at the end of the clip. Preserve the shot's emotional delivery tone (e.g. arrogant, boastful, condescending, puzzled, panicked) in ACTION TIMING, AUDIO, and CHARACTER ACTING. The quoted spoken dialogue ("...") MUST appear EXACTLY ONCE in the entire prompt — exclusively inside the AUDIO section. When the quoted dialogue contains Gemini TTS inline angle-bracket vocal/pause tags (such as <short pause>, <long pause>, <sigh>, <breath>, <heavy breath>, <exhales>, <gasp>, <chuckle>, <laugh>, <cough>, <throat-clearing>, <whispers>, <tsk>), preserve EVERY inline tag verbatim inside the quoted spoken dialogue in AUDIO — do NOT strip, rename, convert them into prose, or confuse them with deprecated <FIRST_FRAME> / <IMAGE_REF_N> media-binding tags, and NEVER copy them into ACTION TIMING. NEVER wrap vocal timbre or voice_profile descriptions in quotation marks or label them "voice (verbatim)" — quotation marks ("...") are strictly reserved for the exact words spoken aloud by the character. NEVER quote, split, or copy spoken dialogue sentences or clauses into ACTION TIMING (in ACTION TIMING, describe ONLY physical movements, posture, gaze, emotional intensity, and jaw/lip articulation without quoting any words). Quoting dialogue in both ACTION TIMING and AUDIO causes LTX-2.5 to repeat the dialogue twice. State explicitly in AUDIO that the speaker delivers the line once from start to finish and then keeps their lips closed in silence for any remaining duration.
     - OFF-AXIS & VERTICAL EYELINE PITCH LOCK (NO FOURTH-WALL BREAK / CONNECT SEATED & STANDING EYELINES): Characters in narrative cinema MUST NEVER look directly into the camera lens or face the viewer while speaking or listening. In single-character coverage (MS, MCU, CU), the character's head, nose, and eye gaze MUST remain strictly locked on their off-camera conversation partner at a tight conversational off-axis angle (~20°–30° past the LEFT side of the camera lens / the character's own anatomical right when look_direction is frame_left, or ~20°–30° past the RIGHT side of the camera lens / the character's own anatomical left when look_direction is frame_right). In multi-character shots, each character MUST lock their gaze across the room onto their in-frame conversation partner's face. VERTICAL EYELINE PITCH (SEATED VS. STANDING): Whenever one character is seated and their conversation partner is standing, you MUST explicitly state the vertical gaze pitch — the seated character angles their chin and eye gaze slightly UPWARD (~10° elevation) toward the standing partner's face, while the standing character angles their head and eye gaze slightly DOWNWARD (~10° depression) toward the seated partner's face. NEVER describe a standing character staring horizontally over a seated partner's head or a seated character staring horizontally at a standing partner's waist. NEVER write "facing the viewer", "towards camera", "toward the camera", or "looking at camera".
     - MULTI-CHARACTER SPEAKER & LISTENER SCREEN-SIDE LOCK (NO CONVERSATIONAL TURN-TAKING): When 2 or more characters are visible in frame, you MUST explicitly bind the active speaker and the silent listener(s) to their exact 3D viewport screen side (e.g. "on screen left" vs "on screen right") AND their wardrobe (e.g. "wearing the beige trench coat on screen left") in FIRST FRAME, ACTION TIMING, AUDIO, and CHARACTER ACTING. Explicitly state in AUDIO and CHARACTER ACTING that ONLY the active speaker (on their specific screen side) moves their mouth and articulates the ENTIRE continuous line from the first word through the final word without handing off any clause to the listener. NEVER use ellipses ("...") or em-dashes ("—") inside the quoted spoken dialogue in multi-character shots — always use a simple comma (",") so LTX-2.5 does not interpret "..." as a turn-taking handoff to the other character. For silent listeners in multi-character dialogue shots, NEVER describe throat swallowing, larynx movement, jaw clenching, jaw dropping, or lip parting during the shot; describe ONLY upper-face/ocular tension and state that their lower face, jaw, and lips remain 100% sealed and motionless.
     - OFF-SCREEN DIALOGUE: If the dialogue speaker is off-camera, explicitly state in the AUDIO section that the voice is heard off-camera (or that there is no on-screen spoken audio) and that on-camera subjects are listening without moving their lips. NEVER quote spoken dialogue lines for off-camera speakers, as video diffusion models bind quoted speech to visible listener faces or foreground props.
@@ -394,8 +417,15 @@ Now output only the optimized prompt for ${modelName}.`;
         const isMultiChar = (context.charactersInFrame?.length ?? 0) > 1;
         const normalizedDialogueText = isMultiChar
           ? context.dialogueText
-              .replace(/\s*(?:\.{3,}|…)\s+(?=[A-Za-z0-9])/g, ', ')
-              .replace(/\s*(?:—|--)\s+(?=[A-Za-z0-9])/g, ', ')
+              .split(/(<[^<>]+>)/g)
+              .map(tok =>
+                /^<[^<>]+>$/.test(tok)
+                  ? tok
+                  : tok
+                      .replace(/\s*(?:\.{3,}|…)\s+(?=[A-Za-z0-9])/g, ', ')
+                      .replace(/\s*(?:—|--)\s+(?=[A-Za-z0-9])/g, ', ')
+              )
+              .join('')
           : context.dialogueText;
         const resolveCharVerticalPitch = (
           charId?: string,
@@ -483,11 +513,26 @@ Now output only the optimized prompt for ${modelName}.`;
             : '';
           const durSec = typeof context.durationSeconds === 'number' ? context.durationSeconds : 6.0;
           const speechEndSec = Math.max(1.5, Number((durSec - 0.6).toFixed(1)));
+          const isMeasuredOrSlowStyle = Boolean(
+            context.dialogueStyle &&
+              /\b(?:slow|slowly|unhurried|measured|deliberate)\b/i.test(context.dialogueStyle)
+          );
           const emotionSentence = context.dialogueEmotion?.trim()
-            ? ` Emotional Delivery & Pace: Deliver the line with expressive "${context.dialogueEmotion.trim()}" emotional inflection, dynamic pitch variation, and authentic dramatic energy at a brisk, natural real-time conversational pace (NEVER slow, flat, or monotone).`
+            ? isMeasuredOrSlowStyle
+              ? ` Emotional Delivery & Pace: Deliver the line with expressive "${context.dialogueEmotion.trim()}" emotional inflection, dynamic pitch variation, and authentic dramatic energy at a natural real-time conversational pace (NEVER flat or monotone).`
+              : ` Emotional Delivery & Pace: Deliver the line with expressive "${context.dialogueEmotion.trim()}" emotional inflection, dynamic pitch variation, and authentic dramatic energy at a brisk, natural real-time conversational pace (NEVER slow, flat, or monotone).`
             : '';
-          const timingWindowNote = ` ACTION TIMING SPEECH WINDOW & BRISK CONVERSATIONAL PACE: Do NOT write a [0.0–1.0s] Initial hold on this dialogue shot — ${context.speakerId} MUST begin speaking immediately at 0.0s ([0.0–${speechEndSec.toFixed(1)}s]) at a brisk, natural real-time conversational speaking rate (completing the line naturally without dragging or stretching syllables across the window) and finish the final word by ${speechEndSec.toFixed(1)}s, followed by a brief [${speechEndSec.toFixed(1)}–${durSec.toFixed(1)}s] post-speech closed-lips hold so the dialogue is never cut off.`;
-          parts.push(`Dialogue (ON-SCREEN SPEAKER): ${context.speakerId}${speakerSide} is actively speaking on-camera while ${speakerGazeDir} (NEVER looking into the camera lens or facing the viewer). Their mouth, lips, and jaw MUST visibly articulate the spoken words: "${normalizedDialogueText}".${emotionSentence}${speakerPitchNote} ONLY ${context.speakerId}${speakerSide} speaks this continuous line from first word to last word ONCE and ONLY ONCE. Do NOT quote dialogue inside ACTION TIMING; quote the dialogue ONLY in the AUDIO section.${timingWindowNote}${listenerNote}`);
+          const styleNote = context.dialogueStyle?.trim()
+            ? ` Vocal Delivery Style: "${context.dialogueStyle.trim()}".`
+            : '';
+          const inlineTagNote =
+            context.preserveInlineDialogueTags && hasGeminiInlineTags(normalizedDialogueText)
+              ? ` INLINE VOCAL TAGS LOCK: Preserve all angle-bracket vocal/pause tags inside the quoted dialogue verbatim in AUDIO (do NOT remove or rewrite them into prose).`
+              : '';
+          const timingWindowNote = isMeasuredOrSlowStyle
+            ? ` ACTION TIMING SPEECH WINDOW & NATURAL CONVERSATIONAL PACE: Do NOT write a [0.0–1.0s] Initial hold on this dialogue shot — ${context.speakerId} MUST begin speaking immediately at 0.0s ([0.0–${speechEndSec.toFixed(1)}s]) at a natural real-time conversational speaking rate matching the vocal delivery style (without unnaturally dragging syllables past the window) and finish the final word by ${speechEndSec.toFixed(1)}s, followed by a brief [${speechEndSec.toFixed(1)}–${durSec.toFixed(1)}s] post-speech closed-lips hold so the dialogue is never cut off.`
+            : ` ACTION TIMING SPEECH WINDOW & BRISK CONVERSATIONAL PACE: Do NOT write a [0.0–1.0s] Initial hold on this dialogue shot — ${context.speakerId} MUST begin speaking immediately at 0.0s ([0.0–${speechEndSec.toFixed(1)}s]) at a brisk, natural real-time conversational speaking rate (completing the line naturally without dragging or stretching syllables across the window) and finish the final word by ${speechEndSec.toFixed(1)}s, followed by a brief [${speechEndSec.toFixed(1)}–${durSec.toFixed(1)}s] post-speech closed-lips hold so the dialogue is never cut off.`;
+          parts.push(`Dialogue (ON-SCREEN SPEAKER): ${context.speakerId}${speakerSide} is actively speaking on-camera while ${speakerGazeDir} (NEVER looking into the camera lens or facing the viewer). Their mouth, lips, and jaw MUST visibly articulate the spoken words: "${normalizedDialogueText}".${emotionSentence}${styleNote}${inlineTagNote}${speakerPitchNote} ONLY ${context.speakerId}${speakerSide} speaks this continuous line from first word to last word ONCE and ONLY ONCE. Do NOT quote dialogue inside ACTION TIMING; quote the dialogue ONLY in the AUDIO section.${timingWindowNote}${listenerNote}`);
         } else {
           parts.push(`Dialogue (OFF-SCREEN SPEAKER): ${context.speakerId || 'Character'} speaks from off-camera (visible on-screen characters are silent listeners with mouths closed; do NOT quote off-screen dialogue words in the video prompt — off-screen voice-over is mixed in post-production)`);
         }
@@ -626,7 +671,7 @@ Now output only the optimized prompt for ${modelName}.`;
         if (hasInteractingLimbs) {
           const limbList = context.interactingCharacters!.join(', ');
           parts.push(
-            `[3D VIEWPORT MACRO PROP & LIMB INSERT GROUND TRUTH (0 FULL BODIES / FACES; LIMBS ONLY: ${limbList})]: Picture 1 (the start frame) is a tight macro prop insert that ALREADY contains ONLY the interacting limb(s) of ${limbList} at the prop. Preserve the EXACT Frame 1 hand/limb count, handedness, skin tone, jewelry, and sleeve/cuff appearance with subtle natural stillness or scripted micro-contact. NEVER write "Pure inanimate still-life shot with 0 humans present", NEVER strip the Frame 1 interacting hand from ACTION TIMING or CHARACTER ACTING, and NEVER introduce faces, heads, eyes, hair, full bodies, or extra unrequested hands into frame.`
+            `[3D VIEWPORT MACRO PROP & LIMB INSERT GROUND TRUTH (0 FULL BODIES / FACES; LIMBS ONLY: ${limbList})]: Picture 1 (the start frame) is a tight macro prop insert that ALREADY contains ONLY the interacting limb(s) of ${limbList} at the prop. Preserve the EXACT Frame 1 hand/limb count, handedness, skin tone, jewelry, and sleeve/cuff appearance with subtle natural stillness or scripted micro-contact. Match handedness strictly to the Frame 1 entry edge (left/bottom-left edge = single left hand; right/bottom-right edge = single right hand) and describe subtle finger adjustments of the already-present hand — NEVER invent the opposite hand or describe a second hand reaching into frame. NEVER write "Pure inanimate still-life shot with 0 humans present", NEVER strip the Frame 1 interacting hand from ACTION TIMING or CHARACTER ACTING, and NEVER introduce faces, heads, eyes, hair, full bodies, or extra unrequested hands into frame.`
           );
         } else {
           parts.push(
@@ -695,10 +740,14 @@ Now output only the optimized prompt for ${modelName}.`;
           ).toLowerCase();
           return /\b(?:sit|sitting|seated)\b/.test(p);
         });
+        const emptyPropsNote =
+          Array.isArray(context.propsInFrame) && context.propsInFrame.length === 0
+            ? ' Omit any raw screenplay action about holding, wiping, pulling, or draping absent props (mugs, handkerchiefs, dust sheets, ledgers, binders, receipts) from ACTION TIMING so it never contradicts Frame 1\'s empty hands.'
+            : '';
         parts.push(
           allInFrameSeated
-            ? `[HANDS & UNHELD PROP LOCK (NO PHANTOM HANDHELD OBJECTS)]: This is a ${context.shotType} seated character shot where characters have EMPTY HANDS resting naturally in their lap or on the nearest support surface (never floating or hovering suspended in mid-air). State in purely positive visual terms that hands remain empty and resting naturally in their lap or on their seat/surface — do NOT mention, list, or negate any handheld objects or background props in FIRST FRAME, ACTION TIMING, PHYSICS, or CHARACTER ACTING.`
-            : `[HANDS & UNHELD PROP LOCK (NO PHANTOM HANDHELD OBJECTS)]: This is a ${context.shotType} character shot where characters have EMPTY HANDS resting naturally at their sides (or out of frame below the chest). State in purely positive visual terms that hands remain empty and relaxed at their sides — do NOT mention, list, or negate any handheld objects or background props in FIRST FRAME, ACTION TIMING, PHYSICS, or CHARACTER ACTING.`
+            ? `[HANDS & UNHELD PROP LOCK (NO PHANTOM HANDHELD OBJECTS)]: This is a ${context.shotType} seated character shot where characters have EMPTY HANDS resting naturally in their lap or on the nearest support surface (never floating or hovering suspended in mid-air). State in purely positive visual terms that hands remain empty and resting naturally in their lap or on their seat/surface — do NOT mention, list, or negate any handheld objects or background props in FIRST FRAME, ACTION TIMING, PHYSICS, or CHARACTER ACTING.${emptyPropsNote}`
+            : `[HANDS & UNHELD PROP LOCK (NO PHANTOM HANDHELD OBJECTS)]: This is a ${context.shotType} character shot where characters have EMPTY HANDS resting naturally at their sides (or out of frame below the chest). State in purely positive visual terms that hands remain empty and relaxed at their sides — do NOT mention, list, or negate any handheld objects or background props in FIRST FRAME, ACTION TIMING, PHYSICS, or CHARACTER ACTING.${emptyPropsNote}`
         );
       }
       if (context.cinematographyLock?.trim()) {
@@ -745,6 +794,10 @@ Now output only the optimized prompt for ${modelName}.`;
     const maxRetries = 3;
     const baseBackoffMs = 2000;
 
+    if (this.onBeforeLlmCall) {
+      await this.onBeforeLlmCall();
+    }
+
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
         if (attempt === 1) {
@@ -756,6 +809,7 @@ Now output only the optimized prompt for ${modelName}.`;
         const shouldWritePrefix =
           prefixHash !== null &&
           Date.now() - (this.warmGeminiPrefixWrites.get(prefixHash) ?? 0) >= GEMINI4_CACHE_REFRESH_MS;
+        this.llmInvokedSinceUnload = true;
         const response = await this.llmProvider!.generateText(userPrompt, systemInstruction, {
           httpOptions: { timeout: 60000 },
           thinkingLevel: 'MINIMAL',
@@ -1638,6 +1692,7 @@ export function sanitizeDialogueActionTimingWindow(
   }
 
   const cleanWords = context.dialogueText
+    .replace(/<[^<>]+>/g, ' ')
     .replace(/\(.*?\)/g, '')
     .trim()
     .split(/\s+/)
@@ -1767,6 +1822,70 @@ export function sanitizeOffCameraPropsAndLocationInventory(
   return updated;
 }
 
+/**
+ * Restores Gemini TTS inline angle-bracket vocal/pause tags inside quoted dialogue
+ * if an optimizer LLM rewrite (such as free-form LTX prose) stripped them while
+ * preserving the exact spoken words.
+ */
+export function restoreStrippedInlineDialogueTags(
+  prompt: string,
+  context?: PromptOptimizationContext
+): string {
+  if (
+    !prompt ||
+    !context?.preserveInlineDialogueTags ||
+    !context.dialogueText ||
+    !hasGeminiInlineTags(context.dialogueText)
+  ) {
+    return prompt;
+  }
+
+  const targetWords = extractGeminiSpokenWords(context.dialogueText);
+  if (targetWords.length === 0) return prompt;
+
+  const wordsMatch = (candidate: string): boolean => {
+    const candWords = extractGeminiSpokenWords(candidate);
+    if (candWords.length !== targetWords.length) return false;
+    for (let i = 0; i < targetWords.length; i++) {
+      if (candWords[i] !== targetWords[i]) return false;
+    }
+    return true;
+  };
+
+  // If a matching quoted segment already preserves inline tags, leave prompt untouched.
+  const quoteRe = /"([^"\n]{2,})"/g;
+  let match: RegExpExecArray | null;
+  while ((match = quoteRe.exec(prompt)) !== null) {
+    if (hasGeminiInlineTags(match[1]) && wordsMatch(match[1])) {
+      return prompt;
+    }
+  }
+
+  const isMultiChar = (context.charactersInFrame?.length ?? 0) > 1;
+  const replacement = isMultiChar
+    ? context.dialogueText
+        .split(/(<[^<>]+>)/g)
+        .map(tok =>
+          /^<[^<>]+>$/.test(tok)
+            ? tok
+            : tok
+                .replace(/\s*(?:\.{2,}|…+)\s*/g, ', ')
+                .replace(/\s*(?:—|--)\s*/g, ', ')
+                .replace(/,\s*,+/g, ',')
+        )
+        .join('')
+        .replace(/\s{2,}/g, ' ')
+        .trim()
+    : context.dialogueText.trim();
+
+  return prompt.replace(/"([^"\n]{2,})"/g, (full, inner: string) => {
+    if (!hasGeminiInlineTags(inner) && wordsMatch(inner)) {
+      return `"${replacement}"`;
+    }
+    return full;
+  });
+}
+
 export function sanitizeOptimizedVideoPrompt(
   prompt: string,
   context?: PromptOptimizationContext
@@ -1777,6 +1896,7 @@ export function sanitizeOptimizedVideoPrompt(
     result = reconcilePromptScreenSides(result, context.charactersInFrame, context.endCharactersInFrame);
   }
   result = sanitizeMultiCharacterLipSyncSafety(result, context);
+  result = restoreStrippedInlineDialogueTags(result, context);
   result = sanitizeIndoorWeatherLeakage(result, context);
   result = sanitizePhantomTabletopVesselHandling(result, context);
   result = sanitizeOffCameraPropsAndLocationInventory(result, context);
@@ -2001,6 +2121,45 @@ export function assembleStructuredDirectorVideoPrompt(
       resolvedCharacterActing =
         'CHARACTER ACTING & EYE LIFE\nMacro prop and limb insert: preserve the exact Frame 1 interacting hand/limb count, handedness, and skin/sleeve appearance with subtle natural finger steadiness on the prop; zero additional hands, faces, or heads enter the frame.';
     }
+    let mergedPhysics = llmIr.physics || baseIr.physics;
+    if (isLimbInsertContext) {
+      const invMatch = basePrompt.match(/\[CHARACTER LIMB INVENTORY\]([\s\S]*?)(?:\nSTRICT REQUIREMENT:|\n\n|$)/i);
+      const bulletLines = (invMatch?.[1] || '')
+        .split('\n')
+        .map(l => l.trim())
+        .filter(l => l.startsWith('- '));
+      if (bulletLines.length === 1) {
+        const edgeMatch = bulletLines[0].match(/entering from ([a-z-]+ edge)/i);
+        const edgeText = edgeMatch?.[1]?.toLowerCase() || '';
+        const expectedHand: 'left' | 'right' | null =
+          /(?:bottom-|top-)?left edge/.test(edgeText)
+            ? 'left'
+            : /(?:bottom-|top-)?right edge/.test(edgeText)
+              ? 'right'
+              : null;
+        if (expectedHand) {
+          const opposite = expectedHand === 'left' ? 'right' : 'left';
+          const handRe = new RegExp(
+            `\\b${opposite}(\\s+(?:hand|forearm|wrist|arm|sleeve|thumb|index\\s+finger|fingers))\\b`,
+            'gi'
+          );
+          const reconcileHand = (text?: string): string | undefined =>
+            text
+              ? text.replace(handRe, (full, rest) => {
+                  const firstChar = full[0];
+                  const replacementWord =
+                    firstChar === firstChar.toUpperCase() && firstChar !== firstChar.toLowerCase()
+                      ? expectedHand[0].toUpperCase() + expectedHand.slice(1)
+                      : expectedHand;
+                  return `${replacementWord}${rest}`;
+                })
+              : text;
+          mergedActionTiming = reconcileHand(mergedActionTiming);
+          mergedPhysics = reconcileHand(mergedPhysics);
+          resolvedCharacterActing = reconcileHand(resolvedCharacterActing);
+        }
+      }
+    }
     const orderedBlocks = [
       baseIr.anchorHeader,
       baseIr.sceneContext,
@@ -2015,7 +2174,7 @@ export function assembleStructuredDirectorVideoPrompt(
       baseIr.optics,
       llmIr.camera || baseIr.camera,
       mergedActionTiming,
-      llmIr.physics || baseIr.physics,
+      mergedPhysics,
       llmIr.lighting || baseIr.lighting,
       baseIr.audio,
       resolvedCharacterActing,

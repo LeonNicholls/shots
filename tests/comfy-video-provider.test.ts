@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { ComfyVideoProvider, getLTX25Dimensions, sanitizeZeroHumanPromptForDistilledCFG1, rewriteNegatedLensGazeForCFG1, LTX25_FULL_REBOOT_INTERVAL, RELAYVSR_FULL_REBOOT_INTERVAL } from "../src/pipeline/providers/comfy-video-provider";
+import { ComfyVideoProvider, getLTX25Dimensions, sanitizeZeroHumanPromptForDistilledCFG1, rewriteNegatedLensGazeForCFG1, rewriteNegatedSpeechForCFG1, LTX25_FULL_REBOOT_INTERVAL, RELAYVSR_FULL_REBOOT_INTERVAL } from "../src/pipeline/providers/comfy-video-provider";
 import { sanitizeZeroCharacterPropActionText } from "../src/pipeline/director-orchestrator";
 import { ComfyClient } from "../src/utils/comfy-client";
 import { recordComfyWorkflow, resetComfyWorkflowTracker } from "../src/utils/comfy-workflow-tracker";
@@ -543,6 +543,12 @@ describe("ComfyVideoProvider", () => {
 
       expect(rewriteNegatedLensGazeForCFG1(rawPrompt)).not.toMatch(/\b(?:NEVER|never)\s+(?:looking|looks?)\s+into\s+the\s+camera\s+lens\b/i);
 
+      const viewerTrailPrompt =
+        "— HASSAN: NEVER turn eyes or head to look into the camera lens or face the viewer. Also NOT facing the viewer.";
+      const viewerRewritten = rewriteNegatedLensGazeForCFG1(viewerTrailPrompt);
+      expect(viewerRewritten).not.toMatch(/face\s+the\s+viewer|facing\s+the\s+viewer|camera\s+lens/i);
+      expect(viewerRewritten).toContain("gaze held steadily off-axis toward the off-camera conversation partner");
+
       await ltx25Provider.generateVideo(Buffer.from("mcu-daniel"), rawPrompt, {
         lockToStartFrame: true,
         hasDialogue: true,
@@ -895,6 +901,47 @@ describe("ComfyVideoProvider", () => {
 
         expect(mockClient.reboot).toHaveBeenCalledTimes(2);
         expect(mockClient.freeCache).not.toHaveBeenCalled();
+      });
+    });
+
+    describe("rewriteNegatedSpeechForCFG1", () => {
+      it("rewrites negated silent-listener speech clauses into positive stillness while leaving active speakers untouched", () => {
+        const silentPrompt = [
+          "SILENT LISTENER LOCK: HASSAN_CALLAHAN (on screen center, standing) listens silently with mouth, jaw, and lips completely closed and motionless throughout the entire 9.50s shot. No character in frame speaks or mouths any words.",
+          "AUDIO",
+          "No dialogue. There is no spoken audio in this shot. Ambient room tone only.",
+          "— SPEECH ROLE for HASSAN_CALLAHAN (on screen center): SILENT LISTENER (0 SPOKEN WORDS). Mouth, lips, jaw, and throat MUST remain completely closed and motionless throughout the entire shot; NEVER animate HASSAN_CALLAHAN speaking or mouthing any words.",
+          "zero speech, zero phantom mouthing, zero theatrical mugging",
+        ].join("\n");
+        const rewritten = rewriteNegatedSpeechForCFG1(silentPrompt);
+        expect(rewritten).toContain("SILENT STILLNESS LOCK: HASSAN_CALLAHAN (on screen center, standing) holds calm, quiet composure");
+        expect(rewritten).toContain("— FACIAL STILLNESS for HASSAN_CALLAHAN (on screen center): Calm, quiet composure");
+        expect(rewritten).toContain("Quiet ambient room tone only.");
+        expect(rewritten).not.toMatch(/\bspeaks?\b|\bspeaking\b|\bmouthing\b|\b0 SPOKEN WORDS\b|\bNo dialogue\b/i);
+
+        const activePrompt = [
+          "[AUDIO & ON-SCREEN SPEECH]",
+          "The on-screen character WALTER_ZIMMER is the SOLE active speaker on-camera.",
+          "No character in frame speaks or mouths any words.",
+        ].join("\n");
+        expect(rewriteNegatedSpeechForCFG1(activePrompt)).toBe(activePrompt);
+
+        const ollamaParaphrasePrompt = [
+          "[SILENT LISTENER — LIPS CLOSED]",
+          "SILENT LISTENER LOCK: FARAH_SALAZAR holds completely closed, motionless lips.",
+          "Silent listener with 0 spoken words.",
+          "FARAH_SALAZAR (zero spoken words) gazes steadily toward the console.",
+          "Speech conveyed through sustained eye contact.",
+          "Communicates through micro-expressions and breath.",
+        ].join("\n");
+        const rewrittenOllama = rewriteNegatedSpeechForCFG1(ollamaParaphrasePrompt);
+        expect(rewrittenOllama).toContain("[QUIET STILLNESS — LIPS GENTLY SEALED]");
+        expect(rewrittenOllama).toContain("SILENT STILLNESS LOCK: FARAH_SALAZAR");
+        expect(rewrittenOllama).toContain("Calm, quiet composure with gently sealed lips.");
+        expect(rewrittenOllama).toContain("(quiet closed-lip stillness)");
+        expect(rewrittenOllama).toContain("Emotion conveyed solely through sustained eye contact.");
+        expect(rewrittenOllama).toContain("Conveys quiet presence through micro-expressions and breath.");
+        expect(rewrittenOllama).not.toMatch(/\bSpeech\b|\bspoken words\b|\bSILENT LISTENER\b|\bCommunicates\b/i);
       });
     });
   });

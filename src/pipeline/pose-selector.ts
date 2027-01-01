@@ -204,6 +204,11 @@ function resolveCandidateCue(
   if (postureBucket === 'standing' && /\bhands?\s+behind\s+(?:the\s+|his\s+|her\s+)?back\b/.test(t)) {
     return 'standing_hands_behind_back';
   }
+  if (/\b(?:hands?|arms?)\s+behind\s+(?:the\s+|his\s+|her\s+|their\s+)?head\b/.test(t)) {
+    if (postureBucket === 'lying') return 'lying_arms_behind_head';
+    if (postureBucket === 'sitting') return 'sitting_seated_hands_behind_head';
+    return 'standing_hands_behind_head';
+  }
   if (postureBucket === 'standing' && /\bhands?\s+on\s+(?:the\s+|his\s+|her\s+)?hips\b/.test(t)) {
     return 'standing_hands_on_hips';
   }
@@ -293,6 +298,8 @@ const POSE_MATCH_STOPWORDS = new Set([
   'slightly', 'toward', 'towards', 'camera', 'chair', 'floor', 'ground', 'while',
   'looking', 'look', 'watches', 'watching', 'listens', 'listening', 'delivers',
   'line', 'steadily', 'quietly',
+  'behind', 'against', 'across', 'around', 'beside', 'near', 'above', 'below',
+  'between', 'through', 'before', 'after',
 ]);
 
 const GENERIC_SINGLE_TOKEN_STEMS = new Set([
@@ -312,9 +319,12 @@ function stemPoseToken(raw: string): string {
   return w;
 }
 
-function tokenizePoseText(text: string): string[] {
-  return String(text || '')
-    .toLowerCase()
+function tokenizePoseText(text: string, preserveHyphenAdjectives = false): string[] {
+  let normalized = String(text || '').toLowerCase();
+  if (preserveHyphenAdjectives) {
+    normalized = normalized.replace(/\b([a-z]{2,})-([a-z]{3,}ed)\b/gi, '$1$2');
+  }
+  return normalized
     .replace(/[_-]+/g, ' ')
     .split(/[^a-z0-9]+/)
     .filter((t) => t.length >= 3);
@@ -327,7 +337,7 @@ function scoreCatalogCandidates(
   catalog: PoseCatalog,
 ): string | undefined {
   const rawLower = String(text || '').toLowerCase().replace(/[_-]+/g, ' ');
-  const textTokens = tokenizePoseText(text);
+  const textTokens = tokenizePoseText(text, true);
   if (textTokens.length === 0) return undefined;
 
   const textStems = new Set(
@@ -588,6 +598,43 @@ function humanizePoseId(poseId: string): string {
   return stripped.charAt(0).toUpperCase() + stripped.slice(1);
 }
 
+export function sanitizePosePromptDescription(rawDesc?: string | null): string | undefined {
+  const trimmed = rawDesc?.trim();
+  if (!trimmed) return undefined;
+  const cameraBoilerplateRe = /\b(?:camera|lens|viewer)\b|^Framed\s+from\b/i;
+  const sentences = trimmed.match(/[^.!?]+[.!?]?/g)?.map((s) => s.trim()).filter(Boolean) || [];
+  if (sentences.length === 0) return undefined;
+
+  let candidate = sentences[0];
+  if (cameraBoilerplateRe.test(sentences[0]) && sentences.length >= 2 && !cameraBoilerplateRe.test(sentences[1])) {
+    candidate = sentences[1];
+  } else {
+    candidate = sentences[0]
+      .replace(/^Framed\s+from\s+[^,]+,\s*/i, '')
+      .replace(/,?\s*with\s+(?:the\s+|their\s+)?head\s+turned\s+(?:back\s+)?(?:toward|towards|to)\s+(?:the\s+)?camera(?:\s+lens)?\b/gi, '')
+      .replace(/,?\s*angled\s+(?:slightly\s+)?to\s+the\s+(?:left|right)\s+of\s+the\s+camera\b/gi, '')
+      .replace(/,?\s*with\s+(?:the\s+|their\s+)?back\s+to\s+(?:the\s+)?camera\b/gi, '')
+      .replace(/,?\s*(?:facing|looking)\s+(?:directly\s+)?(?:at|into|toward|towards)?\s*(?:the\s+)?camera(?:\s+lens)?\b/gi, '')
+      .replace(/,?\s*(?:turned|turning)\s+(?:back\s+)?(?:toward|towards|to)\s+(?:the\s+)?camera(?:\s+lens)?\b/gi, '')
+      .replace(/\s+(?:toward|towards)\s+(?:the\s+)?camera\b/gi, '');
+  }
+
+  let normalized = candidate
+    .replace(/\s+,/g, ',')
+    .replace(/\s+([.!?])/g, '$1')
+    .replace(/,\s*([.!?])/g, '$1')
+    .replace(/^[\s,;:.!?-]+/, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+  if (normalized.length < 8) return undefined;
+  normalized = normalized.charAt(0).toUpperCase() + normalized.slice(1);
+  if (normalized.length > 180) {
+    normalized = `${normalized.slice(0, 177).trimEnd()}...`;
+  }
+  return normalized;
+}
+
 export function resolvePosePromptMetadata(
   poseId?: string | null,
   catalog?: PoseCatalog | null,
@@ -597,12 +644,7 @@ export function resolvePosePromptMetadata(
   const activeCatalog = catalog === undefined ? loadPoseCatalog() : catalog;
   const entry = activeCatalog?.poses.find((p) => p.pose_id === cleanId);
   const label = entry?.title?.trim() || humanizePoseId(cleanId);
-  let description: string | undefined;
-  const rawDesc = entry?.description?.trim();
-  if (rawDesc) {
-    const firstSentence = rawDesc.match(/^[^.!?]+[.!?]/)?.[0]?.trim() || rawDesc;
-    description = firstSentence.length > 180 ? `${firstSentence.slice(0, 177).trimEnd()}...` : firstSentence;
-  }
+  const description = sanitizePosePromptDescription(entry?.description);
   return {
     poseId: cleanId,
     label,

@@ -91,6 +91,22 @@ export function isLTX25Model(model: VideoModel | string): boolean {
 }
 
 /**
+ * Returns true if the video model natively interprets Gemini TTS inline angle-bracket
+ * vocal/pause tags (e.g., `<short pause>`, `<sigh>`, `<gasp>`) inside quoted dialogue.
+ */
+export function supportsGeminiInlineDialogueTags(
+  model?: VideoModel | string,
+): boolean {
+  if (!model) return false;
+  const norm = String(model).trim().toLowerCase();
+  return (
+    isLTX25Model(model) ||
+    isGeminiOmniModel(model as VideoModel) ||
+    norm.includes("gemini-omni")
+  );
+}
+
+/**
  * Returns true if the video model supports 3 reference image inputs
  * (start frame, midpoint keyframe, end frame) for moving camera shots.
  */
